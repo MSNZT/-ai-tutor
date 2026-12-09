@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "language": "en",
+  "scenarios": [
+    {
+      "id": "b1_interview",
+      "title": "Собеседование",
+      "required": [
+        "en.b1.t01"
+      ],
+      "steps": [
+        {
+          "cue": "Расскажи, что работаешь в ИТ два года.",
+          "line": "Could you tell me about your work experience?",
+          "goal": "Расскажи, что работаешь в ИТ два года.",
+          "answers": [
+            "I’ve been working in IT for two years."
+          ],
+          "hint": "I’ve been working…",
+          "targets": [
+            "work experience"
+          ]
+        },
+        {
+          "cue": "Скажи, что хорошо решаешь проблемы.",
+          "line": "What would you say is your main strength?",
+          "goal": "Скажи, что хорошо решаешь проблемы.",
+          "answers": [
+            "I’m good at solving problems."
+          ],
+          "hint": "I’m good at…",
+          "targets": [
+            "work experience"
+          ]
+        },
+        {
+          "cue": "Объясни, почему подаёшь заявку: хочешь развить навыки общения.",
+          "line": "Why did you apply for this job?",
+          "goal": "Объясни, почему подаёшь заявку: хочешь развить навыки общения.",
+          "answers": [
+            "I applied for this job because I want to develop my communication skills."
+          ],
+          "hint": "I applied because…",
+          "targets": [
+            "apply for a job"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1_deadline",
+      "title": "Согласование срока",
+      "required": [
+        "en.b1.t02"
+      ],
+      "steps": [
+        {
+          "cue": "Объясни задержку технической проблемой.",
+          "line": "How is the report coming along?",
+          "goal": "Объясни задержку технической проблемой.",
+          "answers": [
+            "I’ve fallen behind because of a technical issue."
+          ],
+          "hint": "I’ve fallen behind…",
+          "targets": [
+            "fall behind"
+          ]
+        },
+        {
+          "cue": "Предложи новый срок — пятницу.",
+          "line": "When do you think you can finish?",
+          "goal": "Предложи новый срок — пятницу.",
+          "answers": [
+            "Could we move the deadline to Friday?"
+          ],
+          "hint": "Could we move…",
+          "targets": [
+            "meet a deadline"
+          ]
+        },
+        {
+          "cue": "Пообещай прислать обновление завтра.",
+          "line": "Friday works. Can you keep me updated?",
+          "goal": "Пообещай прислать обновление завтра.",
+          "answers": [
+            "I’ll send you an update tomorrow."
+          ],
+          "hint": "I’ll send…",
+          "targets": [
+            "meet a deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1_study",
+      "title": "Обсуждение учёбы",
+      "required": [
+        "en.b1.t03"
+      ],
+      "steps": [
+        {
+          "cue": "Расскажи, что раньше учил списки слов.",
+          "line": "How did you use to study English?",
+          "goal": "Расскажи, что раньше учил списки слов.",
+          "answers": [
+            "I used to memorise word lists."
+          ],
+          "hint": "I used to…",
+          "targets": [
+            "learn by doing"
+          ]
+        },
+        {
+          "cue": "Объясни, что теперь используешь слова в предложениях, так проще запоминать.",
+          "line": "What has changed about your approach?",
+          "goal": "Объясни, что теперь используешь слова в предложениях, так проще запоминать.",
+          "answers": [
+            "Now I use words in sentences because it helps me remember them."
+          ],
+          "hint": "Now I… because…",
+          "targets": [
+            "learn by doing"
+          ]
+        },
+        {
+          "cue": "Скажи, что замечаешь прогресс.",
+          "line": "Is that approach working for you?",
+          "goal": "Скажи, что замечаешь прогресс.",
+          "answers": [
+            "Yes, I’m making progress."
+          ],
+          "hint": "make progress",
+          "targets": [
+            "make progress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1_complaint",
+      "title": "Претензия в отеле",
+      "required": [
+        "en.b1.t08"
+      ],
+      "steps": [
+        {
+          "cue": "Объясни, что в номере нет обещанного отопления.",
+          "line": "Good evening. Is there a problem with your room?",
+          "goal": "Объясни, что в номере нет обещанного отопления.",
+          "answers": [
+            "The room was advertised with heating, but it has none."
+          ],
+          "hint": "The room was advertised…",
+          "targets": [
+            "make a complaint"
+          ]
+        },
+        {
+          "cue": "Попроси другой номер.",
+          "line": "I’m sorry about that. What would help?",
+          "goal": "Попроси другой номер.",
+          "answers": [
+            "Could we have a different room?"
+          ],
+          "hint": "Could we…",
+          "targets": [
+            "make a complaint"
+          ]
+        },
+        {
+          "cue": "Попроси возврат денег, если другого номера нет.",
+          "line": "Unfortunately, all our other rooms are occupied.",
+          "goal": "Попроси возврат денег, если другого номера нет.",
+          "answers": [
+            "In that case, could we get a refund?"
+          ],
+          "hint": "In that case…",
+          "targets": [
+            "get a refund"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1_team",
+      "title": "Совместное решение",
+      "required": [
+        "en.b1.t14"
+      ],
+      "steps": [
+        {
+          "cue": "Предложи два дня встречи.",
+          "line": "We need to choose a day for our team meeting. Any ideas?",
+          "goal": "Предложи два дня встречи.",
+          "answers": [
+            "We could meet on Tuesday or Thursday."
+          ],
+          "hint": "We could…",
+          "targets": [
+            "come up with"
+          ]
+        },
+        {
+          "cue": "Скажи, что четверг тебе тоже подходит.",
+          "line": "Thursday is better for me.",
+          "goal": "Скажи, что четверг тебе тоже подходит.",
+          "answers": [
+            "Thursday works for me too."
+          ],
+          "hint": "works for me",
+          "targets": [
+            "reach an agreement"
+          ]
+        },
+        {
+          "cue": "Уточни, всем ли подходит четверг.",
+          "line": "Great. Shall we confirm the day?",
+          "goal": "Уточни, всем ли подходит четверг.",
+          "answers": [
+            "Does Thursday work for everyone?"
+          ],
+          "hint": "Does … work for everyone?",
+          "targets": [
+            "reach an agreement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1_smalltalk",
+      "title": "Неформальная беседа",
+      "required": [
+        "en.b1.t15"
+      ],
+      "steps": [
+        {
+          "cue": "Прояви интерес и спроси, как прошло собеседование.",
+          "line": "I had a job interview yesterday.",
+          "goal": "Прояви интерес и спроси, как прошло собеседование.",
+          "answers": [
+            "Oh, really? How did it go?"
+          ],
+          "hint": "How did…",
+          "targets": [
+            "How did it go?"
+          ]
+        },
+        {
+          "cue": "Поздравь собеседника с новой работой.",
+          "line": "It went really well. They offered me the job!",
+          "goal": "Поздравь собеседника с новой работой.",
+          "answers": [
+            "That’s great! Congratulations!"
+          ],
+          "hint": "Congratulations!",
+          "targets": [
+            "How did it go?"
+          ]
+        },
+        {
+          "cue": "Смени тему: спроси, когда он начинает.",
+          "line": "Thanks! I’m really excited.",
+          "goal": "Смени тему: спроси, когда он начинает.",
+          "answers": [
+            "By the way, when do you start?"
+          ],
+          "hint": "By the way…",
+          "targets": [
+            "by the way"
+          ]
+        }
+      ]
+    }
+  ]
+}

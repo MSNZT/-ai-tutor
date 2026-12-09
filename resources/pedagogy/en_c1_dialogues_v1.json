@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "language": "en",
+  "scenarios": [
+    {
+      "id": "c1_negotiation",
+      "title": "Условный компромисс на переговорах",
+      "required": [
+        "en.c1.t01"
+      ],
+      "steps": [
+        {
+          "cue": "Уточни, какой интерес стоит за требованием подписать контракт сегодня.",
+          "line": "We need a signed annual contract today.",
+          "goal": "Уточни, какой интерес стоит за требованием подписать контракт сегодня.",
+          "answers": [
+            "What makes signing a full annual contract today essential for your team?"
+          ],
+          "hint": "What makes… essential?",
+          "targets": [
+            "underlying interest"
+          ]
+        },
+        {
+          "cue": "Предложи трёхмесячный пробный контракт с условием продления после проверки качества.",
+          "line": "We need predictable revenue. What could you offer?",
+          "goal": "Предложи трёхмесячный пробный контракт с условием продления после проверки качества.",
+          "answers": [
+            "We could offer a three-month contract with an extension subject to a satisfactory quality review."
+          ],
+          "hint": "subject to…",
+          "targets": [
+            "subject to"
+          ]
+        },
+        {
+          "cue": "Уточни, что решение о продлении ещё не принято, и предложи согласовать критерии.",
+          "line": "So can I announce a year-long agreement?",
+          "goal": "Уточни, что решение о продлении ещё не принято, и предложи согласовать критерии.",
+          "answers": [
+            "Not yet. Let us agree on the criteria for an extension before making that commitment."
+          ],
+          "hint": "Not yet…",
+          "targets": [
+            "subject to"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_presentation",
+      "title": "Вопросы после презентации",
+      "required": [
+        "en.c1.t02"
+      ],
+      "steps": [
+        {
+          "cue": "Сообщи главный вывод: пилот сократил ожидание с 12 до 9 минут, но точность не измерялась.",
+          "line": "What is the key takeaway from the pilot?",
+          "goal": "Сообщи главный вывод: пилот сократил ожидание с 12 до 9 минут, но точность не измерялась.",
+          "answers": [
+            "Average waiting time fell from twelve to nine minutes, but accuracy was not measured."
+          ],
+          "hint": "Average waiting time…",
+          "targets": [
+            "key takeaway"
+          ]
+        },
+        {
+          "cue": "Объясни, почему четырёх недель недостаточно для оценки годового эффекта.",
+          "line": "Can we expect the same result a year from now?",
+          "goal": "Объясни, почему четырёх недель недостаточно для оценки годового эффекта.",
+          "answers": [
+            "Four weeks of data cannot establish whether the effect will last a year."
+          ],
+          "hint": "cannot establish…",
+          "targets": [
+            "on the basis of"
+          ]
+        },
+        {
+          "cue": "Предложи ограниченное продление с проверкой скорости и точности.",
+          "line": "What decision would you recommend today?",
+          "goal": "Предложи ограниченное продление с проверкой скорости и точности.",
+          "answers": [
+            "I recommend a limited extension with monitoring of both waiting times and accuracy."
+          ],
+          "hint": "I recommend…",
+          "targets": [
+            "on the basis of"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_methodology",
+      "title": "Критика исследования",
+      "required": [
+        "en.c1.t04"
+      ],
+      "steps": [
+        {
+          "cue": "Обозначь самоотбор: участники сами выбирали приложение.",
+          "line": "Our users performed better than non-users. Is that enough to prove the app works?",
+          "goal": "Обозначь самоотбор: участники сами выбирали приложение.",
+          "answers": [
+            "Not necessarily. Self-selection may have introduced selection bias."
+          ],
+          "hint": "Not necessarily…",
+          "targets": [
+            "selection bias"
+          ]
+        },
+        {
+          "cue": "Назови мотивацию возможным смешивающим фактором.",
+          "line": "What else could explain the difference?",
+          "goal": "Назови мотивацию возможным смешивающим фактором.",
+          "answers": [
+            "Motivation could be a confounding variable because it may influence both app use and performance."
+          ],
+          "hint": "could be…",
+          "targets": [
+            "confounding variable"
+          ]
+        },
+        {
+          "cue": "Предложи сравнение сопоставимых групп или случайное распределение, если возможно.",
+          "line": "How would you improve the study?",
+          "goal": "Предложи сравнение сопоставимых групп или случайное распределение, если возможно.",
+          "answers": [
+            "I would compare groups with similar baseline characteristics or use random assignment if feasible."
+          ],
+          "hint": "I would…",
+          "targets": [
+            "confounding variable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_ethics",
+      "title": "Этическая дискуссия",
+      "required": [
+        "en.c1.t06"
+      ],
+      "steps": [
+        {
+          "cue": "Признай возможную пользу мониторинга для безопасности, не утверждая доказанную эффективность.",
+          "line": "Should we track students throughout the school day?",
+          "goal": "Признай возможную пользу мониторинга для безопасности, не утверждая доказанную эффективность.",
+          "answers": [
+            "Tracking might help staff respond to emergencies, but its effectiveness would need evidence."
+          ],
+          "hint": "might help…",
+          "targets": [
+            "collective welfare"
+          ]
+        },
+        {
+          "cue": "Объясни конфликт с приватностью и автономией.",
+          "line": "What is your main objection?",
+          "goal": "Объясни конфликт с приватностью и автономией.",
+          "answers": [
+            "Continuous tracking could interfere with students’ privacy and individual autonomy."
+          ],
+          "hint": "could interfere…",
+          "targets": [
+            "individual autonomy"
+          ]
+        },
+        {
+          "cue": "Предложи временную передачу местоположения только на отдельных мероприятиях.",
+          "line": "Is there a less intrusive alternative?",
+          "goal": "Предложи временную передачу местоположения только на отдельных мероприятиях.",
+          "answers": [
+            "We could limit location sharing to specific supervised activities and turn it off afterwards."
+          ],
+          "hint": "We could limit…",
+          "targets": [
+            "individual autonomy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_disagreement",
+      "title": "Дипломатичное несогласие",
+      "required": [
+        "en.c1.t15"
+      ],
+      "steps": [
+        {
+          "cue": "Признай важность жалоб, но оспорь вывод о большинстве клиентов.",
+          "line": "Two customers complained. Clearly most customers dislike the product.",
+          "goal": "Признай важность жалоб, но оспорь вывод о большинстве клиентов.",
+          "answers": [
+            "The complaints deserve attention, but I am not convinced that two cases justify that conclusion."
+          ],
+          "hint": "I am not convinced…",
+          "targets": [
+            "follow from"
+          ]
+        },
+        {
+          "cue": "Предложи проверить более широкую обратную связь.",
+          "line": "What evidence would you need?",
+          "goal": "Предложи проверить более широкую обратную связь.",
+          "answers": [
+            "I would compare these complaints with broader customer feedback before drawing a conclusion."
+          ],
+          "hint": "I would compare…",
+          "targets": [
+            "challenge an assumption"
+          ]
+        },
+        {
+          "cue": "Предложи исправить конкретную проблему сейчас, сохранив неопределённость общей оценки.",
+          "line": "Should we wait before addressing any issues?",
+          "goal": "Предложи исправить конкретную проблему сейчас, сохранив неопределённость общей оценки.",
+          "answers": [
+            "No. We can address the specific complaints now while investigating how widespread the issue is."
+          ],
+          "hint": "while investigating…",
+          "targets": [
+            "challenge an assumption"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_facilitation",
+      "title": "Ведение сложного совещания",
+      "required": [
+        "en.c1.t18"
+      ],
+      "steps": [
+        {
+          "cue": "Признай важность дизайна и верни обсуждение к безопасности.",
+          "line": "We have spent twenty minutes debating the design. What should we do next?",
+          "goal": "Признай важность дизайна и верни обсуждение к безопасности.",
+          "answers": [
+            "The design matters, but before we move on, could we return to the safety requirements?"
+          ],
+          "hint": "Before we move on…",
+          "targets": [
+            "return to a point"
+          ]
+        },
+        {
+          "cue": "Предоставь слово участнику, который ещё не выступал.",
+          "line": "Sam has been quiet throughout the discussion.",
+          "goal": "Предоставь слово участнику, который ещё не выступал.",
+          "answers": [
+            "Sam, would you like to share your view before we decide?"
+          ],
+          "hint": "Would you like…",
+          "targets": [
+            "give someone the floor"
+          ]
+        },
+        {
+          "cue": "Резюмируй: безопасность приоритетна, конкретные критерии ещё нужно согласовать.",
+          "line": "Can we say the decision is final?",
+          "goal": "Резюмируй: безопасность приоритетна, конкретные критерии ещё нужно согласовать.",
+          "answers": [
+            "We have agreed to prioritise safety, but the specific criteria remain to be agreed."
+          ],
+          "hint": "remain to be agreed…",
+          "targets": [
+            "return to a point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_synthesis",
+      "title": "Синтез данных для решения",
+      "required": [
+        "en.c1.t25"
+      ],
+      "steps": [
+        {
+          "cue": "Передай: опрос сотрудников показывает интерес к гибкости, интервью менеджеров — сложности координации.",
+          "line": "What do the two sources tell us about flexible hours?",
+          "goal": "Передай: опрос сотрудников показывает интерес к гибкости, интервью менеджеров — сложности координации.",
+          "answers": [
+            "Employees value flexibility, whereas managers report coordination difficulties."
+          ],
+          "hint": "whereas…",
+          "targets": [
+            "common ground"
+          ]
+        },
+        {
+          "cue": "Укажи, что аудит не обнаружил надёжных данных производительности.",
+          "line": "Does the evidence settle the productivity question?",
+          "goal": "Укажи, что аудит не обнаружил надёжных данных производительности.",
+          "answers": [
+            "No. The audit identifies a lack of reliable productivity data, so the evidence remains inconclusive."
+          ],
+          "hint": "remains inconclusive…",
+          "targets": [
+            "inconclusive evidence"
+          ]
+        },
+        {
+          "cue": "Предложи пилот с измерением результатов и согласованными часами связи.",
+          "line": "What would be a sensible next step?",
+          "goal": "Предложи пилот с измерением результатов и согласованными часами связи.",
+          "answers": [
+            "A trial with agreed core hours and clear outcome measures could test whether flexibility works in practice."
+          ],
+          "hint": "A trial with…",
+          "targets": [
+            "common ground"
+          ]
+        }
+      ]
+    }
+  ]
+}

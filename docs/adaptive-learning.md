@@ -1,0 +1,11 @@
+# Adaptive Learning (first implementation)
+
+Enabled by default for `ai-tutor chat`; use `--manual-learning` to keep previous manual behavior. The voice `call` path is not yet integrated with adaptive exercises. `/adaptive` reports evidence for the current block; `/lesson` reports course completion, not CEFR proficiency.
+
+- Intro becomes practice only after a valid scored exercise is saved. Neither a chat reply nor an invalid model output can advance a block.
+- Practice becomes check after two distinct consecutive correct tasks without hints, including at least one production task. Check completes after the existing three-task independent-check gate. Audio blocks require manual review; text cannot establish listening or pronunciation competence. Transitions and grades commit in the same SQLite transaction. Existing manual commands remain available for testing.
+- `exercise:auto` lets the engine choose a kind; after an error in practice it may select a choice task, and after independent recognition it prefers a production task. Explicit kinds remain available. Adaptation is based on the most recent 30 relevant course attempts and does not constitute a proficiency score.
+- Only the assessed item of a `practice_only` vocabulary-card quiz is saved/observed automatically. The translation is the card's unverified sense. A correct answer with a hint is recorded as partial recognition, never production. Existing archived/ambiguous entries are not overwritten. Other arbitrary quiz responses are not mapped to lexical senses automatically. Additional practice does not advance the course.
+- Free mode cannot create or grade course exercises or alter adaptive state; no extra inference model or dependency. Existing SQLite schema v5 is unchanged.
+- Board clients may receive a `lesson_progress` event with the existing course status payload. `exercise_result` can also contain `lesson_transition` and `vocabulary_observation`. `readiness` describes the block just assessed, before an automatic transition.
+- A model can still produce wrong content, select the wrong tool, or emit malformed JSON. These gates measure provisional evidence, not mastery. Real Qwen evaluation, spaced repetition, durable memory, arbitrary-topic exercise generation, audio assessment and SwiftUI remain separate work.

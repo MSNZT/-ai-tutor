@@ -1,0 +1,44 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Swift
+.build/
+DerivedData/
+.swiftpm/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+/data/*
+!/data/.gitkeep
+
+# Model weights
+*.safetensors
+*.gguf
+*.onnx
+
+# Generated reports
+/reports/
+
+# Cache
+.cache/
+*.log
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode//ai_tutor_backup.zip

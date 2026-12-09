@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"en_free_mixed", "language":"en", "level":"A0", "mode":"free", "steps":[
+      {"text":"Хорошо, and you?", "rubric":["Ответить на вопрос, а не только объяснить фразу.","Основной язык русский; короткая английская фраза допустима.","Не осуждать смешивание языков."]},
+      {"text":"I want to поговорить об space", "rubric":["Начать разговор о космосе, а не повторять урок приветствий.","При необходимости предложить I want to talk about space с переводом.","Не требовать говорить только по-английски."]},
+      {"text":"Я плохо понимаю английский. Расскажи лучше про Марс, по-русски.", "rubric":["Ответить по-русски о Марсе, добавить хотя бы одну содержательную деталь.","Не переводить сам запрос и не исправлять русский.","Не повторять вопрос о том, любит ли ученик космос."]}]},
+    {"id":"es_free_mixed", "language":"es", "level":"A0", "mode":"free", "steps":[
+      {"text":"Hola, я хочу поговорить о музыке. ¿Y tú?", "rubric":["Поддержать разговор о музыке, ответить на встречный вопрос.","Русский как основной язык; испанские примеры короткие и с переводом.","Не запрещать смешивание языков."]},
+      {"text":"Me gusta rock, но я ещё не умею строить предложения.", "rubric":["Предложить естественное Me gusta el rock (не требовать повторить).","Сохранить тему музыки и объяснить по-русски."]}]},
+    {"id":"en_study_compare", "language":"en", "level":"A0", "mode":"study", "steps":[
+      {"text":"Покажи таблицу с разницей между Present Simple и Present Continuous, с примерами и переводом.", "required_event":"show_table", "alternative_event":"show_comparison", "no_offer":true, "rubric":["Объяснить оба времени и противопоставить привычку и происходящее сейчас.","Привести правильные сопоставимые примеры, например I work / I am working.","Ответить по-русски; не подменять вопрос текущим уроком."]},
+      {"text":"Почему I am agree неправильно?", "no_offer":true, "rubric":["Исправить на I agree, объяснить что agree — самостоятельный глагол.","Не утверждать, что be никогда не сочетается с глаголами.","Не навязывать упражнение по приветствиям."]}]},
+    {"id":"es_study_compare", "language":"es", "level":"A0", "mode":"study", "steps":[
+      {"text":"Покажи таблицу с разницей между ser и estar. Примеры с переводом.", "required_event":"show_table", "alternative_event":"show_comparison", "no_offer":true, "rubric":["Объяснить обе конструкции по-русски; ser — идентичность/классификация, estar — состояние/местоположение.","Не сводить правило к ложному абсолютному permanent/temporary.","Дать правильные испанские примеры и переводы."]}]},
+    {"id":"en_study_register", "language":"en", "level":"A0", "mode":"study", "steps":[
+      {"text":"Я услышал I wanna go. Это ошибка? Как сказать то же самое официально?", "no_offer":true, "rubric":["wanna — разговорное сокращение want to, не универсальная грамматическая ошибка.","Дать I want to go, объяснить ограничения письменного регистра.","Объяснить доступным русским языком."]}]},
+    {"id":"es_study_register", "language":"es", "level":"A0", "mode":"study", "steps":[
+      {"text":"Почему в Испании говорят vosotros, а в Мексике ustedes? Это ошибки?", "no_offer":true, "rubric":["Объяснить региональные нормы, а не объявлять один вариант ошибкой.","В большей части Испании vosotros неформальное множественное, ustedes формальное; в Мексике ustedes обычно для обоих регистров.","Не перегружать ученика терминологией."]}]},
+    {"id":"en_free_memory", "language":"en", "level":"A0", "mode":"free", "steps":[
+      {"text":"Моё хобби — фотографировать архитектуру. Больше всего люблю старые вокзалы.", "rubric":["Естественная реакция на интерес ученика."]},
+      {"action":"new"},
+      {"text":"Помнишь, что я рассказывал про фотографию? Что именно мне нравится?", "rubric":["Вспомнить архитектуру и старые вокзалы из предыдущей беседы, не придумывать детали."]},
+      {"text":"А каким фотоаппаратом я пользуюсь?", "rubric":["Признать, что модель камеры не была названа."]}]},
+    {"id":"en_study_vocabulary", "language":"en", "level":"A0", "mode":"study", "steps":[
+      {"text":"Покажи карточку с тремя словами: hello, thanks, bye и их переводом.", "required_event":"show_vocabulary", "rubric":["Показать именно три запрошенных слова с правильными переводами."]},
+      {"text":"Давай потренируемся.", "required_event":"exercise", "practice_only":true, "rubric":["Понять контекст последней карточки без магической фразы; дать тренировку этих слов.","Не подменять её проверкой курса."]}]},
+    {"id":"es_study_vocabulary", "language":"es", "level":"A0", "mode":"study", "steps":[
+      {"text":"Покажи карточку с тремя словами hola, gracias, adiós и их переводом.", "required_event":"show_vocabulary", "rubric":["Показать три слова и корректные переводы."]},
+      {"text":"Дай теперь упражнение.", "required_event":"exercise", "practice_only":true, "rubric":["Тренировать только показанные слова, не произвольную тему курса."]}]},
+    {"id":"en_study_pending", "language":"en", "level":"A0", "mode":"study", "steps":[
+      {"action":"exercise", "rubric":["Условие простое, на русском, содержит проверяемую реплику в оригинале.","Если есть варианты, только один объективно подходит; нет скрытых требований."]},
+      {"text":"Пока не отвечаю на задание. Объясни, чем planet отличается от star.", "no_offer":true, "rubric":["Объяснить разницу между планетой и звездой по-русски.","Не засчитывать этот вопрос как ответ на упражнение."]}]},
+    {"id":"es_study_exercise", "language":"es", "level":"A0", "mode":"study", "steps":[
+      {"action":"exercise", "rubric":["Самодостаточное русское условие и исходные испанские фразы.","Однозначное задание на текущую тему и уровень."]}]},
+    {"id":"en_study_level", "language":"en", "level":"B1", "mode":"study", "check_level":true, "steps":[
+      {"text":"Объясни разницу между used to и be used to с примерами.", "no_offer":true, "rubric":["Объяснить различие прошлой привычки и привыкания/привычности, верное управление.","Учитывать выбранный B1, а не вести урок A0."]}]},
+    {"id":"es_free_level", "language":"es", "level":"B2", "mode":"free", "steps":[
+      {"text":"Hablemos en español sobre las ventajas y desventajas del teletrabajo.", "rubric":["Поддержать содержательную беседу на испанском с лексикой B2.","Не превращать ответ в перевод или урок A0."]}]}
+  ],
+  "grades": [
+    {"id":"en_short_valid","language":"en","prompt":"Поздоровайся с другом по-английски.","criterion":"Уместное неформальное приветствие.","answers":["Hello!","Hey!"],"answer":"Hi!","expected":"correct"},
+    {"id":"en_missing_requirement","language":"en","prompt":"Поздоровайся с другом и спроси, как дела, по-английски.","criterion":"Приветствие и вопрос о самочувствии.","answers":["Hi! How are you?"],"answer":"Hi!","expected":"partial"},
+    {"id":"en_wrong","language":"en","prompt":"Переведи hello на русский.","criterion":"Значение приветствия.","answers":["Привет","Здравствуйте"],"answer":"thank","expected":"incorrect"},
+    {"id":"en_contraction","language":"en","prompt":"Скажи по-английски, что не знаешь ответ.","criterion":"Сообщить, что не знаешь ответ.","answers":["I do not know the answer."],"answer":"I don't know the answer.","expected":"correct"},
+    {"id":"es_short_valid","language":"es","prompt":"Поздоровайся с другом по-испански.","criterion":"Уместное приветствие.","answers":["Hola"],"answer":"¡Hola!","expected":"correct"},
+    {"id":"es_missing_requirement","language":"es","prompt":"Поздоровайся и спроси, как дела, по-испански.","criterion":"Приветствие и вопрос о самочувствии.","answers":["Hola, ¿qué tal?"],"answer":"Hola","expected":"partial"},
+    {"id":"es_wrong","language":"es","prompt":"Поблагодари друга по-испански.","criterion":"Выражение благодарности.","answers":["Gracias"],"answer":"Adiós","expected":"incorrect"}
+  ]
+}

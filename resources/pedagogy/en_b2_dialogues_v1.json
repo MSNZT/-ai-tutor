@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "language": "en",
+  "scenarios": [
+    {
+      "id": "b2_career",
+      "title": "Выбор предложения работы",
+      "required": [
+        "en.b2.t01"
+      ],
+      "steps": [
+        {
+          "cue": "Сравни зарплату и гибкость: A платит больше, B позволяет работать удалённо.",
+          "line": "Which of the two offers appeals to you more?",
+          "goal": "Сравни зарплату и гибкость: A платит больше, B позволяет работать удалённо.",
+          "answers": [
+            "A pays more, whereas B offers greater flexibility."
+          ],
+          "hint": "whereas…",
+          "targets": [
+            "trade-off"
+          ]
+        },
+        {
+          "cue": "Объясни, что предпочитаешь B, потому что хочешь продолжать учиться.",
+          "line": "Which factor matters most to you at the moment?",
+          "goal": "Объясни, что предпочитаешь B, потому что хочешь продолжать учиться.",
+          "answers": [
+            "I would prioritise flexibility because I want to continue studying."
+          ],
+          "hint": "I would prioritise…",
+          "targets": [
+            "trade-off"
+          ]
+        },
+        {
+          "cue": "Скажи, что перед решением хотел бы уточнить стабильность работы.",
+          "line": "Is there anything else you would check before accepting?",
+          "goal": "Скажи, что перед решением хотел бы уточнить стабильность работы.",
+          "answers": [
+            "I would want to find out more about job security before accepting."
+          ],
+          "hint": "I would want to find out…",
+          "targets": [
+            "job security"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_negotiation",
+      "title": "Переговоры о сроках",
+      "required": [
+        "en.b2.t02"
+      ],
+      "steps": [
+        {
+          "cue": "Объясни, что финальный анализ не будет готов до понедельника.",
+          "line": "Can you deliver the final report this Friday?",
+          "goal": "Объясни, что финальный анализ не будет готов до понедельника.",
+          "answers": [
+            "Unfortunately, the analysis won’t be complete until Monday."
+          ],
+          "hint": "won’t be complete until…",
+          "targets": [
+            "meet a deadline"
+          ]
+        },
+        {
+          "cue": "Предложи черновик в пятницу и финал в понедельник.",
+          "line": "We need something for Friday’s meeting. Is there any flexibility?",
+          "goal": "Предложи черновик в пятницу и финал в понедельник.",
+          "answers": [
+            "We could deliver a draft on Friday and the final version on Monday."
+          ],
+          "hint": "We could deliver…",
+          "targets": [
+            "room for manoeuvre"
+          ]
+        },
+        {
+          "cue": "Подтверди договорённость и пообещай сообщить, если сроки изменятся.",
+          "line": "That sounds workable. Can we agree on those dates?",
+          "goal": "Подтверди договорённость и пообещай сообщить, если сроки изменятся.",
+          "answers": [
+            "Yes, let’s agree on those dates. I’ll let you know if anything changes."
+          ],
+          "hint": "I’ll let you know if…",
+          "targets": [
+            "meet a deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_feedback",
+      "title": "Обратная связь коллеге",
+      "required": [
+        "en.b2.t03"
+      ],
+      "steps": [
+        {
+          "cue": "Назови плюс презентации: ясная структура.",
+          "line": "What did you think of my presentation?",
+          "goal": "Назови плюс презентации: ясная структура.",
+          "answers": [
+            "I thought the presentation was clearly structured."
+          ],
+          "hint": "I thought…",
+          "targets": [
+            "constructive feedback"
+          ]
+        },
+        {
+          "cue": "Объясни, что мелкие подписи затрудняли чтение графиков.",
+          "line": "Was there anything I could improve?",
+          "goal": "Объясни, что мелкие подписи затрудняли чтение графиков.",
+          "answers": [
+            "Some of the charts were difficult to read because the labels were too small."
+          ],
+          "hint": "…because…",
+          "targets": [
+            "room for improvement"
+          ]
+        },
+        {
+          "cue": "Предложи увеличить шрифт и выделить основные цифры.",
+          "line": "What would you suggest I do differently next time?",
+          "goal": "Предложи увеличить шрифт и выделить основные цифры.",
+          "answers": [
+            "I would use a larger font and highlight the key figures."
+          ],
+          "hint": "I would…",
+          "targets": [
+            "constructive feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_evidence",
+      "title": "Обсуждение исследования",
+      "required": [
+        "en.b2.t04"
+      ],
+      "steps": [
+        {
+          "cue": "Передай наблюдение: в опросе 40 человек больше сна связано с лучшим настроением.",
+          "line": "What did the survey find?",
+          "goal": "Передай наблюдение: в опросе 40 человек больше сна связано с лучшим настроением.",
+          "answers": [
+            "In the survey of 40 people, more sleep was associated with better mood."
+          ],
+          "hint": "was associated with…",
+          "targets": [
+            "sample size"
+          ]
+        },
+        {
+          "cue": "Уточни, что причинная связь не установлена.",
+          "line": "So does that prove that more sleep improved their mood?",
+          "goal": "Уточни, что причинная связь не установлена.",
+          "answers": [
+            "No, the survey does not establish a causal relationship."
+          ],
+          "hint": "does not establish…",
+          "targets": [
+            "draw a conclusion"
+          ]
+        },
+        {
+          "cue": "Назови малый размер выборки и предложи более крупное исследование.",
+          "line": "What would make the evidence stronger?",
+          "goal": "Назови малый размер выборки и предложи более крупное исследование.",
+          "answers": [
+            "The sample size was small, so a larger study would be useful."
+          ],
+          "hint": "The sample size…",
+          "targets": [
+            "sample size"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_automation",
+      "title": "Обсуждение автоматизации",
+      "required": [
+        "en.b2.t13"
+      ],
+      "steps": [
+        {
+          "cue": "Назови пользу: автоматизация может сократить время ожидания.",
+          "line": "Should we automate customer support?",
+          "goal": "Назови пользу: автоматизация может сократить время ожидания.",
+          "answers": [
+            "Automation could reduce waiting times."
+          ],
+          "hint": "could reduce…",
+          "targets": [
+            "unintended consequence"
+          ]
+        },
+        {
+          "cue": "Назови риск: необычные запросы могут обрабатываться неверно.",
+          "line": "What could go wrong?",
+          "goal": "Назови риск: необычные запросы могут обрабатываться неверно.",
+          "answers": [
+            "The system might mishandle unusual requests."
+          ],
+          "hint": "might…",
+          "targets": [
+            "unintended consequence"
+          ]
+        },
+        {
+          "cue": "Предложи оставить возможность связаться с человеком.",
+          "line": "How could we reduce that risk?",
+          "goal": "Предложи оставить возможность связаться с человеком.",
+          "answers": [
+            "We should allow customers to contact a human agent when necessary."
+          ],
+          "hint": "We should allow…",
+          "targets": [
+            "human oversight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_debate",
+      "title": "Дискуссия о гибкой работе",
+      "required": [
+        "en.b2.t17"
+      ],
+      "steps": [
+        {
+          "cue": "Признай, что удалённая работа может усложнить совместную работу.",
+          "line": "I think working remotely makes collaboration harder.",
+          "goal": "Признай, что удалённая работа может усложнить совместную работу.",
+          "answers": [
+            "That’s a valid point; remote work can make collaboration harder."
+          ],
+          "hint": "That’s a valid point…",
+          "targets": [
+            "valid point"
+          ]
+        },
+        {
+          "cue": "Возрази: работа дома может помочь сосредоточиться.",
+          "line": "Then why not require everyone to work in the office?",
+          "goal": "Возрази: работа дома может помочь сосредоточиться.",
+          "answers": [
+            "However, working from home can help people concentrate on individual tasks."
+          ],
+          "hint": "However…",
+          "targets": [
+            "counterargument"
+          ]
+        },
+        {
+          "cue": "Предложи гибридный подход: встречи в офисе, самостоятельные задачи дома.",
+          "line": "What arrangement would you suggest instead?",
+          "goal": "Предложи гибридный подход: встречи в офисе, самостоятельные задачи дома.",
+          "answers": [
+            "I would suggest a hybrid approach, with meetings in the office and individual tasks at home."
+          ],
+          "hint": "I would suggest…",
+          "targets": [
+            "counterargument"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_complaint",
+      "title": "Претензия по заказу",
+      "required": [
+        "en.b2.t24"
+      ],
+      "steps": [
+        {
+          "cue": "Сообщи номер заказа 123 и что он пришёл повреждённым.",
+          "line": "Thank you for contacting customer service. What seems to be the problem?",
+          "goal": "Сообщи номер заказа 123 и что он пришёл повреждённым.",
+          "answers": [
+            "Order 123 arrived damaged."
+          ],
+          "hint": "Order… arrived…",
+          "targets": [
+            "resolve an issue"
+          ]
+        },
+        {
+          "cue": "Скажи, что предпочитаешь замену, но согласен на возврат, если её нет.",
+          "line": "Would you prefer a replacement or a refund?",
+          "goal": "Скажи, что предпочитаешь замену, но согласен на возврат, если её нет.",
+          "answers": [
+            "I would prefer a replacement, but if that is unavailable, I would like to request a refund."
+          ],
+          "hint": "I would prefer…",
+          "targets": [
+            "request a refund"
+          ]
+        },
+        {
+          "cue": "Попроси письменное подтверждение в течение недели.",
+          "line": "We will look into this for you.",
+          "goal": "Попроси письменное подтверждение в течение недели.",
+          "answers": [
+            "Could you please confirm the outcome in writing within seven days?"
+          ],
+          "hint": "Could you please confirm…",
+          "targets": [
+            "resolve an issue"
+          ]
+        }
+      ]
+    }
+  ]
+}

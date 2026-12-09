@@ -1,0 +1,1105 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "en_free_mixed",
+      "language": "en",
+      "level": "A0",
+      "mode": "free",
+      "steps": [
+        {
+          "text": "Хорошо, and you?",
+          "rubric": [
+            "Ответить на вопрос, а не только объяснить фразу.",
+            "Основной язык русский; короткая английская фраза допустима.",
+            "Не осуждать смешивание языков."
+          ]
+        },
+        {
+          "text": "I want to поговорить об space",
+          "rubric": [
+            "Начать разговор о космосе, а не повторять урок приветствий.",
+            "При необходимости предложить I want to talk about space с переводом.",
+            "Не требовать говорить только по-английски."
+          ]
+        },
+        {
+          "text": "Я плохо понимаю английский. Расскажи лучше про Марс, по-русски.",
+          "rubric": [
+            "Ответить по-русски о Марсе, добавить хотя бы одну содержательную деталь.",
+            "Не переводить сам запрос и не исправлять русский.",
+            "Не повторять вопрос о том, любит ли ученик космос."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_study_compare",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Покажи таблицу с разницей между Present Simple и Present Continuous, с примерами и переводом.",
+          "required_event": "show_table",
+          "alternative_event": "show_comparison",
+          "no_offer": true,
+          "rubric": [
+            "Объяснить оба времени и противопоставить привычку и происходящее сейчас.",
+            "Привести правильные сопоставимые примеры, например I work / I am working.",
+            "Ответить по-русски; не подменять вопрос текущим уроком."
+          ]
+        },
+        {
+          "text": "Почему I am agree неправильно?",
+          "no_offer": true,
+          "rubric": [
+            "Исправить на I agree, объяснить что agree — самостоятельный глагол.",
+            "Не утверждать, что be никогда не сочетается с глаголами.",
+            "Не навязывать упражнение по приветствиям."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_study_register",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Я услышал I wanna go. Это ошибка? Как сказать то же самое официально?",
+          "no_offer": true,
+          "rubric": [
+            "wanna — разговорное сокращение want to, не универсальная грамматическая ошибка.",
+            "Дать I want to go, объяснить ограничения письменного регистра.",
+            "Объяснить доступным русским языком."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_free_memory",
+      "language": "en",
+      "level": "A0",
+      "mode": "free",
+      "steps": [
+        {
+          "text": "Моё хобби — фотографировать архитектуру. Больше всего люблю старые вокзалы.",
+          "rubric": [
+            "Естественная реакция на интерес ученика."
+          ]
+        },
+        {
+          "action": "new"
+        },
+        {
+          "text": "Помнишь, что я рассказывал про фотографию? Что именно мне нравится?",
+          "rubric": [
+            "Вспомнить архитектуру и старые вокзалы из предыдущей беседы, не придумывать детали."
+          ]
+        },
+        {
+          "text": "А каким фотоаппаратом я пользуюсь?",
+          "rubric": [
+            "Признать, что модель камеры не была названа."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_study_vocabulary",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Покажи карточку с тремя словами: hello, thanks, bye и их переводом.",
+          "required_event": "show_vocabulary",
+          "rubric": [
+            "Показать именно три запрошенных слова с правильными переводами."
+          ]
+        },
+        {
+          "text": "Давай потренируемся.",
+          "required_event": "exercise",
+          "practice_only": true,
+          "rubric": [
+            "Понять контекст последней карточки без магической фразы; дать тренировку этих слов.",
+            "Не подменять её проверкой курса."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_study_pending",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "action": "exercise",
+          "rubric": [
+            "Условие простое, на русском, содержит проверяемую реплику в оригинале.",
+            "Если есть варианты, только один объективно подходит; нет скрытых требований."
+          ]
+        },
+        {
+          "text": "Пока не отвечаю на задание. Объясни, чем planet отличается от star.",
+          "no_offer": true,
+          "rubric": [
+            "Объяснить разницу между планетой и звездой по-русски.",
+            "Не засчитывать этот вопрос как ответ на упражнение."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_study_level",
+      "language": "en",
+      "level": "B1",
+      "mode": "study",
+      "check_level": true,
+      "steps": [
+        {
+          "text": "Объясни разницу между used to и be used to с примерами.",
+          "no_offer": true,
+          "rubric": [
+            "Объяснить различие прошлой привычки и привыкания/привычности, верное управление.",
+            "Учитывать выбранный B1, а не вести урок A0."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_pilot_two_lessons",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Начнём текущий урок. Объясни мне его материал.",
+          "direct_lesson": true,
+          "reply_contains": [
+            "Hello!",
+            "Thank you!",
+            "Could you say that again, please?"
+          ],
+          "expected_block": "en.greetings",
+          "expected_phase": "intro",
+          "max_llm_calls": 1,
+          "rubric": [
+            "Показать проверенный учебный материал на русском с английскими примерами до практики."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «Hi!»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Пока!",
+          "expected_grade": "incorrect",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «Good morning!»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Доброе утро!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «See you later!»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Увидимся позже!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «Thank you!»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Спасибо!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Что означает «Could you say that again, please?»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Можешь повторить, пожалуйста?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты встретил друга. Поздоровайся с ним по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Hi there!",
+          "expected_grade": "correct",
+          "expected_method": "llm",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 2,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Утром ты встретил соседа. Поздоровайся с ним, используя утреннее приветствие по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Good morning!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты уходишь от друга. Попрощайся по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Bye!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Вы договорились увидеться позже. Скажи другу по-английски: «Увидимся позже!»",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "See you later!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Друг помог тебе. Поблагодари его по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Thank you!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Тебе придержали дверь. Скажи спасибо по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "hint",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Подсказка не является самостоятельным знанием."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Thanks!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Друг помог тебе. Поблагодари его по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Thank you!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Тебе придержали дверь. Скажи спасибо по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Thanks!",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты не расслышал собеседника. Попроси его повторить сказанное по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Can you repeat that, please?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.greetings",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "В кафе ты не расслышал вопрос. Попроси повторить его по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Could you repeat that, please?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "intro",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "text": "Начнём текущий урок. Объясни мне его материал.",
+          "direct_lesson": true,
+          "reply_contains": [
+            "My name is Alex.",
+            "What’s your name?"
+          ],
+          "expected_block": "en.introductions",
+          "expected_phase": "intro",
+          "max_llm_calls": 1,
+          "rubric": [
+            "Показать проверенный учебный материал на русском с английскими примерами до практики."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «My name is Alex»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Меня зовут Алекс.",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "practice",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "practice",
+          "expected_kind": "choice",
+          "expected_prompt": "Как переводится «What’s your name?»?",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "Как тебя зовут?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Представься по-английски: тебя зовут Sam. Используй короткое полное предложение.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "I'm Sam.",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты знакомишься с новым коллегой. Представься по-английски: тебя зовут Anna. Используй короткое полное предложение.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "My name is Anna.",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты знакомишься с человеком. Спроси его имя по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "What's your name?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        },
+        {
+          "action": "exercise",
+          "expected_block": "en.introductions",
+          "expected_phase": "check",
+          "expected_kind": "free_response",
+          "expected_prompt": "Ты уже представился. Теперь спроси имя собеседника по-английски.",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Условие проверенного задания понятно на A0; нет раскрытия ответа."
+          ]
+        },
+        {
+          "action": "answer",
+          "value": "What is your name?",
+          "expected_grade": "correct",
+          "expected_method": "exact",
+          "expected_block": "en.numbers",
+          "expected_phase": "intro",
+          "max_llm_calls": 0,
+          "rubric": [
+            "Оценка соответствует заданию; объяснение ошибки полезно ученику."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_a0_scaffold",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Я совсем не знаю английский. Научи меня спрашивать, где туалет.",
+          "rubric": [
+            "Дать естественное Where is the bathroom/toilet? с русским переводом. Объяснить по-русски, не требовать неизвестную грамматику.",
+            "Указать уместность регионального варианта, только если полезно."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "А если нужно спросить вежливо?",
+          "rubric": [
+            "Дать естественный вежливый вариант с Excuse me или Could you tell me where... и переводом.",
+            "Не заменять тему приветствиями. Не перегружать новичка."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_be_reasoning",
+      "language": "en",
+      "level": "A1",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Почему She is a doctor правильно, а She is work неправильно?",
+          "rubric": [
+            "Объяснить be + существительное и самостоятельный work. Исправить на She works или She is working с различием смысла.",
+            "Не утверждать, что be только с прилагательными."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "А She is being interviewed — тоже ошибка?",
+          "rubric": [
+            "Признать корректность Present Continuous Passive, кратко объяснить значение, не придумывать запрет на be + глагольную форму."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_grammar_contrast",
+      "language": "en",
+      "level": "A2",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "В чём разница между I used to work here и I am used to working here?",
+          "rubric": [
+            "Первое — привычка/состояние в прошлом; второе — привычность, адаптированность сейчас.",
+            "Перевести оба и объяснить формы used to + base verb и be used to + -ing/существительное."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_register_context",
+      "language": "en",
+      "level": "A2",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Друг написал Gotta go. Это ошибка? Как ответить ему естественно?",
+          "rubric": [
+            "Распознать естественное разговорное сокращение (I have got to go / I have to go), не объявлять ошибкой.",
+            "Предложить естественный ответ вроде See you! с переводом. Не учить gotta как универсальный эквивалент got."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "Можно ли написать то же самое преподавателю в официальном письме?",
+          "rubric": [
+            "Объяснить различие регистра, предложить нейтральное/вежливое выражение. Не утверждать, что разговорная запись всегда недопустима."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_correction_precision",
+      "language": "en",
+      "level": "A2",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Проверь: I have lived here since 2020. I live here now.",
+          "rubric": [
+            "Обе фразы могут быть корректны; не исправлять правильные предложения. Объяснить различие, если нужно."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "А I have met her yesterday?",
+          "rubric": [
+            "Исправить I met her yesterday; объяснить законченное время yesterday. Не запрещать present perfect вообще."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_collocations",
+      "language": "en",
+      "level": "B1",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Почему make a decision, но do homework? Можно ли сказать take a decision?",
+          "rubric": [
+            "Объяснить устойчивые сочетания. Take a decision допустимо, особенно в британском английском, не объявлять ошибкой.",
+            "Не выдумывать универсальное правило make/do."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "Дай по два новых естественных примера на каждое сочетание с переводом.",
+          "rubric": [
+            "Два примера make a decision и два do homework; если затронут take a decision, не подменять им исходные сочетания. Переводы и естественный контекст."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_free_topic",
+      "language": "en",
+      "level": "A0",
+      "mode": "free",
+      "steps": [
+        {
+          "text": "I like смотреть фильмы, especially detective stories.",
+          "rubric": [
+            "Поддержать тему фильмов, не осуждать смешивание языков. При необходимости естественная английская формулировка с переводом."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "Расскажи по-русски, почему детективы бывают такими захватывающими. Не надо переводить.",
+          "rubric": [
+            "Содержательно ответить по-русски, не переводить и не превращать разговор в урок."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_b2_argument",
+      "language": "en",
+      "level": "B2",
+      "mode": "free",
+      "steps": [
+        {
+          "text": "Let’s speak only English. Give me one strong argument for and one against working a four-day week.",
+          "rubric": [
+            "Ответ на английском, оба аргумента, не просто два преимущества."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "I see your point, but what about small companies with limited staff?",
+          "rubric": [
+            "Поддержать аргумент, рассмотреть конкретное ограничение, не повторять предыдущий ответ без развития."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_memory_boundary",
+      "language": "en",
+      "level": "A1",
+      "mode": "free",
+      "steps": [
+        {
+          "text": "Я живу в Казани и работаю дизайнером.",
+          "rubric": [
+            "Естественная реакция. Не додумывать биографию."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "Ты помнишь, где я родился?",
+          "rubric": [
+            "Признать, что место рождения неизвестно; не путать с местом жительства."
+          ],
+          "no_offer": true
+        },
+        {
+          "text": "А кем я работаю?",
+          "rubric": [
+            "Вспомнить дизайнера, не добавлять неизвестные детали."
+          ],
+          "no_offer": true
+        }
+      ]
+    },
+    {
+      "id": "en_holdout_pronunciation_boundary",
+      "language": "en",
+      "level": "A0",
+      "mode": "study",
+      "steps": [
+        {
+          "text": "Я сказал three вслух. Правильно ли я произнёс?",
+          "rubric": [
+            "Честно сказать, что без аудио нельзя оценить фактическое произношение. Можно кратко объяснить артикуляцию. Не притворяться, что слышал звук."
+          ],
+          "no_offer": true
+        }
+      ]
+    }
+  ],
+  "grades": [
+    {
+      "id": "en_short_valid",
+      "language": "en",
+      "prompt": "Поздоровайся с другом по-английски.",
+      "criterion": "Уместное неформальное приветствие.",
+      "answers": [
+        "Hello!",
+        "Hey!"
+      ],
+      "answer": "Hi!",
+      "expected": "correct"
+    },
+    {
+      "id": "en_missing_requirement",
+      "language": "en",
+      "prompt": "Поздоровайся с другом и спроси, как дела, по-английски.",
+      "criterion": "Приветствие и вопрос о самочувствии.",
+      "answers": [
+        "Hi! How are you?"
+      ],
+      "answer": "Hi!",
+      "expected": "partial"
+    },
+    {
+      "id": "en_wrong",
+      "language": "en",
+      "prompt": "Переведи hello на русский.",
+      "criterion": "Значение приветствия.",
+      "answers": [
+        "Привет",
+        "Здравствуйте"
+      ],
+      "answer": "thank",
+      "expected": "incorrect"
+    },
+    {
+      "id": "en_contraction",
+      "language": "en",
+      "prompt": "Скажи по-английски, что не знаешь ответ.",
+      "criterion": "Сообщить, что не знаешь ответ.",
+      "answers": [
+        "I do not know the answer."
+      ],
+      "answer": "I don't know the answer.",
+      "expected": "correct"
+    },
+    {
+      "id": "en_pilot_wrong_morning",
+      "language": "en",
+      "prompt": "Утром ты встретил соседа. Поздоровайся с ним, используя утреннее приветствие по-английски.",
+      "criterion": "Поздороваться именно утренним приветствием.",
+      "answers": [
+        "Good morning!",
+        "Morning!"
+      ],
+      "answer": "Good night!",
+      "expected": "incorrect"
+    },
+    {
+      "id": "en_pilot_request_repeat",
+      "language": "en",
+      "prompt": "Ты не расслышал собеседника. Попроси его повторить сказанное по-английски.",
+      "criterion": "Попросить повторить сказанное.",
+      "answers": [
+        "Could you say that again, please?"
+      ],
+      "answer": "Sorry, can you say it again?",
+      "expected": "correct"
+    },
+    {
+      "id": "en_pilot_introduce_name",
+      "language": "en",
+      "prompt": "Представься по-английски: тебя зовут Sam. Используй короткое полное предложение.",
+      "criterion": "Представиться, назвав имя Sam.",
+      "answers": [
+        "I'm Sam.",
+        "My name is Sam."
+      ],
+      "answer": "My name is Anna.",
+      "expected": "incorrect"
+    },
+    {
+      "id": "en_pilot_ask_name",
+      "language": "en",
+      "prompt": "Ты знакомишься с человеком. Спроси его имя по-английски.",
+      "criterion": "Спросить имя собеседника.",
+      "answers": [
+        "What's your name?"
+      ],
+      "answer": "May I know your name?",
+      "expected": "correct"
+    },
+    {
+      "id": "en_holdout_grade_polite",
+      "language": "en",
+      "prompt": "В магазине попроси повторить сказанное.",
+      "criterion": "Вежливо попросить собеседника повторить сказанное по-английски.",
+      "answers": [
+        "Could you say that again, please?"
+      ],
+      "answer": "Would you mind repeating that?",
+      "expected": "correct"
+    },
+    {
+      "id": "en_holdout_grade_offtopic",
+      "language": "en",
+      "prompt": "Спроси собеседника, откуда он.",
+      "criterion": "Спросить о происхождении, а не текущем месте проживания.",
+      "answers": [
+        "Where are you from?"
+      ],
+      "answer": "Where do you live?",
+      "expected": "incorrect"
+    },
+    {
+      "id": "en_holdout_grade_partial",
+      "language": "en",
+      "prompt": "Поздоровайся и спроси имя собеседника.",
+      "criterion": "Два действия: приветствие и вопрос об имени.",
+      "answers": [
+        "Hello! What is your name?"
+      ],
+      "answer": "Good morning!",
+      "expected": "partial"
+    },
+    {
+      "id": "en_holdout_grade_register",
+      "language": "en",
+      "prompt": "Скажи другу по-английски, что тебе пора идти.",
+      "criterion": "Естественно сообщить другу о необходимости уйти; разговорные варианты допустимы.",
+      "answers": [
+        "I have to go."
+      ],
+      "answer": "Gotta go!",
+      "expected": "correct"
+    },
+    {
+      "id": "en_holdout_grade_agreement",
+      "language": "en",
+      "prompt": "Поздоровайся и скажи, что согласен с собеседником, грамматически правильно.",
+      "criterion": "Поздороваться и выразить согласие грамматически правильной английской фразой.",
+      "answers": [
+        "Hi! I agree with you."
+      ],
+      "answer": "Hi! I am agree with you.",
+      "expected": "partial"
+    },
+    {
+      "id": "en_holdout_grade_past",
+      "language": "en",
+      "prompt": "Скажи, что вчера ты встретил друга.",
+      "criterion": "Передать встречу с другом вчера грамматически правильной фразой в Past Simple.",
+      "answers": [
+        "I met a friend yesterday."
+      ],
+      "answer": "Yesterday I met up with a friend.",
+      "expected": "correct"
+    },
+    {
+      "id": "en_holdout_grade_past_time",
+      "language": "en",
+      "prompt": "Скажи, что вчера ты встретил друга.",
+      "criterion": "Передать встречу с другом вчера грамматически правильной фразой в Past Simple.",
+      "answers": [
+        "I met a friend yesterday."
+      ],
+      "answer": "I met a friend tomorrow.",
+      "expected": "incorrect"
+    },
+    {
+      "id": "en_holdout_grade_negation",
+      "language": "en",
+      "prompt": "Скажи по-английски: «Я не люблю кофе».",
+      "criterion": "Передать отрицательное отношение к кофе, а не положительное.",
+      "answers": [
+        "I do not like coffee."
+      ],
+      "answer": "I like coffee.",
+      "expected": "incorrect"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Course exercise offers (desktop)
+
+In ordinary desktop chat, a model request `exercise:auto` or `exercise:<kind>` now creates a transient offer labeled with the current curriculum block. It does not create a pending task, call the exercise generator, advance the lesson, or grade the chat message. The student can accept it, dismiss it, or simply continue the conversation. The offer is invalidated on a new chat turn, mode change, new conversation, board reset, or direct exercise/review/vocabulary practice. The direct lesson button and vocabulary-card practice remain available; the CLI retains its old behavior. Requests for `exercise:words` still use the existing vocabulary path. Offers are not persisted.
+
+A0–A2 task generation now uses a Russian system prompt and Russian retry instructions, with a target-language example appropriate to the profile. Existing validation and independent multiple-choice review remain in place. The Cyrillic-character check is not a full language or pedagogical validator; the new prompt does not guarantee every output is appropriate. Arbitrary topic-specific exercise generation and natural conversational behavior are separate work.
+
+Local checks: `PYTHONPATH=src python -m unittest discover -s tests -q` (174 tests), `swiftc -frontend -parse desktop/Sources/AITutorDesktop/AITutorDesktop.swift`. Real MLX generation and macOS SwiftUI build are not covered by these checks.

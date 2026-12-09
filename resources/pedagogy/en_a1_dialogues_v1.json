@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "a1_ticket",
+      "title": "Покупка билета",
+      "required": [
+        "en.a1.t04"
+      ],
+      "steps": [
+        {
+          "cue": "Ты на вокзале. Купи билет в одну сторону до Oxford.",
+          "line": "Hello! Where would you like to go? — Куда вы хотите поехать?",
+          "goal": "Попросить билет в одну сторону до Oxford.",
+          "answers": [
+            "A single ticket to Oxford, please.",
+            "A one-way ticket to Oxford, please."
+          ],
+          "hint": "Скажи a single ticket и направление с to.",
+          "targets": [
+            "single ticket"
+          ]
+        },
+        {
+          "cue": "Уточни, идёт ли этот поезд до Oxford.",
+          "line": "Here’s your ticket. — Вот ваш билет.",
+          "goal": "Спросить о направлении поезда.",
+          "answers": [
+            "Does this train go to Oxford?"
+          ],
+          "hint": "Начни с Does this train…",
+          "targets": [
+            "train"
+          ]
+        },
+        {
+          "cue": "Узнай, с какой платформы отправление.",
+          "line": "Yes, it does. — Да.",
+          "goal": "Спросить номер платформы.",
+          "answers": [
+            "Which platform?",
+            "What platform does it leave from?"
+          ],
+          "hint": "Вспомни слово platform.",
+          "targets": [
+            "platform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_clothes",
+      "title": "В магазине одежды",
+      "required": [
+        "en.a1.t02"
+      ],
+      "steps": [
+        {
+          "cue": "Попроси вещь меньшего размера.",
+          "line": "Can I help you? — Могу помочь?",
+          "goal": "Попросить меньший размер.",
+          "answers": [
+            "Do you have this in a smaller size?",
+            "Can I have this in a smaller size?"
+          ],
+          "hint": "Используй smaller size.",
+          "targets": [
+            "smaller",
+            "size"
+          ]
+        },
+        {
+          "cue": "Попроси примерить вещь.",
+          "line": "Of course. Here you go. — Конечно, вот.",
+          "goal": "Попросить примерить.",
+          "answers": [
+            "Can I try it on?",
+            "Could I try it on?"
+          ],
+          "hint": "Вспомни try on.",
+          "targets": [
+            "try on"
+          ]
+        },
+        {
+          "cue": "Скажи, что эта рубашка дешевле той.",
+          "line": "Which shirt do you prefer? — Какую рубашку предпочитаешь?",
+          "goal": "Сравнить цену двух рубашек.",
+          "answers": [
+            "This shirt is cheaper than that one.",
+            "This one is cheaper than that one."
+          ],
+          "hint": "Сравнение: cheaper than.",
+          "targets": [
+            "shirt",
+            "cheaper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_meeting",
+      "title": "Договориться о встрече",
+      "required": [
+        "en.a1.t06"
+      ],
+      "steps": [
+        {
+          "cue": "Пригласи собеседника встретиться в пятницу.",
+          "line": "Hi! How’s your week going? — Как проходит неделя?",
+          "goal": "Предложить встречу в пятницу.",
+          "answers": [
+            "Would you like to meet on Friday?",
+            "Shall we meet on Friday?"
+          ],
+          "hint": "Начни Would you like to meet…",
+          "targets": [
+            "meet",
+            "on Friday"
+          ]
+        },
+        {
+          "cue": "Спроси, свободен ли собеседник в шесть.",
+          "line": "Friday sounds good. — Пятница подходит.",
+          "goal": "Спросить о доступности в шесть.",
+          "answers": [
+            "Are you free at six?",
+            "Are you free at 6?"
+          ],
+          "hint": "Are you free…?",
+          "targets": [
+            "free"
+          ]
+        },
+        {
+          "cue": "Он больше не может встретиться. Предложи встретиться в другой раз.",
+          "line": "Sorry, something came up. — Извини, возникли дела.",
+          "goal": "Предложить другой раз без давления.",
+          "answers": [
+            "Maybe another time.",
+            "Let’s meet another time."
+          ],
+          "hint": "Вспомни maybe another time.",
+          "targets": [
+            "maybe another time"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_cafe",
+      "title": "Заказ в кафе",
+      "required": [
+        "en.food_shopping"
+      ],
+      "steps": [
+        {
+          "cue": "Закажи воду.",
+          "line": "Hello! What would you like? — Что желаете?",
+          "goal": "Вежливо попросить воды.",
+          "answers": [
+            "I’d like some water, please.",
+            "I would like some water, please.",
+            "Some water, please."
+          ],
+          "hint": "I’d like…",
+          "targets": [
+            "water"
+          ]
+        },
+        {
+          "cue": "Попроси меню.",
+          "line": "Here you are. Anything else? — Вот, что-нибудь ещё?",
+          "goal": "Попросить меню.",
+          "answers": [
+            "Can I have the menu, please?",
+            "Could I have the menu, please?",
+            "The menu, please."
+          ],
+          "hint": "Вспомни menu.",
+          "targets": [
+            "menu"
+          ]
+        },
+        {
+          "cue": "Ты закончил есть. Попроси счёт.",
+          "line": "Was everything all right? — Всё было хорошо?",
+          "goal": "Попросить счёт.",
+          "answers": [
+            "Could I have the bill, please?",
+            "Can I have the bill, please?",
+            "Could I have the check, please?"
+          ],
+          "hint": "Bill — счёт.",
+          "targets": [
+            "bill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_directions",
+      "title": "Спросить дорогу",
+      "required": [
+        "en.directions"
+      ],
+      "steps": [
+        {
+          "cue": "Спроси, где вокзал.",
+          "line": "Hi! You look lost. — Похоже, ты заблудился.",
+          "goal": "Спросить дорогу к вокзалу.",
+          "answers": [
+            "Where’s the station?",
+            "Excuse me, where is the station?"
+          ],
+          "hint": "Where is…?",
+          "targets": [
+            "station"
+          ]
+        },
+        {
+          "cue": "Теперь ты объясняешь дорогу: идти прямо.",
+          "line": "How do I get to the bus stop? — Как пройти к остановке?",
+          "goal": "Дать указание идти прямо.",
+          "answers": [
+            "Go straight.",
+            "Go straight ahead."
+          ],
+          "hint": "Go straight.",
+          "targets": [
+            "go straight"
+          ]
+        },
+        {
+          "cue": "Уточни, есть ли остановка поблизости.",
+          "line": "Thanks! — Спасибо!",
+          "goal": "Спросить о наличии остановки.",
+          "answers": [
+            "Is there a bus stop near here?",
+            "Is there a bus stop nearby?"
+          ],
+          "hint": "Is there…?",
+          "targets": [
+            "bus stop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_daily_routine",
+      "title": "Разговор о распорядке",
+      "required": [
+        "en.routines"
+      ],
+      "steps": [
+        {
+          "cue": "Скажи, что обычно встаёшь в семь.",
+          "line": "What time do you get up? — Во сколько встаёшь?",
+          "goal": "Сообщить привычное время подъёма.",
+          "answers": [
+            "I usually get up at seven.",
+            "I get up at seven."
+          ],
+          "hint": "Get up — вставать.",
+          "targets": [
+            "get up"
+          ]
+        },
+        {
+          "cue": "Скажи, что завтракаешь в восемь.",
+          "line": "And when do you have breakfast? — А когда завтракаешь?",
+          "goal": "Сообщить время завтрака.",
+          "answers": [
+            "I have breakfast at eight.",
+            "At eight."
+          ],
+          "hint": "Have breakfast — завтракать.",
+          "targets": [
+            "have breakfast"
+          ]
+        },
+        {
+          "cue": "Спроси, работает ли собеседник из дома.",
+          "line": "I start work at nine. — Я начинаю работу в девять.",
+          "goal": "Спросить о работе из дома.",
+          "answers": [
+            "Do you work from home?"
+          ],
+          "hint": "Do you…?",
+          "targets": [
+            "work from home"
+          ]
+        }
+      ]
+    }
+  ]
+}

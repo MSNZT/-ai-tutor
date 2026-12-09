@@ -1,0 +1,1240 @@
+{
+  "version": 1,
+  "blocks": {
+    "en.greetings": {
+      "entries": [
+        {
+          "text": "Hello",
+          "translation": "Привет (нейтральное приветствие)",
+          "variants": []
+        },
+        {
+          "text": "Hi",
+          "translation": "Привет",
+          "variants": []
+        },
+        {
+          "text": "Good morning",
+          "translation": "Доброе утро",
+          "variants": []
+        },
+        {
+          "text": "Bye",
+          "translation": "Пока",
+          "variants": []
+        },
+        {
+          "text": "Goodbye",
+          "translation": "До свидания",
+          "variants": []
+        },
+        {
+          "text": "See you later",
+          "translation": "Увидимся позже",
+          "variants": []
+        },
+        {
+          "text": "Thanks",
+          "translation": "Спасибо",
+          "variants": []
+        },
+        {
+          "text": "Thank you",
+          "translation": "Спасибо",
+          "variants": []
+        },
+        {
+          "text": "Could you say that again, please?",
+          "translation": "Не мог бы ты повторить, пожалуйста?",
+          "variants": []
+        },
+        {
+          "text": "Can you repeat that, please?",
+          "translation": "Можешь повторить, пожалуйста?",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "greet.p1": {
+          "skill": "recognition",
+          "entries": [
+            "Hi"
+          ],
+          "negative": true
+        },
+        "greet.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Good morning"
+          ],
+          "negative": true
+        },
+        "farewell.p1": {
+          "skill": "recognition",
+          "entries": [
+            "See you later"
+          ],
+          "negative": true
+        },
+        "farewell.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Goodbye"
+          ],
+          "negative": true
+        },
+        "thanks.p1": {
+          "skill": "recognition",
+          "entries": [
+            "Thank you"
+          ],
+          "negative": true
+        },
+        "thanks.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Thanks"
+          ],
+          "negative": true
+        },
+        "repeat.p1": {
+          "skill": "recognition",
+          "entries": [
+            "Could you say that again, please?"
+          ],
+          "negative": true
+        },
+        "repeat.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Can you repeat that, please?"
+          ],
+          "negative": true
+        },
+        "greet.c1": {
+          "skill": "production",
+          "entries": [
+            "Hi",
+            "Hello"
+          ],
+          "negative": false
+        },
+        "greet.c2": {
+          "skill": "production",
+          "entries": [
+            "Good morning"
+          ],
+          "negative": false
+        },
+        "farewell.c1": {
+          "skill": "production",
+          "entries": [
+            "Bye",
+            "Goodbye",
+            "See you later"
+          ],
+          "negative": false
+        },
+        "farewell.c2": {
+          "skill": "production",
+          "entries": [
+            "See you later"
+          ],
+          "negative": false
+        },
+        "thanks.c1": {
+          "skill": "production",
+          "entries": [
+            "Thanks",
+            "Thank you"
+          ],
+          "negative": false
+        },
+        "thanks.c2": {
+          "skill": "production",
+          "entries": [
+            "Thanks",
+            "Thank you"
+          ],
+          "negative": false
+        },
+        "repeat.c1": {
+          "skill": "production",
+          "entries": [
+            "Could you say that again, please?",
+            "Can you repeat that, please?"
+          ],
+          "negative": false
+        },
+        "repeat.c2": {
+          "skill": "production",
+          "entries": [
+            "Could you say that again, please?",
+            "Can you repeat that, please?"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.introductions": {
+      "entries": [
+        {
+          "text": "What's your name?",
+          "translation": "Как тебя зовут?",
+          "variants": [
+            "What is your name?"
+          ]
+        },
+        {
+          "text": "May I ask your name?",
+          "translation": "Могу я узнать твоё имя?",
+          "variants": []
+        },
+        {
+          "text": "My name is",
+          "translation": "Меня зовут (перед именем)",
+          "variants": []
+        },
+        {
+          "text": "I'm",
+          "translation": "Я (сокращение I am)",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "ask_name.p1": {
+          "skill": "recognition",
+          "entries": [
+            "What's your name?"
+          ],
+          "negative": true
+        },
+        "ask_name.p2": {
+          "skill": "recognition",
+          "entries": [
+            "What's your name?"
+          ],
+          "negative": true
+        },
+        "ask_name.c1": {
+          "skill": "production",
+          "entries": [
+            "What's your name?",
+            "May I ask your name?"
+          ],
+          "negative": false
+        },
+        "ask_name.c2": {
+          "skill": "production",
+          "entries": [
+            "What's your name?",
+            "May I ask your name?"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.numbers": {
+      "entries": [
+        {
+          "text": "zero",
+          "translation": "0",
+          "variants": []
+        },
+        {
+          "text": "one",
+          "translation": "1",
+          "variants": []
+        },
+        {
+          "text": "two",
+          "translation": "2",
+          "variants": []
+        },
+        {
+          "text": "three",
+          "translation": "3",
+          "variants": []
+        },
+        {
+          "text": "four",
+          "translation": "4",
+          "variants": []
+        },
+        {
+          "text": "five",
+          "translation": "5",
+          "variants": []
+        },
+        {
+          "text": "six",
+          "translation": "6",
+          "variants": []
+        },
+        {
+          "text": "seven",
+          "translation": "7",
+          "variants": []
+        },
+        {
+          "text": "eight",
+          "translation": "8",
+          "variants": []
+        },
+        {
+          "text": "nine",
+          "translation": "9",
+          "variants": []
+        },
+        {
+          "text": "ten",
+          "translation": "10",
+          "variants": []
+        },
+        {
+          "text": "eleven",
+          "translation": "11",
+          "variants": []
+        },
+        {
+          "text": "twelve",
+          "translation": "12",
+          "variants": []
+        },
+        {
+          "text": "thirteen",
+          "translation": "13",
+          "variants": []
+        },
+        {
+          "text": "fourteen",
+          "translation": "14",
+          "variants": []
+        },
+        {
+          "text": "fifteen",
+          "translation": "15",
+          "variants": []
+        },
+        {
+          "text": "sixteen",
+          "translation": "16",
+          "variants": []
+        },
+        {
+          "text": "seventeen",
+          "translation": "17",
+          "variants": []
+        },
+        {
+          "text": "eighteen",
+          "translation": "18",
+          "variants": []
+        },
+        {
+          "text": "nineteen",
+          "translation": "19",
+          "variants": []
+        },
+        {
+          "text": "twenty",
+          "translation": "20",
+          "variants": []
+        },
+        {
+          "text": "thirty",
+          "translation": "30",
+          "variants": []
+        },
+        {
+          "text": "forty",
+          "translation": "40",
+          "variants": []
+        },
+        {
+          "text": "fifty",
+          "translation": "50",
+          "variants": []
+        },
+        {
+          "text": "sixty",
+          "translation": "60",
+          "variants": []
+        },
+        {
+          "text": "seventy",
+          "translation": "70",
+          "variants": []
+        },
+        {
+          "text": "eighty",
+          "translation": "80",
+          "variants": []
+        },
+        {
+          "text": "ninety",
+          "translation": "90",
+          "variants": []
+        },
+        {
+          "text": "one hundred",
+          "translation": "100",
+          "variants": []
+        },
+        {
+          "text": "twenty-one",
+          "translation": "21",
+          "variants": []
+        },
+        {
+          "text": "forty-six",
+          "translation": "46",
+          "variants": []
+        },
+        {
+          "text": "twenty-seven",
+          "translation": "27",
+          "variants": [
+            "twenty seven"
+          ]
+        },
+        {
+          "text": "How old are you?",
+          "translation": "Сколько тебе лет?",
+          "variants": []
+        },
+        {
+          "text": "What's your phone number?",
+          "translation": "Какой у тебя номер телефона?",
+          "variants": []
+        },
+        {
+          "text": "phone number",
+          "translation": "номер телефона",
+          "variants": []
+        },
+        {
+          "text": "years old",
+          "translation": "лет (в выражении возраста)",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "small_numbers.p1": {
+          "skill": "recognition",
+          "entries": [
+            "seven"
+          ],
+          "negative": true
+        },
+        "small_numbers.p2": {
+          "skill": "recognition",
+          "entries": [
+            "twelve"
+          ],
+          "negative": true
+        },
+        "large_numbers.p1": {
+          "skill": "recognition",
+          "entries": [
+            "thirteen"
+          ],
+          "negative": true
+        },
+        "large_numbers.p2": {
+          "skill": "recognition",
+          "entries": [
+            "forty-six"
+          ],
+          "negative": true
+        },
+        "age.p1": {
+          "skill": "recognition",
+          "entries": [
+            "How old are you?"
+          ],
+          "negative": true
+        },
+        "small_numbers.c1": {
+          "skill": "production",
+          "entries": [
+            "eight"
+          ],
+          "negative": true
+        },
+        "small_numbers.c2": {
+          "skill": "production",
+          "entries": [
+            "eleven"
+          ],
+          "negative": true
+        },
+        "large_numbers.c1": {
+          "skill": "production",
+          "entries": [
+            "twenty-seven"
+          ],
+          "negative": true
+        },
+        "large_numbers.c2": {
+          "skill": "production",
+          "entries": [
+            "ninety"
+          ],
+          "negative": true
+        },
+        "age.c2": {
+          "skill": "production",
+          "entries": [
+            "How old are you?"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.identity": {
+      "entries": [
+        {
+          "text": "Where are you from?",
+          "translation": "Откуда ты?",
+          "variants": []
+        },
+        {
+          "text": "student",
+          "translation": "студент",
+          "variants": []
+        },
+        {
+          "text": "teacher",
+          "translation": "учитель",
+          "variants": []
+        },
+        {
+          "text": "engineer",
+          "translation": "инженер",
+          "variants": []
+        },
+        {
+          "text": "I'm a student",
+          "translation": "Я студент",
+          "variants": []
+        },
+        {
+          "text": "I'm a teacher",
+          "translation": "Я учитель",
+          "variants": [
+            "I am a teacher"
+          ]
+        },
+        {
+          "text": "I'm an engineer",
+          "translation": "Я инженер",
+          "variants": [
+            "I am an engineer"
+          ]
+        },
+        {
+          "text": "I'm from",
+          "translation": "Я из (перед названием места)",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "origin.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Where are you from?"
+          ],
+          "negative": true
+        },
+        "occupation.p1": {
+          "skill": "recognition",
+          "entries": [
+            "I'm a student"
+          ],
+          "negative": true
+        },
+        "origin.c2": {
+          "skill": "production",
+          "entries": [
+            "Where are you from?"
+          ],
+          "negative": false
+        },
+        "occupation.c1": {
+          "skill": "production",
+          "entries": [
+            "I'm a teacher"
+          ],
+          "negative": false
+        },
+        "occupation.c2": {
+          "skill": "production",
+          "entries": [
+            "I'm an engineer"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.a0.g01": {
+      "entries": [
+        {
+          "text": "I",
+          "translation": "я",
+          "variants": []
+        },
+        {
+          "text": "you",
+          "translation": "ты / вы",
+          "variants": []
+        },
+        {
+          "text": "he",
+          "translation": "он",
+          "variants": []
+        },
+        {
+          "text": "she",
+          "translation": "она",
+          "variants": []
+        },
+        {
+          "text": "it",
+          "translation": "оно (предмет или явление)",
+          "variants": []
+        },
+        {
+          "text": "we",
+          "translation": "мы",
+          "variants": []
+        },
+        {
+          "text": "they",
+          "translation": "они",
+          "variants": []
+        },
+        {
+          "text": "here",
+          "translation": "здесь",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "subjects_singular.p1": {
+          "skill": "recognition",
+          "entries": [
+            "she"
+          ],
+          "negative": true
+        },
+        "subjects_singular.p2": {
+          "skill": "recognition",
+          "entries": [
+            "it"
+          ],
+          "negative": true
+        },
+        "subjects_plural.p1": {
+          "skill": "recognition",
+          "entries": [
+            "they"
+          ],
+          "negative": true
+        },
+        "subjects_plural.p2": {
+          "skill": "recognition",
+          "entries": [
+            "we"
+          ],
+          "negative": true
+        }
+      }
+    },
+    "en.a0.g02": {
+      "entries": [
+        {
+          "text": "ready",
+          "translation": "готовый",
+          "variants": []
+        },
+        {
+          "text": "tired",
+          "translation": "уставший",
+          "variants": []
+        },
+        {
+          "text": "I'm ready",
+          "translation": "Я готов",
+          "variants": []
+        },
+        {
+          "text": "We're here",
+          "translation": "Мы здесь",
+          "variants": [
+            "We are here"
+          ]
+        },
+        {
+          "text": "She's ready",
+          "translation": "Она готова",
+          "variants": [
+            "She is ready"
+          ]
+        }
+      ],
+      "tasks": {
+        "be_forms.c1": {
+          "skill": "production",
+          "entries": [
+            "She's ready"
+          ],
+          "negative": false
+        },
+        "be_forms.c2": {
+          "skill": "production",
+          "entries": [
+            "We're here"
+          ],
+          "negative": false
+        },
+        "be_short.c1": {
+          "skill": "production",
+          "entries": [
+            "I'm ready"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.a0.g03": {
+      "entries": [
+        {
+          "text": "I'm not ready",
+          "translation": "Я не готов",
+          "variants": [
+            "I am not ready"
+          ]
+        },
+        {
+          "text": "I'm not tired",
+          "translation": "Я не устал",
+          "variants": []
+        },
+        {
+          "text": "They're not here",
+          "translation": "Они не здесь",
+          "variants": [
+            "They are not here",
+            "They aren't here"
+          ]
+        },
+        {
+          "text": "cold",
+          "translation": "холодный",
+          "variants": []
+        },
+        {
+          "text": "late",
+          "translation": "опоздавший",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "be_not.c1": {
+          "skill": "production",
+          "entries": [
+            "I'm not ready"
+          ],
+          "negative": false
+        },
+        "be_not.c2": {
+          "skill": "production",
+          "entries": [
+            "They're not here"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.a0.g04": {
+      "entries": [
+        {
+          "text": "Are you ready?",
+          "translation": "Ты готов?",
+          "variants": []
+        },
+        {
+          "text": "Is she here?",
+          "translation": "Она здесь?",
+          "variants": []
+        },
+        {
+          "text": "Yes, I am",
+          "translation": "Да (ответ на вопрос с are you)",
+          "variants": [
+            "Yes I am"
+          ]
+        },
+        {
+          "text": "No, he isn't",
+          "translation": "Нет (ответ на вопрос с is he)",
+          "variants": [
+            "No, he is not",
+            "No he isn't",
+            "No he is not",
+            "No, he's not"
+          ]
+        }
+      ],
+      "tasks": {
+        "be_questions.p1": {
+          "skill": "recognition",
+          "entries": [
+            "Are you ready?"
+          ],
+          "negative": true
+        },
+        "be_questions.p2": {
+          "skill": "recognition",
+          "entries": [
+            "Is she here?"
+          ],
+          "negative": true
+        },
+        "short_answers.c1": {
+          "skill": "production",
+          "entries": [
+            "Yes, I am"
+          ],
+          "negative": false
+        },
+        "short_answers.c2": {
+          "skill": "production",
+          "entries": [
+            "No, he isn't"
+          ],
+          "negative": false
+        }
+      }
+    },
+    "en.a0.t03": {
+      "entries": [
+        {
+          "text": "red",
+          "translation": "красный",
+          "variants": []
+        },
+        {
+          "text": "blue",
+          "translation": "синий",
+          "variants": []
+        },
+        {
+          "text": "green",
+          "translation": "зелёный",
+          "variants": []
+        },
+        {
+          "text": "black",
+          "translation": "чёрный",
+          "variants": []
+        },
+        {
+          "text": "white",
+          "translation": "белый",
+          "variants": []
+        },
+        {
+          "text": "yellow",
+          "translation": "жёлтый",
+          "variants": []
+        },
+        {
+          "text": "pen",
+          "translation": "ручка",
+          "variants": []
+        },
+        {
+          "text": "book",
+          "translation": "книга",
+          "variants": []
+        },
+        {
+          "text": "bag",
+          "translation": "сумка",
+          "variants": []
+        },
+        {
+          "text": "cup",
+          "translation": "чашка",
+          "variants": []
+        },
+        {
+          "text": "key",
+          "translation": "ключ",
+          "variants": []
+        },
+        {
+          "text": "a black bag",
+          "translation": "чёрная сумка",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "colours.p1": {
+          "skill": "recognition",
+          "entries": [
+            "green"
+          ],
+          "negative": true
+        },
+        "colours.p2": {
+          "skill": "recognition",
+          "entries": [
+            "yellow"
+          ],
+          "negative": true
+        },
+        "colours.c1": {
+          "skill": "production",
+          "entries": [
+            "blue"
+          ],
+          "negative": true
+        },
+        "colours.c2": {
+          "skill": "production",
+          "entries": [
+            "a black bag"
+          ],
+          "negative": true
+        }
+      }
+    },
+    "en.a0.g05": {
+      "entries": [
+        {
+          "text": "apple",
+          "translation": "яблоко",
+          "variants": []
+        },
+        {
+          "text": "egg",
+          "translation": "яйцо",
+          "variants": []
+        },
+        {
+          "text": "hour",
+          "translation": "час",
+          "variants": []
+        },
+        {
+          "text": "university",
+          "translation": "университет",
+          "variants": []
+        }
+      ],
+      "tasks": {}
+    },
+    "en.a0.g06": {
+      "entries": [
+        {
+          "text": "box",
+          "translation": "коробка",
+          "variants": []
+        },
+        {
+          "text": "bus",
+          "translation": "автобус",
+          "variants": []
+        },
+        {
+          "text": "city",
+          "translation": "город",
+          "variants": []
+        },
+        {
+          "text": "boy",
+          "translation": "мальчик",
+          "variants": []
+        },
+        {
+          "text": "child",
+          "translation": "ребёнок",
+          "variants": []
+        },
+        {
+          "text": "person",
+          "translation": "человек",
+          "variants": []
+        },
+        {
+          "text": "man",
+          "translation": "мужчина",
+          "variants": []
+        },
+        {
+          "text": "woman",
+          "translation": "женщина",
+          "variants": []
+        },
+        {
+          "text": "children",
+          "translation": "дети",
+          "variants": []
+        },
+        {
+          "text": "people",
+          "translation": "люди",
+          "variants": []
+        },
+        {
+          "text": "women",
+          "translation": "женщины",
+          "variants": []
+        },
+        {
+          "text": "boxes",
+          "translation": "коробки",
+          "variants": []
+        },
+        {
+          "text": "cities",
+          "translation": "города",
+          "variants": []
+        }
+      ],
+      "tasks": {}
+    },
+    "en.a0.t05": {
+      "entries": [
+        {
+          "text": "first name",
+          "translation": "имя",
+          "variants": []
+        },
+        {
+          "text": "last name",
+          "translation": "фамилия",
+          "variants": []
+        },
+        {
+          "text": "surname",
+          "translation": "фамилия",
+          "variants": []
+        },
+        {
+          "text": "country",
+          "translation": "страна",
+          "variants": []
+        },
+        {
+          "text": "age",
+          "translation": "возраст",
+          "variants": []
+        },
+        {
+          "text": "name",
+          "translation": "имя",
+          "variants": []
+        },
+        {
+          "text": "phone number",
+          "translation": "номер телефона",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "form_labels.p1": {
+          "skill": "recognition",
+          "entries": [
+            "last name"
+          ],
+          "negative": true
+        },
+        "form_labels.p2": {
+          "skill": "recognition",
+          "entries": [
+            "country"
+          ],
+          "negative": true
+        },
+        "form_write.p2": {
+          "skill": "recognition",
+          "entries": [
+            "phone number"
+          ],
+          "negative": true
+        }
+      }
+    },
+    "en.a0.g07": {
+      "entries": [
+        {
+          "text": "this",
+          "translation": "этот (рядом)",
+          "variants": []
+        },
+        {
+          "text": "that",
+          "translation": "тот (вдали)",
+          "variants": []
+        },
+        {
+          "text": "What's this?",
+          "translation": "Что это (рядом)?",
+          "variants": [
+            "What is this?"
+          ]
+        },
+        {
+          "text": "What's that?",
+          "translation": "Что это там?",
+          "variants": [
+            "What is that?"
+          ]
+        }
+      ],
+      "tasks": {
+        "demonstrative_questions.p1": {
+          "skill": "recognition",
+          "entries": [
+            "What's this?"
+          ],
+          "negative": true
+        },
+        "demonstrative_questions.p2": {
+          "skill": "recognition",
+          "entries": [
+            "What's that?"
+          ],
+          "negative": true
+        },
+        "demonstrative_questions.c1": {
+          "skill": "production",
+          "entries": [
+            "What's this?"
+          ],
+          "negative": true
+        },
+        "demonstrative_questions.c2": {
+          "skill": "production",
+          "entries": [
+            "What's that?"
+          ],
+          "negative": true
+        }
+      }
+    },
+    "en.a0.g08": {
+      "entries": [
+        {
+          "text": "my",
+          "translation": "мой / моя / моё",
+          "variants": []
+        },
+        {
+          "text": "your",
+          "translation": "твой / ваш",
+          "variants": []
+        },
+        {
+          "text": "his",
+          "translation": "его",
+          "variants": []
+        },
+        {
+          "text": "her",
+          "translation": "её",
+          "variants": []
+        },
+        {
+          "text": "my bag",
+          "translation": "моя сумка",
+          "variants": []
+        },
+        {
+          "text": "your book",
+          "translation": "твоя книга",
+          "variants": []
+        },
+        {
+          "text": "his bag",
+          "translation": "его сумка",
+          "variants": []
+        },
+        {
+          "text": "her bag",
+          "translation": "её сумка",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "my_your.p1": {
+          "skill": "recognition",
+          "entries": [
+            "my bag"
+          ],
+          "negative": true
+        },
+        "my_your.p2": {
+          "skill": "recognition",
+          "entries": [
+            "your book"
+          ],
+          "negative": true
+        },
+        "his_her.p1": {
+          "skill": "recognition",
+          "entries": [
+            "his bag"
+          ],
+          "negative": true
+        },
+        "his_her.c2": {
+          "skill": "production",
+          "entries": [
+            "her bag"
+          ],
+          "negative": true
+        }
+      }
+    },
+    "en.a0.t06": {
+      "entries": [
+        {
+          "text": "And you?",
+          "translation": "А ты?",
+          "variants": []
+        },
+        {
+          "text": "Where are you from?",
+          "translation": "Откуда ты?",
+          "variants": []
+        },
+        {
+          "text": "What's your name?",
+          "translation": "Как тебя зовут?",
+          "variants": [
+            "What is your name?"
+          ]
+        },
+        {
+          "text": "How old are you?",
+          "translation": "Сколько тебе лет?",
+          "variants": []
+        }
+      ],
+      "tasks": {
+        "dialogue_replies.p2": {
+          "skill": "recognition",
+          "entries": [
+            "And you?"
+          ],
+          "negative": true
+        }
+      }
+    }
+  }
+}

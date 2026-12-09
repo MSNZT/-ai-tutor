@@ -1,0 +1,31 @@
+[project]
+name = "ai-tutor"
+version = "0.1.0"
+description = "Local multilingual AI language tutor"
+readme = "README.md"
+authors = [
+    { name = "MSNZT", email = "shamyphy@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=1.33.0",
+    "mlx>=0.32.5",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "mlx-audio>=0.4.6",
+    "mlx-lm>=0.32.2",
+    "mlx-optiq>=0.8.10",
+    "mlx-whisper>=0.4.3",
+    "onnxruntime>=1.32.0",
+    "sounddevice>=0.5.6",
+]
+
+[project.scripts]
+ai-tutor = "ai_tutor.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+mlx-lm = { git = "https://github.com/ml-explore/mlx-lm.git" }

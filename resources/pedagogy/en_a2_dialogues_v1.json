@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "language": "en",
+  "scenarios": [
+    {
+      "id": "a2_hotel",
+      "title": "Бронирование номера",
+      "required": [
+        "en.a2.t01"
+      ],
+      "steps": [
+        {
+          "cue": "Попроси забронировать двухместный номер на две ночи.",
+          "line": "Good afternoon! How can I help you?",
+          "goal": "Попроси забронировать двухместный номер на две ночи.",
+          "answers": [
+            "I’d like to book a double room for two nights.",
+            "I would like to book a double room for two nights."
+          ],
+          "hint": "I’d like to book…",
+          "targets": [
+            "book a room",
+            "double room"
+          ]
+        },
+        {
+          "cue": "Уточни время заселения.",
+          "line": "Certainly. We have a room available.",
+          "goal": "Уточни время заселения.",
+          "answers": [
+            "What time can I check in?",
+            "When can I check in?"
+          ],
+          "hint": "Вспомни check in.",
+          "targets": [
+            "check in"
+          ]
+        },
+        {
+          "cue": "Спроси, входит ли завтрак в цену.",
+          "line": "Check-in starts at three. Anything else?",
+          "goal": "Спроси, входит ли завтрак в цену.",
+          "answers": [
+            "Is breakfast included?"
+          ],
+          "hint": "included — включён.",
+          "targets": [
+            "breakfast included"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_airport",
+      "title": "Проблема в аэропорту",
+      "required": [
+        "en.a2.t02"
+      ],
+      "steps": [
+        {
+          "cue": "Сообщи, что пропустил стыковочный рейс.",
+          "line": "Hello. What happened?",
+          "goal": "Сообщи, что пропустил стыковочный рейс.",
+          "answers": [
+            "I’ve missed my connecting flight.",
+            "I missed my connecting flight."
+          ],
+          "hint": "I’ve missed…",
+          "targets": [
+            "connecting flight"
+          ]
+        },
+        {
+          "cue": "Сообщи, что багаж не прибыл.",
+          "line": "I see. Do you have any other problems?",
+          "goal": "Сообщи, что багаж не прибыл.",
+          "answers": [
+            "My luggage hasn’t arrived.",
+            "My luggage has not arrived."
+          ],
+          "hint": "My luggage…",
+          "targets": [
+            "lost luggage"
+          ]
+        },
+        {
+          "cue": "Спроси, нужен ли посадочный талон.",
+          "line": "We’ll see what we can do.",
+          "goal": "Спроси, нужен ли посадочный талон.",
+          "answers": [
+            "Do you need my boarding pass?"
+          ],
+          "hint": "boarding pass",
+          "targets": [
+            "boarding pass"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_restaurant",
+      "title": "Изменение заказа",
+      "required": [
+        "en.a2.t03"
+      ],
+      "steps": [
+        {
+          "cue": "Попроси блюдо без лука.",
+          "line": "Are you ready to order?",
+          "goal": "Попроси блюдо без лука.",
+          "answers": [
+            "Could I have this without onions?",
+            "Can I have this without onions, please?"
+          ],
+          "hint": "Could I have…",
+          "targets": [
+            "without onions"
+          ]
+        },
+        {
+          "cue": "Сообщи об аллергии на орехи.",
+          "line": "Of course. Do you have any allergies?",
+          "goal": "Сообщи об аллергии на орехи.",
+          "answers": [
+            "I’m allergic to nuts.",
+            "I am allergic to nuts."
+          ],
+          "hint": "I’m allergic…",
+          "targets": [
+            "I’m allergic to nuts"
+          ]
+        },
+        {
+          "cue": "Спроси, содержит ли соус молоко.",
+          "line": "The sauce is homemade.",
+          "goal": "Спроси, содержит ли соус молоко.",
+          "answers": [
+            "Does the sauce contain milk?",
+            "Is there milk in the sauce?"
+          ],
+          "hint": "Does it contain…?",
+          "targets": [
+            "contain milk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_returns",
+      "title": "Возврат покупки",
+      "required": [
+        "en.a2.t07"
+      ],
+      "steps": [
+        {
+          "cue": "Сообщи, что хочешь обменять рубашку на больший размер.",
+          "line": "Hello, can I help you?",
+          "goal": "Сообщи, что хочешь обменять рубашку на больший размер.",
+          "answers": [
+            "I’d like to exchange this shirt for a larger size.",
+            "Can I exchange this shirt for a larger size?"
+          ],
+          "hint": "exchange",
+          "targets": [
+            "exchange"
+          ]
+        },
+        {
+          "cue": "Объясни, что она не подходит по размеру.",
+          "line": "What’s wrong with it?",
+          "goal": "Объясни, что она не подходит по размеру.",
+          "answers": [
+            "It doesn’t fit.",
+            "It’s too small."
+          ],
+          "hint": "fit — подходить по размеру.",
+          "targets": [
+            "doesn’t fit"
+          ]
+        },
+        {
+          "cue": "Скажи, что чек у тебя есть, и попроси вернуть деньги.",
+          "line": "Unfortunately, we don’t have a larger size.",
+          "goal": "Скажи, что чек у тебя есть, и попроси вернуть деньги.",
+          "answers": [
+            "I have the receipt. Could I get a refund?"
+          ],
+          "hint": "receipt, refund",
+          "targets": [
+            "receipt",
+            "refund"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_neighbor",
+      "title": "Разговор с соседом",
+      "required": [
+        "en.a2.t09"
+      ],
+      "steps": [
+        {
+          "cue": "Попроси сделать музыку тише.",
+          "line": "Hi! Is everything okay?",
+          "goal": "Попроси сделать музыку тише.",
+          "answers": [
+            "Could you turn the music down, please?",
+            "Would you mind turning the music down?"
+          ],
+          "hint": "turn down",
+          "targets": [
+            "turn down"
+          ]
+        },
+        {
+          "cue": "Объясни, что тебе рано вставать.",
+          "line": "Sorry, I didn’t realise it was loud. Why do you need it quiet?",
+          "goal": "Объясни, что тебе рано вставать.",
+          "answers": [
+            "I have to get up early.",
+            "I need to get up early."
+          ],
+          "hint": "get up early",
+          "targets": [
+            "get up early"
+          ]
+        },
+        {
+          "cue": "Попроси закрыть окно через Would you mind.",
+          "line": "No problem. Anything else?",
+          "goal": "Попроси закрыть окно через Would you mind.",
+          "answers": [
+            "Would you mind closing the window?"
+          ],
+          "hint": "Would you mind + -ing",
+          "targets": [
+            "would you mind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_support",
+      "title": "Техническая поддержка",
+      "required": [
+        "en.a2.t10"
+      ],
+      "steps": [
+        {
+          "cue": "Скажи, что Wi-Fi не работает.",
+          "line": "Hello, technical support. What’s the problem?",
+          "goal": "Скажи, что Wi-Fi не работает.",
+          "answers": [
+            "The Wi-Fi isn’t working.",
+            "My Wi-Fi is not working."
+          ],
+          "hint": "isn’t working",
+          "targets": [
+            "connection"
+          ]
+        },
+        {
+          "cue": "Скажи, что не можешь войти в аккаунт.",
+          "line": "Can you access your account?",
+          "goal": "Скажи, что не можешь войти в аккаунт.",
+          "answers": [
+            "I can’t log in.",
+            "I cannot log in."
+          ],
+          "hint": "log in",
+          "targets": [
+            "log in"
+          ]
+        },
+        {
+          "cue": "Спроси, стоит ли перезапустить приложение.",
+          "line": "Let’s try a few things.",
+          "goal": "Спроси, стоит ли перезапустить приложение.",
+          "answers": [
+            "Should I restart the app?"
+          ],
+          "hint": "Should I…?",
+          "targets": [
+            "restart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_plans",
+      "title": "Перенос встречи",
+      "required": [
+        "en.a2.t14"
+      ],
+      "steps": [
+        {
+          "cue": "Извинись и скажи, что сегодня не сможешь прийти.",
+          "line": "Hi! Are we still meeting tonight?",
+          "goal": "Извинись и скажи, что сегодня не сможешь прийти.",
+          "answers": [
+            "Sorry, I can’t come today.",
+            "I’m sorry I can’t come today."
+          ],
+          "hint": "Sorry…",
+          "targets": [
+            "I can’t come today"
+          ]
+        },
+        {
+          "cue": "Предложи завтра.",
+          "line": "No worries. When would work for you?",
+          "goal": "Предложи завтра.",
+          "answers": [
+            "How about tomorrow?"
+          ],
+          "hint": "How about…?",
+          "targets": [
+            "how about tomorrow"
+          ]
+        },
+        {
+          "cue": "Объясни, что волнуешься об экзамене.",
+          "line": "Tomorrow works. Is everything all right?",
+          "goal": "Объясни, что волнуешься об экзамене.",
+          "answers": [
+            "I’m worried about the exam.",
+            "I am worried about the exam."
+          ],
+          "hint": "worried about",
+          "targets": [
+            "be worried about"
+          ]
+        }
+      ]
+    }
+  ]
+}

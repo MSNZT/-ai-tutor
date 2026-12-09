@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "meet_friend",
+      "title": "Встреча с другом",
+      "required": [
+        "en.greetings"
+      ],
+      "steps": [
+        {
+          "cue": "Ты встретил друга. Поздоровайся.",
+          "line": "Hey!",
+          "goal": "Поздороваться по-английски.",
+          "answers": [
+            "Hi!",
+            "Hello!",
+            "Hey!",
+            "Hi there!"
+          ],
+          "hint": "Вспомни короткое неформальное приветствие.",
+          "targets": [
+            "Hi",
+            "Hello"
+          ]
+        },
+        {
+          "cue": "Друг протягивает тебе вещь, которую ты просил. Поблагодари его.",
+          "line": "Here you go! (Вот, держи!)",
+          "goal": "Поблагодарить.",
+          "answers": [
+            "Thanks!",
+            "Thank you!",
+            "Thanks a lot!"
+          ],
+          "hint": "Вспомни выражение благодарности.",
+          "targets": [
+            "Thanks",
+            "Thank you"
+          ]
+        },
+        {
+          "cue": "Тебе пора уходить. Попрощайся.",
+          "line": "See you! (Увидимся!)",
+          "goal": "Попрощаться.",
+          "answers": [
+            "Bye!",
+            "Goodbye!",
+            "See you later!",
+            "See you!"
+          ],
+          "hint": "Можно сказать «пока» или «увидимся позже».",
+          "targets": [
+            "Bye",
+            "Goodbye",
+            "See you later"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "title": "Встреча утром",
+      "required": [
+        "en.greetings"
+      ],
+      "steps": [
+        {
+          "cue": "Ты встретил соседа утром. Поздоровайся.",
+          "line": "Hello!",
+          "goal": "Использовать именно утреннее приветствие.",
+          "answers": [
+            "Good morning!",
+            "Morning!"
+          ],
+          "hint": "Как по-английски «доброе утро»?",
+          "targets": [
+            "Good morning"
+          ]
+        },
+        {
+          "cue": "Сосед что-то сказал слишком быстро. Попроси его повторить.",
+          "line": "[Ты не расслышал сказанное.]",
+          "goal": "Вежливо попросить повторить.",
+          "answers": [
+            "Could you say that again, please?",
+            "Can you repeat that, please?",
+            "Sorry, can you say that again?",
+            "Could you repeat that?"
+          ],
+          "hint": "Вспомни фразу с could you или can you.",
+          "targets": [
+            "Could you say that again, please?",
+            "Can you repeat that, please?"
+          ]
+        },
+        {
+          "cue": "Он повторил фразу. Поблагодари.",
+          "line": "No problem! (Без проблем!)",
+          "goal": "Поблагодарить.",
+          "answers": [
+            "Thank you!",
+            "Thanks!"
+          ],
+          "hint": "Короткого выражения благодарности достаточно.",
+          "targets": [
+            "Thanks",
+            "Thank you"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new_colleague",
+      "title": "Знакомство с коллегой",
+      "required": [
+        "en.greetings",
+        "en.introductions"
+      ],
+      "steps": [
+        {
+          "cue": "Ты знакомишься с коллегой. В этой ситуации тебя зовут Sam.",
+          "line": "Hello! What’s your name? (Как тебя зовут?)",
+          "goal": "Представиться как Sam.",
+          "answers": [
+            "My name is Sam.",
+            "I’m Sam.",
+            "I am Sam."
+          ],
+          "hint": "Начни с My name или I.",
+          "targets": [
+            "My name is",
+            "I'm"
+          ]
+        },
+        {
+          "cue": "Теперь сам спроси имя коллеги.",
+          "line": "Nice to meet you! (Приятно познакомиться!)",
+          "goal": "Спросить имя собеседника.",
+          "answers": [
+            "What’s your name?",
+            "What is your name?",
+            "May I ask your name?"
+          ],
+          "hint": "Вопрос начинается с What’s или What is.",
+          "targets": [
+            "What's your name?",
+            "May I ask your name?"
+          ]
+        },
+        {
+          "cue": "Коллега представился и собирается уходить. Попрощайся.",
+          "line": "I’m Alex. See you later!",
+          "goal": "Попрощаться.",
+          "answers": [
+            "Bye!",
+            "Goodbye!",
+            "See you later!",
+            "See you!"
+          ],
+          "hint": "Вспомни фразу для прощания.",
+          "targets": [
+            "See you later",
+            "Bye"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Знакомство на мероприятии",
+      "required": [
+        "en.greetings",
+        "en.introductions",
+        "en.numbers",
+        "en.identity"
+      ],
+      "steps": [
+        {
+          "cue": "Ты играешь роль человека по имени Sam из Канады. Ответь, откуда ты.",
+          "line": "Where are you from? (Откуда ты?)",
+          "goal": "Сообщить, что ты из Канады.",
+          "answers": [
+            "I’m from Canada.",
+            "I am from Canada."
+          ],
+          "hint": "Вспомни I am from…",
+          "targets": [
+            "I'm from"
+          ]
+        },
+        {
+          "cue": "В этой роли тебе 20 лет.",
+          "line": "How old are you? (Сколько тебе лет?)",
+          "goal": "Назвать возраст 20 лет.",
+          "answers": [
+            "I’m twenty.",
+            "I am twenty.",
+            "I’m twenty years old.",
+            "I am 20 years old.",
+            "I am 20."
+          ],
+          "hint": "Используй I am или I’m, не I have.",
+          "targets": [
+            "twenty"
+          ]
+        },
+        {
+          "cue": "Ты студент.",
+          "line": "Are you a student? (Ты студент?)",
+          "goal": "Подтвердить, что ты студент.",
+          "answers": [
+            "Yes.",
+            "Yes, I am.",
+            "I’m a student.",
+            "I am a student.",
+            "Yes, I’m a student."
+          ],
+          "hint": "Можно подтвердить коротко или назвать свой статус.",
+          "targets": [
+            "student"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "title": "За столом в учебной аудитории",
+      "required": [
+        "en.greetings",
+        "en.a0.g02",
+        "en.a0.t03",
+        "en.a0.g05",
+        "en.a0.g07"
+      ],
+      "steps": [
+        {
+          "cue": "Рядом с тобой ручка. Ответь, что это за предмет.",
+          "line": "What’s this? (Что это?)",
+          "goal": "Назвать ручку в полном предложении.",
+          "answers": [
+            "It’s a pen.",
+            "It is a pen.",
+            "This is a pen."
+          ],
+          "hint": "Используй It’s или This is и артикль.",
+          "targets": [
+            "pen"
+          ]
+        },
+        {
+          "cue": "На столе синяя ручка. Попроси именно её.",
+          "line": "Here are some pens. (Вот несколько ручек.)",
+          "goal": "Попросить синюю ручку.",
+          "answers": [
+            "A blue pen, please.",
+            "The blue pen, please.",
+            "Can I have the blue pen, please?"
+          ],
+          "hint": "Сначала цвет, потом предмет; добавь please.",
+          "targets": [
+            "blue",
+            "pen"
+          ]
+        },
+        {
+          "cue": "Преподаватель дал ручку.",
+          "line": "Here you go! (Вот, держи!)",
+          "goal": "Поблагодарить.",
+          "answers": [
+            "Thanks!",
+            "Thank you!"
+          ],
+          "hint": "Вспомни короткое выражение благодарности.",
+          "targets": [
+            "Thanks",
+            "Thank you"
+          ]
+        }
+      ]
+    }
+  ]
+}
