@@ -44,3 +44,7 @@ Manifest `grammar_recognition` contains public/key paths and SHA-256. Bank has o
 ## Lexical units (draft.5)
 
 `lexical_unit` targets one atomic lexis outcome; public `senses` have stable IDs, expression, meaning_ru, pos, example, register, region, learning_target, pronunciation_status, provenance. Public `tasks` link one sense or null for theme transfer, with evidence_candidate recognition/controlled_production/novel_transfer. Private `lexical_scoring` files hashed by level and linked bijectively to task IDs; learner reader separates teaching cards from tasks and never exposes keys. No production task for receptive_first sense; transfer may only measure actual evidence. Actual runtime must avoid sending teaching payload while testing, track answer ambiguity and assistance, and schedule unseen delayed variants. Format is initial subset, not a fully validated vocabulary course.
+
+## Skill cases draft.7
+
+`skill_case` has one atomic outcome, public stimulus, teaching strategy, domain, context_kind, two sequential task prompts with modality and availability. `skill_scoring` per level: key per task and private context per interlocutor/audio case; SHA-256, revision and references validated. `text_ready`, `requires_speech_runtime`, `awaiting_audio_asset` are execution prerequisites, not mastery. Do not downgrade speech to text or reveal audio transcripts for listening credit. Teacher and scorer roles must be isolated during assessment; the local files are not secure exam storage. No independent form, runtime, audio assets or scoring calibration yet.

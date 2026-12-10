@@ -97,11 +97,11 @@ class TestCourseValidator(unittest.TestCase):
 
     def test_reader_portable_and_coverage_honest(self):
         p = CoursePackage(self.root, allow_draft=True)
-        self.assertEqual(len(p.list_materials()), 226)
+        self.assertEqual(len(p.list_materials()), 349)
         self.assertEqual(len(p.outcomes()), 371)
         c = p.coverage()["levels"]
         self.assertEqual(sum(d["groups_with_any_material"] for l in c.values() for d in l["domains"].values()), 35)
-        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 191)
+        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 314)
         self.assertEqual(sum(l["gates_passed"] for l in c.values()), 0)
         material = p.material(p.list_materials("A0")[0]["id"])
         self.assertNotIn("reference_cards", material)
@@ -224,6 +224,52 @@ class TestCourseValidator(unittest.TestCase):
         digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
         self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == entry["id"]).update(sha256=digest))
         self.assertTrue(any("invalid lexical public task fields" in e for e in module.validate(self.root)[0]))
+
+    def test_skill_cases_all_domains_and_levels(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        units = [m for m in p.list_materials() if m["kind"] == "skill_case"]
+        self.assertEqual(len(units), 123)
+        expected = {"reading":31,"writing":20,"speaking":31,"pragmatics":28,"integration":13}
+        counts = {d:0 for d in expected}
+        ids = set()
+        for u in units:
+            lesson = p.material(u["id"])
+            counts[lesson["domain"]] += 1
+            self.assertNotIn("tasks", lesson)
+            self.assertNotIn("private_context", lesson)
+            for task in p.list_tasks(u["id"]):
+                self.assertNotIn("criterion", task)
+                self.assertNotIn("reference", task)
+                self.assertNotIn("audio_script", task)
+                if lesson["domain"] == "speaking":
+                    self.assertEqual(task["modality"], "speech")
+                    self.assertEqual(task["availability"], "requires_speech_runtime")
+                if task["modality"] == "audio_to_text":
+                    self.assertEqual(task["availability"], "awaiting_audio_asset")
+                ids.add(task["id"])
+        self.assertEqual(counts, expected)
+        self.assertEqual(len(ids), 246)
+
+    def test_skill_missing_key(self):
+        e = module.load(self.root, "manifest.json")["skill_scoring"][0]
+        self.edit(e["path"], lambda d: d["keys"].pop())
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["skill_scoring"][0].update(sha256=digest))
+        self.assertIn("missing/unknown skill scoring keys", module.validate(self.root)[0])
+
+    def test_skill_private_context_leak(self):
+        e = next(m for m in module.load(self.root, "manifest.json")["materials"] if m["kind"] == "skill_case")
+        self.edit(e["path"], lambda d: d.update(private_context="hidden"))
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == e["id"]).update(sha256=digest))
+        self.assertTrue(any("invalid skill public fields" in x for x in module.validate(self.root)[0]))
+
+    def test_missing_private_context(self):
+        e = module.load(self.root, "manifest.json")["skill_scoring"][0]
+        self.edit(e["path"], lambda d: d["contexts"].pop())
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["skill_scoring"][0].update(sha256=digest))
+        self.assertIn("missing/unknown private skill contexts", module.validate(self.root)[0])
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

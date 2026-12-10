@@ -10,7 +10,7 @@
 | EDU-04 | Полная грамматика A0–C1 | in progress | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
 | EDU-05 | Полная лексическая программа | in progress | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
 | EDU-06 | Разнообразные учебные задания всех уровней | in progress | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
-| EDU-07 | Полные reading/writing/speaking/mediation материалы | pending | жанры, объём, диалоги без сценарного ответа, монологи, дискуссии, развёрнутое письмо |
+| EDU-07 | Полные reading/writing/speaking/mediation материалы | in progress | жанры, объём, диалоги без сценарного ответа, монологи, дискуссии, развёрнутое письмо |
 | EDU-08 | Полные listening/phonology материалы | pending | все уровни, лицензированные и проверенные аудио, реальные задания на слух, acoustic validation, no transcript-only scoring |
 | EDU-09 | Независимые контрольные формы A0–C1 | pending | отдельные задания, рубрики, реальные образцы ответов, калибровка порогов и альтернативные формы |
 | EDU-10 | Модель ученика и педагогический runtime V2 | pending | evidence ledger, transfer/retention, adaptive pacing, no forced repetition, immutable version pinning, standalone tests |
@@ -70,3 +70,7 @@ Fixed 101 number recognition prompts (digits previously visible), added written 
 Follow-up draft.6: CI run 48658985728 passed (30 tests, both compilers). Removed three explicit target leaks in production cues (half past, decision, assessment); added a regression check across every lexical production prompt. Exact-answer leakage check is not semantic quality review. Final run to be verified.
 
 CI 48659192332 caught five additional leaked irregular past forms in Russian glosses. Teaching cards retain past forms; source now has separate production_cue_ru, compiler emits cue without the answer, and theme transfer no longer supplies the English targets. Full regression rerun required.
+
+## Communication skill draft.7
+
+123/123 current reading/writing/speaking/pragmatics/integration outcomes now have a first case and two linked prompts (246 total), 44 private role policies and 5 private audio scripts. Direct material inventory 314/371, 349 files, 1,493 practice prompts across grammar, lexis and skill cases; speech/audio prompts are not executable without runtime/assets. No independent assessment or validated outcome, all 66 gates pending. Draft.6 final run 48659440788 passed 31 tests. New schema/reader/scorer checks added; verify current CI. Next: audio/phonology authoring and actual audio pipeline, strengthen source genres, variants, lexical breadth, rubric anchors and independent assessments. EDU-07 is not done. No app changes.

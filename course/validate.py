@@ -9,10 +9,12 @@ if __package__:
     from .material_schema import check_material
     from .recognition import check_recognition
     from .lexical_schema import check_lexical_keys
+    from .skill_schema import check_skill_keys
 else:
     from material_schema import check_material
     from recognition import check_recognition
     from lexical_schema import check_lexical_keys
+    from skill_schema import check_skill_keys
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -136,6 +138,8 @@ def validate(root, release=False):
     indexes = {}
     grammar_tasks = {}
     lexical_tasks = {}
+    skill_tasks = {}
+    skill_contexts = {}
     lexical_senses = set()
     for kind in ("materials", "assessments", "assets"):
         index = {}
@@ -167,6 +171,14 @@ def validate(root, release=False):
                             if tid in lexical_tasks or tid in grammar_tasks:
                                 errors.append(f"duplicate global task ID: {tid}")
                             lexical_tasks[tid] = (item["id"], item["revision"], item["objective_ids"][0], payload["level"], task["sense_id"])
+                    if item["kind"] == "skill_case":
+                        for task in payload["tasks"]:
+                            tid = task["id"]
+                            if tid in skill_tasks:
+                                errors.append(f"duplicate skill task ID: {tid}")
+                            skill_tasks[tid] = (item["id"],item["revision"],item["objective_ids"][0],payload["level"],payload["domain"])
+                        if payload["context_kind"] != "none":
+                            skill_contexts[item["id"]] = (item["revision"],payload["context_kind"],payload["level"])
             except (OSError, ValueError, TypeError, KeyError, IndexError) as e:
                 errors.append(f"{iid}: {e}")
             if kind != "assets":
@@ -206,6 +218,9 @@ def validate(root, release=False):
     if set(lexical_tasks) & set(grammar_tasks):
         errors.append("duplicate grammar/lexical task ID")
     errors.extend(check_lexical_keys(root, m.get("lexical_scoring", []), read, lexical_tasks, LEVELS))
+    if set(skill_tasks) & (set(grammar_tasks) | set(lexical_tasks)):
+        errors.append("duplicate cross-domain skill task ID")
+    errors.extend(check_skill_keys(root, m.get("skill_scoring", []), read, skill_tasks, skill_contexts, LEVELS))
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:

@@ -1,8 +1,10 @@
 """Strict payload validation for supported portable material formats."""
 if __package__:
     from .lexical_schema import check_lexical
+    from .skill_schema import check_skill
 else:
     from lexical_schema import check_lexical
+    from skill_schema import check_skill
 
 TEXT_STEPS = {"meaning", "form", "contrast", "pitfall", "register"}
 STEP_TYPES = TEXT_STEPS | {"example"}
@@ -45,12 +47,16 @@ def check_material(payload, entry, objectives):
     if isinstance(candidates, list) and isinstance(links, list):
         require(all(oid in objectives and objectives[oid].get("group_id") in links for oid in candidates),
                 "candidate outside linked group")
-    require(payload.get("kind") in {"explanation", "grammar_unit", "lexical_unit"}, "unsupported material kind (implement schema before importing)")
+    require(payload.get("kind") in {"explanation", "grammar_unit", "lexical_unit", "skill_case"}, "unsupported material kind (implement schema before importing)")
     if payload.get("kind") == "grammar_unit":
         require(isinstance(links, list) and len(links) == 1 and links[0] in objectives and objectives[links[0]].get("domain") == "grammar" and "group_id" in objectives[links[0]], "grammar unit must target one atomic grammar outcome")
         errors.extend(check_tasks(payload))
     if payload.get("kind") == "lexical_unit":
         errors.extend(check_lexical(payload, objectives))
+        require(isinstance(payload.get("provenance"), dict) and nonempty(payload.get("limits")), "missing provenance/limits")
+        return errors
+    if payload.get("kind") == "skill_case":
+        errors.extend(check_skill(payload, objectives))
         require(isinstance(payload.get("provenance"), dict) and nonempty(payload.get("limits")), "missing provenance/limits")
         return errors
     steps = payload.get("steps")

@@ -45,3 +45,7 @@ Optional offline candidate preparation: `python3 course/lexical_candidates.py --
 ## Draft.6
 
 `python3 course/compile_lexis.py --check` verifies reproducibility of the 57 lexical units and scoring files from authoring sources. Fixed number recognition prompts so digits are not shown; added 26-letter name reference with IPA variants (not reviewed audio), clarified half past. Candidate queue CI passed (run 48658573483, 29 tests). Draft.6 CI adds lexical compiler and numeric leakage check; confirm result separately.
+
+## Communication skills draft.7
+
+123 skill cases across reading (31), writing (20), speaking (31), pragmatics (28), integration (13), with 246 linked prompts, original sources and separate criteria/role context. See [SKILLS_STANDARD.md](SKILLS_STANDARD.md). 5 cases await audio assets; speech cases require runtime. `reader.py --allow-draft tasks material.en.b1.speaking.01.o01.case` returns public tasks only. No transcript-only speaking score.
