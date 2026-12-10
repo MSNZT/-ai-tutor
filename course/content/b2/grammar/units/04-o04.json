@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.04.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.04.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать продвинутый герундий/инфинитив по значению",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Regret doing — сожалеть о прошлом действии; regret to inform — формально сообщать плохую новость. Try doing — испытать способ, try to do — попытаться выполнить."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I regret telling her. I regret to inform you... Try restarting it."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Try to restart и try restarting могут быть уместны, но акцент различен."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.04.o04.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери для эксперимента: Try ___ (restart) the router.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи официально об отказе и вырази сожаление о том, что ранее пообещал обратное.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что пытался открыть дверь, но не смог.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

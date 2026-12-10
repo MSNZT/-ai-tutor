@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.03.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Дать совет с should/could",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Should + base — рекомендация, could + base — возможный вариант. Не превращать совет в обязанность."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "You should rest. You could call a doctor."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "You should to rest неверно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.03.o02.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: You should to check the address.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Дай два варианта человеку с проблемой Wi-Fi.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Посоветуй другу лечь спать пораньше.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

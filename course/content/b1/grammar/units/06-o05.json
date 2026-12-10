@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.06.o05.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.06.o05"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать participial adjective и dependent preposition",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Adjectives -ed описывают переживание, -ing источник чувства (не абсолютно для всех слов). Dependent prepositions учатся с выражением: interested in, worried about, responsible for."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I'm interested in the topic. The talk was interesting."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I'm boring не значит «мне скучно»."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.06.o05.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: I'm bored/boring with this film.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o05.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши интересную работу и то, чем обеспокоен или за что отвечаешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o05.retention",
+      "phase": "retention",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I'm interested on history.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

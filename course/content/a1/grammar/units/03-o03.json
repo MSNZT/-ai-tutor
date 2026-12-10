@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.03.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать some/any",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Some обычно в утверждениях и предложениях/просьбах, any — в отрицаниях и открытых вопросах. Any может означать «любой» в другом контексте."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "We have some milk. Do we have any eggs? Would you like some tea?"
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не считать some запрещённым в вопросах."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.03.o03.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: We don't have ___ bread. Would you like ___ coffee?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Спроси, есть ли яйца, и ответь, что есть немного.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o03.retention",
+      "phase": "retention",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Заполни: There isn't ___ sugar, but there is ___ milk.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

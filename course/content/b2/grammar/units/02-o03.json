@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.02.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Выразить сожаление, критику или вывод modal perfect",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Should have + participle — критика или сожаление; might have — возможность; must/can't have — сильный вывод. Различай оценку и степень уверенности."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "You should have checked. She might have forgotten. He can't have seen it."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Must have не выражает обычную обязанность в прошлом."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.02.o03.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перефразируй: It was a mistake not to call.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни ошибку команды и осторожно предположи причину.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o03.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сделай сильный отрицательный вывод о прошлом: он был за границей, не мог присутствовать.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.03.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Различить исчисляемые и неисчисляемые существительные",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Count nouns имеют singular/plural; mass nouns обычно не считают поштучно. Для порции используй a piece of/a glass of и т.п."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "two chairs; some furniture; a piece of advice."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "An advice → some advice."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.03.o02.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: two information / two pieces of information.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Попроси стакан воды и два яблока.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o02.retention",
+      "phase": "retention",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I need an information.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

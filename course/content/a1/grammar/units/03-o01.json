@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.03.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать a/an/the или нулевой артикль в простом контексте",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "A/an вводит один неизвестный предмет; the обозначает конкретный или уже известный; общий plural/mass обычно без артикля."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I saw a dog. The dog was black. Dogs are friendly."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I like the dogs относится к конкретным собакам."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.03.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: I bought ___ pen. ___ pen is blue.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о покупке книги и её цвете, затем скажи, что любишь книги вообще.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o01.retention",
+      "phase": "retention",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь артикль или —: ___ water in this glass is cold. ___ water is important.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

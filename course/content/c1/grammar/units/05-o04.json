@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.05.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.05.o04"
+  ],
+  "prerequisites": [],
+  "title": "Устранить двусмысленность и нарушение параллелизма",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Parallelism сохраняет одинаковую синтаксическую форму равноправных элементов. Ambiguity устраняется явными участниками, размещением modifiers и пунктуацией."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "We aim to reduce costs, improve access and protect privacy."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "We aim to reduce costs, improving access and privacy — нарушено соответствие."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.05.o04.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We value accuracy, being reliable and transparency.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o04.transfer",
+      "phase": "transfer",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The manager told the analyst that he must revise the report and checking the figures (analyst должен оба действия).",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o04.retention",
+      "phase": "retention",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She enjoys reading, to swim and cycling.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

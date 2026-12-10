@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.grammar.05.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.grammar.05.o01"
+  ],
+  "prerequisites": [],
+  "title": "Сообщить о наличии или предпочтении готовой конструкцией I have/I like",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "I have сообщает о наличии, I like — о предпочтении. Оба уже содержат глагол; am перед ними не нужен."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I have a dog. I like coffee."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I am like coffee неверно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a0.grammar.05.o01.controlled",
+      "phase": "controlled",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи «У меня есть телефон».",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.grammar.05.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи, что у тебя есть велосипед и ты любишь музыку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.05.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что любишь чай.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

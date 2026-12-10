@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.03.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Использовать passive with modals",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Modal + be + participle для пассива; modal + have been + participle для прошлого. Не теряй be."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The documents must be signed. The file may have been deleted."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Must signed → must be signed."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.03.o02.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: They must encrypt the file.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни требование проверки и возможность, что данные уже удалили.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o02.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: They should have informed us.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

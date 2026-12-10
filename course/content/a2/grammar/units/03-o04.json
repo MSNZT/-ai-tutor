@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.03.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.03.o04"
+  ],
+  "prerequisites": [],
+  "title": "Использовать be able to в подходящем контексте",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Be able to выражает способность с формами, недоступными can: will be able to, have been able to. Was able to часто подходит к конкретному успешному действию."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I'll be able to help tomorrow. She was able to escape."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Will can → will be able to."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.03.o04.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I will can drive next year.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи, что удалось починить компьютер и завтра сможешь работать.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что пока не смог связаться с ними.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

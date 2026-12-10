@@ -19,6 +19,7 @@ class TestCourseValidator(unittest.TestCase):
         for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json", "outcome_policy.json"):
             shutil.copy(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "content", self.root / "content")
+        shutil.copytree(ROOT / "scoring", self.root / "scoring")
 
     def edit(self, name, fn):
         path = self.root / name
@@ -95,11 +96,11 @@ class TestCourseValidator(unittest.TestCase):
 
     def test_reader_portable_and_coverage_honest(self):
         p = CoursePackage(self.root, allow_draft=True)
-        self.assertEqual(len(p.list_materials()), 35)
+        self.assertEqual(len(p.list_materials()), 169)
         self.assertEqual(len(p.outcomes()), 371)
         c = p.coverage()["levels"]
         self.assertEqual(sum(d["groups_with_any_material"] for l in c.values() for d in l["domains"].values()), 35)
-        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 0)
+        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 134)
         self.assertEqual(sum(l["gates_passed"] for l in c.values()), 0)
         material = p.material(p.list_materials("A0")[0]["id"])
         self.assertNotIn("reference_cards", material)
@@ -112,6 +113,41 @@ class TestCourseValidator(unittest.TestCase):
         path.write_text("{}", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "changed"):
             p.material(m["id"])
+
+    def test_all_grammar_units_and_keys(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        units = [m for m in p.list_materials() if m["kind"] == "grammar_unit"]
+        self.assertEqual(len(units), 134)
+        ids = set()
+        for u in units:
+            tasks = p.list_tasks(u["id"])
+            self.assertEqual({t["phase"] for t in tasks}, {"controlled", "transfer", "retention"})
+            for task in tasks:
+                self.assertNotIn("reference_answers", task)
+                self.assertNotIn("criterion", task)
+                ids.add(task["id"])
+            self.assertNotIn("tasks", p.material(u["id"]))
+        self.assertEqual(len(ids), 402)
+
+    def test_scoring_key_hash(self):
+        entry = module.load(self.root, "manifest.json")["scoring_keys"][0]
+        path = self.root / entry["path"]
+        path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+        self.assertTrue(any("scoring key hash mismatch" in e for e in module.validate(self.root)[0]))
+
+    def test_missing_scoring_key_even_with_valid_hash(self):
+        entry = module.load(self.root, "manifest.json")["scoring_keys"][0]
+        self.edit(entry["path"], lambda d: d["keys"].pop())
+        digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["scoring_keys"][0].update(sha256=digest))
+        self.assertIn("missing/unknown grammar scoring keys", module.validate(self.root)[0])
+
+    def test_public_answer_field_rejected(self):
+        entry = next(m for m in module.load(self.root, "manifest.json")["materials"] if m["kind"] == "grammar_unit")
+        self.edit(entry["path"], lambda d: d["tasks"][0].update(reference_answers=["leak"]))
+        digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == entry["id"]).update(sha256=digest))
+        self.assertTrue(any("no scoring data allowed" in e for e in module.validate(self.root)[0]))
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

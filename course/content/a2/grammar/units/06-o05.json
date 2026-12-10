@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.06.o05.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.06.o05"
+  ],
+  "prerequisites": [],
+  "title": "Связать причины и последовательность событий",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Because даёт причину, so — следствие, although/but — контраст, then/after — порядок. Избегай двойного союза в одной обычной конструкции."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I missed the bus, so I took a taxi."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Because I was late, so I ran — избыточно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.06.o05.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Соедини: It rained. We stayed inside. Используй so.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o05.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи, почему опоздал, что сделал затем и какой был результат.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o05.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Объедини: I was tired. I finished the work. Используй although.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -27,3 +27,7 @@ V1 остаётся рабочим экспериментальным маршр
 ## Автономный reader
 
 `python3 course/reader.py --allow-draft coverage` — полный инвентарь по уровню и направлению; `python3 course/reader.py --allow-draft materials --level B1` — доступные модули; `python3 course/reader.py --allow-draft show material.en.a0.grammar.01.overview` — публичные шаги объяснения. Можно скопировать только каталог course/ в другое место. Python 3.9+ (stdlib), без установки ai_tutor. Без `--allow-draft` черновик не открывается. Пока поддерживается только explanation schema; упражнения, assessment, аудио и migration schemas остаются pending. Отчёт отдельно считает групповые материалы и прямое покрытие атомарных целей.
+
+## Grammar units draft.3
+
+134 индивидуальных грамматических units (A0–C1), каждый содержит отдельное объяснение, пример, типичную ошибку, controlled, transfer и retention practice. 402 текстовых задания; эталонные ответы/критерии вынесены в `scoring/grammar/`. `reader.py --allow-draft tasks material.en.a0.grammar.01.o01.unit` показывает только условия. `python3 course/compile_grammar.py --check` сверяет с исходниками `authoring/grammar/`. Это первая поцелeвая редакция, не завершение grammar curriculum: требуется расширение вариантов и поднавыков, отдельная рецептивная и устная практика, независимые формы, рецензия и калибровка. Локальные файлы scoring и authoring доступны владельцу устройства, поэтому это логическое разделение, не защита экзамена от намеренного чтения файлов.

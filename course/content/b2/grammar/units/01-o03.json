@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.01.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Различить время и аспект в смешанном контексте",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Аспект выражает точку отсчёта, процесс, завершённость и актуальность. В смешанной истории сохраняй перспективу, но не механически уравнивай времена."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "We had planned a launch, but we've postponed it and are revising the design."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Past Perfect не нужен для каждого прошлого действия."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.01.o03.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: By the time I joined, they have already made the decision.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши прошлый план, текущий результат и будущую работу без названия времён.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o03.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о вчерашнем сбое, который всё ещё влияет на сервис.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

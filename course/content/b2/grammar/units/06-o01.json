@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.06.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.06.o01"
+  ],
+  "prerequisites": [],
+  "title": "Различить even though и even if",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Even though — уступка относительно факта; even if — гипотеза, не меняющая решение. Хотя в некоторых контекстах возможны разные интерпретации, выбор влияет на смысл."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Even though it rained, we went. Even if it rains, we'll go."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не подменяй гипотезу известным фактом."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.06.o01.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: ___ the price rises next month, we'll continue (неизвестно, вырастет ли).",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй уступку к известному недостатку и к возможному будущему недостатку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Признай факт: несмотря на то что он устал, он закончил работу.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

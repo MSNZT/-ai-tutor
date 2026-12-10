@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.06.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.06.o04"
+  ],
+  "prerequisites": [],
+  "title": "Связать причину и контраст",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Because объясняет причину, so результат; however/although показывают контраст. However обычно отделяется пунктуацией, не соединяет как but."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "It was late, so we left. However, we returned the next day."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Because it was late, so we left — избыточно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.06.o04.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Because it rained, so we stayed home.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни причину отмены встречи и противопоставь новый план.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o04.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Соедини причину и следствие с so: The shop closed. We went home.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

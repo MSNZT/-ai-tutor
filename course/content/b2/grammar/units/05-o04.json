@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.05.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.05.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать артикль в обобщённом контексте",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Generic reference: plural без артикля (Dogs...), mass без артикля; the + singular иногда обозначает вид в формальной речи; a/an — типичный представитель. Не все контексты взаимозаменяемы."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Dogs are social. The tiger is endangered."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "The tigers refers to a specific group unless context supports generic reading."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.05.o04.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь артикль или —: ___ education is important for society.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши общую мысль о технологиях и уточни конкретную технологию проекта.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй обобщение о слонах.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

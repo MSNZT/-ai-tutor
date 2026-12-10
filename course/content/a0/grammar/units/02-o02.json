@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.grammar.02.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.grammar.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Описать личность, состояние или местоположение с be",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Be связывает человека или предмет с профессией, состоянием или местом. Перед одной профессией обычно a/an; перед прилагательным артикль не нужен."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I'm a student. I'm tired. I'm at home."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I student и I am a tired неверны."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a0.grammar.02.o02.controlled",
+      "phase": "controlled",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи: «Она врач».",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи, что ты устал и находишься дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что он учитель.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

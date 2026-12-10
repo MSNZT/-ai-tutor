@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.03.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Различить обязанность, запрет и отсутствие обязанности",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Must/have to — необходимость; mustn't — запрет; don't have to — необязательность. Had to/will have to выражают прошлую/будущую необходимость."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "You must wear a helmet. You mustn't smoke. You don't have to pay."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не путать mustn't и don't have to."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.03.o01.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери для необязательного посещения: mustn't/don't have to come.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни правила: пропуск обязателен, еда запрещена, форма необязательна.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что вчера пришлось ждать.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

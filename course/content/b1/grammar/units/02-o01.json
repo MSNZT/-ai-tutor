@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.02.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Построить second conditional",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "If + past, would + base описывает гипотезу сейчас/в будущем; were часто употребляется с I/he/she в формальном или устойчивом выражении."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "If I were you, I'd ask."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "If I would have more time неверно в обычном second conditional."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.02.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Поставь: If I ___ (have) more time, I ___ (read) more.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.02.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Предложи решение воображаемой проблемы: если бы был руководителем, что изменил бы?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.02.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что путешествовал бы, если бы имел больше денег.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

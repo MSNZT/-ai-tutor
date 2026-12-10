@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.01.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.01.o04"
+  ],
+  "prerequisites": [],
+  "title": "Преобразовать конструкцию через nominalisation без потери смысла",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Nominalisation превращает процесс/качество в noun phrase, позволяет связать аргументы; сохраняй участников и степень уверенности, если они существенны. Слишком много номинализаций затрудняет чтение."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The board rejected the plan. The board's rejection of the plan delayed the launch."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "The rejection of the plan может скрыть, кто отверг."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.01.o04.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с noun: The team investigated the incident carefully.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o04.transfer",
+      "phase": "transfer",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сожми в одно предложение, сохрани агента: The regulator refused the application. This delayed the project.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o04.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши более прямо: The implementation of the policy was undertaken by the team.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

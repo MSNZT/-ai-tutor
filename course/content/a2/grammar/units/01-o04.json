@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.01.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.01.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать just/already/yet/for/since",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Just — только что, already — уже, yet — ещё/уже в вопросе/отрицании; for — период, since — начало. Present Perfect с продолжающимся состоянием."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I've just arrived. Have you paid yet? I've lived here since 2020."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Since three years → for three years."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.01.o04.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Заполни: ___ two months; ___ Monday; Have you finished ___?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи, что уже оплатил заказ, но он ещё не пришёл.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что знаешь его с 2022 года.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

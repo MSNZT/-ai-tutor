@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.06.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.06.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать точную конструкцию из всего изученного диапазона",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "C1 не требует редкой формы в каждой реплике: выбирай грамматику по смыслу, адресату, уверенности и информационному фокусу; сохраняй точность в сложном тексте."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The findings suggest a trend, although the sample is too small to draw firm conclusions."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не усложняй нейтральное утверждение инверсией без смысловой причины."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.06.o01.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери более точное утверждение для предварительных данных: proves/suggests an association.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши краткую рекомендацию на основе ограниченных данных, признавая альтернативное объяснение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй формальный условный ответ на предложение с неопределённой ценой.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

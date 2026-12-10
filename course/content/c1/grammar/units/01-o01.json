@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.01.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Использовать отрицательную и условную инверсию по стилистической задаче",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Fronted negative/restrictive adverbials вызывают инверсию вспомогательного: Never have I..., Only after... did we...; условная инверсия Had I known, Were it not for, Should you need заменяет if. Формальный/эмфатический эффект, не default."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Not until the audit did we notice the discrepancy. Had we known, we would have acted."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Never I have seen → Never have I seen."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.01.o01.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с инверсией: We realised the risk only after the inspection.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши формальное предостережение с условной инверсией и усиленное утверждение с negative inversion.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o01.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: If I had known about the delay, I would have called.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.04.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.04.o01"
+  ],
+  "prerequisites": [],
+  "title": "Описать наличие с there is/are",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "There is/are вводит наличие: is с singular или mass, are с plural. Вопрос Is/Are there...?"
+    },
+    {
+      "type": "example",
+      "examples": [
+        "There's a shop nearby. There are two parks."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "There is two parks → There are two parks."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.04.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: There ___ a table and there ___ three chairs.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши комнату с одной кроватью и двумя окнами.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Спроси, есть ли рядом магазины.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

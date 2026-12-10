@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.06.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.06.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выразить результат с so/such",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "So + adjective/adverb; such + noun phrase. Result: so/such...that. Перед singular count после such нужен a/an."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "It was so cold that we left. It was such a cold day that we left."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Such cold → so cold / such a cold day."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.06.o01.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с such: The film was so boring that I left.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши сильный дождь, из-за которого отменили поездку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o01.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с so: It was such a loud noise that I woke up.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

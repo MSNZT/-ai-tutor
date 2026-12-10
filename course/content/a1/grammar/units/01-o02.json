@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.01.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Образовать third-person -s/-es",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "В третьем лице добавляется -s; -es после ch/sh/s/x и у do/go; consonant+y → -ies. Have → has."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "He watches TV. She studies English."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "He study → He studies."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.01.o02.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Образуй he-формы: wash, try, have.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши, что Анна ходит на работу и смотрит фильмы.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o02.retention",
+      "phase": "retention",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь формы: He ___ (fix) bikes. She ___ (play) tennis.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.01.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.01.o04"
+  ],
+  "prerequisites": [],
+  "title": "Использовать Future Continuous",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Will be + -ing описывает процесс в будущий момент или ожидаемый ход событий; может нейтрально уточнять планы."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "At ten tomorrow I'll be working."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Will be work → will be working."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.01.o04.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: This time next week we ___ (fly) to Rome.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни, почему не сможешь ответить завтра в 9: будешь на встрече.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Спроси, будет ли человек пользоваться машиной вечером.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

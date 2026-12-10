@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.05.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.05.o01"
+  ],
+  "prerequisites": [],
+  "title": "Использовать сложные фразовые конструкции",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Multi-word verbs различают separable particles (put it off), inseparable prepositional verbs (look into it), и three-part (put up with). Значение часто идиоматично, регистр варьируется."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "We put off the meeting. We looked into the complaint."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Look it into неверно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.05.o01.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We need to look the issue into.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши перенос встречи, расследование проблемы и нежелание терпеть задержки, используя phrasal verbs.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o01.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с местоимением: They called off the event.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

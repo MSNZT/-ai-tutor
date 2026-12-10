@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.04.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.04.o03"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать предлог места, времени или направления",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "In — внутри/месяц; on — поверхность/день; at — точка/время. To/from обозначают движение к/от; into — внутрь. Конкретные сочетания запоминаются."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "at six on Friday; in May; go to school."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "In Monday → on Monday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.04.o03.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: ___ Monday, ___ 8 o'clock, ___ July.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Назначь встречу у станции в пятницу в 7 и предложи пойти в кафе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o03.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши движение из дома в магазин.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

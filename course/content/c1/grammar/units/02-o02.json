@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.02.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Дистанцироваться от чужой позиции через reporting",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Reporting forms (is alleged to, according to, reportedly, claims) отделяют позицию источника от утверждения автора. Reporting verbs различаются оценкой достоверности."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The company is alleged to have withheld information."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Alleged факт не превращать в подтверждённый."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.02.o02.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай нейтрально непроверенное заявление: The company broke the rules.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.02.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сопоставь мнение поставщика и аудитора, не утверждая правоту ни одного.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.02.o02.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: The minister says the plan succeeded, but независимой проверки нет.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

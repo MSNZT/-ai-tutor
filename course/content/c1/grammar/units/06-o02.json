@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.06.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.06.o02"
+  ],
+  "prerequisites": [],
+  "title": "Самостоятельно обнаружить и исправить грамматическую ошибку в связном тексте",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Редактура проверяет согласование, время, артикли, модели глаголов, референцию, параллелизм и регистр. Исправляй только реальные проблемы, сохраняй исходный смысл."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The results suggest, not suggests; the evidence is limited."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не менять корректный British/American вариант только по личному вкусу."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.06.o02.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: The findings suggests that the policy have worked.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o02.transfer",
+      "phase": "transfer",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The team have completed the report yesterday. It recommends to test the system and improving access. Сохрани значение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o02.retention",
+      "phase": "retention",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Despite the data was limited, the authors claims that the policy worked.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

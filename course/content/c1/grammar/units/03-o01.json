@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.03.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбирать nuanced mixed conditionals",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Mixed conditionals допускают разные временные планы: past condition → present result, present condition → past result. Сохраняй причинную связь и не смешивай факты с гипотезой."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "If I'd listened then, I wouldn't be in this situation now."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "If I were more careful, I wouldn't have made that mistake — допустимый present-to-past mixed."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.03.o01.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: I am impatient, so I made the wrong decision yesterday.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Вырази обе перспективы: отсутствие обучения в прошлом влияет сейчас; нынешняя склонность к риску объясняет прошлое решение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o01.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: We didn't invest earlier, so we're struggling now.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.grammar.03.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.grammar.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Передать утверждение, вопрос и просьбу в reported speech",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Reported statements меняют лицо и иногда время; questions имеют порядок утверждения, yes/no с if/whether; requests ask + object + to. Backshift не обязателен для всё ещё верного факта."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "She said she was tired. He asked where I lived. She asked me to wait."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "He asked where did I live → where I lived."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b1.grammar.03.o02.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай: Mia said, “I am busy.”",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай три реплики: “I'm late”, “Where are you?”, “Please wait.”",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай вопрос: “Do you work here?”",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

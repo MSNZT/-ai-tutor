@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.01.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Упорядочить события с временными связками",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "First, then, after that, finally упорядочивают события; before/after + clause уточняют относительное время. Сохраняй понятный порядок."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "First I called, then I booked a room."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не начинай каждое предложение одним and then."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.01.o02.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь предложение, расположив действия по порядку: finally paid / first chose a room / then checked the price.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о трёх действиях утром в логическом порядке.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Свяжи: I checked the address. I left. Используй before.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

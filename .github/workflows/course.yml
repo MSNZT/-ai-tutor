@@ -22,6 +22,7 @@ jobs:
           set -euo pipefail
           cp -a course "$RUNNER_TEMP/standalone-course"
           cd "$RUNNER_TEMP/standalone-course"
+          python3 compile_grammar.py --check
           python3 validate.py
           python3 -m unittest discover -s tests -v
           python3 reader.py --allow-draft coverage > coverage.json

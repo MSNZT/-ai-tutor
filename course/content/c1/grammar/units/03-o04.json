@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.03.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.03.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выражать ограничительные условия",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Provided that/as long as/subject to задают условия; unless исключение; otherwise альтернативное следствие. Формулируй необходимое условие точно."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The agreement remains valid provided that payments are made on time."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Unless не автоматически эквивалентно if not при сложном отрицании."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.03.o04.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перефразируй: We will approve the request only if the documents are complete.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй условное предложение сотрудничества и последствие нарушения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o04.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с unless: If the fee is not paid, access will be suspended.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.01.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать Future Perfect или Future Perfect Continuous",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Will have + participle выделяет результат к будущему сроку, will have been + -ing длительность деятельности до срока. Не ставь continuous с обычными stative verbs."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "By June I'll have finished. By June I'll have been working here for a year."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не считать Future Simple неправильным, если это обещание, а не фокус на завершённости."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.01.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь форму с фокусом на длительности: By July I ___ (work) here for ten years.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши результат проекта к пятнице и длительность работы к тому же сроку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что к полудню закончат проверку.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

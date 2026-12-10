@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.grammar.04.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.grammar.04.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать a/an перед знакомым существительным по начальному звуку",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "A/an ставится перед одним неопределённым исчисляемым предметом. Выбор зависит от первого звука: a перед согласным, an перед гласным."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "a book; an apple; an hour; a university."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не выбирай an только по первой букве."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a0.grammar.04.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь артикли: ___ orange, ___ pen, ___ hour.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Назови один зонт и одну сумку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o01.retention",
+      "phase": "retention",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: ___ egg, ___ university.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

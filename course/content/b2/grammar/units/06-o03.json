@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.06.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.06.o03"
+  ],
+  "prerequisites": [],
+  "title": "Связать абзацы и выбрать конструкцию по регистру",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Связность требует явных логических отношений и референции. However вводит контраст, therefore вывод, whereas сопоставляет. В формальном стиле избегай слишком разговорных связок без причины."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The proposal is costly. Nevertheless, it may improve access."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не вставляй moreover вместо however, если смысл противопоставляется."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.06.o03.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: The plan is costly. ___, it may be effective (контраст).",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши два связных предложения: удалённая работа экономит время, но требует координации; предложи вывод.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o03.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши нейтрально: Anyway, the data's not great, so we can't say for sure.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

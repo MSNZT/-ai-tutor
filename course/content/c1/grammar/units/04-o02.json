@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.04.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.04.o02"
+  ],
+  "prerequisites": [],
+  "title": "Выразить сложную причинную и временную связь",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Given that/in light of вводят основание; owing to + noun — причину; thereby + -ing — результат; once/by the time/until задают временное отношение. Причина должна быть доказана или оговорена."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Given that the sample was small, we cannot generalise. By the time we arrived, the meeting had ended."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Given that не доказывает причинность само по себе."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.04.o02.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: Because the sample is small, caution is necessary. Используй given that.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Свяжи задержку, момент проверки и следствие, не придумывая причин.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o02.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Соедини: The team automated the process. This reduced errors. Используй thereby.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.02.o04.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.02.o04"
+  ],
+  "prerequisites": [],
+  "title": "Различить needn't have и didn't need to",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Needn't have done означает действие произошло, но не требовалось. Didn't need to do означает отсутствие необходимости; контекст показывает, произошло ли действие."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "You needn't have bought milk; we had enough. I didn't need to buy any, so I didn't."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Didn't need to не всегда доказывает невыполнение."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.02.o04.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери, если человек принёс ненужный документ: needn't have brought/didn't need to bring.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o04.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни два случая: зря распечатал билет и не было необходимости вызывать такси, поэтому не вызвал.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o04.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что зря приехали рано.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

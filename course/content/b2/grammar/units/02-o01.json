@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.grammar.02.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.grammar.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать mixed или third conditional",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Third conditional связывает альтернативное прошлое с прошлым следствием; mixed связывает прошлое условие с настоящим следствием или настоящее состояние с прошлым событием."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "If I'd studied medicine, I'd be a doctor now."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не ставь would в обычной if-части."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.b2.grammar.02.o01.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перефразируй: I didn't save money, so I can't travel now.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши один альтернативный прошлый результат и одно нынешнее следствие прошлого решения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Скажи, что был бы на совещании сейчас, если бы не пропустил поезд.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.05.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.05.o03"
+  ],
+  "prerequisites": [],
+  "title": "Образовать сравнительную и превосходную степень",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Короткие прилагательные чаще -er/-est, длинные more/most; good/bad → better/worse → best/worst. Than после сравнительной; the перед типичной превосходной."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "This is cheaper than that. It's the best option."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "More cheaper неверно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.05.o03.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Образуй comparative/superlative: big, expensive.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сравни два отеля и выбери лучший.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o03.retention",
+      "phase": "retention",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This is the more cheap room.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

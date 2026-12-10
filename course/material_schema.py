@@ -40,7 +40,10 @@ def check_material(payload, entry, objectives):
     if isinstance(candidates, list) and isinstance(links, list):
         require(all(oid in objectives and objectives[oid].get("group_id") in links for oid in candidates),
                 "candidate outside linked group")
-    require(payload.get("kind") == "explanation", "unsupported material kind (implement schema before importing)")
+    require(payload.get("kind") in {"explanation", "grammar_unit"}, "unsupported material kind (implement schema before importing)")
+    if payload.get("kind") == "grammar_unit":
+        require(isinstance(links, list) and len(links) == 1 and links[0] in objectives and objectives[links[0]].get("domain") == "grammar" and "group_id" in objectives[links[0]], "grammar unit must target one atomic grammar outcome")
+        errors.extend(check_tasks(payload))
     steps = payload.get("steps")
     require(isinstance(steps, list) and bool(steps), "missing teaching steps")
     if isinstance(steps, list):
@@ -60,4 +63,39 @@ def check_material(payload, entry, objectives):
     require(isinstance(refs, list) and all(isinstance(r, dict) and set(r) == {"id", "text"}
             and nonempty(r["id"]) and nonempty(r["text"]) for r in refs), "invalid reference cards")
     require(isinstance(payload.get("provenance"), dict) and nonempty(payload.get("limits")), "missing provenance/limits")
+    return errors
+
+PHASES = {"controlled": ("allowed_recorded", "controlled_production"),
+          "transfer": ("none", "novel_transfer"),
+          "retention": ("none", "delayed_recall")}
+FORMATS = {"cloze", "correction", "selection_text", "transformation", "translation", "reorder_text", "free_response"}
+TASK_FIELDS = {"id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate"}
+
+def check_tasks(payload):
+    errors = []
+    tasks = payload.get("tasks")
+    if not isinstance(tasks, list) or len(tasks) != 3:
+        return ["grammar unit requires three distinct practice tasks"]
+    phases, ids, prompts = set(), set(), set()
+    for t in tasks:
+        if not isinstance(t, dict) or set(t) != TASK_FIELDS:
+            errors.append("invalid public task fields (no scoring data allowed)")
+            continue
+        phase = t["phase"]
+        if phase not in PHASES or phase in phases:
+            errors.append("invalid/duplicate phase")
+        else:
+            if (t["assistance"], t["evidence_candidate"]) != PHASES[phase]:
+                errors.append("incorrect assistance/evidence policy")
+            phases.add(phase)
+        if not nonempty(t["id"]) or t["id"] in ids:
+            errors.append("duplicate/invalid task ID")
+        ids.add(t["id"])
+        if not nonempty(t["prompt"]) or t["prompt"] in prompts:
+            errors.append("duplicate/invalid prompt")
+        prompts.add(t["prompt"])
+        if t["format"] not in FORMATS or t["modality"] != "text":
+            errors.append("unsupported grammar task format/modality")
+    if phases != set(PHASES):
+        errors.append("missing task phase")
     return errors

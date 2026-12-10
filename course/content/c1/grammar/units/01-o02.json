@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.01.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Выделить информацию cleft sentence или fronting",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Clefts (It was X that..., What matters is...) выделяют информацию; fronting переносит тему/контраст в начало. Выбирай по коммуникативной цели, сохраняй исходный смысл."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "It was the delay that caused the loss. What we need is time."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не добавляй инверсию автоматически после любого fronting."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.01.o02.controlled",
+      "phase": "controlled",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Выдели причину через cleft: The lack of data caused the delay.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В ответе на спор выдели, что важна надёжность, а не скорость.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Выдели субъект: Mia spotted the error, not Jo.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

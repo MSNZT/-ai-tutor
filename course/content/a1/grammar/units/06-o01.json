@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.06.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.06.o01"
+  ],
+  "prerequisites": [],
+  "title": "Построить Present Continuous и отличить от Present Simple",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Present Continuous = am/is/are + -ing для происходящего сейчас/временного; Simple для привычек и многих состояний. Не все глаголы естественны в continuous."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I usually work at home. Today I'm working in the office."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I am work → I am working."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.06.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: Every day I ___ (walk). Now I ___ (wait).",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи, что обычно пьёшь чай, но сейчас пьёшь кофе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o01.retention",
+      "phase": "retention",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: She knows/is knowing the answer.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

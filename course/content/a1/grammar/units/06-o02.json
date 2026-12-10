@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.06.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.06.o02"
+  ],
+  "prerequisites": [],
+  "title": "Использовать was/were и регулярные/частые неправильные формы Past Simple",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Past Simple — завершённое прошлое. Be: was с I/he/she/it, were с you/we/they. Regular -ed; go/went, see/saw, have/had и другие irregular."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I was tired. We went home. She called me."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I goed → I went."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.06.o02.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь: I ___ (be) at home. They ___ (go) out. She ___ (call).",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о вчерашнем дне: был дома, посмотрел фильм, увидел друга.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o02.retention",
+      "phase": "retention",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи «Мы были в школе и поели».",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.grammar.01.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.grammar.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать личное местоимение для человека или предмета, включая it и you",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "I — говорящий; you — один или несколько собеседников; he/she — человек; it — предмет или ситуация; we — мы; they — они. I всегда с большой буквы."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "It is a phone. They are friends."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не заменяй неодушевлённый предмет на he только потому, что по-русски он мужского рода."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a0.grammar.01.o02.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Замени a bag местоимением: A bag is here.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.grammar.01.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Представь себя и друга как «мы».",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.01.o02.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Замени Tom and Mia одним местоимением.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.01.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Построить Present Simple для I/you/we/they и he/she/it",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Present Simple описывает привычки, факты и регулярность. I/you/we/they + base; he/she/it + форма с -s."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I work on Mondays. She works on Fridays."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Не добавляй be перед обычным глаголом."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.01.o01.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь work/works: They ___ here. He ___ here.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о привычке себя и друга.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o01.retention",
+      "phase": "retention",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи: «Она живёт здесь, мы живём там».",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

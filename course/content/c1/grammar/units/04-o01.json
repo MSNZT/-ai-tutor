@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.04.o01.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.04.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выразить сложную уступку и опровержение",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Much as/granted/while/although признают довод, nevertheless/yet/even so выражают опровержение. Признай реальный аргумент и покажи ограничение, не создавая ложного противоречия."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Granted, the plan is cheaper. Nevertheless, its risks remain unclear."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Despite + finite clause требует другой конструкции."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.04.o01.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перефразируй: Although I admire the idea, I doubt it will work. Используй much as.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o01.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Возрази аргументу о низкой цене, признав его и объяснив риск.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o01.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй уступку к преимуществу скорости и контраргумент о качестве.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

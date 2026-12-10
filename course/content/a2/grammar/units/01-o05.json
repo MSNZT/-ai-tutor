@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.grammar.01.o05.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.grammar.01.o05"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать Present Perfect или Past Simple по смыслу",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Past Simple для законченного времени (yesterday, in 2020); Present Perfect для связи с настоящим или опыта без законченной даты. Контекст важнее отдельных маркеров."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I've been to Rome. I went there last year."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "I've seen him yesterday → I saw him yesterday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a2.grammar.01.o05.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: I saw/have seen her yesterday.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o05.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи об опыте поездки и уточни, когда ездил.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o05.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи о завершённой работе без указания законченного времени и затем скажи, что закончил вчера.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

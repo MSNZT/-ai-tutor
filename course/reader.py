@@ -48,7 +48,7 @@ class CoursePackage:
         # Only the supported explanation schema is currently exposed. Do not
         # return future task/scoring payloads without a separate allowlist.
         entry = self._materials[iid]
-        if entry["kind"] != "explanation":
+        if entry["kind"] not in ("explanation", "grammar_unit"):
             raise ValueError("Unsupported learner material kind")
         import hashlib
         raw = read(self.root, entry["path"]).read_bytes()
@@ -58,6 +58,18 @@ class CoursePackage:
         allowed = ("id", "revision", "kind", "level", "language", "instruction_language",
                    "title", "instructions", "steps", "review_status", "limits")
         return {k: deepcopy(payload[k]) for k in allowed}
+
+    def list_tasks(self, iid):
+        entry = self._materials[iid]
+        if entry["kind"] != "grammar_unit":
+            return []
+        import hashlib
+        raw = read(self.root, entry["path"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+            raise ValueError("Material changed since validation")
+        fields = ("id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate")
+        return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
+
 
     def coverage(self):
         result = {}
@@ -90,6 +102,8 @@ def main():
     ls.add_argument("--level", choices=LEVELS)
     show = sub.add_parser("show")
     show.add_argument("id")
+    tasks = sub.add_parser("tasks")
+    tasks.add_argument("id")
     objectives = sub.add_parser("outcomes")
     objectives.add_argument("--level", choices=LEVELS)
     objectives.add_argument("--domain", choices=DOMAINS)
@@ -102,6 +116,8 @@ def main():
             data = package.list_materials(args.level)
         elif args.command == "show":
             data = package.material(args.id)
+        elif args.command == "tasks":
+            data = package.list_tasks(args.id)
         else:
             data = package.outcomes(args.level, args.domain)
         print(json.dumps(data, ensure_ascii=False, indent=2))

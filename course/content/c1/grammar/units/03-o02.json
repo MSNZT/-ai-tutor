@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.03.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Управлять пассивом и обозначением агента",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Passive меняет информационный фокус; агент можно опустить, когда неизвестен или неважен, но для ответственности назови его. Get-passive часто разговорный; complex passive сохраняет aspect."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "The data had been reviewed by the board before publication."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "An error was made может уклоняться от существенного указания агента."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.03.o02.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши пассив с сохранением ответственности: The board approved the flawed plan.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o02.transfer",
+      "phase": "transfer",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй сообщение: «Ошибки были допущены»; известно, что подрядчик не проверил данные.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o02.retention",
+      "phase": "retention",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с фокусом на документе, сохрани время и агента: The editor has revised the report.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

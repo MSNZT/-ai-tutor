@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.05.o02.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.05.o02"
+  ],
+  "prerequisites": [],
+  "title": "Выбирать синтаксис по регистру",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Формальность выражается выбором конструкций, прямотой, степенью вежливости и точностью. Не заменяй нейтральную простоту тяжёлой номинализацией без причины."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Could you get back to me? / I would appreciate a response by Friday."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Сленг не ошибка в подходящем регистре, но может быть неуместен в жалобе."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.05.o02.controlled",
+      "phase": "controlled",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши формально: Hey, send me the stuff ASAP.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o02.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши одну просьбу другу и одну клиенту, сохрани содержание и срок.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o02.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сделай сообщение менее формальным для коллеги: I would be grateful for your confirmation.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

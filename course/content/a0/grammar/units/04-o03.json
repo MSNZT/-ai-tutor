@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.grammar.04.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.grammar.04.o03"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать this/that/these/those по числу и расстоянию",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "This/these указывают на близкое, that/those — на далёкое; this/that для одного, these/those для нескольких. Be согласуется с числом."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "This is my cup. Those are my shoes."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "These is неверно."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a0.grammar.04.o03.controlled",
+      "phase": "controlled",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери: близко несколько книг — this или these?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o03.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Покажи один далёкий дом и несколько близких ключей.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o03.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Назови несколько далёких машин.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

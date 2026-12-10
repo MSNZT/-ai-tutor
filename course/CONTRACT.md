@@ -32,3 +32,7 @@ validate.py is an initial fail-closed structural gate, not a full JSON Schema/as
 ## Реализованный read-only subset (draft.2)
 
 `reader.CoursePackage` выполняет валидацию и открывает пакет без приложения; draft требует явного opt-in. `metadata`, `outcomes`, `outcome`, `list_materials`, `material`, `coverage` — стабильный начальный Python интерфейс, не runtime планировщик. Материал explanation строго проверяется на совпадение ID/revision/kind/links с индексом, язык, шаги, кандидаты и SHA-256. Публичный payload содержит только шаги объяснения, не reference cards или будущие закрытые ключи. Другие material kinds пока отклоняются: их формат необходимо реализовать отдельно. Это не готовая граница private assessment, не доказательство переносимости production course.
+
+## Grammar units draft.3
+
+Новый kind grammar_unit: ровно один atomic grammar outcome; steps и public tasks раздельны, `list_tasks` возвращает allowlist полей (id, phase, format, modality, prompt, assistance, evidence_candidate). Scoring index в manifest связывает отдельные файлы по SHA-256 и уровню; каждый task ID имеет ровно один reference/rubric record с revision и outcome. Никаких точных баллов или признания mastery по одному эталону. Оценивание, scheduler и unseen assessment остаются отдельными компонентами. Draft compiler воспроизводит public units и scoring из authoring; проверка запускается в CI. При изменении опубликованных материалов нужен revision/migration, compiler не перезаписывает reviewed/revised units.

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.grammar.01.o05.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.grammar.01.o05"
+  ],
+  "prerequisites": [],
+  "title": "Разместить наречие частотности",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Always/usually/often/sometimes/never обычно перед смысловым глаголом, после be; sometimes также возможен в начале."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "I often walk. She is never late."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "She never is late возможно при особом акценте, но обычный порядок She is never late."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.a1.grammar.01.o05.controlled",
+      "phase": "controlled",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Поставь usually: He gets up early.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o05.transfer",
+      "phase": "transfer",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о привычке и состоянии с двумя наречиями частотности.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o05.retention",
+      "phase": "retention",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Поставь never: They are busy on Sundays.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

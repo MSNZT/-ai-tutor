@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.grammar.03.o03.unit",
+  "revision": 1,
+  "kind": "grammar_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.grammar.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Употреблять сложные participle и relative clauses",
+  "instructions": "Объясни правило и пример. Уточни понимание при необходимости. Контролируемое задание — с обратной связью; для переноса не показывай правило и ключ. Задание retention выдавай позже, не сразу после обучения.",
+  "steps": [
+    {
+      "type": "meaning",
+      "text": "Participle clause требует ясного контролируемого субъекта; complex relative (whose, preposition + which/whom) уточняет отношения. Сжатие не должно скрывать временные связи."
+    },
+    {
+      "type": "example",
+      "examples": [
+        "Having been warned about the risk, the team postponed the launch. The criteria against which it was assessed..."
+      ]
+    },
+    {
+      "type": "pitfall",
+      "text": "Having reviewed the evidence, the decision was made — неясный субъект."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.en.c1.grammar.03.o03.controlled",
+      "phase": "controlled",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь dangling clause: Having read the report, the policy seemed flawed.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o03.transfer",
+      "phase": "transfer",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сожми два предложения: The committee reviewed the evidence. It rejected the plan, whose assumptions were unclear.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o03.retention",
+      "phase": "retention",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сделай relative: The method was controversial. The results were based on it.",
+      "assistance": "none",
+      "evidence_candidate": "delayed_recall"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/grammar/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Первичная письменная практика; не полная проверка всех поднавыков. Рецептивные, устные и дополнительные независимые варианты, проверка преподавателем и калибровка остаются открытыми."
+}

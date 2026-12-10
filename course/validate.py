@@ -130,6 +130,7 @@ def validate(root, release=False):
     for oid in graph:
         visit(oid)
     indexes = {}
+    grammar_tasks = {}
     for kind in ("materials", "assessments", "assets"):
         index = {}
         for item in m[kind]:
@@ -142,7 +143,14 @@ def validate(root, release=False):
                 if hashlib.sha256(p.read_bytes()).hexdigest() != item["sha256"]:
                     errors.append(f"hash mismatch: {iid}")
                 if kind == "materials":
-                    errors.extend(check_material(json.loads(p.read_text(encoding="utf-8")), item, objectives))
+                    payload = json.loads(p.read_text(encoding="utf-8"))
+                    errors.extend(check_material(payload, item, objectives))
+                    if item["kind"] == "grammar_unit":
+                        for task in payload["tasks"]:
+                            tid = task["id"]
+                            if tid in grammar_tasks:
+                                errors.append(f"duplicate global task ID: {tid}")
+                            grammar_tasks[tid] = (item["id"], item["revision"], item["objective_ids"][0], payload["level"])
             except (OSError, ValueError, TypeError, KeyError) as e:
                 errors.append(f"{iid}: {e}")
             if kind != "assets":
@@ -156,6 +164,28 @@ def validate(root, release=False):
             elif release and not item.get("license"):
                 errors.append(f"missing asset license: {iid}")
         indexes[kind] = index
+    keyed = set()
+    key_levels = set()
+    for entry in m.get("scoring_keys", []):
+        level = entry["level"]
+        if level in key_levels or level not in LEVELS:
+            errors.append(f"duplicate/invalid scoring level: {level}")
+        key_levels.add(level)
+        path = read(root, entry["path"])
+        if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+            errors.append(f"scoring key hash mismatch: {level}")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["schema_version"] != 1 or data["level"] != level:
+            errors.append(f"invalid scoring key file: {level}")
+        for key in data["keys"]:
+            tid = key["task_id"]
+            if tid in keyed or grammar_tasks.get(tid) != (key["material_id"], key["revision"], key["outcome_id"], level):
+                errors.append(f"invalid/duplicate scorer link: {tid}")
+            keyed.add(tid)
+            if key["scoring_mode"] != "rubric_reference" or not key["criterion"].strip() or not key["reference_answers"] or not all(isinstance(a, str) and a.strip() for a in key["reference_answers"]):
+                errors.append(f"invalid scoring reference: {tid}")
+    if keyed != set(grammar_tasks):
+        errors.append("missing/unknown grammar scoring keys")
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:
