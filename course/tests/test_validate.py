@@ -15,7 +15,7 @@ class TestCourseValidator(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json"):
+        for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json", "outcome_policy.json"):
             shutil.copy(ROOT / name, self.root / name)
 
     def edit(self, name, fn):
@@ -60,6 +60,19 @@ class TestCourseValidator(unittest.TestCase):
     def test_missing_legacy_mapping(self):
         self.edit("legacy_crosswalk.json", lambda d: d["links"].pop())
         self.assertIn("missing/unknown legacy crosswalk IDs", module.validate(self.root)[0])
+
+    def test_missing_policy_entry(self):
+        self.edit("outcome_policy.json", lambda d: d["entries"].pop())
+        self.assertIn("missing/unknown outcome policy IDs", module.validate(self.root)[0])
+
+    def test_prerequisite_cycle(self):
+        def cycle(d):
+            a, b = d["entries"][:2]
+            a["hard_prerequisites"] = [b["outcome_id"]]
+            b["hard_prerequisites"] = [a["outcome_id"]]
+        self.edit("outcome_policy.json", cycle)
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            module.validate(self.root)
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

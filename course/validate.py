@@ -90,6 +90,40 @@ def validate(root, release=False):
             errors.append("missing/unknown legacy crosswalk IDs")
         if {g["id"] for g in crosswalk["groups_without_direct_candidate"]} != set(groups) - candidates:
             errors.append("inconsistent legacy gap inventory")
+    policy = load(root, m["outcome_policy"])
+    if policy["schema_version"] != 1:
+        errors.append("invalid outcome policy version")
+    atomic_ids = set(objectives) - set(groups)
+    policy_ids = set()
+    for entry in policy["entries"]:
+        oid = entry["outcome_id"]
+        if oid in policy_ids or oid not in atomic_ids:
+            errors.append(f"invalid policy outcome: {oid}")
+        policy_ids.add(oid)
+        if not entry["conditions"].strip() or not entry["cefr_scale_candidates"] or not entry["required_evidence"]:
+            errors.append(f"incomplete outcome policy: {oid}")
+        if not set(entry["recommended_prior_groups"]) <= set(groups):
+            errors.append(f"unknown recommended group: {oid}")
+        prior = entry["recommended_prior_outcomes"] + entry["hard_prerequisites"]
+        if not set(prior) <= atomic_ids or oid in prior:
+            errors.append(f"invalid prerequisite: {oid}")
+        if release and (entry["review_status"] != "reviewed" or entry["descriptor_status"] != "reviewed"):
+            errors.append(f"outcome policy not reviewed: {oid}")
+    if policy_ids != atomic_ids:
+        errors.append("missing/unknown outcome policy IDs")
+    graph = {e["outcome_id"]: e["hard_prerequisites"] for e in policy["entries"]}
+    active, visited = set(), set()
+    def visit(oid):
+        if oid in active:
+            raise ValueError(f"hard prerequisite cycle at {oid}")
+        if oid not in visited:
+            active.add(oid)
+            for parent in graph.get(oid, []):
+                visit(parent)
+            active.remove(oid)
+            visited.add(oid)
+    for oid in graph:
+        visit(oid)
     indexes = {}
     for kind in ("materials", "assessments", "assets"):
         index = {}
