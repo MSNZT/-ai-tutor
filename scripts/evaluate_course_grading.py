@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model",default="gemma")
+    parser.add_argument("--model",default="gemma-12b-q4")
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args()
     os.environ["HF_HUB_OFFLINE"]="1"
