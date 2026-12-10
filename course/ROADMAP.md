@@ -1,0 +1,28 @@
+# RoadMAP / handoff — единый источник состояния
+
+Последний baseline: 0cd6027920f8c9a4e7137c2874a1eec600faa9b2. Состояние: спецификация V2 draft; материал V1 не изменён. Не начинать следующий сеанс со случайного урока. Читай README, STANDARD, CONTRACT, standard.json, baseline.json, manifest.json. Обновляй этот файл и release gates в том же коммите, когда меняются учебные данные. Отмечай только реально выполненное, прикладывай команды/результаты тестов, ссылки на отчёты, blockers и следующий конкретный work item. Никогда не закрывай уровень на основании числа уроков или сгенерированных файлов.
+
+| ID | Deliverable | State | Acceptance |
+|---|---|---|---|
+| EDU-01 | Стандарт и исходная матрица A0–C1, аудит, контракт, fail-closed gate | draft delivered | review scope; атомарные outcomes и точная crosswalk ещё EDU-02 |
+| EDU-02 | Полная атомарная карта компетенций всех уровней | pending | каждая группа раскрыта; шкала CEFR, условия, prerequisite, способ проверки, нет orphan |
+| EDU-03 | Полный переносимый schema/loader и генератор отчёта покрытия | pending | standalone tests, hash/path checks, fixtures, private assessment boundary, migrations |
+| EDU-04 | Полная грамматика A0–C1 | pending | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
+| EDU-05 | Полная лексическая программа | pending | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
+| EDU-06 | Разнообразные учебные задания всех уровней | pending | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
+| EDU-07 | Полные reading/writing/speaking/mediation материалы | pending | жанры, объём, диалоги без сценарного ответа, монологи, дискуссии, развёрнутое письмо |
+| EDU-08 | Полные listening/phonology материалы | pending | все уровни, лицензированные и проверенные аудио, реальные задания на слух, acoustic validation, no transcript-only scoring |
+| EDU-09 | Независимые контрольные формы A0–C1 | pending | отдельные задания, рубрики, реальные образцы ответов, калибровка порогов и альтернативные формы |
+| EDU-10 | Модель ученика и педагогический runtime V2 | pending | evidence ledger, transfer/retention, adaptive pacing, no forced repetition, immutable version pinning, standalone tests |
+| EDU-11 | Адаптеры существующего приложения | pending | offline Gemma, optional DeepSeek, voice/board, storage and migration; old course/profile unchanged; client swap contract |
+| EDU-12 | Валидация преподавателем, реальными моделями, учениками | pending | все обязательные материалы reviewed, grading benchmark by level, real Mac speech, longitudinal pilot, limitations documented |
+| EDU-13 | Production release A0–C1 | blocked | all level gates pass, independently verified evidence, reproducible packaged release, rollback, documented support policy |
+
+## Правило масштаба
+Сначала целиком проектировать матрицу A0–C1, а не один уровень без общей схемы. Затем работать вертикальными пакетами по зависимостям с полной приемкой каждого deliverable. Для каждого уровня хранить явные coverage gaps и не останавливаться на формальном перечислении тем. Допустимы частичные коммиты, но не выдавать их за завершённый курс. Не создавать фиктивные отзывы преподавателя, результаты реального Mac или экспериментов с учениками.
+
+## Следующая работа
+EDU-02 и EDU-03: разложить все 128 групп на атомарные outcomes, проверить каждую против CEFR/EAQUALS, сопоставить legacy IDs и содержимое, завершить schema и coverage checker. Затем подготовить материалы по всей утвержденной карте, а не подгонять карту под имеющиеся упражнения. До этого V2 не подключать как основной учебный маршрут.
+
+## Known blockers
+Педагогическая экспертиза и реальные данные учеников отсутствуют; текущий голосовой курс A0-only; фонетика экспериментальна; содержимое и release gates V2 пусты; реальная интеграция и Mac тесты не проведены. Никакой сертификат CEFR не выдается.

@@ -1,0 +1,84 @@
+{
+  "baseline_commit": "0cd6027920f8c9a4e7137c2874a1eec600faa9b2",
+  "language": "en",
+  "levels": {
+    "A0": {
+      "total": 18,
+      "text": 15,
+      "grammar": 8,
+      "goals": 34,
+      "tasks": 136,
+      "median_explanation_chars": 183,
+      "audio_deferred": 3
+    },
+    "A1": {
+      "total": 42,
+      "text": 40,
+      "grammar": 22,
+      "goals": 74,
+      "tasks": 296,
+      "median_explanation_chars": 169,
+      "audio_deferred": 2
+    },
+    "A2": {
+      "total": 42,
+      "text": 40,
+      "grammar": 22,
+      "goals": 83,
+      "tasks": 332,
+      "median_explanation_chars": 180,
+      "audio_deferred": 2
+    },
+    "B1": {
+      "total": 46,
+      "text": 44,
+      "grammar": 24,
+      "goals": 64,
+      "tasks": 256,
+      "median_explanation_chars": 198,
+      "audio_deferred": 2
+    },
+    "B2": {
+      "total": 50,
+      "text": 47,
+      "grammar": 24,
+      "goals": 70,
+      "tasks": 280,
+      "median_explanation_chars": 213,
+      "audio_deferred": 3
+    },
+    "C1": {
+      "total": 50,
+      "text": 47,
+      "grammar": 24,
+      "goals": 70,
+      "tasks": 280,
+      "median_explanation_chars": 228,
+      "audio_deferred": 3
+    }
+  },
+  "totals": {
+    "blocks": 248,
+    "text_blocks": 233,
+    "grammar": 124,
+    "goals": 395,
+    "tasks": 1580,
+    "choice": 790,
+    "free_response": 790,
+    "reference_cards": 137,
+    "lexical_entries": 494,
+    "dialogues": 38,
+    "audio_deferred": 15
+  },
+  "limitations": [
+    "VoiceLearning._eligible restricts course voice to English A0",
+    "Pedagogy requires choice for practice and free_response for check; one recognition and two distinct production successes; no delayed gate",
+    "DynamicTeaching A0-only bounded repair; 600 characters and once per objective/phase/session",
+    "15 audio blocks deferred, not mastered",
+    "Pronunciation experimental on five prepared prompts; STT transcript not phonetic evidence",
+    "FSRS vocabulary recognition/production only; daily max 5 reviews and up to 2 new contextual entries, max 1 imported corpus entry",
+    "Existing reading/writing are mostly short; 38 bounded dialogues do not establish spontaneous speech",
+    "No independent teacher review, calibrated exam, or longitudinal learning validation established"
+  ],
+  "status": "legacy prototype; not validated CEFR course"
+}

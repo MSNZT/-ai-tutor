@@ -135,3 +135,7 @@ Daily study can introduce a small number of new expressions from completed theme
 ### Large Lexicon V1
 
 The existing EFLLex/Dictionary databases can now supply one additional contextual item at the end of a completed A1–C1 daily plan (within the existing two-item budget). Generated material is dictionary-grounded, self-audited, structurally validated and cached locally. A0 remains authored. Migration v10 adds the shared disposable material cache and per-profile daily attempt guard. See [Large Lexicon](docs/large-lexicon.md) for limitations, sources and checks.
+
+## English course V2 — development and release criteria
+
+The independent course specification, baseline audit, package contract and current work queue live in [course/README.md](course/README.md). V2 is a draft and is not connected to the active V1 tutor. Read this directory before changing learning content or claiming CEFR readiness. The standalone validation command is `python3 course/validate.py`; `--release` is expected to fail until the course has real release evidence.

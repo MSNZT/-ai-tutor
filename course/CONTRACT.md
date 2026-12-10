@@ -1,0 +1,31 @@
+# Course Package Contract 1 — граница курса и приложения
+
+Статус: проект контракта. Course — данные и независимые проверки, приложение — исполнитель, UI — отображение. Один репозиторий сейчас, отдельный пакет/репозиторий возможен без смены идентификаторов. Не импортировать ai_tutor, SwiftUI, MLX, Whisper, TTS, sqlite storage или DeepSeek SDK из course/. Данные в UTF-8 JSON, относительные пути, локальные медиа. Нет сетевого требования при runtime. Публичный пакет не содержит данных учеников, приватных ключей аттестации или закрытых лицензий.
+
+## Layout (целевой)
+```
+course/
+  standard.json          # требования
+  manifest.json          # версия, индексы, readiness
+  content/<level>/       # объяснения, задания, словарные смыслы
+  assessments/<level>/   # закрытые контрольные формы (отдельный доступ/сборка)
+  assets/                # разрешённые аудио, изображения, тексты
+  rubrics/               # версионированные рубрики
+  evidence/              # отчёты проверки, без персональных данных
+  migrations/            # mapping IDs/revisions
+  validate.py
+```
+
+## Model
+Manifest: course_id, schema_version, version (SemVer), status draft/beta/released, standard path, materials[], assessments[], assets[], release_gates per level. Standard: stable requirement IDs, level/domain, statement, source_basis, status, materials[], assessments[]. Группы требований разбиваются на атомарные outcomes без потери связей. IDs не переиспользуются; ревизии immutable в опубликованном артефакте. Старые ID alias/map явно: equivalent, split, merged, retired, incompatible. Нельзя переносить mastery при split/changed requirements автоматически.
+
+Material index entry: id, path, sha256, objective_ids, kind (explanation/practice/transfer/retention/lexical/audio/text/dialogue), revision, review_status. Material content: id, revision, kind, objective_ids, language, prerequisites, instructions, steps; каждый step имеет тип и данные, без UI layout/API вызовов. Explanation steps: meaning/form/example/contrast/pitfall/register/check. Exercise: id/revision, modality, instructions, stimulus refs, response spec, scoring spec (fixed/rubric), hints, feedback variants, target outcome IDs, evidence kind, permitted assistance. Lexical entry: sense ID, lemma, POS, meaning, context, register, collocations, pronunciation, sources/license. Asset index: id/path/sha256/media_type/license/source, transcript and review evidence when applicable. Assessment index: id, path, sha256, objective_ids, level, form_id, modality, rubric_version, review_status; unseen vs practice separated; private scoring keys not passed to learner client/teacher during examination. Local solo installation cannot prevent deliberate file inspection; don't call it secure certification.
+
+## Adapter protocol (implementation pending)
+Pure course loader returns manifest, objectives, materials, tasks, assets, rubrics; validates version/hash and capabilities. Client consumes neutral teaching steps; renderer selects SwiftUI/CLI/Web presentation, audio adapter plays approved assets or TTS, STT adapter supplies transcript/confidence plus original audio reference where permitted. LLM teacher receives only relevant verified lesson context, can propose explanations/questions/feedback and candidate practice; policy validates and routes. LLM cannot change requirements, scores or release state directly. Assessment adapter returns observations with source and uncertainty; deterministic policy advances based on evidence. Storage adapter persists profile and immutable evidence; course package never writes application DB. Scheduler and assessment policy should be pure domain services with ports for time, persistence, audio and model. Keep provider independence.
+
+## Compatibility
+Versioned schema and course revisions pinned to sessions and observations. Minor updates additive; major breaking changes require explicit migration, rollback and old-package access. Reject unknown required capabilities rather than silently marking goals mastered. Rebuild derived progress from evidence; preserve V1 progress as legacy activity, not V2 evidence. No automatic migration of old answers to new assessments. CI validates package independently; then app adapter contract tests and macOS/offline end-to-end tests. A future client replacement must pass the same contract tests and need not change course content.
+
+## Validation
+validate.py is an initial fail-closed structural gate, not a full JSON Schema/assessment engine. It checks manifest IDs/references, levels/domains, nonempty release evidence, referenced payload paths/hashes, and refuses release with unresolved goals or gates. It cannot certify truth/quality of evidence. Full schema, artifact verification, review signatures, migration tests and calibration remain roadmap items.
