@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.listening.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.listening.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Извлечь основную мысль ясного интервью без текста",
+  "instructions": "Сначала слушай тему и главный результат, затем подтверждающие детали.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.b1.listening.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Какова главная мысль интервью и что изменилось?",
+      "clip_id": "clip.en.b1.listening.01.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b1.listening.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Что стало главным уроком второго интервью?",
+      "clip_id": "clip.en.b1.listening.01.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

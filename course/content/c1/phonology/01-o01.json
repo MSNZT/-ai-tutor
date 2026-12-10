@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.phonology.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.phonology.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Управлять просодией и фразовым ударением для выражения нюанса",
+  "instructions": "Просодия меняет область контраста и степень уверенности. Используй её для смысловой цели, не для демонстрации акцента.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.c1.phonology.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Произнеси We didn't reject the proposal, выделяя reject, затем proposal. Объясни разницу намерений.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.phonology.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "say",
+      "prompt": "Произнеси краткую осторожную рекомендацию с контрастом evidence и assumption.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

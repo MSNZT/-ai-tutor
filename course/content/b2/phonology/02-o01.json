@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.phonology.02.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.phonology.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Говорить бегло и понятно в новой ситуации",
+  "instructions": "Беглость — не максимальная скорость. Паузы для планирования допустимы.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b2.phonology.02.o01.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Без готового текста предложи решение проблемы задержек в команде за 60–90 секунд.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b2.phonology.02.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear_say",
+      "prompt": "Ответь на неожиданное возражение устно.",
+      "clip_id": "clip.en.b2.phonology.02.o01.2",
+      "requirements": [
+        "audio_playback",
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_and_speech_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

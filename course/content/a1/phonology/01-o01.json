@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.phonology.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.phonology.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Соблюдать словесное ударение и базовый ритм",
+  "instructions": "В слове выделяй ударный слог, во фразе — важные слова; без механического метронома.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.a1.phonology.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Произнеси: My brother works at a hospital.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.phonology.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "say",
+      "prompt": "Произнеси: I usually have breakfast at seven.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

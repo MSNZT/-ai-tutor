@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.phonology.02.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.phonology.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Говорить понятно в неподготовленном ответе",
+  "instructions": "В неподготовленной речи допустимы паузы и самокоррекция; цель — понятный смысл.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b1.phonology.02.o01.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Расскажи 45–60 секунд о недавнем решении и его причине.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.phonology.02.o01.audio.2",
+      "sequence": 2,
+      "modality": "say",
+      "prompt": "Без подготовки объясни, что бы изменил в своём обычном расписании.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.listening.02.o02.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.listening.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Интерпретировать импликатуру и смену регистра",
+  "instructions": "Импликатура — вывод из контекста; смена регистра может обозначать смену адресата или функции.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.c1.listening.02.o02.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Какую косвенную просьбу можно вывести из реплики?",
+      "clip_id": "clip.en.c1.listening.02.o02.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.c1.listening.02.o02.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Как изменился регистр и зачем?",
+      "clip_id": "clip.en.c1.listening.02.o02.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

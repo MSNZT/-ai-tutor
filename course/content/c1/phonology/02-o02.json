@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.phonology.02.o02.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.phonology.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Говорить понятно в сложном спонтанном высказывании",
+  "instructions": "В сложной спонтанной речи важны понятность, управляемые паузы, акценты и восстановление после затруднений.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.c1.phonology.02.o02.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Без текста за 90–120 секунд объясни компромисс между прозрачностью и приватностью.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.phonology.02.o02.audio.2",
+      "sequence": 2,
+      "modality": "hear_say",
+      "prompt": "Ответь на неожиданное уточнение, не теряя исходной мысли.",
+      "clip_id": "clip.en.c1.phonology.02.o02.2",
+      "requirements": [
+        "audio_playback",
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_and_speech_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

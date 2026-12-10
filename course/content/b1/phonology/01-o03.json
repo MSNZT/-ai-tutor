@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.phonology.01.o03.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.phonology.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Распознать интонацию вопроса и отношения",
+  "instructions": "Интонация помогает выразить проверку, удивление или завершение, но контекст тоже важен.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b1.phonology.01.o03.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "В какой версии говорящий просит подтверждения, а в какой уверенно сообщает?",
+      "clip_id": "clip.en.b1.phonology.01.o03.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b1.phonology.01.o03.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Какое отношение вероятнее в каждой версии: искренний интерес или скептическая проверка?",
+      "clip_id": "clip.en.b1.phonology.01.o03.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

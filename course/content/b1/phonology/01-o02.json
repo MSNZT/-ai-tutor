@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.phonology.01.o02.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.phonology.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Произнести высказывание с понятными смысловыми группами",
+  "instructions": "Разделяй длинную мысль по смыслу, не по фиксированному числу слов.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b1.phonology.01.o02.audio.1",
+      "sequence": 1,
+      "modality": "say",
+      "prompt": "Произнеси: Although the train was late, we arrived before the meeting started.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.phonology.01.o02.audio.2",
+      "sequence": 2,
+      "modality": "say",
+      "prompt": "Устно объясни, почему изменил план, используя две-три связанные мысли.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

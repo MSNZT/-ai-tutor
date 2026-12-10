@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.listening.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.listening.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Записать продиктованное знакомое имя по буквам",
+  "instructions": "Слушай названия букв, записывай по одной. Если не уверен, повтори запись целиком.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.a0.listening.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Запиши имя по буквам.",
+      "clip_id": "clip.en.a0.listening.01.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.a0.listening.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Запиши другое имя по буквам.",
+      "clip_id": "clip.en.a0.listening.01.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

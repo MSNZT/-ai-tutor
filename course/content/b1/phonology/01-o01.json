@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.phonology.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.phonology.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать смысловой фокус по фразовому ударению",
+  "instructions": "Фразовое ударение выделяет контраст или новую информацию; одинаковые слова могут иметь разные смыслы.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b1.phonology.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Что исправляет говорящий: человека или действие? Прослушай две версии.",
+      "clip_id": "clip.en.b1.phonology.01.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b1.phonology.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "say",
+      "prompt": "Произнеси I ordered tea, выделяя сначала I, затем tea.",
+      "clip_id": null,
+      "requirements": [
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

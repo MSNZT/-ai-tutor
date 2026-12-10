@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.phonology.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.phonology.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать слабые формы, schwa и linking на слух",
+  "instructions": "В естественной речи to, for, a часто имеют слабые формы; слова могут связываться на границе. Не требуй одной реализации от всех акцентов.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.a2.phonology.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Запиши короткую фразу и назови услышанные служебные слова.",
+      "clip_id": "clip.en.a2.phonology.01.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.a2.phonology.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Запиши фразу; где слышно слабое to или for?",
+      "clip_id": "clip.en.a2.phonology.01.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.phonology.02.o02.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.phonology.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Самостоятельно уточнить или исправить непонятную реплику",
+  "instructions": "Если тебя не поняли, перефразируй ключевое слово или произнеси его яснее, не повышая только громкость.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.b1.phonology.02.o02.audio.1",
+      "sequence": 1,
+      "modality": "hear_say",
+      "prompt": "Прослушай просьбу уточнить и перефразируй своё высказывание о времени встречи.",
+      "clip_id": "clip.en.b1.phonology.02.o02.1",
+      "requirements": [
+        "audio_playback",
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_and_speech_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b1.phonology.02.o02.audio.2",
+      "sequence": 2,
+      "modality": "hear_say",
+      "prompt": "Поясни, что имел в виду, используя другое выражение.",
+      "clip_id": "clip.en.b1.phonology.02.o02.2",
+      "requirements": [
+        "audio_playback",
+        "speech_capture",
+        "acoustic_or_human_review"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_and_speech_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

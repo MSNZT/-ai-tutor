@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.phonology.02.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.phonology.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Понимать разные темпы и акценты",
+  "instructions": "Тренируй понимание разнообразных голосов и темпа без ожидания, что акцент можно определить по одному слову.",
+  "domain": "phonology",
+  "tasks": [
+    {
+      "id": "task.en.c1.phonology.02.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Передай условие и ограничение услышанной рекомендации.",
+      "clip_id": "clip.en.c1.phonology.02.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.c1.phonology.02.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Передай позицию и причину другого говорящего.",
+      "clip_id": "clip.en.c1.phonology.02.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

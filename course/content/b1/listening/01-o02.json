@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.listening.01.o02.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.listening.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Найти существенные детали подкаста или разговора",
+  "instructions": "Фиксируй важные детали, а не все примеры подряд.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.b1.listening.01.o02.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Назови две причины изменения расписания и одно ограничение.",
+      "clip_id": "clip.en.b1.listening.01.o02.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b1.listening.01.o02.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Какие три изменения касаются участников?",
+      "clip_id": "clip.en.b1.listening.01.o02.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

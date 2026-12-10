@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.listening.02.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.listening.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать подтекст и отношение говорящего",
+  "instructions": "Подтекст может возникать из контраста слов и ситуации; обосновывай интерпретацию, не угадывай эмоцию как факт.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.c1.listening.02.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Какое отношение вероятно и какие сигналы его поддерживают?",
+      "clip_id": "clip.en.c1.listening.02.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.c1.listening.02.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Что вероятно подразумевает говорящий?",
+      "clip_id": "clip.en.c1.listening.02.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.listening.01.o03.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.listening.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Проследить многостороннее обсуждение",
+  "instructions": "В многостороннем обсуждении сохраняй отдельные позиции, условные согласия и нерешённые вопросы.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.c1.listening.01.o03.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Составь нейтральное резюме позиций и итоговой договорённости.",
+      "clip_id": "clip.en.c1.listening.01.o03.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.c1.listening.01.o03.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Какая часть решения согласована, какие вопросы остаются открытыми?",
+      "clip_id": "clip.en.c1.listening.01.o03.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}

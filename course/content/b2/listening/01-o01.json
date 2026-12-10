@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.listening.01.o01.audio",
+  "revision": 1,
+  "kind": "audio_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.listening.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Проследить аргументы нескольких говорящих",
+  "instructions": "Отслеживай каждого участника: тезис, причина, изменение позиции.",
+  "domain": "listening",
+  "tasks": [
+    {
+      "id": "task.en.b2.listening.01.o01.audio.1",
+      "sequence": 1,
+      "modality": "hear",
+      "prompt": "Сопоставь три позиции и назови возможное согласие.",
+      "clip_id": "clip.en.b2.listening.01.o01.1",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "task.en.b2.listening.01.o01.audio.2",
+      "sequence": 2,
+      "modality": "hear",
+      "prompt": "Какие интересы конфликтуют, где возникает компромисс?",
+      "clip_id": "clip.en.b2.listening.01.o01.2",
+      "requirements": [
+        "audio_playback"
+      ],
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/audio/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Сценарии и задания черновые. Аудио не записано и не проверено; текст не заменяет акустическое свидетельство. Две учебные задачи не являются независимой аттестацией."
+}
