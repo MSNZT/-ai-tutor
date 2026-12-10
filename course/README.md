@@ -65,3 +65,5 @@ Use `python3 course/compile_skills.py --check` to verify all authored case, publ
 Use `python3 course/compile_assessment.py --check` to reproduce diagnostic forms. `assessment.AssessmentPackage(..., allow_draft=True)` exposes a separate catalog, sequenced task protocol, private examiner role and provisional observation report. Session revision/hash pinned; caller must supply exposure history and real artifact hashes/review, not yet connected to a persistent trusted store. No level awarded.
 
 Draft.9 recording queue now has 108 jobs including 18 exam-only clips. Assessment reports are available only after all nine tasks are submitted. Keep practice and exam recordings separate.
+
+Offline TTS decision: no mandatory human recordings. `audio_render.py` creates versioned, cached candidate WAVs via a neutral callback. From repo root `uv run python scripts/render_course_audio.py --output data/course_audio --list` or `--clip <id>`; actual Mac adapter requires cached VoxCPM2 and local reference WAVs. `--all` is explicit. Candidates require listening review and cannot overwrite reviewed index entries. See AUDIO_STANDARD.md.
