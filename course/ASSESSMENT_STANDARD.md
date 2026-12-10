@@ -10,3 +10,6 @@ Task criteria separate from public prompt. Score each dimension with evidence fr
 
 ## Open requirements
 Extend independent item bank to all outcomes and multiple unseen contexts per outcome; distinct delayed forms, longer reading/listening, actual reviewed recordings, multi-turn runtime and independent reviewer calibration. Establish defensible scoring thresholds and measurement uncertainty with real learner data and expert review before a release. Local files are not secure examination storage. The course remains independent of the client and LLM provider.
+
+## Implemented protocol
+AssessmentPackage requires draft opt-in, pins course version/form and key hashes, presents sequential items and accepts one observation per current task. Records assistance, previous exposure, technical failure, elapsed time, modality-specific artifact hashes and reviewer dimension labels/notes. Report marks missing/assisted/exposed/failed/audio-unavailable evidence ungraded and never awards a level or updates mastery. Private examiner role access is a trusted caller boundary, not authentication. Session state is an in-memory value; no durable exposure history, artifact verification, actual speech capture, identity enforcement, or calibrated grader. Synthetic test fixtures are not real learner responses.
