@@ -1,0 +1,36 @@
+name: Standalone course validation
+on:
+  push:
+    paths:
+      - 'course/**'
+      - '.github/workflows/course.yml'
+  pull_request:
+    paths:
+      - 'course/**'
+      - '.github/workflows/course.yml'
+permissions:
+  contents: read
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate portable course in an isolated directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a course "$RUNNER_TEMP/standalone-course"
+          cd "$RUNNER_TEMP/standalone-course"
+          python3 validate.py
+          python3 -m unittest discover -s tests -v
+          python3 reader.py --allow-draft coverage > coverage.json
+          python3 -c 'import json; d=json.load(open("coverage.json")); assert len(d["levels"]) == 6'
+          if python3 -c 'import json; exit(json.load(open("manifest.json"))["status"] != "released")'; then
+            python3 validate.py --release
+          else
+            if python3 validate.py --release > release.log 2>&1; then
+              echo "Draft unexpectedly passed release gate"
+              exit 1
+            fi
+          fi
