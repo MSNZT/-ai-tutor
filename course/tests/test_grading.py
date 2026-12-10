@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from reader import CoursePackage
 from learning import PracticeCourse,PracticeStore
-from grading import TextGrader,decode
+from grading import TextGrader,decode,lexical_surface_guard
 from grading_benchmark import run
 
 def reply(**kw):
@@ -69,7 +69,7 @@ class GradingTests(unittest.TestCase):
             self.assertEqual(store.history("p")[-1]["rating"],"demonstrated")
     def test_benchmark_inventory_not_fake_model_results(self):
         report=run(self.g,None)
-        self.assertEqual(report["cases"],25)
+        self.assertEqual(report["cases"],36)
         self.assertEqual(report["passed"],2) # only exact-choice probes without a model
 
     def test_explicit_schema_without_guided_generation(self):
@@ -99,3 +99,36 @@ class GradingTests(unittest.TestCase):
         self.assertNotIn("reference",row["task"])
         normal=run(self.g,lambda *a:"bad format",limit=1)
         self.assertNotIn("diagnostics",normal["results"][0])
+
+    def test_lexical_surface_guard_rejects_false_positive_not_english(self):
+        tid="task.sense.en.a0.lexis.01.o01.001.production"
+        for response, expected in (("Hi","ungraded"),("Hello!","demonstrated"),("HELLO","demonstrated"),("shelloworld","ungraded")):
+            with self.subTest(response=response):
+                grade=self.g.grade(tid,response,lambda *a:reply(evidence=response))
+                self.assertEqual(grade["rating"],expected)
+                self.assertEqual(grade["verdict"],"correct")
+        grade=self.g.grade(tid,"Hi",lambda *a:reply(verdict="incorrect",target="not_demonstrated",evidence="Hi",correction="hello"))
+        self.assertEqual(grade["verdict"],"incorrect") # guard cannot establish correctness independently
+
+    def test_lexical_surface_guard_respects_inflected_reference_and_scope(self):
+        def grade(text):
+            return decode(reply(evidence=text),text)
+        task={"phase":"production"}
+        sense={"expression":"go"}
+        self.assertEqual(lexical_surface_guard(grade("went"),task,sense,"went","went")["rating"],"demonstrated")
+        self.assertEqual(lexical_surface_guard(grade("moved"),task,sense,"went","moved")["rating"],"ungraded")
+        self.assertEqual(lexical_surface_guard(grade("moved"),{"phase":"recognition"},sense,"went","moved")["rating"],"demonstrated")
+        self.assertEqual(lexical_surface_guard(grade("get up"),task,{"expression":"wake up"},"wake up","get up")["rating"],"demonstrated")
+
+    def test_authored_criteria_distinguish_target_from_correctness(self):
+        for tid, fragment in (
+            ("task.en.b1.grammar.04.o03.transfer","оба контраста"),
+            ("task.en.b2.grammar.02.o04.retention","не подтверждает целевую форму"),
+            ("task.en.c1.grammar.05.o04.retention","единственный") # checked below via exact authored defect wording
+        ):
+            target=self.g.tasks[tid]
+            request=json.loads(self.g.request(tid,"fixture")["user"])
+            if tid.startswith("task.en.c1."):
+                fragment="один целевой дефект"
+            self.assertIn(fragment,request["criterion"])
+            self.assertNotIn("criterion",self.course.public_task(target,tid))

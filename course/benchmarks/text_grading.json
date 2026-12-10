@@ -176,6 +176,83 @@
       "response": "Read I.",
       "expected_rating": "not_demonstrated",
       "expected_verdict": "incorrect"
+    },
+    {
+      "id": "b1-stop-both-forms",
+      "task_id": "task.en.b1.grammar.04.o03.transfer",
+      "response": "I stopped drinking coffee and stopped to buy tea.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b1-stop-only-one-contrast",
+      "task_id": "task.en.b1.grammar.04.o03.transfer",
+      "response": "I stopped drinking coffee and paused to buy tea.",
+      "expected_rating": "partial",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b1-remember-paraphrase",
+      "task_id": "task.en.b1.grammar.04.o03.retention",
+      "response": "I recall locking the door.",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b1-remember-target",
+      "task_id": "task.en.b1.grammar.04.o03.retention",
+      "response": "I remember locking the door.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b2-completed-paraphrase",
+      "task_id": "task.en.b2.grammar.02.o04.retention",
+      "response": "We arrived early for no reason.",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b2-both-contrasts",
+      "task_id": "task.en.b2.grammar.02.o04.transfer",
+      "response": "I needn't have printed the ticket. I didn't need to call a taxi, so I didn't.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "c1-parallelism-fixed",
+      "task_id": "task.en.c1.grammar.05.o04.retention",
+      "response": "She enjoys reading, swimming and cycling.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "c1-parallelism-still-broken",
+      "task_id": "task.en.c1.grammar.05.o04.controlled",
+      "response": "We value being accurate, reliability and transparency.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a0-lexical-case-punctuation",
+      "task_id": "task.sense.en.a0.lexis.01.o01.001.production",
+      "response": "Hello!",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-lexical-hi-target",
+      "task_id": "task.sense.en.a0.lexis.01.o01.002.production",
+      "response": "Hi",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-lexical-hi-alternative",
+      "task_id": "task.sense.en.a0.lexis.01.o01.002.production",
+      "response": "Hello",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
     }
   ]
 }

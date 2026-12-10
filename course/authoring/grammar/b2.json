@@ -164,17 +164,20 @@
         {
           "phase": "controlled",
           "prompt": "Выбери, если человек принёс ненужный документ: needn't have brought/didn't need to bring.",
-          "reference": "needn't have brought"
+          "reference": "needn't have brought",
+          "criterion": "Цель — распознать needn't have + past participle как явно указывающее на уже совершённое ненужное действие. Didn't need to не кодирует совершённость; в задании требуется выбор более явно выражающей данный факт формы."
         },
         {
           "phase": "transfer",
           "prompt": "Объясни два случая: зря распечатал билет и не было необходимости вызывать такси, поэтому не вызвал.",
-          "reference": "I needn't have printed the ticket. I didn't need to call a taxi, so I didn't."
+          "reference": "I needn't have printed the ticket. I didn't need to call a taxi, so I didn't.",
+          "criterion": "Проверь два независимых компонента: needn't have + past participle для уже совершённого ненужного действия; didn't need to + infinitive и указание, что действие не выполнено, для второго случая. Правильный пересказ без этих форм не подтверждает целевой контраст; не считать альтернативу ошибкой только из-за отличия от эталона."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что зря приехали рано.",
-          "reference": "We needn't have arrived so early."
+          "reference": "We needn't have arrived so early.",
+          "criterion": "Цель — needn't have + past participle для совершённого ненужного действия. В заданном контексте уже известно, что поездка состоялась; didn't need to + infinitive грамматически допустимо и может описывать эту ситуацию, но само по себе не выражает совершённость и не подтверждает целевую форму. При таком допустимом ответе verdict=correct, target=not_demonstrated; объясни отличие без объявления ответа ошибочным. Не утверждай, что didn't need to обязательно означает невыполненное действие."
         }
       ]
     },

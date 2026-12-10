@@ -364,17 +364,20 @@
         {
           "phase": "controlled",
           "prompt": "Выбери: I stopped ___ (buy) coffee on my way home (цель остановки).",
-          "reference": "to buy"
+          "reference": "to buy",
+          "criterion": "Цель — stop + to-infinitive для цели остановки. Ответ с одной формой достаточен для этого пропуска; buying передаёт другой смысл."
         },
         {
           "phase": "transfer",
           "prompt": "Расскажи, что бросил пить кофе и остановился купить чай.",
-          "reference": "I stopped drinking coffee and stopped to buy tea."
+          "reference": "I stopped drinking coffee and stopped to buy tea.",
+          "criterion": "Для демонстрации нужны оба контраста stop + -ing (прекращение привычки) и stop + to-infinitive (цель остановки), каждый с нужным смыслом. Естественный пересказ другими глаголами может быть корректным, но не демонстрирует этот контраст. Один верный целевой контраст из двух — partial; ни одного в правильном пересказе — correct/not_demonstrated."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что помнишь, как закрыл дверь.",
-          "reference": "I remember locking the door."
+          "reference": "I remember locking the door.",
+          "criterion": "Цель — remember + -ing для воспоминания о завершённом действии. Remember to lock относится к необходимости не забыть действие; не считай это тем же смыслом. Правильный пересказ без remember + -ing не подтверждает целевую конструкцию."
         }
       ]
     },

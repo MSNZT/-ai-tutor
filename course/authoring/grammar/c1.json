@@ -439,17 +439,20 @@
         {
           "phase": "controlled",
           "prompt": "Исправь: We value accuracy, being reliable and transparency.",
-          "reference": "We value accuracy, reliability and transparency."
+          "reference": "We value accuracy, reliability and transparency.",
+          "criterion": "Цель — устранить единственный дефект параллельной структуры списка, сохранив три исходных смысла. Однородные существительные или однородные герундиальные конструкции допустимы. Если дефект остался, частичного достижения нет, даже если изменены слова. Не требуй идентичности эталону."
         },
         {
           "phase": "transfer",
           "prompt": "Отредактируй: The manager told the analyst that he must revise the report and checking the figures (analyst должен оба действия).",
-          "reference": "The manager told the analyst to revise the report and check the figures."
+          "reference": "The manager told the analyst to revise the report and check the figures.",
+          "criterion": "Два независимых требования: однозначно указать analyst как исполнителя обоих действий и обеспечить параллелизм revise/check. При выполнении одного из двух возможна частичная оценка. При сохранении обоих дефектов цель не продемонстрирована."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: She enjoys reading, to swim and cycling.",
-          "reference": "She enjoys reading, swimming and cycling."
+          "reference": "She enjoys reading, swimming and cycling.",
+          "criterion": "В исходном списке один целевой дефект — нарушение параллелизма форм. Требуется устранить его, сохранив смысл всех трёх действий. Если изменённый список по-прежнему содержит несовместимые синтаксические формы, verdict=incorrect, target=not_demonstrated, даже если ученик изменил ошибочный элемент. Любой естественный параллельный вариант с сохранением смысла допустим."
         }
       ]
     },
