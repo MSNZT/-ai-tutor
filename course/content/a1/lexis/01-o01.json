@@ -144,6 +144,90 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.012",
+      "expression": "uncle",
+      "meaning_ru": "дядя",
+      "pos": "noun",
+      "example": "My uncle lives in York.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.013",
+      "expression": "aunt",
+      "meaning_ru": "тётя",
+      "pos": "noun",
+      "example": "My aunt has two children.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.014",
+      "expression": "cousin",
+      "meaning_ru": "двоюродный брат или сестра",
+      "pos": "noun",
+      "example": "My cousin studies art.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.015",
+      "expression": "floor",
+      "meaning_ru": "пол",
+      "pos": "noun",
+      "example": "The bag is on the floor.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.016",
+      "expression": "garden",
+      "meaning_ru": "сад",
+      "pos": "noun",
+      "example": "We have a small garden.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.017",
+      "expression": "neighbour",
+      "meaning_ru": "сосед (BrE spelling)",
+      "pos": "noun",
+      "example": "My neighbour is friendly.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.018",
+      "expression": "friendly",
+      "meaning_ru": "дружелюбный",
+      "pos": "adjective",
+      "example": "Our teacher is friendly.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +426,132 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (кудрявые волосы). He has short ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.012.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My uncle lives in York.» объясни по-русски значение выражения «uncle».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.012.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дядя). My mother's brother is my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.013.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My aunt has two children.» объясни по-русски значение выражения «aunt».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.013.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (тётя). My father's sister is my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.014.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My cousin studies art.» объясни по-русски значение выражения «cousin».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.014.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (двоюродный брат или сестра). My aunt's son is my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.015.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The bag is on the floor.» объясни по-русски значение выражения «floor».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.015.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пол). Don't leave your books on the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.016.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have a small garden.» объясни по-русски значение выражения «garden».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.016.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сад). The children play in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.017.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My neighbour is friendly.» объясни по-русски значение выражения «neighbour».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.017.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сосед (BrE spelling)). The person next door is my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.018.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our teacher is friendly.» объясни по-русски значение выражения «friendly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.018.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дружелюбный). The staff are very ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

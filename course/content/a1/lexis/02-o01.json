@@ -132,6 +132,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.011",
+      "expression": "maths",
+      "meaning_ru": "математика (BrE)",
+      "pos": "noun",
+      "example": "Maths is my favourite subject.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.012",
+      "expression": "history",
+      "meaning_ru": "история как предмет",
+      "pos": "noun",
+      "example": "We have history today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.013",
+      "expression": "factory",
+      "meaning_ru": "фабрика, завод",
+      "pos": "noun",
+      "example": "He works in a factory.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +348,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (библиотека). Let's study at the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.011.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Maths is my favourite subject.» объясни по-русски значение выражения «maths».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.011.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (математика (BrE)). We study ___ on Tuesdays (BrE).",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.012.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have history today.» объясни по-русски значение выражения «history».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.012.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (история как предмет). I enjoy studying ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.013.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He works in a factory.» объясни по-русски значение выражения «factory».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.013.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (фабрика, завод). Cars are made in a ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

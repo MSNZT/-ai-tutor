@@ -96,6 +96,30 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.008",
+      "expression": "hafta",
+      "meaning_ru": "разговорное произношение have to",
+      "pos": "contraction",
+      "example": "I hafta leave now.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.009",
+      "expression": "gotcha",
+      "meaning_ru": "понял тебя (неформально)",
+      "pos": "formula",
+      "example": "Oh, gotcha. Thanks.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -159,6 +183,24 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «Oh, got you. Thanks.» объясни по-русски значение выражения «got you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.008.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I hafta leave now.» объясни по-русски значение выражения «hafta».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.009.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Oh, gotcha. Thanks.» объясни по-русски значение выражения «gotcha».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

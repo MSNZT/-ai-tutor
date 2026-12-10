@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.009",
+      "expression": "iron out",
+      "meaning_ru": "устранить небольшие проблемы",
+      "pos": "phrasal_verb",
+      "example": "We need to iron out the details.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.010",
+      "expression": "fall through",
+      "meaning_ru": "сорваться, не состояться",
+      "pos": "phrasal_verb",
+      "example": "The deal might fall through.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.011",
+      "expression": "a rule of thumb",
+      "meaning_ru": "практическое приблизительное правило",
+      "pos": "idiom",
+      "example": "It's a useful rule of thumb.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.012",
+      "expression": "get the ball rolling",
+      "meaning_ru": "запустить процесс (неформально)",
+      "pos": "idiom",
+      "example": "Let's get the ball rolling.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (взаимовыгодная ситуация). The agreement could create ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.009.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to iron out the details.» объясни по-русски значение выражения «iron out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.009.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (устранить небольшие проблемы). Let's ___ the remaining issues.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.010.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The deal might fall through.» объясни по-русски значение выражения «fall through».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.010.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сорваться, не состояться). We need a backup if the plans ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.011.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's a useful rule of thumb.» объясни по-русски значение выражения «a rule of thumb».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.011.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (практическое приблизительное правило). As ___, allow extra time.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.012.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's get the ball rolling.» объясни по-русски значение выражения «get the ball rolling».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.012.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (запустить процесс (неформально)). We need someone to ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

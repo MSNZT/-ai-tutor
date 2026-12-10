@@ -108,6 +108,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.009",
+      "expression": "count me in",
+      "meaning_ru": "я участвую, рассчитывай на меня (разговорно)",
+      "pos": "formula",
+      "example": "Going hiking? Count me in!",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.010",
+      "expression": "no way",
+      "meaning_ru": "да ну! или ни за что (разговорно)",
+      "pos": "formula",
+      "example": "You won the prize? No way!",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.011",
+      "expression": "take it easy",
+      "meaning_ru": "не напрягайся, отдыхай (разговорно)",
+      "pos": "formula",
+      "example": "You've worked enough. Take it easy.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +288,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (никогда об этом не слышал (разговорно)). I don't know that band. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.009.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Going hiking? Count me in!» объясни по-русски значение выражения «count me in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.009.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я участвую, рассчитывай на меня (разговорно)). We're starting a book club. — ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.010.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You won the prize? No way!» объясни по-русски значение выражения «no way».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.010.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (да ну! или ни за что (разговорно)). You met the singer? — ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.011.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You've worked enough. Take it easy.» объясни по-русски значение выражения «take it easy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.011.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (не напрягайся, отдыхай (разговорно)). Don't work too hard. ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

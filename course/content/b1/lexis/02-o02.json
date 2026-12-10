@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.009",
+      "expression": "give up",
+      "meaning_ru": "бросить, отказаться от попытки",
+      "pos": "phrasal_verb",
+      "example": "Don't give up yet.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.010",
+      "expression": "set up",
+      "meaning_ru": "организовать, создать",
+      "pos": "phrasal_verb",
+      "example": "They set up a club.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.011",
+      "expression": "look into",
+      "meaning_ru": "изучить проблему",
+      "pos": "phrasal_verb",
+      "example": "We'll look into the complaint.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.012",
+      "expression": "catch up with",
+      "meaning_ru": "догнать, наверстать относительно кого-либо",
+      "pos": "phrasal_verb",
+      "example": "I need to catch up with the class.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (с нетерпением ждать). I ___ hearing from you.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.009.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't give up yet.» объясни по-русски значение выражения «give up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.009.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (бросить, отказаться от попытки). She didn't want to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.010.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They set up a club.» объясни по-русски значение выражения «set up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.010.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (организовать, создать). We plan to ___ a new group.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.011.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We'll look into the complaint.» объясни по-русски значение выражения «look into».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.011.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (изучить проблему). Could you ___ this issue?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.012.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I need to catch up with the class.» объясни по-русски значение выражения «catch up with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.012.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (догнать, наверстать относительно кого-либо). He worked hard to ___ his classmates.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

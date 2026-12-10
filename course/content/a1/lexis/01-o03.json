@@ -144,6 +144,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.012",
+      "expression": "snow",
+      "meaning_ru": "снег",
+      "pos": "noun",
+      "example": "There's snow on the ground.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.013",
+      "expression": "foggy",
+      "meaning_ru": "туманный",
+      "pos": "adjective",
+      "example": "It's foggy this morning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.014",
+      "expression": "midnight",
+      "meaning_ru": "полночь",
+      "pos": "noun",
+      "example": "The shop closes at midnight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.015",
+      "expression": "weekend",
+      "meaning_ru": "выходные",
+      "pos": "noun",
+      "example": "I work at the weekend.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +390,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (градусы (температура)). It's ten ___ today.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.012.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's snow on the ground.» объясни по-русски значение выражения «snow».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.012.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (снег). The mountains are covered in ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.013.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's foggy this morning.» объясни по-русски значение выражения «foggy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.013.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (туманный). Drive slowly; it's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.014.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The shop closes at midnight.» объясни по-русски значение выражения «midnight».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.014.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (полночь). The film ends at ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.015.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I work at the weekend.» объясни по-русски значение выражения «weekend».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.015.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выходные). See you next ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

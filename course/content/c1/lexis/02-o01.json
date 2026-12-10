@@ -120,6 +120,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.010",
+      "expression": "assertive",
+      "meaning_ru": "уверенно отстаивающий позицию без обязательной агрессии",
+      "pos": "adjective",
+      "example": "She was assertive but polite.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.011",
+      "expression": "aggressive",
+      "meaning_ru": "агрессивный, напористый до враждебности",
+      "pos": "adjective",
+      "example": "His tone became aggressive.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.012",
+      "expression": "sanction",
+      "meaning_ru": "официальное разрешение",
+      "pos": "noun",
+      "example": "The action required official sanction.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.013",
+      "expression": "sanction",
+      "meaning_ru": "санкция, ограничительная мера",
+      "pos": "noun",
+      "example": "A sanction was imposed on the company.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +330,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (сомнение, оговорка). My main ___ concerns cost.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.010.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She was assertive but polite.» объясни по-русски значение выражения «assertive».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.010.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (уверенно отстаивающий позицию без обязательной агрессии). An ___ response can set boundaries.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.011.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «His tone became aggressive.» объясни по-русски значение выражения «aggressive».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.011.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (агрессивный, напористый до враждебности). The reply sounded unnecessarily ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.012.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The action required official sanction.» объясни по-русски значение выражения «sanction».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.012.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (официальное разрешение). The committee gave its ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.013.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A sanction was imposed on the company.» объясни по-русски значение выражения «sanction».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.013.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (санкция, ограничительная мера). The regulator imposed a financial ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

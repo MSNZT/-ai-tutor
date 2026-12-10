@@ -132,6 +132,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.011",
+      "expression": "arrival",
+      "meaning_ru": "прибытие",
+      "pos": "noun",
+      "example": "Our arrival is at six.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.012",
+      "expression": "connecting flight",
+      "meaning_ru": "стыковочный рейс",
+      "pos": "noun",
+      "example": "We missed our connecting flight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.013",
+      "expression": "destination",
+      "meaning_ru": "пункт назначения",
+      "pos": "noun",
+      "example": "Rome is our destination.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.014",
+      "expression": "reservation",
+      "meaning_ru": "бронирование",
+      "pos": "noun",
+      "example": "I have a reservation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.015",
+      "expression": "rent",
+      "meaning_ru": "арендовать",
+      "pos": "verb",
+      "example": "We rent a small flat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +372,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (отменить бронирование). Can I ___ online?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.011.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our arrival is at six.» объясни по-русски значение выражения «arrival».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.011.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (прибытие). Check the ___ time.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.012.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We missed our connecting flight.» объясни по-русски значение выражения «connecting flight».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.012.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стыковочный рейс). Do I have time to catch my ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.013.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Rome is our destination.» объясни по-русски значение выражения «destination».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.013.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пункт назначения). What's your final ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.014.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have a reservation.» объясни по-русски значение выражения «reservation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.014.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (бронирование). Can you confirm my ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.015.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We rent a small flat.» объясни по-русски значение выражения «rent».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.015.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (арендовать). Can we ___ a car here?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

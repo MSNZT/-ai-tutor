@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.009",
+      "expression": "dangerous",
+      "meaning_ru": "опасный",
+      "pos": "adjective",
+      "example": "That road is dangerous.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.010",
+      "expression": "successful",
+      "meaning_ru": "успешный",
+      "pos": "adjective",
+      "example": "The project was successful.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.011",
+      "expression": "unusual",
+      "meaning_ru": "необычный",
+      "pos": "adjective",
+      "example": "That's unusual weather.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.012",
+      "expression": "agreement",
+      "meaning_ru": "соглашение",
+      "pos": "noun",
+      "example": "We reached an agreement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (улучшение). We noticed a clear ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That road is dangerous.» объясни по-русски значение выражения «dangerous».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.009.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (опасный). It's ___ to drive too fast.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.010.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The project was successful.» объясни по-русски значение выражения «successful».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.010.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (успешный). It was a ___ event.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's unusual weather.» объясни по-русски значение выражения «unusual».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.011.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (необычный). We heard an ___ sound.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We reached an agreement.» объясни по-русски значение выражения «agreement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.012.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (соглашение). They signed an ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

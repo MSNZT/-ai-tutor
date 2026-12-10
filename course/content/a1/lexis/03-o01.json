@@ -120,6 +120,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.010",
+      "expression": "make breakfast",
+      "meaning_ru": "готовить завтрак",
+      "pos": "collocation",
+      "example": "I make breakfast for the family.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.011",
+      "expression": "take a shower",
+      "meaning_ru": "принимать душ",
+      "pos": "collocation",
+      "example": "I take a shower before work.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.012",
+      "expression": "have fun",
+      "meaning_ru": "веселиться",
+      "pos": "collocation",
+      "example": "We have fun together.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +318,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (заводить друзей). I want to ___ at college.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.010.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I make breakfast for the family.» объясни по-русски значение выражения «make breakfast».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.010.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (готовить завтрак). Can you ___ tomorrow?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.011.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I take a shower before work.» объясни по-русски значение выражения «take a shower».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.011.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (принимать душ). I'll ___ after the run.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.012.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have fun together.» объясни по-русски значение выражения «have fun».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.012.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (веселиться). ___ at the party!",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

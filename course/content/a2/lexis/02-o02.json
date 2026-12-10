@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.009",
+      "expression": "delivery",
+      "meaning_ru": "доставка",
+      "pos": "noun",
+      "example": "Delivery takes two days.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.010",
+      "expression": "warranty",
+      "meaning_ru": "гарантия на товар",
+      "pos": "noun",
+      "example": "The phone has a two-year warranty.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.011",
+      "expression": "available",
+      "meaning_ru": "имеющийся, доступный",
+      "pos": "adjective",
+      "example": "The room is available tonight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.012",
+      "expression": "confirm a booking",
+      "meaning_ru": "подтвердить бронирование",
+      "pos": "collocation",
+      "example": "Please confirm a booking by email.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (перенести на другое время). I need to ___ my appointment.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.009.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Delivery takes two days.» объясни по-русски значение выражения «delivery».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.009.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доставка). Is ___ free?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.010.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The phone has a two-year warranty.» объясни по-русски значение выражения «warranty».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.010.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (гарантия на товар). Is it still under ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.011.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The room is available tonight.» объясни по-русски значение выражения «available».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.011.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (имеющийся, доступный). Is this size ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.012.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please confirm a booking by email.» объясни по-русски значение выражения «confirm a booking».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.012.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подтвердить бронирование). I need to ___ for tomorrow.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -96,6 +96,30 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.008",
+      "expression": "yeah, right",
+      "meaning_ru": "ну да, конечно (может быть сарказмом)",
+      "pos": "formula",
+      "example": "He says he'll be early. Yeah, right.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.009",
+      "expression": "go figure",
+      "meaning_ru": "вот и пойми, странно (разговорно)",
+      "pos": "formula",
+      "example": "The cheaper option works better. Go figure.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -159,6 +183,24 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «He arrived early? That's a first.» объясни по-русски значение выражения «that's a first».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.008.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He says he'll be early. Yeah, right.» объясни по-русски значение выражения «yeah, right».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The cheaper option works better. Go figure.» объясни по-русски значение выражения «go figure».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

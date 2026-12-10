@@ -78,3 +78,5 @@ Offline TTS decision: no mandatory human recordings. `audio_render.py` creates v
 
 ## Practice planner draft.11
 `learning.PracticeCourse` and `PracticeStore` add a separate local text-practice scheduler, per-sense lexical targets, one active attempt/resume, provisional observations, 24-hour minimum grammar delayed practice and 1/3/7/14/30-day repeat intervals. No independent mastery, no speech credit from text, no model integration. See [LEARNING_STANDARD.md](LEARNING_STANDARD.md).
+
+Draft.12: 823 lexical records and 1660 lexical practice prompts, 223 new records across A0–C1; all still draft. No calibrated proficiency claim.

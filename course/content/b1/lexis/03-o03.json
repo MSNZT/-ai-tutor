@@ -108,6 +108,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.009",
+      "expression": "inform",
+      "meaning_ru": "информировать, сообщать",
+      "pos": "verb",
+      "example": "Please inform us of any changes.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.010",
+      "expression": "arrangement",
+      "meaning_ru": "договорённость, организация",
+      "pos": "noun",
+      "example": "We made an arrangement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.011",
+      "expression": "inconvenience",
+      "meaning_ru": "неудобство",
+      "pos": "noun",
+      "example": "We apologise for the inconvenience.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +288,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (доступный, свободный). Are you ___ tomorrow?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.009.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please inform us of any changes.» объясни по-русски значение выражения «inform».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.009.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (информировать, сообщать). We will ___ you by email.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.010.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We made an arrangement.» объясни по-русски значение выражения «arrangement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.010.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (договорённость, организация). Please confirm the new ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.011.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We apologise for the inconvenience.» объясни по-русски значение выражения «inconvenience».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.011.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неудобство). Sorry for any ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -144,6 +144,90 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.012",
+      "expression": "find",
+      "meaning_ru": "находить",
+      "pos": "verb",
+      "example": "I found my keys yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.013",
+      "expression": "think",
+      "meaning_ru": "думать",
+      "pos": "verb",
+      "example": "I thought about it yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.014",
+      "expression": "know",
+      "meaning_ru": "знать",
+      "pos": "verb",
+      "example": "I knew the answer.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.015",
+      "expression": "leave",
+      "meaning_ru": "уходить, уезжать",
+      "pos": "verb",
+      "example": "We left early.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.016",
+      "expression": "meet",
+      "meaning_ru": "встречать",
+      "pos": "verb",
+      "example": "I met Jo on Monday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.017",
+      "expression": "send",
+      "meaning_ru": "отправлять",
+      "pos": "verb",
+      "example": "I sent an email.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.018",
+      "expression": "read",
+      "meaning_ru": "читать (past произносится /red/)",
+      "pos": "verb",
+      "example": "I read the book yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +426,132 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (давать). Yesterday he ___ me a pen.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I found my keys yesterday.» объясни по-русски значение выражения «find».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.012.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (находить). She ___ her wallet last night.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.013.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I thought about it yesterday.» объясни по-русски значение выражения «think».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.013.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (думать). He ___ about the problem last night.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.014.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I knew the answer.» объясни по-русски значение выражения «know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.014.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (знать). She ___ the answer yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.015.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We left early.» объясни по-русски значение выражения «leave».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.015.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (уходить, уезжать). Yesterday I ___ at six.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.016.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I met Jo on Monday.» объясни по-русски значение выражения «meet».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.016.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (встречать). Yesterday we ___ our friends.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.017.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I sent an email.» объясни по-русски значение выражения «send».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.017.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отправлять). She ___ a letter yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.018.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I read the book yesterday.» объясни по-русски значение выражения «read».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.018.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (читать (past произносится /red/)). Yesterday I ___ a short story.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -144,6 +144,90 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.012",
+      "expression": "jacket",
+      "meaning_ru": "куртка, пиджак",
+      "pos": "noun",
+      "example": "Take a warm jacket.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.013",
+      "expression": "socks",
+      "meaning_ru": "носки",
+      "pos": "noun",
+      "example": "These socks are clean.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.014",
+      "expression": "rice",
+      "meaning_ru": "рис",
+      "pos": "noun",
+      "example": "We eat rice with fish.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.015",
+      "expression": "cheese",
+      "meaning_ru": "сыр",
+      "pos": "noun",
+      "example": "This cheese is delicious.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.016",
+      "expression": "fruit",
+      "meaning_ru": "фрукты",
+      "pos": "noun",
+      "example": "I eat fruit every day.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.017",
+      "expression": "cash",
+      "meaning_ru": "наличные деньги",
+      "pos": "noun",
+      "example": "I paid in cash.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.018",
+      "expression": "change",
+      "meaning_ru": "сдача",
+      "pos": "noun",
+      "example": "Here's your change.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +426,132 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (дорогой). That restaurant is too ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.012.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take a warm jacket.» объясни по-русски значение выражения «jacket».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.012.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (куртка, пиджак). It's cold; put on your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.013.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «These socks are clean.» объясни по-русски значение выражения «socks».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.013.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (носки). I need a pair of ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.014.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We eat rice with fish.» объясни по-русски значение выражения «rice».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.014.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (рис). I'd like some ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.015.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This cheese is delicious.» объясни по-русски значение выражения «cheese».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.015.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сыр). A sandwich with ___, please.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.016.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I eat fruit every day.» объясни по-русски значение выражения «fruit».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.016.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (фрукты). Buy some ___ for breakfast.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.017.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I paid in cash.» объясни по-русски значение выражения «cash».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.017.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (наличные деньги). Can I pay in ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.018.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Here's your change.» объясни по-русски значение выражения «change».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.018.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сдача). Keep the ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

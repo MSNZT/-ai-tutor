@@ -120,6 +120,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.010",
+      "expression": "redistribution",
+      "meaning_ru": "перераспределение",
+      "pos": "noun",
+      "example": "Redistribution may reduce inequality.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.011",
+      "expression": "marginalised",
+      "meaning_ru": "маргинализированный, исключённый из полноценного участия",
+      "pos": "adjective",
+      "example": "The policy affects marginalised groups.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.012",
+      "expression": "reciprocity",
+      "meaning_ru": "взаимность",
+      "pos": "noun",
+      "example": "Trust depends on reciprocity.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.013",
+      "expression": "legitimacy",
+      "meaning_ru": "легитимность, признанная обоснованность власти",
+      "pos": "noun",
+      "example": "The process strengthened legitimacy.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.014",
+      "expression": "unintended consequence",
+      "meaning_ru": "непредвиденное последствие",
+      "pos": "noun",
+      "example": "The measure had an unintended consequence.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +342,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (институциональная инерция). The proposal faces ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.010.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Redistribution may reduce inequality.» объясни по-русски значение выражения «redistribution».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.010.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перераспределение). The debate concerns income ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.011.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The policy affects marginalised groups.» объясни по-русски значение выражения «marginalised».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.011.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (маргинализированный, исключённый из полноценного участия). The study included ___ communities.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.012.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Trust depends on reciprocity.» объясни по-русски значение выражения «reciprocity».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.012.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взаимность). The partnership is based on ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.013.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The process strengthened legitimacy.» объясни по-русски значение выражения «legitimacy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.013.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (легитимность, признанная обоснованность власти). Transparency may enhance ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.014.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The measure had an unintended consequence.» объясни по-русски значение выражения «unintended consequence».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.014.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (непредвиденное последствие). Consider each possible ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

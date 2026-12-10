@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.009",
+      "expression": "preservative",
+      "meaning_ru": "консервант (не презерватив)",
+      "pos": "noun",
+      "example": "The product contains a preservative.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.010",
+      "expression": "decade",
+      "meaning_ru": "десятилетие (не декада из десяти дней)",
+      "pos": "noun",
+      "example": "The project lasted a decade.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.011",
+      "expression": "prospect",
+      "meaning_ru": "перспектива, возможность (не проспект как улица)",
+      "pos": "noun",
+      "example": "There is a prospect of change.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.012",
+      "expression": "complexion",
+      "meaning_ru": "цвет и состояние кожи лица (не комплекция)",
+      "pos": "noun",
+      "example": "She has a fair complexion.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (всесторонний, полный (не просто понятный)). We need a ___ review.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.009.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The product contains a preservative.» объясни по-русски значение выражения «preservative».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.009.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (консервант (не презерватив)). This ___ extends shelf life.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.010.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The project lasted a decade.» объясни по-русски значение выражения «decade».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.010.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (десятилетие (не декада из десяти дней)). Ten years make a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.011.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There is a prospect of change.» объясни по-русски значение выражения «prospect».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.011.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перспектива, возможность (не проспект как улица)). The ___ of a new role excites her.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.012.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She has a fair complexion.» объясни по-русски значение выражения «complexion».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.012.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (цвет и состояние кожи лица (не комплекция)). Sunlight can affect your ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

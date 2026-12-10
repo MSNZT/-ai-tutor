@@ -120,6 +120,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.010",
+      "expression": "email address",
+      "meaning_ru": "адрес электронной почты",
+      "pos": "noun",
+      "example": "My email address is on the form.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.011",
+      "expression": "street",
+      "meaning_ru": "улица",
+      "pos": "noun",
+      "example": "I live on King Street.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +306,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (адрес проживания или почтовый адрес). Please write your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.010.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My email address is on the form.» объясни по-русски значение выражения «email address».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.010.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (адрес электронной почты). Write your ___ here.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.011.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I live on King Street.» объясни по-русски значение выражения «street».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.011.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (улица). What is the name of your ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

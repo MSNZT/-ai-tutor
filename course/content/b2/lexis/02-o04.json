@@ -108,6 +108,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.009",
+      "expression": "notify",
+      "meaning_ru": "уведомлять (формальный контекст)",
+      "pos": "verb",
+      "example": "Please notify us of changes.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.010",
+      "expression": "obtain",
+      "meaning_ru": "получать (формальный контекст)",
+      "pos": "verb",
+      "example": "You must obtain permission.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +276,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (любезно, пожалуйста (формальный регистр)). ___ send the document by Friday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.009.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please notify us of changes.» объясни по-русски значение выражения «notify».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.009.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (уведомлять (формальный контекст)). We will ___ all applicants.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.010.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You must obtain permission.» объясни по-русски значение выражения «obtain».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.010.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (получать (формальный контекст)). Please ___ written consent.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

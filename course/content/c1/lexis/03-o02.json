@@ -108,6 +108,42 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.009",
+      "expression": "not my finest hour",
+      "meaning_ru": "не лучший мой момент (самоирония)",
+      "pos": "formula",
+      "example": "I sent it to the wrong person. Not my finest hour.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.010",
+      "expression": "pull the other one",
+      "meaning_ru": "да ладно, не верю (разговорно, BrE)",
+      "pos": "idiom",
+      "example": "You finished in five minutes? Pull the other one.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.011",
+      "expression": "that's putting it mildly",
+      "meaning_ru": "это мягко сказано",
+      "pos": "formula",
+      "example": "It was a bit chaotic. — That's putting it mildly.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -180,6 +216,33 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «It's a total failure. — I wouldn't go that far.» объясни по-русски значение выражения «I wouldn't go that far».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I sent it to the wrong person. Not my finest hour.» объясни по-русски значение выражения «not my finest hour».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.010.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You finished in five minutes? Pull the other one.» объясни по-русски значение выражения «pull the other one».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It was a bit chaotic. — That's putting it mildly.» объясни по-русски значение выражения «that's putting it mildly».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

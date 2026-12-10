@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.009",
+      "expression": "exert influence",
+      "meaning_ru": "оказывать влияние",
+      "pos": "collocation",
+      "example": "Interest groups exert influence.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.010",
+      "expression": "warrant further investigation",
+      "meaning_ru": "заслуживать дальнейшего исследования",
+      "pos": "collocation",
+      "example": "The anomalies warrant further investigation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.011",
+      "expression": "call into question",
+      "meaning_ru": "ставить под сомнение",
+      "pos": "collocation",
+      "example": "The evidence calls into question the conclusion.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.012",
+      "expression": "bridge the gap",
+      "meaning_ru": "сокращать разрыв",
+      "pos": "collocation",
+      "example": "The scheme aims to bridge the gap.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (пролить свет на). The study may ___ the causes.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.009.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Interest groups exert influence.» объясни по-русски значение выражения «exert influence».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.009.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оказывать влияние). These factors can ___ on policy.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.010.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The anomalies warrant further investigation.» объясни по-русски значение выражения «warrant further investigation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.010.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заслуживать дальнейшего исследования). These findings ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.011.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The evidence calls into question the conclusion.» объясни по-русски значение выражения «call into question».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.011.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ставить под сомнение). The new data may ___ the assumption.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.012.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The scheme aims to bridge the gap.» объясни по-русски значение выражения «bridge the gap».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.012.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сокращать разрыв). We need to ___ between theory and practice.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -120,6 +120,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.010",
+      "expression": "overstate",
+      "meaning_ru": "преувеличивать",
+      "pos": "verb",
+      "example": "The report may overstate the benefits.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.011",
+      "expression": "substantiate",
+      "meaning_ru": "подкреплять доказательствами",
+      "pos": "verb",
+      "example": "Can you substantiate that claim?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.012",
+      "expression": "contingent on",
+      "meaning_ru": "зависящий от условия",
+      "pos": "phrase",
+      "example": "Approval is contingent on funding.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.013",
+      "expression": "untenable",
+      "meaning_ru": "несостоятельный, невыдерживающий критики",
+      "pos": "adjective",
+      "example": "The claim became untenable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.014",
+      "expression": "corroborate",
+      "meaning_ru": "подтверждать независимыми данными",
+      "pos": "verb",
+      "example": "The records corroborate the account.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +342,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (опровержение, ответ на возражение). He offered a detailed ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.010.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The report may overstate the benefits.» объясни по-русски значение выражения «overstate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.010.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (преувеличивать). Don't ___ the significance.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.011.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you substantiate that claim?» объясни по-русски значение выражения «substantiate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.011.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подкреплять доказательствами). The author failed to ___ the conclusion.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.012.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Approval is contingent on funding.» объясни по-русски значение выражения «contingent on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.012.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зависящий от условия). The decision is ___ further evidence.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.013.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The claim became untenable.» объясни по-русски значение выражения «untenable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.013.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несостоятельный, невыдерживающий критики). That position is ___ given the evidence.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.014.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The records corroborate the account.» объясни по-русски значение выражения «corroborate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.014.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подтверждать независимыми данными). We need evidence to ___ the finding.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

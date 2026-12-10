@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o02.009",
+      "expression": "a Pandora's box",
+      "meaning_ru": "источник множества непредвиденных проблем",
+      "pos": "idiom",
+      "example": "The decision opened a Pandora's box.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o02.010",
+      "expression": "the writing on the wall",
+      "meaning_ru": "явные признаки будущей неприятности",
+      "pos": "idiom",
+      "example": "The writing was on the wall.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o02.011",
+      "expression": "a silver lining",
+      "meaning_ru": "положительная сторона неприятной ситуации",
+      "pos": "idiom",
+      "example": "There was a silver lining to the delay.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o02.012",
+      "expression": "a sticking point",
+      "meaning_ru": "препятствие для достижения соглашения",
+      "pos": "idiom",
+      "example": "Funding remains a sticking point.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (не уловить суть). Don't ___ of the argument.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.009.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The decision opened a Pandora's box.» объясни по-русски значение выражения «a Pandora's box».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.009.production",
+      "sense_id": "sense.en.c1.lexis.02.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (источник множества непредвиденных проблем). The reform could open ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.010.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The writing was on the wall.» объясни по-русски значение выражения «the writing on the wall».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.010.production",
+      "sense_id": "sense.en.c1.lexis.02.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (явные признаки будущей неприятности). They ignored ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.011.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was a silver lining to the delay.» объясни по-русски значение выражения «a silver lining».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.011.production",
+      "sense_id": "sense.en.c1.lexis.02.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (положительная сторона неприятной ситуации). We found ___ in the setback.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.012.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Funding remains a sticking point.» объясни по-русски значение выражения «a sticking point».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o02.012.production",
+      "sense_id": "sense.en.c1.lexis.02.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (препятствие для достижения соглашения). The price is still ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

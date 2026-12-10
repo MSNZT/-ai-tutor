@@ -132,6 +132,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.011",
+      "expression": "raise",
+      "meaning_ru": "поднимать что-либо",
+      "pos": "verb",
+      "example": "Raise your hand.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.012",
+      "expression": "rise",
+      "meaning_ru": "подниматься, расти самостоятельно",
+      "pos": "verb",
+      "example": "Prices rise in winter.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.013",
+      "expression": "avoid",
+      "meaning_ru": "избегать",
+      "pos": "verb",
+      "example": "We avoid busy roads.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.014",
+      "expression": "prevent",
+      "meaning_ru": "предотвращать",
+      "pos": "verb",
+      "example": "The lock prevents theft.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +360,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (поездка как событие или путешествие). How was your ___ to Rome?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.011.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Raise your hand.» объясни по-русски значение выражения «raise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.011.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (поднимать что-либо). Please ___ the temperature.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.012.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Prices rise in winter.» объясни по-русски значение выражения «rise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.012.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подниматься, расти самостоятельно). Temperatures ___ in spring.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.013.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We avoid busy roads.» объясни по-русски значение выражения «avoid».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.013.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (избегать). Try to ___ unnecessary delays.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.014.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The lock prevents theft.» объясни по-русски значение выражения «prevent».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.014.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (предотвращать). We need to ___ further damage.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

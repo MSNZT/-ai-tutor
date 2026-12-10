@@ -120,6 +120,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.010",
+      "expression": "attrition",
+      "meaning_ru": "выбывание участников",
+      "pos": "noun",
+      "example": "Attrition affected the sample.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.011",
+      "expression": "reproducibility",
+      "meaning_ru": "воспроизводимость результатов",
+      "pos": "noun",
+      "example": "Open methods support reproducibility.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.012",
+      "expression": "benchmark",
+      "meaning_ru": "ориентир для сравнения",
+      "pos": "noun",
+      "example": "The earlier trial provides a benchmark.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.013",
+      "expression": "intervention",
+      "meaning_ru": "вмешательство, целевая мера",
+      "pos": "noun",
+      "example": "The intervention was evaluated.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.014",
+      "expression": "operationalise",
+      "meaning_ru": "операционализировать, выразить понятие через измеряемые показатели",
+      "pos": "verb",
+      "example": "Researchers operationalise the construct.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +342,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (обобщение, перенос вывода). The finding does not justify broad ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.010.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Attrition affected the sample.» объясни по-русски значение выражения «attrition».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.010.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выбывание участников). The authors report high ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.011.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Open methods support reproducibility.» объясни по-русски значение выражения «reproducibility».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.011.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (воспроизводимость результатов). The journal emphasises ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.012.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The earlier trial provides a benchmark.» объясни по-русски значение выражения «benchmark».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.012.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ориентир для сравнения). We need a comparable ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.013.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The intervention was evaluated.» объясни по-русски значение выражения «intervention».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.013.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вмешательство, целевая мера). The study tested a new ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.014.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Researchers operationalise the construct.» объясни по-русски значение выражения «operationalise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.014.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (операционализировать, выразить понятие через измеряемые показатели). We must ___ the concept before measuring it.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

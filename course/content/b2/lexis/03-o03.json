@@ -108,6 +108,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.009",
+      "expression": "a rip-off",
+      "meaning_ru": "обдираловка (неформально)",
+      "pos": "noun",
+      "example": "That ticket is a rip-off.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.010",
+      "expression": "dodgy",
+      "meaning_ru": "сомнительный, подозрительный (разговорно, особенно BrE)",
+      "pos": "adjective",
+      "example": "That website looks dodgy.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -236,6 +260,24 @@
       "prompt": "Заполни пропуск по смыслу (разочаровывающий (нейтральное описание)). The result was ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.009.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That ticket is a rip-off.» объясни по-русски значение выражения «a rip-off».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.010.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That website looks dodgy.» объясни по-русски значение выражения «dodgy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
     },
     {
       "id": "task.en.b2.lexis.03.o03.lexical_transfer",

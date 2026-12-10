@@ -108,6 +108,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.009",
+      "expression": "don't worry",
+      "meaning_ru": "не волнуйся",
+      "pos": "formula",
+      "example": "Don't worry, I'm here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.010",
+      "expression": "that's right",
+      "meaning_ru": "это верно",
+      "pos": "formula",
+      "example": "Is this your bag? That's right.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +276,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (не могу, не может, сокращение cannot). I ___ come today.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.009.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't worry, I'm here.» объясни по-русски значение выражения «don't worry».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.009.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (не волнуйся). It's okay. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.010.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Is this your bag? That's right.» объясни по-русски значение выражения «that's right».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.010.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (это верно). Is your name Sam? — ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

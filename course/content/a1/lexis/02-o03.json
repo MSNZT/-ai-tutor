@@ -132,6 +132,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.011",
+      "expression": "wash my face",
+      "meaning_ru": "умывать лицо (о себе)",
+      "pos": "collocation",
+      "example": "I wash my face in the morning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.012",
+      "expression": "clean the room",
+      "meaning_ru": "убирать комнату",
+      "pos": "collocation",
+      "example": "I clean the room on Sunday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.013",
+      "expression": "stomach ache",
+      "meaning_ru": "боль в животе",
+      "pos": "noun",
+      "example": "I've got a stomach ache.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.014",
+      "expression": "feel better",
+      "meaning_ru": "чувствовать себя лучше",
+      "pos": "collocation",
+      "example": "I feel better today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +360,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (готовить ужин). I ___ every evening.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.011.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I wash my face in the morning.» объясни по-русски значение выражения «wash my face».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.011.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (умывать лицо (о себе)). After I get up, I ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.012.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I clean the room on Sunday.» объясни по-русски значение выражения «clean the room».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.012.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (убирать комнату). I need to ___ before guests arrive.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.013.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I've got a stomach ache.» объясни по-русски значение выражения «stomach ache».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.013.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (боль в животе). My stomach hurts; I have a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.014.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I feel better today.» объясни по-русски значение выражения «feel better».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.014.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чувствовать себя лучше). I hope you ___ soon.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

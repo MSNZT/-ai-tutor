@@ -108,6 +108,30 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.009",
+      "expression": "woulda",
+      "meaning_ru": "разговорное would have",
+      "pos": "contraction",
+      "example": "I woulda called you.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.010",
+      "expression": "ain't",
+      "meaning_ru": "неформальный или диалектный вариант am/is/are not и have/has not в контексте",
+      "pos": "contraction",
+      "example": "I ain't ready.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -180,6 +204,24 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «You shoulda called.» объясни по-русски значение выражения «shoulda».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I woulda called you.» объясни по-русски значение выражения «woulda».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.010.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I ain't ready.» объясни по-русски значение выражения «ain't».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

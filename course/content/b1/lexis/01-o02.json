@@ -120,6 +120,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.010",
+      "expression": "income",
+      "meaning_ru": "доход",
+      "pos": "noun",
+      "example": "His income has fallen.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.011",
+      "expression": "savings",
+      "meaning_ru": "сбережения",
+      "pos": "noun",
+      "example": "We used our savings.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.012",
+      "expression": "affordable",
+      "meaning_ru": "доступный по цене",
+      "pos": "adjective",
+      "example": "The hotel is affordable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.013",
+      "expression": "cancellation",
+      "meaning_ru": "отмена",
+      "pos": "noun",
+      "example": "We received a cancellation notice.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.014",
+      "expression": "reporter",
+      "meaning_ru": "репортёр",
+      "pos": "noun",
+      "example": "A reporter interviewed the mayor.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -282,6 +342,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (текущие общественно-политические события). We discussed ___ in class.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.010.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «His income has fallen.» объясни по-русски значение выражения «income».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.010.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доход). They depend on a regular ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.011.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We used our savings.» объясни по-русски значение выражения «savings».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.011.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сбережения). She put the money into her ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.012.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The hotel is affordable.» объясни по-русски значение выражения «affordable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.012.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доступный по цене). We're looking for an ___ option.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.013.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We received a cancellation notice.» объясни по-русски значение выражения «cancellation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.013.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отмена). There was a last-minute ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.014.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A reporter interviewed the mayor.» объясни по-русски значение выражения «reporter».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.014.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (репортёр). The ___ asked several questions.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

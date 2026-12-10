@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.009",
+      "expression": "misunderstanding",
+      "meaning_ru": "недопонимание",
+      "pos": "noun",
+      "example": "There was a misunderstanding.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.010",
+      "expression": "disapproval",
+      "meaning_ru": "неодобрение",
+      "pos": "noun",
+      "example": "She expressed disapproval.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.011",
+      "expression": "unavoidable",
+      "meaning_ru": "неизбежный",
+      "pos": "adjective",
+      "example": "Some delays are unavoidable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.012",
+      "expression": "overestimate",
+      "meaning_ru": "переоценивать",
+      "pos": "verb",
+      "example": "Don't overestimate the benefits.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (оценивание; существительное от evaluate). The committee requested an ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.009.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was a misunderstanding.» объясни по-русски значение выражения «misunderstanding».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.009.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (недопонимание). Clarify the issue to avoid a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.010.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She expressed disapproval.» объясни по-русски значение выражения «disapproval».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.010.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неодобрение). The decision met with widespread ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.011.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Some delays are unavoidable.» объясни по-русски значение выражения «unavoidable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.011.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неизбежный). The closure was ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.012.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't overestimate the benefits.» объясни по-русски значение выражения «overestimate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.012.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (переоценивать). We may ___ demand.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
