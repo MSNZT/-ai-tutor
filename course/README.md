@@ -49,3 +49,5 @@ Optional offline candidate preparation: `python3 course/lexical_candidates.py --
 ## Communication skills draft.7
 
 123 skill cases across reading (31), writing (20), speaking (31), pragmatics (28), integration (13), with 246 linked prompts, original sources and separate criteria/role context. See [SKILLS_STANDARD.md](SKILLS_STANDARD.md). 5 cases await audio assets; speech cases require runtime. `reader.py --allow-draft tasks material.en.b1.speaking.01.o01.case` returns public tasks only. No transcript-only speaking score.
+
+Use `python3 course/compile_skills.py --check` to verify all authored case, public stimulus and private scoring artifacts. In current draft only, omit `--check` to rebuild files after editing original sources; reviewed or revised files are not overwritten. Role policies and audio scripts are not provided by learner reader.
