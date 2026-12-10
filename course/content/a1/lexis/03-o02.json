@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.lexis.03.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.lexis.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Распознать и воспроизвести распространённые неправильные глаголы",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a1.lexis.03.o02.001",
+      "expression": "go",
+      "meaning_ru": "идти/ехать (past went)",
+      "pos": "verb",
+      "example": "We went home yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.002",
+      "expression": "see",
+      "meaning_ru": "видеть (past saw)",
+      "pos": "verb",
+      "example": "I saw Mia last week.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.003",
+      "expression": "have",
+      "meaning_ru": "иметь/принимать (past had)",
+      "pos": "verb",
+      "example": "We had lunch at noon.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.004",
+      "expression": "buy",
+      "meaning_ru": "покупать (past bought)",
+      "pos": "verb",
+      "example": "She bought a book.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.005",
+      "expression": "come",
+      "meaning_ru": "приходить (past came)",
+      "pos": "verb",
+      "example": "He came home late.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.001.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We went home yesterday.» объясни по-русски значение выражения «go».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.001.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (идти/ехать (past went)). Yesterday I ___ to town. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.002.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I saw Mia last week.» объясни по-русски значение выражения «see».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.002.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (видеть (past saw)). I ___ a film yesterday. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.003.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We had lunch at noon.» объясни по-русски значение выражения «have».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.003.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (иметь/принимать (past had)). I ___ breakfast at seven. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.004.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She bought a book.» объясни по-русски значение выражения «buy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.004.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (покупать (past bought)). I ___ a ticket yesterday. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.005.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He came home late.» объясни по-русски значение выражения «come».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.005.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (приходить (past came)). They ___ here yesterday. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.lexis.03.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Напиши короткий рассказ о вчерашнем дне с went, saw и had.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

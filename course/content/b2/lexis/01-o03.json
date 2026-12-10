@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.01.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить психологию и технологии с точной лексикой",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.01.o03.001",
+      "expression": "confirmation bias",
+      "meaning_ru": "предвзятость подтверждения",
+      "pos": "noun",
+      "example": "Confirmation bias affects decisions.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.002",
+      "expression": "reliability",
+      "meaning_ru": "надёжность",
+      "pos": "noun",
+      "example": "We tested the system's reliability.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.003",
+      "expression": "privacy",
+      "meaning_ru": "конфиденциальность/частная жизнь",
+      "pos": "noun",
+      "example": "The app protects user privacy.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.004",
+      "expression": "distort",
+      "meaning_ru": "искажать",
+      "pos": "verb",
+      "example": "Bias can distort results.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.001.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Confirmation bias affects decisions.» объясни по-русски значение выражения «confirmation bias».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.001.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (предвзятость подтверждения). Seeking only supportive evidence is a form of ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.002.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We tested the system's reliability.» объясни по-русски значение выражения «reliability».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.002.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (надёжность). Users depend on its ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.003.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The app protects user privacy.» объясни по-русски значение выражения «privacy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.003.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (конфиденциальность/частная жизнь). The policy raises ___ concerns.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.004.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Bias can distort results.» объясни по-русски значение выражения «distort».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.004.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (искажать). A misleading chart can ___ the findings.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.01.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни, как когнитивное искажение влияет на оценку надёжности технологии.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

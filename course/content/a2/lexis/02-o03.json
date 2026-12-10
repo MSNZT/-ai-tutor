@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.02.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Применить частотные фразовые глаголы в контексте",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.02.o03.001",
+      "expression": "pick up",
+      "meaning_ru": "забрать (человека/вещь)",
+      "pos": "phrasal_verb",
+      "example": "I'll pick up the parcel.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.002",
+      "expression": "turn on",
+      "meaning_ru": "включить",
+      "pos": "phrasal_verb",
+      "example": "Turn on the light.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.003",
+      "expression": "look up",
+      "meaning_ru": "найти информацию",
+      "pos": "phrasal_verb",
+      "example": "Look up the word online.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.004",
+      "expression": "find out",
+      "meaning_ru": "выяснить",
+      "pos": "phrasal_verb",
+      "example": "I'll find out what happened.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.001.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll pick up the parcel.» объясни по-русски значение выражения «pick up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.001.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (забрать (человека/вещь)). Can you ___ the keys?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.002.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Turn on the light.» объясни по-русски значение выражения «turn on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.002.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (включить). Please ___ the TV.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.003.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Look up the word online.» объясни по-русски значение выражения «look up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.003.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (найти информацию). I'll ___ the address.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.004.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll find out what happened.» объясни по-русски значение выражения «find out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.004.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выяснить). Can you ___ when it opens?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.02.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Попроси забрать посылку, включить свет и проверить информацию.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

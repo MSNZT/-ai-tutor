@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.02.o04.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.02.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать регистр",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.02.o04.001",
+      "expression": "request",
+      "meaning_ru": "запрашивать (формальнее ask for)",
+      "pos": "verb",
+      "example": "We request further information.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.002",
+      "expression": "provide",
+      "meaning_ru": "предоставлять",
+      "pos": "verb",
+      "example": "Please provide the details.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.003",
+      "expression": "give me a hand",
+      "meaning_ru": "помочь (разговорно)",
+      "pos": "idiom",
+      "example": "Can you give me a hand?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.004",
+      "expression": "I would appreciate it if",
+      "meaning_ru": "буду признателен, если (вежливо)",
+      "pos": "formula",
+      "example": "I would appreciate it if you could reply.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.001.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We request further information.» объясни по-русски значение выражения «request».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.001.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (запрашивать (формальнее ask for)). I would like to ___ a copy.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.002.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please provide the details.» объясни по-русски значение выражения «provide».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.002.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (предоставлять). Could you ___ the requested document?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.003.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you give me a hand?» объясни по-русски значение выражения «give me a hand».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.003.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (помочь (разговорно)). Could you ___ with this box?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.004.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I would appreciate it if you could reply.» объясни по-русски значение выражения «I would appreciate it if».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.004.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (буду признателен, если (вежливо)). ___ you could confirm the date.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.02.o04.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Сформулируй одну просьбу коллегe и более формальный запрос заказчику.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

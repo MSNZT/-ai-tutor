@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.03.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Назвать знакомые цвета, предметы и членов семьи",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.03.o01.001",
+      "expression": "mother",
+      "meaning_ru": "мать",
+      "pos": "noun",
+      "example": "My mother is here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.002",
+      "expression": "brother",
+      "meaning_ru": "брат",
+      "pos": "noun",
+      "example": "He's my brother.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.003",
+      "expression": "bag",
+      "meaning_ru": "сумка",
+      "pos": "noun",
+      "example": "My bag is black.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.004",
+      "expression": "blue",
+      "meaning_ru": "синий",
+      "pos": "adjective",
+      "example": "The sky is blue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.005",
+      "expression": "red",
+      "meaning_ru": "красный",
+      "pos": "adjective",
+      "example": "This cup is red.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.001.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My mother is here.» объясни по-русски значение выражения «mother».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.001.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мать). This is my ___, Anna.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.002.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He's my brother.» объясни по-русски значение выражения «brother».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.002.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (брат). Tom is my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.003.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My bag is black.» объясни по-русски значение выражения «bag».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.003.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сумка). My books are in my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.004.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The sky is blue.» объясни по-русски значение выражения «blue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.004.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (синий). My pen is ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This cup is red.» объясни по-русски значение выражения «red».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.005.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (красный). The apple is ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.03.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Назови двух членов семьи и опиши цвет одного предмета.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

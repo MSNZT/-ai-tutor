@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.01.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать и уместно выбрать приветствие или прощание",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.01.o01.001",
+      "expression": "hello",
+      "meaning_ru": "привет (нейтрально)",
+      "pos": "formula",
+      "example": "Hello, Sam!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.002",
+      "expression": "hi",
+      "meaning_ru": "привет (неформально)",
+      "pos": "formula",
+      "example": "Hi, Ben!",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.003",
+      "expression": "good morning",
+      "meaning_ru": "доброе утро",
+      "pos": "formula",
+      "example": "Good morning, everyone!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.004",
+      "expression": "see you later",
+      "meaning_ru": "увидимся позже",
+      "pos": "formula",
+      "example": "Bye! See you later.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.001.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Hello, Sam!» объясни по-русски значение выражения «hello».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.001.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (привет (нейтрально)). ___, Anna!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.002.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Hi, Ben!» объясни по-русски значение выражения «hi».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.002.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (привет (неформально)). ___, Mia!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.003.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Good morning, everyone!» объясни по-русски значение выражения «good morning».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.003.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доброе утро). It's 8 a.m. ___, Tom!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.004.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Bye! See you later.» объясни по-русски значение выражения «see you later».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.004.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (увидимся позже). I'm leaving now. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.01.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Ты встретил друга утром, а вечером прощаешься. Напиши две подходящие реплики.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

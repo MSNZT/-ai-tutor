@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.lexis.03.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.lexis.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Реагировать естественными неформальными фразами",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b1.lexis.03.o01.001",
+      "expression": "that's great",
+      "meaning_ru": "здорово",
+      "pos": "formula",
+      "example": "I got the job! — That's great!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.002",
+      "expression": "fair enough",
+      "meaning_ru": "ладно, разумно (принятие позиции)",
+      "pos": "formula",
+      "example": "I can't come tonight. — Fair enough.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.003",
+      "expression": "I'm up for it",
+      "meaning_ru": "я за/готов поучаствовать",
+      "pos": "formula",
+      "example": "Want to go hiking? — I'm up for it.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.004",
+      "expression": "my bad",
+      "meaning_ru": "моя ошибка (неформально)",
+      "pos": "formula",
+      "example": "Oops, my bad!",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.001.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I got the job! — That's great!» объясни по-русски значение выражения «that's great».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.001.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (здорово). I passed the exam! — ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.002.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I can't come tonight. — Fair enough.» объясни по-русски значение выражения «fair enough».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.002.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ладно, разумно (принятие позиции)). I need more time. — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.003.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Want to go hiking? — I'm up for it.» объясни по-русски значение выражения «I'm up for it».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.003.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я за/готов поучаствовать). How about a game? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.004.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Oops, my bad!» объясни по-русски значение выражения «my bad».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.004.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (моя ошибка (неформально)). I sent the wrong link. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.lexis.03.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Ответь другу на хорошие новости и на предложение сменить план.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

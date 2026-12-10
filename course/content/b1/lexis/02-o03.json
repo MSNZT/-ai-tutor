@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.lexis.02.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.lexis.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Различить близкие значения и синонимы",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b1.lexis.02.o03.001",
+      "expression": "job",
+      "meaning_ru": "работа (конкретная должность)",
+      "pos": "noun",
+      "example": "I found a new job.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.002",
+      "expression": "work",
+      "meaning_ru": "работа (деятельность, неисчисляемое)",
+      "pos": "noun",
+      "example": "I've got a lot of work.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.003",
+      "expression": "say",
+      "meaning_ru": "сказать (что)",
+      "pos": "verb",
+      "example": "She said she was tired.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o03.004",
+      "expression": "tell",
+      "meaning_ru": "сообщить кому-то",
+      "pos": "verb",
+      "example": "Tell me the truth.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.001.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I found a new job.» объясни по-русски значение выражения «job».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.001.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (работа (конкретная должность)). She's applying for a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.002.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I've got a lot of work.» объясни по-русски значение выражения «work».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.002.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (работа (деятельность, неисчисляемое)). I have too much ___ today.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.003.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She said she was tired.» объясни по-русски значение выражения «say».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.003.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сказать (что)). What did he ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.004.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Tell me the truth.» объясни по-русски значение выражения «tell».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o03.004.production",
+      "sense_id": "sense.en.b1.lexis.02.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сообщить кому-то). Can you ___ me your name?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.lexis.02.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни разницу между job/work и say/tell; приведи свои примеры.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.03.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Различить уместный и неуместный сленг",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.03.o03.001",
+      "expression": "sucks",
+      "meaning_ru": "отстой/очень плохо (грубоватое, неформально)",
+      "pos": "verb",
+      "example": "This weather sucks.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.002",
+      "expression": "awesome",
+      "meaning_ru": "классный/потрясающий (неформально)",
+      "pos": "adjective",
+      "example": "That concert was awesome.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.003",
+      "expression": "unsatisfactory",
+      "meaning_ru": "неудовлетворительный (формально)",
+      "pos": "adjective",
+      "example": "The service was unsatisfactory.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.004",
+      "expression": "hang out",
+      "meaning_ru": "проводить время вместе (неформально)",
+      "pos": "phrasal_verb",
+      "example": "We hang out after work.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.001.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This weather sucks.» объясни по-русски значение выражения «sucks».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.001.production",
+      "sense_id": "sense.en.b2.lexis.03.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отстой/очень плохо (грубоватое, неформально)). The delay really ___. (informal)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.002.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That concert was awesome.» объясни по-русски значение выражения «awesome».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.002.production",
+      "sense_id": "sense.en.b2.lexis.03.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (классный/потрясающий (неформально)). Your idea is ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.003.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The service was unsatisfactory.» объясни по-русски значение выражения «unsatisfactory».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.003.production",
+      "sense_id": "sense.en.b2.lexis.03.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неудовлетворительный (формально)). The outcome is ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.004.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We hang out after work.» объясни по-русски значение выражения «hang out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.004.production",
+      "sense_id": "sense.en.b2.lexis.03.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проводить время вместе (неформально)). Want to ___ this weekend?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.03.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Заменить неформальную фразу This sucks в письме о проблеме клиенту.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.03.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Образовать распространённое производное слово",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.03.o02.001",
+      "expression": "decision",
+      "meaning_ru": "решение (decide → decision)",
+      "pos": "noun",
+      "example": "It was a difficult decision.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.002",
+      "expression": "careful",
+      "meaning_ru": "осторожный (care + -ful)",
+      "pos": "adjective",
+      "example": "Be careful on the stairs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.003",
+      "expression": "unhappy",
+      "meaning_ru": "несчастливый (un- + happy)",
+      "pos": "adjective",
+      "example": "He was unhappy with the service.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o02.004",
+      "expression": "useful",
+      "meaning_ru": "полезный (use + -ful)",
+      "pos": "adjective",
+      "example": "This guide is useful.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.001.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It was a difficult decision.» объясни по-русски значение выражения «decision».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.001.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (решение (decide → decision)). We made a ___ yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.002.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Be careful on the stairs.» объясни по-русски значение выражения «careful».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.002.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (осторожный (care + -ful)). Drive slowly and be ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.003.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He was unhappy with the service.» объясни по-русски значение выражения «unhappy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.003.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несчастливый (un- + happy)). She felt ___ about the result.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.004.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This guide is useful.» объясни по-русски значение выражения «useful».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o02.004.production",
+      "sense_id": "sense.en.a2.lexis.03.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (полезный (use + -ful)). That's a very ___ tip.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.03.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Образуй существительное от decide и прилагательное от care; используй оба в предложениях.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

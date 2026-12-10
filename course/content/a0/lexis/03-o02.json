@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.03.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Распознать распространённые действия",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.03.o02.001",
+      "expression": "read",
+      "meaning_ru": "читать",
+      "pos": "verb",
+      "example": "I read books.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.002",
+      "expression": "drink",
+      "meaning_ru": "пить",
+      "pos": "verb",
+      "example": "I drink water.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.003",
+      "expression": "eat",
+      "meaning_ru": "есть (пища)",
+      "pos": "verb",
+      "example": "I eat bread.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.004",
+      "expression": "go",
+      "meaning_ru": "идти/ехать",
+      "pos": "verb",
+      "example": "I go home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.001.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I read books.» объясни по-русски значение выражения «read».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.001.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (читать). I ___ every day.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.002.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I drink water.» объясни по-русски значение выражения «drink».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.002.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пить). I ___ tea.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.003.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I eat bread.» объясни по-русски значение выражения «eat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.003.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (есть (пища)). I ___ rice.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.004.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I go home.» объясни по-русски значение выражения «go».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.004.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (идти/ехать). I want to ___ home.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.03.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Скажи, что ты читаешь, пьёшь воду и хочешь идти домой.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

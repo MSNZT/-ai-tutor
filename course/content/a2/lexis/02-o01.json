@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.02.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Описать бытовую проблему и запрос",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.02.o01.001",
+      "expression": "heating",
+      "meaning_ru": "отопление",
+      "pos": "noun",
+      "example": "The heating is broken.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o01.002",
+      "expression": "leak",
+      "meaning_ru": "протечка",
+      "pos": "noun",
+      "example": "There's a leak under the sink.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o01.003",
+      "expression": "repair",
+      "meaning_ru": "ремонт",
+      "pos": "noun",
+      "example": "The washing machine needs a repair.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o01.004",
+      "expression": "replacement",
+      "meaning_ru": "замена",
+      "pos": "noun",
+      "example": "We need a replacement key.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.001.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The heating is broken.» объясни по-русски значение выражения «heating».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.001.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отопление). It's cold because the ___ isn't working.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.002.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a leak under the sink.» объясни по-русски значение выражения «leak».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.002.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (протечка). I found a ___ in the bathroom.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.003.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The washing machine needs a repair.» объясни по-русски значение выражения «repair».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.003.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ремонт). Could you arrange a ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.004.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need a replacement key.» объясни по-русски значение выражения «replacement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.004.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (замена). Can I get a ___ for this broken part?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.02.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни хозяину квартиры, что отопление не работает, и попроси ремонт.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

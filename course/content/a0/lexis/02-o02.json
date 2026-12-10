@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.02.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Назвать личные данные, страну и город",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.02.o02.001",
+      "expression": "name",
+      "meaning_ru": "имя",
+      "pos": "noun",
+      "example": "My name is Mia.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.002",
+      "expression": "city",
+      "meaning_ru": "город",
+      "pos": "noun",
+      "example": "Berlin is a city.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.003",
+      "expression": "country",
+      "meaning_ru": "страна",
+      "pos": "noun",
+      "example": "Canada is a country.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.004",
+      "expression": "live in",
+      "meaning_ru": "жить в",
+      "pos": "phrase",
+      "example": "I live in Berlin.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.001.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My name is Mia.» объясни по-русски значение выражения «name».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.001.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (имя). What's your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.002.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Berlin is a city.» объясни по-русски значение выражения «city».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.002.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (город). What ___ do you live in?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.003.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Canada is a country.» объясни по-русски значение выражения «country».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.003.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (страна). Which ___ are you from?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.004.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I live in Berlin.» объясни по-русски значение выражения «live in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.004.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (жить в). I ___ London.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.02.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Назови вымышленное имя, город и страну.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

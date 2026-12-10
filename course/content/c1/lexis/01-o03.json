@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.01.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Аргументировать и критиковать с точным выбором слов",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.01.o03.001",
+      "expression": "unsubstantiated",
+      "meaning_ru": "неподкреплённый доказательствами",
+      "pos": "adjective",
+      "example": "The allegation remains unsubstantiated.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.002",
+      "expression": "inconclusive",
+      "meaning_ru": "не позволяющий сделать однозначный вывод",
+      "pos": "adjective",
+      "example": "The results are inconclusive.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.003",
+      "expression": "premise",
+      "meaning_ru": "посылка аргумента",
+      "pos": "noun",
+      "example": "The argument rests on a false premise.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.004",
+      "expression": "counterargument",
+      "meaning_ru": "контраргумент",
+      "pos": "noun",
+      "example": "Consider a strong counterargument.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.001.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The allegation remains unsubstantiated.» объясни по-русски значение выражения «unsubstantiated».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.001.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неподкреплённый доказательствами). The argument relies on an ___ claim.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.002.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The results are inconclusive.» объясни по-русски значение выражения «inconclusive».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.002.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (не позволяющий сделать однозначный вывод). The initial trial was ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.003.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The argument rests on a false premise.» объясни по-русски значение выражения «premise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.003.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (посылка аргумента). The conclusion depends on this ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.004.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Consider a strong counterargument.» объясни по-русски значение выражения «counterargument».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.004.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (контраргумент). The essay addresses a potential ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.01.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Сформулируй осторожную критику аргумента, отделяя факт от предположения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

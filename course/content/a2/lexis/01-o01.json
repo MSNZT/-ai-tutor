@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.01.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Использовать лексику путешествий, жилья и услуг",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.01.o01.001",
+      "expression": "book a room",
+      "meaning_ru": "забронировать номер",
+      "pos": "collocation",
+      "example": "I'd like to book a room.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.002",
+      "expression": "check-in",
+      "meaning_ru": "регистрация/заселение",
+      "pos": "noun",
+      "example": "Check-in starts at two.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.003",
+      "expression": "luggage",
+      "meaning_ru": "багаж",
+      "pos": "noun",
+      "example": "Leave your luggage here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.004",
+      "expression": "accommodation",
+      "meaning_ru": "жильё на время поездки",
+      "pos": "noun",
+      "example": "We found cheap accommodation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.005",
+      "expression": "return ticket",
+      "meaning_ru": "билет туда и обратно (BrE)",
+      "pos": "noun",
+      "example": "I'd like a return ticket.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.001.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like to book a room.» объясни по-русски значение выражения «book a room».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.001.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (забронировать номер). Can I ___ for two nights?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.002.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Check-in starts at two.» объясни по-русски значение выражения «check-in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.002.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (регистрация/заселение). What time is ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.003.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Leave your luggage here.» объясни по-русски значение выражения «luggage».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.003.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (багаж). Where can I collect my ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.004.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We found cheap accommodation.» объясни по-русски значение выражения «accommodation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.004.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (жильё на время поездки). I'm looking for ___ near the station.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.005.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like a return ticket.» объясни по-русски значение выражения «return ticket».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.005.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (билет туда и обратно (BrE)). Can I buy a ___ to Leeds?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.01.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Забронируй комнату, уточни время заселения и спроси о багаже.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

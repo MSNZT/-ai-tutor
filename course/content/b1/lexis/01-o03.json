@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.lexis.01.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.lexis.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить технологии, экологию и культуру",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b1.lexis.01.o03.001",
+      "expression": "digital tool",
+      "meaning_ru": "цифровой инструмент",
+      "pos": "noun",
+      "example": "We use a digital tool for planning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.002",
+      "expression": "reduce waste",
+      "meaning_ru": "сокращать отходы",
+      "pos": "collocation",
+      "example": "We need to reduce waste.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.003",
+      "expression": "energy use",
+      "meaning_ru": "потребление энергии",
+      "pos": "noun",
+      "example": "The change reduced energy use.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.004",
+      "expression": "cultural heritage",
+      "meaning_ru": "культурное наследие",
+      "pos": "noun",
+      "example": "The city protects its cultural heritage.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.001.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We use a digital tool for planning.» объясни по-русски значение выражения «digital tool».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.001.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (цифровой инструмент). This ___ helps us organise tasks.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.002.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to reduce waste.» объясни по-русски значение выражения «reduce waste».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.002.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сокращать отходы). Reusing containers helps ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.003.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The change reduced energy use.» объясни по-русски значение выражения «energy use».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.003.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (потребление энергии). We monitor our ___ each month.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.004.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The city protects its cultural heritage.» объясни по-русски значение выражения «cultural heritage».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.004.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (культурное наследие). Museums help preserve ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.lexis.01.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни, как технологии помогают экономить энергию и сохранять культуру.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

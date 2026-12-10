@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.lexis.02.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.lexis.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Описать обычные бытовые действия и простое самочувствие",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a1.lexis.02.o03.001",
+      "expression": "get up",
+      "meaning_ru": "вставать (с постели)",
+      "pos": "phrasal_verb",
+      "example": "I get up at seven.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.002",
+      "expression": "have breakfast",
+      "meaning_ru": "завтракать",
+      "pos": "collocation",
+      "example": "We have breakfast at home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.003",
+      "expression": "feel tired",
+      "meaning_ru": "чувствовать усталость",
+      "pos": "collocation",
+      "example": "I feel tired today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.004",
+      "expression": "headache",
+      "meaning_ru": "головная боль",
+      "pos": "noun",
+      "example": "I have a headache.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.005",
+      "expression": "go to bed",
+      "meaning_ru": "ложиться спать",
+      "pos": "phrase",
+      "example": "I go to bed at ten.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.001.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I get up at seven.» объясни по-русски значение выражения «get up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.001.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вставать (с постели)). What time do you ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.002.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have breakfast at home.» объясни по-русски значение выражения «have breakfast».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.002.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (завтракать). I ___ before work.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.003.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I feel tired today.» объясни по-русски значение выражения «feel tired».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.003.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чувствовать усталость). After work I ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.004.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have a headache.» объясни по-русски значение выражения «headache».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.004.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (головная боль). My head hurts. I have a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.005.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I go to bed at ten.» объясни по-русски значение выражения «go to bed».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.005.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ложиться спать). I'm tired. I'll ___ early.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.lexis.02.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Опиши утреннюю привычку и своё самочувствие.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

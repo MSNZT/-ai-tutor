@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.01.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить общество, культуру, образование и экологию",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.01.o02.001",
+      "expression": "equal access",
+      "meaning_ru": "равный доступ",
+      "pos": "collocation",
+      "example": "Everyone deserves equal access to education.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.002",
+      "expression": "inequality",
+      "meaning_ru": "неравенство",
+      "pos": "noun",
+      "example": "The policy aims to reduce inequality.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.003",
+      "expression": "environmental impact",
+      "meaning_ru": "воздействие на окружающую среду",
+      "pos": "collocation",
+      "example": "We assessed the environmental impact.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.004",
+      "expression": "sustainable",
+      "meaning_ru": "устойчивый (экологически/долгосрочно)",
+      "pos": "adjective",
+      "example": "We need sustainable transport.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.001.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Everyone deserves equal access to education.» объясни по-русски значение выражения «equal access».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.001.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (равный доступ). We should ensure ___ to public services.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.002.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The policy aims to reduce inequality.» объясни по-русски значение выражения «inequality».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.002.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неравенство). Income ___ is a major concern.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.003.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We assessed the environmental impact.» объясни по-русски значение выражения «environmental impact».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.003.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (воздействие на окружающую среду). The project may have a significant ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.004.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need sustainable transport.» объясни по-русски значение выражения «sustainable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.004.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (устойчивый (экологически/долгосрочно)). The city is investing in ___ energy.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.01.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Обсуди доступ к образованию и влияние политики на окружающую среду.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

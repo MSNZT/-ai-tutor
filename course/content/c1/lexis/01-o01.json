@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.01.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Использовать точную лексику абстрактных и социальных тем",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.01.o01.001",
+      "expression": "equity",
+      "meaning_ru": "справедливость с учётом различий",
+      "pos": "noun",
+      "example": "The policy aims to improve equity.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.002",
+      "expression": "trade-off",
+      "meaning_ru": "компромисс между конкурирующими целями",
+      "pos": "noun",
+      "example": "There's a trade-off between cost and quality.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.003",
+      "expression": "disparity",
+      "meaning_ru": "существенное различие/разрыв",
+      "pos": "noun",
+      "example": "There is a disparity in access.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.004",
+      "expression": "accountability",
+      "meaning_ru": "подотчётность/ответственность перед другими",
+      "pos": "noun",
+      "example": "Transparency improves accountability.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.001.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The policy aims to improve equity.» объясни по-русски значение выражения «equity».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.001.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (справедливость с учётом различий). Equal resources do not always ensure ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.002.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a trade-off between cost and quality.» объясни по-русски значение выражения «trade-off».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.002.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (компромисс между конкурирующими целями). We must consider the ___ between speed and accuracy.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.003.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There is a disparity in access.» объясни по-русски значение выражения «disparity».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.003.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (существенное различие/разрыв). The study highlights a regional ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.004.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Transparency improves accountability.» объясни по-русски значение выражения «accountability».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.004.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подотчётность/ответственность перед другими). The reform should strengthen ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.01.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни компромисс между справедливостью, эффективностью и доступом.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.lexis.01.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.lexis.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Понимать цены, время и погоду",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a1.lexis.01.o03.001",
+      "expression": "how much",
+      "meaning_ru": "сколько стоит/сколько (неисчисляемое)",
+      "pos": "phrase",
+      "example": "How much is this bag?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.002",
+      "expression": "half past",
+      "meaning_ru": "половина следующего часа (6:30 = half past six)",
+      "pos": "phrase",
+      "example": "It's half past six.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.003",
+      "expression": "quarter to",
+      "meaning_ru": "без четверти",
+      "pos": "phrase",
+      "example": "It's a quarter to eight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.004",
+      "expression": "windy",
+      "meaning_ru": "ветреный",
+      "pos": "adjective",
+      "example": "It's windy today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.005",
+      "expression": "sunny",
+      "meaning_ru": "солнечный",
+      "pos": "adjective",
+      "example": "It's sunny this morning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.001.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «How much is this bag?» объясни по-русски значение выражения «how much».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.001.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сколько стоит/сколько (неисчисляемое)). ___ is the ticket?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.002.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's half past six.» объясни по-русски значение выражения «half past».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.002.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (половина следующего часа (6:30 = half past six)). 6:30 = ___ six.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.003.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's a quarter to eight.» объясни по-русски значение выражения «quarter to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.003.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (без четверти). 7:45 = a ___ eight.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.004.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's windy today.» объясни по-русски значение выражения «windy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.004.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ветреный). It's cold and ___ outside.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's sunny this morning.» объясни по-русски значение выражения «sunny».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.005.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (солнечный). Let's go out; it's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.lexis.01.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Узнай цену, время встречи и опиши погоду.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.01.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить досуг, деньги и эмоции",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.01.o03.001",
+      "expression": "afford",
+      "meaning_ru": "иметь возможность оплатить",
+      "pos": "verb",
+      "example": "We can't afford a holiday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.002",
+      "expression": "save up",
+      "meaning_ru": "копить на что-то",
+      "pos": "phrasal_verb",
+      "example": "I'm saving up for a bike.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.003",
+      "expression": "disappointed",
+      "meaning_ru": "разочарованный",
+      "pos": "adjective",
+      "example": "I was disappointed by the result.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.004",
+      "expression": "excited",
+      "meaning_ru": "в предвкушении/взволнованный",
+      "pos": "adjective",
+      "example": "I'm excited about the trip.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.005",
+      "expression": "free time",
+      "meaning_ru": "свободное время",
+      "pos": "noun",
+      "example": "I read in my free time.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.001.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We can't afford a holiday.» объясни по-русски значение выражения «afford».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.001.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (иметь возможность оплатить). Can you ___ this ticket?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.002.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm saving up for a bike.» объясни по-русски значение выражения «save up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.002.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (копить на что-то). I need to ___ for a holiday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.003.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I was disappointed by the result.» объясни по-русски значение выражения «disappointed».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.003.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разочарованный). I didn't get the job; I'm ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.004.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm excited about the trip.» объясни по-русски значение выражения «excited».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.004.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в предвкушении/взволнованный). She's ___ about the concert.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I read in my free time.» объясни по-русски значение выражения «free time».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.005.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (свободное время). What do you do in your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.01.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Обсуди бюджет на досуг и объясни, что чувствуешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

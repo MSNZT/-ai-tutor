@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.03.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.03.o02"
+  ],
+  "prerequisites": [],
+  "title": "Интерпретировать прагматический смысл и уместность сленга",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.03.o02.001",
+      "expression": "great, another delay",
+      "meaning_ru": "«прекрасно, ещё задержка» (сарказм при соответствующем контексте)",
+      "pos": "formula",
+      "example": "The train is late again. Great, another delay.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.002",
+      "expression": "with all due respect",
+      "meaning_ru": "при всём уважении (может смягчать или усиливать несогласие)",
+      "pos": "formula",
+      "example": "With all due respect, I disagree.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.003",
+      "expression": "that's rich",
+      "meaning_ru": "ну это уж слишком/кто бы говорил (сарказм, неформально)",
+      "pos": "idiom",
+      "example": "He called me lazy? That's rich.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.004",
+      "expression": "read between the lines",
+      "meaning_ru": "читать между строк",
+      "pos": "idiom",
+      "example": "You need to read between the lines.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.001.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The train is late again. Great, another delay.» объясни по-русски значение выражения «great, another delay».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.002.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «With all due respect, I disagree.» объясни по-русски значение выражения «with all due respect».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.003.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He called me lazy? That's rich.» объясни по-русски значение выражения «that's rich».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.004.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You need to read between the lines.» объясни по-русски значение выражения «read between the lines».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.en.c1.lexis.03.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Друг саркастически говорит Great, another delay. Объясни смысл и предложи нейтральный ответ.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

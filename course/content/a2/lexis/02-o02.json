@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.02.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Осуществить возврат товара или договорённость",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.02.o02.001",
+      "expression": "refund",
+      "meaning_ru": "возврат денег",
+      "pos": "noun",
+      "example": "I'd like a refund.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.002",
+      "expression": "faulty",
+      "meaning_ru": "неисправный",
+      "pos": "adjective",
+      "example": "The charger is faulty.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.003",
+      "expression": "exchange",
+      "meaning_ru": "обменять товар",
+      "pos": "verb",
+      "example": "Can I exchange this shirt?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.004",
+      "expression": "arrange",
+      "meaning_ru": "организовать/договориться",
+      "pos": "verb",
+      "example": "Let's arrange a meeting.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.001.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like a refund.» объясни по-русски значение выражения «refund».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.001.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (возврат денег). Can I get a full ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.002.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The charger is faulty.» объясни по-русски значение выражения «faulty».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.002.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неисправный). This ___ device doesn't work.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.003.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can I exchange this shirt?» объясни по-русски значение выражения «exchange».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.003.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обменять товар). I'd like to ___ it for a larger one.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.004.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's arrange a meeting.» объясни по-русски значение выражения «arrange».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.004.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (организовать/договориться). Can we ___ a different time?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.02.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Верни неисправную покупку, предъяви чек и попроси вернуть деньги.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

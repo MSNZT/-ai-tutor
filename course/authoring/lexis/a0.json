@@ -118,7 +118,7 @@
       "outcome_id": "en.a0.lexis.02.o01",
       "level": "A0",
       "title": "Назвать буквы и числа от 0 до 100",
-      "transfer_prompt": "Продиктуй код 42 и имя Ben по буквам.",
+      "transfer_prompt": "Напиши по-английски число 42 и имя Ben по буквам (B-E-N). Названия букв на слух проверяются отдельной аудио-целью.",
       "transfer_reference": "Forty-two. B-E-N.",
       "senses": [
         {
@@ -148,6 +148,685 @@
           "pos": "number",
           "example": "There are one hundred people.",
           "cloze": "100 = ___."
+        },
+        {
+          "expression": "one",
+          "meaning_ru": "1",
+          "pos": "number",
+          "example": "1 = one.",
+          "cloze": "1 = ___."
+        },
+        {
+          "expression": "two",
+          "meaning_ru": "2",
+          "pos": "number",
+          "example": "2 = two.",
+          "cloze": "2 = ___."
+        },
+        {
+          "expression": "three",
+          "meaning_ru": "3",
+          "pos": "number",
+          "example": "3 = three.",
+          "cloze": "3 = ___."
+        },
+        {
+          "expression": "four",
+          "meaning_ru": "4",
+          "pos": "number",
+          "example": "4 = four.",
+          "cloze": "4 = ___."
+        },
+        {
+          "expression": "five",
+          "meaning_ru": "5",
+          "pos": "number",
+          "example": "5 = five.",
+          "cloze": "5 = ___."
+        },
+        {
+          "expression": "six",
+          "meaning_ru": "6",
+          "pos": "number",
+          "example": "6 = six.",
+          "cloze": "6 = ___."
+        },
+        {
+          "expression": "seven",
+          "meaning_ru": "7",
+          "pos": "number",
+          "example": "7 = seven.",
+          "cloze": "7 = ___."
+        },
+        {
+          "expression": "eight",
+          "meaning_ru": "8",
+          "pos": "number",
+          "example": "8 = eight.",
+          "cloze": "8 = ___."
+        },
+        {
+          "expression": "nine",
+          "meaning_ru": "9",
+          "pos": "number",
+          "example": "9 = nine.",
+          "cloze": "9 = ___."
+        },
+        {
+          "expression": "eleven",
+          "meaning_ru": "11",
+          "pos": "number",
+          "example": "11 = eleven.",
+          "cloze": "11 = ___."
+        },
+        {
+          "expression": "twelve",
+          "meaning_ru": "12",
+          "pos": "number",
+          "example": "12 = twelve.",
+          "cloze": "12 = ___."
+        },
+        {
+          "expression": "thirteen",
+          "meaning_ru": "13",
+          "pos": "number",
+          "example": "13 = thirteen.",
+          "cloze": "13 = ___."
+        },
+        {
+          "expression": "fourteen",
+          "meaning_ru": "14",
+          "pos": "number",
+          "example": "14 = fourteen.",
+          "cloze": "14 = ___."
+        },
+        {
+          "expression": "fifteen",
+          "meaning_ru": "15",
+          "pos": "number",
+          "example": "15 = fifteen.",
+          "cloze": "15 = ___."
+        },
+        {
+          "expression": "sixteen",
+          "meaning_ru": "16",
+          "pos": "number",
+          "example": "16 = sixteen.",
+          "cloze": "16 = ___."
+        },
+        {
+          "expression": "seventeen",
+          "meaning_ru": "17",
+          "pos": "number",
+          "example": "17 = seventeen.",
+          "cloze": "17 = ___."
+        },
+        {
+          "expression": "eighteen",
+          "meaning_ru": "18",
+          "pos": "number",
+          "example": "18 = eighteen.",
+          "cloze": "18 = ___."
+        },
+        {
+          "expression": "nineteen",
+          "meaning_ru": "19",
+          "pos": "number",
+          "example": "19 = nineteen.",
+          "cloze": "19 = ___."
+        },
+        {
+          "expression": "twenty-one",
+          "meaning_ru": "21",
+          "pos": "number",
+          "example": "21 = twenty-one.",
+          "cloze": "21 = ___."
+        },
+        {
+          "expression": "twenty-two",
+          "meaning_ru": "22",
+          "pos": "number",
+          "example": "22 = twenty-two.",
+          "cloze": "22 = ___."
+        },
+        {
+          "expression": "twenty-three",
+          "meaning_ru": "23",
+          "pos": "number",
+          "example": "23 = twenty-three.",
+          "cloze": "23 = ___."
+        },
+        {
+          "expression": "twenty-four",
+          "meaning_ru": "24",
+          "pos": "number",
+          "example": "24 = twenty-four.",
+          "cloze": "24 = ___."
+        },
+        {
+          "expression": "twenty-five",
+          "meaning_ru": "25",
+          "pos": "number",
+          "example": "25 = twenty-five.",
+          "cloze": "25 = ___."
+        },
+        {
+          "expression": "twenty-six",
+          "meaning_ru": "26",
+          "pos": "number",
+          "example": "26 = twenty-six.",
+          "cloze": "26 = ___."
+        },
+        {
+          "expression": "twenty-seven",
+          "meaning_ru": "27",
+          "pos": "number",
+          "example": "27 = twenty-seven.",
+          "cloze": "27 = ___."
+        },
+        {
+          "expression": "twenty-eight",
+          "meaning_ru": "28",
+          "pos": "number",
+          "example": "28 = twenty-eight.",
+          "cloze": "28 = ___."
+        },
+        {
+          "expression": "twenty-nine",
+          "meaning_ru": "29",
+          "pos": "number",
+          "example": "29 = twenty-nine.",
+          "cloze": "29 = ___."
+        },
+        {
+          "expression": "thirty",
+          "meaning_ru": "30",
+          "pos": "number",
+          "example": "30 = thirty.",
+          "cloze": "30 = ___."
+        },
+        {
+          "expression": "thirty-one",
+          "meaning_ru": "31",
+          "pos": "number",
+          "example": "31 = thirty-one.",
+          "cloze": "31 = ___."
+        },
+        {
+          "expression": "thirty-two",
+          "meaning_ru": "32",
+          "pos": "number",
+          "example": "32 = thirty-two.",
+          "cloze": "32 = ___."
+        },
+        {
+          "expression": "thirty-three",
+          "meaning_ru": "33",
+          "pos": "number",
+          "example": "33 = thirty-three.",
+          "cloze": "33 = ___."
+        },
+        {
+          "expression": "thirty-four",
+          "meaning_ru": "34",
+          "pos": "number",
+          "example": "34 = thirty-four.",
+          "cloze": "34 = ___."
+        },
+        {
+          "expression": "thirty-five",
+          "meaning_ru": "35",
+          "pos": "number",
+          "example": "35 = thirty-five.",
+          "cloze": "35 = ___."
+        },
+        {
+          "expression": "thirty-six",
+          "meaning_ru": "36",
+          "pos": "number",
+          "example": "36 = thirty-six.",
+          "cloze": "36 = ___."
+        },
+        {
+          "expression": "thirty-seven",
+          "meaning_ru": "37",
+          "pos": "number",
+          "example": "37 = thirty-seven.",
+          "cloze": "37 = ___."
+        },
+        {
+          "expression": "thirty-eight",
+          "meaning_ru": "38",
+          "pos": "number",
+          "example": "38 = thirty-eight.",
+          "cloze": "38 = ___."
+        },
+        {
+          "expression": "thirty-nine",
+          "meaning_ru": "39",
+          "pos": "number",
+          "example": "39 = thirty-nine.",
+          "cloze": "39 = ___."
+        },
+        {
+          "expression": "forty",
+          "meaning_ru": "40",
+          "pos": "number",
+          "example": "40 = forty.",
+          "cloze": "40 = ___."
+        },
+        {
+          "expression": "forty-one",
+          "meaning_ru": "41",
+          "pos": "number",
+          "example": "41 = forty-one.",
+          "cloze": "41 = ___."
+        },
+        {
+          "expression": "forty-two",
+          "meaning_ru": "42",
+          "pos": "number",
+          "example": "42 = forty-two.",
+          "cloze": "42 = ___."
+        },
+        {
+          "expression": "forty-three",
+          "meaning_ru": "43",
+          "pos": "number",
+          "example": "43 = forty-three.",
+          "cloze": "43 = ___."
+        },
+        {
+          "expression": "forty-four",
+          "meaning_ru": "44",
+          "pos": "number",
+          "example": "44 = forty-four.",
+          "cloze": "44 = ___."
+        },
+        {
+          "expression": "forty-five",
+          "meaning_ru": "45",
+          "pos": "number",
+          "example": "45 = forty-five.",
+          "cloze": "45 = ___."
+        },
+        {
+          "expression": "forty-six",
+          "meaning_ru": "46",
+          "pos": "number",
+          "example": "46 = forty-six.",
+          "cloze": "46 = ___."
+        },
+        {
+          "expression": "forty-seven",
+          "meaning_ru": "47",
+          "pos": "number",
+          "example": "47 = forty-seven.",
+          "cloze": "47 = ___."
+        },
+        {
+          "expression": "forty-eight",
+          "meaning_ru": "48",
+          "pos": "number",
+          "example": "48 = forty-eight.",
+          "cloze": "48 = ___."
+        },
+        {
+          "expression": "forty-nine",
+          "meaning_ru": "49",
+          "pos": "number",
+          "example": "49 = forty-nine.",
+          "cloze": "49 = ___."
+        },
+        {
+          "expression": "fifty",
+          "meaning_ru": "50",
+          "pos": "number",
+          "example": "50 = fifty.",
+          "cloze": "50 = ___."
+        },
+        {
+          "expression": "fifty-one",
+          "meaning_ru": "51",
+          "pos": "number",
+          "example": "51 = fifty-one.",
+          "cloze": "51 = ___."
+        },
+        {
+          "expression": "fifty-two",
+          "meaning_ru": "52",
+          "pos": "number",
+          "example": "52 = fifty-two.",
+          "cloze": "52 = ___."
+        },
+        {
+          "expression": "fifty-three",
+          "meaning_ru": "53",
+          "pos": "number",
+          "example": "53 = fifty-three.",
+          "cloze": "53 = ___."
+        },
+        {
+          "expression": "fifty-four",
+          "meaning_ru": "54",
+          "pos": "number",
+          "example": "54 = fifty-four.",
+          "cloze": "54 = ___."
+        },
+        {
+          "expression": "fifty-five",
+          "meaning_ru": "55",
+          "pos": "number",
+          "example": "55 = fifty-five.",
+          "cloze": "55 = ___."
+        },
+        {
+          "expression": "fifty-six",
+          "meaning_ru": "56",
+          "pos": "number",
+          "example": "56 = fifty-six.",
+          "cloze": "56 = ___."
+        },
+        {
+          "expression": "fifty-seven",
+          "meaning_ru": "57",
+          "pos": "number",
+          "example": "57 = fifty-seven.",
+          "cloze": "57 = ___."
+        },
+        {
+          "expression": "fifty-eight",
+          "meaning_ru": "58",
+          "pos": "number",
+          "example": "58 = fifty-eight.",
+          "cloze": "58 = ___."
+        },
+        {
+          "expression": "fifty-nine",
+          "meaning_ru": "59",
+          "pos": "number",
+          "example": "59 = fifty-nine.",
+          "cloze": "59 = ___."
+        },
+        {
+          "expression": "sixty",
+          "meaning_ru": "60",
+          "pos": "number",
+          "example": "60 = sixty.",
+          "cloze": "60 = ___."
+        },
+        {
+          "expression": "sixty-one",
+          "meaning_ru": "61",
+          "pos": "number",
+          "example": "61 = sixty-one.",
+          "cloze": "61 = ___."
+        },
+        {
+          "expression": "sixty-two",
+          "meaning_ru": "62",
+          "pos": "number",
+          "example": "62 = sixty-two.",
+          "cloze": "62 = ___."
+        },
+        {
+          "expression": "sixty-three",
+          "meaning_ru": "63",
+          "pos": "number",
+          "example": "63 = sixty-three.",
+          "cloze": "63 = ___."
+        },
+        {
+          "expression": "sixty-four",
+          "meaning_ru": "64",
+          "pos": "number",
+          "example": "64 = sixty-four.",
+          "cloze": "64 = ___."
+        },
+        {
+          "expression": "sixty-five",
+          "meaning_ru": "65",
+          "pos": "number",
+          "example": "65 = sixty-five.",
+          "cloze": "65 = ___."
+        },
+        {
+          "expression": "sixty-six",
+          "meaning_ru": "66",
+          "pos": "number",
+          "example": "66 = sixty-six.",
+          "cloze": "66 = ___."
+        },
+        {
+          "expression": "sixty-seven",
+          "meaning_ru": "67",
+          "pos": "number",
+          "example": "67 = sixty-seven.",
+          "cloze": "67 = ___."
+        },
+        {
+          "expression": "sixty-eight",
+          "meaning_ru": "68",
+          "pos": "number",
+          "example": "68 = sixty-eight.",
+          "cloze": "68 = ___."
+        },
+        {
+          "expression": "sixty-nine",
+          "meaning_ru": "69",
+          "pos": "number",
+          "example": "69 = sixty-nine.",
+          "cloze": "69 = ___."
+        },
+        {
+          "expression": "seventy",
+          "meaning_ru": "70",
+          "pos": "number",
+          "example": "70 = seventy.",
+          "cloze": "70 = ___."
+        },
+        {
+          "expression": "seventy-one",
+          "meaning_ru": "71",
+          "pos": "number",
+          "example": "71 = seventy-one.",
+          "cloze": "71 = ___."
+        },
+        {
+          "expression": "seventy-two",
+          "meaning_ru": "72",
+          "pos": "number",
+          "example": "72 = seventy-two.",
+          "cloze": "72 = ___."
+        },
+        {
+          "expression": "seventy-three",
+          "meaning_ru": "73",
+          "pos": "number",
+          "example": "73 = seventy-three.",
+          "cloze": "73 = ___."
+        },
+        {
+          "expression": "seventy-four",
+          "meaning_ru": "74",
+          "pos": "number",
+          "example": "74 = seventy-four.",
+          "cloze": "74 = ___."
+        },
+        {
+          "expression": "seventy-five",
+          "meaning_ru": "75",
+          "pos": "number",
+          "example": "75 = seventy-five.",
+          "cloze": "75 = ___."
+        },
+        {
+          "expression": "seventy-six",
+          "meaning_ru": "76",
+          "pos": "number",
+          "example": "76 = seventy-six.",
+          "cloze": "76 = ___."
+        },
+        {
+          "expression": "seventy-seven",
+          "meaning_ru": "77",
+          "pos": "number",
+          "example": "77 = seventy-seven.",
+          "cloze": "77 = ___."
+        },
+        {
+          "expression": "seventy-eight",
+          "meaning_ru": "78",
+          "pos": "number",
+          "example": "78 = seventy-eight.",
+          "cloze": "78 = ___."
+        },
+        {
+          "expression": "seventy-nine",
+          "meaning_ru": "79",
+          "pos": "number",
+          "example": "79 = seventy-nine.",
+          "cloze": "79 = ___."
+        },
+        {
+          "expression": "eighty",
+          "meaning_ru": "80",
+          "pos": "number",
+          "example": "80 = eighty.",
+          "cloze": "80 = ___."
+        },
+        {
+          "expression": "eighty-one",
+          "meaning_ru": "81",
+          "pos": "number",
+          "example": "81 = eighty-one.",
+          "cloze": "81 = ___."
+        },
+        {
+          "expression": "eighty-two",
+          "meaning_ru": "82",
+          "pos": "number",
+          "example": "82 = eighty-two.",
+          "cloze": "82 = ___."
+        },
+        {
+          "expression": "eighty-three",
+          "meaning_ru": "83",
+          "pos": "number",
+          "example": "83 = eighty-three.",
+          "cloze": "83 = ___."
+        },
+        {
+          "expression": "eighty-four",
+          "meaning_ru": "84",
+          "pos": "number",
+          "example": "84 = eighty-four.",
+          "cloze": "84 = ___."
+        },
+        {
+          "expression": "eighty-five",
+          "meaning_ru": "85",
+          "pos": "number",
+          "example": "85 = eighty-five.",
+          "cloze": "85 = ___."
+        },
+        {
+          "expression": "eighty-six",
+          "meaning_ru": "86",
+          "pos": "number",
+          "example": "86 = eighty-six.",
+          "cloze": "86 = ___."
+        },
+        {
+          "expression": "eighty-seven",
+          "meaning_ru": "87",
+          "pos": "number",
+          "example": "87 = eighty-seven.",
+          "cloze": "87 = ___."
+        },
+        {
+          "expression": "eighty-eight",
+          "meaning_ru": "88",
+          "pos": "number",
+          "example": "88 = eighty-eight.",
+          "cloze": "88 = ___."
+        },
+        {
+          "expression": "eighty-nine",
+          "meaning_ru": "89",
+          "pos": "number",
+          "example": "89 = eighty-nine.",
+          "cloze": "89 = ___."
+        },
+        {
+          "expression": "ninety",
+          "meaning_ru": "90",
+          "pos": "number",
+          "example": "90 = ninety.",
+          "cloze": "90 = ___."
+        },
+        {
+          "expression": "ninety-one",
+          "meaning_ru": "91",
+          "pos": "number",
+          "example": "91 = ninety-one.",
+          "cloze": "91 = ___."
+        },
+        {
+          "expression": "ninety-two",
+          "meaning_ru": "92",
+          "pos": "number",
+          "example": "92 = ninety-two.",
+          "cloze": "92 = ___."
+        },
+        {
+          "expression": "ninety-three",
+          "meaning_ru": "93",
+          "pos": "number",
+          "example": "93 = ninety-three.",
+          "cloze": "93 = ___."
+        },
+        {
+          "expression": "ninety-four",
+          "meaning_ru": "94",
+          "pos": "number",
+          "example": "94 = ninety-four.",
+          "cloze": "94 = ___."
+        },
+        {
+          "expression": "ninety-five",
+          "meaning_ru": "95",
+          "pos": "number",
+          "example": "95 = ninety-five.",
+          "cloze": "95 = ___."
+        },
+        {
+          "expression": "ninety-six",
+          "meaning_ru": "96",
+          "pos": "number",
+          "example": "96 = ninety-six.",
+          "cloze": "96 = ___."
+        },
+        {
+          "expression": "ninety-seven",
+          "meaning_ru": "97",
+          "pos": "number",
+          "example": "97 = ninety-seven.",
+          "cloze": "97 = ___."
+        },
+        {
+          "expression": "ninety-eight",
+          "meaning_ru": "98",
+          "pos": "number",
+          "example": "98 = ninety-eight.",
+          "cloze": "98 = ___."
+        },
+        {
+          "expression": "ninety-nine",
+          "meaning_ru": "99",
+          "pos": "number",
+          "example": "99 = ninety-nine.",
+          "cloze": "99 = ___."
         }
       ]
     },

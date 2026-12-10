@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.01.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить научные, экономические и медийные вопросы",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.01.o01.001",
+      "expression": "correlation",
+      "meaning_ru": "статистическая связь",
+      "pos": "noun",
+      "example": "The study found a correlation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.002",
+      "expression": "causation",
+      "meaning_ru": "причинно-следственная связь",
+      "pos": "noun",
+      "example": "The data do not establish causation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.003",
+      "expression": "inflation",
+      "meaning_ru": "инфляция",
+      "pos": "noun",
+      "example": "Inflation affects purchasing power.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.004",
+      "expression": "misleading",
+      "meaning_ru": "вводящий в заблуждение",
+      "pos": "adjective",
+      "example": "The headline was misleading.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.001.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The study found a correlation.» объясни по-русски значение выражения «correlation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.001.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (статистическая связь). A ___ does not prove causation.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.002.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The data do not establish causation.» объясни по-русски значение выражения «causation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.002.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (причинно-следственная связь). We need evidence of ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.003.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Inflation affects purchasing power.» объясни по-русски значение выражения «inflation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.003.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (инфляция). Prices rose because of ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.004.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The headline was misleading.» объясни по-русски значение выражения «misleading».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.004.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вводящий в заблуждение). The graph may be ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.01.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни, почему корреляция не доказывает причинность, и упомяни экономический показатель.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

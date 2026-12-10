@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.02.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Назвать распространённую профессию",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.02.o03.001",
+      "expression": "teacher",
+      "meaning_ru": "учитель",
+      "pos": "noun",
+      "example": "She's a teacher.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.002",
+      "expression": "doctor",
+      "meaning_ru": "врач",
+      "pos": "noun",
+      "example": "My aunt is a doctor.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.003",
+      "expression": "student",
+      "meaning_ru": "студент",
+      "pos": "noun",
+      "example": "I'm a student.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.004",
+      "expression": "driver",
+      "meaning_ru": "водитель",
+      "pos": "noun",
+      "example": "He's a driver.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.001.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's a teacher.» объясни по-русски значение выражения «teacher».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.001.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (учитель). He works at a school. He's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.002.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My aunt is a doctor.» объясни по-русски значение выражения «doctor».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.002.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (врач). She's a ___ at a hospital.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.003.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm a student.» объясни по-русски значение выражения «student».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.003.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (студент). He studies at university. He's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.004.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He's a driver.» объясни по-русски значение выражения «driver».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.004.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (водитель). She drives a bus. She's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.02.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Скажи, что твоя сестра врач, а ты студент.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

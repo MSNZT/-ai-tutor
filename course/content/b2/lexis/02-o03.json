@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.02.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Уместно использовать идиому и фразовый глагол",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.02.o03.001",
+      "expression": "think outside the box",
+      "meaning_ru": "мыслить нестандартно",
+      "pos": "idiom",
+      "example": "We need to think outside the box.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.002",
+      "expression": "rule out",
+      "meaning_ru": "исключить возможность",
+      "pos": "phrasal_verb",
+      "example": "We can't rule out another cause.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.003",
+      "expression": "bring up",
+      "meaning_ru": "поднять тему",
+      "pos": "phrasal_verb",
+      "example": "She brought up the issue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.004",
+      "expression": "on the same page",
+      "meaning_ru": "одинаково понимать ситуацию",
+      "pos": "idiom",
+      "example": "Let's make sure we're on the same page.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.001.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to think outside the box.» объясни по-русски значение выражения «think outside the box».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.001.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мыслить нестандартно). Try to ___ when solving this problem.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.002.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We can't rule out another cause.» объясни по-русски значение выражения «rule out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.002.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (исключить возможность). The tests may ___ a hardware fault.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.003.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She brought up the issue.» объясни по-русски значение выражения «bring up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.003.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (поднять тему). Please ___ the concern at the meeting.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.004.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's make sure we're on the same page.» объясни по-русски значение выражения «on the same page».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.004.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (одинаково понимать ситуацию). We need to be ___ before we proceed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.02.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Опиши ситуацию, когда нужно выйти за рамки привычного и отложить решение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

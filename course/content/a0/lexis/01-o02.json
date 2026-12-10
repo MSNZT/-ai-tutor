@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.01.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Поблагодарить или извиниться",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.01.o02.001",
+      "expression": "thank you",
+      "meaning_ru": "спасибо",
+      "pos": "formula",
+      "example": "Thank you for the tea.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.002",
+      "expression": "thanks",
+      "meaning_ru": "спасибо (обычно неформально)",
+      "pos": "formula",
+      "example": "Thanks, Jo!",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.003",
+      "expression": "sorry",
+      "meaning_ru": "извини",
+      "pos": "formula",
+      "example": "Sorry, I'm late.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.004",
+      "expression": "you're welcome",
+      "meaning_ru": "пожалуйста (ответ на благодарность)",
+      "pos": "formula",
+      "example": "Thank you! — You're welcome.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.001.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Thank you for the tea.» объясни по-русски значение выражения «thank you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.001.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (спасибо). ___ for your help.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.002.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Thanks, Jo!» объясни по-русски значение выражения «thanks».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.002.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (спасибо (обычно неформально)). ___ for the lift!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.003.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Sorry, I'm late.» объясни по-русски значение выражения «sorry».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.003.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (извини). ___, I forgot.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.004.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Thank you! — You're welcome.» объясни по-русски значение выражения «you're welcome».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.004.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пожалуйста (ответ на благодарность)). Thanks for the help. — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.01.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Друг помог тебе, а затем ты случайно пролил его чай. Поблагодари и извинись.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

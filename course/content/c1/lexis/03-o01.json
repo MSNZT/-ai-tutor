@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.03.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбирать выражения по регистру и региональному варианту",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.03.o01.001",
+      "expression": "sort out",
+      "meaning_ru": "разобраться/уладить (обычно разговорно)",
+      "pos": "phrasal_verb",
+      "example": "Let's sort out the problem.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.002",
+      "expression": "resolve",
+      "meaning_ru": "разрешить проблему (нейтрально/формально)",
+      "pos": "verb",
+      "example": "We aim to resolve the dispute.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.003",
+      "expression": "flat",
+      "meaning_ru": "квартира (BrE)",
+      "pos": "noun",
+      "example": "She rents a flat in Leeds.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.004",
+      "expression": "apartment",
+      "meaning_ru": "квартира (AmE; также употребляется в BrE)",
+      "pos": "noun",
+      "example": "He lives in an apartment in Boston.",
+      "register": "neutral_or_context_dependent",
+      "region": "both_or_variant",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.001.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's sort out the problem.» объясни по-русски значение выражения «sort out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.001.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разобраться/уладить (обычно разговорно)). Can we ___ the booking?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.002.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We aim to resolve the dispute.» объясни по-русски значение выражения «resolve».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.002.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разрешить проблему (нейтрально/формально)). The team will ___ the issue.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.003.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She rents a flat in Leeds.» объясни по-русски значение выражения «flat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.003.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (квартира (BrE)). I'm looking for a ___ in London. (BrE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.004.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He lives in an apartment in Boston.» объясни по-русски значение выражения «apartment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.004.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (квартира (AmE; также употребляется в BrE)). I rented an ___ in Chicago. (AmE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.03.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Переформулируй неформальное sort out для формального отчёта, а BrE flat в AmE.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

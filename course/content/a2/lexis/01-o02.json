@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.01.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Описать здоровье, образование и технику",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.01.o02.001",
+      "expression": "sore throat",
+      "meaning_ru": "боль в горле",
+      "pos": "noun",
+      "example": "I've got a sore throat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.002",
+      "expression": "appointment",
+      "meaning_ru": "назначенный приём/встреча",
+      "pos": "noun",
+      "example": "I made a doctor's appointment.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.003",
+      "expression": "assignment",
+      "meaning_ru": "учебное задание",
+      "pos": "noun",
+      "example": "The assignment is due tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.004",
+      "expression": "charge",
+      "meaning_ru": "заряжать аккумулятор",
+      "pos": "verb",
+      "example": "I charge my phone at night.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.005",
+      "expression": "connection",
+      "meaning_ru": "соединение (сеть)",
+      "pos": "noun",
+      "example": "The connection is slow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.001.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I've got a sore throat.» объясни по-русски значение выражения «sore throat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.001.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (боль в горле). It hurts to swallow. I have a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.002.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I made a doctor's appointment.» объясни по-русски значение выражения «appointment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.002.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (назначенный приём/встреча). I'd like to make an ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.003.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The assignment is due tomorrow.» объясни по-русски значение выражения «assignment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.003.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (учебное задание). I need to finish my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.004.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I charge my phone at night.» объясни по-русски значение выражения «charge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.004.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заряжать аккумулятор). My laptop won't ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.005.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The connection is slow.» объясни по-русски значение выражения «connection».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.005.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (соединение (сеть)). My internet ___ keeps dropping.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a2.lexis.01.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни врачу симптом, а затем преподавателю проблему с устройством.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

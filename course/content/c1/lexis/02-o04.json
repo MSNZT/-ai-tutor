@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.02.o04.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.02.o04"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать естественную коллокацию",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.02.o04.001",
+      "expression": "lend support to",
+      "meaning_ru": "подкреплять/поддерживать",
+      "pos": "collocation",
+      "example": "The results lend support to the theory.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.002",
+      "expression": "pose a challenge",
+      "meaning_ru": "создавать трудность",
+      "pos": "collocation",
+      "example": "The deadline poses a challenge.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.003",
+      "expression": "mitigate risk",
+      "meaning_ru": "снижать риск",
+      "pos": "collocation",
+      "example": "The policy aims to mitigate risk.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.004",
+      "expression": "draw a distinction",
+      "meaning_ru": "проводить различие",
+      "pos": "collocation",
+      "example": "We must draw a distinction between the two.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.001.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The results lend support to the theory.» объясни по-русски значение выражения «lend support to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.001.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подкреплять/поддерживать). These findings ___ the hypothesis.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.002.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The deadline poses a challenge.» объясни по-русски значение выражения «pose a challenge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.002.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (создавать трудность). Limited resources may ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.003.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The policy aims to mitigate risk.» объясни по-русски значение выражения «mitigate risk».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.003.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (снижать риск). We introduced safeguards to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.004.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We must draw a distinction between the two.» объясни по-русски значение выражения «draw a distinction».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.004.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проводить различие). The report should ___ between fact and opinion.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.02.o04.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Подготовь короткий исследовательский вывод с естественными сочетаниями.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

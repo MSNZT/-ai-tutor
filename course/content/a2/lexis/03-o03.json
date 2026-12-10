@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.lexis.03.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.lexis.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Распознать gonna/wanna в неформальной речи",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a2.lexis.03.o03.001",
+      "expression": "gonna",
+      "meaning_ru": "going to (неформальное произношение/запись)",
+      "pos": "contraction",
+      "example": "I'm gonna call you.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.002",
+      "expression": "wanna",
+      "meaning_ru": "want to (неформально)",
+      "pos": "contraction",
+      "example": "I wanna go home.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.003",
+      "expression": "going to",
+      "meaning_ru": "собираться (полная форма)",
+      "pos": "phrase",
+      "example": "We're going to leave soon.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.004",
+      "expression": "want to",
+      "meaning_ru": "хотеть сделать",
+      "pos": "phrase",
+      "example": "I want to learn English.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.001.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm gonna call you.» объясни по-русски значение выражения «gonna».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.002.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I wanna go home.» объясни по-русски значение выражения «wanna».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.003.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We're going to leave soon.» объясни по-русски значение выражения «going to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.004.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I want to learn English.» объясни по-русски значение выражения «want to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.en.a2.lexis.03.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Перепиши две реплики в нейтральной полной форме: I'm gonna leave. I wanna eat.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

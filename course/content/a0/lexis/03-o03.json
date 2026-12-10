@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.lexis.03.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.lexis.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Уместно использовать простые реакции yes/no/okay/sure",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a0.lexis.03.o03.001",
+      "expression": "yes",
+      "meaning_ru": "да",
+      "pos": "formula",
+      "example": "Are you ready? Yes.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.002",
+      "expression": "no",
+      "meaning_ru": "нет",
+      "pos": "formula",
+      "example": "Are you tired? No.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.003",
+      "expression": "okay",
+      "meaning_ru": "хорошо/ладно",
+      "pos": "formula",
+      "example": "Meet me at six. — Okay.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.004",
+      "expression": "sure",
+      "meaning_ru": "конечно (согласие)",
+      "pos": "formula",
+      "example": "Can you help? — Sure.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.001.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Are you ready? Yes.» объясни по-русски значение выражения «yes».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.001.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (да). Do you like it? ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.002.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Are you tired? No.» объясни по-русски значение выражения «no».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.002.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (нет). Do you want tea? ___, thanks.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.003.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Meet me at six. — Okay.» объясни по-русски значение выражения «okay».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.003.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (хорошо/ладно). Let's go. — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.004.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you help? — Sure.» объясни по-русски значение выражения «sure».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.004.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (конечно (согласие)). Can I sit here? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a0.lexis.03.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Согласись помочь, а затем откажись от чая.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a0.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

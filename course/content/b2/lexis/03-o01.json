@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.03.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать распространённые британские и американские варианты",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.03.o01.001",
+      "expression": "lift",
+      "meaning_ru": "лифт (BrE)",
+      "pos": "noun",
+      "example": "Take the lift to the third floor.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.002",
+      "expression": "elevator",
+      "meaning_ru": "лифт (AmE)",
+      "pos": "noun",
+      "example": "Take the elevator to the lobby.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.003",
+      "expression": "mobile phone",
+      "meaning_ru": "мобильный телефон (BrE)",
+      "pos": "noun",
+      "example": "I left my mobile phone at home.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.004",
+      "expression": "cell phone",
+      "meaning_ru": "мобильный телефон (AmE)",
+      "pos": "noun",
+      "example": "She called my cell phone.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.001.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take the lift to the third floor.» объясни по-русски значение выражения «lift».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.001.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (лифт (BrE)). The ___ is out of order. (BrE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.002.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take the elevator to the lobby.» объясни по-русски значение выражения «elevator».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.002.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (лифт (AmE)). Use the ___, not the stairs. (AmE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.003.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I left my mobile phone at home.» объясни по-русски значение выражения «mobile phone».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.003.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мобильный телефон (BrE)). Where's my ___? (BrE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.004.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She called my cell phone.» объясни по-русски значение выражения «cell phone».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.004.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мобильный телефон (AmE)). Please turn off your ___. (AmE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.03.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Перепиши британскую фразу I left my mobile in the lift нейтральным американским вариантом.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

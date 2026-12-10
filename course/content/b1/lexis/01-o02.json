@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.lexis.01.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.lexis.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить финансы, поездки и новости",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b1.lexis.01.o02.001",
+      "expression": "stick to a budget",
+      "meaning_ru": "придерживаться бюджета",
+      "pos": "collocation",
+      "example": "We try to stick to a budget.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.002",
+      "expression": "book in advance",
+      "meaning_ru": "бронировать заранее",
+      "pos": "collocation",
+      "example": "It's cheaper to book in advance.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.003",
+      "expression": "delay",
+      "meaning_ru": "задержка",
+      "pos": "noun",
+      "example": "There was a delay at the airport.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.004",
+      "expression": "reliable source",
+      "meaning_ru": "надёжный источник",
+      "pos": "collocation",
+      "example": "Check a reliable source before sharing.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.001.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We try to stick to a budget.» объясни по-русски значение выражения «stick to a budget».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.001.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (придерживаться бюджета). If you want to save money, ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.002.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's cheaper to book in advance.» объясни по-русски значение выражения «book in advance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.002.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (бронировать заранее). You should ___ during the holidays.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.003.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was a delay at the airport.» объясни по-русски значение выражения «delay».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.003.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (задержка). We experienced a two-hour ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.004.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Check a reliable source before sharing.» объясни по-русски значение выражения «reliable source».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.004.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (надёжный источник). Is this a ___ of information?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.lexis.01.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Объясни, как планируешь поездку с ограниченным бюджетом и проверяешь новости.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

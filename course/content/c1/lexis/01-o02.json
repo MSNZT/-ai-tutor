@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.01.o02.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить профессиональные и академические вопросы",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.01.o02.001",
+      "expression": "methodology",
+      "meaning_ru": "методология",
+      "pos": "noun",
+      "example": "The methodology is described in detail.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.002",
+      "expression": "replication",
+      "meaning_ru": "повторение исследования для проверки результата",
+      "pos": "noun",
+      "example": "Independent replication is essential.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.003",
+      "expression": "feasibility",
+      "meaning_ru": "осуществимость",
+      "pos": "noun",
+      "example": "We assessed the project's feasibility.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.004",
+      "expression": "stakeholder",
+      "meaning_ru": "заинтересованная сторона",
+      "pos": "noun",
+      "example": "We consulted every stakeholder.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.001.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The methodology is described in detail.» объясни по-русски значение выражения «methodology».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.001.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (методология). We need to review the research ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.002.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Independent replication is essential.» объясни по-русски значение выражения «replication».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.002.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (повторение исследования для проверки результата). The finding requires ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.003.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We assessed the project's feasibility.» объясни по-русски значение выражения «feasibility».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.003.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (осуществимость). The committee questioned the ___ of the proposal.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.004.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We consulted every stakeholder.» объясни по-русски значение выражения «stakeholder».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.004.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заинтересованная сторона). Each ___ should be informed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.01.o02.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Опиши ограничения методологии и предложи способ проверки выводов.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

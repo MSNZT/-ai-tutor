@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.lexis.02.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.lexis.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Продуктивно образовать слово по модели",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b2.lexis.02.o01.001",
+      "expression": "reliable",
+      "meaning_ru": "надёжный",
+      "pos": "adjective",
+      "example": "We need reliable data.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.002",
+      "expression": "unpredictable",
+      "meaning_ru": "непредсказуемый",
+      "pos": "adjective",
+      "example": "The weather is unpredictable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.003",
+      "expression": "assessment",
+      "meaning_ru": "оценивание (assess → assessment)",
+      "pos": "noun",
+      "example": "We conducted a risk assessment.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.004",
+      "expression": "misinterpret",
+      "meaning_ru": "неверно истолковать (mis- + interpret)",
+      "pos": "verb",
+      "example": "Readers may misinterpret the chart.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.001.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need reliable data.» объясни по-русски значение выражения «reliable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.001.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (надёжный). Use a ___ source.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.002.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The weather is unpredictable.» объясни по-русски значение выражения «unpredictable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.002.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (непредсказуемый). The outcome remains ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.003.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We conducted a risk assessment.» объясни по-русски значение выражения «assessment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.003.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оценивание (assess → assessment)). A thorough ___ is required.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.004.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Readers may misinterpret the chart.» объясни по-русски значение выражения «misinterpret».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.004.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неверно истолковать (mis- + interpret)). Don't ___ the findings.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b2.lexis.02.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Образуй существительное от reliable и прилагательное от predict; используй оба.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b2.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

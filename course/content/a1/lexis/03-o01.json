@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.lexis.03.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.lexis.03.o01"
+  ],
+  "prerequisites": [],
+  "title": "Употребить частотные устойчивые сочетания в новом контексте",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.a1.lexis.03.o01.001",
+      "expression": "make a mistake",
+      "meaning_ru": "совершить ошибку",
+      "pos": "collocation",
+      "example": "I sometimes make a mistake.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.002",
+      "expression": "take a break",
+      "meaning_ru": "сделать перерыв",
+      "pos": "collocation",
+      "example": "Let's take a break.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.003",
+      "expression": "do homework",
+      "meaning_ru": "делать домашнее задание",
+      "pos": "collocation",
+      "example": "I do homework after school.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.004",
+      "expression": "have a look",
+      "meaning_ru": "взглянуть",
+      "pos": "collocation",
+      "example": "Have a look at this photo.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.001.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I sometimes make a mistake.» объясни по-русски значение выражения «make a mistake».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.001.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (совершить ошибку). Don't worry if you ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.002.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's take a break.» объясни по-русски значение выражения «take a break».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.002.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сделать перерыв). We've worked for an hour. Let's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.003.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I do homework after school.» объясни по-русски значение выражения «do homework».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.003.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (делать домашнее задание). I need to ___ tonight.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.004.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Have a look at this photo.» объясни по-русски значение выражения «have a look».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.004.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взглянуть). Can you ___ at this page?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.a1.lexis.03.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Расскажи о завтраке, небольшой ошибке и перерыве, используя естественные сочетания.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/a1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.lexis.03.o03.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.lexis.03.o03"
+  ],
+  "prerequisites": [],
+  "title": "Переформулировать неформальное сообщение нейтрально",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.b1.lexis.03.o03.001",
+      "expression": "get back to",
+      "meaning_ru": "ответить позднее/связаться снова",
+      "pos": "phrasal_verb",
+      "example": "I'll get back to you tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.002",
+      "expression": "as soon as possible",
+      "meaning_ru": "как можно скорее",
+      "pos": "phrase",
+      "example": "Please reply as soon as possible.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.003",
+      "expression": "apologise",
+      "meaning_ru": "извиняться (BrE; apologize AmE)",
+      "pos": "verb",
+      "example": "I apologise for the delay.",
+      "register": "neutral_or_context_dependent",
+      "region": "both_or_variant",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.004",
+      "expression": "respond",
+      "meaning_ru": "ответить (нейтрально/формально)",
+      "pos": "verb",
+      "example": "She responded to the email.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.001.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll get back to you tomorrow.» объясни по-русски значение выражения «get back to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.001.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ответить позднее/связаться снова). I'll ___ you after the meeting.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.002.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please reply as soon as possible.» объясни по-русски значение выражения «as soon as possible».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.002.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (как можно скорее). We need the form ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.003.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I apologise for the delay.» объясни по-русски значение выражения «apologise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.003.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (извиняться (BrE; apologize AmE)). We ___ for the inconvenience.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.004.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She responded to the email.» объясни по-русски значение выражения «respond».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.004.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ответить (нейтрально/формально)). Please ___ by Friday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.b1.lexis.03.o03.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Перепиши клиенту нейтрально: Hey, I'll get back to you ASAP. Sorry, my bad.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/b1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.lexis.02.o01.unit",
+  "revision": 1,
+  "kind": "lexical_unit",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.lexis.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Различить коннотации и многозначность",
+  "instructions": "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование.",
+  "senses": [
+    {
+      "id": "sense.en.c1.lexis.02.o01.001",
+      "expression": "persistent",
+      "meaning_ru": "настойчивый/устойчивый (контекст определяет оттенок)",
+      "pos": "adjective",
+      "example": "She was persistent in seeking an answer.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.002",
+      "expression": "stubborn",
+      "meaning_ru": "упрямый (обычно отрицательная оценка)",
+      "pos": "adjective",
+      "example": "He was too stubborn to admit the mistake.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.003",
+      "expression": "issue",
+      "meaning_ru": "проблема/вопрос",
+      "pos": "noun",
+      "example": "We need to address this issue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o01.004",
+      "expression": "issue",
+      "meaning_ru": "выпуск журнала",
+      "pos": "noun",
+      "example": "The article appeared in the latest issue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.001.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.001",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She was persistent in seeking an answer.» объясни по-русски значение выражения «persistent».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.001.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.001",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (настойчивый/устойчивый (контекст определяет оттенок)). His ___ efforts finally paid off.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.002.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.002",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He was too stubborn to admit the mistake.» объясни по-русски значение выражения «stubborn».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.002.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.002",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (упрямый (обычно отрицательная оценка)). Her refusal seemed ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.003.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.003",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to address this issue.» объясни по-русски значение выражения «issue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.003.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.003",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проблема/вопрос). The main ___ is funding.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.004.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The article appeared in the latest issue.» объясни по-русски значение выражения «issue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o01.004.production",
+      "sense_id": "sense.en.c1.lexis.02.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выпуск журнала). I bought the May ___ of the magazine.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.en.c1.lexis.02.o01.lexical_transfer",
+      "sense_id": null,
+      "phase": "transfer",
+      "modality": "text",
+      "prompt": "Выбери нейтральный вариант вместо negatively loaded stubborn; объясни отличие и два смысла issue.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/lexis/c1.json"
+  },
+  "review_status": "draft",
+  "limits": "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+}
