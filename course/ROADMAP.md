@@ -116,3 +116,5 @@ Aligned grading benchmark default/command with current Config.MODELS key gemma-1
 
 ## Draft.13 original legacy contextual reuse
 {"A0":{"added":13,"senses":238,"tasks":487},"A1":{"added":20,"senses":153,"tasks":315},"A2":{"added":10,"senses":126,"tasks":252},"B1":{"added":9,"senses":121,"tasks":241},"B2":{"added":8,"senses":131,"tasks":258},"C1":{"added":7,"senses":121,"tasks":239}}; 67 manually mapped original V1 contextual records, 890 total, 1792 lexical tasks, 2688 total practice prompts. Crosswalk retained. Version bumped; no automatic migration. Draft.12 final CI 48672395408 passed 78 tests. Draft.13 CI pending. No new release gate, no V1 changes.
+
+Draft.13: standalone read-only corpus_workspace.py connects existing local V1 EFLLex and Wiktionary indexes without app imports. Bounded A1–C1 candidate queue with mutually assigned heuristic bands, actual dictionary POS matching, original V2 exact-form links, allowed goal list, provenance and source SHA-256. Three synthetic tests; no actual local source DB access, no corpus records counted as course material, no new gates passed. Next batch draft generation and review workflow. V1 unchanged.
