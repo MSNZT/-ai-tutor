@@ -51,7 +51,7 @@ def lexical_surface_guard(grade, task, sense, reference, response):
     if not expected or not inflected:
         return grade
     normalized = unicodedata.normalize("NFKC", response).casefold().replace("’", "'")
-    words = set(re.findall(r"(?<![\\w'])[a-z]+(?:'[a-z]+)?(?![\\w'])", normalized))
+    words = set(re.findall(r"(?<![\w'])[a-z]+(?:'[a-z]+)?(?![\w'])", normalized))
     if {expected, inflected} & words:
         return grade
     # We cannot prove that an unseen spelling/inflection is wrong. Keep the
@@ -63,8 +63,8 @@ def lexical_surface_guard(grade, task, sense, reference, response):
 
 # Always include the contract in the text prompt: not every provider enforces
 # the supplied schema (local unconstrained extraction ignores it).
-SYSTEM += "\\n\\nПравила оценки: verdict относится к видимому заданию, target — только к конкретному проверяемому навыку. Не засчитывай синонимы как употребление изучаемого слова, а смысловой пересказ — как использование конкретной грамматической конструкции. Если правильная альтернатива не показывает целевой навык, ставь correct/not_demonstrated. Для исправления ошибки оцени результат, а не сам факт изменения исходной фразы: если единственный проверяемый дефект остался, ставь incorrect/not_demonstrated; partial требует реально выполненного независимого компонента. Учитывай явные контекстные факты задания. Частная инструкция criterion определяет, что именно проверяется."
-SYSTEM += "\\n\\nТочная схема JSON: " + json.dumps(SCHEMA,ensure_ascii=False)
+SYSTEM += "\n\nПравила оценки: verdict относится к видимому заданию, target — только к конкретному проверяемому навыку. Не засчитывай синонимы как употребление изучаемого слова, а смысловой пересказ — как использование конкретной грамматической конструкции. Если правильная альтернатива не показывает целевой навык, ставь correct/not_demonstrated. Для исправления ошибки оцени результат, а не сам факт изменения исходной фразы: если единственный проверяемый дефект остался, ставь incorrect/not_demonstrated; partial требует реально выполненного независимого компонента. Учитывай явные контекстные факты задания. Частная инструкция criterion определяет, что именно проверяется."
+SYSTEM += "\n\nТочная схема JSON: " + json.dumps(SCHEMA,ensure_ascii=False)
 SYSTEM += "\nПример ФОРМАТА (не ответ на текущее задание): " + json.dumps(
     {"verdict":"correct","target":"demonstrated","evidence":"I live here.",
      "feedback_ru":"Верно.","correction":""},ensure_ascii=False)

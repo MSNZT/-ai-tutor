@@ -102,7 +102,7 @@ class GradingTests(unittest.TestCase):
 
     def test_lexical_surface_guard_rejects_false_positive_not_english(self):
         tid="task.sense.en.a0.lexis.01.o01.001.production"
-        for response, expected in (("Hi","ungraded"),("Hello!","demonstrated"),("HELLO","demonstrated"),("shelloworld","ungraded")):
+        for response, expected in (("Hi","ungraded"),("Hello!","demonstrated"),("HELLO","demonstrated"),("shelloworld","ungraded"),("ahello","ungraded"),("helloish","ungraded")):
             with self.subTest(response=response):
                 grade=self.g.grade(tid,response,lambda *a:reply(evidence=response))
                 self.assertEqual(grade["rating"],expected)
