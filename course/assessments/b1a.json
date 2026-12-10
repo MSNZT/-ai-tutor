@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.b1.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "B1",
+  "variant": "A",
+  "objective_ids": [
+    "en.b1.grammar.02.o01",
+    "en.b1.lexis.02.o03",
+    "en.b1.reading.02.o02",
+    "en.b1.writing.01.o01",
+    "en.b1.listening.02.o02",
+    "en.b1.speaking.01.o02",
+    "en.b1.phonology.02.o01",
+    "en.b1.pragmatics.02.o02",
+    "en.b1.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.b1a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.b1.grammar.02.o01",
+      "modality": "text",
+      "stimulus": "I don't have a car, so I can't drive to the coast every weekend.",
+      "prompt": "Представь противоположную ситуацию и вырази её условным предложением.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.b1.lexis.02.o03",
+      "modality": "text",
+      "stimulus": "The manager ___ me that the meeting was cancelled. I ___ goodbye and left. I've got a lot of ___ but I'm looking for a new ___.",
+      "prompt": "Вставь подходящие формы say/tell и job/work.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1a.reading",
+      "domain": "reading",
+      "outcome_id": "en.b1.reading.02.o02",
+      "modality": "text",
+      "stimulus": "A college opened a new study room in October. Attendance rose by 25% compared with September. At the same time, exams were approaching and the library closed for repairs. The report did not record why students chose the room.",
+      "prompt": "Какой вывод подтверждён и какие два альтернативных объяснения нужно учесть?",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1a.writing",
+      "domain": "writing",
+      "outcome_id": "en.b1.writing.01.o01",
+      "modality": "text",
+      "stimulus": "Ты не можешь участвовать в назначенном собеседовании из-за экзамена, доступны вторник и четверг после 14:00.",
+      "prompt": "Напиши 100–140 слов рекрутеру: причина, два варианта, подтверждение интереса.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1a.listening",
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какую позицию занимает говорящий, почему и какой вариант предлагает?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b1a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.b1a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.01.o02",
+      "modality": "dialogue",
+      "stimulus": "На выставку нужно попасть до 14:00, билет на автобус отменён.",
+      "prompt": "Выясни альтернативы, объясни приоритет, выбери вариант.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b1a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.02.o01",
+      "modality": "say",
+      "stimulus": "",
+      "prompt": "Без готового текста объясни за 45–60 секунд, почему изменил одну привычку.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b1a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "Report: 24 of 30 participants finished. The organiser thinks reminders helped, but there was no comparison group.",
+      "prompt": "Передай данные нейтрально, не превращая мнение в факт.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1a.integration",
+      "domain": "integration",
+      "outcome_id": "en.b1.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "Email: Seminar Monday at 14:00, Room 10; bring a printed handout; registration Friday.",
+      "prompt": "Прослушай обновление и напиши актуальный план.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b1a.integration",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/b1a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

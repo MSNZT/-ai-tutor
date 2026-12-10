@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course_id": "general-en-ru",
-  "version": "2.0.0-draft.8",
+  "version": "2.0.0-draft.9",
   "status": "draft",
   "standard": "standard.json",
   "materials": [
@@ -4472,7 +4472,236 @@
       "review_status": "draft"
     }
   ],
-  "assessments": [],
+  "assessments": [
+    {
+      "id": "assessment.en.a0.a",
+      "path": "assessments/a0a.json",
+      "sha256": "ff2ac1b5df981a4e1210217cee759a2caabccc352646d0480d066898977bada1",
+      "objective_ids": [
+        "en.a0.grammar.02.o03",
+        "en.a0.lexis.01.o03",
+        "en.a0.reading.02.o01",
+        "en.a0.writing.01.o02",
+        "en.a0.listening.01.o02",
+        "en.a0.speaking.01.o01",
+        "en.a0.phonology.03.o01",
+        "en.a0.pragmatics.01.o02",
+        "en.a0.integration.01.o02"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.a0.b",
+      "path": "assessments/a0b.json",
+      "sha256": "477dcab22eda51e983caa0fa08884ecbcc38a5d369fda7876fd9ef8123720f0a",
+      "objective_ids": [
+        "en.a0.grammar.02.o04",
+        "en.a0.lexis.01.o02",
+        "en.a0.reading.01.o03",
+        "en.a0.writing.01.o01",
+        "en.a0.listening.01.o01",
+        "en.a0.speaking.01.o02",
+        "en.a0.phonology.03.o02",
+        "en.a0.pragmatics.01.o01",
+        "en.a0.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.a1.a",
+      "path": "assessments/a1a.json",
+      "sha256": "7f8297836af17c5924d57cf08a01f3051f001f13a337787176d75d33088853ef",
+      "objective_ids": [
+        "en.a1.grammar.01.o03",
+        "en.a1.lexis.03.o01",
+        "en.a1.reading.01.o01",
+        "en.a1.writing.01.o01",
+        "en.a1.listening.01.o01",
+        "en.a1.speaking.02.o01",
+        "en.a1.phonology.01.o03",
+        "en.a1.pragmatics.02.o01",
+        "en.a1.integration.01.o02"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.a1.b",
+      "path": "assessments/a1b.json",
+      "sha256": "80c46492fac4e27c5e92cfd2a87445051d4c3eb87572a802fb15fb8fcbde3ce9",
+      "objective_ids": [
+        "en.a1.grammar.06.o01",
+        "en.a1.lexis.03.o02",
+        "en.a1.reading.01.o02",
+        "en.a1.writing.01.o03",
+        "en.a1.listening.02.o02",
+        "en.a1.speaking.02.o03",
+        "en.a1.phonology.01.o01",
+        "en.a1.pragmatics.01.o02",
+        "en.a1.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.a2.a",
+      "path": "assessments/a2a.json",
+      "sha256": "ddfad0e82f369db5a15fd1422afe515c49983f5d765d92df111c6332580a0d42",
+      "objective_ids": [
+        "en.a2.grammar.01.o05",
+        "en.a2.lexis.02.o02",
+        "en.a2.reading.02.o02",
+        "en.a2.writing.01.o02",
+        "en.a2.listening.01.o01",
+        "en.a2.speaking.02.o01",
+        "en.a2.phonology.02.o02",
+        "en.a2.pragmatics.02.o01",
+        "en.a2.integration.01.o02"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.a2.b",
+      "path": "assessments/a2b.json",
+      "sha256": "b30eb5bc4b65de7b39dd0de0762ca5e218794e4c740d7b38575fdab16ac5fdec",
+      "objective_ids": [
+        "en.a2.grammar.03.o01",
+        "en.a2.lexis.02.o03",
+        "en.a2.reading.01.o01",
+        "en.a2.writing.01.o03",
+        "en.a2.listening.02.o02",
+        "en.a2.speaking.02.o02",
+        "en.a2.phonology.01.o02",
+        "en.a2.pragmatics.01.o02",
+        "en.a2.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.b1.a",
+      "path": "assessments/b1a.json",
+      "sha256": "f0f596c384af542562aabe3eb716d9e30e542e3d1e419c1c008baee0491d416e",
+      "objective_ids": [
+        "en.b1.grammar.02.o01",
+        "en.b1.lexis.02.o03",
+        "en.b1.reading.02.o02",
+        "en.b1.writing.01.o01",
+        "en.b1.listening.02.o02",
+        "en.b1.speaking.01.o02",
+        "en.b1.phonology.02.o01",
+        "en.b1.pragmatics.02.o02",
+        "en.b1.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.b1.b",
+      "path": "assessments/b1b.json",
+      "sha256": "ac807660f1d56e9405b1dddc60b1c5c95947e9c0eb69f9333ac70bbd491bf58c",
+      "objective_ids": [
+        "en.b1.grammar.03.o03",
+        "en.b1.lexis.02.o02",
+        "en.b1.reading.02.o03",
+        "en.b1.writing.01.o03",
+        "en.b1.listening.01.o02",
+        "en.b1.speaking.02.o02",
+        "en.b1.phonology.01.o02",
+        "en.b1.pragmatics.01.o02",
+        "en.b1.integration.01.o02"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.b2.a",
+      "path": "assessments/b2a.json",
+      "sha256": "f3083e2232f8ea9ad9e55e0bb0e3bcbba2e130fa37d32fb19ed183bb3a74e03d",
+      "objective_ids": [
+        "en.b2.grammar.02.o04",
+        "en.b2.lexis.02.o02",
+        "en.b2.reading.02.o02",
+        "en.b2.writing.01.o01",
+        "en.b2.listening.01.o01",
+        "en.b2.speaking.02.o01",
+        "en.b2.phonology.01.o02",
+        "en.b2.pragmatics.02.o01",
+        "en.b2.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.b2.b",
+      "path": "assessments/b2b.json",
+      "sha256": "a7cff5e7a4ccd281340e601468745f7751575b6e0171327dbd86856aa61a384c",
+      "objective_ids": [
+        "en.b2.grammar.03.o01",
+        "en.b2.lexis.02.o03",
+        "en.b2.reading.01.o02",
+        "en.b2.writing.01.o03",
+        "en.b2.listening.01.o02",
+        "en.b2.speaking.01.o02",
+        "en.b2.phonology.02.o01",
+        "en.b2.pragmatics.01.o01",
+        "en.b2.integration.01.o02"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.c1.a",
+      "path": "assessments/c1a.json",
+      "sha256": "f509fe2589129e88891197f5b93a0c13ffcdaa7d075534940b995b9bb9287b07",
+      "objective_ids": [
+        "en.c1.grammar.02.o01",
+        "en.c1.lexis.02.o01",
+        "en.c1.reading.02.o01",
+        "en.c1.writing.01.o02",
+        "en.c1.listening.01.o02",
+        "en.c1.speaking.02.o02",
+        "en.c1.phonology.02.o02",
+        "en.c1.pragmatics.02.o01",
+        "en.c1.integration.01.o01"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    },
+    {
+      "id": "assessment.en.c1.b",
+      "path": "assessments/c1b.json",
+      "sha256": "abfcb2681004b975b7abb3e8e5947db23a5e024042182b8263bc1744b4d919d9",
+      "objective_ids": [
+        "en.c1.grammar.05.o04",
+        "en.c1.lexis.02.o04",
+        "en.c1.reading.01.o02",
+        "en.c1.writing.02.o01",
+        "en.c1.listening.01.o03",
+        "en.c1.speaking.01.o01",
+        "en.c1.phonology.01.o01",
+        "en.c1.pragmatics.01.o01",
+        "en.c1.integration.01.o03"
+      ],
+      "kind": "diagnostic_form",
+      "revision": 1,
+      "review_status": "draft"
+    }
+  ],
   "assets": [],
   "release_gates": {
     "A0": {
@@ -4887,6 +5116,68 @@
       "path": "scoring/audio/c1.json",
       "sha256": "d813cdecaa2974f8597dfef5ed034d5100fb012db10bc0bb620360609d127129",
       "level": "C1"
+    }
+  ],
+  "assessment_scoring": [
+    {
+      "assessment_id": "assessment.en.a0.a",
+      "path": "scoring/assessment/a0a.json",
+      "sha256": "e9444f490f646c7b19dfe569f08238cab4835c46a6661da089cfafc190a5381d"
+    },
+    {
+      "assessment_id": "assessment.en.a0.b",
+      "path": "scoring/assessment/a0b.json",
+      "sha256": "fa5811b98b61ce73209cdd2327e628aea358eb14339df0d30f3759f313288623"
+    },
+    {
+      "assessment_id": "assessment.en.a1.a",
+      "path": "scoring/assessment/a1a.json",
+      "sha256": "2f2594f27269fa3a7c0d4ec78cf39bef1c0eb2171ca427bfc6b5ba8bd9738168"
+    },
+    {
+      "assessment_id": "assessment.en.a1.b",
+      "path": "scoring/assessment/a1b.json",
+      "sha256": "00473bb4568d17b3329bcf861874fb20d75b4bcefec209356864fa0088254821"
+    },
+    {
+      "assessment_id": "assessment.en.a2.a",
+      "path": "scoring/assessment/a2a.json",
+      "sha256": "90e6d9c11b070d577580600f34560b1e333d525a0cca5f81b678af93115d74e0"
+    },
+    {
+      "assessment_id": "assessment.en.a2.b",
+      "path": "scoring/assessment/a2b.json",
+      "sha256": "c53ec91bea6423da47f1e77ccbac16169083dbfa3387d1555abe8a69ad605c52"
+    },
+    {
+      "assessment_id": "assessment.en.b1.a",
+      "path": "scoring/assessment/b1a.json",
+      "sha256": "171aa0f8e83ca955aeda74e6ffdc8ce5c54a2832eaca3bddc9964a7678d7d403"
+    },
+    {
+      "assessment_id": "assessment.en.b1.b",
+      "path": "scoring/assessment/b1b.json",
+      "sha256": "3a9febf28c98b0310403a71930f6b1aaeef1cd3121a25fb627c07ceb35eed9e6"
+    },
+    {
+      "assessment_id": "assessment.en.b2.a",
+      "path": "scoring/assessment/b2a.json",
+      "sha256": "eabf93e27f620cdedad715651eed2d24eded3248c0aca4ce5d423db71c62d072"
+    },
+    {
+      "assessment_id": "assessment.en.b2.b",
+      "path": "scoring/assessment/b2b.json",
+      "sha256": "efc49a132ed8f2f1776ccb2f8cc0dc03f510166fc064f2bc48d4b64d4d12eed4"
+    },
+    {
+      "assessment_id": "assessment.en.c1.a",
+      "path": "scoring/assessment/c1a.json",
+      "sha256": "cf8ea6c0c791aaefa42a12a14f742bc4163ba4c6c1fea83fef76f3b7bac530e7"
+    },
+    {
+      "assessment_id": "assessment.en.c1.b",
+      "path": "scoring/assessment/c1b.json",
+      "sha256": "2086cd338d5ec000dc90b37b44c5dcf830e50f4768c0baf589d5160353301ef5"
     }
   ]
 }

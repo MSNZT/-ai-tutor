@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a0.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A0",
+  "variant": "A",
+  "objective_ids": [
+    "en.a0.grammar.02.o03",
+    "en.a0.lexis.01.o03",
+    "en.a0.reading.02.o01",
+    "en.a0.writing.01.o02",
+    "en.a0.listening.01.o02",
+    "en.a0.speaking.01.o01",
+    "en.a0.phonology.03.o01",
+    "en.a0.pragmatics.01.o02",
+    "en.a0.integration.01.o02"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a0a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a0.grammar.02.o03",
+      "modality": "text",
+      "stimulus": "Nina is at home.",
+      "prompt": "Перепиши предложение, сообщив, что Нины нет дома.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a0.lexis.01.o03",
+      "modality": "text",
+      "stimulus": "Ты не расслышал слово, которое сказал преподаватель.",
+      "prompt": "Напиши короткую просьбу повторить.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0a.reading",
+      "domain": "reading",
+      "outcome_id": "en.a0.reading.02.o01",
+      "modality": "text",
+      "stimulus": "First name: Oliver. Last name: King. Class: 4.",
+      "prompt": "Запиши имя и фамилию отдельно.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0a.writing",
+      "domain": "writing",
+      "outcome_id": "en.a0.writing.01.o02",
+      "modality": "text",
+      "stimulus": "Ты вступаешь в клуб. Можно использовать вымышленные сведения.",
+      "prompt": "Напиши три короткие фразы: имя, страна, занятие.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0a.listening",
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши три числа цифрами в услышанном порядке.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a0a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a0a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.01.o01",
+      "modality": "say",
+      "stimulus": "Первая встреча в новом клубе.",
+      "prompt": "Поздоровайся и представься устно.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a0a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.03.o01",
+      "modality": "say",
+      "stimulus": "morning; fifteen",
+      "prompt": "Произнеси оба слова.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a0a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "В кафе тебе нужен стакан воды.",
+      "prompt": "Сформулируй вежливую короткую просьбу.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0a.integration",
+      "domain": "integration",
+      "outcome_id": "en.a0.integration.01.o02",
+      "modality": "hear",
+      "stimulus": "Поля: First name; Last name; Country; City.",
+      "prompt": "Заполни анкету по услышанному сообщению.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a0a.integration",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a0a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

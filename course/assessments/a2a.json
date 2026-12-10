@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a2.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A2",
+  "variant": "A",
+  "objective_ids": [
+    "en.a2.grammar.01.o05",
+    "en.a2.lexis.02.o02",
+    "en.a2.reading.02.o02",
+    "en.a2.writing.01.o02",
+    "en.a2.listening.01.o01",
+    "en.a2.speaking.02.o01",
+    "en.a2.phonology.02.o02",
+    "en.a2.pragmatics.02.o01",
+    "en.a2.integration.01.o02"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a2a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a2.grammar.01.o05",
+      "modality": "text",
+      "stimulus": "I ___ (lose) my keys yesterday. I still can't find them. I ___ (not find) them yet.",
+      "prompt": "Заполни пропуски и объясни выбор времени.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a2.lexis.02.o02",
+      "modality": "text",
+      "stimulus": "Ты купил куртку, молния сломана. Чек есть.",
+      "prompt": "Напиши две реплики: опиши дефект и попроси обмен.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2a.reading",
+      "domain": "reading",
+      "outcome_id": "en.a2.reading.02.o02",
+      "modality": "text",
+      "stimulus": "Bike hire: You must show ID. You mustn't cycle inside the park after dark. Helmets are available free; you don't have to bring one. Return by 6 pm.",
+      "prompt": "Назови обязательное, запрещённое и необязательное.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2a.writing",
+      "domain": "writing",
+      "outcome_id": "en.a2.writing.01.o02",
+      "modality": "text",
+      "stimulus": "Нужны два места на экскурсию 8 июля, один участник пользуется креслом-коляской.",
+      "prompt": "Напиши 60–90 слов организатору: наличие мест, доступность, цена, подтверждение.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2a.listening",
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Кто звонит, что изменилось и что надо сделать?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a2a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a2a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "В номере отеля не работает душ, тебе нужно уехать утром.",
+      "prompt": "Объясни проблему и договорись о решении.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a2a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.02.o02",
+      "modality": "say",
+      "stimulus": "After the meeting, I'll send you the details.",
+      "prompt": "Произнеси фразу с естественным членением.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a2a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "To enter the workshop, show your ticket at Door B. Leave large bags at the desk. Collect them before 5.",
+      "prompt": "Объясни другу инструкцию своими словами.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2a.integration",
+      "domain": "integration",
+      "outcome_id": "en.a2.integration.01.o02",
+      "modality": "text",
+      "stimulus": "Exchange policy: within 30 days, original receipt required. Damaged items may be exchanged or refunded. You bought a lamp 12 days ago; it doesn't switch on, receipt available.",
+      "prompt": "Напиши запрос на решение проблемы.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a2a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a1.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A1",
+  "variant": "B",
+  "objective_ids": [
+    "en.a1.grammar.06.o01",
+    "en.a1.lexis.03.o02",
+    "en.a1.reading.01.o02",
+    "en.a1.writing.01.o03",
+    "en.a1.listening.02.o02",
+    "en.a1.speaking.02.o03",
+    "en.a1.phonology.01.o01",
+    "en.a1.pragmatics.01.o02",
+    "en.a1.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a1b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a1.grammar.06.o01",
+      "modality": "text",
+      "stimulus": "Usually Sam drives to work. Today he is on a bus.",
+      "prompt": "Напиши две фразы с drive и take, чтобы выразить обычную привычку и сегодняшнее действие в процессе.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a1.lexis.03.o02",
+      "modality": "text",
+      "stimulus": "Yesterday we ___ a film (видели) and ___ some fruit (купили).",
+      "prompt": "Заполни пропуски английскими глаголами в подходящей форме.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1b.reading",
+      "domain": "reading",
+      "outcome_id": "en.a1.reading.01.o02",
+      "modality": "text",
+      "stimulus": "Train timetable: 08:15 York, 09:30 Leeds, 11:10 York. Message: The 08:15 service is cancelled today.",
+      "prompt": "На каком поезде можно доехать в York? В какое время отправление?",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1b.writing",
+      "domain": "writing",
+      "outcome_id": "en.a1.writing.01.o03",
+      "modality": "text",
+      "stimulus": "Вчера: забыл ключи, позвонил соседу, подождал, попал домой.",
+      "prompt": "Напиши 40–60 слов о событиях в правильном порядке.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1b.listening",
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Где и когда договорились встретиться?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a1b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a1b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Хочешь встретиться с другом после работы.",
+      "prompt": "Предложи место и время, согласуй альтернативу.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a1b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.01.o01",
+      "modality": "say",
+      "stimulus": "My cousin studies English at college.",
+      "prompt": "Произнеси фразу естественно, выделив смысловые слова.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a1b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Друг зовёт на ужин во вторник; ты занят, свободен в четверг.",
+      "prompt": "Отклони приглашение и предложи другое время.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1b.integration",
+      "domain": "integration",
+      "outcome_id": "en.a1.integration.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Нужен билет на поезд до аэропорта, бюджет £15, надо прибыть до 10.",
+      "prompt": "Узнай варианты, выбери подходящий и подтверди покупку.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a1b.json"
+  },
+  "calibration_status": "not_calibrated"
+}

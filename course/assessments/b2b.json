@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.b2.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "B2",
+  "variant": "B",
+  "objective_ids": [
+    "en.b2.grammar.03.o01",
+    "en.b2.lexis.02.o03",
+    "en.b2.reading.01.o02",
+    "en.b2.writing.01.o03",
+    "en.b2.listening.01.o02",
+    "en.b2.speaking.01.o02",
+    "en.b2.phonology.02.o01",
+    "en.b2.pragmatics.01.o01",
+    "en.b2.integration.01.o02"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.b2b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.b2.grammar.03.o01",
+      "modality": "text",
+      "stimulus": "Several witnesses say that the documents disappeared before the meeting.",
+      "prompt": "Переформулируй в reporting passive, сохранив более раннее событие.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.b2.lexis.02.o03",
+      "modality": "text",
+      "stimulus": "We cannot exclude the possibility of a delay. Let's discuss the problem at the meeting. We need to make sure we understand the plan in the same way.",
+      "prompt": "Перефразируй с естественными фразовыми глаголами и идиомой.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2b.reading",
+      "domain": "reading",
+      "outcome_id": "en.b2.reading.01.o02",
+      "modality": "text",
+      "stimulus": "The envelope lay unopened beside the kettle. For a week, Felix had moved it from one surface to another, as if a better position might change its contents. When his sister arrived, he handed it to her without a word. She did not open it either.",
+      "prompt": "Какое отношение вероятно и какие детали его выражают? Не выдавай догадку за факт.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2b.writing",
+      "domain": "writing",
+      "outcome_id": "en.b2.writing.01.o03",
+      "modality": "text",
+      "stimulus": "Pilot: 50 staff tried a scheduling tool, 36 completed a task unaided, 14 needed help; 40 liked the layout. No old-tool comparison.",
+      "prompt": "Напиши 150–200 слов отчёта: цель, результаты, ограничения, рекомендации.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2b.listening",
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови три шага доклада и его главный вывод.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b2b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.b2b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Should employers offer paid time for volunteering?",
+      "prompt": "Развей аргумент, приведи пример и ответь на возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b2b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.02.o01",
+      "modality": "say",
+      "stimulus": "",
+      "prompt": "Без подготовки объясни за 60–90 секунд, как сократить число ненужных совещаний.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b2b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "Запрашиваешь исправленный документ: у коллеги и у внешнего клиента.",
+      "prompt": "Напиши две версии одной просьбы, объясни различие тона.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2b.integration",
+      "domain": "integration",
+      "outcome_id": "en.b2.integration.01.o02",
+      "modality": "dialogue_write",
+      "stimulus": "Should local authorities charge drivers to enter a busy city centre?",
+      "prompt": "Обсуди с собеседником альтернативы и напиши 160–210 слов с контраргументом.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/b2b.json"
+  },
+  "calibration_status": "not_calibrated"
+}

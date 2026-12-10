@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.b2.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "B2",
+  "variant": "A",
+  "objective_ids": [
+    "en.b2.grammar.02.o04",
+    "en.b2.lexis.02.o02",
+    "en.b2.reading.02.o02",
+    "en.b2.writing.01.o01",
+    "en.b2.listening.01.o01",
+    "en.b2.speaking.02.o01",
+    "en.b2.phonology.01.o02",
+    "en.b2.pragmatics.02.o01",
+    "en.b2.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.b2a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.b2.grammar.02.o04",
+      "modality": "text",
+      "stimulus": "I paid for delivery, but later discovered that collection was free. I did pay.",
+      "prompt": "Вырази, что совершённое действие оказалось ненужным, и объясни отличие от didn't need to.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.b2.lexis.02.o02",
+      "modality": "text",
+      "stimulus": "We need to ___ awareness of the risk. The report ___ a distinction between access and speed. Please confirm your postal ___. We must ___ this issue.",
+      "prompt": "Заполни естественными словами в подходящей форме.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2a.reading",
+      "domain": "reading",
+      "outcome_id": "en.b2.reading.02.o02",
+      "modality": "text",
+      "stimulus": "A company reports that training reduced errors by 20%. The comparison is between a busy December and a quiet February. The number of orders fell, and a new checking tool was introduced during January. The report counts errors, not errors per order, and does not compare untrained teams.",
+      "prompt": "Оцени доказательство и предложи более убедительный дизайн проверки.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2a.writing",
+      "domain": "writing",
+      "outcome_id": "en.b2.writing.01.o01",
+      "modality": "text",
+      "stimulus": "Should universities make attendance at all lectures compulsory? No empirical evidence is supplied.",
+      "prompt": "Напиши 180–230 слов: тезис, два аргумента, контраргумент, ответ и вывод.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2a.listening",
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сопоставь три позиции и условие компромисса.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b2a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.b2a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Организуешь конференцию: бюджет €1,500, 60 человек, нужна доступность.",
+      "prompt": "Выясни условия площадки и согласуй вариант.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b2a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "The issue is not whether we collect data, but how we interpret it.",
+      "prompt": "Произнеси фразу, выделив смысловое противопоставление.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b2a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "A: 84/120 prefer online support. B: 12/30 observed users could not resolve a complex request. C: no comparison with phone support.",
+      "prompt": "Составь нейтральное резюме для менеджера.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b2a.integration",
+      "domain": "integration",
+      "outcome_id": "en.b2.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "Report: 100 users tested a booking form; 75 preferred its layout. No previous form was tested.",
+      "prompt": "Прослушай второй источник, сопоставь результаты и предложи следующее измерение.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b2a.integration",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/b2a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

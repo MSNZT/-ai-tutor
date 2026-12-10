@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.c1.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "C1",
+  "variant": "A",
+  "objective_ids": [
+    "en.c1.grammar.02.o01",
+    "en.c1.lexis.02.o01",
+    "en.c1.reading.02.o01",
+    "en.c1.writing.01.o02",
+    "en.c1.listening.01.o02",
+    "en.c1.speaking.02.o02",
+    "en.c1.phonology.02.o02",
+    "en.c1.pragmatics.02.o01",
+    "en.c1.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.c1a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.c1.grammar.02.o01",
+      "modality": "text",
+      "stimulus": "The pilot proves that the new policy caused the improvement. The data are observational, and other changes occurred at the same time.",
+      "prompt": "Переформулируй вывод, сохранив возможную связь и обозначив границы уверенности.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.c1.lexis.02.o01",
+      "modality": "text",
+      "stimulus": "The chair's persistent questioning uncovered a flaw. The chair's stubborn refusal to consider objections prolonged the meeting. The issue appeared in the latest issue of the newsletter.",
+      "prompt": "Объясни оттенки первых двух прилагательных и два значения issue.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1a.reading",
+      "domain": "reading",
+      "outcome_id": "en.c1.reading.02.o01",
+      "modality": "text",
+      "stimulus": "A: A controlled trial with 160 volunteers found that an automated reminder improved submission rates over six weeks. Participants knew they were observed; no long-term outcomes were measured. B: Interviews with 30 people who stopped using a different reminder service suggest that repeated notifications disrupted established routines. Recruitment was limited to former users. The studies concern different programmes and populations.",
+      "prompt": "Критически сопоставь выводы и ограничения; предложи дизайн исследования.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1a.writing",
+      "domain": "writing",
+      "outcome_id": "en.c1.writing.01.o02",
+      "modality": "text",
+      "stimulus": "A small university wants to improve access to feedback. It has two advisers, eight hours weekly and a limited software budget. Students report difficulty finding feedback, but no learning data were collected.",
+      "prompt": "Напиши proposal 220–280 слов для учебного комитета: модель, ресурсы, риски, оценка.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1a.listening",
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сформулируй тезис и уточнения из вопросов аудитории.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.c1a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.c1a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Research: 70 volunteers tried a study tool; 52 completed; no independent performance measure.",
+      "prompt": "Представь осторожный вывод и ответь на два неожиданных вопроса.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.c1a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.02.o02",
+      "modality": "say",
+      "stimulus": "",
+      "prompt": "Без подготовки за 90–120 секунд объясни, как обеспечить доступность цифровой услуги без неоправданного роста затрат.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.c1a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Две команды спорят: первая требует публичных отчётов, вторая опасается раскрытия чувствительных данных.",
+      "prompt": "Уточни интересы и предложи условное соглашение, проверь согласие.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.c1a.integration",
+      "domain": "integration",
+      "outcome_id": "en.c1.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "Written A: 160 successful online applications took 25% less time after redesign; abandoned attempts not tracked. B: community organisations reported increased support requests, reasons unknown.",
+      "prompt": "Прослушай C и напиши синтез 120–160 слов с ограничениями.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.c1a.integration",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/c1a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

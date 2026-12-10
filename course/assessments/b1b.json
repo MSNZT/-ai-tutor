@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.b1.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "B1",
+  "variant": "B",
+  "objective_ids": [
+    "en.b1.grammar.03.o03",
+    "en.b1.lexis.02.o02",
+    "en.b1.reading.02.o03",
+    "en.b1.writing.01.o03",
+    "en.b1.listening.01.o02",
+    "en.b1.speaking.02.o02",
+    "en.b1.phonology.01.o02",
+    "en.b1.pragmatics.01.o02",
+    "en.b1.integration.01.o02"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.b1b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.b1.grammar.03.o03",
+      "modality": "text",
+      "stimulus": "When does the next train leave?",
+      "prompt": "Переформулируй в вежливый косвенный вопрос, начинающийся с Could you tell me.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.b1.lexis.02.o02",
+      "modality": "text",
+      "stimulus": "We postponed the interview. She rejected the offer. He solved the problem.",
+      "prompt": "Перефразируй с put, turn и work в фразовых глаголах.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1b.reading",
+      "domain": "reading",
+      "outcome_id": "en.b1.reading.02.o03",
+      "modality": "text",
+      "stimulus": "The path was slippery. Rain had fallen all night, and several walkers nearly lost their balance. We slowed down and held the rail whenever possible.",
+      "prompt": "Что значит slippery? Назови два контекстных признака.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1b.writing",
+      "domain": "writing",
+      "outcome_id": "en.b1.writing.01.o03",
+      "modality": "text",
+      "stimulus": "Новый коворкинг: тихая зона, быстрый интернет, мало розеток, €8 в день.",
+      "prompt": "Напиши обзор 100–140 слов с рекомендацией для студентов.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1b.listening",
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какие три изменения должен учесть участник?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.b1b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.b1b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Группа решает, как собирать материалы для проекта.",
+      "prompt": "Предложи план, обоснуй двумя причинами, ответь на возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b1b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "Although we had very little time, we managed to finish the report before lunch.",
+      "prompt": "Произнеси фразу, выделяя смысловые группы.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.b1b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Коллега хочет обсуждать все вопросы в общем чате; ты считаешь, что часть лучше решать звонком.",
+      "prompt": "Вежливо возрази, объясни причину и предложи компромисс.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.b1b.integration",
+      "domain": "integration",
+      "outcome_id": "en.b1.integration.01.o02",
+      "modality": "dialogue_write",
+      "stimulus": "Группа выбирает занятие: театр €18, 2 часа; выставка €10, 90 минут; бюджет части группы €12.",
+      "prompt": "Обсуди выбор с собеседником, затем напиши итог 60–90 слов.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/b1b.json"
+  },
+  "calibration_status": "not_calibrated"
+}

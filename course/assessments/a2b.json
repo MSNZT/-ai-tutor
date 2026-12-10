@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a2.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A2",
+  "variant": "B",
+  "objective_ids": [
+    "en.a2.grammar.03.o01",
+    "en.a2.lexis.02.o03",
+    "en.a2.reading.01.o01",
+    "en.a2.writing.01.o03",
+    "en.a2.listening.02.o02",
+    "en.a2.speaking.02.o02",
+    "en.a2.phonology.01.o02",
+    "en.a2.pragmatics.01.o02",
+    "en.a2.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a2b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a2.grammar.03.o01",
+      "modality": "text",
+      "stimulus": "Visitor rules: ID required; food prohibited; bringing your own pen is optional.",
+      "prompt": "Напиши три предложения с must, mustn't и don't have to.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a2.lexis.02.o03",
+      "modality": "text",
+      "stimulus": "Скажи другу: забери ключи у стойки и найди расписание в интернете.",
+      "prompt": "Переведи естественно, используя фразовые глаголы.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2b.reading",
+      "domain": "reading",
+      "outcome_id": "en.a2.reading.01.o01",
+      "modality": "text",
+      "stimulus": "Hi Rita, your cooking class is confirmed for Saturday. Ingredients are provided, but please bring an apron. If you have a food allergy, email us by Thursday. The class starts at 2 and lasts three hours.",
+      "prompt": "Что взять? В каком случае писать и до какого срока? Когда закончится?",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2b.writing",
+      "domain": "writing",
+      "outcome_id": "en.a2.writing.01.o03",
+      "modality": "text",
+      "stimulus": "Заказал билеты онлайн, с карты сняли деньги дважды. Номер 7421.",
+      "prompt": "Напиши 70–100 слов в поддержку: факт, номер, желаемое решение.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2b.listening",
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какое действие обязательно и что делать после него?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a2b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a2b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Планируешь поездку с другом; хочешь вернуться до 18:00.",
+      "prompt": "Предложи маршрут и время, найди компромисс.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a2b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "He visits two offices and checked the records yesterday.",
+      "prompt": "Произнеси фразу.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a2b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Просишь близкого друга и незнакомого сотрудника одолжить зарядку.",
+      "prompt": "Напиши две уместные просьбы.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a2b.integration",
+      "domain": "integration",
+      "outcome_id": "en.a2.integration.01.o01",
+      "modality": "hear_say",
+      "stimulus": "Голосовое сообщение от мастерской.",
+      "prompt": "Прослушай, устно передай детали и задай уточняющий вопрос о получении.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.exam.a2b.integration",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a2b.json"
+  },
+  "calibration_status": "not_calibrated"
+}

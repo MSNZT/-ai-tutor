@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a1.a",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A1",
+  "variant": "A",
+  "objective_ids": [
+    "en.a1.grammar.01.o03",
+    "en.a1.lexis.03.o01",
+    "en.a1.reading.01.o01",
+    "en.a1.writing.01.o01",
+    "en.a1.listening.01.o01",
+    "en.a1.speaking.02.o01",
+    "en.a1.phonology.01.o03",
+    "en.a1.pragmatics.02.o01",
+    "en.a1.integration.01.o02"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a1a.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a1.grammar.01.o03",
+      "modality": "text",
+      "stimulus": "Alex plays tennis on Fridays.",
+      "prompt": "Задай общий вопрос об этой привычке и напиши отрицательное утверждение.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1a.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a1.lexis.03.o01",
+      "modality": "text",
+      "stimulus": "Ты фотографируешь памятник. Друг устал после прогулки.",
+      "prompt": "Напиши по одной естественной фразе: сделать фотографию и предложить перерыв.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1a.reading",
+      "domain": "reading",
+      "outcome_id": "en.a1.reading.01.o01",
+      "modality": "text",
+      "stimulus": "North Café: toast £2.80, juice £2.20, coffee £2.50. Breakfast until 11. Closed on Mondays.",
+      "prompt": "Сколько стоят тост и сок? Можно ли заказать завтрак в понедельник?",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1a.writing",
+      "domain": "writing",
+      "outcome_id": "en.a1.writing.01.o01",
+      "modality": "text",
+      "stimulus": "Ты обещал другу вернуть книгу сегодня, но сможешь завтра после 16:00.",
+      "prompt": "Напиши сообщение 30–45 слов с объяснением и новой договорённостью.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1a.listening",
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши цену, дату и время события.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a1a.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a1a.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "В кафе хочешь горячий напиток и выпечку, бюджет £6.",
+      "prompt": "Закажи, уточни цену, выбери замену при необходимости.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a1a.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.01.o03",
+      "modality": "say",
+      "stimulus": "cups, beds, dishes; helped, opened, waited",
+      "prompt": "Произнеси слова.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a1a.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "Notice: Friday's class is in Room 9 instead of Room 2. Start time is still 11.",
+      "prompt": "Сообщи отсутствующему однокурснику изменения.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a1a.integration",
+      "domain": "integration",
+      "outcome_id": "en.a1.integration.01.o02",
+      "modality": "text",
+      "stimulus": "Hi, can you meet me at the bookshop at 3 on Sunday? Please bring the blue folder. If you're busy, 4 is fine.",
+      "prompt": "Ответь, выбрав время и подтвердив предмет.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a1a.json"
+  },
+  "calibration_status": "not_calibrated"
+}

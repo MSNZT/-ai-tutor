@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.a0.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "A0",
+  "variant": "B",
+  "objective_ids": [
+    "en.a0.grammar.02.o04",
+    "en.a0.lexis.01.o02",
+    "en.a0.reading.01.o03",
+    "en.a0.writing.01.o01",
+    "en.a0.listening.01.o01",
+    "en.a0.speaking.01.o02",
+    "en.a0.phonology.03.o02",
+    "en.a0.pragmatics.01.o01",
+    "en.a0.integration.01.o01"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.a0b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.a0.grammar.02.o04",
+      "modality": "text",
+      "stimulus": "You are ready.",
+      "prompt": "Задай общий вопрос собеседнику о готовности и напиши его краткий отрицательный ответ.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.a0.lexis.01.o02",
+      "modality": "text",
+      "stimulus": "Ты случайно наступил человеку на ногу; позднее он помог найти сумку.",
+      "prompt": "Напиши две короткие реплики по порядку.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0b.reading",
+      "domain": "reading",
+      "outcome_id": "en.a0.reading.01.o03",
+      "modality": "text",
+      "stimulus": "PUSH / PULL / CLOSED TODAY",
+      "prompt": "Какая надпись означает, что сегодня место не работает?",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0b.writing",
+      "domain": "writing",
+      "outcome_id": "en.a0.writing.01.o01",
+      "modality": "text",
+      "stimulus": "Вымышленный посетитель: Eva White, 24, Poland, Gdańsk. Поля: First name; Last name; Age; Country; City.",
+      "prompt": "Заполни поля на английском.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0b.listening",
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши продиктованное имя.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.a0b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a0b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.01.o02",
+      "modality": "hear_say",
+      "stimulus": "Новый знакомый задаёт вопрос.",
+      "prompt": "Прослушай вопрос и ответь устно.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.exam.a0b.speaking",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.a0b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.03.o02",
+      "modality": "say",
+      "stimulus": "Hello, Lucy! Good morning.",
+      "prompt": "Произнеси обращение и следующую фразу естественно.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.a0b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "Ты встречаешь друга и впервые входишь в кабинет преподавателя.",
+      "prompt": "Напиши подходящее приветствие для каждой ситуации.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.a0b.integration",
+      "domain": "integration",
+      "outcome_id": "en.a0.integration.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Встреча в библиотеке с новым знакомым.",
+      "prompt": "Познакомься, ответь на вопрос, задай встречный вопрос и закончи диалог.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/a0b.json"
+  },
+  "calibration_status": "not_calibrated"
+}

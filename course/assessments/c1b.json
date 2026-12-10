@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "assessment.en.c1.b",
+  "revision": 1,
+  "kind": "diagnostic_form",
+  "level": "C1",
+  "variant": "B",
+  "objective_ids": [
+    "en.c1.grammar.05.o04",
+    "en.c1.lexis.02.o04",
+    "en.c1.reading.01.o02",
+    "en.c1.writing.02.o01",
+    "en.c1.listening.01.o03",
+    "en.c1.speaking.01.o01",
+    "en.c1.phonology.01.o01",
+    "en.c1.pragmatics.01.o01",
+    "en.c1.integration.01.o03"
+  ],
+  "review_status": "draft",
+  "instructions": "Без подсказок, переводчика и учебных материалов. Ответы на английском, кроме заданий на понимание, где разрешён русский. Один ответ на задание, технический сбой фиксируется отдельно. Не показывать критерии, правильные ответы и транскрипты до завершения формы.",
+  "tasks": [
+    {
+      "id": "exam.c1b.grammar",
+      "domain": "grammar",
+      "outcome_id": "en.c1.grammar.05.o04",
+      "modality": "text",
+      "stimulus": "The plan aims to reduce costs, improving access and that data will be protected. The team reviewed the report with a colleague who was incomplete.",
+      "prompt": "Исправь параллелизм и неоднозначную ссылку, сохранив смысл: неполным был отчёт.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1b.lexis",
+      "domain": "lexis",
+      "outcome_id": "en.c1.lexis.02.o04",
+      "modality": "text",
+      "stimulus": "The findings ___ support to the hypothesis. The deadline ___ a challenge. We need to ___ risk without ignoring benefits. The report ___ a distinction between correlation and causation.",
+      "prompt": "Заполни естественными коллокациями в подходящих формах.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1b.reading",
+      "domain": "reading",
+      "outcome_id": "en.c1.reading.01.o02",
+      "modality": "text",
+      "stimulus": "The department's new dashboard was described as a model of openness. Its homepage displayed the number of cases resolved, updated every hour. To find the unresolved cases, visitors had to download a separate archive, register for access and interpret a table without headings. The department had indeed published more information than ever. Whether it had become easier to understand was a different question.",
+      "prompt": "Интерпретируй позицию автора и обоснуй двумя языковыми/структурными признаками.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1b.writing",
+      "domain": "writing",
+      "outcome_id": "en.c1.writing.02.o01",
+      "modality": "text",
+      "stimulus": "A clinic trial: median waiting time decreased from 22 to 16 minutes among 90 recorded appointments; 15 incomplete records excluded; no patient satisfaction measure.",
+      "prompt": "Напиши 100–130 слов для руководства и 70–100 для пациентов, сохранив данные и неопределённость.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1b.listening",
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.01.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Синтезируй позиции, условия согласия и открытый вопрос.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.exam.c1b.listening",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "exam.c1b.speaking",
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Обсуди, следует ли использовать показатели популярности при распределении городских культурных бюджетов.",
+      "prompt": "Развей аргумент, уточни понятия и ответь на неожиданное возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.c1b.phonology",
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.01.o01",
+      "modality": "say",
+      "stimulus": "We didn't recommend removing the service.",
+      "prompt": "Произнеси два варианта, выделив recommend и removing, затем объясни смысловое различие.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "exam.c1b.pragmatics",
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "A promised update arrived a week late. A colleague wrote: Perfect timing. We've already had to make the decision without it.",
+      "prompt": "Объясни вероятный подтекст и напиши конструктивный ответ.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "exam.c1b.integration",
+      "domain": "integration",
+      "outcome_id": "en.c1.integration.01.o03",
+      "modality": "text",
+      "stimulus": "A: 180/250 staff favour flexible schedules. B: 4 teams recorded more missed deadlines during a trial, but task complexity was not recorded. C: 20 managers interviewed cited coordination problems, no pre-trial comparison.",
+      "prompt": "Напиши 230–300 слов для HR: синтез, ограничения, предложение и критерии оценки.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/assessment/c1b.json"
+  },
+  "calibration_status": "not_calibrated"
+}
