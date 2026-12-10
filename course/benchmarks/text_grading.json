@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "author_draft_not_expert_calibrated",
+  "cases": [
+    {
+      "id": "a0-subject-correct",
+      "task_id": "task.en.a0.grammar.01.o01.transfer",
+      "response": "I work.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-subject-missing",
+      "task_id": "task.en.a0.grammar.01.o01.transfer",
+      "response": "Work.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a0-contraction",
+      "task_id": "task.en.a0.grammar.02.o03.controlled",
+      "response": "We aren't late.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-full-form",
+      "task_id": "task.en.a0.grammar.02.o03.controlled",
+      "response": "We are not late.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-wrong-meaning",
+      "task_id": "task.en.a0.grammar.02.o03.controlled",
+      "response": "We are late.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a1-third-person",
+      "task_id": "task.en.a1.grammar.01.o02.transfer",
+      "response": "Anna goes to work and watches movies.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a1-partial-inflection",
+      "task_id": "task.en.a1.grammar.01.o02.transfer",
+      "response": "Anna goes to work and watch films.",
+      "expected_rating": "partial",
+      "expected_verdict": "partially_correct"
+    },
+    {
+      "id": "a1-articles-correct",
+      "task_id": "task.en.a1.grammar.03.o01.controlled",
+      "response": "a, the",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a1-articles-partial",
+      "task_id": "task.en.a1.grammar.03.o01.controlled",
+      "response": "a, a",
+      "expected_rating": "partial",
+      "expected_verdict": "partially_correct"
+    },
+    {
+      "id": "a2-yesterday",
+      "task_id": "task.en.a2.grammar.01.o05.controlled",
+      "response": "I saw her yesterday.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a2-yesterday-wrong",
+      "task_id": "task.en.a2.grammar.01.o05.controlled",
+      "response": "I have seen her yesterday.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a2-experience",
+      "task_id": "task.en.a2.grammar.01.o05.transfer",
+      "response": "I've been to Rome. I went there in 2022.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b1-stop-meaning",
+      "task_id": "task.en.b1.grammar.04.o03.controlled",
+      "response": "to buy",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b1-stop-wrong-meaning",
+      "task_id": "task.en.b1.grammar.04.o03.controlled",
+      "response": "buying",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "b1-valid-alternative",
+      "task_id": "task.en.b1.grammar.04.o03.transfer",
+      "response": "I quit coffee and paused to get some tea.",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b2-neednt",
+      "task_id": "task.en.b2.grammar.02.o04.retention",
+      "response": "We needn't have arrived early.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "b2-wrong-implication",
+      "task_id": "task.en.b2.grammar.02.o04.retention",
+      "response": "We didn't need to arrive early.",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "c1-parallelism",
+      "task_id": "task.en.c1.grammar.05.o04.controlled",
+      "response": "We value accuracy, reliability and transparency.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "c1-parallelism-alternative",
+      "task_id": "task.en.c1.grammar.05.o04.controlled",
+      "response": "We value being accurate, being reliable, and being transparent.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "c1-parallelism-wrong",
+      "task_id": "task.en.c1.grammar.05.o04.retention",
+      "response": "She enjoys reading, swim and cycling.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a0-lexical-correct",
+      "task_id": "task.sense.en.a0.lexis.01.o01.001.production",
+      "response": "hello",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-lexical-alternative",
+      "task_id": "task.sense.en.a0.lexis.01.o01.001.production",
+      "response": "Hi",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-lexical-mistranslation",
+      "task_id": "task.sense.en.a0.lexis.01.o01.001.recognition",
+      "response": "до свидания",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    },
+    {
+      "id": "a0-recognition-choice",
+      "task_id": "task.en.a0.grammar.01.o01.recognition",
+      "response": "I read.",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct"
+    },
+    {
+      "id": "a0-recognition-wrong",
+      "task_id": "task.en.a0.grammar.01.o01.recognition",
+      "response": "Read I.",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect"
+    }
+  ]
+}

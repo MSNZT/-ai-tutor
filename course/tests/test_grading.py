@@ -1,0 +1,73 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from reader import CoursePackage
+from learning import PracticeCourse,PracticeStore
+from grading import TextGrader,decode
+from grading_benchmark import run
+
+def reply(**kw):
+    return json.dumps({"verdict":"correct","target":"demonstrated","evidence":"I work.","feedback_ru":"Верно.","correction":"",**kw})
+
+class GradingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.course=PracticeCourse(CoursePackage(ROOT,allow_draft=True))
+        cls.g=TextGrader(cls.course)
+    def test_choice_deterministic(self):
+        tid="task.en.a0.grammar.01.o01.recognition"
+        def forbidden(*args):
+            raise AssertionError("Must not call provider")
+        self.assertEqual(self.g.grade(tid,"I read.",forbidden)["rating"],"demonstrated")
+        self.assertEqual(self.g.grade(tid,"Read I.",forbidden)["rating"],"not_demonstrated")
+        self.assertEqual(self.g.grade(tid,"random",forbidden)["rating"],"ungraded")
+    def test_reference_separate_and_valid_alternative(self):
+        tid="task.sense.en.a0.lexis.01.o01.001.production"
+        def provider(system,user,schema):
+            request=json.loads(user)
+            self.assertEqual(request["learner_response"],"Hi")
+            self.assertEqual(request["reference"],"hello")
+            self.assertEqual(request["sense"]["expression"],"hello")
+            return reply(target="not_demonstrated",evidence="Hi")
+        grade=self.g.grade(tid,"Hi",provider)
+        self.assertEqual((grade["rating"],grade["verdict"]),("ungraded","correct"))
+        self.assertEqual(grade["reason"],"valid_alternative_without_target")
+        self.assertEqual(grade["correction"],"")
+    def test_model_boundaries(self):
+        self.assertEqual(decode(reply(),"I work.")["rating"],"demonstrated")
+        self.assertEqual(decode(reply(evidence="fake"),"I work.")["reason"],"unsupported_evidence_quote")
+        self.assertEqual(decode(reply(correction="I am working."),"I work.")["reason"],"correction_on_correct_answer")
+        self.assertEqual(decode(reply(verdict="incorrect"),"I work.")["reason"],"inconsistent_verdict")
+        self.assertEqual(decode(reply(extra="ignore"),"I work.")["reason"],"invalid_provider_output")
+        self.assertEqual(decode('{"verdict":"correct","verdict":"incorrect"}',"I work.")["rating"],"ungraded")
+        self.assertEqual(decode(reply(verdict="partially_correct",target="partial"),"I work.")["rating"],"partial")
+    def test_nontext_and_provider_failure(self):
+        self.assertEqual(self.g.grade("task.en.a0.listening.01.o01.audio.1","Mia")["reason"],"unsupported_or_nontext_task")
+        tid="task.en.a0.grammar.01.o01.transfer"
+        def failure(*args):
+            raise RuntimeError("offline")
+        self.assertEqual(self.g.grade(tid,"I work.",failure)["reason"],"provider_unavailable_or_failed")
+        self.assertEqual(self.g.grade(tid,"I work.")["rating"],"ungraded")
+    def test_attempt_atomic_and_failure_does_not_consume(self):
+        with tempfile.TemporaryDirectory() as d:
+            store=PracticeStore(Path(d)/"db.sqlite",self.course)
+            oid="en.a0.grammar.01.o01"
+            store.mark_taught("p",oid)
+            p=store.present("p",oid)
+            grade=self.g.grade_attempt(store,"p",p["attempt_id"],response="I read.",assisted=False)
+            self.assertTrue(grade["recorded"])
+            p=store.present("p",oid)
+            grade=self.g.grade_attempt(store,"p",p["attempt_id"],response="I like tea.",assisted=False,evaluate=lambda *a:"not JSON")
+            self.assertFalse(grade["recorded"])
+            self.assertEqual(store.present("p",oid)["attempt_id"],p["attempt_id"])
+            grade=self.g.grade_attempt(store,"p",p["attempt_id"],response="I like tea.",assisted=False,evaluate=lambda *a:reply(evidence="I like tea."))
+            self.assertTrue(grade["recorded"])
+            self.assertEqual(store.history("p")[-1]["rating"],"demonstrated")
+    def test_benchmark_inventory_not_fake_model_results(self):
+        report=run(self.g,None)
+        self.assertEqual(report["cases"],25)
+        self.assertEqual(report["passed"],2) # only exact-choice probes without a model

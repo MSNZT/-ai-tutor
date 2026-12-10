@@ -1,0 +1,34 @@
+"""Run V2 text grading probes on the installed local model; no learner data."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model",default="gemma")
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    os.environ["HF_HUB_OFFLINE"]="1"
+    os.environ["TRANSFORMERS_OFFLINE"]="1"
+    from ai_tutor.config import Config,MODELS
+    from ai_tutor.inference.provider import create_provider
+    from dataclasses import replace
+    from course.reader import CoursePackage
+    from course.learning import PracticeCourse
+    from course.grading import TextGrader
+    from course.grading_benchmark import run
+    if args.model not in MODELS:
+        parser.error("Unknown cached local model")
+    config=replace(Config(),provider="local",model=args.model)
+    provider=create_provider(config)
+    grader=TextGrader(PracticeCourse(CoursePackage(ROOT/"course",allow_draft=True)))
+    report=run(grader,provider.extract_structured)
+    report["model"]=MODELS[args.model]
+    args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"{report['passed']}/{report['cases']} draft probes passed")
+    return 0 if report["passed"]==report["cases"] else 1
+if __name__=="__main__":
+    raise SystemExit(main())

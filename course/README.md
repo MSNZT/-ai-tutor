@@ -80,3 +80,6 @@ Offline TTS decision: no mandatory human recordings. `audio_render.py` creates v
 `learning.PracticeCourse` and `PracticeStore` add a separate local text-practice scheduler, per-sense lexical targets, one active attempt/resume, provisional observations, 24-hour minimum grammar delayed practice and 1/3/7/14/30-day repeat intervals. No independent mastery, no speech credit from text, no model integration. See [LEARNING_STANDARD.md](LEARNING_STANDARD.md).
 
 Draft.12: 823 lexical records and 1660 lexical practice prompts, 223 new records across A0–C1; all still draft. No calibrated proficiency claim.
+
+## Text grader draft.12
+`grading.TextGrader` connects private text practice scoring references with deterministic choice checks and provider-neutral structured free-response scoring. `grade_attempt` records provisional observations to PracticeStore and abstains without consuming attempt on provider failure. 25 draft benchmark probes, run locally with `uv run python scripts/evaluate_course_grading.py --model gemma --output /tmp/course-grade.json`. No actual Mac inference tested here. See [GRADING_STANDARD.md](GRADING_STANDARD.md).
