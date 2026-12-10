@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "B2",
+  "records": [
+    {
+      "outcome_id": "en.b2.lexis.01.o01",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Исследование обнаружило связь, но причинность не доказана; СМИ преувеличили результат.",
+      "prompt": "Сформулируй вывод по-английски с точной научной и медийной лексикой.",
+      "criterion": "correlation/association, causation, misleading/exaggerated coverage; смысл.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.01.o02",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Программа должна уменьшить неравенство, улучшить доступ к образованию и снизить экологический ущерб.",
+      "prompt": "Напиши короткую рекомендацию.",
+      "criterion": "inequality, equal access, environmental impact; естественная формулировка.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.01.o03",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Пользователи ищут только подтверждающую информацию; приложение перегружает внимание и собирает данные без согласия.",
+      "prompt": "Опиши три проблемы точными терминами.",
+      "criterion": "confirmation bias, cognitive load, user consent/privacy.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o01",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Образуй подходящие формы от rely, predict, assess, interpret: ___ source; ___ behaviour (непредсказуемое); an ___; to ___ the result (неверно понять).",
+      "prompt": "Заполни четыре пропуска.",
+      "criterion": "reliable, unpredictable, assessment, misinterpret.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o04",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Попроси прислать исправленный счёт: у коллеги в чате и у внешнего клиента письменно.",
+      "prompt": "Две версии и объяснение двух различий.",
+      "criterion": "Одинаковая цель, более формальная и нейтрально-дружеская формулировка; уместность.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o01",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "lift, petrol, queue, holiday",
+      "prompt": "Назови соответствующие распространённые американские варианты в этих значениях.",
+      "criterion": "elevator, gas/gasoline, line, vacation; не абсолютные границы диалектов.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o02",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "A: I've had three meetings already. B: Tell me about it. A: You finished the entire report? B: Just kidding, I haven't started.",
+      "prompt": "Объясни смысл обеих реакций и их тон.",
+      "criterion": "Сочувственное согласие/знакомая ситуация; шутка/снятие серьёзности.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o03",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "The service sucks. / The service is unsatisfactory.",
+      "prompt": "Выбери версию для сообщения другу и для жалобы; объясни.",
+      "criterion": "sucks informal грубовато, unsatisfactory формально; выбор по ситуации.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.listening.01.o03",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какую позицию занимает говорящий, какую уступку признаёт и почему?",
+      "criterion": "За смешанное обучение; онлайн удобно для материалов, практическим занятиям нужен контакт/оборудование.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Online courses make materials easier to access, and I wouldn't want to lose that advantage. My concern is with practical sessions where learners need immediate feedback and equipment they may not have at home. I'd keep the lectures online but use campus time for supervised practice.",
+          "direction": "Аргумент."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.listening.02.o01",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай условия двух сообщений и различия в вариантах речи, если слышны.",
+      "criterion": "Первая встреча в 8:45 у входа; вторая 9:15 в лобби; разные проверенные голоса, не требовать назвать акцент.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Meet me by the main entrance at a quarter to nine, unless the train's delayed.",
+          "direction": "Естественный британский голос."
+        },
+        {
+          "speaker": "B",
+          "text": "I'll be in the lobby at a quarter after nine, unless traffic holds me up.",
+          "direction": "Естественный американский голос."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.listening.02.o02",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови результат, ограничение и следующую проверку.",
+      "criterion": "45/60 без помощи, 15 запросили помощь; нет baseline; сравнение с прежней версией.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Of sixty participants, forty-five completed the task without help. The remaining fifteen needed clarification. We did not test the previous version, so we cannot determine whether the redesign improved performance. We plan to compare both versions under identical conditions.",
+          "direction": "Доклад."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.reading.01.o01",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "A city introduced an online permit system to reduce waiting at its service desks. During the first month, staff recorded a sharp decline in face-to-face requests. The administration initially described this as evidence of improved efficiency. However, the records did not include residents who abandoned an online form before submitting it. Community organisations also reported more requests for assistance, although they could not establish whether the new system was the cause. The city's evaluation team therefore proposed a second study. Rather than measuring the number of completed permits alone, it would follow residents from their initial enquiry to the final outcome, including unsuccessful attempts. The study would compare the time spent by applicants, staff and intermediaries. It would also ask whether residents had access to suitable devices and alternative channels. The proposal does not assume that digital services are inherently inaccessible. Its aim is to distinguish efficiency gains from changes in who performs the work.",
+      "prompt": "Объясни центральный тезис, три ограничения первичных данных и предлагаемый подход.",
+      "criterion": "Снижение запросов не равно улучшению, abandoned missing, community requests causality unknown, затраты не учтены; полные journeys, разные участники, доступ.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.reading.01.o03",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "The committee congratulated itself on publishing a comprehensive set of indicators. Readers who wished to understand the figures, however, were directed to an appendix of unexplained abbreviations. The information was technically public. Whether the decision-making process had become more transparent was another matter.",
+      "prompt": "Определи авторскую позицию и сигналы.",
+      "criterion": "Критика формальной прозрачности; congratulated itself, however, technically, финальный контраст.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.reading.02.o01",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "A: 72 of 90 surveyed residents liked the new service. B: 11 of 30 observed users abandoned the form. C: No old-service comparison was made.",
+      "prompt": "Сопоставь источники и предложи вывод с ограничением.",
+      "criterion": "Разные выборки/показатели, точные числа, нет доказательства улучшения, нужен baseline.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.speaking.01.o01",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Обсуди, стоит ли вводить плату за парковку в центре города.",
+      "prompt": "Развей аргументы, реагируй на возражения, уточняй позицию собеседника.",
+      "criterion": "Связная спонтанная аргументация и взаимодействие.",
+      "segments": [],
+      "role": "Поддержи снижение пробок; возрази о доступности для жителей и работников; уточни альтернативы."
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o02",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Объясни нетехническому человеку, почему двухфакторная аутентификация полезна.",
+      "prompt": "Используй простой пример, проверь понимание, ответь на вопрос.",
+      "criterion": "Понятное объяснение дополнительного фактора без обещания абсолютной защиты.",
+      "segments": [],
+      "role": "Спроси Isn't a strong password enough? Попроси объяснить пример."
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o03",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Две команды хотят один кабинет; тебе нужен тихий зал с 14 до 15.",
+      "prompt": "Выясни нужды и согласуй компромисс.",
+      "criterion": "Условия, варианты, конкретное решение.",
+      "segments": [],
+      "role": "Тебе как собеседнику нужен зал для звонка 14:00–14:30; после этого можешь перейти в другой."
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o02",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "Заказанный ноутбук пришёл с повреждением; продавец ответил с задержкой, номер заказа 421.",
+      "prompt": "Напиши формальную жалобу 150–190 слов с фактами и желаемым решением.",
+      "criterion": "Факты, номер, решение, профессиональный тон, логика, без вымышленных гарантий.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o04",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "Hey! Your staff messed up my booking. I need a refund because I can't attend and the booking was for the wrong date. Also you should answer faster. The confirmation says 9 May, I booked 19 May.",
+      "prompt": "Отредактируй для деловой переписки, сохрани факты.",
+      "criterion": "Дата 9 vs 19, невозможность, запрос refund, нейтральный тон и логика.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.phonology.01.o01",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Где контраст касается лица, где срока?",
+      "criterion": "Первая лицо, вторая срок; подтверждённый акустический контраст.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "We need Jo by Friday.",
+          "direction": "Фокус Jo."
+        },
+        {
+          "speaker": "A",
+          "text": "We need Jo by Friday.",
+          "direction": "Фокус Friday."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.phonology.02.o02",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай оба условия, не полагаясь на написание.",
+      "criterion": "Первая поездка отменяется при задержке, вторая перенос на следующий день при снеге; разные проверенные варианты речи.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "We'll call it off if the train's running late.",
+          "direction": "Естественный британский голос."
+        },
+        {
+          "speaker": "B",
+          "text": "We'll push it back a day if it snows overnight.",
+          "direction": "Естественный американский голос."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.01.o02",
+      "domain": "pragmatics",
+      "modality": "dialogue",
+      "stimulus": "Совещание: спор о бюджете, сроке и качестве.",
+      "prompt": "Уточни приоритеты, суммируй и передай слово.",
+      "criterion": "Нейтральное управление, все позиции, конкретный следующий шаг.",
+      "segments": [],
+      "role": "Представляй три позиции: срок жёсткий, качество не сокращать, бюджет ограничен; не выдавай готовое решение."
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.02.o02",
+      "domain": "pragmatics",
+      "modality": "text",
+      "stimulus": "A хочет быстрый запуск, B — ещё неделю тестов, C опасается нагрузки поддержки.",
+      "prompt": "Переформулируй интересы сторон и предложи следующий шаг.",
+      "criterion": "Три интереса без обвинений, реалистичный условный компромисс.",
+      "segments": [],
+      "role": null
+    }
+  ]
+}
