@@ -71,3 +71,31 @@ class GradingTests(unittest.TestCase):
         report=run(self.g,None)
         self.assertEqual(report["cases"],25)
         self.assertEqual(report["passed"],2) # only exact-choice probes without a model
+
+    def test_explicit_schema_without_guided_generation(self):
+        request=self.g.request("task.en.a0.grammar.01.o01.transfer","I work.")
+        self.assertIn(json.dumps(request["schema"],ensure_ascii=False),request["system"])
+        self.assertIn("не ответ на текущее задание",request["system"])
+
+    def test_fenced_json_and_specific_format_diagnostics(self):
+        raw=reply()
+        self.assertEqual(decode("```json\n"+raw+"\n```","I work.")["rating"],"demonstrated")
+        self.assertEqual(decode("Explanation: "+raw,"I work.")["format_error"],"invalid_json")
+        self.assertEqual(decode("{}","I work.")["format_error"],"missing_fields")
+        self.assertEqual(decode(reply(extra="x"),"I work.")["format_error"],"extra_fields")
+        self.assertEqual(decode(reply(target="yes"),"I work.")["format_error"],"unknown_enum")
+        self.assertEqual(decode(reply(evidence=None),"I work.")["format_error"],"non_string_field")
+        self.assertEqual(decode(raw+" "+raw,"I work.")["format_error"],"invalid_json")
+
+    def test_synthetic_benchmark_raw_capture(self):
+        report=run(self.g,lambda *a:"bad format",capture_raw=True,limit=1)
+        self.assertEqual(report["cases"],1)
+        self.assertEqual(report["model_passed"],0)
+        self.assertEqual(report["invalid_provider_outputs"],1)
+        row=report["results"][0]
+        self.assertEqual(row["diagnostics"]["raw_provider_output"],"bad format")
+        self.assertEqual(row["grade"]["format_error"],"invalid_json")
+        self.assertEqual(row["response"],"I work.")
+        self.assertNotIn("reference",row["task"])
+        normal=run(self.g,lambda *a:"bad format",limit=1)
+        self.assertNotIn("diagnostics",normal["results"][0])
