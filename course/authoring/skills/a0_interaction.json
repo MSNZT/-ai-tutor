@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a0.speaking.01.o01",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Представиться короткой фразой",
+      "strategy": "Приветствие и имя достаточно для начала.",
+      "stimulus": "Новый участник клуба.",
+      "tasks": [
+        {
+          "prompt": "Представься устно.",
+          "criterion": "Приветствие и понятное имя.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на знакомство собеседника.",
+          "criterion": "Уместная реакция.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Представься Sam после ответа ученика.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.speaking.01.o02",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Ответить на новый простой вопрос о себе",
+      "strategy": "Отвечай на конкретный вопрос.",
+      "stimulus": "Новый знакомый хочет узнать о тебе.",
+      "tasks": [
+        {
+          "prompt": "Ответь на первый вопрос.",
+          "criterion": "Релевантный короткий ответ.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на второй вопрос.",
+          "criterion": "Релевантная новая информация.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси Where are you from? Затем How old are you? Разреши повтор.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.speaking.01.o03",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Задать один встречный вопрос",
+      "strategy": "Задавай встречный вопрос.",
+      "stimulus": "Знакомство с иностранцем.",
+      "tasks": [
+        {
+          "prompt": "Ответь и задай встречный вопрос.",
+          "criterion": "Ответ и уместный вопрос.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Отреагируй на ответ.",
+          "criterion": "Понятная реакция.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси имя, затем ответь на вопрос ученика вымышленными данными.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.speaking.02.o01",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Попросить повторить сказанное",
+      "strategy": "Просьба повторить лучше угадывания.",
+      "stimulus": "Собеседник называет имя.",
+      "tasks": [
+        {
+          "prompt": "Попроси повторить.",
+          "criterion": "Понятная просьба.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Подтверди или переспроси.",
+          "criterion": "Адекватная реакция.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Назови имя Nell; повтори при просьбе, затем при необходимости по буквам.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.speaking.02.o02",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Сообщить о непонимании",
+      "strategy": "Сообщи о непонимании.",
+      "stimulus": "Преподаватель дал незнакомую инструкцию.",
+      "tasks": [
+        {
+          "prompt": "Скажи, что не понимаешь.",
+          "criterion": "Понятный сигнал.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь после упрощения.",
+          "criterion": "Релевантный ответ или запрос помощи.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Скажи Could you introduce yourself? При непонимании упрости до Tell me your name.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.speaking.02.o03",
+      "level": "A0",
+      "domain": "speaking",
+      "title": "Продолжить короткий обмен с поддержкой собеседника",
+      "strategy": "Короткие ответы поддерживают общение.",
+      "stimulus": "Начало урока.",
+      "tasks": [
+        {
+          "prompt": "Поддержи короткий разговор.",
+          "criterion": "Два релевантных ответа.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Попрощайся.",
+          "criterion": "Уместное завершение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Начни Hi! How are you? Спроси имя; заверши See you later.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.pragmatics.01.o01",
+      "level": "A0",
+      "domain": "pragmatics",
+      "title": "Выбрать нейтральное или неформальное приветствие по ситуации",
+      "strategy": "Учитывай отношения, а не строгий список запретов.",
+      "stimulus": "Утром встреча с незнакомым преподавателем, затем с другом.",
+      "tasks": [
+        {
+          "prompt": "Напиши два приветствия.",
+          "criterion": "Нейтральное и дружелюбное, Hi допустимо в обоих контекстах.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Объясни разницу в тоне.",
+          "criterion": "Понимание контекста.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a0.pragmatics.01.o02",
+      "level": "A0",
+      "domain": "pragmatics",
+      "title": "Сформулировать простую вежливую просьбу",
+      "strategy": "Please смягчает просьбу.",
+      "stimulus": "На уроке нужна ручка.",
+      "tasks": [
+        {
+          "prompt": "Попроси ручку.",
+          "criterion": "Понятная вежливая просьба.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Поблагодари.",
+          "criterion": "Уместная благодарность.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a0.pragmatics.02.o01",
+      "level": "A0",
+      "domain": "pragmatics",
+      "title": "Понять личные сведения с опорой на собеседника",
+      "strategy": "Уточняй личные сведения.",
+      "stimulus": "Партнёр рассказывает о новом ученике.",
+      "tasks": [
+        {
+          "prompt": "Узнай имя и город.",
+          "criterion": "Понятные вопросы.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Подтверди сведения.",
+          "criterion": "Maya, Leeds.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Скажи This is Maya. She lives in Leeds. Повторяй при просьбе.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.pragmatics.02.o02",
+      "level": "A0",
+      "domain": "pragmatics",
+      "title": "Передать эти сведения другой стороне",
+      "strategy": "Передавай факты без домыслов.",
+      "stimulus": "New student: Leo, from Ireland, lives in Dublin.",
+      "tasks": [
+        {
+          "prompt": "Сообщи имя и страну.",
+          "criterion": "Leo, Ireland.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Передай город.",
+          "criterion": "Dublin, без выдуманного возраста.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a0.integration.01.o01",
+      "level": "A0",
+      "domain": "integration",
+      "title": "Пройти новый короткий диалог знакомства с незнакомыми репликами",
+      "strategy": "Объедини приветствие, ответ и уточнение.",
+      "stimulus": "Первая встреча в клубе.",
+      "tasks": [
+        {
+          "prompt": "Проведи устное знакомство.",
+          "criterion": "Приветствие, имя, ответ на новый вопрос.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Уточни деталь и попрощайся.",
+          "criterion": "Вопрос и завершение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Назови себя Nora, спроси страну ученика, отвечай на вопросы, заверши Bye.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a0.integration.01.o02",
+      "level": "A0",
+      "domain": "integration",
+      "title": "Понять новый устный вопрос и заполнить анкету по полученным данным",
+      "strategy": "Сначала услышь, потом запиши.",
+      "stimulus": "Анкета: First name; Last name; Country; City.",
+      "tasks": [
+        {
+          "prompt": "Прослушай сообщение и заполни поля.",
+          "criterion": "Ella; Green; Canada; Ottawa.",
+          "modality": "audio_to_text"
+        },
+        {
+          "prompt": "Если не уверен, запроси повтор поля.",
+          "criterion": "Уместный запрос или верная запись без запроса.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "My first name is Ella. My last name is Green. I'm from Canada. I live in Ottawa.",
+      "context_kind": "audio_script"
+    }
+  ]
+}

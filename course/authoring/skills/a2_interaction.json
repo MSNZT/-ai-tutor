@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a2.speaking.01.o01",
+      "level": "A2",
+      "domain": "speaking",
+      "title": "Обменяться информацией в рутинной ситуации",
+      "strategy": "Собери сведения и подтверди вариант.",
+      "stimulus": "Жильё на выходные для двоих.",
+      "tasks": [
+        {
+          "prompt": "Узнай даты, цену и заселение.",
+          "criterion": "Три вопроса.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Подтверди и уточни отмену.",
+          "criterion": "Подтверждение и вопрос.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Пятница–воскресенье, €70/ночь, после 14:00, бесплатная отмена до четверга.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a2.speaking.01.o02",
+      "level": "A2",
+      "domain": "speaking",
+      "title": "Рассказать о прошлом и планах связными фразами",
+      "strategy": "Свяжи прошлое и планы.",
+      "stimulus": "Недавняя поездка и следующая.",
+      "tasks": [
+        {
+          "prompt": "Опиши три события и впечатление.",
+          "criterion": "Связность, времена, впечатление.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Объясни, что изменишь в следующий раз.",
+          "criterion": "План и причина.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Уточни деталь рассказа, спроси What will you do differently next time?",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a2.speaking.02.o01",
+      "level": "A2",
+      "domain": "speaking",
+      "title": "Объяснить проблему и предложить решение",
+      "strategy": "Назови проблему, последствие и решение.",
+      "stimulus": "В квартире не работает отопление.",
+      "tasks": [
+        {
+          "prompt": "Объясни проблему и попроси ремонт.",
+          "criterion": "Проблема, последствия, запрос.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Обсуди временное решение.",
+          "criterion": "Практичная альтернатива.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Мастер завтра после 15:00, можно дать обогреватель сегодня.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a2.speaking.02.o02",
+      "level": "A2",
+      "domain": "speaking",
+      "title": "Договориться с собеседником",
+      "strategy": "Сравни варианты и согласуй результат.",
+      "stimulus": "Планируете поездку.",
+      "tasks": [
+        {
+          "prompt": "Предложи транспорт и время.",
+          "criterion": "Предложение и причина.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Найди компромисс после возражения.",
+          "criterion": "Конкретная договорённость.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Автобус дешевле; можешь выехать после 10; поезд быстрее, дороже.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a2.speaking.02.o03",
+      "level": "A2",
+      "domain": "speaking",
+      "title": "Переспросить и перефразировать незнакомое слово",
+      "strategy": "Объясни неизвестное слово через назначение.",
+      "stimulus": "Нужен предмет для зарядки телефона, название забыл.",
+      "tasks": [
+        {
+          "prompt": "Объясни, что нужно.",
+          "criterion": "Понятный парафраз.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Уточни совместимость с устройством.",
+          "criterion": "Релевантный вопрос.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Предложи charger; спроси о разъёме USB-C или Lightning.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a2.pragmatics.01.o01",
+      "level": "A2",
+      "domain": "pragmatics",
+      "title": "Различить просьбу, совет, запрет и отсутствие обязанности",
+      "strategy": "Различай функции модальных выражений.",
+      "stimulus": "Could you close the door? You should rest. You mustn't park here. You don't have to sign today.",
+      "tasks": [
+        {
+          "prompt": "Соотнеси с просьбой, советом, запретом, необязательностью.",
+          "criterion": "Именно в этом порядке.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Что меняет mustn't вместо don't have to?",
+          "criterion": "Необязательность превращается в запрет.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a2.pragmatics.01.o02",
+      "level": "A2",
+      "domain": "pragmatics",
+      "title": "Выбрать уместную форму вежливости",
+      "strategy": "Учитывай отношения и прямоту.",
+      "stimulus": "Попроси друга и сотрудника отеля открыть окно.",
+      "tasks": [
+        {
+          "prompt": "Напиши две просьбы.",
+          "criterion": "Уместный тон в обоих случаях.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Почему Open the window может звучать резко?",
+          "criterion": "Императив без смягчения; контекст важен.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a2.pragmatics.02.o01",
+      "level": "A2",
+      "domain": "pragmatics",
+      "title": "Передать простую инструкцию своими словами",
+      "strategy": "Передай порядок и запреты.",
+      "stimulus": "Bring the confirmation email to Desk 3. Show your ID. Do not open the package until staff have checked it.",
+      "tasks": [
+        {
+          "prompt": "Объясни другу инструкцию.",
+          "criterion": "Email, Desk 3, ID, не открывать до проверки.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Сократи до трёх шагов.",
+          "criterion": "Порядок и запрет сохранены.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a2.pragmatics.02.o02",
+      "level": "A2",
+      "domain": "pragmatics",
+      "title": "Уточнить информацию, необходимую другому человеку",
+      "strategy": "Уточни потребности адресата.",
+      "stimulus": "Museum: Open 10–18, closed Monday, tickets €9, students €5.",
+      "tasks": [
+        {
+          "prompt": "Задай два вопроса о времени и цене.",
+          "criterion": "День и статус студента.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Друг студент, хочет прийти в понедельник. Посоветуй вариант.",
+          "criterion": "Другой день 10–18, €5.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a2.integration.01.o01",
+      "level": "A2",
+      "domain": "integration",
+      "title": "Понять новое бытовое аудиосообщение и уточнить детали",
+      "strategy": "Выделяй цель, время и место устного сообщения.",
+      "stimulus": "Голосовое сообщение курьера.",
+      "tasks": [
+        {
+          "prompt": "Прослушай и назови время и место доставки.",
+          "criterion": "Tomorrow between 2 and 4; reception desk.",
+          "modality": "audio_to_text"
+        },
+        {
+          "prompt": "Уточни устно, что делать при отсутствии.",
+          "criterion": "Понятный вопрос.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Hello, this is Green Delivery. Your parcel will arrive tomorrow between two and four. Please collect it from the reception desk. The driver needs your order number.",
+      "context_kind": "audio_script"
+    },
+    {
+      "outcome_id": "en.a2.integration.01.o02",
+      "level": "A2",
+      "domain": "integration",
+      "title": "Прочитать правила и написать ответ, решающий проблему",
+      "strategy": "Применяй правила к ситуации.",
+      "stimulus": "Return within 14 days with receipt. Opened electronics can be returned only if faulty. Replacement or refund available. Your headphones stopped working after 5 days; you have the receipt.",
+      "tasks": [
+        {
+          "prompt": "Напиши запрос на возврат или замену.",
+          "criterion": "Неисправность, срок, чек, решение.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Уточни, нужна ли упаковка.",
+          "criterion": "Вопрос без выдуманного правила.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    }
+  ]
+}

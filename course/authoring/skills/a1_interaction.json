@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a1.speaking.01.o01",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Описать себя, семью и ежедневные привычки",
+      "strategy": "Говори связными короткими фразами.",
+      "stimulus": "Новый знакомый интересуется твоей жизнью.",
+      "tasks": [
+        {
+          "prompt": "Опиши себя, семью и две привычки.",
+          "criterion": "Три темы, понятная речь.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на уточнение.",
+          "criterion": "Релевантная деталь.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси о времени одной названной привычки.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.speaking.01.o02",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Рассказать о предпочтениях",
+      "strategy": "Назови предпочтение и причину.",
+      "stimulus": "Выбираете досуг на выходных.",
+      "tasks": [
+        {
+          "prompt": "Назови два любимых занятия и одно нелюбимое.",
+          "criterion": "Понятные предпочтения.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Выбери одно и объясни почему.",
+          "criterion": "Выбор и причина.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Предложи прогулку или кино.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.speaking.01.o03",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Задать и уточнить простой вопрос",
+      "strategy": "Уточняй недостающие данные.",
+      "stimulus": "Запись в спортивный клуб.",
+      "tasks": [
+        {
+          "prompt": "Узнай день и время.",
+          "criterion": "Два вопроса.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Уточни цену или место.",
+          "criterion": "Дополнительный вопрос.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Четверг 6 pm; £5; зал 2. Сообщай по запросу.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.speaking.02.o01",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Сделать заказ в кафе или купить товар",
+      "strategy": "Уточни заказ и стоимость.",
+      "stimulus": "Кафе: чай и сэндвич, бюджет £7.",
+      "tasks": [
+        {
+          "prompt": "Закажи и спроси цену.",
+          "criterion": "Два товара, вопрос о цене.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Выбери замену отсутствующему товару.",
+          "criterion": "Замена в бюджете.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Чай £2, sandwich закончился, soup £4, salad £6.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.speaking.02.o02",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Купить билет и спросить дорогу",
+      "strategy": "Подтверждай маршрут.",
+      "stimulus": "Нужно попасть в музей.",
+      "tasks": [
+        {
+          "prompt": "Купи билет до Central Station и узнай платформу.",
+          "criterion": "Запрос билета и платформы.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Спроси дорогу и уточни поворот.",
+          "criterion": "Два вопроса/подтверждение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Билет £3, платформа 4; прямо, второй поворот налево.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.speaking.02.o03",
+      "level": "A1",
+      "domain": "speaking",
+      "title": "Договориться о встрече в новом диалоге",
+      "strategy": "Предложи и согласуй новое время.",
+      "stimulus": "Встреча с другом после учёбы.",
+      "tasks": [
+        {
+          "prompt": "Предложи день, время и место.",
+          "criterion": "Три детали.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Договорись после возражения.",
+          "criterion": "Подтверждённое новое время.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Не можешь в предложенное время; предложи на час позже.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.pragmatics.01.o01",
+      "level": "A1",
+      "domain": "pragmatics",
+      "title": "Сделать вежливую просьбу, поблагодарить или извиниться",
+      "strategy": "Краткость не равна грубости.",
+      "stimulus": "Опоздал в класс, нужна ручка.",
+      "tasks": [
+        {
+          "prompt": "Извинись и попроси ручку у преподавателя.",
+          "criterion": "Уместное извинение и просьба.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Поблагодари.",
+          "criterion": "Естественная благодарность.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a1.pragmatics.01.o02",
+      "level": "A1",
+      "domain": "pragmatics",
+      "title": "Пригласить и уместно принять или отклонить приглашение",
+      "strategy": "При отказе предложи альтернативу.",
+      "stimulus": "Друг зовёт в кино в пятницу, ты занят.",
+      "tasks": [
+        {
+          "prompt": "Ответь и предложи субботу.",
+          "criterion": "Дружелюбный отказ и альтернатива.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Друг согласен. Подтверди.",
+          "criterion": "Ясное согласие.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a1.pragmatics.01.o03",
+      "level": "A1",
+      "domain": "pragmatics",
+      "title": "Попросить уточнить информацию",
+      "strategy": "Уточняй конкретный параметр.",
+      "stimulus": "Let's meet near the station later.",
+      "tasks": [
+        {
+          "prompt": "Уточни время и точку встречи.",
+          "criterion": "Два вопроса.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Ответ: At seven, by the main entrance. Подтверди.",
+          "criterion": "7, главный вход.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a1.pragmatics.02.o01",
+      "level": "A1",
+      "domain": "pragmatics",
+      "title": "Передать простые сведения другому человеку",
+      "strategy": "Выделяй существенные сведения.",
+      "stimulus": "The class moves from Room 5 to Room 8 on Tuesday. It begins at 10 as usual.",
+      "tasks": [
+        {
+          "prompt": "Сообщи отсутствующему однокурснику.",
+          "criterion": "Tuesday, Room 8, 10 unchanged.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Сократи до одной фразы.",
+          "criterion": "Место и время сохранены.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a1.pragmatics.02.o02",
+      "level": "A1",
+      "domain": "pragmatics",
+      "title": "Написать уместное короткое онлайн-сообщение",
+      "strategy": "В чате учитывай адресата.",
+      "stimulus": "Нужно сообщить преподавателю об отсутствии завтра.",
+      "tasks": [
+        {
+          "prompt": "Напиши сообщение.",
+          "criterion": "Причина обращения, отсутствие завтра, тон.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Уточни домашнее задание.",
+          "criterion": "Уместный вопрос.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.a1.integration.01.o01",
+      "level": "A1",
+      "domain": "integration",
+      "title": "Решить новую бытовую задачу в многоходовом диалоге",
+      "strategy": "Решай задачу, не воспроизводи сценарий.",
+      "stimulus": "Рубашка для работы, бюджет £25.",
+      "tasks": [
+        {
+          "prompt": "Уточни размер, цвет и цену.",
+          "criterion": "Три детали.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Выбери замену и заверши покупку.",
+          "criterion": "Подходящий товар в бюджете.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Синяя £20, нет размера; белая £22 нужного размера; красная £30.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.a1.integration.01.o02",
+      "level": "A1",
+      "domain": "integration",
+      "title": "Прочитать незнакомое сообщение и написать адекватный ответ",
+      "strategy": "Ответь на все ключевые пункты.",
+      "stimulus": "Hi! Can you bring your notebook to the library at 4 tomorrow? If you're busy, we can meet at 5. — Jo",
+      "tasks": [
+        {
+          "prompt": "Выбери время и подтверди блокнот письменно.",
+          "criterion": "4 или 5, библиотека/контекст, блокнот.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Добавь вопрос о встрече.",
+          "criterion": "Релевантный вопрос.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    }
+  ]
+}

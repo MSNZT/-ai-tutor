@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.b2.speaking.01.o01",
+      "level": "B2",
+      "domain": "speaking",
+      "title": "Поддерживать спонтанную дискуссию",
+      "strategy": "Развивай позицию и реагируй спонтанно.",
+      "stimulus": "Компания обсуждает гибридную работу.",
+      "tasks": [
+        {
+          "prompt": "Обсуди преимущества и риски.",
+          "criterion": "Аргументы, реакции, взаимодействие.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на неожиданное возражение о справедливости.",
+          "criterion": "Нюансированная реакция и вопрос.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Часть должностей требует присутствия; возражай на фактическую позицию ученика.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.speaking.01.o02",
+      "level": "B2",
+      "domain": "speaking",
+      "title": "Развить аргумент и ответить на возражение",
+      "strategy": "Аргумент требует основания и примера.",
+      "stimulus": "Бесплатный городской транспорт.",
+      "tasks": [
+        {
+          "prompt": "Выдвини аргумент, объясни механизм и пример.",
+          "criterion": "Логика и обозначение гипотез.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на вопрос финансирования.",
+          "criterion": "Обоснованное условие реализации.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси, откуда деньги и не пострадают ли маршруты.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o01",
+      "level": "B2",
+      "domain": "speaking",
+      "title": "Вести переговоры и уточнять условия",
+      "strategy": "Уточняй условия и фиксируй итог.",
+      "stimulus": "Переговоры с подрядчиком: бюджет €2,000, срок 15 июня.",
+      "tasks": [
+        {
+          "prompt": "Выясни предложение и ограничения.",
+          "criterion": "Вопросы и приоритеты.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Согласуй объём, срок и цену.",
+          "criterion": "Реалистичный результат.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Полный объём €2,400 к 20 июня; базовый €1,900 к 12 июня; доп. функция позже €400.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o02",
+      "level": "B2",
+      "domain": "speaking",
+      "title": "Объяснить сложный вопрос собеседнику",
+      "strategy": "Подстраивай сложность под знания адресата.",
+      "stimulus": "Объясни резервное копирование нетехническому человеку.",
+      "tasks": [
+        {
+          "prompt": "Объясни риск и пример.",
+          "criterion": "Понятное объяснение без ложных гарантий.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь, почему синхронизации не всегда достаточно.",
+          "criterion": "Различает копии, ошибочное удаление, восстановление.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси If my files sync automatically, why do I need a backup?",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o03",
+      "level": "B2",
+      "domain": "speaking",
+      "title": "Согласовать компромисс",
+      "strategy": "Компромисс учитывает интересы сторон.",
+      "stimulus": "Две команды хотят один зал одновременно.",
+      "tasks": [
+        {
+          "prompt": "Уточни нужды и предложи варианты.",
+          "criterion": "Вопросы, варианты.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Согласуй решение и проверь согласие.",
+          "criterion": "Время и условия ясны.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Тебе нужен зал 10–11 для клиента; можешь переехать после 10:40 в тихую комнату.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.01.o01",
+      "level": "B2",
+      "domain": "pragmatics",
+      "title": "Выбирать регистр и вежливость по цели и аудитории",
+      "strategy": "Регистр зависит от аудитории.",
+      "stimulus": "Перенос дедлайна на два дня: коллега и клиент.",
+      "tasks": [
+        {
+          "prompt": "Напиши две версии просьбы.",
+          "criterion": "Смысл одинаков, тон различается.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Объясни выбор двух средств.",
+          "criterion": "Конкретные объяснения.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.01.o02",
+      "level": "B2",
+      "domain": "pragmatics",
+      "title": "Управлять взаимодействием в сложном обсуждении",
+      "strategy": "Уточняй и суммируй без личной оценки.",
+      "stimulus": "Три коллеги спорят о сроках, качестве и бюджете.",
+      "tasks": [
+        {
+          "prompt": "Уточни приоритеты и суммируй позиции.",
+          "criterion": "Все три интереса, нейтральность.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Предложи процедуру выбора и передай слово.",
+          "criterion": "Реалистичный процесс.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Играй разные позиции; один возражает против сокращения проверки качества.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.02.o01",
+      "level": "B2",
+      "domain": "pragmatics",
+      "title": "Синтезировать несколько источников без искажения",
+      "strategy": "Сохраняй различия показателей.",
+      "stimulus": "A: 70/100 surveyed users prefer new layout. B: 8/20 users failed to find settings. C: No baseline recorded.",
+      "tasks": [
+        {
+          "prompt": "Подготовь резюме для команды.",
+          "criterion": "Числа, разные показатели, нет baseline.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Предложи дальнейший вопрос.",
+          "criterion": "Сопоставимое тестирование и причины ошибок.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.02.o02",
+      "level": "B2",
+      "domain": "pragmatics",
+      "title": "Содействовать обсуждению, передавая позиции сторон",
+      "strategy": "Передавай интересы без назначения виноватых.",
+      "stimulus": "Маркетинг хочет запуск в июне; разработка требует 3 недели тестов; поддержка опасается нагрузки.",
+      "tasks": [
+        {
+          "prompt": "Переформулируй позиции.",
+          "criterion": "Все три без обвинений.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Предложи совместный шаг.",
+          "criterion": "Выполнимый вариант для всех.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.b2.integration.01.o01",
+      "level": "B2",
+      "domain": "integration",
+      "title": "Сопоставить независимые устные и письменные материалы",
+      "strategy": "Сопоставляй независимые показатели.",
+      "stimulus": "Report: 120 users completed trial; 80 preferred new interface. No completion-time comparison.",
+      "tasks": [
+        {
+          "prompt": "Прослушай второе сообщение и сопоставь результаты.",
+          "criterion": "30 observed, 9 required help; preference ≠ task success.",
+          "modality": "audio_to_text"
+        },
+        {
+          "prompt": "Предложи устно дальнейшие данные.",
+          "criterion": "Baseline, успех, время, помощь.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "In a separate observation of thirty users, nine needed assistance to complete a form. We did not record their preferences. The old interface was not included.",
+      "context_kind": "audio_script"
+    },
+    {
+      "outcome_id": "en.b2.integration.01.o02",
+      "level": "B2",
+      "domain": "integration",
+      "title": "Провести обсуждение и подготовить аргументированный текст с контраргументом",
+      "strategy": "Письменный итог отражает дискуссию.",
+      "stimulus": "Should a library replace its staffed information desk with kiosks? Consider accessibility, cost, privacy.",
+      "tasks": [
+        {
+          "prompt": "Обсуди предложение и альтернативу устно.",
+          "criterion": "Аргументы, реакция, позиция.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Напиши 160–210 слов с контраргументом.",
+          "criterion": "Отражает разговор, структура, нет выдуманных данных.",
+          "modality": "text"
+        }
+      ],
+      "private_context": "За kiosks для простых запросов; обозначь проблему пользователей, которым нужна помощь.",
+      "context_kind": "interlocutor_policy"
+    }
+  ]
+}

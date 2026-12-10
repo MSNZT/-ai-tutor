@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.b1.speaking.01.o01",
+      "level": "B1",
+      "domain": "speaking",
+      "title": "Поддерживать неподготовленный многоходовый диалог",
+      "strategy": "Развивай диалог реакциями и уточнениями.",
+      "stimulus": "Обсуждение изучения языка.",
+      "tasks": [
+        {
+          "prompt": "Расскажи об опыте и задай вопрос.",
+          "criterion": "Позиция, реакция, встречный вопрос.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на возражение.",
+          "criterion": "Релевантный аргумент.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Уточни опыт ученика; приложения удобны, но не заменяют разговор.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.speaking.01.o02",
+      "level": "B1",
+      "domain": "speaking",
+      "title": "Решить непредвиденную проблему в поездке или на работе",
+      "strategy": "При сбое уточняй варианты и приоритет.",
+      "stimulus": "Поезд отменён, надо прибыть до 16:00.",
+      "tasks": [
+        {
+          "prompt": "Объясни ситуацию и запроси альтернативы.",
+          "criterion": "Цель, время, вопросы.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Сравни варианты и подтверди выбор.",
+          "criterion": "Обоснованный выбор, точное время.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Автобус 15:40 €12; поезд 16:20 €8; обмен на автобус с доплатой €4.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.speaking.02.o01",
+      "level": "B1",
+      "domain": "speaking",
+      "title": "Связно рассказать о событии или опыте",
+      "strategy": "Рассказ включает фон, событие и результат.",
+      "stimulus": "Случай, когда всё пошло не по плану.",
+      "tasks": [
+        {
+          "prompt": "Расскажи 1–2 минуты без текста.",
+          "criterion": "Связный сюжет и временная логика.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на неожиданный вопрос о решении.",
+          "criterion": "Релевантный развёрнутый ответ.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси о конкретном решении из рассказа.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.speaking.02.o02",
+      "level": "B1",
+      "domain": "speaking",
+      "title": "Объяснить план и мнение, привести причины и пример",
+      "strategy": "Обосновывай мнение примером.",
+      "stimulus": "Выбор формата группового проекта.",
+      "tasks": [
+        {
+          "prompt": "Предложи план с двумя причинами и примером.",
+          "criterion": "План, аргументы, пример.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на возражение о времени.",
+          "criterion": "Реалистичная адаптация.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "У половины группы работа по вечерам; попроси гибкий вариант.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.pragmatics.01.o01",
+      "level": "B1",
+      "domain": "pragmatics",
+      "title": "Управлять очередностью реплик",
+      "strategy": "Управляй очередностью без нападения.",
+      "stimulus": "Трое обсуждают проект, один перебивает.",
+      "tasks": [
+        {
+          "prompt": "Попроси дать закончить мысль.",
+          "criterion": "Вежливый запрос.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Передай слово тихому участнику.",
+          "criterion": "Уважительное приглашение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Перебей один раз; затем сообщи, что Mia ещё не высказалась.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.pragmatics.01.o02",
+      "level": "B1",
+      "domain": "pragmatics",
+      "title": "Вежливо не согласиться и объяснить причину",
+      "strategy": "Признай довод, затем возрази.",
+      "stimulus": "Коллега за исключительно очные встречи.",
+      "tasks": [
+        {
+          "prompt": "Вежливо не согласись и объясни причину.",
+          "criterion": "Аргумент и тон.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Предложи компромисс.",
+          "criterion": "Выполнимый вариант.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Возрази: личное общение помогает решать сложные вопросы.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.pragmatics.01.o03",
+      "level": "B1",
+      "domain": "pragmatics",
+      "title": "Поддержать разговор уточняющим вопросом",
+      "strategy": "Уточняй реальную реплику.",
+      "stimulus": "Собеседник сменил работу.",
+      "tasks": [
+        {
+          "prompt": "Выслушай и задай уточняющий вопрос.",
+          "criterion": "Связь с услышанным.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Отреагируй и задай ещё вопрос.",
+          "criterion": "Логичное продолжение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Скажи I changed jobs because the old schedule was difficult. Ответь новой деталью.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.b1.pragmatics.02.o01",
+      "level": "B1",
+      "domain": "pragmatics",
+      "title": "Пересказать существенные сведения источника своими словами",
+      "strategy": "Пересказывай существенные условия.",
+      "stimulus": "The course starts on 8 June. First meeting online; later sessions Room 12. Register by 1 June. Fee includes materials but not the final exam.",
+      "tasks": [
+        {
+          "prompt": "Передай сведения новому участнику своими словами.",
+          "criterion": "Все даты, формат, комната, fee coverage.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Сократи до сообщения в чате.",
+          "criterion": "Ключевые условия сохранены.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.b1.pragmatics.02.o02",
+      "level": "B1",
+      "domain": "pragmatics",
+      "title": "Сохранить смысл и не добавить неподтверждённое утверждение",
+      "strategy": "Отделяй факт от мнения.",
+      "stimulus": "The team completed 18 of 20 tasks. The manager believes the tool helped, but no comparison was made. Two tasks remain open.",
+      "tasks": [
+        {
+          "prompt": "Перескажи нейтрально.",
+          "criterion": "18/20, 2 открыты, мнение менеджера, нет сравнения.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Исправь The tool proved effective.",
+          "criterion": "Убрана необоснованная причинность.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.b1.integration.01.o01",
+      "level": "B1",
+      "domain": "integration",
+      "title": "Извлечь существенную информацию из новых письменного и устного материалов",
+      "strategy": "Сверяй исходный план и обновление.",
+      "stimulus": "Email: Workshop Thursday at 10, Room 6. Bring a laptop. Registration closes Tuesday.",
+      "tasks": [
+        {
+          "prompt": "Прослушай обновление и составь актуальный план.",
+          "criterion": "Friday 11, Room 8, laptop optional, registration Tuesday.",
+          "modality": "audio_to_text"
+        },
+        {
+          "prompt": "Уточни срок регистрации.",
+          "criterion": "Устное уточнение или верное подтверждение.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "The workshop has moved to Friday at eleven, in Room eight. Computers will be provided, so a laptop is optional. The registration deadline is unchanged.",
+      "context_kind": "audio_script"
+    },
+    {
+      "outcome_id": "en.b1.integration.01.o02",
+      "level": "B1",
+      "domain": "integration",
+      "title": "Обсудить альтернативы и написать самостоятельный итог",
+      "strategy": "Зафиксируй реальный результат обсуждения.",
+      "stimulus": "Музей €12, крытый, 2 часа; парк бесплатно, 3 часа, зависит от погоды.",
+      "tasks": [
+        {
+          "prompt": "Устно обсуди и согласуй выбор.",
+          "criterion": "Сравнение, аргумент, реакция.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Напиши итог 60–90 слов отсутствующему участнику.",
+          "criterion": "Решение и причины соответствуют диалогу.",
+          "modality": "text"
+        }
+      ],
+      "private_context": "Предпочитаешь парк, прогноз дождя, один участник имеет только 2 часа.",
+      "context_kind": "interlocutor_policy"
+    }
+  ]
+}

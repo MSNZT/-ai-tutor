@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.c1.speaking.01.o01",
+      "level": "C1",
+      "domain": "speaking",
+      "title": "Гибко обсуждать незнакомую абстрактную проблему",
+      "strategy": "Уточняй понятия и ограничения.",
+      "stimulus": "Город распределяет общественные пространства по алгоритму спроса.",
+      "tasks": [
+        {
+          "prompt": "Обсуди критерии справедливости и альтернативы.",
+          "criterion": "Гибкая аргументация, уточнение понятий.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на возражение о малочисленных группах.",
+          "criterion": "Нюансированный ответ с учётом evidence.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Высокая посещаемость не отражает потребности тех, кто не может добраться; спроси критерий.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.speaking.01.o02",
+      "level": "C1",
+      "domain": "speaking",
+      "title": "Уточнять и переформулировать без заметной потери хода разговора",
+      "strategy": "Уточняй термин и возвращайся к аргументу.",
+      "stimulus": "Обсуждение метрик: selection bias.",
+      "tasks": [
+        {
+          "prompt": "Уточни термин и перефразируй понимание.",
+          "criterion": "Точное уточнение.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Продолжи исходный аргумент.",
+          "criterion": "Логическая связь, сохранение хода.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Скажи The results may reflect selection bias. При уточнении объясни, что добровольцы могут отличаться от остальных.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.speaking.02.o01",
+      "level": "C1",
+      "domain": "speaking",
+      "title": "Провести структурированную презентацию",
+      "strategy": "Презентация: тезис, evidence, ограничения, рекомендации.",
+      "stimulus": "Pilot: 50 participants; 38 completed onboarding unaided; 12 needed help; no old-process comparison.",
+      "tasks": [
+        {
+          "prompt": "Выступи 2–3 минуты для руководства.",
+          "criterion": "Структура, числа, ограничения, рекомендация.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на вопрос о критерии следующего теста.",
+          "criterion": "Измеримый критерий.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси How would you determine whether the revised process improves access?",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.speaking.02.o02",
+      "level": "C1",
+      "domain": "speaking",
+      "title": "Ответить на неожиданный вопрос аудитории",
+      "strategy": "Отделяй известное от неизвестного.",
+      "stimulus": "40 volunteers tried a prototype; no control group.",
+      "tasks": [
+        {
+          "prompt": "Изложи осторожный вывод.",
+          "criterion": "Пилот не доказательство эффективности.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на неожиданный вопрос.",
+          "criterion": "Ограничение и конкретная проверка.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси What if those volunteers were already more experienced than the intended users?",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.speaking.02.o03",
+      "level": "C1",
+      "domain": "speaking",
+      "title": "Управлять сложной многоходовой дискуссией",
+      "strategy": "Модерируй и фиксируй реальный итог.",
+      "stimulus": "Спор о публикации метрик: прозрачность, приватность, gaming.",
+      "tasks": [
+        {
+          "prompt": "Выясни позиции трёх участников.",
+          "criterion": "Все позиции услышаны, уточнения.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Сформулируй итог и открытые вопросы.",
+          "criterion": "Различает согласие и несогласие.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Три роли: аналитик хочет открытые данные, юрист опасается идентификации, менеджер — gaming.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.01.o01",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Распознать и передать подтекст",
+      "strategy": "Подтекст — интерпретация, не доказанный факт.",
+      "stimulus": "A report arrived two days late. Colleague: Thanks for the impressively early delivery. We had already sent the figures to the client.",
+      "tasks": [
+        {
+          "prompt": "Объясни подтекст и признаки.",
+          "criterion": "Вероятный сарказм, контраст early/late.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Ответь нейтрально.",
+          "criterion": "Признание проблемы и конструктивное действие.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.01.o02",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Дипломатично оспорить позицию",
+      "strategy": "Признавай полезность аргумента и оспаривай вывод.",
+      "stimulus": "Коллега хочет запуск без теста: нет жалоб, значит успех.",
+      "tasks": [
+        {
+          "prompt": "Возрази устно дипломатично.",
+          "criterion": "Отделяет отсутствие жалоб от доказательства.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Предложи решение с учётом сроков.",
+          "criterion": "Конкретный компромисс.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Возрази, что тест задержит запуск; спроси минимально нужный тест.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.01.o03",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Адаптировать речь к культурному и социальному контексту",
+      "strategy": "Адаптируй тон без культурных стереотипов.",
+      "stimulus": "Отказ близкому коллеге и новому международному партнёру.",
+      "tasks": [
+        {
+          "prompt": "Напиши две версии с причиной и альтернативой.",
+          "criterion": "Смысл сохранён, различие регистра.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Объясни изменения.",
+          "criterion": "Прямота, детализация, вежливость.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.02.o01",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Медиировать конфликтующие позиции",
+      "strategy": "Различай позиции и интересы.",
+      "stimulus": "A требует фиксированный дедлайн для контракта, B считает объём неясным.",
+      "tasks": [
+        {
+          "prompt": "Переформулируй интересы и уточни границы.",
+          "criterion": "Предсказуемость vs неопределённость.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Предложи условную договорённость и проверь согласие.",
+          "criterion": "Этапы, критерии, риск и согласие.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "A нужен демонстрационный результат к 1 июля; B гарантирует только проверенное ядро.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.02.o02",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Синтезировать сложные источники",
+      "strategy": "Сохраняй статус источников и несовпадение целей.",
+      "stimulus": "A: A 12-week controlled trial found improved completion. B: Interviews with people who withdrew described reminder fatigue. C: No retention beyond trial measured.",
+      "tasks": [
+        {
+          "prompt": "Синтезируй 90–130 слов для руководства.",
+          "criterion": "Completion, опыт ушедших, retention неизвестен.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Обозначь границы решения.",
+          "criterion": "Предварительный пилот и долгосрочная проверка.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.02.o03",
+      "level": "C1",
+      "domain": "pragmatics",
+      "title": "Фасилитировать дискуссию с несколькими точками зрения",
+      "strategy": "Общая цель, очередь реплик, точное резюме.",
+      "stimulus": "Автоматизация услуг: бюджет, доступность, качество.",
+      "tasks": [
+        {
+          "prompt": "Предложи рамку и вовлеки все позиции.",
+          "criterion": "Нейтральность, общая цель.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Суммируй согласие и разногласия.",
+          "criterion": "Точный итог беседы.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Финансовый менеджер требует экономии, представитель пользователей — доступ, специалист — надёжность.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.integration.01.o01",
+      "level": "C1",
+      "domain": "integration",
+      "title": "Синтезировать новые сложные материалы с указанием ограничений",
+      "strategy": "Синтезируй новые источники с ограничениями.",
+      "stimulus": "Written: 20% shorter median successful submission times across 300 completed forms; abandoned forms not counted. Community group reported more support requests, causes not tracked.",
+      "tasks": [
+        {
+          "prompt": "Прослушай комментарий и синтезируй источники в 120–160 словах.",
+          "criterion": "Различает время, запросы, доступ; нет причинности.",
+          "modality": "audio_to_text"
+        },
+        {
+          "prompt": "Назови ограничения и дизайн проверки.",
+          "criterion": "Abandoned journeys, выборка, сравнение, внешние затраты.",
+          "modality": "text"
+        }
+      ],
+      "private_context": "A separate telephone survey of eighty residents found sixteen had never tried the online service. Some lacked reliable internet; others preferred in-person advice. The survey was small and did not ask about the trial period.",
+      "context_kind": "audio_script"
+    },
+    {
+      "outcome_id": "en.c1.integration.01.o02",
+      "level": "C1",
+      "domain": "integration",
+      "title": "Представить и защитить вывод устно, ответить на вопросы",
+      "strategy": "Защищай вывод без подмены вопроса.",
+      "stimulus": "90 tested learning platform, 62 completed; 20 of 28 non-completers cited lack of time; no learning assessment.",
+      "tasks": [
+        {
+          "prompt": "Представь устно рекомендацию.",
+          "criterion": "Числа, completion ≠ proficiency, обоснование.",
+          "modality": "speech"
+        },
+        {
+          "prompt": "Ответь на неожиданный вопрос о смещении выборки.",
+          "criterion": "Признаёт ограничение и предлагает проверку.",
+          "modality": "speech"
+        }
+      ],
+      "private_context": "Спроси whether completers were already more motivated than others; уточни как проверить.",
+      "context_kind": "interlocutor_policy"
+    },
+    {
+      "outcome_id": "en.c1.integration.01.o03",
+      "level": "C1",
+      "domain": "integration",
+      "title": "Написать развёрнутый письменный синтез для заданной аудитории",
+      "strategy": "Синтезируй противоречивые данные для аудитории.",
+      "stimulus": "A: 140/200 staff want flexible hours. B: 3 teams missed more deadlines in trial, project complexity not recorded. C: 15 managers cited coordination, no prior comparison.",
+      "tasks": [
+        {
+          "prompt": "Напиши 230–300 слов для HR: синтез, ограничения, предложение и критерии.",
+          "criterion": "Все источники, точные числа, нет причинных выводов, план.",
+          "modality": "text"
+        },
+        {
+          "prompt": "Напиши 60–80 слов для сотрудников.",
+          "criterion": "Уместный регистр, честный итог и действие.",
+          "modality": "text"
+        }
+      ],
+      "private_context": null,
+      "context_kind": "none"
+    }
+  ]
+}
