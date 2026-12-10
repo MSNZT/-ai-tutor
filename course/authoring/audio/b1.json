@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.b1.listening.01.o01",
+      "level": "B1",
+      "domain": "listening",
+      "title": "Извлечь основную мысль ясного интервью без текста",
+      "strategy": "Сначала слушай тему и главный результат, затем подтверждающие детали.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Какова главная мысль интервью и что изменилось?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Why did you start the repair café?",
+              "direction": "Интервьюер."
+            },
+            {
+              "speaker": "B",
+              "text": "At first, we just wanted to help people fix broken appliances. But visitors began staying after their repairs to talk and share skills. We now see the café as a community space rather than simply a repair service. We still need more volunteers, especially people who can repair small electrical items.",
+              "direction": "Гость, естественный ясный темп."
+            }
+          ],
+          "criterion": "Из ремонтной услуги выросло сообщество; обмен навыками и общение, нужны волонтёры."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Что стало главным уроком второго интервью?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "How did your first month of remote work go?",
+              "direction": "Интервьюер."
+            },
+            {
+              "speaker": "B",
+              "text": "I expected to save time, and I did. What surprised me was how often small questions turned into long messages. We started having a short call each morning, which made it easier to coordinate. I wouldn't go back to daily commuting, but I think working remotely takes deliberate communication.",
+              "direction": "Гость."
+            }
+          ],
+          "criterion": "Удалёнка экономит время, но требует осознанной координации."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.listening.01.o02",
+      "level": "B1",
+      "domain": "listening",
+      "title": "Найти существенные детали подкаста или разговора",
+      "strategy": "Фиксируй важные детали, а не все примеры подряд.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Назови две причины изменения расписания и одно ограничение.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Welcome to the neighbourhood podcast. The library is moving its evening class to Thursday because the room is available then and more volunteers can attend. The class will still be free. However, the building closes at nine, so the session must finish fifteen minutes earlier than before. If you have already registered, you don't need to register again.",
+              "direction": "Подкаст, ясный темп."
+            }
+          ],
+          "criterion": "Комната и волонтёры; закончить на 15 мин раньше; бесплатно, регистрация прежняя."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Какие три изменения касаются участников?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The hiking group will meet at the bus station instead of the usual car park. We're leaving at eight thirty because the forecast predicts rain in the afternoon. Please bring lunch; the café on the route is closed this week. The walk itself is unchanged.",
+              "direction": "Разговорный темп."
+            }
+          ],
+          "criterion": "Автовокзал, 8:30, взять обед; маршрут не изменился."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.listening.02.o01",
+      "level": "B1",
+      "domain": "listening",
+      "title": "Восстановить последовательность услышанных событий",
+      "strategy": "Выстраивай временную линию, даже если говорящий рассказывает не по порядку.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Расположи события: позвонил, обнаружил пропажу, вышел из дома, вернулся в кафе.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I realised my wallet was missing when I reached the station. I'd left home an hour earlier and stopped at a café on the way. I called the café before going back. Luckily, a member of staff had found it under the table.",
+              "direction": "Естественно."
+            }
+          ],
+          "criterion": "Вышел, обнаружил, позвонил, вернулся; кафе было до станции."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Восстанови порядок четырёх событий.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "When I arrived at the office, the meeting had already started. I'd missed the first bus, so I took a taxi. On the way, I sent my manager a message. She had read it before I got there.",
+              "direction": "Естественно."
+            }
+          ],
+          "criterion": "Пропустил автобус, взял такси, отправил сообщение, приехал; совещание уже шло."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.listening.02.o02",
+      "level": "B1",
+      "domain": "listening",
+      "title": "Определить выраженное мнение и намерение говорящего",
+      "strategy": "Отделяй мнение от намерения; слушай причины и предложения.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Что думает говорящий и что предлагает?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I don't think we should cancel the workshop just because only six people have registered. A smaller group might actually work better. I'd suggest moving it to the smaller room and asking participants what they want to practise.",
+              "direction": "Умеренный темп."
+            }
+          ],
+          "criterion": "Не отменять; малые группы полезны; меньшая комната и опрос."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Почему говорящий не готов согласиться и что хочет сделать?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The new timetable looks convenient on paper, but I haven't checked whether the evening bus still runs. I'd rather wait until we know that before confirming the change.",
+              "direction": "Осторожное несогласие."
+            }
+          ],
+          "criterion": "Не проверен автобус; сначала проверить, потом подтвердить."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.phonology.01.o01",
+      "level": "B1",
+      "domain": "phonology",
+      "title": "Распознать смысловой фокус по фразовому ударению",
+      "strategy": "Фразовое ударение выделяет контраст или новую информацию; одинаковые слова могут иметь разные смыслы.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Что исправляет говорящий: человека или действие? Прослушай две версии.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Mia sent the file.",
+              "direction": "Контрастный фокус на Mia."
+            },
+            {
+              "speaker": "A",
+              "text": "Mia sent the file.",
+              "direction": "Контрастный фокус на sent."
+            }
+          ],
+          "criterion": "Первая — кто, вторая — действие; только после аудиопроверки фокуса."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси I ordered tea, выделяя сначала I, затем tea.",
+          "segments": [],
+          "criterion": "Два различимых смысловых фокуса; не просто громкость."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.phonology.01.o02",
+      "level": "B1",
+      "domain": "phonology",
+      "title": "Произнести высказывание с понятными смысловыми группами",
+      "strategy": "Разделяй длинную мысль по смыслу, не по фиксированному числу слов.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси: Although the train was late, we arrived before the meeting started.",
+          "segments": [],
+          "criterion": "Смысловые группы, ясный контраст и завершение."
+        },
+        {
+          "modality": "say",
+          "prompt": "Устно объясни, почему изменил план, используя две-три связанные мысли.",
+          "segments": [],
+          "criterion": "Разборчивость и логическое членение на записи."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.phonology.01.o03",
+      "level": "B1",
+      "domain": "phonology",
+      "title": "Распознать интонацию вопроса и отношения",
+      "strategy": "Интонация помогает выразить проверку, удивление или завершение, но контекст тоже важен.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "В какой версии говорящий просит подтверждения, а в какой уверенно сообщает?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "You've finished?",
+              "direction": "Запрос подтверждения, восходящий контур."
+            },
+            {
+              "speaker": "A",
+              "text": "You've finished.",
+              "direction": "Уверенное завершение, нисходящий контур."
+            }
+          ],
+          "criterion": "Первая проверка, вторая сообщение; проверять контуры на аудио."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Какое отношение вероятнее в каждой версии: искренний интерес или скептическая проверка?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Really?",
+              "direction": "Тёплый заинтересованный тон."
+            },
+            {
+              "speaker": "A",
+              "text": "Really?",
+              "direction": "Скептический тон, изменённый диапазон высоты и длительность."
+            }
+          ],
+          "criterion": "Первая интерес, вторая скепсис; принимать обоснованные альтернативы при неоднозначности."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.phonology.02.o01",
+      "level": "B1",
+      "domain": "phonology",
+      "title": "Говорить понятно в неподготовленном ответе",
+      "strategy": "В неподготовленной речи допустимы паузы и самокоррекция; цель — понятный смысл.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Расскажи 45–60 секунд о недавнем решении и его причине.",
+          "segments": [],
+          "criterion": "Понятность ключевых деталей по записи, разумные паузы, не штрафовать акцент."
+        },
+        {
+          "modality": "say",
+          "prompt": "Без подготовки объясни, что бы изменил в своём обычном расписании.",
+          "segments": [],
+          "criterion": "Разборчивый ответ с причиной; анализ реальной записи, не STT."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.phonology.02.o02",
+      "level": "B1",
+      "domain": "phonology",
+      "title": "Самостоятельно уточнить или исправить непонятную реплику",
+      "strategy": "Если тебя не поняли, перефразируй ключевое слово или произнеси его яснее, не повышая только громкость.",
+      "tasks": [
+        {
+          "modality": "hear_say",
+          "prompt": "Прослушай просьбу уточнить и перефразируй своё высказывание о времени встречи.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Sorry, did you say thirteen or thirty?",
+              "direction": "Нейтральное уточнение."
+            }
+          ],
+          "criterion": "Ученик сам выбирает число, затем ясно уточняет его; нельзя считать один вариант правильным."
+        },
+        {
+          "modality": "hear_say",
+          "prompt": "Поясни, что имел в виду, используя другое выражение.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I'm sorry, I didn't catch the place you mentioned. Could you describe it?",
+              "direction": "Нейтрально."
+            }
+          ],
+          "criterion": "Ясное описание места, уместная самокоррекция."
+        }
+      ]
+    }
+  ]
+}

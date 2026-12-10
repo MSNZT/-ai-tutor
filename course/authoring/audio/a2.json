@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a2.listening.01.o01",
+      "level": "A2",
+      "domain": "listening",
+      "title": "Понять цель и основные детали телефонного сообщения",
+      "strategy": "В телефонном сообщении найди отправителя, причину, время и просьбу.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Кто звонит, зачем и что нужно сделать?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Hi, this is Nina from the dental clinic. Your appointment on Tuesday has been moved from ten to half past eleven. Please call us back before five today to confirm. Thanks.",
+              "direction": "Обычное голосовое сообщение, ясная речь."
+            }
+          ],
+          "criterion": "Клиника, перенесли приём на 11:30 во вторник, подтвердить до 5 сегодня."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Что изменилось и до какого времени нужно ответить?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Hello, this is the repair shop. Your laptop is ready earlier than expected. We're open until six tonight. Let us know by four if you'd like us to deliver it tomorrow.",
+              "direction": "Естественное сообщение."
+            }
+          ],
+          "criterion": "Ноутбук готов раньше, открыты до 6, ответ о доставке до 4."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.listening.01.o02",
+      "level": "A2",
+      "domain": "listening",
+      "title": "Понять короткий диалог об услуге",
+      "strategy": "Следи за проблемой, ответом сотрудника и выбранным решением.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Что не работает и какое решение согласовано?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The heating in my room isn't working. Could someone have a look?",
+              "direction": "Гость."
+            },
+            {
+              "speaker": "B",
+              "text": "I'm sorry. The engineer is here tomorrow, but we can move you to another room now.",
+              "direction": "Сотрудник."
+            },
+            {
+              "speaker": "A",
+              "text": "That would be great.",
+              "direction": "Согласие."
+            }
+          ],
+          "criterion": "Отопление, переезд в другую комнату сейчас."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Что покупатель хочет сделать и какое условие названо?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I bought these headphones last week, but the left side doesn't work. Can I get a refund?",
+              "direction": "Покупатель."
+            },
+            {
+              "speaker": "B",
+              "text": "Yes, if you have the receipt. Or we can exchange them.",
+              "direction": "Сотрудник."
+            }
+          ],
+          "criterion": "Возврат, нужен чек; возможен обмен."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.listening.02.o01",
+      "level": "A2",
+      "domain": "listening",
+      "title": "Извлечь ключевые факты, время и место из аудио",
+      "strategy": "Не удерживай каждое слово; фиксируй время, место и ограничение.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши место, время и предмет, который нужно взять.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The photography group will meet outside the museum at ten forty-five on Sunday. Bring a charged phone or camera. We won't go inside until eleven.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "У музея снаружи, воскресенье 10:45, заряженный телефон/камера."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Куда и когда приехать, что нужно предъявить?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Please collect your new library card at the information desk after two on Wednesday. You'll need your ID, but you don't need to bring a photo.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "Инфостойка, среда после 2, ID, фото не нужно."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.listening.02.o02",
+      "level": "A2",
+      "domain": "listening",
+      "title": "Определить требуемое следующее действие по услышанному",
+      "strategy": "Отличай обязательное действие от дополнительной возможности.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Что нужно сделать дальше и что необязательно?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Your online booking is complete, but you need to confirm your email before Friday. You can also download the app, although it's not required.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "Подтвердить email до пятницы; приложение необязательно."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Что сделать сначала и когда ждать ответ?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Please send us a photo of the damaged item before returning it. We'll email you a return label within two working days. Don't post the item until you have the label.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "Фото сначала; ярлык в течение двух рабочих дней, не отправлять раньше."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.phonology.01.o01",
+      "level": "A2",
+      "domain": "phonology",
+      "title": "Распознать слабые формы, schwa и linking на слух",
+      "strategy": "В естественной речи to, for, a часто имеют слабые формы; слова могут связываться на границе. Не требуй одной реализации от всех акцентов.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши короткую фразу и назови услышанные служебные слова.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I'd like a cup of tea.",
+              "direction": "Слабые a/of, плавное связывание, не преувеличивать."
+            }
+          ],
+          "criterion": "I'd like a cup of tea; a, of; акустическая реализация подлежит проверке."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Запиши фразу; где слышно слабое to или for?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I need to ask for a ticket.",
+              "direction": "Естественные слабые формы, связность."
+            }
+          ],
+          "criterion": "I need to ask for a ticket; to, for."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.phonology.01.o02",
+      "level": "A2",
+      "domain": "phonology",
+      "title": "Применить освоенные окончания и ударение в коротком высказывании",
+      "strategy": "Переноси окончания и словесное ударение в связную фразу.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси: She works in two shops and started last week.",
+          "segments": [],
+          "criterion": "Различимы works/shops/started; естественное ударение, понятность."
+        },
+        {
+          "modality": "say",
+          "prompt": "Расскажи двумя фразами о вчерашних действиях, используя played и visited.",
+          "segments": [],
+          "criterion": "Окончания /d/, /ɪd/ различимы в контексте; смысл понятен."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.phonology.02.o01",
+      "level": "A2",
+      "domain": "phonology",
+      "title": "Распознать частотную редукцию в новой записи",
+      "strategy": "Gonna и wanna часто слышны в неформальной речи; различай их полные формы, не требуя использовать их самому.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Передай услышанное в полной нейтральной форме.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I'm gonna call you later.",
+              "direction": "Неформальная естественная редукция."
+            }
+          ],
+          "criterion": "I'm going to call you later."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Передай смысл новой реплики в полной форме.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Do you wanna come with us?",
+              "direction": "Неформальная естественная редукция."
+            }
+          ],
+          "criterion": "Do you want to come with us?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.phonology.02.o02",
+      "level": "A2",
+      "domain": "phonology",
+      "title": "Произнести смысловую группу слов понятно",
+      "strategy": "Смысловая группа может включать несколько слов; связывай их без потери разборчивости.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси: After breakfast, I usually walk to the station.",
+          "segments": [],
+          "criterion": "Граница после вводной группы понятна, остальная фраза связная."
+        },
+        {
+          "modality": "say",
+          "prompt": "Объясни дорогу двумя короткими фразами, выделяя ориентиры.",
+          "segments": [],
+          "criterion": "Понятные группы и ключевые ориентиры, нет требования к единственному контуру."
+        }
+      ]
+    }
+  ]
+}

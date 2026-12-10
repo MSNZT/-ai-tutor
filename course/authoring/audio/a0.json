@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a0.listening.01.o01",
+      "level": "A0",
+      "domain": "listening",
+      "title": "Записать продиктованное знакомое имя по буквам",
+      "strategy": "Слушай названия букв, записывай по одной. Если не уверен, повтори запись целиком.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши имя по буквам.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "M-I-A.",
+              "direction": "Отдельные названия букв, пауза между ними."
+            }
+          ],
+          "criterion": "Mia; регистр не важен."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Запиши другое имя по буквам.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "B-E-N.",
+              "direction": "Отдельные названия букв, паузы."
+            }
+          ],
+          "criterion": "Ben."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.listening.01.o02",
+      "level": "A0",
+      "domain": "listening",
+      "title": "Распознать произнесённые числа в медленной речи",
+      "strategy": "Сначала различай десятки и числа на -teen; не угадывай по первой части.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши три числа цифрами в услышанном порядке.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Thirteen. Thirty. Seventy-two.",
+              "direction": "Пауза 1 с между числами, естественное ударение."
+            }
+          ],
+          "criterion": "13, 30, 72."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Запиши ещё три числа.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Fifteen. Fifty. Eighty-six.",
+              "direction": "Пауза 1 с, естественное ударение."
+            }
+          ],
+          "criterion": "15, 50, 86."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.listening.02.o01",
+      "level": "A0",
+      "domain": "listening",
+      "title": "Распознать приветствие на слух",
+      "strategy": "Приветствие и прощание могут звучать по-разному; слушай всю короткую реплику.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Это приветствие или прощание? Объясни по-русски.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Hi there!",
+              "direction": "Дружелюбное приветствие."
+            }
+          ],
+          "criterion": "Приветствие."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Какую функцию выполняет реплика?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "See you later!",
+              "direction": "Дружелюбное завершение."
+            }
+          ],
+          "criterion": "Прощание."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.listening.02.o02",
+      "level": "A0",
+      "domain": "listening",
+      "title": "Понять простой вопрос о личных данных",
+      "strategy": "Вопросительные слова подсказывают, какие сведения нужны.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "О чём спрашивает собеседник? Ответь по-русски.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Where are you from?",
+              "direction": "Медленно, без неестественного разделения слов."
+            }
+          ],
+          "criterion": "Страна/место происхождения."
+        },
+        {
+          "modality": "hear",
+          "prompt": "О чём спрашивают в новом вопросе?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "What's your name?",
+              "direction": "Ясно, естественное сокращение."
+            }
+          ],
+          "criterion": "Имя."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.listening.02.o03",
+      "level": "A0",
+      "domain": "listening",
+      "title": "Выполнить простую устную инструкцию без текста",
+      "strategy": "Услышь глагол и предмет; выполняй действие, а не перевод по отдельным словам.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Выбери символическое действие в интерфейсе: открыть книгу, закрыть книгу, поднять руку.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Open your book, please.",
+              "direction": "Ясно и медленно."
+            }
+          ],
+          "criterion": "Открыть книгу; проверяется выбранное действие, а не обещание."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Выбери действие: сесть, встать, открыть дверь.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Stand up, please.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "Встать."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.01.o01",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Произнести названия букв в знакомом имени",
+      "strategy": "Названия букв отличаются от звуков в словах. В имени B-E-N назови буквы отдельно.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси имя Mia по буквам, не целым словом.",
+          "segments": [],
+          "criterion": "Три различимых названия M, I, A; оценка аудио, не транскрипта."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси имя Tom по буквам.",
+          "segments": [],
+          "criterion": "T, O, M; допустимы региональные варианты названий."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.01.o02",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Соотнести знакомое написание с произнесённой формой без универсализации правил",
+      "strategy": "Написание и звук не всегда совпадают: учи звучание вместе со словом. Не выводи правило на весь язык из одного примера.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Какое из слов прозвучало: name / man / nine?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Name.",
+              "direction": "Произнеси только слово."
+            }
+          ],
+          "criterion": "name."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Выбери услышанное: home / come / room.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Come.",
+              "direction": "Произнеси только слово."
+            }
+          ],
+          "criterion": "come."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.02.o01",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Различить на слух /θ/ и /ð/, /w/ и /v/, /ɪ/ и /iː/ в подготовленных примерах",
+      "strategy": "Для /θ/ и /ð/ язык у зубов, второе звонкое; /w/ с округлением губ, /v/ с контактом губы и зубов; /ɪ/ и /iː/ отличаются качеством и обычно длительностью.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "В каждой паре выбери услышанный вариант: think/this; wine/vine; ship/sheep.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Think.",
+              "direction": "Изолированное слово, пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "Vine.",
+              "direction": "Изолированное слово, пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "Sheep.",
+              "direction": "Изолированное слово."
+            }
+          ],
+          "criterion": "think, vine, sheep; первая пара проверяет начальные звуки, не минимальная пара."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Выбери услышанные слова: think/this; west/vest; live/leave (live — глагол).",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "This.",
+              "direction": "Пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "West.",
+              "direction": "Пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "Live.",
+              "direction": "Произнеси глагол /lɪv/."
+            }
+          ],
+          "criterion": "this, west, live."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.02.o02",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Произнести освоенные контрасты достаточно понятно",
+      "strategy": "Контраст важнее имитации конкретного акцента; при трудности замедлись и повтори только проблемный звук.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси пары think–this, wine–vine, ship–sheep.",
+          "segments": [],
+          "criterion": "Различимость трёх контрастов на записи; отдельно оценить каждый, допустим акцент."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси west–vest, sit–seat, thank–that.",
+          "segments": [],
+          "criterion": "Различимость начальных и гласных контрастов; не оценивать по STT."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.03.o01",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Поставить ударение в знакомом слове",
+      "strategy": "Ударный слог выделяется сочетанием длительности, высоты и интенсивности; не своди ударение к громкости.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси hello и teacher, выделяя естественный ударный слог.",
+          "segments": [],
+          "criterion": "hello: второй; teacher: первый; акустическая и экспертная проверка."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси today и student.",
+          "segments": [],
+          "criterion": "today второй, student первый; допустимы варианты гласных."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.phonology.03.o02",
+      "level": "A0",
+      "domain": "phonology",
+      "title": "Произнести короткую фразу с понятными паузами",
+      "strategy": "Пауза отделяет смысловые части; не делай одинаковую паузу после каждого слова.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси: Hi, Sam! Nice to meet you.",
+          "segments": [],
+          "criterion": "Приветствие и обращение различимы, граница между фразами слышна, пауза естественна."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси: Bye, Anna! See you tomorrow.",
+          "segments": [],
+          "criterion": "Понятные группы, обращение не сливается в неразличимое слово."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a1.listening.01.o01",
+      "level": "A1",
+      "domain": "listening",
+      "title": "Извлечь цену, дату и время из короткой записи",
+      "strategy": "Выделяй числа и единицы: цена, дата, время.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши цену, дату и время встречи.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The ticket is twelve pounds fifty. The tour is on the fifth of May, at half past ten.",
+              "direction": "Ясно, естественный британский вариант."
+            }
+          ],
+          "criterion": "£12.50, 5 May, 10:30."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Запиши три детали новой записи.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The lesson costs eight euros. It's on June the eighteenth at quarter to four.",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "€8, 18 June, 3:45; время суток не задано."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.listening.01.o02",
+      "level": "A1",
+      "domain": "listening",
+      "title": "Понять простое расписание или объявление без транскрипта",
+      "strategy": "Слушай изменения расписания и ограничения.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Когда открывается бассейн в субботу и закрыт ли он в воскресенье?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "On Saturday the pool opens at nine and closes at five. On Sunday the pool is closed.",
+              "direction": "Объявление."
+            }
+          ],
+          "criterion": "9:00; закрыт."
+        },
+        {
+          "modality": "hear",
+          "prompt": "В какое время и из какого места уходит автобус?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "The bus to Oak Street leaves at eleven fifteen from stop number three.",
+              "direction": "Объявление."
+            }
+          ],
+          "criterion": "11:15, остановка 3."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.listening.02.o01",
+      "level": "A1",
+      "domain": "listening",
+      "title": "Понять заказ и ответ в кафе",
+      "strategy": "Слушай выбор товара, наличие и итог.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Что заказал клиент и что оказалось недоступно?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I'd like a tea and a cheese sandwich, please.",
+              "direction": "Клиент."
+            },
+            {
+              "speaker": "B",
+              "text": "Sorry, we're out of cheese sandwiches. We have tomato soup.",
+              "direction": "Сотрудник."
+            },
+            {
+              "speaker": "A",
+              "text": "Soup, then. Thanks.",
+              "direction": "Клиент."
+            }
+          ],
+          "criterion": "Чай и сэндвич; сэндвича нет, заменён супом."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Что клиент получает и сколько платит?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Can I have a coffee and a cake?",
+              "direction": "Клиент."
+            },
+            {
+              "speaker": "B",
+              "text": "Of course. That's six pounds twenty.",
+              "direction": "Сотрудник."
+            }
+          ],
+          "criterion": "Кофе и пирожное, £6.20."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.listening.02.o02",
+      "level": "A1",
+      "domain": "listening",
+      "title": "Понять направление или договорённость о встрече",
+      "strategy": "При маршруте следи за поворотами, а при встрече — за временем и местом.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Опиши маршрут до почты.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Go straight along this street. Turn left at the bank. The post office is on your right.",
+              "direction": "Чётко, без подсказки текстом."
+            }
+          ],
+          "criterion": "Прямо, налево у банка, почта справа."
+        },
+        {
+          "modality": "hear",
+          "prompt": "Где и когда договорились встретиться?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Shall we meet at the station at six?",
+              "direction": "Вопрос."
+            },
+            {
+              "speaker": "B",
+              "text": "Six is too early. How about seven, by the main entrance?",
+              "direction": "Предложение."
+            },
+            {
+              "speaker": "A",
+              "text": "Sounds good.",
+              "direction": "Согласие."
+            }
+          ],
+          "criterion": "7, главный вход станции."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.listening.02.o03",
+      "level": "A1",
+      "domain": "listening",
+      "title": "Ответить на новый медленный бытовой вопрос",
+      "strategy": "Ответ должен соответствовать вопросу, даже если ты не понял каждое слово.",
+      "tasks": [
+        {
+          "modality": "hear_say",
+          "prompt": "Прослушай вопрос и ответь устно своими словами.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "What do you usually have for breakfast?",
+              "direction": "Медленная естественная речь."
+            }
+          ],
+          "criterion": "Релевантный ответ о завтраке; не требовать конкретной еды."
+        },
+        {
+          "modality": "hear_say",
+          "prompt": "Ответь на новый бытовой вопрос.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "How do you get to work or school?",
+              "direction": "Ясно."
+            }
+          ],
+          "criterion": "Понятный ответ о транспорте/пути, возможна адаптация к ситуации."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.phonology.01.o01",
+      "level": "A1",
+      "domain": "phonology",
+      "title": "Соблюдать словесное ударение и базовый ритм",
+      "strategy": "В слове выделяй ударный слог, во фразе — важные слова; без механического метронома.",
+      "tasks": [
+        {
+          "modality": "say",
+          "prompt": "Произнеси: My brother works at a hospital.",
+          "segments": [],
+          "criterion": "Различимые brother/hospital, hospital с первым ударным слогом; фраза понятна."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси: I usually have breakfast at seven.",
+          "segments": [],
+          "criterion": "Ударение usually/breakfast и смысловые слова; приемлемые варианты ритма."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.phonology.01.o02",
+      "level": "A1",
+      "domain": "phonology",
+      "title": "Распознать и произнести частые сокращения",
+      "strategy": "Сокращения I'm, we're, don't и can't обычны; не путай can't и can из-за одного признака.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Запиши полные формы двух услышанных сокращений.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "We're ready, but they aren't.",
+              "direction": "Естественно."
+            }
+          ],
+          "criterion": "we are, they are not."
+        },
+        {
+          "modality": "hear_say",
+          "prompt": "Прослушай и произнеси ответ с сокращением, сообщив противоположное.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "I'm free this evening.",
+              "direction": "Естественно."
+            }
+          ],
+          "criterion": "Например I'm not free this evening; сокращение различимо."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.phonology.01.o03",
+      "level": "A1",
+      "domain": "phonology",
+      "title": "Различить и понятно произнести окончания -s/-es и -ed",
+      "strategy": "Окончание -s: /s/, /z/, /ɪz/; -ed: /t/, /d/, /ɪd/ в зависимости от конечного звука основы.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Определи окончания в cats, dogs, buses; worked, played, wanted, выбрав из трёх вариантов для каждой группы.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Cats. Dogs. Buses. Worked. Played. Wanted.",
+              "direction": "Изолированные слова с паузой."
+            }
+          ],
+          "criterion": "/s/, /z/, /ɪz/; /t/, /d/, /ɪd/; допустимо /əz/ или /əd/ как фонетический вариант."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси books, rooms, watches; stopped, cleaned, needed.",
+          "segments": [],
+          "criterion": "Различимы три реализации каждой группы; не требовать точного IPA от ученика."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.phonology.02.o01",
+      "level": "A1",
+      "domain": "phonology",
+      "title": "Различить и произнести изученные контрасты звуков в новых словах",
+      "strategy": "Сравнивай новые пары с изученным контрастом, не только написание.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Выбери слова: wet/vet; fit/feet; thin/then.",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "Vet.",
+              "direction": "Пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "Fit.",
+              "direction": "Пауза."
+            },
+            {
+              "speaker": "A",
+              "text": "Thin.",
+              "direction": "Пауза."
+            }
+          ],
+          "criterion": "vet, fit, thin; thin/then не минимальная пара."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси wheel–veal, bit–beat, thick–this.",
+          "segments": [],
+          "criterion": "Различимость целевых звуков, без требования имитации носителя."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.phonology.02.o02",
+      "level": "A1",
+      "domain": "phonology",
+      "title": "Распознать и использовать базовую вопросительную и утвердительную интонацию",
+      "strategy": "В нейтральном общем вопросе часто подъём, в завершённом утверждении часто падение; это не абсолютное правило.",
+      "tasks": [
+        {
+          "modality": "hear",
+          "prompt": "Одинаковые слова: где нейтральный вопрос-проверка, а где завершённое утверждение?",
+          "segments": [
+            {
+              "speaker": "A",
+              "text": "You're ready.",
+              "direction": "Нисходящий завершённый контур."
+            },
+            {
+              "speaker": "A",
+              "text": "You're ready?",
+              "direction": "Восходящий контур проверки."
+            }
+          ],
+          "criterion": "Первое утверждение, второе вопрос-проверка; нужен подтверждённый акустический контраст."
+        },
+        {
+          "modality": "say",
+          "prompt": "Произнеси You're coming как вопрос-проверку, затем как утверждение.",
+          "segments": [],
+          "criterion": "Контуры различимы и соответствуют намерению; без жёсткой формы контура."
+        }
+      ]
+    }
+  ]
+}
