@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A0",
+  "records": [
+    {
+      "outcome_id": "en.a0.lexis.01.o01",
+      "level": "A0",
+      "title": "Распознать и уместно выбрать приветствие или прощание",
+      "transfer_prompt": "Ты встретил друга утром, а вечером прощаешься. Напиши две подходящие реплики.",
+      "transfer_reference": "Hi! See you later.",
+      "senses": [
+        {
+          "expression": "hello",
+          "meaning_ru": "привет (нейтрально)",
+          "pos": "formula",
+          "example": "Hello, Sam!",
+          "cloze": "___, Anna!"
+        },
+        {
+          "expression": "hi",
+          "meaning_ru": "привет (неформально)",
+          "pos": "formula",
+          "example": "Hi, Ben!",
+          "cloze": "___, Mia!"
+        },
+        {
+          "expression": "good morning",
+          "meaning_ru": "доброе утро",
+          "pos": "formula",
+          "example": "Good morning, everyone!",
+          "cloze": "It's 8 a.m. ___, Tom!"
+        },
+        {
+          "expression": "see you later",
+          "meaning_ru": "увидимся позже",
+          "pos": "formula",
+          "example": "Bye! See you later.",
+          "cloze": "I'm leaving now. ___!"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.01.o02",
+      "level": "A0",
+      "title": "Поблагодарить или извиниться",
+      "transfer_prompt": "Друг помог тебе, а затем ты случайно пролил его чай. Поблагодари и извинись.",
+      "transfer_reference": "Thanks for your help. I'm sorry!",
+      "senses": [
+        {
+          "expression": "thank you",
+          "meaning_ru": "спасибо",
+          "pos": "formula",
+          "example": "Thank you for the tea.",
+          "cloze": "___ for your help."
+        },
+        {
+          "expression": "thanks",
+          "meaning_ru": "спасибо (обычно неформально)",
+          "pos": "formula",
+          "example": "Thanks, Jo!",
+          "cloze": "___ for the lift!"
+        },
+        {
+          "expression": "sorry",
+          "meaning_ru": "извини",
+          "pos": "formula",
+          "example": "Sorry, I'm late.",
+          "cloze": "___, I forgot."
+        },
+        {
+          "expression": "you're welcome",
+          "meaning_ru": "пожалуйста (ответ на благодарность)",
+          "pos": "formula",
+          "example": "Thank you! — You're welcome.",
+          "cloze": "Thanks for the help. — ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.01.o03",
+      "level": "A0",
+      "title": "Попросить повторить короткую фразу",
+      "transfer_prompt": "Ты не расслышал имя и хочешь, чтобы человек говорил медленнее.",
+      "transfer_reference": "Could you say that again, please? Slowly, please.",
+      "senses": [
+        {
+          "expression": "please",
+          "meaning_ru": "пожалуйста (просьба)",
+          "pos": "adverb",
+          "example": "Sit down, please.",
+          "cloze": "One more time, ___."
+        },
+        {
+          "expression": "repeat",
+          "meaning_ru": "повторить",
+          "pos": "verb",
+          "example": "Please repeat the word.",
+          "cloze": "Can you ___ that?"
+        },
+        {
+          "expression": "say that again",
+          "meaning_ru": "повторить сказанное",
+          "pos": "phrase",
+          "example": "Could you say that again?",
+          "cloze": "I didn't hear. Could you ___?"
+        },
+        {
+          "expression": "slowly",
+          "meaning_ru": "медленно",
+          "pos": "adverb",
+          "example": "Speak slowly, please.",
+          "cloze": "Please read it ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.02.o01",
+      "level": "A0",
+      "title": "Назвать буквы и числа от 0 до 100",
+      "transfer_prompt": "Продиктуй код 42 и имя Ben по буквам.",
+      "transfer_reference": "Forty-two. B-E-N.",
+      "senses": [
+        {
+          "expression": "zero",
+          "meaning_ru": "ноль",
+          "pos": "number",
+          "example": "My number starts with zero.",
+          "cloze": "0 = ___."
+        },
+        {
+          "expression": "ten",
+          "meaning_ru": "десять",
+          "pos": "number",
+          "example": "I have ten pens.",
+          "cloze": "10 = ___."
+        },
+        {
+          "expression": "twenty",
+          "meaning_ru": "двадцать",
+          "pos": "number",
+          "example": "I'm twenty.",
+          "cloze": "20 = ___."
+        },
+        {
+          "expression": "one hundred",
+          "meaning_ru": "сто",
+          "pos": "number",
+          "example": "There are one hundred people.",
+          "cloze": "100 = ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.02.o02",
+      "level": "A0",
+      "title": "Назвать личные данные, страну и город",
+      "transfer_prompt": "Назови вымышленное имя, город и страну.",
+      "transfer_reference": "My name is Sam. I'm from Canada. I live in Toronto.",
+      "senses": [
+        {
+          "expression": "name",
+          "meaning_ru": "имя",
+          "pos": "noun",
+          "example": "My name is Mia.",
+          "cloze": "What's your ___?"
+        },
+        {
+          "expression": "city",
+          "meaning_ru": "город",
+          "pos": "noun",
+          "example": "Berlin is a city.",
+          "cloze": "What ___ do you live in?"
+        },
+        {
+          "expression": "country",
+          "meaning_ru": "страна",
+          "pos": "noun",
+          "example": "Canada is a country.",
+          "cloze": "Which ___ are you from?"
+        },
+        {
+          "expression": "live in",
+          "meaning_ru": "жить в",
+          "pos": "phrase",
+          "example": "I live in Berlin.",
+          "cloze": "I ___ London."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.02.o03",
+      "level": "A0",
+      "title": "Назвать распространённую профессию",
+      "transfer_prompt": "Скажи, что твоя сестра врач, а ты студент.",
+      "transfer_reference": "My sister is a doctor. I'm a student.",
+      "senses": [
+        {
+          "expression": "teacher",
+          "meaning_ru": "учитель",
+          "pos": "noun",
+          "example": "She's a teacher.",
+          "cloze": "He works at a school. He's a ___."
+        },
+        {
+          "expression": "doctor",
+          "meaning_ru": "врач",
+          "pos": "noun",
+          "example": "My aunt is a doctor.",
+          "cloze": "She's a ___ at a hospital."
+        },
+        {
+          "expression": "student",
+          "meaning_ru": "студент",
+          "pos": "noun",
+          "example": "I'm a student.",
+          "cloze": "He studies at university. He's a ___."
+        },
+        {
+          "expression": "driver",
+          "meaning_ru": "водитель",
+          "pos": "noun",
+          "example": "He's a driver.",
+          "cloze": "She drives a bus. She's a ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.03.o01",
+      "level": "A0",
+      "title": "Назвать знакомые цвета, предметы и членов семьи",
+      "transfer_prompt": "Назови двух членов семьи и опиши цвет одного предмета.",
+      "transfer_reference": "My mother and my brother. My bag is blue.",
+      "senses": [
+        {
+          "expression": "mother",
+          "meaning_ru": "мать",
+          "pos": "noun",
+          "example": "My mother is here.",
+          "cloze": "This is my ___, Anna."
+        },
+        {
+          "expression": "brother",
+          "meaning_ru": "брат",
+          "pos": "noun",
+          "example": "He's my brother.",
+          "cloze": "Tom is my ___."
+        },
+        {
+          "expression": "bag",
+          "meaning_ru": "сумка",
+          "pos": "noun",
+          "example": "My bag is black.",
+          "cloze": "My books are in my ___."
+        },
+        {
+          "expression": "blue",
+          "meaning_ru": "синий",
+          "pos": "adjective",
+          "example": "The sky is blue.",
+          "cloze": "My pen is ___."
+        },
+        {
+          "expression": "red",
+          "meaning_ru": "красный",
+          "pos": "adjective",
+          "example": "This cup is red.",
+          "cloze": "The apple is ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.03.o02",
+      "level": "A0",
+      "title": "Распознать распространённые действия",
+      "transfer_prompt": "Скажи, что ты читаешь, пьёшь воду и хочешь идти домой.",
+      "transfer_reference": "I read. I drink water. I want to go home.",
+      "senses": [
+        {
+          "expression": "read",
+          "meaning_ru": "читать",
+          "pos": "verb",
+          "example": "I read books.",
+          "cloze": "I ___ every day."
+        },
+        {
+          "expression": "drink",
+          "meaning_ru": "пить",
+          "pos": "verb",
+          "example": "I drink water.",
+          "cloze": "I ___ tea."
+        },
+        {
+          "expression": "eat",
+          "meaning_ru": "есть (пища)",
+          "pos": "verb",
+          "example": "I eat bread.",
+          "cloze": "I ___ rice."
+        },
+        {
+          "expression": "go",
+          "meaning_ru": "идти/ехать",
+          "pos": "verb",
+          "example": "I go home.",
+          "cloze": "I want to ___ home."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.03.o03",
+      "level": "A0",
+      "title": "Уместно использовать простые реакции yes/no/okay/sure",
+      "transfer_prompt": "Согласись помочь, а затем откажись от чая.",
+      "transfer_reference": "Sure. No, thank you.",
+      "senses": [
+        {
+          "expression": "yes",
+          "meaning_ru": "да",
+          "pos": "formula",
+          "example": "Are you ready? Yes.",
+          "cloze": "Do you like it? ___!"
+        },
+        {
+          "expression": "no",
+          "meaning_ru": "нет",
+          "pos": "formula",
+          "example": "Are you tired? No.",
+          "cloze": "Do you want tea? ___, thanks."
+        },
+        {
+          "expression": "okay",
+          "meaning_ru": "хорошо/ладно",
+          "pos": "formula",
+          "example": "Meet me at six. — Okay.",
+          "cloze": "Let's go. — ___."
+        },
+        {
+          "expression": "sure",
+          "meaning_ru": "конечно (согласие)",
+          "pos": "formula",
+          "example": "Can you help? — Sure.",
+          "cloze": "Can I sit here? — ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.04.o01",
+      "level": "A0",
+      "title": "Распознать полные и сокращённые формы I'm/you're/it's",
+      "transfer_prompt": "Перепиши I am ready, you are here, it is cold в естественных сокращённых формах.",
+      "transfer_reference": "I'm ready. You're here. It's cold.",
+      "senses": [
+        {
+          "expression": "I'm",
+          "meaning_ru": "I am (я есть/нахожусь)",
+          "pos": "contraction",
+          "example": "I'm ready.",
+          "cloze": "___ at home."
+        },
+        {
+          "expression": "you're",
+          "meaning_ru": "you are",
+          "pos": "contraction",
+          "example": "You're late.",
+          "cloze": "___ my friend."
+        },
+        {
+          "expression": "it's",
+          "meaning_ru": "it is (в данном значении)",
+          "pos": "contraction",
+          "example": "It's cold.",
+          "cloze": "___ a book."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.lexis.04.o02",
+      "level": "A0",
+      "title": "Использовать знакомые формулы общения в новом простом контексте",
+      "transfer_prompt": "Познакомься с новым человеком, спроси его имя и закончи разговор.",
+      "transfer_reference": "Nice to meet you. What's your name? Have a nice day!",
+      "senses": [
+        {
+          "expression": "nice to meet you",
+          "meaning_ru": "приятно познакомиться",
+          "pos": "formula",
+          "example": "Hi, I'm Jo. Nice to meet you.",
+          "cloze": "I'm Sam. ___!"
+        },
+        {
+          "expression": "what's your name?",
+          "meaning_ru": "как тебя зовут?",
+          "pos": "formula",
+          "example": "Hello! What's your name?",
+          "cloze": "Hi, I'm Mia. ___"
+        },
+        {
+          "expression": "have a nice day",
+          "meaning_ru": "хорошего дня",
+          "pos": "formula",
+          "example": "Thanks! Have a nice day.",
+          "cloze": "Bye! ___!"
+        },
+        {
+          "expression": "and you?",
+          "meaning_ru": "а ты?/а вы?",
+          "pos": "formula",
+          "example": "I'm fine. And you?",
+          "cloze": "I'm from Spain. ___"
+        }
+      ]
+    }
+  ]
+}

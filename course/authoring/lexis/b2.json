@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "B2",
+  "records": [
+    {
+      "outcome_id": "en.b2.lexis.01.o01",
+      "level": "B2",
+      "title": "Обсудить научные, экономические и медийные вопросы",
+      "transfer_prompt": "Объясни, почему корреляция не доказывает причинность, и упомяни экономический показатель.",
+      "transfer_reference": "The findings show a correlation, not causation. Inflation may also affect demand.",
+      "senses": [
+        {
+          "expression": "correlation",
+          "meaning_ru": "статистическая связь",
+          "pos": "noun",
+          "example": "The study found a correlation.",
+          "cloze": "A ___ does not prove causation."
+        },
+        {
+          "expression": "causation",
+          "meaning_ru": "причинно-следственная связь",
+          "pos": "noun",
+          "example": "The data do not establish causation.",
+          "cloze": "We need evidence of ___."
+        },
+        {
+          "expression": "inflation",
+          "meaning_ru": "инфляция",
+          "pos": "noun",
+          "example": "Inflation affects purchasing power.",
+          "cloze": "Prices rose because of ___."
+        },
+        {
+          "expression": "misleading",
+          "meaning_ru": "вводящий в заблуждение",
+          "pos": "adjective",
+          "example": "The headline was misleading.",
+          "cloze": "The graph may be ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.01.o02",
+      "level": "B2",
+      "title": "Обсудить общество, культуру, образование и экологию",
+      "transfer_prompt": "Обсуди доступ к образованию и влияние политики на окружающую среду.",
+      "transfer_reference": "Equal access to education matters. The policy may reduce environmental impact.",
+      "senses": [
+        {
+          "expression": "equal access",
+          "meaning_ru": "равный доступ",
+          "pos": "collocation",
+          "example": "Everyone deserves equal access to education.",
+          "cloze": "We should ensure ___ to public services."
+        },
+        {
+          "expression": "inequality",
+          "meaning_ru": "неравенство",
+          "pos": "noun",
+          "example": "The policy aims to reduce inequality.",
+          "cloze": "Income ___ is a major concern."
+        },
+        {
+          "expression": "environmental impact",
+          "meaning_ru": "воздействие на окружающую среду",
+          "pos": "collocation",
+          "example": "We assessed the environmental impact.",
+          "cloze": "The project may have a significant ___."
+        },
+        {
+          "expression": "sustainable",
+          "meaning_ru": "устойчивый (экологически/долгосрочно)",
+          "pos": "adjective",
+          "example": "We need sustainable transport.",
+          "cloze": "The city is investing in ___ energy."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.01.o03",
+      "level": "B2",
+      "title": "Обсудить психологию и технологии с точной лексикой",
+      "transfer_prompt": "Объясни, как когнитивное искажение влияет на оценку надёжности технологии.",
+      "transfer_reference": "Confirmation bias can distort our judgement about reliability and privacy.",
+      "senses": [
+        {
+          "expression": "confirmation bias",
+          "meaning_ru": "предвзятость подтверждения",
+          "pos": "noun",
+          "example": "Confirmation bias affects decisions.",
+          "cloze": "Seeking only supportive evidence is a form of ___."
+        },
+        {
+          "expression": "reliability",
+          "meaning_ru": "надёжность",
+          "pos": "noun",
+          "example": "We tested the system's reliability.",
+          "cloze": "Users depend on its ___."
+        },
+        {
+          "expression": "privacy",
+          "meaning_ru": "конфиденциальность/частная жизнь",
+          "pos": "noun",
+          "example": "The app protects user privacy.",
+          "cloze": "The policy raises ___ concerns."
+        },
+        {
+          "expression": "distort",
+          "meaning_ru": "искажать",
+          "pos": "verb",
+          "example": "Bias can distort results.",
+          "cloze": "A misleading chart can ___ the findings."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o01",
+      "level": "B2",
+      "title": "Продуктивно образовать слово по модели",
+      "transfer_prompt": "Образуй существительное от reliable и прилагательное от predict; используй оба.",
+      "transfer_reference": "Reliability matters. The result is unpredictable.",
+      "senses": [
+        {
+          "expression": "reliable",
+          "meaning_ru": "надёжный",
+          "pos": "adjective",
+          "example": "We need reliable data.",
+          "cloze": "Use a ___ source."
+        },
+        {
+          "expression": "unpredictable",
+          "meaning_ru": "непредсказуемый",
+          "pos": "adjective",
+          "example": "The weather is unpredictable.",
+          "cloze": "The outcome remains ___."
+        },
+        {
+          "expression": "assessment",
+          "meaning_ru": "оценивание (assess → assessment)",
+          "pos": "noun",
+          "example": "We conducted a risk assessment.",
+          "cloze": "A thorough ___ is required."
+        },
+        {
+          "expression": "misinterpret",
+          "meaning_ru": "неверно истолковать (mis- + interpret)",
+          "pos": "verb",
+          "example": "Readers may misinterpret the chart.",
+          "cloze": "Don't ___ the findings."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o02",
+      "level": "B2",
+      "title": "Выбрать точную коллокацию и значение многозначного слова",
+      "transfer_prompt": "Используй address в двух смыслах: адрес и решить проблему; добавь естественную коллокацию.",
+      "transfer_reference": "Please confirm your address. We need to address the issue and raise awareness.",
+      "senses": [
+        {
+          "expression": "address",
+          "meaning_ru": "заняться проблемой (не почтовый адрес)",
+          "pos": "verb",
+          "example": "We must address the issue.",
+          "cloze": "The report aims to ___ the problem."
+        },
+        {
+          "expression": "address",
+          "meaning_ru": "адрес",
+          "pos": "noun",
+          "example": "Please confirm your address.",
+          "cloze": "Enter your postal ___."
+        },
+        {
+          "expression": "raise awareness",
+          "meaning_ru": "повышать осведомлённость",
+          "pos": "collocation",
+          "example": "The campaign aims to raise awareness.",
+          "cloze": "We want to ___ of the issue."
+        },
+        {
+          "expression": "draw a conclusion",
+          "meaning_ru": "сделать вывод",
+          "pos": "collocation",
+          "example": "We cannot draw a firm conclusion.",
+          "cloze": "It's too early to ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o03",
+      "level": "B2",
+      "title": "Уместно использовать идиому и фразовый глагол",
+      "transfer_prompt": "Опиши ситуацию, когда нужно выйти за рамки привычного и отложить решение.",
+      "transfer_reference": "We need to think outside the box and put the decision off until Monday.",
+      "senses": [
+        {
+          "expression": "think outside the box",
+          "meaning_ru": "мыслить нестандартно",
+          "pos": "idiom",
+          "example": "We need to think outside the box.",
+          "cloze": "Try to ___ when solving this problem."
+        },
+        {
+          "expression": "rule out",
+          "meaning_ru": "исключить возможность",
+          "pos": "phrasal_verb",
+          "example": "We can't rule out another cause.",
+          "cloze": "The tests may ___ a hardware fault."
+        },
+        {
+          "expression": "bring up",
+          "meaning_ru": "поднять тему",
+          "pos": "phrasal_verb",
+          "example": "She brought up the issue.",
+          "cloze": "Please ___ the concern at the meeting."
+        },
+        {
+          "expression": "on the same page",
+          "meaning_ru": "одинаково понимать ситуацию",
+          "pos": "idiom",
+          "example": "Let's make sure we're on the same page.",
+          "cloze": "We need to be ___ before we proceed."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o04",
+      "level": "B2",
+      "title": "Выбрать регистр",
+      "transfer_prompt": "Сформулируй одну просьбу коллегe и более формальный запрос заказчику.",
+      "transfer_reference": "Can you send me the file? I would appreciate it if you could provide the document.",
+      "senses": [
+        {
+          "expression": "request",
+          "meaning_ru": "запрашивать (формальнее ask for)",
+          "pos": "verb",
+          "example": "We request further information.",
+          "cloze": "I would like to ___ a copy."
+        },
+        {
+          "expression": "provide",
+          "meaning_ru": "предоставлять",
+          "pos": "verb",
+          "example": "Please provide the details.",
+          "cloze": "Could you ___ the requested document?"
+        },
+        {
+          "expression": "give me a hand",
+          "meaning_ru": "помочь (разговорно)",
+          "pos": "idiom",
+          "example": "Can you give me a hand?",
+          "cloze": "Could you ___ with this box?"
+        },
+        {
+          "expression": "I would appreciate it if",
+          "meaning_ru": "буду признателен, если (вежливо)",
+          "pos": "formula",
+          "example": "I would appreciate it if you could reply.",
+          "cloze": "___ you could confirm the date."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o01",
+      "level": "B2",
+      "title": "Распознать распространённые британские и американские варианты",
+      "transfer_prompt": "Перепиши британскую фразу I left my mobile in the lift нейтральным американским вариантом.",
+      "transfer_reference": "I left my cell phone in the elevator.",
+      "senses": [
+        {
+          "expression": "lift",
+          "meaning_ru": "лифт (BrE)",
+          "pos": "noun",
+          "example": "Take the lift to the third floor.",
+          "cloze": "The ___ is out of order. (BrE)"
+        },
+        {
+          "expression": "elevator",
+          "meaning_ru": "лифт (AmE)",
+          "pos": "noun",
+          "example": "Take the elevator to the lobby.",
+          "cloze": "Use the ___, not the stairs. (AmE)"
+        },
+        {
+          "expression": "mobile phone",
+          "meaning_ru": "мобильный телефон (BrE)",
+          "pos": "noun",
+          "example": "I left my mobile phone at home.",
+          "cloze": "Where's my ___? (BrE)"
+        },
+        {
+          "expression": "cell phone",
+          "meaning_ru": "мобильный телефон (AmE)",
+          "pos": "noun",
+          "example": "She called my cell phone.",
+          "cloze": "Please turn off your ___. (AmE)"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o02",
+      "level": "B2",
+      "title": "Понять разговорную реакцию и юмор",
+      "transfer_prompt": "Друг говорит Tell me about it после жалобы. Объясни смысл и ответь естественно.",
+      "transfer_reference": "It means they strongly agree from experience. Exactly, it's been a long day.",
+      "senses": [
+        {
+          "expression": "tell me about it",
+          "meaning_ru": "ещё бы!/знакомо (сочувственное согласие в контексте)",
+          "pos": "idiom",
+          "example": "Traffic was awful. — Tell me about it.",
+          "cloze": "I'm exhausted after that shift. — ___."
+        },
+        {
+          "expression": "give me a break",
+          "meaning_ru": "да ладно!/оставь меня в покое (раздражение, контекст)",
+          "pos": "idiom",
+          "example": "You finished all that in ten seconds? Give me a break.",
+          "cloze": "You expect me to believe that? ___."
+        },
+        {
+          "expression": "no kidding",
+          "meaning_ru": "серьёзно?/ещё бы (интонация решает)",
+          "pos": "formula",
+          "example": "It cost a fortune. — No kidding!",
+          "cloze": "That was a terrible journey. — ___."
+        },
+        {
+          "expression": "just kidding",
+          "meaning_ru": "шучу",
+          "pos": "formula",
+          "example": "I'm moving to Mars. Just kidding!",
+          "cloze": "I was joking. ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.lexis.03.o03",
+      "level": "B2",
+      "title": "Различить уместный и неуместный сленг",
+      "transfer_prompt": "Заменить неформальную фразу This sucks в письме о проблеме клиенту.",
+      "transfer_reference": "This situation is unsatisfactory, and we are working to resolve it.",
+      "senses": [
+        {
+          "expression": "sucks",
+          "meaning_ru": "отстой/очень плохо (грубоватое, неформально)",
+          "pos": "verb",
+          "example": "This weather sucks.",
+          "cloze": "The delay really ___. (informal)"
+        },
+        {
+          "expression": "awesome",
+          "meaning_ru": "классный/потрясающий (неформально)",
+          "pos": "adjective",
+          "example": "That concert was awesome.",
+          "cloze": "Your idea is ___!"
+        },
+        {
+          "expression": "unsatisfactory",
+          "meaning_ru": "неудовлетворительный (формально)",
+          "pos": "adjective",
+          "example": "The service was unsatisfactory.",
+          "cloze": "The outcome is ___."
+        },
+        {
+          "expression": "hang out",
+          "meaning_ru": "проводить время вместе (неформально)",
+          "pos": "phrasal_verb",
+          "example": "We hang out after work.",
+          "cloze": "Want to ___ this weekend?"
+        }
+      ]
+    }
+  ]
+}

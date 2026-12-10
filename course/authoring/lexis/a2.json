@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A2",
+  "records": [
+    {
+      "outcome_id": "en.a2.lexis.01.o01",
+      "level": "A2",
+      "title": "Использовать лексику путешествий, жилья и услуг",
+      "transfer_prompt": "Забронируй комнату, уточни время заселения и спроси о багаже.",
+      "transfer_reference": "I'd like to book a room. What time is check-in? Can I leave my luggage here?",
+      "senses": [
+        {
+          "expression": "book a room",
+          "meaning_ru": "забронировать номер",
+          "pos": "collocation",
+          "example": "I'd like to book a room.",
+          "cloze": "Can I ___ for two nights?"
+        },
+        {
+          "expression": "check-in",
+          "meaning_ru": "регистрация/заселение",
+          "pos": "noun",
+          "example": "Check-in starts at two.",
+          "cloze": "What time is ___?"
+        },
+        {
+          "expression": "luggage",
+          "meaning_ru": "багаж",
+          "pos": "noun",
+          "example": "Leave your luggage here.",
+          "cloze": "Where can I collect my ___?"
+        },
+        {
+          "expression": "accommodation",
+          "meaning_ru": "жильё на время поездки",
+          "pos": "noun",
+          "example": "We found cheap accommodation.",
+          "cloze": "I'm looking for ___ near the station."
+        },
+        {
+          "expression": "return ticket",
+          "meaning_ru": "билет туда и обратно (BrE)",
+          "pos": "noun",
+          "example": "I'd like a return ticket.",
+          "cloze": "Can I buy a ___ to Leeds?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.01.o02",
+      "level": "A2",
+      "title": "Описать здоровье, образование и технику",
+      "transfer_prompt": "Объясни врачу симптом, а затем преподавателю проблему с устройством.",
+      "transfer_reference": "I've got a sore throat. My laptop won't charge. I need an extension for the assignment.",
+      "senses": [
+        {
+          "expression": "sore throat",
+          "meaning_ru": "боль в горле",
+          "pos": "noun",
+          "example": "I've got a sore throat.",
+          "cloze": "It hurts to swallow. I have a ___."
+        },
+        {
+          "expression": "appointment",
+          "meaning_ru": "назначенный приём/встреча",
+          "pos": "noun",
+          "example": "I made a doctor's appointment.",
+          "cloze": "I'd like to make an ___."
+        },
+        {
+          "expression": "assignment",
+          "meaning_ru": "учебное задание",
+          "pos": "noun",
+          "example": "The assignment is due tomorrow.",
+          "cloze": "I need to finish my ___."
+        },
+        {
+          "expression": "charge",
+          "meaning_ru": "заряжать аккумулятор",
+          "pos": "verb",
+          "example": "I charge my phone at night.",
+          "cloze": "My laptop won't ___."
+        },
+        {
+          "expression": "connection",
+          "meaning_ru": "соединение (сеть)",
+          "pos": "noun",
+          "example": "The connection is slow.",
+          "cloze": "My internet ___ keeps dropping."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.01.o03",
+      "level": "A2",
+      "title": "Обсудить досуг, деньги и эмоции",
+      "transfer_prompt": "Обсуди бюджет на досуг и объясни, что чувствуешь.",
+      "transfer_reference": "I can't afford the concert, so I'm disappointed, but I'll save up.",
+      "senses": [
+        {
+          "expression": "afford",
+          "meaning_ru": "иметь возможность оплатить",
+          "pos": "verb",
+          "example": "We can't afford a holiday.",
+          "cloze": "Can you ___ this ticket?"
+        },
+        {
+          "expression": "save up",
+          "meaning_ru": "копить на что-то",
+          "pos": "phrasal_verb",
+          "example": "I'm saving up for a bike.",
+          "cloze": "I need to ___ for a holiday."
+        },
+        {
+          "expression": "disappointed",
+          "meaning_ru": "разочарованный",
+          "pos": "adjective",
+          "example": "I was disappointed by the result.",
+          "cloze": "I didn't get the job; I'm ___."
+        },
+        {
+          "expression": "excited",
+          "meaning_ru": "в предвкушении/взволнованный",
+          "pos": "adjective",
+          "example": "I'm excited about the trip.",
+          "cloze": "She's ___ about the concert."
+        },
+        {
+          "expression": "free time",
+          "meaning_ru": "свободное время",
+          "pos": "noun",
+          "example": "I read in my free time.",
+          "cloze": "What do you do in your ___?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.02.o01",
+      "level": "A2",
+      "title": "Описать бытовую проблему и запрос",
+      "transfer_prompt": "Объясни хозяину квартиры, что отопление не работает, и попроси ремонт.",
+      "transfer_reference": "The heating isn't working. Could you arrange a repair?",
+      "senses": [
+        {
+          "expression": "heating",
+          "meaning_ru": "отопление",
+          "pos": "noun",
+          "example": "The heating is broken.",
+          "cloze": "It's cold because the ___ isn't working."
+        },
+        {
+          "expression": "leak",
+          "meaning_ru": "протечка",
+          "pos": "noun",
+          "example": "There's a leak under the sink.",
+          "cloze": "I found a ___ in the bathroom."
+        },
+        {
+          "expression": "repair",
+          "meaning_ru": "ремонт",
+          "pos": "noun",
+          "example": "The washing machine needs a repair.",
+          "cloze": "Could you arrange a ___?"
+        },
+        {
+          "expression": "replacement",
+          "meaning_ru": "замена",
+          "pos": "noun",
+          "example": "We need a replacement key.",
+          "cloze": "Can I get a ___ for this broken part?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.02.o02",
+      "level": "A2",
+      "title": "Осуществить возврат товара или договорённость",
+      "transfer_prompt": "Верни неисправную покупку, предъяви чек и попроси вернуть деньги.",
+      "transfer_reference": "This item is faulty. Here's the receipt. I'd like a refund.",
+      "senses": [
+        {
+          "expression": "refund",
+          "meaning_ru": "возврат денег",
+          "pos": "noun",
+          "example": "I'd like a refund.",
+          "cloze": "Can I get a full ___?"
+        },
+        {
+          "expression": "faulty",
+          "meaning_ru": "неисправный",
+          "pos": "adjective",
+          "example": "The charger is faulty.",
+          "cloze": "This ___ device doesn't work."
+        },
+        {
+          "expression": "exchange",
+          "meaning_ru": "обменять товар",
+          "pos": "verb",
+          "example": "Can I exchange this shirt?",
+          "cloze": "I'd like to ___ it for a larger one."
+        },
+        {
+          "expression": "arrange",
+          "meaning_ru": "организовать/договориться",
+          "pos": "verb",
+          "example": "Let's arrange a meeting.",
+          "cloze": "Can we ___ a different time?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.02.o03",
+      "level": "A2",
+      "title": "Применить частотные фразовые глаголы в контексте",
+      "transfer_prompt": "Попроси забрать посылку, включить свет и проверить информацию.",
+      "transfer_reference": "Pick up the parcel, turn on the light and look up the address.",
+      "senses": [
+        {
+          "expression": "pick up",
+          "meaning_ru": "забрать (человека/вещь)",
+          "pos": "phrasal_verb",
+          "example": "I'll pick up the parcel.",
+          "cloze": "Can you ___ the keys?"
+        },
+        {
+          "expression": "turn on",
+          "meaning_ru": "включить",
+          "pos": "phrasal_verb",
+          "example": "Turn on the light.",
+          "cloze": "Please ___ the TV."
+        },
+        {
+          "expression": "look up",
+          "meaning_ru": "найти информацию",
+          "pos": "phrasal_verb",
+          "example": "Look up the word online.",
+          "cloze": "I'll ___ the address."
+        },
+        {
+          "expression": "find out",
+          "meaning_ru": "выяснить",
+          "pos": "phrasal_verb",
+          "example": "I'll find out what happened.",
+          "cloze": "Can you ___ when it opens?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.03.o01",
+      "level": "A2",
+      "title": "Выбрать естественное сочетание make/take/have/do",
+      "transfer_prompt": "Опиши, как принимаешь решение, фотографируешь и выполняешь работу.",
+      "transfer_reference": "I make a decision, take a photo and do some work.",
+      "senses": [
+        {
+          "expression": "make a decision",
+          "meaning_ru": "принять решение",
+          "pos": "collocation",
+          "example": "We need to make a decision.",
+          "cloze": "Let's ___ today."
+        },
+        {
+          "expression": "take a photo",
+          "meaning_ru": "сделать фото",
+          "pos": "collocation",
+          "example": "Can you take a photo?",
+          "cloze": "I'd like to ___ of the view."
+        },
+        {
+          "expression": "have a shower",
+          "meaning_ru": "принять душ",
+          "pos": "collocation",
+          "example": "I have a shower in the morning.",
+          "cloze": "I'll ___ after the run."
+        },
+        {
+          "expression": "do the dishes",
+          "meaning_ru": "мыть посуду",
+          "pos": "collocation",
+          "example": "I'll do the dishes.",
+          "cloze": "Could you ___ after dinner?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.03.o02",
+      "level": "A2",
+      "title": "Образовать распространённое производное слово",
+      "transfer_prompt": "Образуй существительное от decide и прилагательное от care; используй оба в предложениях.",
+      "transfer_reference": "It was a difficult decision. Be careful.",
+      "senses": [
+        {
+          "expression": "decision",
+          "meaning_ru": "решение (decide → decision)",
+          "pos": "noun",
+          "example": "It was a difficult decision.",
+          "cloze": "We made a ___ yesterday."
+        },
+        {
+          "expression": "careful",
+          "meaning_ru": "осторожный (care + -ful)",
+          "pos": "adjective",
+          "example": "Be careful on the stairs.",
+          "cloze": "Drive slowly and be ___."
+        },
+        {
+          "expression": "unhappy",
+          "meaning_ru": "несчастливый (un- + happy)",
+          "pos": "adjective",
+          "example": "He was unhappy with the service.",
+          "cloze": "She felt ___ about the result."
+        },
+        {
+          "expression": "useful",
+          "meaning_ru": "полезный (use + -ful)",
+          "pos": "adjective",
+          "example": "This guide is useful.",
+          "cloze": "That's a very ___ tip."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.lexis.03.o03",
+      "level": "A2",
+      "title": "Распознать gonna/wanna в неформальной речи",
+      "transfer_prompt": "Перепиши две реплики в нейтральной полной форме: I'm gonna leave. I wanna eat.",
+      "transfer_reference": "I'm going to leave. I want to eat.",
+      "senses": [
+        {
+          "expression": "gonna",
+          "meaning_ru": "going to (неформальное произношение/запись)",
+          "pos": "contraction",
+          "example": "I'm gonna call you.",
+          "cloze": "I'm ___ go now. (informal)"
+        },
+        {
+          "expression": "wanna",
+          "meaning_ru": "want to (неформально)",
+          "pos": "contraction",
+          "example": "I wanna go home.",
+          "cloze": "Do you ___ meet later? (informal)"
+        },
+        {
+          "expression": "going to",
+          "meaning_ru": "собираться (полная форма)",
+          "pos": "phrase",
+          "example": "We're going to leave soon.",
+          "cloze": "I'm ___ call her tomorrow."
+        },
+        {
+          "expression": "want to",
+          "meaning_ru": "хотеть сделать",
+          "pos": "phrase",
+          "example": "I want to learn English.",
+          "cloze": "I ___ visit Rome."
+        }
+      ]
+    }
+  ]
+}

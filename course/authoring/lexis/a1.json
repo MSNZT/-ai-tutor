@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A1",
+  "records": [
+    {
+      "outcome_id": "en.a1.lexis.01.o01",
+      "level": "A1",
+      "title": "Описать семью, внешность и дом",
+      "transfer_prompt": "Опиши двух родственников и комнату, используя три разных слова темы.",
+      "transfer_reference": "My sister is tall. My brother is short. There's a sofa in the living room.",
+      "senses": [
+        {
+          "expression": "sister",
+          "meaning_ru": "сестра",
+          "pos": "noun",
+          "example": "My sister lives nearby.",
+          "cloze": "My ___ is twenty."
+        },
+        {
+          "expression": "tall",
+          "meaning_ru": "высокий (о человеке)",
+          "pos": "adjective",
+          "example": "My brother is tall.",
+          "cloze": "She's very ___."
+        },
+        {
+          "expression": "short",
+          "meaning_ru": "невысокий (о человеке)",
+          "pos": "adjective",
+          "example": "He's short.",
+          "cloze": "My uncle is quite ___."
+        },
+        {
+          "expression": "living room",
+          "meaning_ru": "гостиная",
+          "pos": "noun",
+          "example": "We watch TV in the living room.",
+          "cloze": "The sofa is in the ___."
+        },
+        {
+          "expression": "kitchen",
+          "meaning_ru": "кухня",
+          "pos": "noun",
+          "example": "I cook in the kitchen.",
+          "cloze": "The fridge is in the ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.01.o02",
+      "level": "A1",
+      "title": "Назвать одежду, еду и покупки",
+      "transfer_prompt": "Попроси в магазине рубашку другого размера и купи хлеб.",
+      "transfer_reference": "Do you have this shirt in a larger size? I'd like some bread, please.",
+      "senses": [
+        {
+          "expression": "shirt",
+          "meaning_ru": "рубашка",
+          "pos": "noun",
+          "example": "This shirt is blue.",
+          "cloze": "I wear a ___ to work."
+        },
+        {
+          "expression": "size",
+          "meaning_ru": "размер одежды",
+          "pos": "noun",
+          "example": "What size do you need?",
+          "cloze": "Do you have a smaller ___?"
+        },
+        {
+          "expression": "bread",
+          "meaning_ru": "хлеб",
+          "pos": "noun",
+          "example": "I buy bread every day.",
+          "cloze": "I'd like some ___."
+        },
+        {
+          "expression": "receipt",
+          "meaning_ru": "чек",
+          "pos": "noun",
+          "example": "Keep the receipt.",
+          "cloze": "Can I have a ___?"
+        },
+        {
+          "expression": "price",
+          "meaning_ru": "цена",
+          "pos": "noun",
+          "example": "The price is ten euros.",
+          "cloze": "What's the ___?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.01.o03",
+      "level": "A1",
+      "title": "Понимать цены, время и погоду",
+      "transfer_prompt": "Узнай цену, время встречи и опиши погоду.",
+      "transfer_reference": "How much is it? Let's meet at half past six. It's windy today.",
+      "senses": [
+        {
+          "expression": "how much",
+          "meaning_ru": "сколько стоит/сколько (неисчисляемое)",
+          "pos": "phrase",
+          "example": "How much is this bag?",
+          "cloze": "___ is the ticket?"
+        },
+        {
+          "expression": "half past",
+          "meaning_ru": "половина следующего часа (30 минут после)",
+          "pos": "phrase",
+          "example": "It's half past six.",
+          "cloze": "6:30 = ___ six."
+        },
+        {
+          "expression": "quarter to",
+          "meaning_ru": "без четверти",
+          "pos": "phrase",
+          "example": "It's a quarter to eight.",
+          "cloze": "7:45 = a ___ eight."
+        },
+        {
+          "expression": "windy",
+          "meaning_ru": "ветреный",
+          "pos": "adjective",
+          "example": "It's windy today.",
+          "cloze": "It's cold and ___ outside."
+        },
+        {
+          "expression": "sunny",
+          "meaning_ru": "солнечный",
+          "pos": "adjective",
+          "example": "It's sunny this morning.",
+          "cloze": "Let's go out; it's ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.02.o01",
+      "level": "A1",
+      "title": "Назвать распространённые профессии, занятия и предметы учёбы",
+      "transfer_prompt": "Расскажи о работе и учёбе, упомяни предмет и профессию.",
+      "transfer_reference": "I'm a nurse. I study maths. My class starts at nine.",
+      "senses": [
+        {
+          "expression": "nurse",
+          "meaning_ru": "медсестра/медбрат",
+          "pos": "noun",
+          "example": "My sister is a nurse.",
+          "cloze": "He works as a ___ in a hospital."
+        },
+        {
+          "expression": "engineer",
+          "meaning_ru": "инженер",
+          "pos": "noun",
+          "example": "She's an engineer.",
+          "cloze": "My dad is an ___."
+        },
+        {
+          "expression": "subject",
+          "meaning_ru": "учебный предмет",
+          "pos": "noun",
+          "example": "English is my favourite subject.",
+          "cloze": "Which ___ do you like?"
+        },
+        {
+          "expression": "class",
+          "meaning_ru": "занятие",
+          "pos": "noun",
+          "example": "My class starts at nine.",
+          "cloze": "I have an English ___ today."
+        },
+        {
+          "expression": "homework",
+          "meaning_ru": "домашнее задание",
+          "pos": "noun",
+          "example": "I do my homework at home.",
+          "cloze": "We have a lot of ___."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.02.o02",
+      "level": "A1",
+      "title": "Использовать лексику транспорта и досуга",
+      "transfer_prompt": "Договорись о поездке на автобусе и предложи занятие на выходных.",
+      "transfer_reference": "Let's take the bus and go for a walk.",
+      "senses": [
+        {
+          "expression": "bus stop",
+          "meaning_ru": "автобусная остановка",
+          "pos": "noun",
+          "example": "Meet me at the bus stop.",
+          "cloze": "Where's the nearest ___?"
+        },
+        {
+          "expression": "ticket",
+          "meaning_ru": "билет",
+          "pos": "noun",
+          "example": "I need a train ticket.",
+          "cloze": "Can I buy a ___ here?"
+        },
+        {
+          "expression": "take the bus",
+          "meaning_ru": "ехать на автобусе",
+          "pos": "phrase",
+          "example": "I take the bus to work.",
+          "cloze": "Let's ___ to the station."
+        },
+        {
+          "expression": "go for a walk",
+          "meaning_ru": "пойти гулять",
+          "pos": "phrase",
+          "example": "We go for a walk after dinner.",
+          "cloze": "It's sunny. Let's ___."
+        },
+        {
+          "expression": "swim",
+          "meaning_ru": "плавать",
+          "pos": "verb",
+          "example": "I swim on Sundays.",
+          "cloze": "Do you like to ___?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.02.o03",
+      "level": "A1",
+      "title": "Описать обычные бытовые действия и простое самочувствие",
+      "transfer_prompt": "Опиши утреннюю привычку и своё самочувствие.",
+      "transfer_reference": "I get up at seven, have breakfast and feel tired.",
+      "senses": [
+        {
+          "expression": "get up",
+          "meaning_ru": "вставать (с постели)",
+          "pos": "phrasal_verb",
+          "example": "I get up at seven.",
+          "cloze": "What time do you ___?"
+        },
+        {
+          "expression": "have breakfast",
+          "meaning_ru": "завтракать",
+          "pos": "collocation",
+          "example": "We have breakfast at home.",
+          "cloze": "I ___ before work."
+        },
+        {
+          "expression": "feel tired",
+          "meaning_ru": "чувствовать усталость",
+          "pos": "collocation",
+          "example": "I feel tired today.",
+          "cloze": "After work I ___."
+        },
+        {
+          "expression": "headache",
+          "meaning_ru": "головная боль",
+          "pos": "noun",
+          "example": "I have a headache.",
+          "cloze": "My head hurts. I have a ___."
+        },
+        {
+          "expression": "go to bed",
+          "meaning_ru": "ложиться спать",
+          "pos": "phrase",
+          "example": "I go to bed at ten.",
+          "cloze": "I'm tired. I'll ___ early."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.03.o01",
+      "level": "A1",
+      "title": "Употребить частотные устойчивые сочетания в новом контексте",
+      "transfer_prompt": "Расскажи о завтраке, небольшой ошибке и перерыве, используя естественные сочетания.",
+      "transfer_reference": "I have breakfast, make a mistake and take a break.",
+      "senses": [
+        {
+          "expression": "make a mistake",
+          "meaning_ru": "совершить ошибку",
+          "pos": "collocation",
+          "example": "I sometimes make a mistake.",
+          "cloze": "Don't worry if you ___."
+        },
+        {
+          "expression": "take a break",
+          "meaning_ru": "сделать перерыв",
+          "pos": "collocation",
+          "example": "Let's take a break.",
+          "cloze": "We've worked for an hour. Let's ___."
+        },
+        {
+          "expression": "do homework",
+          "meaning_ru": "делать домашнее задание",
+          "pos": "collocation",
+          "example": "I do homework after school.",
+          "cloze": "I need to ___ tonight."
+        },
+        {
+          "expression": "have a look",
+          "meaning_ru": "взглянуть",
+          "pos": "collocation",
+          "example": "Have a look at this photo.",
+          "cloze": "Can you ___ at this page?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.03.o02",
+      "level": "A1",
+      "title": "Распознать и воспроизвести распространённые неправильные глаголы",
+      "transfer_prompt": "Напиши короткий рассказ о вчерашнем дне с went, saw и had.",
+      "transfer_reference": "I went to town, saw a friend and had lunch.",
+      "senses": [
+        {
+          "expression": "go",
+          "meaning_ru": "идти/ехать (past went)",
+          "pos": "verb",
+          "example": "We went home yesterday.",
+          "cloze": "Yesterday I ___ to town. (past)"
+        },
+        {
+          "expression": "see",
+          "meaning_ru": "видеть (past saw)",
+          "pos": "verb",
+          "example": "I saw Mia last week.",
+          "cloze": "I ___ a film yesterday. (past)"
+        },
+        {
+          "expression": "have",
+          "meaning_ru": "иметь/принимать (past had)",
+          "pos": "verb",
+          "example": "We had lunch at noon.",
+          "cloze": "I ___ breakfast at seven. (past)"
+        },
+        {
+          "expression": "buy",
+          "meaning_ru": "покупать (past bought)",
+          "pos": "verb",
+          "example": "She bought a book.",
+          "cloze": "I ___ a ticket yesterday. (past)"
+        },
+        {
+          "expression": "come",
+          "meaning_ru": "приходить (past came)",
+          "pos": "verb",
+          "example": "He came home late.",
+          "cloze": "They ___ here yesterday. (past)"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.lexis.03.o03",
+      "level": "A1",
+      "title": "Использовать повседневные реакции и сокращения",
+      "transfer_prompt": "Ответь на приглашение, благодарность и небольшое извинение естественными репликами.",
+      "transfer_reference": "Sounds good! No problem. That's okay.",
+      "senses": [
+        {
+          "expression": "sounds good",
+          "meaning_ru": "звучит хорошо/договорились",
+          "pos": "formula",
+          "example": "Let's meet at six. — Sounds good.",
+          "cloze": "Dinner at seven? — ___!"
+        },
+        {
+          "expression": "no problem",
+          "meaning_ru": "без проблем",
+          "pos": "formula",
+          "example": "Can you help? — No problem.",
+          "cloze": "Thanks for waiting. — ___."
+        },
+        {
+          "expression": "that's okay",
+          "meaning_ru": "ничего страшного",
+          "pos": "formula",
+          "example": "Sorry I'm late. — That's okay.",
+          "cloze": "Sorry about the mistake. — ___."
+        },
+        {
+          "expression": "don't",
+          "meaning_ru": "do not (отрицание)",
+          "pos": "contraction",
+          "example": "I don't like it.",
+          "cloze": "I ___ know the answer."
+        }
+      ]
+    }
+  ]
+}
