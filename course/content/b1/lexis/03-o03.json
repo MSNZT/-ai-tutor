@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.005",
+      "expression": "confirm",
+      "meaning_ru": "подтверждать",
+      "pos": "verb",
+      "example": "Please confirm your attendance.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.006",
+      "expression": "let someone know",
+      "meaning_ru": "сообщить кому-либо (нейтрально)",
+      "pos": "collocation",
+      "example": "Please let someone know if you are late.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.007",
+      "expression": "unfortunately",
+      "meaning_ru": "к сожалению",
+      "pos": "adverb",
+      "example": "Unfortunately, I can't attend.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.008",
+      "expression": "available",
+      "meaning_ru": "доступный, свободный",
+      "pos": "adjective",
+      "example": "I'm available on Tuesday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (ответить (нейтрально/формально)). Please ___ by Friday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.005.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please confirm your attendance.» объясни по-русски значение выражения «confirm».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.005.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подтверждать). Could you ___ the time?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.006.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please let someone know if you are late.» объясни по-русски значение выражения «let someone know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.006.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сообщить кому-либо (нейтрально)). It's important to ___ about the change.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.007.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Unfortunately, I can't attend.» объясни по-русски значение выражения «unfortunately».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.007.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (к сожалению). ___, the meeting is cancelled.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.008.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm available on Tuesday.» объясни по-русски значение выражения «available».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.008.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доступный, свободный). Are you ___ tomorrow?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o01.005",
+      "expression": "reach an agreement",
+      "meaning_ru": "достичь соглашения",
+      "pos": "collocation",
+      "example": "We finally reached an agreement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o01.006",
+      "expression": "make an effort",
+      "meaning_ru": "приложить усилия",
+      "pos": "collocation",
+      "example": "You need to make an effort.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o01.007",
+      "expression": "take advantage of",
+      "meaning_ru": "воспользоваться возможностью",
+      "pos": "collocation",
+      "example": "Take advantage of the free course.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o01.008",
+      "expression": "beneficial",
+      "meaning_ru": "полезный, благоприятный",
+      "pos": "adjective",
+      "example": "Regular practice is beneficial.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (ответственный за). Who's ___ the budget?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.005.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We finally reached an agreement.» объясни по-русски значение выражения «reach an agreement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.005.production",
+      "sense_id": "sense.en.b1.lexis.02.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (достичь соглашения). We hope to ___ today.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.006.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You need to make an effort.» объясни по-русски значение выражения «make an effort».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.006.production",
+      "sense_id": "sense.en.b1.lexis.02.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (приложить усилия). I'll ___ to arrive earlier.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.007.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take advantage of the free course.» объясни по-русски значение выражения «take advantage of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.007.production",
+      "sense_id": "sense.en.b1.lexis.02.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (воспользоваться возможностью). We should ___ this opportunity.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.008.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Regular practice is beneficial.» объясни по-русски значение выражения «beneficial».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o01.008.production",
+      "sense_id": "sense.en.b1.lexis.02.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (полезный, благоприятный). The change could be ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

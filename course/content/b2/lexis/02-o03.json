@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.005",
+      "expression": "get to the bottom of",
+      "meaning_ru": "разобраться в причинах",
+      "pos": "idiom",
+      "example": "We need to get to the bottom of this.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.006",
+      "expression": "point out",
+      "meaning_ru": "указать на, обратить внимание",
+      "pos": "phrasal_verb",
+      "example": "She pointed out a flaw.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.007",
+      "expression": "set aside",
+      "meaning_ru": "отложить, выделить (время)",
+      "pos": "phrasal_verb",
+      "example": "Set aside time for review.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.008",
+      "expression": "a win-win situation",
+      "meaning_ru": "взаимовыгодная ситуация",
+      "pos": "idiom",
+      "example": "It's a win-win situation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (одинаково понимать ситуацию). We need to be ___ before we proceed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.005.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to get to the bottom of this.» объясни по-русски значение выражения «get to the bottom of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.005.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разобраться в причинах). Let's ___ the problem.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.006.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She pointed out a flaw.» объясни по-русски значение выражения «point out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.006.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (указать на, обратить внимание). I should ___ one limitation.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.007.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Set aside time for review.» объясни по-русски значение выражения «set aside».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.007.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отложить, выделить (время)). We can ___ an hour tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.008.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's a win-win situation.» объясни по-русски значение выражения «a win-win situation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.008.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взаимовыгодная ситуация). The agreement could create ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.005",
+      "expression": "robustness",
+      "meaning_ru": "устойчивость результата к изменению условий",
+      "pos": "noun",
+      "example": "We tested the robustness of the estimate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.006",
+      "expression": "confounding factor",
+      "meaning_ru": "смешивающий фактор",
+      "pos": "noun",
+      "example": "Age may be a confounding factor.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.007",
+      "expression": "longitudinal",
+      "meaning_ru": "долговременный, с наблюдением в разные моменты",
+      "pos": "adjective",
+      "example": "A longitudinal study tracks change.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.008",
+      "expression": "implementation",
+      "meaning_ru": "реализация, внедрение",
+      "pos": "noun",
+      "example": "Implementation took six months.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o02.009",
+      "expression": "generalisation",
+      "meaning_ru": "обобщение, перенос вывода",
+      "pos": "noun",
+      "example": "The sample limits generalisation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (заинтересованная сторона). Each ___ should be informed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.005.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We tested the robustness of the estimate.» объясни по-русски значение выражения «robustness».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.005.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (устойчивость результата к изменению условий). Further checks assess ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.006.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Age may be a confounding factor.» объясни по-русски значение выражения «confounding factor».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.006.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (смешивающий фактор). The analysis ignored a possible ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.007.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A longitudinal study tracks change.» объясни по-русски значение выражения «longitudinal».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.007.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (долговременный, с наблюдением в разные моменты). We need a ___ study.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.008.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Implementation took six months.» объясни по-русски значение выражения «implementation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.008.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (реализация, внедрение). The plan needs an ___ strategy.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.009.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The sample limits generalisation.» объясни по-русски значение выражения «generalisation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o02.009.production",
+      "sense_id": "sense.en.c1.lexis.01.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обобщение, перенос вывода). The finding does not justify broad ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

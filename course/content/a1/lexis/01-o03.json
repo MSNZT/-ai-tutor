@@ -72,6 +72,78 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.006",
+      "expression": "cloudy",
+      "meaning_ru": "облачно",
+      "pos": "adjective",
+      "example": "It's cloudy today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.007",
+      "expression": "rain",
+      "meaning_ru": "дождь",
+      "pos": "noun",
+      "example": "The rain stopped.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.008",
+      "expression": "quarter past",
+      "meaning_ru": "пятнадцать минут после названного часа",
+      "pos": "phrase",
+      "example": "It's quarter past nine.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.009",
+      "expression": "noon",
+      "meaning_ru": "полдень",
+      "pos": "noun",
+      "example": "Let's meet at noon.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.010",
+      "expression": "pound",
+      "meaning_ru": "фунт стерлингов (единица валюты)",
+      "pos": "noun",
+      "example": "The apple costs one pound.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.011",
+      "expression": "degrees",
+      "meaning_ru": "градусы (температура)",
+      "pos": "noun",
+      "example": "It's twenty degrees outside.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +234,114 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (солнечный). Let's go out; it's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's cloudy today.» объясни по-русски значение выражения «cloudy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.006.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (облачно). Tomorrow will be ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The rain stopped.» объясни по-русски значение выражения «rain».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.007.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дождь). We stayed home because of the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's quarter past nine.» объясни по-русски значение выражения «quarter past».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.008.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пятнадцать минут после названного часа). 9:15 is ___ nine.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's meet at noon.» объясни по-русски значение выражения «noon».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.009.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (полдень). The shop opens at ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.010.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The apple costs one pound.» объясни по-русски значение выражения «pound».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.010.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (фунт стерлингов (единица валюты)). It costs one ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.011.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's twenty degrees outside.» объясни по-русски значение выражения «degrees».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.011.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (градусы (температура)). It's ten ___ today.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

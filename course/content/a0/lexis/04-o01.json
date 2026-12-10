@@ -48,6 +48,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.004",
+      "expression": "we're",
+      "meaning_ru": "мы есть или находимся, сокращение we are",
+      "pos": "contraction",
+      "example": "We're at home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.005",
+      "expression": "he's",
+      "meaning_ru": "он есть или находится, сокращение he is",
+      "pos": "contraction",
+      "example": "He's a doctor.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.006",
+      "expression": "she's",
+      "meaning_ru": "она есть или находится, сокращение she is",
+      "pos": "contraction",
+      "example": "She's my sister.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.007",
+      "expression": "they're",
+      "meaning_ru": "они есть или находятся, сокращение they are",
+      "pos": "contraction",
+      "example": "They're here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -102,6 +150,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (it is (в данном значении)). ___ a book.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.004.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.004",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We're at home.» объясни по-русски значение выражения «we're».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.004.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.004",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мы есть или находимся, сокращение we are). ___ ready.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.005.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He's a doctor.» объясни по-русски значение выражения «he's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.005.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (он есть или находится, сокращение he is). ___ at school.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.006.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's my sister.» объясни по-русски значение выражения «she's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.006.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (она есть или находится, сокращение she is). ___ a teacher.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.007.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They're here.» объясни по-русски значение выражения «they're».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.007.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (они есть или находятся, сокращение they are). ___ students.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

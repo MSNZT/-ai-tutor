@@ -72,6 +72,78 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.006",
+      "expression": "husband",
+      "meaning_ru": "муж",
+      "pos": "noun",
+      "example": "Her husband works at home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.007",
+      "expression": "wife",
+      "meaning_ru": "жена",
+      "pos": "noun",
+      "example": "His wife is a nurse.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.008",
+      "expression": "bedroom",
+      "meaning_ru": "спальня",
+      "pos": "noun",
+      "example": "The bedroom is upstairs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.009",
+      "expression": "bathroom",
+      "meaning_ru": "ванная комната",
+      "pos": "noun",
+      "example": "The bathroom is next to the kitchen.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.010",
+      "expression": "quiet",
+      "meaning_ru": "тихий",
+      "pos": "adjective",
+      "example": "Our street is quiet.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.011",
+      "expression": "curly hair",
+      "meaning_ru": "кудрявые волосы",
+      "pos": "noun",
+      "example": "She has curly hair.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +234,114 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (кухня). The fridge is in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.006.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Her husband works at home.» объясни по-русски значение выражения «husband».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.006.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (муж). My ___ is a teacher.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.007.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «His wife is a nurse.» объясни по-русски значение выражения «wife».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.007.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (жена). This is my ___, Jo.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.008.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The bedroom is upstairs.» объясни по-русски значение выражения «bedroom».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.008.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (спальня). There is a bed in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.009.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The bathroom is next to the kitchen.» объясни по-русски значение выражения «bathroom».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.009.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ванная комната). Where is the ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.010.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our street is quiet.» объясни по-русски значение выражения «quiet».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.010.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (тихий). I need a ___ room.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.011.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She has curly hair.» объясни по-русски значение выражения «curly hair».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.011.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (кудрявые волосы). He has short ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

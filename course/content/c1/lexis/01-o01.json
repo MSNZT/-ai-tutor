@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.005",
+      "expression": "structural barrier",
+      "meaning_ru": "структурное препятствие",
+      "pos": "noun",
+      "example": "Cost can be a structural barrier.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.006",
+      "expression": "social cohesion",
+      "meaning_ru": "социальная сплочённость",
+      "pos": "noun",
+      "example": "Public spaces can promote social cohesion.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.007",
+      "expression": "disproportionate",
+      "meaning_ru": "несоразмерный",
+      "pos": "adjective",
+      "example": "The burden was disproportionate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.008",
+      "expression": "entitlement",
+      "meaning_ru": "законное или установленное право",
+      "pos": "noun",
+      "example": "The benefit is an entitlement, not a favour.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o01.009",
+      "expression": "institutional inertia",
+      "meaning_ru": "институциональная инерция",
+      "pos": "noun",
+      "example": "Institutional inertia slows reform.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (подотчётность/ответственность перед другими). The reform should strengthen ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.005.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Cost can be a structural barrier.» объясни по-русски значение выражения «structural barrier».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.005.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (структурное препятствие). The policy fails to address a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.006.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Public spaces can promote social cohesion.» объясни по-русски значение выражения «social cohesion».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.006.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (социальная сплочённость). The programme aims to strengthen ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.007.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The burden was disproportionate.» объясни по-русски значение выражения «disproportionate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.007.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несоразмерный). The policy has a ___ impact.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.008.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The benefit is an entitlement, not a favour.» объясни по-русски значение выражения «entitlement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.008.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (законное или установленное право). Access is a legal ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.009.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Institutional inertia slows reform.» объясни по-русски значение выражения «institutional inertia».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o01.009.production",
+      "sense_id": "sense.en.c1.lexis.01.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (институциональная инерция). The proposal faces ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

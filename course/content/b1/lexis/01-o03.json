@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.005",
+      "expression": "renewable energy",
+      "meaning_ru": "возобновляемая энергия",
+      "pos": "noun",
+      "example": "The town invests in renewable energy.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.006",
+      "expression": "recycle",
+      "meaning_ru": "перерабатывать отходы",
+      "pos": "verb",
+      "example": "We recycle paper and glass.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.007",
+      "expression": "online privacy",
+      "meaning_ru": "приватность в интернете",
+      "pos": "noun",
+      "example": "Online privacy matters to users.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.008",
+      "expression": "exhibition",
+      "meaning_ru": "выставка",
+      "pos": "noun",
+      "example": "We went to an art exhibition.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o03.009",
+      "expression": "raise funds",
+      "meaning_ru": "собирать средства",
+      "pos": "collocation",
+      "example": "They raise funds for local projects.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (культурное наследие). Museums help preserve ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The town invests in renewable energy.» объясни по-русски значение выражения «renewable energy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.005.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (возобновляемая энергия). We need more ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We recycle paper and glass.» объясни по-русски значение выражения «recycle».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.006.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перерабатывать отходы). Please ___ these bottles.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Online privacy matters to users.» объясни по-русски значение выражения «online privacy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.007.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (приватность в интернете). The article discusses ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We went to an art exhibition.» объясни по-русски значение выражения «exhibition».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.008.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выставка). The museum has a new ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They raise funds for local projects.» объясни по-русски значение выражения «raise funds».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o03.009.production",
+      "sense_id": "sense.en.b1.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (собирать средства). We want to ___ for the club.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

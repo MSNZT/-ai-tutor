@@ -72,6 +72,78 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.006",
+      "expression": "eat",
+      "meaning_ru": "есть; прошедшая форма ate",
+      "pos": "verb",
+      "example": "We ate pizza last night.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.007",
+      "expression": "drink",
+      "meaning_ru": "пить; прошедшая форма drank",
+      "pos": "verb",
+      "example": "She drank some tea.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.008",
+      "expression": "take",
+      "meaning_ru": "брать; прошедшая форма took",
+      "pos": "verb",
+      "example": "I took the bus yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.009",
+      "expression": "get",
+      "meaning_ru": "получать; прошедшая форма got",
+      "pos": "verb",
+      "example": "They got a letter yesterday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.010",
+      "expression": "make",
+      "meaning_ru": "делать, создавать; прошедшая форма made",
+      "pos": "verb",
+      "example": "He made a cake.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.011",
+      "expression": "give",
+      "meaning_ru": "давать; прошедшая форма gave",
+      "pos": "verb",
+      "example": "She gave me a book.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +234,114 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (приходить). They ___ here yesterday. (past)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.006.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We ate pizza last night.» объясни по-русски значение выражения «eat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.006.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (есть). Yesterday I ___ an apple.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.007.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She drank some tea.» объясни по-русски значение выражения «drink».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.007.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пить). He ___ water after the run.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.008.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I took the bus yesterday.» объясни по-русски значение выражения «take».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.008.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (брать). Last week we ___ a taxi.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They got a letter yesterday.» объясни по-русски значение выражения «get».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.009.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (получать). I ___ your message last night.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.010.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He made a cake.» объясни по-русски значение выражения «make».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.010.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (делать, создавать). Yesterday she ___ a sandwich.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She gave me a book.» объясни по-русски значение выражения «give».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.011.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (давать). Yesterday he ___ me a pen.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

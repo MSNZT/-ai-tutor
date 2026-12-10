@@ -69,3 +69,6 @@ Draft.9 recording queue now has 108 jobs including 18 exam-only clips. Assessmen
 Offline TTS decision: no mandatory human recordings. `audio_render.py` creates versioned, cached candidate WAVs via a neutral callback. From repo root `uv run python scripts/render_course_audio.py --output data/course_audio --list` or `--clip <id>`; actual Mac adapter requires cached VoxCPM2 and local reference WAVs. `--all` is explicit. Candidates require listening review and cannot overwrite reviewed index entries. See AUDIO_STANDARD.md.
 
 `assessment_store.AssessmentStore` adds local SQLite persistence for draft diagnostics, profile isolation, resume/abandon/history, exposure history, actual content-addressed artifact bytes and explicit storage consent. Database stays outside course package. No app or LLM import, no automatic level promotion.
+
+## Draft.10 lexical expansion
+265 additional sense records, 600 total (including 101 numbers), 1225 lexical practice prompts. 590 distinct case-insensitive expressions including numbers; not a certified vocabulary count. Per-sense receptive-first and explicit inflected scoring reference. No new assessment items. Course version bumped; existing draft exam sessions and audio indexes remain pinned to their original version and must not silently migrate. No actual learner migration performed.

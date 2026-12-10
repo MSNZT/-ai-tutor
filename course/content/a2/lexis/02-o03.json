@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.005",
+      "expression": "turn off",
+      "meaning_ru": "выключать",
+      "pos": "phrasal_verb",
+      "example": "Turn off the lights.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.006",
+      "expression": "get back",
+      "meaning_ru": "вернуться",
+      "pos": "phrasal_verb",
+      "example": "What time did you get back?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.007",
+      "expression": "take off",
+      "meaning_ru": "снимать одежду или обувь",
+      "pos": "phrasal_verb",
+      "example": "Take off your shoes.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.008",
+      "expression": "fill in",
+      "meaning_ru": "заполнять (форму, BrE)",
+      "pos": "phrasal_verb",
+      "example": "Fill in this form.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o03.009",
+      "expression": "run out of",
+      "meaning_ru": "исчерпать запас",
+      "pos": "phrasal_verb",
+      "example": "We've run out of milk.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (выяснить). Can you ___ when it opens?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.005.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Turn off the lights.» объясни по-русски значение выражения «turn off».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.005.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выключать). Please ___ the TV.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.006.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What time did you get back?» объясни по-русски значение выражения «get back».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.006.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вернуться). When will you ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.007.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take off your shoes.» объясни по-русски значение выражения «take off».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.007.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (снимать одежду или обувь). Please ___ your coat.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.008.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Fill in this form.» объясни по-русски значение выражения «fill in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.008.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заполнять (форму, BrE)). Please ___ the application.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.009.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We've run out of milk.» объясни по-русски значение выражения «run out of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o03.009.production",
+      "sense_id": "sense.en.a2.lexis.02.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (исчерпать запас). We often ___ bread.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

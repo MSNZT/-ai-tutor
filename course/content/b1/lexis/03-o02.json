@@ -60,6 +60,54 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.005",
+      "expression": "sorta",
+      "meaning_ru": "вроде, отчасти (разговорное sort of)",
+      "pos": "contraction",
+      "example": "I'm sorta busy right now.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.006",
+      "expression": "outta",
+      "meaning_ru": "разговорное out of",
+      "pos": "contraction",
+      "example": "We're outta time.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.007",
+      "expression": "coulda",
+      "meaning_ru": "разговорное could have",
+      "pos": "contraction",
+      "example": "I coulda helped.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.008",
+      "expression": "shoulda",
+      "meaning_ru": "разговорное should have",
+      "pos": "contraction",
+      "example": "You shoulda called.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -96,6 +144,42 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «I dunno what happened.» объясни по-русски значение выражения «dunno».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.005.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm sorta busy right now.» объясни по-русски значение выражения «sorta».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.006.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We're outta time.» объясни по-русски значение выражения «outta».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.007.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I coulda helped.» объясни по-русски значение выражения «coulda».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.008.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You shoulda called.» объясни по-русски значение выражения «shoulda».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

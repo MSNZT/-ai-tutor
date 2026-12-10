@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.005",
+      "expression": "cook",
+      "meaning_ru": "повар",
+      "pos": "noun",
+      "example": "My dad is a cook.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.006",
+      "expression": "shop assistant",
+      "meaning_ru": "продавец-консультант",
+      "pos": "noun",
+      "example": "She's a shop assistant.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.007",
+      "expression": "waiter",
+      "meaning_ru": "официант",
+      "pos": "noun",
+      "example": "The waiter brings our food.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o03.008",
+      "expression": "police officer",
+      "meaning_ru": "полицейский",
+      "pos": "noun",
+      "example": "My sister is a police officer.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (водитель). She drives a bus. She's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.005.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My dad is a cook.» объясни по-русски значение выражения «cook».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.005.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (повар). He works in a kitchen. He's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.006.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's a shop assistant.» объясни по-русски значение выражения «shop assistant».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.006.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (продавец-консультант). I work in a shop. I'm a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.007.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The waiter brings our food.» объясни по-русски значение выражения «waiter».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.007.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (официант). He serves food. He's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.008.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My sister is a police officer.» объясни по-русски значение выражения «police officer».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o03.008.production",
+      "sense_id": "sense.en.a0.lexis.02.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (полицейский). He's a ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

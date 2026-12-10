@@ -60,6 +60,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.005",
+      "expression": "again",
+      "meaning_ru": "ещё раз",
+      "pos": "adverb",
+      "example": "Can you say it again?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.006",
+      "expression": "louder",
+      "meaning_ru": "громче",
+      "pos": "adverb",
+      "example": "Can you speak louder?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.007",
+      "expression": "one more time",
+      "meaning_ru": "ещё один раз",
+      "pos": "phrase",
+      "example": "One more time, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +168,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (медленно). Please read it ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you say it again?» объясни по-русски значение выражения «again».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.005.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ещё раз). Please read it ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you speak louder?» объясни по-русски значение выражения «louder».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.006.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (громче). Please speak ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «One more time, please.» объясни по-русски значение выражения «one more time».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.007.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ещё один раз). Say it ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

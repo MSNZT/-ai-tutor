@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.005",
+      "expression": "good point",
+      "meaning_ru": "верное замечание (разговорно)",
+      "pos": "formula",
+      "example": "Good point. We should check the price.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.006",
+      "expression": "I'm not sure",
+      "meaning_ru": "я не уверен",
+      "pos": "formula",
+      "example": "I'm not sure about the date.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.007",
+      "expression": "that makes sense",
+      "meaning_ru": "это понятно, логично",
+      "pos": "formula",
+      "example": "That makes sense now.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o01.008",
+      "expression": "never heard of it",
+      "meaning_ru": "никогда об этом не слышал (разговорно)",
+      "pos": "formula",
+      "example": "What's that app? Never heard of it.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (моя ошибка (неформально)). I sent the wrong link. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Good point. We should check the price.» объясни по-русски значение выражения «good point».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.005.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (верное замечание (разговорно)). That's a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.006.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm not sure about the date.» объясни по-русски значение выражения «I'm not sure».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.006.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я не уверен). ___ whether that's possible.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.007.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That makes sense now.» объясни по-русски значение выражения «that makes sense».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.007.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (это понятно, логично). Oh, ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.008.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What's that app? Never heard of it.» объясни по-русски значение выражения «never heard of it».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o01.008.production",
+      "sense_id": "sense.en.b1.lexis.03.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (никогда об этом не слышал (разговорно)). I don't know that band. ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -60,6 +60,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.005",
+      "expression": "of course",
+      "meaning_ru": "конечно",
+      "pos": "formula",
+      "example": "Can I sit here? — Of course.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.006",
+      "expression": "all right",
+      "meaning_ru": "хорошо, ладно",
+      "pos": "formula",
+      "example": "Meet me here. — All right.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.007",
+      "expression": "maybe",
+      "meaning_ru": "может быть",
+      "pos": "adverb",
+      "example": "Are you ready? — Maybe.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +168,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (конечно (согласие)). Can I sit here? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.005.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can I sit here? — Of course.» объясни по-русски значение выражения «of course».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.005.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (конечно). Can I ask? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.006.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Meet me here. — All right.» объясни по-русски значение выражения «all right».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.006.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (хорошо, ладно). Open the book. — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.007.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Are you ready? — Maybe.» объясни по-русски значение выражения «maybe».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.007.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (может быть). Will you come? — ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

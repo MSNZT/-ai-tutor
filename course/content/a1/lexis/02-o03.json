@@ -72,6 +72,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.006",
+      "expression": "brush my teeth",
+      "meaning_ru": "чистить зубы (о себе)",
+      "pos": "collocation",
+      "example": "I brush my teeth after breakfast.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.007",
+      "expression": "get dressed",
+      "meaning_ru": "одеваться",
+      "pos": "collocation",
+      "example": "I get dressed at seven.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.008",
+      "expression": "feel sick",
+      "meaning_ru": "чувствовать себя плохо, тошноту",
+      "pos": "collocation",
+      "example": "I feel sick after lunch.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.009",
+      "expression": "have a cold",
+      "meaning_ru": "быть простуженным",
+      "pos": "collocation",
+      "example": "I have a cold this week.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.010",
+      "expression": "cook dinner",
+      "meaning_ru": "готовить ужин",
+      "pos": "collocation",
+      "example": "We cook dinner together.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +222,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (ложиться спать). I'm tired. I'll ___ early.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.006.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I brush my teeth after breakfast.» объясни по-русски значение выражения «brush my teeth».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.006.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чистить зубы (о себе)). Before bed, I ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.007.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I get dressed at seven.» объясни по-русски значение выражения «get dressed».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.007.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (одеваться). I need to ___ before work.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.008.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I feel sick after lunch.» объясни по-русски значение выражения «feel sick».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.008.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чувствовать себя плохо, тошноту). I can't eat because I ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.009.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have a cold this week.» объясни по-русски значение выражения «have a cold».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.009.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (быть простуженным). I ___ and need some rest.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.010.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We cook dinner together.» объясни по-русски значение выражения «cook dinner».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.010.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (готовить ужин). I ___ every evening.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

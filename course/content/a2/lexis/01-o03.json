@@ -72,6 +72,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.006",
+      "expression": "borrow",
+      "meaning_ru": "брать взаймы",
+      "pos": "verb",
+      "example": "Can I borrow your pen?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.007",
+      "expression": "lend",
+      "meaning_ru": "давать взаймы",
+      "pos": "verb",
+      "example": "I'll lend you my bike.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.008",
+      "expression": "worried",
+      "meaning_ru": "взволнованный, обеспокоенный",
+      "pos": "adjective",
+      "example": "I'm worried about the exam.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.009",
+      "expression": "relieved",
+      "meaning_ru": "испытывающий облегчение",
+      "pos": "adjective",
+      "example": "I felt relieved when I found my keys.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.010",
+      "expression": "hobby",
+      "meaning_ru": "увлечение",
+      "pos": "noun",
+      "example": "Photography is my hobby.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +222,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (свободное время). What do you do in your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can I borrow your pen?» объясни по-русски значение выражения «borrow».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.006.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (брать взаймы). May I ___ your book?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll lend you my bike.» объясни по-русски значение выражения «lend».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.007.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (давать взаймы). Can you ___ me some money?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm worried about the exam.» объясни по-русски значение выражения «worried».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.008.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взволнованный, обеспокоенный). She's ___ about her results.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I felt relieved when I found my keys.» объясни по-русски значение выражения «relieved».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.009.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (испытывающий облегчение). I'm ___ that you're safe.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.010.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Photography is my hobby.» объясни по-русски значение выражения «hobby».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.010.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (увлечение). What's your favourite ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

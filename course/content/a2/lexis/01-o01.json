@@ -72,6 +72,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.006",
+      "expression": "single room",
+      "meaning_ru": "одноместный номер",
+      "pos": "noun",
+      "example": "I booked a single room.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.007",
+      "expression": "departure",
+      "meaning_ru": "отправление",
+      "pos": "noun",
+      "example": "The departure is at noon.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.008",
+      "expression": "boarding pass",
+      "meaning_ru": "посадочный талон",
+      "pos": "noun",
+      "example": "Show your boarding pass.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.009",
+      "expression": "reception desk",
+      "meaning_ru": "стойка регистрации",
+      "pos": "noun",
+      "example": "Ask at the reception desk.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.010",
+      "expression": "cancel a booking",
+      "meaning_ru": "отменить бронирование",
+      "pos": "collocation",
+      "example": "We need to cancel a booking.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +222,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (билет туда и обратно (BrE)). Can I buy a ___ to Leeds?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.006.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I booked a single room.» объясни по-русски значение выражения «single room».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.006.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (одноместный номер). I'd like a ___ for tonight.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.007.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The departure is at noon.» объясни по-русски значение выражения «departure».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.007.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отправление). Check the ___ time.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.008.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Show your boarding pass.» объясни по-русски значение выражения «boarding pass».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.008.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (посадочный талон). I can't find my ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.009.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Ask at the reception desk.» объясни по-русски значение выражения «reception desk».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.009.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стойка регистрации). Leave the key at the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.010.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to cancel a booking.» объясни по-русски значение выражения «cancel a booking».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.010.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отменить бронирование). Can I ___ online?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.005",
+      "expression": "make a plan",
+      "meaning_ru": "составить план",
+      "pos": "collocation",
+      "example": "Let's make a plan.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.006",
+      "expression": "take notes",
+      "meaning_ru": "делать записи",
+      "pos": "collocation",
+      "example": "I take notes during lessons.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.007",
+      "expression": "have a rest",
+      "meaning_ru": "отдохнуть",
+      "pos": "collocation",
+      "example": "You should have a rest.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.008",
+      "expression": "do the shopping",
+      "meaning_ru": "делать покупки",
+      "pos": "collocation",
+      "example": "We do the shopping on Saturday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (мыть посуду). Could you ___ after dinner?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's make a plan.» объясни по-русски значение выражения «make a plan».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.005.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (составить план). We should ___ first.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.006.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I take notes during lessons.» объясни по-русски значение выражения «take notes».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.006.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (делать записи). Please ___ while you listen.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.007.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You should have a rest.» объясни по-русски значение выражения «have a rest».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.007.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отдохнуть). Sit down and ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.008.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We do the shopping on Saturday.» объясни по-русски значение выражения «do the shopping».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.008.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (делать покупки). I need to ___ today.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

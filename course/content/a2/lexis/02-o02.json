@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.005",
+      "expression": "proof of purchase",
+      "meaning_ru": "подтверждение покупки",
+      "pos": "noun",
+      "example": "Please bring proof of purchase.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.006",
+      "expression": "in stock",
+      "meaning_ru": "в наличии",
+      "pos": "phrase",
+      "example": "The jacket is in stock.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.007",
+      "expression": "out of stock",
+      "meaning_ru": "нет в наличии",
+      "pos": "phrase",
+      "example": "The blue one is out of stock.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.008",
+      "expression": "reschedule",
+      "meaning_ru": "перенести на другое время",
+      "pos": "verb",
+      "example": "Can we reschedule the meeting?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (организовать/договориться). Can we ___ a different time?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.005.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please bring proof of purchase.» объясни по-русски значение выражения «proof of purchase».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.005.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подтверждение покупки). You need ___ to return this item.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.006.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The jacket is in stock.» объясни по-русски значение выражения «in stock».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.006.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в наличии). Is this model ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.007.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The blue one is out of stock.» объясни по-русски значение выражения «out of stock».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.007.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (нет в наличии). Sorry, it's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.008.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can we reschedule the meeting?» объясни по-русски значение выражения «reschedule».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.008.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перенести на другое время). I need to ___ my appointment.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

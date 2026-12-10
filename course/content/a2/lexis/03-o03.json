@@ -60,6 +60,42 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.005",
+      "expression": "gimme",
+      "meaning_ru": "дай мне (неформальное произношение give me)",
+      "pos": "contraction",
+      "example": "Gimme a minute.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.006",
+      "expression": "didja",
+      "meaning_ru": "разговорное слитное произношение did you",
+      "pos": "contraction",
+      "example": "Didja see that?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.007",
+      "expression": "got you",
+      "meaning_ru": "понял тебя, уловил смысл (разговорно)",
+      "pos": "formula",
+      "example": "Oh, got you. Thanks.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -96,6 +132,33 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «I want to learn English.» объясни по-русски значение выражения «want to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.005.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Gimme a minute.» объясни по-русски значение выражения «gimme».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.006.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Didja see that?» объясни по-русски значение выражения «didja».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.007.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Oh, got you. Thanks.» объясни по-русски значение выражения «got you».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

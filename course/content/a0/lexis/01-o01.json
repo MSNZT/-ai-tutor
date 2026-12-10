@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.005",
+      "expression": "good afternoon",
+      "meaning_ru": "добрый день",
+      "pos": "formula",
+      "example": "Good afternoon, Ms Lee.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.006",
+      "expression": "good evening",
+      "meaning_ru": "добрый вечер",
+      "pos": "formula",
+      "example": "Good evening, everyone.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.007",
+      "expression": "bye",
+      "meaning_ru": "пока",
+      "pos": "formula",
+      "example": "Bye, Tom!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.008",
+      "expression": "goodbye",
+      "meaning_ru": "до свидания",
+      "pos": "formula",
+      "example": "Goodbye, Mr Hill.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (увидимся позже). I'm leaving now. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.005.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Good afternoon, Ms Lee.» объясни по-русски значение выражения «good afternoon».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.005.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (добрый день). ___, Mr Brown.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.006.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Good evening, everyone.» объясни по-русски значение выражения «good evening».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.006.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (добрый вечер). ___, Anna.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.007.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Bye, Tom!» объясни по-русски значение выражения «bye».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.007.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пока). ___! See you tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.008.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Goodbye, Mr Hill.» объясни по-русски значение выражения «goodbye».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.008.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (до свидания). ___, Ms Smith.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

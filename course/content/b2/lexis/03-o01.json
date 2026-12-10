@@ -60,6 +60,78 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.005",
+      "expression": "queue",
+      "meaning_ru": "очередь (особенно BrE)",
+      "pos": "noun",
+      "example": "There was a long queue.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.006",
+      "expression": "line",
+      "meaning_ru": "очередь (особенно AmE)",
+      "pos": "noun",
+      "example": "Stand in line, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.007",
+      "expression": "petrol",
+      "meaning_ru": "бензин (BrE)",
+      "pos": "noun",
+      "example": "The car needs petrol.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.008",
+      "expression": "gas",
+      "meaning_ru": "бензин (AmE)",
+      "pos": "noun",
+      "example": "The car is low on gas.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.009",
+      "expression": "holiday",
+      "meaning_ru": "отпуск, каникулы (BrE)",
+      "pos": "noun",
+      "example": "We're going on holiday next week.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o01.010",
+      "expression": "vacation",
+      "meaning_ru": "отпуск (AmE)",
+      "pos": "noun",
+      "example": "She's on vacation.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +204,114 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (мобильный телефон (AmE)). Please turn off your ___. (AmE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was a long queue.» объясни по-русски значение выражения «queue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.005.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (очередь (особенно BrE)). We waited in a ___ outside.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.006.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Stand in line, please.» объясни по-русски значение выражения «line».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.006.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (очередь (особенно AmE)). There was a long ___ at the store.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.007.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The car needs petrol.» объясни по-русски значение выражения «petrol».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.007.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (бензин (BrE)). We stopped to buy ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.008.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The car is low on gas.» объясни по-русски значение выражения «gas».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.008.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (бензин (AmE)). We need to get ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.009.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We're going on holiday next week.» объясни по-русски значение выражения «holiday».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.009.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отпуск, каникулы (BrE)). We booked a summer ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.010.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's on vacation.» объясни по-русски значение выражения «vacation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o01.010.production",
+      "sense_id": "sense.en.b2.lexis.03.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отпуск (AmE)). We're planning a ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

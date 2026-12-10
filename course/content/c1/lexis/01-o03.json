@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.005",
+      "expression": "undermine",
+      "meaning_ru": "подрывать, ослаблять",
+      "pos": "verb",
+      "example": "The inconsistency could undermine the conclusion.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.006",
+      "expression": "qualify",
+      "meaning_ru": "уточнять или ограничивать утверждение",
+      "pos": "verb",
+      "example": "The author qualified the claim.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.007",
+      "expression": "plausible",
+      "meaning_ru": "правдоподобный",
+      "pos": "adjective",
+      "example": "There is a plausible alternative explanation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.008",
+      "expression": "contention",
+      "meaning_ru": "утверждение, спорное положение",
+      "pos": "noun",
+      "example": "Her main contention is that access matters.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.01.o03.009",
+      "expression": "rebuttal",
+      "meaning_ru": "опровержение, ответ на возражение",
+      "pos": "noun",
+      "example": "The essay includes a rebuttal.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (контраргумент). The essay addresses a potential ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The inconsistency could undermine the conclusion.» объясни по-русски значение выражения «undermine».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.005.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подрывать, ослаблять). This omission may ___ the argument.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The author qualified the claim.» объясни по-русски значение выражения «qualify».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.006.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (уточнять или ограничивать утверждение). We need to ___ that conclusion.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There is a plausible alternative explanation.» объясни по-русски значение выражения «plausible».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.007.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (правдоподобный). That is a ___ hypothesis.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Her main contention is that access matters.» объясни по-русски значение выражения «contention».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.008.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (утверждение, спорное положение). The evidence challenges this ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.c1.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The essay includes a rebuttal.» объясни по-русски значение выражения «rebuttal».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.01.o03.009.production",
+      "sense_id": "sense.en.c1.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (опровержение, ответ на возражение). He offered a detailed ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

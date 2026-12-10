@@ -72,6 +72,78 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.006",
+      "expression": "trousers",
+      "meaning_ru": "брюки (BrE)",
+      "pos": "noun",
+      "example": "These trousers are too long.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.007",
+      "expression": "shoes",
+      "meaning_ru": "обувь, туфли",
+      "pos": "noun",
+      "example": "My shoes are wet.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.008",
+      "expression": "vegetables",
+      "meaning_ru": "овощи",
+      "pos": "noun",
+      "example": "We eat vegetables every day.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.009",
+      "expression": "milk",
+      "meaning_ru": "молоко",
+      "pos": "noun",
+      "example": "There's some milk in the fridge.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.010",
+      "expression": "cheap",
+      "meaning_ru": "дешёвый",
+      "pos": "adjective",
+      "example": "The ticket is cheap.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o02.011",
+      "expression": "expensive",
+      "meaning_ru": "дорогой",
+      "pos": "adjective",
+      "example": "This coat is expensive.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -162,6 +234,114 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (цена). What's the ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.006.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «These trousers are too long.» объясни по-русски значение выражения «trousers».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.006.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (брюки (BrE)). I need a pair of ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.007.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My shoes are wet.» объясни по-русски значение выражения «shoes».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.007.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обувь, туфли). Take off your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.008.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We eat vegetables every day.» объясни по-русски значение выражения «vegetables».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.008.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (овощи). Buy some ___ for dinner.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.009.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's some milk in the fridge.» объясни по-русски значение выражения «milk».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.009.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (молоко). I'd like some ___ in my tea.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.010.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The ticket is cheap.» объясни по-русски значение выражения «cheap».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.010.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дешёвый). I want a ___ bag.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.011.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This coat is expensive.» объясни по-русски значение выражения «expensive».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o02.011.production",
+      "sense_id": "sense.en.a1.lexis.01.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дорогой). That restaurant is too ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

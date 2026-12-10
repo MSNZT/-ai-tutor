@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.005",
+      "expression": "carry out",
+      "meaning_ru": "проводить, выполнять",
+      "pos": "phrasal_verb",
+      "example": "They carry out regular checks.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.006",
+      "expression": "come across",
+      "meaning_ru": "случайно наткнуться на",
+      "pos": "phrasal_verb",
+      "example": "I often come across useful articles.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.007",
+      "expression": "get over",
+      "meaning_ru": "оправиться после",
+      "pos": "phrasal_verb",
+      "example": "It takes time to get over a cold.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.008",
+      "expression": "look forward to",
+      "meaning_ru": "с нетерпением ждать",
+      "pos": "phrasal_verb",
+      "example": "I look forward to seeing you.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (отложить). Don't ___ the decision again.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.005.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They carry out regular checks.» объясни по-русски значение выражения «carry out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.005.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проводить, выполнять). We need to ___ a survey.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.006.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I often come across useful articles.» объясни по-русски значение выражения «come across».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.006.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (случайно наткнуться на). You might ___ this word in a book.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.007.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It takes time to get over a cold.» объясни по-русски значение выражения «get over».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.007.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оправиться после). She needs time to ___ the disappointment.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.008.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I look forward to seeing you.» объясни по-русски значение выражения «look forward to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.008.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (с нетерпением ждать). I ___ hearing from you.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

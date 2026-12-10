@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.005",
+      "expression": "assistance",
+      "meaning_ru": "помощь (более формально, чем help)",
+      "pos": "noun",
+      "example": "Please contact us for assistance.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.006",
+      "expression": "regarding",
+      "meaning_ru": "касательно (формальный регистр)",
+      "pos": "preposition",
+      "example": "I'm writing regarding your request.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.007",
+      "expression": "sort it out",
+      "meaning_ru": "разобраться с этим (разговорно)",
+      "pos": "formula",
+      "example": "Don't worry, we'll sort it out.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.008",
+      "expression": "kindly",
+      "meaning_ru": "любезно, пожалуйста (формальный регистр)",
+      "pos": "adverb",
+      "example": "Kindly confirm receipt.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (буду признателен, если (вежливо)). ___ you could confirm the date.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.005.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please contact us for assistance.» объясни по-русски значение выражения «assistance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.005.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (помощь (более формально, чем help)). We appreciate your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.006.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm writing regarding your request.» объясни по-русски значение выражения «regarding».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.006.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (касательно (формальный регистр)). I have a question ___ the invoice.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.007.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't worry, we'll sort it out.» объясни по-русски значение выражения «sort it out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.007.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разобраться с этим (разговорно)). Let's ___ tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.008.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Kindly confirm receipt.» объясни по-русски значение выражения «kindly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.008.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (любезно, пожалуйста (формальный регистр)). ___ send the document by Friday.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

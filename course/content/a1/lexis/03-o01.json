@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.005",
+      "expression": "make a phone call",
+      "meaning_ru": "позвонить",
+      "pos": "collocation",
+      "example": "I need to make a phone call.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.006",
+      "expression": "take a seat",
+      "meaning_ru": "садиться, занять место",
+      "pos": "collocation",
+      "example": "Please take a seat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.007",
+      "expression": "have lunch",
+      "meaning_ru": "обедать",
+      "pos": "collocation",
+      "example": "We have lunch at noon.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.008",
+      "expression": "do some exercise",
+      "meaning_ru": "заниматься физическими упражнениями",
+      "pos": "collocation",
+      "example": "I do some exercise every morning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.009",
+      "expression": "make friends",
+      "meaning_ru": "заводить друзей",
+      "pos": "collocation",
+      "example": "It's easy to make friends here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (взглянуть). Can you ___ at this page?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I need to make a phone call.» объясни по-русски значение выражения «make a phone call».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.005.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (позвонить). Can I ___ here?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.006.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please take a seat.» объясни по-русски значение выражения «take a seat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.006.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (садиться, занять место). Come in and ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.007.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have lunch at noon.» объясни по-русски значение выражения «have lunch».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.007.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обедать). Let's ___ at the café.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.008.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I do some exercise every morning.» объясни по-русски значение выражения «do some exercise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.008.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заниматься физическими упражнениями). I try to ___ every day.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.009.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's easy to make friends here.» объясни по-русски значение выражения «make friends».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.009.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заводить друзей). I want to ___ at college.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

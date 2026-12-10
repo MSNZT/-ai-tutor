@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.005",
+      "expression": "misjudge",
+      "meaning_ru": "неверно оценивать; глагол с отрицательной приставкой",
+      "pos": "verb",
+      "example": "We may misjudge the cost.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.006",
+      "expression": "accessibility",
+      "meaning_ru": "доступность; существительное от accessible",
+      "pos": "noun",
+      "example": "The team improved accessibility.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.007",
+      "expression": "ineffective",
+      "meaning_ru": "неэффективный; отрицательное прилагательное",
+      "pos": "adjective",
+      "example": "The old approach was ineffective.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.008",
+      "expression": "evaluation",
+      "meaning_ru": "оценивание; существительное от evaluate",
+      "pos": "noun",
+      "example": "An evaluation is planned.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (неверно истолковать (mis- + interpret)). Don't ___ the findings.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.005.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We may misjudge the cost.» объясни по-русски значение выражения «misjudge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.005.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неверно оценивать; глагол с отрицательной приставкой). Do not ___ the risks.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.006.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The team improved accessibility.» объясни по-русски значение выражения «accessibility».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.006.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доступность; существительное от accessible). We should evaluate ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.007.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The old approach was ineffective.» объясни по-русски значение выражения «ineffective».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.007.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неэффективный; отрицательное прилагательное). The method proved ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.008.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «An evaluation is planned.» объясни по-русски значение выражения «evaluation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.008.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оценивание; существительное от evaluate). The committee requested an ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

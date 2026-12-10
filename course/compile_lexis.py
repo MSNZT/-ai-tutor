@@ -65,7 +65,9 @@ def build(root=ROOT, check=False):
                 expression, meaning, pos = sense["expression"], sense["meaning_ru"], sense["pos"]
                 register = "informal" if re.search("сарказм|грубоват|очень неформальн|неформальн|разговорн", meaning) else "formal" if "формальн" in meaning else "neutral_or_context_dependent"
                 region = "both_or_variant" if "BrE" in meaning and "AmE" in meaning else "British" if "BrE" in meaning else "American" if "AmE" in meaning else "unspecified"
-                mode = "receptive_first" if oid in RECEPTIVE else "productive_target"
+                mode = sense.get("learning_target", "receptive_first" if oid in RECEPTIVE else "productive_target")
+                if mode not in ("receptive_first", "productive_target"):
+                    raise ValueError(f"Unknown lexical learning target: {sid}")
                 if pos == "number":
                     register = "neutral_or_context_dependent"
                 senses.append({"id":sid,"expression":expression,"meaning_ru":meaning,"pos":pos,"example":sense["example"],"register":register,"region":region,"learning_target":mode,"pronunciation_status":"not_reviewed","provenance":"original_project_draft"})
@@ -73,7 +75,11 @@ def build(root=ROOT, check=False):
                 answer = NUMBERS.get(meaning, meaning) if pos == "number" else meaning
                 task(sid,"recognition",prompt,answer,"recognition")
                 if mode == "productive_target":
-                    answer = PAST[expression] if "(past)" in sense["cloze"] else expression
+                    answer = sense.get("production_reference")
+                    if answer is None:
+                        answer = PAST[expression] if "(past)" in sense["cloze"] else expression
+                    if not isinstance(answer, str) or not answer.strip() or "___" not in sense["cloze"]:
+                        raise ValueError(f"Invalid production reference: {sid}")
                     cue = sense.get("production_cue_ru", meaning)
                     task(sid,"production",f"Заполни пропуск по смыслу ({cue}). {sense['cloze']}",answer,"controlled_production")
             task(None,"transfer",record["transfer_prompt"],record["transfer_reference"],"novel_transfer")

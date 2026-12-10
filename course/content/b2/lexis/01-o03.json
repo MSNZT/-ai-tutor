@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.005",
+      "expression": "cognitive load",
+      "meaning_ru": "когнитивная нагрузка",
+      "pos": "noun",
+      "example": "Too many choices increase cognitive load.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.006",
+      "expression": "data breach",
+      "meaning_ru": "утечка данных, нарушение безопасности данных",
+      "pos": "noun",
+      "example": "The company reported a data breach.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.007",
+      "expression": "user consent",
+      "meaning_ru": "согласие пользователя",
+      "pos": "noun",
+      "example": "The app requires user consent.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.008",
+      "expression": "algorithm",
+      "meaning_ru": "алгоритм",
+      "pos": "noun",
+      "example": "The algorithm ranks results.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o03.009",
+      "expression": "perception",
+      "meaning_ru": "восприятие",
+      "pos": "noun",
+      "example": "Context shapes perception.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (искажать). A misleading chart can ___ the findings.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.005.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Too many choices increase cognitive load.» объясни по-русски значение выражения «cognitive load».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.005.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (когнитивная нагрузка). The interface should reduce ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.006.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The company reported a data breach.» объясни по-русски значение выражения «data breach».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.006.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (утечка данных, нарушение безопасности данных). Customers were notified after a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.007.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The app requires user consent.» объясни по-русски значение выражения «user consent».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.007.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (согласие пользователя). Collect data only with ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The algorithm ranks results.» объясни по-русски значение выражения «algorithm».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.008.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (алгоритм). The team tested a new ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Context shapes perception.» объясни по-русски значение выражения «perception».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o03.009.production",
+      "sense_id": "sense.en.b2.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (восприятие). Advertising can influence ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

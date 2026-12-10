@@ -60,6 +60,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.005",
+      "expression": "open",
+      "meaning_ru": "открывать",
+      "pos": "verb",
+      "example": "Open the door, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.006",
+      "expression": "close",
+      "meaning_ru": "закрывать",
+      "pos": "verb",
+      "example": "Close the window.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.007",
+      "expression": "listen",
+      "meaning_ru": "слушать",
+      "pos": "verb",
+      "example": "Listen to the teacher.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.008",
+      "expression": "write",
+      "meaning_ru": "писать",
+      "pos": "verb",
+      "example": "Write your name here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.009",
+      "expression": "sit",
+      "meaning_ru": "сидеть",
+      "pos": "verb",
+      "example": "Sit here, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.010",
+      "expression": "stand",
+      "meaning_ru": "стоять",
+      "pos": "verb",
+      "example": "Stand here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.011",
+      "expression": "come",
+      "meaning_ru": "приходить",
+      "pos": "verb",
+      "example": "Come here, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o02.012",
+      "expression": "look",
+      "meaning_ru": "смотреть",
+      "pos": "verb",
+      "example": "Look at the book.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +228,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (идти/ехать). I want to ___ home.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.005.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Open the door, please.» объясни по-русски значение выражения «open».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.005.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (открывать). Please ___ the book.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.006.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Close the window.» объясни по-русски значение выражения «close».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.006.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (закрывать). Please ___ the door.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.007.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Listen to the teacher.» объясни по-русски значение выражения «listen».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.007.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (слушать). Please ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.008.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Write your name here.» объясни по-русски значение выражения «write».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.008.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (писать). Please ___ your name.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.009.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Sit here, please.» объясни по-русски значение выражения «sit».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.009.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сидеть). You can ___ here.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.010.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Stand here.» объясни по-русски значение выражения «stand».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.010.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стоять). Please ___ near the door.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Come here, please.» объясни по-русски значение выражения «come».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.011.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (приходить). Please ___ here.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Look at the book.» объясни по-русски значение выражения «look».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o02.012.production",
+      "sense_id": "sense.en.a0.lexis.03.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (смотреть). Please ___ at the picture.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

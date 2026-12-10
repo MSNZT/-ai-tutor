@@ -60,6 +60,66 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.005",
+      "expression": "travel insurance",
+      "meaning_ru": "туристическая страховка",
+      "pos": "noun",
+      "example": "We bought travel insurance before leaving.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.006",
+      "expression": "exchange rate",
+      "meaning_ru": "обменный курс",
+      "pos": "noun",
+      "example": "The exchange rate changed overnight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.007",
+      "expression": "unexpected expense",
+      "meaning_ru": "непредвиденный расход",
+      "pos": "noun",
+      "example": "An unexpected expense ruined our budget.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.008",
+      "expression": "headline",
+      "meaning_ru": "заголовок новости",
+      "pos": "noun",
+      "example": "The headline caught my attention.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.009",
+      "expression": "current affairs",
+      "meaning_ru": "текущие общественно-политические события",
+      "pos": "noun",
+      "example": "She follows current affairs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +192,96 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (надёжный источник). Is this a ___ of information?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.005.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We bought travel insurance before leaving.» объясни по-русски значение выражения «travel insurance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.005.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (туристическая страховка). Do you have ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.006.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The exchange rate changed overnight.» объясни по-русски значение выражения «exchange rate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.006.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обменный курс). Check the ___ before exchanging cash.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.007.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «An unexpected expense ruined our budget.» объясни по-русски значение выражения «unexpected expense».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.007.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (непредвиденный расход). We saved money for an ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.008.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The headline caught my attention.» объясни по-русски значение выражения «headline».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.008.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заголовок новости). Read the ___ first.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.009.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She follows current affairs.» объясни по-русски значение выражения «current affairs».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.009.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (текущие общественно-политические события). We discussed ___ in class.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

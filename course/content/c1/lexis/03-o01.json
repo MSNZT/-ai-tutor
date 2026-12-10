@@ -60,6 +60,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.005",
+      "expression": "postpone",
+      "meaning_ru": "отложить, перенести",
+      "pos": "verb",
+      "example": "We decided to postpone the launch.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.006",
+      "expression": "put back",
+      "meaning_ru": "перенести на более поздний срок",
+      "pos": "phrasal_verb",
+      "example": "They put back the deadline.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.007",
+      "expression": "regardless of",
+      "meaning_ru": "независимо от",
+      "pos": "phrase",
+      "example": "Everyone is eligible regardless of age.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.008",
+      "expression": "irrespective of",
+      "meaning_ru": "независимо от (более формальный регистр)",
+      "pos": "phrase",
+      "example": "The rule applies irrespective of location.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -132,6 +180,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (квартира (AmE; также употребляется в BrE)). I rented an ___ in Chicago. (AmE)",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.005.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.005",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We decided to postpone the launch.» объясни по-русски значение выражения «postpone».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.005.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.005",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отложить, перенести). Could we ___ the meeting?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.006.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.006",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «They put back the deadline.» объясни по-русски значение выражения «put back».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.006.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.006",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перенести на более поздний срок). We may need to ___ the date.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.007.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.007",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Everyone is eligible regardless of age.» объясни по-русски значение выражения «regardless of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.007.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.007",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (независимо от). The rule applies ___ income.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.008.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The rule applies irrespective of location.» объясни по-русски значение выражения «irrespective of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.008.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (независимо от (более формальный регистр)). Applications are assessed ___ origin.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
