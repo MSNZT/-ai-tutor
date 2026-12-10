@@ -55,7 +55,7 @@ def decode(raw,response):
         return invalid_output("response_too_long")
     raw=raw.strip()
     # Permit only one whole fenced JSON object, not prose or arbitrary extraction.
-    fenced=re.fullmatch(r"```(?:json)?[ \\t]*\\r?\\n(.*?)\\r?\\n```",raw,re.I|re.S)
+    fenced=re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```",raw,re.I|re.S)
     if fenced:
         raw=fenced.group(1).strip()
     try:
