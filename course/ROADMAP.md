@@ -66,3 +66,5 @@ Added standalone EFLLex TSV candidate reader with per-band ranking, provenance/l
 ## Draft.6 lexical reproducibility and leakage repair
 
 Fixed 101 number recognition prompts (digits previously visible), added written reference to all 26 letter names and clarified half past. No audio claim. New compile_lexis.py --check reconstructs units and scorer references, validates against hashes in CI. Draft.5 candidate queue passed 29 tests (run 48658573483). This change adds a 30th test, final CI to be verified. No changes to V1. Current direct coverage 191/371; 180 outcomes require materials. EDU-05 remains in progress: seed selection is small, authentic listening, delayed variants, productive breadth, exact CEFR descriptor review, sense-level dictionary verification and required inventory are missing.
+
+Follow-up draft.6: CI run 48658985728 passed (30 tests, both compilers). Removed three explicit target leaks in production cues (half past, decision, assessment); added a regression check across every lexical production prompt. Exact-answer leakage check is not semantic quality review. Final run to be verified.

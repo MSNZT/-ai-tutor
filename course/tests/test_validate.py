@@ -1,6 +1,7 @@
 import sys
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -194,6 +195,21 @@ class TestCourseValidator(unittest.TestCase):
         for t in tasks:
             self.assertFalse(any(c.isdigit() for c in t["prompt"]))
         self.assertNotIn("tasks", material)
+
+    def test_lexical_production_does_not_show_reference(self):
+        manifest = module.load(self.root, "manifest.json")
+        keys = {}
+        for entry in manifest["lexical_scoring"]:
+            keys.update({k["task_id"]: k["reference"] for k in module.load(self.root, entry["path"])["keys"]})
+        p = CoursePackage(self.root, allow_draft=True)
+        for entry in p.list_materials():
+            if entry["kind"] != "lexical_unit":
+                continue
+            for task in p.list_tasks(entry["id"]):
+                if task["phase"] != "production":
+                    continue
+                pattern = r"(?<![A-Za-z])" + re.escape(keys[task["id"]]) + r"(?![A-Za-z])"
+                self.assertIsNone(re.search(pattern, task["prompt"], re.IGNORECASE), task["id"])
 
     def test_lexical_missing_key_even_with_valid_hash(self):
         entry = module.load(self.root, "manifest.json")["lexical_scoring"][0]
