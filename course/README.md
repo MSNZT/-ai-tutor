@@ -23,3 +23,7 @@ V1 остаётся рабочим экспериментальным маршр
 ## Материалы draft.2
 
 В `content/<level>/grammar/` находятся 35 новых обзорных грамматических модулей по всем группам A0–C1, с объяснениями по-русски, примерами, контрастами, типичными ошибками и 124 прежними карточками как черновыми reference. Это групповые обзоры, не полный поатомный урок. Не отмечать атомарные outcomes как covered до добавления самостоятельных материалов и проверок. Все материалы перечислены в manifest с SHA-256, review_status=draft.
+
+## Автономный reader
+
+`python3 course/reader.py --allow-draft coverage` — полный инвентарь по уровню и направлению; `python3 course/reader.py --allow-draft materials --level B1` — доступные модули; `python3 course/reader.py --allow-draft show material.en.a0.grammar.01.overview` — публичные шаги объяснения. Можно скопировать только каталог course/ в другое место. Python 3.9+ (stdlib), без установки ai_tutor. Без `--allow-draft` черновик не открывается. Пока поддерживается только explanation schema; упражнения, assessment, аудио и migration schemas остаются pending. Отчёт отдельно считает групповые материалы и прямое покрытие атомарных целей.

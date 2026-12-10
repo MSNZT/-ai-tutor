@@ -29,3 +29,6 @@ Versioned schema and course revisions pinned to sessions and observations. Minor
 
 ## Validation
 validate.py is an initial fail-closed structural gate, not a full JSON Schema/assessment engine. It checks manifest IDs/references, levels/domains, nonempty release evidence, referenced payload paths/hashes, and refuses release with unresolved goals or gates. It cannot certify truth/quality of evidence. Full schema, artifact verification, review signatures, migration tests and calibration remain roadmap items.
+## Реализованный read-only subset (draft.2)
+
+`reader.CoursePackage` выполняет валидацию и открывает пакет без приложения; draft требует явного opt-in. `metadata`, `outcomes`, `outcome`, `list_materials`, `material`, `coverage` — стабильный начальный Python интерфейс, не runtime планировщик. Материал explanation строго проверяется на совпадение ID/revision/kind/links с индексом, язык, шаги, кандидаты и SHA-256. Публичный payload содержит только шаги объяснения, не reference cards или будущие закрытые ключи. Другие material kinds пока отклоняются: их формат необходимо реализовать отдельно. Это не готовая граница private assessment, не доказательство переносимости production course.

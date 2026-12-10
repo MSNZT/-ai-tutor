@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import sys
 
+if __package__:
+    from .material_schema import check_material
+else:
+    from material_schema import check_material
+
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
 GATES = ("coverage", "content_review", "independent_assessment", "retention", "listening_audio", "speaking_audio", "pronunciation", "grading_calibration", "offline_portability", "migration", "learner_pilot")
@@ -136,11 +141,16 @@ def validate(root, release=False):
                 p = read(root, item["path"])
                 if hashlib.sha256(p.read_bytes()).hexdigest() != item["sha256"]:
                     errors.append(f"hash mismatch: {iid}")
-            except (OSError, ValueError) as e:
+                if kind == "materials":
+                    errors.extend(check_material(json.loads(p.read_text(encoding="utf-8")), item, objectives))
+            except (OSError, ValueError, TypeError, KeyError) as e:
                 errors.append(f"{iid}: {e}")
             if kind != "assets":
                 if not item["objective_ids"] or not set(item["objective_ids"]) <= set(objectives):
                     errors.append(f"invalid objective link: {iid}")
+                for oid in item["objective_ids"]:
+                    if oid in objectives and iid not in objectives[oid][kind]:
+                        errors.append(f"missing reverse {kind} link: {oid}/{iid}")
                 if release and item.get("review_status") != "reviewed":
                     errors.append(f"unreviewed material/assessment: {iid}")
             elif release and not item.get("license"):

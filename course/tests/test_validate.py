@@ -1,4 +1,5 @@
-import importlib.util
+import sys
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -6,9 +7,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("course_validator", ROOT / "validate.py")
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+sys.path.insert(0, str(ROOT))
+import validate as module
+from reader import CoursePackage
 
 class TestCourseValidator(unittest.TestCase):
     def setUp(self):
@@ -17,6 +18,7 @@ class TestCourseValidator(unittest.TestCase):
         self.root = Path(self.temp.name)
         for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json", "outcome_policy.json"):
             shutil.copy(ROOT / name, self.root / name)
+        shutil.copytree(ROOT / "content", self.root / "content")
 
     def edit(self, name, fn):
         path = self.root / name
@@ -73,6 +75,43 @@ class TestCourseValidator(unittest.TestCase):
         self.edit("outcome_policy.json", cycle)
         with self.assertRaisesRegex(ValueError, "cycle"):
             module.validate(self.root)
+
+    def test_material_hash(self):
+        m = module.load(self.root, "manifest.json")["materials"][0]
+        path = self.root / m["path"]
+        path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+        self.assertTrue(any("hash mismatch" in e for e in module.validate(self.root)[0]))
+
+    def test_payload_index_mismatch_even_with_valid_hash(self):
+        m = module.load(self.root, "manifest.json")["materials"][0]
+        self.edit(m["path"], lambda d: d.update(revision=99))
+        digest = hashlib.sha256((self.root / m["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["materials"][0].update(sha256=digest))
+        self.assertTrue(any("payload/index mismatch: revision" in e for e in module.validate(self.root)[0]))
+
+    def test_reader_requires_explicit_draft(self):
+        with self.assertRaisesRegex(ValueError, "Unreleased"):
+            CoursePackage(self.root)
+
+    def test_reader_portable_and_coverage_honest(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        self.assertEqual(len(p.list_materials()), 35)
+        self.assertEqual(len(p.outcomes()), 371)
+        c = p.coverage()["levels"]
+        self.assertEqual(sum(d["groups_with_any_material"] for l in c.values() for d in l["domains"].values()), 35)
+        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 0)
+        self.assertEqual(sum(l["gates_passed"] for l in c.values()), 0)
+        material = p.material(p.list_materials("A0")[0]["id"])
+        self.assertNotIn("reference_cards", material)
+        self.assertIn("steps", material)
+
+    def test_reader_detects_modified_material(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        m = p.list_materials()[0]
+        path = self.root / m["path"]
+        path.write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            p.material(m["id"])
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

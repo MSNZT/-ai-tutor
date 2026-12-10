@@ -6,7 +6,7 @@
 |---|---|---|---|
 | EDU-01 | Стандарт и исходная матрица A0–C1, аудит, контракт, fail-closed gate | draft delivered | review scope; атомарные outcomes и точная crosswalk ещё EDU-02 |
 | EDU-02 | Полная атомарная карта компетенций всех уровней | in progress | каждая группа раскрыта; шкала CEFR, условия, prerequisite, способ проверки, нет orphan |
-| EDU-03 | Полный переносимый schema/loader и генератор отчёта покрытия | pending | standalone tests, hash/path checks, fixtures, private assessment boundary, migrations |
+| EDU-03 | Полный переносимый schema/loader и генератор отчёта покрытия | in progress | standalone tests, hash/path checks, fixtures, private assessment boundary, migrations |
 | EDU-04 | Полная грамматика A0–C1 | in progress | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
 | EDU-05 | Полная лексическая программа | pending | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
 | EDU-06 | Разнообразные учебные задания всех уровней | pending | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
@@ -42,3 +42,7 @@ EDU-02 и EDU-03: разложить все 128 групп на атомарны
 ## Grammar draft.2
 
 Добавлены 35 самостоятельных обзорных модулей для всех грамматических групп A0–C1, с новыми русскоязычными объяснениями, примерами и ошибками. В них перенесены 124 legacy reference cards. Группы связаны с manifest; atomic outcome IDs пока только кандидаты, упражнения и delayed/transfer evidence не заполнены. Ни один outcome и release gate не переведён в reviewed/validated. Следующий шаг: независимый loader и проверки содержимого, затем поатомное расширение, практика и экспертная рецензия.
+
+## Independent reader and schema
+
+Реализован standalone reader для explanation modules, проверка SHA-256, schema/index correspondence, двусторонних ссылок и отчёт по 54 level/domain парам. Добавлены проверки hash corruption, несовпадения payload, draft opt-in, переносимого чтения, отсутствия ложного atomic coverage. Материалы draft.2: 35 групповых overview, 0 атомарных целей с прямыми материалами и 0 аттестаций, 66 gates pending. Не считать EDU-03 завершённым: пока нет схем упражнений, audio assets, закрытых форм, migration, calibration и независимой проверки production. Следующий шаг — подготовить атомарные grammar units и задачи с раздельными публичным условием/ключом, затем распространить контракт на остальные направления.
