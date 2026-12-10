@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.integration.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.integration.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Провести обсуждение и подготовить аргументированный текст с контраргументом",
+  "instructions": "Письменный итог отражает дискуссию.",
+  "domain": "integration",
+  "stimulus": "Should a library replace its staffed information desk with kiosks? Consider accessibility, cost, privacy.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b2.integration.01.o02.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Обсуди предложение и альтернативу устно.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b2.integration.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Напиши 160–210 слов с контраргументом.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

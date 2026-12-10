@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.integration.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.integration.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Написать развёрнутый письменный синтез для заданной аудитории",
+  "instructions": "Синтезируй противоречивые данные для аудитории.",
+  "domain": "integration",
+  "stimulus": "A: 140/200 staff want flexible hours. B: 3 teams missed more deadlines in trial, project complexity not recorded. C: 15 managers cited coordination, no prior comparison.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.integration.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши 230–300 слов для HR: синтез, ограничения, предложение и критерии.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.integration.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Напиши 60–80 слов для сотрудников.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

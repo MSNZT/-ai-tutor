@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.reading.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.reading.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Синтезировать противоречивые источники без упрощения",
+  "instructions": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.",
+  "domain": "reading",
+  "stimulus": "A: City planners report that the pedestrian zone increased weekend footfall by 18% across six monitored streets. B: Independent interviews with shopkeepers indicate lower weekday sales for some businesses that rely on quick car access. C: A transport survey finds fewer car journeys into the centre but more bus journeys, with no change in total visits on weekdays. The reports use different periods and do not track the same people.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.reading.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Синтезируй результаты в 80–120 словах, сохранив различие показателей.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Назови два вопроса, которые следует исследовать перед расширением зоны.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

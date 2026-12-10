@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.pragmatics.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.pragmatics.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Сделать вежливую просьбу, поблагодарить или извиниться",
+  "instructions": "Краткость не равна грубости.",
+  "domain": "pragmatics",
+  "stimulus": "Опоздал в класс, нужна ручка.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a1.pragmatics.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Извинись и попроси ручку у преподавателя.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.pragmatics.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Поблагодари.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

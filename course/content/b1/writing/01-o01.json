@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.writing.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.writing.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Написать связное письмо с учётом адресата",
+  "instructions": "Подстрой письмо под адресата: цель в начале, детали и ясная просьба в конце.",
+  "domain": "writing",
+  "stimulus": "Ты пропустил рабочее обучение из-за болезни и хочешь получить материалы и новую дату.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.writing.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши 100–140 слов координатору. Объясни ситуацию, попроси материалы и предложи два времени.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.writing.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Координатор предлагает третье время. Напиши короткое подтверждение и уточни подготовку.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

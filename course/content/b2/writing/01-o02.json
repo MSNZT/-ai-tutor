@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.writing.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.writing.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Написать обзор или формальную жалобу",
+  "instructions": "Формальная жалоба фиксирует факты, влияние и конкретное решение; тон сдержанный.",
+  "domain": "writing",
+  "stimulus": "Курс обещал четыре индивидуальные консультации, проведена одна. Ты заплатил €180, обращался дважды, ответа не получил.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.writing.01.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши формальную жалобу 150–190 слов: факты, последствия, запрос решения и срок ответа.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Перепиши два наиболее резких предложения нейтрально, не смягчая сути требования.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

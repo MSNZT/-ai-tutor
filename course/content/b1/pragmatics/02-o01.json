@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.pragmatics.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.pragmatics.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Пересказать существенные сведения источника своими словами",
+  "instructions": "Пересказывай существенные условия.",
+  "domain": "pragmatics",
+  "stimulus": "The course starts on 8 June. First meeting online; later sessions Room 12. Register by 1 June. Fee includes materials but not the final exam.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.pragmatics.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Передай сведения новому участнику своими словами.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.pragmatics.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Сократи до сообщения в чате.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

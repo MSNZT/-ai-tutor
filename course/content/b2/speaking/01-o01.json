@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.speaking.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.speaking.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Поддерживать спонтанную дискуссию",
+  "instructions": "Развивай позицию и реагируй спонтанно.",
+  "domain": "speaking",
+  "stimulus": "Компания обсуждает гибридную работу.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b2.speaking.01.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Обсуди преимущества и риски.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b2.speaking.01.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Ответь на неожиданное возражение о справедливости.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

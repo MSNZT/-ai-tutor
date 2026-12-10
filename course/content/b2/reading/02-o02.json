@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.reading.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.reading.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Оценить аргумент, подтверждение и ограничения",
+  "instructions": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.",
+  "domain": "reading",
+  "stimulus": "A retailer claims that its new training course reduced customer complaints by 30%. It compares complaints in June with those in December, when order volumes were much higher. The course began in May, but a new delivery partner was introduced in June. The report does not include complaints per order or a comparison group.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.reading.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какой аргумент заявлен и почему доказательство недостаточно?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Предложи более убедительный способ проверки.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

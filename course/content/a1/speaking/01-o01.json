@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.speaking.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.speaking.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Описать себя, семью и ежедневные привычки",
+  "instructions": "Говори связными короткими фразами.",
+  "domain": "speaking",
+  "stimulus": "Новый знакомый интересуется твоей жизнью.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.a1.speaking.01.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Опиши себя, семью и две привычки.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.speaking.01.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Ответь на уточнение.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

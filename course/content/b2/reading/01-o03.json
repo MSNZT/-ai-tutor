@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.reading.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.reading.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Определить авторскую позицию",
+  "instructions": "Позиция автора видна в оценочных словах, уступках и выводе.",
+  "domain": "reading",
+  "stimulus": "The new booking system is undeniably faster for routine requests. For users with unusual needs, however, it replaces a conversation with a series of rigid choices. Efficiency is worth pursuing, but a service designed around the average user can become inaccessible to everyone else. Rather than abandoning automation, the organisation should retain a route to human support.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.reading.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какова позиция автора по автоматизации?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какая уступка предшествует критике и почему она важна?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

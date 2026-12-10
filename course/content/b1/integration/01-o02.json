@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.integration.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.integration.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Обсудить альтернативы и написать самостоятельный итог",
+  "instructions": "Зафиксируй реальный результат обсуждения.",
+  "domain": "integration",
+  "stimulus": "Музей €12, крытый, 2 часа; парк бесплатно, 3 часа, зависит от погоды.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b1.integration.01.o02.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Устно обсуди и согласуй выбор.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.integration.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Напиши итог 60–90 слов отсутствующему участнику.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

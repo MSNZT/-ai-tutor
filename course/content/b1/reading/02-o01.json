@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.reading.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.reading.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Определить аргументы и причины",
+  "instructions": "Аргумент включает позицию и основания; отделяй причину от результата.",
+  "domain": "reading",
+  "stimulus": "Our college should keep some evening classes online. Many students work during the day, so travelling to campus costs them time and money. Online lessons also make it easier for students who live far away to attend. However, practical subjects need equipment and face-to-face guidance. A mixed timetable could give students more flexibility without losing important practical training.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.reading.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какую позицию защищает автор и какими двумя аргументами?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какое ограничение признаёт автор?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

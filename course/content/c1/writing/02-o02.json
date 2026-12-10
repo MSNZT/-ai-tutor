@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.writing.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.writing.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Самостоятельно отредактировать сложный текст, сохраняя смысл",
+  "instructions": "Редактура высокого уровня сохраняет модальность, агентность, смысл и логическую последовательность.",
+  "domain": "writing",
+  "stimulus": "Draft: The committee, having reviewed the limited data, its decision was to implement the measure. The results clearly proves it is effective, although no control group was included. The supplier reported that errors had fallen; this was not independently verified. The aim is to reduce costs, improving access and that privacy is protected.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.writing.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Перепиши 80–120 слов, исправив синтаксис, необоснованную категоричность и параллелизм.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Назови четыре изменения и поясни, почему они улучшают текст.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

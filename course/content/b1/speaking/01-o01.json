@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.speaking.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.speaking.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Поддерживать неподготовленный многоходовый диалог",
+  "instructions": "Развивай диалог реакциями и уточнениями.",
+  "domain": "speaking",
+  "stimulus": "Обсуждение изучения языка.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b1.speaking.01.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Расскажи об опыте и задай вопрос.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.speaking.01.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Ответь на возражение.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

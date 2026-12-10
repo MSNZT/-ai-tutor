@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.writing.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.writing.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Заполнить простую анкету личными данными",
+  "instructions": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.",
+  "domain": "writing",
+  "stimulus": "Вымышленный посетитель: Sofia Martin, 19, France, Paris, 06 12 34 56 78. Поля: First name; Last name; Age; Country; City; Phone.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a0.writing.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Заполни все шесть полей на английском.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.writing.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Теперь заполни те же поля для вымышленного Daniel Reed, 22, Canada, Ottawa, 613 555 0142.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a0_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

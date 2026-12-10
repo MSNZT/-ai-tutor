@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.reading.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.reading.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Критически сопоставить аргументы и ограничения",
+  "instructions": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.",
+  "domain": "reading",
+  "stimulus": "Source A: A controlled trial of 120 volunteers found that daily reminders improved completion of a four-week study programme. Participants knew their progress was being observed; the trial ended immediately after the final week. Source B: Interviews with 24 former participants in a different programme suggest that repeated reminders can become intrusive, particularly when learners already have established routines. The interviews recruited people who had stopped using the programme. Neither study measured retention of subject knowledge after three months.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.reading.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Сравни силу и ограничения доказательств, не объявляя один источник бесполезным.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какое исследование позволило бы сопоставить эффективность и навязчивость?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

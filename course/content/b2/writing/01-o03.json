@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.writing.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.writing.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Написать отчёт с ясной структурой",
+  "instructions": "Отчёт разделяет цель, наблюдения, ограничения и рекомендации.",
+  "domain": "writing",
+  "stimulus": "Pilot data: 40 users tried a new form; 30 completed it without help; 10 asked for clarification; no previous-form comparison was collected.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.writing.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши 150–200 слов для руководителя: цель, результаты, ограничение, рекомендации.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Сформулируй краткое резюме для начала отчёта, 35–50 слов.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

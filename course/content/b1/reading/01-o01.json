@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.reading.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.reading.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Понять связную статью, рассказ или отзыв",
+  "instructions": "Прочитай текст целиком; выдели тезис и примеры, затем проверь выводы по источнику.",
+  "domain": "reading",
+  "stimulus": "Last spring, our town opened a tool library in an empty shop. Members pay a small annual fee and borrow equipment they might only need once a year, such as drills or garden tools. At first, the organisers worried that tools would be lost or broken. Instead, members began offering to repair items and teach others how to use them safely. The library now runs monthly repair sessions. It still struggles to cover rent, and some popular tools are often unavailable at weekends. Nevertheless, members say the service saves them money and makes it easier to meet neighbours. The organisers are looking for a larger space, but they will not move until they have secured enough funding.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.reading.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Каковы два преимущества и две проблемы библиотеки?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Почему организаторы пока не переезжают?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

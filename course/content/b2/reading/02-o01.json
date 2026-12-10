@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.reading.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.reading.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Сопоставить независимые источники",
+  "instructions": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.",
+  "domain": "reading",
+  "stimulus": "Source A: A survey of 300 employees found that 72% preferred working from home at least twice a week. Respondents volunteered via the company intranet. Source B: Internal records from two teams showed that project completion times increased by 8% during a remote-working trial. No records of project complexity were included.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.reading.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Что измеряют два источника и почему нельзя напрямую сопоставить проценты?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какие данные нужны для решения о политике?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

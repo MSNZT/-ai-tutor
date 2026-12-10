@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.pragmatics.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.pragmatics.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбрать нейтральное или неформальное приветствие по ситуации",
+  "instructions": "Учитывай отношения, а не строгий список запретов.",
+  "domain": "pragmatics",
+  "stimulus": "Утром встреча с незнакомым преподавателем, затем с другом.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a0.pragmatics.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши два приветствия.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.pragmatics.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Объясни разницу в тоне.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a0_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

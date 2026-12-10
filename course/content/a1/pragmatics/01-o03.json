@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.pragmatics.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.pragmatics.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Попросить уточнить информацию",
+  "instructions": "Уточняй конкретный параметр.",
+  "domain": "pragmatics",
+  "stimulus": "Let's meet near the station later.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a1.pragmatics.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Уточни время и точку встречи.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.pragmatics.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Ответ: At seven, by the main entrance. Подтверди.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

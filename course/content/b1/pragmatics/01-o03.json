@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.pragmatics.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.pragmatics.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Поддержать разговор уточняющим вопросом",
+  "instructions": "Уточняй реальную реплику.",
+  "domain": "pragmatics",
+  "stimulus": "Собеседник сменил работу.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b1.pragmatics.01.o03.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Выслушай и задай уточняющий вопрос.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.pragmatics.01.o03.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Отреагируй и задай ещё вопрос.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

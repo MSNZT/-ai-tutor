@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.pragmatics.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.pragmatics.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Передать простые сведения другому человеку",
+  "instructions": "Выделяй существенные сведения.",
+  "domain": "pragmatics",
+  "stimulus": "The class moves from Room 5 to Room 8 on Tuesday. It begins at 10 as usual.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a1.pragmatics.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Сообщи отсутствующему однокурснику.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.pragmatics.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Сократи до одной фразы.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.reading.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.reading.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Понять сложную длинную статью",
+  "instructions": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.",
+  "domain": "reading",
+  "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.reading.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Объясни, как изменилась дискуссия, и назови два ограничения первого исследования.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какие данные второго пилота помогут принять решение?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.pragmatics.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.pragmatics.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Сохранить смысл и не добавить неподтверждённое утверждение",
+  "instructions": "Отделяй факт от мнения.",
+  "domain": "pragmatics",
+  "stimulus": "The team completed 18 of 20 tasks. The manager believes the tool helped, but no comparison was made. Two tasks remain open.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.pragmatics.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Перескажи нейтрально.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.pragmatics.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Исправь The tool proved effective.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.integration.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.integration.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Синтезировать новые сложные материалы с указанием ограничений",
+  "instructions": "Синтезируй новые источники с ограничениями.",
+  "domain": "integration",
+  "stimulus": "Written: 20% shorter median successful submission times across 300 completed forms; abandoned forms not counted. Community group reported more support requests, causes not tracked.",
+  "context_kind": "audio_script",
+  "tasks": [
+    {
+      "id": "task.en.c1.integration.01.o01.case.1",
+      "sequence": 1,
+      "modality": "audio_to_text",
+      "prompt": "Прослушай комментарий и синтезируй источники в 120–160 словах.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "audio_comprehension_practice",
+      "availability": "awaiting_audio_asset"
+    },
+    {
+      "id": "task.en.c1.integration.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Назови ограничения и дизайн проверки.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "awaiting_audio_asset"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.speaking.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.speaking.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Объяснить проблему и предложить решение",
+  "instructions": "Назови проблему, последствие и решение.",
+  "domain": "speaking",
+  "stimulus": "В квартире не работает отопление.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.a2.speaking.02.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Объясни проблему и попроси ремонт.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a2.speaking.02.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Обсуди временное решение.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.writing.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.writing.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Адаптировать один материал к двум разным аудиториям",
+  "instructions": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.",
+  "domain": "writing",
+  "stimulus": "A scheduling pilot reduced median waiting time from 18 to 12 minutes among 80 participating appointments. Twenty eligible appointments were excluded because their records were incomplete. Satisfaction was not measured.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.writing.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши 100–130 слов для руководства и 70–100 для пациентов, отдельно.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Поясни, почему нельзя сказать пациентам, что качество услуги доказанно выросло.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

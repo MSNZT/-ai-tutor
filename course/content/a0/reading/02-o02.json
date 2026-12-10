@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.reading.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.reading.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Извлечь номер и страну из анкеты",
+  "instructions": "Ищи подпись поля, затем перепиши значение без изменений.",
+  "domain": "reading",
+  "stimulus": "Name: Ava Clark. Country: Ireland. Phone: 083 417 2096.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a0.reading.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Из какой страны человек?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Запиши телефон без пропусков цифр.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a0_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

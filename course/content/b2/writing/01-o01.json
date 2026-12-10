@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.writing.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.writing.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Написать развёрнутое аргументированное эссе",
+  "instructions": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.",
+  "domain": "writing",
+  "stimulus": "Should employers offer a four-day working week? No external facts are supplied; examples may be hypothetical.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.writing.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши 180–230 слов: позиция, два аргумента, контраргумент, ответ и вывод.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Переработай один абзац, усилив причинно-следственную связь без выдуманных цифр.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

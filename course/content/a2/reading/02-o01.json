@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.reading.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.reading.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Восстановить последовательность событий",
+  "instructions": "Временные связки важнее порядка предложений в пересказе.",
+  "domain": "reading",
+  "stimulus": "By the time Eva arrived at the station, her train had already left. She had stopped to buy a ticket after leaving home. First she checked the next departure, then called her friend. Finally she took a bus.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a2.reading.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Расположи: позвонила другу, вышла из дома, купила билет, села в автобус.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.reading.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Почему она проверила следующий поезд?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

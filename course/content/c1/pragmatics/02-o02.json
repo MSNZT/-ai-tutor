@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.pragmatics.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.pragmatics.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Синтезировать сложные источники",
+  "instructions": "Сохраняй статус источников и несовпадение целей.",
+  "domain": "pragmatics",
+  "stimulus": "A: A 12-week controlled trial found improved completion. B: Interviews with people who withdrew described reminder fatigue. C: No retention beyond trial measured.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.pragmatics.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Синтезируй 90–130 слов для руководства.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.pragmatics.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Обозначь границы решения.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

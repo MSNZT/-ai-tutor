@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.writing.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.writing.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Аргументировать с точными переходами, стилем и языком",
+  "instructions": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.",
+  "domain": "writing",
+  "stimulus": "Question: Should public organisations publish all internal performance indicators? Consider transparency, privacy and incentives; no empirical data supplied.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.writing.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши эссе 240–320 слов, различая принципы и гипотетические примеры. Укажи сильное возражение и ответ.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Переработай вывод так, чтобы он обозначал условие, при котором твоя позиция изменилась бы.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

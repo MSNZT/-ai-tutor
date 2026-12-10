@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.speaking.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.speaking.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Уточнять и переформулировать без заметной потери хода разговора",
+  "instructions": "Уточняй термин и возвращайся к аргументу.",
+  "domain": "speaking",
+  "stimulus": "Обсуждение метрик: selection bias.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.c1.speaking.01.o02.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Уточни термин и перефразируй понимание.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.speaking.01.o02.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Продолжи исходный аргумент.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

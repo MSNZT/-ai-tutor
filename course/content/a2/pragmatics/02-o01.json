@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.pragmatics.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.pragmatics.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Передать простую инструкцию своими словами",
+  "instructions": "Передай порядок и запреты.",
+  "domain": "pragmatics",
+  "stimulus": "Bring the confirmation email to Desk 3. Show your ID. Do not open the package until staff have checked it.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a2.pragmatics.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Объясни другу инструкцию.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.pragmatics.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Сократи до трёх шагов.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

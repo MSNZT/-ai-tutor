@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.reading.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.reading.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Различить требования и необязательные действия",
+  "instructions": "Must/mustn't — требование/запрет, don't have to — необязательно.",
+  "domain": "reading",
+  "stimulus": "Library workshop: All visitors must register at the desk. You mustn't bring drinks into the computer room. You don't have to bring a laptop; computers are available. You can borrow headphones if you need them.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a2.reading.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Что обязательно, а что запрещено?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.reading.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Нужен ли свой ноутбук и обязательны ли наушники?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

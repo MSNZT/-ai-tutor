@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.reading.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.reading.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Различить факт и мнение",
+  "instructions": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.",
+  "domain": "reading",
+  "stimulus": "The museum opened a new exhibition on 4 April. According to its report, 800 visitors attended during the first weekend. I found the audio guide too long, and I think the old layout was easier to follow. The museum plans to collect feedback next month.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.reading.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Назови два сообщённых факта и одно мнение.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Доказывает ли число посетителей, что им понравилась выставка?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

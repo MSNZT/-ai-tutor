@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.writing.01.o04.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.writing.01.o04"
+  ],
+  "prerequisites": [],
+  "title": "Самостоятельно отредактировать текст по регистру и логике",
+  "instructions": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.",
+  "domain": "writing",
+  "stimulus": "Draft: Hey, the new app is obviously better because 12 people tried it. Nobody checked the old app. We should totally launch it everywhere, and the users was happy. The survey asked only about loading speed.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.writing.01.o04.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Перепиши 80–110 слов для менеджера, сохранив данные и ограничив вывод.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o04.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Объясни три существенных изменения и зачем они нужны.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.speaking.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.speaking.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Объяснить сложный вопрос собеседнику",
+  "instructions": "Подстраивай сложность под знания адресата.",
+  "domain": "speaking",
+  "stimulus": "Объясни резервное копирование нетехническому человеку.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b2.speaking.02.o02.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Объясни риск и пример.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b2.speaking.02.o02.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Ответь, почему синхронизации не всегда достаточно.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.speaking.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.speaking.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Вести переговоры и уточнять условия",
+  "instructions": "Уточняй условия и фиксируй итог.",
+  "domain": "speaking",
+  "stimulus": "Переговоры с подрядчиком: бюджет €2,000, срок 15 июня.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.b2.speaking.02.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Выясни предложение и ограничения.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b2.speaking.02.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Согласуй объём, срок и цену.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

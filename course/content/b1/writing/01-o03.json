@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.writing.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.writing.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Написать обзор или статью с аргументированным мнением",
+  "instructions": "Обзор сочетает описание, оценку, пример и рекомендацию для аудитории.",
+  "domain": "writing",
+  "stimulus": "Местный языковой клуб: занятия по средам, дружелюбные участники, иногда мало времени говорить.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.writing.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши отзыв 100–140 слов для новых участников. Укажи плюс, минус и рекомендацию.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.writing.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Добавь один абзац о том, кому клуб не подойдёт и почему.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

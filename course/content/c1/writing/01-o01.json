@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.writing.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.writing.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Написать развёрнутый структурированный отчёт или эссе",
+  "instructions": "Для развёрнутого отчёта формулируй вопрос, оцени доказательства и ограничения, предлагай реалистичные рекомендации.",
+  "domain": "writing",
+  "stimulus": "A university is considering replacing all recorded lectures with interactive summaries. A pilot with 60 volunteers found that 45 preferred summaries for revision; 20 reported missing detailed explanations; no exam outcomes were compared. Counts can overlap.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.writing.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши отчёт 240–320 слов для учебного комитета с выводом, ограничениями и рекомендациями.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Напиши альтернативное резюме для комиссии в 60–80 слов, сохранив ограничения.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

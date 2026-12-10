@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.reading.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.reading.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Понять простое описание человека или места",
+  "instructions": "Отделяй описание человека от описания места.",
+  "domain": "reading",
+  "stimulus": "Lena lives in a small flat near a park. She is a nurse and works at a hospital. Her brother lives with her. The flat has two bedrooms and a small kitchen.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a1.reading.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Где работает Лена?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Сколько спален в квартире?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

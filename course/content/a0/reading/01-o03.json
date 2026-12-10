@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.reading.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.reading.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Понять назначение простой вывески",
+  "instructions": "На вывеске ищи действие или назначение места.",
+  "domain": "reading",
+  "stimulus": "ENTRANCE → / EXIT ← / NO ENTRY — STAFF ONLY.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a0.reading.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Куда идти, чтобы выйти?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Кому разрешён вход в последнюю зону?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a0_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

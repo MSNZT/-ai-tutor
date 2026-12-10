@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a1.reading.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a1.reading.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Прочитать расписание и короткое сообщение",
+  "instructions": "Сопоставляй дату и время: сообщение может менять расписание.",
+  "domain": "reading",
+  "stimulus": "Pool timetable: Monday 9–12, Tuesday 10–4, Wednesday closed. Message: Hi Sam, Tuesday's swimming lesson starts at 11, not 10. See you there!",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a1.reading.01.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Когда начинается занятие Сэма?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Можно ли прийти в бассейн в среду?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a2.integration.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a2.integration.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Прочитать правила и написать ответ, решающий проблему",
+  "instructions": "Применяй правила к ситуации.",
+  "domain": "integration",
+  "stimulus": "Return within 14 days with receipt. Opened electronics can be returned only if faulty. Replacement or refund available. Your headphones stopped working after 5 days; you have the receipt.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a2.integration.01.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши запрос на возврат или замену.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.integration.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Уточни, нужна ли упаковка.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

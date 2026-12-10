@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.pragmatics.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.pragmatics.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Выбирать регистр и вежливость по цели и аудитории",
+  "instructions": "Регистр зависит от аудитории.",
+  "domain": "pragmatics",
+  "stimulus": "Перенос дедлайна на два дня: коллега и клиент.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.pragmatics.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Напиши две версии просьбы.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.pragmatics.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Объясни выбор двух средств.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

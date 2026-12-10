@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.reading.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.reading.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Интерпретировать неявную позицию автора",
+  "instructions": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.",
+  "domain": "reading",
+  "stimulus": "The committee celebrated its commitment to transparency by publishing the full report on a Friday evening. Its summary, prominently displayed on the homepage, highlighted three improvements. The appendices, accessible through a separate registration form, contained the figures on unresolved cases. No rule had been broken. Indeed, the institution could now describe itself as more transparent than ever.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.reading.01.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какова вероятная неявная позиция автора?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какие языковые и композиционные признаки подтверждают вывод?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

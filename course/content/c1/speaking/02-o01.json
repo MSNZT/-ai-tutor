@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.speaking.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.speaking.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Провести структурированную презентацию",
+  "instructions": "Презентация: тезис, evidence, ограничения, рекомендации.",
+  "domain": "speaking",
+  "stimulus": "Pilot: 50 participants; 38 completed onboarding unaided; 12 needed help; no old-process comparison.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.c1.speaking.02.o01.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Выступи 2–3 минуты для руководства.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.speaking.02.o01.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Ответь на вопрос о критерии следующего теста.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

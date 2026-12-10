@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.a0.reading.02.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "A0",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.a0.reading.02.o01"
+  ],
+  "prerequisites": [],
+  "title": "Найти имя и фамилию в анкете",
+  "instructions": "В анкете first name — имя, last name — фамилия.",
+  "domain": "reading",
+  "stimulus": "First name: Leo. Last name: Brown. City: Bristol.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.a0.reading.02.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Как зовут человека?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.02.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Какая у него фамилия?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/a0_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

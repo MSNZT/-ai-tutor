@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b2.reading.01.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B2",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b2.reading.01.o02"
+  ],
+  "prerequisites": [],
+  "title": "Интерпретировать аналитический или художественный текст",
+  "instructions": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.",
+  "domain": "reading",
+  "stimulus": "The keys were waiting on the kitchen table, exactly where Mara had left them three years earlier. The room smelled of fresh paint, but the old clock still ran five minutes fast. Her father asked whether she wanted tea. She said yes, although she had promised herself she would stay only ten minutes. He filled two cups and began talking about the garden. Neither mentioned the letter. When the clock struck eleven, Mara put her coat back on the chair.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b2.reading.01.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какую роль играют часы, ключи и письмо?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Что показывает последний жест Мары? Укажи степень уверенности.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b2_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

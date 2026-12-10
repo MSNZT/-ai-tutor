@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.pragmatics.02.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.pragmatics.02.o03"
+  ],
+  "prerequisites": [],
+  "title": "Фасилитировать дискуссию с несколькими точками зрения",
+  "instructions": "Общая цель, очередь реплик, точное резюме.",
+  "domain": "pragmatics",
+  "stimulus": "Автоматизация услуг: бюджет, доступность, качество.",
+  "context_kind": "interlocutor_policy",
+  "tasks": [
+    {
+      "id": "task.en.c1.pragmatics.02.o03.case.1",
+      "sequence": 1,
+      "modality": "speech",
+      "prompt": "Предложи рамку и вовлеки все позиции.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.pragmatics.02.o03.case.2",
+      "sequence": 2,
+      "modality": "speech",
+      "prompt": "Суммируй согласие и разногласия.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

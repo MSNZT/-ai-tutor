@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.b1.reading.02.o02.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "B1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.b1.reading.02.o02"
+  ],
+  "prerequisites": [],
+  "title": "Сделать обоснованный вывод",
+  "instructions": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.",
+  "domain": "reading",
+  "stimulus": "The bus company introduced an express service on Monday. During its first week, average travel time on the route fell by ten minutes. Passenger numbers remained almost unchanged. The company did not record delays caused by roadworks, which ended on the same Monday.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.b1.reading.02.o02.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какой вывод о времени поездки подтверждён?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.02.o02.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Можно ли уверенно приписать изменение экспрессу?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/b1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

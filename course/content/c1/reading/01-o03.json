@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.reading.01.o03.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.reading.01.o03"
+  ],
+  "prerequisites": [],
+  "title": "Объяснить эффект стилистического средства",
+  "instructions": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.",
+  "domain": "reading",
+  "stimulus": "The building was not empty. It contained fifty desks, fifty chairs, a coffee machine that still displayed READY, and a silence large enough to hold every conversation that had once taken place there.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.reading.01.o03.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Какие средства создают эффект отсутствия людей?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.01.o03.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Как изменится эффект, если заменить финальную метафору на It was very quiet?",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

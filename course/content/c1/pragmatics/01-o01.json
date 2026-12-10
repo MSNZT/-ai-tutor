@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.pragmatics.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.pragmatics.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Распознать и передать подтекст",
+  "instructions": "Подтекст — интерпретация, не доказанный факт.",
+  "domain": "pragmatics",
+  "stimulus": "A report arrived two days late. Colleague: Thanks for the impressively early delivery. We had already sent the figures to the client.",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.pragmatics.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Объясни подтекст и признаки.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.pragmatics.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Ответь нейтрально.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_interaction.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}

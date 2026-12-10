@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "material.en.c1.reading.01.o01.case",
+  "revision": 1,
+  "kind": "skill_case",
+  "level": "C1",
+  "language": "en",
+  "instruction_language": "ru",
+  "objective_ids": [
+    "en.c1.reading.01.o01"
+  ],
+  "prerequisites": [],
+  "title": "Понять объёмный сложный текст разных жанров",
+  "instructions": "Отслеживай развёртывание аргумента, жанр и статус каждого утверждения; сравнивай текстовые свидетельства, а не общие знания.",
+  "domain": "reading",
+  "stimulus": "The architecture of inconvenience\nA city's digital services are often judged by how efficiently a request can be completed. Such a measure is attractive: completion times can be logged automatically, compared across departments and translated into a clear target. The difficulty is that the measure begins only after a resident has reached the relevant form. It says remarkably little about those who never locate the service, abandon the process before logging in, or ask a relative to complete it on their behalf.\nOne department recently introduced an online application that reduced the average time recorded for successful submissions. The improvement was real within the boundaries of the measurement. What remained uncertain was whether the service had become easier to access overall. A telephone helpline reported more enquiries about eligibility, while community organisations described spending additional time helping residents create accounts. Neither observation established that the new form was responsible: the application coincided with changes to eligibility rules and a publicity campaign. But the observations exposed a gap between the official indicator and the experience that the indicator was supposed to represent.\nThe problem is not an argument against measurement. On the contrary, an institution that cannot describe the consequences of its decisions is poorly equipped to improve them. Nor is the solution simply to collect every conceivable indicator. Measurement has costs, and indicators themselves influence behaviour. A department rewarded for successful submissions may have little incentive to investigate failed attempts; one judged solely on call volumes may discourage useful conversations. The question is whether the measures chosen make the institution more attentive to its purpose or merely more efficient at reporting activity.\nAn alternative approach would combine completion data with a small, deliberately diverse sample of journeys, including unsuccessful ones. It would also ask whether costs had been transferred from the institution to residents and intermediaries. Such an approach would not produce a single reassuring number. It might, however, expose the kinds of inconvenience that an apparently successful reform can conceal. The distinction matters because a public service is not merely a transaction: it is a means of exercising an entitlement. The value of speed depends on who is able to reach the starting line. ",
+  "context_kind": "none",
+  "tasks": [
+    {
+      "id": "task.en.c1.reading.01.o01.case.1",
+      "sequence": 1,
+      "modality": "text",
+      "prompt": "Сформулируй основной тезис и различие между истинностью показателя и его валидностью.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.01.o01.case.2",
+      "sequence": 2,
+      "modality": "text",
+      "prompt": "Объясни две альтернативные причины роста обращений и почему предлагаемый дизайн измерения лучше.",
+      "assistance": "allowed_recorded",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready"
+    }
+  ],
+  "provenance": {
+    "type": "original_draft",
+    "source": "authoring/skills/c1_reading_writing.json"
+  },
+  "review_status": "draft",
+  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+}
