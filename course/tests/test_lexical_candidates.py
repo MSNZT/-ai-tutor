@@ -22,7 +22,11 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(result["eligible_rows"], 2)
         self.assertEqual([r["source_pos"] for r in result["candidate_rows"]], ["V", "N"])
         for row in result["candidate_rows"]:
-            self.assertEqual(len(row["exact_form_candidate_sense_ids"]), 2)
+            self.assertEqual(set(row["exact_form_candidate_sense_ids"]), {
+                "sense.en.a0.lexis.02.o02.009",
+                "sense.en.b2.lexis.02.o02.001",
+                "sense.en.b2.lexis.02.o02.002",
+            })
             self.assertEqual(row["status"], "needs_sense_theme_level_review")
         self.assertEqual(len(result["input_sha256"]), 64)
 
