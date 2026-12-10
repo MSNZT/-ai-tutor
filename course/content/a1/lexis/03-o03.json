@@ -132,6 +132,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.011",
+      "expression": "i'm free",
+      "meaning_ru": "Я свободен (есть время)",
+      "pos": "formula",
+      "example": "I'm free on Saturday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.012",
+      "expression": "sounds great",
+      "meaning_ru": "Звучит здорово / Отлично",
+      "pos": "formula",
+      "example": "Let's go for a walk. — Sounds great.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.013",
+      "expression": "let me know",
+      "meaning_ru": "Дай мне знать",
+      "pos": "formula",
+      "example": "Let me know when you're free.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.014",
+      "expression": "watch out",
+      "meaning_ru": "осторожно",
+      "pos": "formula",
+      "example": "Watch out! A car is coming.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +360,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (это верно). Is your name Sam? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.011.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm free on Saturday.» объясни по-русски значение выражения «i'm free».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.011.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (Я свободен (есть время)). Can we meet? ___ at six.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.012.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's go for a walk. — Sounds great.» объясни по-русски значение выражения «sounds great».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.012.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (Звучит здорово / Отлично). Coffee at five? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.013.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let me know when you're free.» объясни по-русски значение выражения «let me know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.013.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (Дай мне знать). ___ if you can come.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.014.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Watch out! A car is coming.» объясни по-русски значение выражения «watch out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.014.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (осторожно). ___! The floor is wet.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

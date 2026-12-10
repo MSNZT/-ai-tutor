@@ -192,6 +192,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o03.016",
+      "expression": "fed up with",
+      "meaning_ru": "сыт по горло (неформально)",
+      "pos": "phrase",
+      "example": "I'm fed up with the noise.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +474,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (вступить в клуб). She wants to ___ this term.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.016.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm fed up with the noise.» объясни по-русски значение выражения «fed up with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o03.016.production",
+      "sense_id": "sense.en.a2.lexis.01.o03.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сыт по горло (неформально)). She's ___ waiting.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

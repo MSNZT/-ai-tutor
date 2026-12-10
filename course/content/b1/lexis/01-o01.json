@@ -180,6 +180,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.015",
+      "expression": "relevant experience",
+      "meaning_ru": "подходящий опыт",
+      "pos": "phrase",
+      "example": "I have relevant experience in sales.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +444,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (пройти учебный курс). She wants to ___ in design.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.015.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have relevant experience in sales.» объясни по-русски значение выражения «relevant experience».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.015.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подходящий опыт). Do you have any ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

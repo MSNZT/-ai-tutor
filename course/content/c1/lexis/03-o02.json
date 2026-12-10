@@ -144,6 +144,18 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o02.012",
+      "expression": "read the room",
+      "meaning_ru": "уловить настроение аудитории (неформально)",
+      "pos": "idiom",
+      "example": "He failed to read the room.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -243,6 +255,15 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «It was a bit chaotic. — That's putting it mildly.» объясни по-русски значение выражения «that's putting it mildly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He failed to read the room.» объясни по-русски значение выражения «read the room».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

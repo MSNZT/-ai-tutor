@@ -83,3 +83,5 @@ Draft.12: 823 lexical records and 1660 lexical practice prompts, 223 new records
 
 ## Text grader draft.12
 `grading.TextGrader` connects private text practice scoring references with deterministic choice checks and provider-neutral structured free-response scoring. `grade_attempt` records provisional observations to PracticeStore and abstains without consuming attempt on provider failure. 25 draft benchmark probes, run locally with `uv run python scripts/evaluate_course_grading.py --model gemma-12b-q4 --output /tmp/course-grade.json`. No actual Mac inference tested here. See [GRADING_STANDARD.md](GRADING_STANDARD.md).
+
+Draft.13: 67 original contextual V1 expressions reused in V2 with manual goal mappings; 890 lexical records and 1792 lexical practice prompts. Crosswalk records material provenance, not learner-state equivalence.

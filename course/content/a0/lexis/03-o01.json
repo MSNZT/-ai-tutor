@@ -420,6 +420,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.035",
+      "expression": "dark blue",
+      "meaning_ru": "тёмно-синий",
+      "pos": "adjective",
+      "example": "This bag is dark blue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.036",
+      "expression": "light green",
+      "meaning_ru": "светло-зелёный",
+      "pos": "adjective",
+      "example": "That cup is light green.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o01.037",
+      "expression": "a glass of water",
+      "meaning_ru": "стакан воды",
+      "pos": "phrase",
+      "example": "A glass of water, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -1032,6 +1068,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (комната). Come into the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.035.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.035",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This bag is dark blue.» объясни по-русски значение выражения «dark blue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.035.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.035",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (тёмно-синий). My pen is ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.036.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.036",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That cup is light green.» объясни по-русски значение выражения «light green».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.036.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.036",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (светло-зелёный). The notebook is ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.037.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o01.037",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A glass of water, please.» объясни по-русски значение выражения «a glass of water».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o01.037.production",
+      "sense_id": "sense.en.a0.lexis.03.o01.037",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стакан воды). I'd like ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

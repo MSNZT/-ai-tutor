@@ -132,6 +132,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.011",
+      "expression": "on balance",
+      "meaning_ru": "в целом, взвесив всё",
+      "pos": "phrase",
+      "example": "On balance, the benefits outweigh the costs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o04.012",
+      "expression": "seek compensation",
+      "meaning_ru": "добиваться компенсации (формально)",
+      "pos": "collocation",
+      "example": "We intend to seek compensation.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +336,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (получать (формальный контекст)). Please ___ written consent.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.011.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «On balance, the benefits outweigh the costs.» объясни по-русски значение выражения «on balance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.011.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в целом, взвесив всё). ___, I'd support the proposal.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.012.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o04.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We intend to seek compensation.» объясни по-русски значение выражения «seek compensation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o04.012.production",
+      "sense_id": "sense.en.b2.lexis.02.o04.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (добиваться компенсации (формально)). The customer may ___ for the damage.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

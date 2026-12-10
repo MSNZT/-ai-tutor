@@ -25,3 +25,6 @@ Added 265 original sense records across all six levels, preserving prior sense I
 
 ## Draft.12 vocabulary expansion
 223 new original sense records with separate example and cloze contexts, explicit past forms and receptive-only colloquial variants. Total 823 records including 101 numbers; 806 distinct case-insensitive expressions including numbers; 1660 lexical practice prompts. Prior IDs retained by appending. Not a CEFR-complete vocabulary. Review and broader coverage remain pending.
+
+## Draft.13 project-original reuse
+67 previously unused contextual V1 expressions reused with manually selected goal/POS and occasional sense/register corrections; explicit source index -> V2 sense ID crosswalk in authoring/lexis/legacy_contextual_crosswalk.json. Existing V2 IDs unchanged; no learner mastery equivalence. 890 records, 1792 lexical practice prompts, 873 distinct case-insensitive expressions including numbers. Remaining legacy rows overlap or need review. The corpus-derived data is still not part of this original package.

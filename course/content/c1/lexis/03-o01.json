@@ -156,6 +156,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.013",
+      "expression": "subject to",
+      "meaning_ru": "при условии выполнения требования (формально)",
+      "pos": "phrase",
+      "example": "The offer is subject to approval.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.014",
+      "expression": "touch base",
+      "meaning_ru": "кратко связаться, свериться (неформальная деловая речь)",
+      "pos": "idiom",
+      "example": "Let's touch base next week.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +396,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (вместо (нейтрально)). Use this form ___ the old one.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.013.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The offer is subject to approval.» объясни по-русски значение выражения «subject to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.013.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (при условии выполнения требования (формально)). The agreement is ___ final review.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.014.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's touch base next week.» объясни по-русски значение выражения «touch base».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.014.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (кратко связаться, свериться (неформальная деловая речь)). I'll ___ with the team tomorrow.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

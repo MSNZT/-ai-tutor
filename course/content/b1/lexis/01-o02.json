@@ -180,6 +180,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.015",
+      "expression": "make ends meet",
+      "meaning_ru": "сводить концы с концами",
+      "pos": "idiom",
+      "example": "It's hard to make ends meet.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +444,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (репортёр). The ___ asked several questions.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.015.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's hard to make ends meet.» объясни по-русски значение выражения «make ends meet».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.015.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сводить концы с концами). Many families struggle to ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

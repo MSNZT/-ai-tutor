@@ -192,6 +192,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.016",
+      "expression": "i'm allergic to",
+      "meaning_ru": "У меня аллергия на",
+      "pos": "formula",
+      "example": "I'm allergic to peanuts.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.017",
+      "expression": "feel dizzy",
+      "meaning_ru": "чувствовать головокружение",
+      "pos": "collocation",
+      "example": "I feel dizzy today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +486,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (зарядное устройство). Can I borrow your phone ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.016.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm allergic to peanuts.» объясни по-русски значение выражения «i'm allergic to».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.016.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (У меня аллергия на). ___ shellfish.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.017.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I feel dizzy today.» объясни по-русски значение выражения «feel dizzy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.017.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чувствовать головокружение). Sometimes I ___ when I stand up.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

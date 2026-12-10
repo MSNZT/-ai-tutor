@@ -168,6 +168,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.014",
+      "expression": "hand in",
+      "meaning_ru": "сдавать (работу)",
+      "pos": "phrasal_verb",
+      "example": "Please hand in your homework.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -402,6 +414,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (фабрика, завод). Cars are made in a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.014.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please hand in your homework.» объясни по-русски значение выражения «hand in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.014.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сдавать (работу)). I need to ___ my assignment.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

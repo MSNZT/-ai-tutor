@@ -192,6 +192,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.016",
+      "expression": "available room",
+      "meaning_ru": "свободный номер",
+      "pos": "phrase",
+      "example": "Do you have an available room?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.017",
+      "expression": "the bill",
+      "meaning_ru": "счёт в ресторане (BrE)",
+      "pos": "noun",
+      "example": "Could we have the bill, please?",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +486,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (арендовать). Can we ___ a car here?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.016.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Do you have an available room?» объясни по-русски значение выражения «available room».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.016.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (свободный номер). Is there an ___ for tonight?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.017.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Could we have the bill, please?» объясни по-русски значение выражения «the bill».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.017.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (счёт в ресторане (BrE)). Can I have ___, please?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

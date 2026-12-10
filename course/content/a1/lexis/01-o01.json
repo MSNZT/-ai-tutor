@@ -228,6 +228,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.019",
+      "expression": "next door",
+      "meaning_ru": "по соседству",
+      "pos": "phrase",
+      "example": "A family lives next door.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -552,6 +564,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (дружелюбный). The staff are very ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.019.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A family lives next door.» объясни по-русски значение выражения «next door».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.019.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (по соседству). My friend lives ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

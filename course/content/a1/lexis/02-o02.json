@@ -192,6 +192,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.016",
+      "expression": "one-way ticket",
+      "meaning_ru": "билет в одну сторону",
+      "pos": "noun",
+      "example": "I'd like a one-way ticket.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.017",
+      "expression": "round-trip ticket",
+      "meaning_ru": "билет туда и обратно (AmE)",
+      "pos": "noun",
+      "example": "She needs a round-trip ticket.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.018",
+      "expression": "i'm into",
+      "meaning_ru": "я увлекаюсь (неформально); далее существительное или герундий",
+      "pos": "phrase",
+      "example": "I'm into music.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.019",
+      "expression": "go straight",
+      "meaning_ru": "идти прямо",
+      "pos": "collocation",
+      "example": "Go straight to the station.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +510,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (концерт). I bought tickets for the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.016.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like a one-way ticket.» объясни по-русски значение выражения «one-way ticket».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.016.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (билет в одну сторону). Can I buy a ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.017.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She needs a round-trip ticket.» объясни по-русски значение выражения «round-trip ticket».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.017.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (билет туда и обратно (AmE)). I'd like a ___ to Boston.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.018.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm into music.» объясни по-русски значение выражения «i'm into».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.018.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я увлекаюсь (неформально); далее существительное или герундий). ___ video games.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.019.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Go straight to the station.» объясни по-русски значение выражения «go straight».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.019.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (идти прямо). ___ for two blocks.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

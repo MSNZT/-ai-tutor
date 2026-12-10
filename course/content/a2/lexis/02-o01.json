@@ -156,6 +156,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o01.013",
+      "expression": "keep the noise down",
+      "meaning_ru": "вести себя потише",
+      "pos": "phrase",
+      "example": "Could you keep the noise down?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o01.014",
+      "expression": "hold on",
+      "meaning_ru": "подождать",
+      "pos": "phrasal_verb",
+      "example": "Hold on, I'll check.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +396,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (жалоба). I'd like to make a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.013.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Could you keep the noise down?» объясни по-русски значение выражения «keep the noise down».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.013.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вести себя потише). Please ___ after ten.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.014.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Hold on, I'll check.» объясни по-русски значение выражения «hold on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o01.014.production",
+      "sense_id": "sense.en.a2.lexis.02.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подождать). ___ a moment, please.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

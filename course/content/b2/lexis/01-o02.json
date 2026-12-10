@@ -180,6 +180,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.015",
+      "expression": "transferable skills",
+      "meaning_ru": "навыки, применимые в разных сферах",
+      "pos": "noun",
+      "example": "Highlight your transferable skills.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +444,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (истощение ресурсов). The report examines ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.015.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Highlight your transferable skills.» объясни по-русски значение выражения «transferable skills».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.015.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (навыки, применимые в разных сферах). Communication and teamwork are ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -132,6 +132,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.011",
+      "expression": "we both",
+      "meaning_ru": "мы оба",
+      "pos": "phrase",
+      "example": "We both speak English.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.012",
+      "expression": "at home",
+      "meaning_ru": "дома",
+      "pos": "phrase",
+      "example": "I'm at home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.013",
+      "expression": "are you ready",
+      "meaning_ru": "ты готов или вы готовы?",
+      "pos": "formula",
+      "example": "Are you ready, Sam?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.014",
+      "expression": "over there",
+      "meaning_ru": "вон там",
+      "pos": "phrase",
+      "example": "That bag is over there.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +360,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (скоро увидимся). Take care. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.011.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We both speak English.» объясни по-русски значение выражения «we both».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.011.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мы оба). ___ live here.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.012.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm at home.» объясни по-русски значение выражения «at home».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.012.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дома). She's ___ now.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.013.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Are you ready, Sam?» объясни по-русски значение выражения «are you ready».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.013.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ты готов или вы готовы?). ___? — Yes, I am.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.014.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That bag is over there.» объясни по-русски значение выражения «over there».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.014.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вон там). Look! It's ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

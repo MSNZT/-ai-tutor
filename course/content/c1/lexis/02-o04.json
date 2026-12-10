@@ -156,6 +156,42 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.013",
+      "expression": "make concessions",
+      "meaning_ru": "идти на уступки",
+      "pos": "collocation",
+      "example": "Both sides must make concessions.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.014",
+      "expression": "carry weight",
+      "meaning_ru": "иметь вес / влияние",
+      "pos": "collocation",
+      "example": "Her opinions carry weight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o04.015",
+      "expression": "reconcile the findings",
+      "meaning_ru": "согласовать результаты (устранить противоречия)",
+      "pos": "collocation",
+      "example": "We need to reconcile the findings.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +408,60 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (сокращать разрыв). We need to ___ between theory and practice.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.013.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Both sides must make concessions.» объясни по-русски значение выражения «make concessions».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.013.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (идти на уступки). We may need to ___ to reach a deal.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.014.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Her opinions carry weight.» объясни по-русски значение выражения «carry weight».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.014.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (иметь вес / влияние). These arguments may ___ with the board.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.015.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o04.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to reconcile the findings.» объясни по-русски значение выражения «reconcile the findings».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o04.015.production",
+      "sense_id": "sense.en.c1.lexis.02.o04.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (согласовать результаты (устранить противоречия)). How can we ___ from both studies?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -180,6 +180,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.015",
+      "expression": "find common ground",
+      "meaning_ru": "найти точки соприкосновения",
+      "pos": "collocation",
+      "example": "We need to find common ground.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.016",
+      "expression": "room for improvement",
+      "meaning_ru": "есть куда расти",
+      "pos": "collocation",
+      "example": "There's room for improvement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +456,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (обвинять официально в правонарушении). Police can ___ a suspect with an offence.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.015.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to find common ground.» объясни по-русски значение выражения «find common ground».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.015.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (найти точки соприкосновения). Despite our differences, let's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.016.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's room for improvement.» объясни по-русски значение выражения «room for improvement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.016.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (есть куда расти). The report is good, but there's ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

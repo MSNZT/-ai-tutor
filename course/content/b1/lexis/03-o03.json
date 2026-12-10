@@ -144,6 +144,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.012",
+      "expression": "get back to you",
+      "meaning_ru": "связаться с вами позже с ответом",
+      "pos": "phrase",
+      "example": "I'll get back to you tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +354,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (неудобство). Sorry for any ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.012.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll get back to you tomorrow.» объясни по-русски значение выражения «get back to you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.012.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (связаться с вами позже с ответом). Let me check and ___ by Friday.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

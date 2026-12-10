@@ -228,6 +228,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o02.019",
+      "expression": "had a good time",
+      "meaning_ru": "хорошо провёл время; прошедшая форма have a good time",
+      "pos": "collocation",
+      "example": "We had a good time at the party.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -552,6 +564,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (читать (past произносится /red/)). Yesterday I ___ a short story.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.019.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We had a good time at the party.» объясни по-русски значение выражения «had a good time».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o02.019.production",
+      "sense_id": "sense.en.a1.lexis.03.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (хорошо провёл время). I ___ yesterday.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

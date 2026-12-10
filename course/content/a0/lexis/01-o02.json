@@ -96,6 +96,18 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.008",
+      "expression": "no worries",
+      "meaning_ru": "Ничего страшного",
+      "pos": "formula",
+      "example": "Sorry I'm late. — No worries.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -222,6 +234,24 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (большое спасибо). ___ for the gift.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.008.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Sorry I'm late. — No worries.» объясни по-русски значение выражения «no worries».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.008.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (Ничего страшного). Sorry about the delay. — ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

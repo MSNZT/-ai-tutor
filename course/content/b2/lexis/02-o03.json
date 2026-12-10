@@ -156,6 +156,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.013",
+      "expression": "account for",
+      "meaning_ru": "объяснять причину различия",
+      "pos": "phrasal_verb",
+      "example": "This factor may account for the difference.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o03.014",
+      "expression": "cope with",
+      "meaning_ru": "справляться с",
+      "pos": "phrasal_verb",
+      "example": "She learned to cope with stress.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +396,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (запустить процесс (неформально)). We need someone to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.013.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This factor may account for the difference.» объясни по-русски значение выражения «account for».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.013.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (объяснять причину различия). How do we ___ the discrepancy?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.014.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She learned to cope with stress.» объясни по-русски значение выражения «cope with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o03.014.production",
+      "sense_id": "sense.en.b2.lexis.02.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (справляться с). How do you ___ pressure?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

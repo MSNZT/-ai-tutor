@@ -192,6 +192,30 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.016",
+      "expression": "sunny day",
+      "meaning_ru": "солнечный день",
+      "pos": "phrase",
+      "example": "It's a sunny day.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o03.017",
+      "expression": "it's chilly",
+      "meaning_ru": "прохладно (разговорное)",
+      "pos": "formula",
+      "example": "It's chilly this morning.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +486,42 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (выходные). See you next ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.016.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's a sunny day.» объясни по-русски значение выражения «sunny day».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.016.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (солнечный день). What a ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.017.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's chilly this morning.» объясни по-русски значение выражения «it's chilly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o03.017.production",
+      "sense_id": "sense.en.a1.lexis.01.o03.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (прохладно (разговорное)). Take a jacket; ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
