@@ -7,7 +7,7 @@
 | EDU-01 | Стандарт и исходная матрица A0–C1, аудит, контракт, fail-closed gate | draft delivered | review scope; атомарные outcomes и точная crosswalk ещё EDU-02 |
 | EDU-02 | Полная атомарная карта компетенций всех уровней | in progress | каждая группа раскрыта; шкала CEFR, условия, prerequisite, способ проверки, нет orphan |
 | EDU-03 | Полный переносимый schema/loader и генератор отчёта покрытия | pending | standalone tests, hash/path checks, fixtures, private assessment boundary, migrations |
-| EDU-04 | Полная грамматика A0–C1 | pending | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
+| EDU-04 | Полная грамматика A0–C1 | in progress | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
 | EDU-05 | Полная лексическая программа | pending | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
 | EDU-06 | Разнообразные учебные задания всех уровней | pending | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
 | EDU-07 | Полные reading/writing/speaking/mediation материалы | pending | жанры, объём, диалоги без сценарного ответа, монологи, дискуссии, развёрнутое письмо |
@@ -38,3 +38,7 @@ EDU-02 и EDU-03: разложить все 128 групп на атомарны
 ## Outcome policy
 
 Для всех 371 целей добавлены условия по уровню, кандидаты шкал CEFR, способы независимой проверки и требуемые виды evidence. Рекомендуемая предшествующая подготовка отделена от hard prerequisites, чтобы не блокировать placement искусственной линейной цепочкой. Это предварительная привязка к шкалам, а не утверждение соответствия конкретным дескрипторам. Проверены официальные страницы Council of Europe и British Council/EAQUALS; подробная экспертная сверка ещё открыта. Валидатор контролирует полноту policy и отсутствие циклов hard prerequisites. Следующий deliverable — переносимый reader, структура материалов, coverage и тесты.
+
+## Grammar draft.2
+
+Добавлены 35 самостоятельных обзорных модулей для всех грамматических групп A0–C1, с новыми русскоязычными объяснениями, примерами и ошибками. В них перенесены 124 legacy reference cards. Группы связаны с manifest; atomic outcome IDs пока только кандидаты, упражнения и delayed/transfer evidence не заполнены. Ни один outcome и release gate не переведён в reviewed/validated. Следующий шаг: независимый loader и проверки содержимого, затем поатомное расширение, практика и экспертная рецензия.
