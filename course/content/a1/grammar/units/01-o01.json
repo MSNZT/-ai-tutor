@@ -18,9 +18,18 @@
       "text": "Present Simple описывает привычки, факты и регулярность. I/you/we/they + base; he/she/it + форма с -s."
     },
     {
+      "type": "form",
+      "text": "Утверждение: подлежащее + смысловой глагол. У I/you/we/they базовая форма; у he/she/it и одного имени форма третьего лица."
+    },
+    {
+      "type": "contrast",
+      "text": "Present Simple подходит для расписания и устойчивых фактов, а не только привычек. I work here описывает обычное положение дел, не обязательно действие в момент речи."
+    },
+    {
       "type": "example",
       "examples": [
-        "I work on Mondays. She works on Fridays."
+        "I work on Mondays. She works on Fridays.",
+        "The train leaves at eight. My parents live nearby."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: My brother work in a bank. We works from home.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о привычке себя и друга.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты и твоя сестра учитесь в разных местах: ты учишься дома, она — в библиотеке. Расскажи об этом.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

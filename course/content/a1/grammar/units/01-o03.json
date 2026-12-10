@@ -18,9 +18,18 @@
       "text": "Do/does + subject + base в вопросе; don't/doesn't + base в отрицании. Does уже несёт признак третьего лица."
     },
     {
+      "type": "form",
+      "text": "В вопросе ставь do/does перед подлежащим; в отрицании — do not/does not после него. В обоих случаях основной глагол имеет базовую форму."
+    },
+    {
+      "type": "contrast",
+      "text": "С be не добавляй do: Is she tired? С обычным глаголом: Does she work? Сокращения don't/doesn't естественны."
+    },
+    {
       "type": "example",
       "examples": [
-        "Does he drive? He doesn't drive."
+        "Does he drive? He doesn't drive.",
+        "Do you walk to school? No, I don't. He doesn't walk."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.01.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Does Leo plays tennis? He don't play tennis.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.01.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Уточни, работает ли друг по субботам, и сообщи, что ты не работаешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты выбираешь кафе. Спроси, подают ли они завтрак, и скажи, что твой друг не пьёт кофе.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

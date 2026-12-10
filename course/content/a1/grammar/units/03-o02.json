@@ -18,9 +18,18 @@
       "text": "Count nouns имеют singular/plural; mass nouns обычно не считают поштучно. Для порции используй a piece of/a glass of и т.п."
     },
     {
+      "type": "form",
+      "text": "С исчисляемыми существительными возможны a/an, число и plural. Неисчисляемые в обычном значении требуют some, much или единицы измерения."
+    },
+    {
+      "type": "contrast",
+      "text": "Coffee может означать напиток вообще или порцию: two coffees в кафе естественно. Advice и information обычно не становятся count без piece/item of."
+    },
+    {
       "type": "example",
       "examples": [
-        "two chairs; some furniture; a piece of advice."
+        "two chairs; some furniture; a piece of advice.",
+        "I need some bread and two pieces of advice."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We bought two breads and an advice. Под bread имеется в виду хлеб вообще, а не два сорта.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Попроси стакан воды и два яблока.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На кухне попроси две бутылки воды, немного риса и три яйца.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

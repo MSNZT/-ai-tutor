@@ -18,9 +18,18 @@
       "text": "Mine/yours/his/hers/ours/theirs заменяют целую именную группу, после них не ставится существительное."
     },
     {
+      "type": "form",
+      "text": "My/her/our требуют существительного после себя; mine/hers/ours заменяют всю группу. His используется и перед существительным, и самостоятельно."
+    },
+    {
+      "type": "contrast",
+      "text": "Это не множественное число: hers/theirs пишутся без апострофа. В конструкции a friend of mine mine тоже самостоятельное."
+    },
+    {
       "type": "example",
       "examples": [
-        "This is my coat. It's mine."
+        "This is my coat. It's mine.",
+        "Your keys are here; mine are in my bag."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.02.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This is hers phone. These books are our's.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.02.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что красная чашка твоя, а синяя её.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.02.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На стойке потерянных вещей объясни, что этот чемодан твой, а те два — их.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

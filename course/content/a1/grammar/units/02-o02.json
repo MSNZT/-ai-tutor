@@ -18,9 +18,18 @@
       "text": "My/your/his/her/our/their определяют владельца; имя + 's также обозначает принадлежность. После множественного -s обычно один апостроф."
     },
     {
+      "type": "form",
+      "text": "My/your/his/her/its/our/their ставятся перед существительным. Для имени или одного владельца — 's; для обычного множественного на -s — апостроф после s."
+    },
+    {
+      "type": "contrast",
+      "text": "The girl's bike — велосипед одной девочки; the girls' bikes — велосипеды нескольких девочек. Нерегулярное plural без -s: children's toys."
+    },
+    {
       "type": "example",
       "examples": [
-        "This is Mia's bag. Their house is big."
+        "This is Mia's bag. Their house is big.",
+        "Our teacher's desk is near the window."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: The childrens toys are here. This is my parents car.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что это телефон твоей сестры и её сумка.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На работе покажи кабинет директора и скажи, что это его стол.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

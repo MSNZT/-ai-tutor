@@ -18,9 +18,18 @@
       "text": "This/that — один; these/those — несколько. Близость может быть физической или связанной с контекстом."
     },
     {
+      "type": "form",
+      "text": "This/that/these/those могут быть определителями перед существительным или самостоятельными указательными словами."
+    },
+    {
+      "type": "contrast",
+      "text": "Сравни These are nice. и These shoes are nice. Не нужно повторять название предмета, если оно уже понятно."
+    },
+    {
       "type": "example",
       "examples": [
-        "These shoes are cheap. That coat is expensive."
+        "These shoes are cheap. That coat is expensive.",
+        "I like this one, but those are too expensive."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This trousers are cheap. That boots are expensive.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сравни две пары обуви, ближнюю и дальнюю.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В магазине попроси показать одну дальнюю куртку и уточни цену близких ботинок.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

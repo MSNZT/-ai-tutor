@@ -18,9 +18,18 @@
       "text": "Be going to + base выражает намерение или прогноз по признакам. Форма be согласуется с субъектом."
     },
     {
+      "type": "form",
+      "text": "Be going to + base: I'm going to, she's going to, they're going to. В отрицании not после be, в вопросе be перед подлежащим."
+    },
+    {
+      "type": "contrast",
+      "text": "Going to + место может быть обычным движением: I'm going to school. Going to + глагол — намерение: I'm going to study. В разговоре gonna встречается перед глаголом, не вместо движения к месту."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'm going to study. They're going to travel."
+        "I'm going to study. They're going to travel.",
+        "Are you going to cook tonight? No, I'm going to order food."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.06.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We going to travel. Is he going to buys a ticket?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.06.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о двух планах на выходные.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты планируешь поездку. Спроси друга, собирается ли он ехать на поезде, и скажи, что сам собираешься ехать на автобусе.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

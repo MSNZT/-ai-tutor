@@ -18,9 +18,18 @@
       "text": "Some обычно в утверждениях и предложениях/просьбах, any — в отрицаниях и открытых вопросах. Any может означать «любой» в другом контексте."
     },
     {
+      "type": "form",
+      "text": "Some — неопределённое положительное количество; any в обычном отрицании означает отсутствие, в открытом вопросе — наличие вообще. Оба возможны с plural и mass."
+    },
+    {
+      "type": "contrast",
+      "text": "В предложении угощения или просьбе ожидаемый положительный ответ делает some естественным: Can I have some water? Any также может значить любой."
+    },
+    {
       "type": "example",
       "examples": [
-        "We have some milk. Do we have any eggs? Would you like some tea?"
+        "We have some milk. Do we have any eggs? Would you like some tea?",
+        "Can I have some sugar? We don't have any."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь some/any: Can I have ___ water? Sorry, we don't have ___ water.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Спроси, есть ли яйца, и ответь, что есть немного.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На пикнике предложи другу немного сока и спроси, есть ли у вас стаканы.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

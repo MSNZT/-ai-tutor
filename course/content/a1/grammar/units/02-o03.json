@@ -18,9 +18,18 @@
       "text": "Object pronouns me/you/him/her/it/us/them стоят после глагола или предлога, не в роли подлежащего."
     },
     {
+      "type": "form",
+      "text": "После действия или предлога: I → me, he → him, she → her, we → us, they → them. You и it не меняются."
+    },
+    {
+      "type": "contrast",
+      "text": "She calls him — она звонит ему; He calls her — он звонит ей. Местоимения не определяются родом русского существительного."
+    },
+    {
       "type": "example",
       "examples": [
-        "She knows me. Come with us."
+        "She knows me. Come with us.",
+        "They invited us. I sat next to her."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Me like she. Can you come with we?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что ты часто звонишь ей и работаешь с ним.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Попроси друга позвонить тебе и прийти вместе с вами.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

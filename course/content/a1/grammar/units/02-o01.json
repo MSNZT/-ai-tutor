@@ -18,9 +18,18 @@
       "text": "Be описывает состояние или личность, have/have got — наличие. Have you got...? и Do you have...? — две системы вопросов."
     },
     {
+      "type": "form",
+      "text": "Be + описание/место, have + предмет, have got + предмет. В отрицании: isn't/aren't, don't/doesn't have, haven't/hasn't got."
+    },
+    {
+      "type": "contrast",
+      "text": "Have got для наличия особенно часто встречается в британской разговорной речи. Have распространено повсеместно. Не смешивай вспомогательные глаголы разных моделей."
+    },
+    {
       "type": "example",
       "examples": [
-        "She's a student. She's got a laptop."
+        "She's a student. She's got a laptop.",
+        "Is she at home? Does she have a key? Has she got a key?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.02.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Does he has a car? Does she have got a dog?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.02.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Уточни наличие телефона двумя естественными способами.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.02.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Друг ищет жильё: спроси, есть ли в квартире балкон (have got), и скажи, что квартира небольшая.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

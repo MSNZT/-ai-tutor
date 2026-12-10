@@ -18,9 +18,18 @@
       "text": "And добавляет, but противопоставляет, because объясняет причину. Соединяй идеи, не просто перечисляй слова."
     },
     {
+      "type": "form",
+      "text": "And соединяет добавление; but — контраст; because вводит причину. Причину можно поставить до или после основной части."
+    },
+    {
+      "type": "contrast",
+      "text": "Because I was tired, I stayed home. и I stayed home because I was tired. передают одинаковую причину. But не заменяет because."
+    },
+    {
       "type": "example",
       "examples": [
-        "I stayed home because I was tired."
+        "I stayed home because I was tired.",
+        "I like the flat, but it's small. I want to move because my office is far away."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.06.o05.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Соедини по смыслу: It was cold. We went outside. We wanted to walk.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.06.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что хотел выйти, но остался дома, потому что устал.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни выбор гостиницы: она маленькая и чистая, но далеко от центра; ты выбрал её, потому что она недорогая.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

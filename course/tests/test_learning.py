@@ -108,3 +108,18 @@ class LearningTests(unittest.TestCase):
             db.execute("UPDATE meta SET value='old' WHERE key='version'")
         with self.assertRaisesRegex(ValueError,"pinned"):
             PracticeStore(self.path,self.course)
+
+    def test_expanded_a1_practice_and_delayed_boundary(self):
+        target="en.a1.grammar.06.o01"
+        self.store.mark_taught("p",target)
+        for phase in ("recognition","controlled","contrast","transfer","application"):
+            p=self.store.present("p",target)
+            self.assertEqual(p["task"]["phase"],phase)
+            self.assertFalse(p["previously_presented"])
+            self.answer(p)
+        self.time+=timedelta(hours=23,minutes=59)
+        self.assertEqual(self.store.plan_target("p",target)["reason"],"minimum_retention_interval")
+        self.time+=timedelta(minutes=1)
+        p=self.store.present("p",target)
+        self.assertEqual(p["task"]["phase"],"retention")
+        self.assertEqual(p["purpose"],"delayed_practice")

@@ -18,9 +18,18 @@
       "text": "Always/usually/often/sometimes/never обычно перед смысловым глаголом, после be; sometimes также возможен в начале."
     },
     {
+      "type": "form",
+      "text": "Обычная позиция наречия — перед смысловым глаголом, после be. Частотность можно передать и выражениями every day, once a week, обычно в конце."
+    },
+    {
+      "type": "contrast",
+      "text": "Never уже содержит отрицательный смысл: I never go there. Не добавляй don't в нейтральной стандартной речи. Sometimes допускает разные позиции."
+    },
+    {
       "type": "example",
       "examples": [
-        "I often walk. She is never late."
+        "I often walk. She is never late.",
+        "Sometimes I cycle to work. I'm often busy on Mondays."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.01.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I don't never eat meat. She always is busy. Используй нейтральный порядок.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.01.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о привычке и состоянии с двумя наречиями частотности.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши свой график: ты обычно встаёшь рано и часто бываешь уставшим вечером.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

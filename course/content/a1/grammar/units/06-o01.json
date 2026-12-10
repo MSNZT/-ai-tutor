@@ -18,9 +18,18 @@
       "text": "Present Continuous = am/is/are + -ing для происходящего сейчас/временного; Simple для привычек и многих состояний. Не все глаголы естественны в continuous."
     },
     {
+      "type": "form",
+      "text": "Simple: base/-s. Continuous: am/is/are + -ing. Для отрицания и вопроса перемещай или отрицай be: Are you working? I'm not working."
+    },
+    {
+      "type": "contrast",
+      "text": "I live here — устойчивое положение; I'm staying here this week — временное. Know, want, like часто обозначают состояния и обычно не требуют continuous."
+    },
+    {
       "type": "example",
       "examples": [
-        "I usually work at home. Today I'm working in the office."
+        "I usually work at home. Today I'm working in the office.",
+        "He usually walks to work, but today he's taking the bus."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.06.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She is go to school every day. Look! She runs now.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.06.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что обычно пьёшь чай, но сейчас пьёшь кофе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На звонке объясни, что обычно готовишь вечером, а сейчас ждёшь доставку.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

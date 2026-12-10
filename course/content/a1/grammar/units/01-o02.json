@@ -18,9 +18,18 @@
       "text": "В третьем лице добавляется -s; -es после ch/sh/s/x и у do/go; consonant+y → -ies. Have → has."
     },
     {
+      "type": "form",
+      "text": "После большинства глаголов добавь -s. После шипящих и ряда других окончаний — -es; согласная + y меняется на -ies, гласная + y сохраняется. Have → has."
+    },
+    {
+      "type": "contrast",
+      "text": "Сравни plays и studies; окончания выбираются по форме глагола, не по значению. В вопросе с does эти окончания на смысловом глаголе исчезают."
+    },
+    {
       "type": "example",
       "examples": [
-        "He watches TV. She studies English."
+        "He watches TV. She studies English.",
+        "She plays chess. He carries a bag. It goes fast."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: He plaies chess and she carrys a bag.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши, что Анна ходит на работу и смотрит фильмы.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о соседке: она моет машину, занимается английским и имеет собаку.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

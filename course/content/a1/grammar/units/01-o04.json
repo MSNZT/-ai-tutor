@@ -18,9 +18,18 @@
       "text": "WH-вопрос к дополнению: WH + do/does + subject + base. Если who/what само подлежащее, do обычно не нужно."
     },
     {
+      "type": "form",
+      "text": "Сначала определи, какая информация неизвестна. Если неизвестен исполнитель действия, who/what занимает позицию подлежащего; если неизвестен объект или обстоятельство, обычно нужен do/does."
+    },
+    {
+      "type": "contrast",
+      "text": "Who helps you? — кто помогает тебе; Who do you help? — кому помогаешь ты. Перестановка меняет роли участников."
+    },
+    {
       "type": "example",
       "examples": [
-        "Who lives here? Who do you know?"
+        "Who lives here? Who do you know?",
+        "What makes that noise? What do you hear?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.01.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Where does your sister works? Who does lives next door?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.01.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Узнай, где человек работает и кто работает с ним.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.01.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На новом месте узнай, кто отвечает за приём посетителей и во сколько он начинает работать.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

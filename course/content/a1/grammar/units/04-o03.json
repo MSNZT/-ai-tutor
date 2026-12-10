@@ -18,9 +18,18 @@
       "text": "In — внутри/месяц; on — поверхность/день; at — точка/время. To/from обозначают движение к/от; into — внутрь. Конкретные сочетания запоминаются."
     },
     {
+      "type": "form",
+      "text": "At — точка/время на часах; on — день/поверхность; in — период/внутреннее пространство. To/from обозначают направление, into — переход внутрь."
+    },
+    {
+      "type": "contrast",
+      "text": "At the station описывает место встречи, to the station — направление. Home часто без to: go home; at home — местоположение."
+    },
+    {
       "type": "example",
       "examples": [
-        "at six on Friday; in May; go to school."
+        "at six on Friday; in May; go to school.",
+        "The keys are on the table. The meeting is at noon on Tuesday."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Let's meet in the station in Tuesday at 6. Место встречи — у станции.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Назначь встречу у станции в пятницу в 7 и предложи пойти в кафе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни маршрут: ты выходишь из офиса, идёшь в парк и встречаешь друга там в субботу в полдень.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

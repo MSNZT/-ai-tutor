@@ -125,7 +125,7 @@ class TestCourseValidator(unittest.TestCase):
         for u in units:
             tasks = p.list_tasks(u["id"])
             expected = ["recognition", "controlled", "transfer", "retention"]
-            if u["id"].startswith("material.en.a0."):
+            if u["id"].startswith(("material.en.a0.", "material.en.a1.")):
                 expected = ["recognition", "controlled", "contrast", "transfer", "application", "retention"]
                 steps = p.material(u["id"])["steps"]
                 self.assertEqual([s["type"] for s in steps], ["meaning", "form", "contrast", "example", "pitfall"])
@@ -139,7 +139,7 @@ class TestCourseValidator(unittest.TestCase):
                     self.assertEqual(task["evidence_candidate"], "recognition")
                 ids.add(task["id"])
             self.assertNotIn("tasks", p.material(u["id"]))
-        self.assertEqual(len(ids), 568)
+        self.assertEqual(len(ids), 620)
 
     def test_scoring_key_hash(self):
         entry = module.load(self.root, "manifest.json")["scoring_keys"][0]

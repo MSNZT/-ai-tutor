@@ -18,9 +18,18 @@
       "text": "Императив — base verb без явного you; Don't + base — запрет. Please смягчает просьбу."
     },
     {
+      "type": "form",
+      "text": "Императив начинается с базовой формы глагола; для запрета don't + base. Подлежащее you обычно не произносится."
+    },
+    {
+      "type": "contrast",
+      "text": "Please может стоять в начале или конце. Для дружеского совета иногда естественнее You can...; это грамматически допустимо, но не императив."
+    },
+    {
       "type": "example",
       "examples": [
-        "Open the door, please. Don't touch that."
+        "Open the door, please. Don't touch that.",
+        "Please wait here. Don't leave your bag outside."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.04.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: To turn left at the light. Don't to cross the road here.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.04.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни дорогу: иди прямо и не поворачивай направо.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни гостю, как пользоваться комнатой: положить ключ на стол, закрыть дверь и не выключать свет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

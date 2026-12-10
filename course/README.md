@@ -93,3 +93,7 @@ Draft.13 corpus authoring: `python3 course/corpus_workspace.py --lexicon data/le
 All 16 A0 grammar outcomes now have form and contrast explanations, an additional example and two new context/contrast tasks. Six practice stages including recognition; retention remains delayed by at least 24 hours after application. 32 new tasks, 568 grammar prompts and 2,720 total practice prompts. A1–C1 unchanged. Draft only; no new exam or reviewed evidence. Existing draft profile stores remain pinned; no automatic migration.
 
 Draft.15 grading: real draft.13 Gemma run 21/25, 19/23 model, zero invalid formats. Nine authored task-specific scoring criteria, scoped single-word lexical evidence guard, 36 total benchmark probes. No new learner material, no real draft.15 inference. Version bumped for changed private scoring hashes. See GRADING_STANDARD.md.
+
+## Draft.16 A1 grammar depth
+
+Expanded all 26 A1 grammar outcomes with two additional teaching steps, one additional example, contrast repair and practical application, plus separate authored scoring criteria for each of the 52 new tasks. A0 and A1 now each use six practice stages including recognition; A2–C1 retain four. 620 grammar prompts and 2,772 total practice prompts. Original prompts and IDs retained. Draft content only; no new verified learning evidence. Version bumped; existing draft learner stores remain pinned.

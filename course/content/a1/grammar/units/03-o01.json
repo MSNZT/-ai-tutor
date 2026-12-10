@@ -18,9 +18,18 @@
       "text": "A/an вводит один неизвестный предмет; the обозначает конкретный или уже известный; общий plural/mass обычно без артикля."
     },
     {
+      "type": "form",
+      "text": "A/an — один представитель исчисляемой группы, впервые упомянутый или не определённый. The — определённый по контексту объект. Для общего значения plural/mass обычно нулевой артикль."
+    },
+    {
+      "type": "contrast",
+      "text": "The coffee on the table — конкретный кофе; I like coffee — кофе вообще. Не считай, что первое упоминание всегда требует a: the door возможно, если понятно, о какой двери речь."
+    },
+    {
       "type": "example",
       "examples": [
-        "I saw a dog. The dog was black. Dogs are friendly."
+        "I saw a dog. The dog was black. Dogs are friendly.",
+        "There's a café near my house. The café opens at nine. I like coffee."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь артикль или —: I have ___ umbrella. ___ umbrella is green. I like ___ rain.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о покупке книги и её цвете, затем скажи, что любишь книги вообще.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о новом велосипеде: ты купил велосипед, он синий, тебе вообще нравятся велосипеды.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

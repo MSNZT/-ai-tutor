@@ -18,9 +18,18 @@
       "text": "Короткие прилагательные чаще -er/-est, длинные more/most; good/bad → better/worse → best/worst. Than после сравнительной; the перед типичной превосходной."
     },
     {
+      "type": "form",
+      "text": "Односложные обычно -er/-est; при конечной согласной после короткой гласной возможна удвоенная буква: big → bigger. Happy → happier. Длинные — more/most."
+    },
+    {
+      "type": "contrast",
+      "text": "Сравнение двух: cheaper than. Лучший в заданной группе: the cheapest. Good → better → best; bad → worse → worst."
+    },
+    {
       "type": "example",
       "examples": [
-        "This is cheaper than that. It's the best option."
+        "This is cheaper than that. It's the best option.",
+        "This room is bigger than that one. It's the most comfortable room here."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This bag is more lighter. That's the most cheap bag in the shop.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сравни два отеля и выбери лучший.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сравни три билета: второй дороже первого, третий — самый дешёвый.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

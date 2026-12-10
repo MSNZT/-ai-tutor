@@ -18,9 +18,18 @@
       "text": "Very/really усиливают прилагательное; not very смягчает. Too означает избыточность, не просто very."
     },
     {
+      "type": "form",
+      "text": "Very/really + adjective усиливают описание; quite может выражать умеренность, в зависимости от прилагательного и варианта английского. Not very + adjective смягчает отрицательную оценку."
+    },
+    {
+      "type": "contrast",
+      "text": "Too hot означает жарче, чем нужно, а very hot только высокую температуру. Too + adjective + to + verb показывает, что действие затруднено."
+    },
+    {
       "type": "example",
       "examples": [
-        "It's really cold. The bag isn't very heavy."
+        "It's really cold. The bag isn't very heavy.",
+        "The soup is really good, but it's too hot to eat."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.05.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I am too happy with my new room. Передай просто сильную радость, без избыточности.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.05.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши хороший, но не очень дешёвый ресторан.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши две вещи: чемодан очень тяжёлый, а коробка слишком тяжёлая, чтобы её поднять.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

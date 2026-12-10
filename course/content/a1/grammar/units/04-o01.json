@@ -18,9 +18,18 @@
       "text": "There is/are вводит наличие: is с singular или mass, are с plural. Вопрос Is/Are there...?"
     },
     {
+      "type": "form",
+      "text": "There is + один предмет или неисчисляемое; there are + несколько. Для отрицания — there isn't/aren't; для вопроса — Is/Are there...?"
+    },
+    {
+      "type": "contrast",
+      "text": "There is a bank near here вводит объект; The bank is near here сообщает о знакомом объекте. В разговоре there's иногда употребляется с plural, но в учебном письме используй there are."
+    },
+    {
       "type": "example",
       "examples": [
-        "There's a shop nearby. There are two parks."
+        "There's a shop nearby. There are two parks.",
+        "There isn't any milk. Are there any eggs?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: There are a desk. Is there any chairs?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши комнату с одной кроватью и двумя окнами.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.04.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты описываешь гостиницу: есть бассейн, нет ресторанов. Спроси, есть ли лифт.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

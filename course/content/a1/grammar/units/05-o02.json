@@ -18,9 +18,18 @@
       "text": "Would like + noun/to + verb — вежливое желание сейчас; like + -ing — общее предпочтение. Like + to тоже возможно в других контекстах."
     },
     {
+      "type": "form",
+      "text": "Would like + noun/to + base выражает желание, often конкретное. Like + -ing или to-infinitive может обозначать привычное предпочтение."
+    },
+    {
+      "type": "contrast",
+      "text": "I'd like coffee — я хотел бы кофе; I like coffee — я люблю кофе. Would like не требует -ing для обозначения желаемого действия."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'd like some tea. I like cooking."
+        "I'd like some tea. I like cooking.",
+        "I'd like to book a table. I like eating outside."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I'd like ordering a pizza. I like cook on Sundays.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Закажи кофе и скажи, что любишь готовить дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В путешествии скажи, что хотел бы посетить музей сегодня, а вообще любишь гулять по городу.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

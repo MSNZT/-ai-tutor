@@ -18,9 +18,18 @@
       "text": "Past Simple — завершённое прошлое. Be: was с I/he/she/it, were с you/we/they. Regular -ed; go/went, see/saw, have/had и другие irregular."
     },
     {
+      "type": "form",
+      "text": "Was/were — прошедшие формы be. Обычные глаголы имеют одну past-форму для всех лиц: worked, visited, went, saw. При regular -ed бывают изменения: study → studied."
+    },
+    {
+      "type": "contrast",
+      "text": "Be связывает с состоянием/местом; действие выражается отдельным past-глаголом. I was at home; I watched a film. Не добавляй was перед watched."
+    },
+    {
       "type": "example",
       "examples": [
-        "I was tired. We went home. She called me."
+        "I was tired. We went home. She called me.",
+        "They were tired, so they went home and slept."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.06.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We was late. He goed home and studyed.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.06.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о вчерашнем дне: был дома, посмотрел фильм, увидел друга.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о выходном: вы были в парке, купили мороженое и навестили друга.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

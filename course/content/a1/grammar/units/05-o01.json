@@ -18,9 +18,18 @@
       "text": "Can + base выражает способность или разрешение; Could you...? — вежливая просьба, can тоже возможен. После модального нет to или -s."
     },
     {
+      "type": "form",
+      "text": "Can/could + base: I can, she can; форма не меняется. В вопросе модальный стоит перед подлежащим. Can't выражает отсутствие способности или запрет."
+    },
+    {
+      "type": "contrast",
+      "text": "Can I...? — просьба о разрешении; Could you...? — более мягкая просьба к собеседнику. Could не всегда обозначает прошлое."
+    },
+    {
       "type": "example",
       "examples": [
-        "I can swim. Could you help me?"
+        "I can swim. Could you help me?",
+        "Can I sit here? Could you open the window, please?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She cans swim. Could you to wait?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Попроси помощи в магазине и спроси разрешение примерить вещь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В библиотеке спроси, можно ли здесь зарядить телефон, и вежливо попроси сотрудника помочь.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Many с исчисляемым plural, much с неисчисляемым, a lot of с обоими. В вопросе how much/many спрашивает количество."
     },
     {
+      "type": "form",
+      "text": "How many + plural count; how much + mass. A lot of подходит обоим. Much в положительном разговорном утверждении часто заменяется a lot of."
+    },
+    {
+      "type": "contrast",
+      "text": "How much is it? спрашивает цену, даже если товар исчисляемый. How many tickets? спрашивает число билетов."
+    },
+    {
       "type": "example",
       "examples": [
-        "How many cups? How much water?"
+        "How many cups? How much water?",
+        "How much rice do we need? How many bags do we need?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.03.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: How many time do we have? How much tickets do we need?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.03.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Спроси, сколько у нас молока и стульев.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.03.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Перед поездкой узнай, сколько денег и сколько чемоданов берёт друг.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

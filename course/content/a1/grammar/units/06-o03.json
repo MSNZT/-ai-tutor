@@ -18,9 +18,18 @@
       "text": "Did + subject + base в вопросе, didn't + base в отрицании. Was/were образуют вопрос сами."
     },
     {
+      "type": "form",
+      "text": "Did + subject + base; subject + didn't + base. Did уже передаёт прошлое, поэтому went → go, bought → buy. С be: Was/Were ...?"
+    },
+    {
+      "type": "contrast",
+      "text": "Who called? — вопрос к подлежащему без did. Who did you call? — вопрос к объекту. Для базового общего вопроса используй did."
+    },
+    {
       "type": "example",
       "examples": [
-        "Did you go? I didn't go. Were you there?"
+        "Did you go? I didn't go. Were you there?",
+        "Did she see you? No, she didn't. Was she at work?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a1.grammar.06.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Did you bought a ticket? I didn't went.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a1.grammar.06.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Уточни, звонил ли друг вчера, и скажи, что ты не звонил.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a1.grammar.06.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "После встречи спроси, получил ли друг сообщение, и скажи, что не видел его ответа.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
