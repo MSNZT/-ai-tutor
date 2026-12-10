@@ -50,7 +50,7 @@ class CoursePackage:
         # Only the supported explanation schema is currently exposed. Do not
         # return future task/scoring payloads without a separate allowlist.
         entry = self._materials[iid]
-        if entry["kind"] not in ("explanation", "grammar_unit", "lexical_unit", "skill_case"):
+        if entry["kind"] not in ("explanation", "grammar_unit", "lexical_unit", "skill_case", "audio_unit"):
             raise ValueError("Unsupported learner material kind")
         import hashlib
         raw = read(self.root, entry["path"]).read_bytes()
@@ -65,11 +65,13 @@ class CoursePackage:
                 allowed += ("alphabet_reference", "alphabet_note")
         if entry["kind"] == "skill_case":
             allowed = tuple(k for k in allowed if k != "steps") + ("domain", "stimulus", "context_kind")
+        if entry["kind"] == "audio_unit":
+            allowed = tuple(k for k in allowed if k != "steps") + ("domain",)
         return {k: deepcopy(payload[k]) for k in allowed}
 
     def list_tasks(self, iid):
         entry = self._materials[iid]
-        if entry["kind"] not in ("grammar_unit", "lexical_unit", "skill_case"):
+        if entry["kind"] not in ("grammar_unit", "lexical_unit", "skill_case", "audio_unit"):
             return []
         import hashlib
         raw = read(self.root, entry["path"]).read_bytes()
@@ -80,6 +82,9 @@ class CoursePackage:
             return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
         if entry["kind"] == "skill_case":
             fields = ("id", "sequence", "modality", "prompt", "assistance", "evidence_candidate", "availability")
+            return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
+        if entry["kind"] == "audio_unit":
+            fields = ("id", "sequence", "modality", "prompt", "clip_id", "requirements", "assistance", "evidence_candidate", "availability")
             return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
         fields = ("id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate")
         result = [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]

@@ -48,3 +48,7 @@ Manifest `grammar_recognition` contains public/key paths and SHA-256. Bank has o
 ## Skill cases draft.7
 
 `skill_case` has one atomic outcome, public stimulus, teaching strategy, domain, context_kind, two sequential task prompts with modality and availability. `skill_scoring` per level: key per task and private context per interlocutor/audio case; SHA-256, revision and references validated. `text_ready`, `requires_speech_runtime`, `awaiting_audio_asset` are execution prerequisites, not mastery. Do not downgrade speech to text or reveal audio transcripts for listening credit. Teacher and scorer roles must be isolated during assessment; the local files are not secure exam storage. No independent form, runtime, audio assets or scoring calibration yet.
+
+## Audio units draft.8
+
+`audio_unit` targets one atomic listening/phonology goal, with two public prompts, stable clip IDs when input is required, requirements and evidence modality. Private `audio_scoring` files hash-indexed by level contain criteria and recording scripts, one per clip with ordered speaker/text/direction segments. `hear`, `say`, `hear_say` must preserve real input/output modality. `awaiting_reviewed_audio` and `requires_speech_runtime` are draft blockers; no transcript substitution, no synthetic waveform or STT alone as acoustic proficiency. Keep reviewer and recording tools separate from learner reader.

@@ -51,3 +51,7 @@ Optional offline candidate preparation: `python3 course/lexical_candidates.py --
 123 skill cases across reading (31), writing (20), speaking (31), pragmatics (28), integration (13), with 246 linked prompts, original sources and separate criteria/role context. See [SKILLS_STANDARD.md](SKILLS_STANDARD.md). 5 cases await audio assets; speech cases require runtime. `reader.py --allow-draft tasks material.en.b1.speaking.01.o01.case` returns public tasks only. No transcript-only speaking score.
 
 Use `python3 course/compile_skills.py --check` to verify all authored case, public stimulus and private scoring artifacts. In current draft only, omit `--check` to rebuild files after editing original sources; reviewed or revised files are not overwritten. Role policies and audio scripts are not provided by learner reader.
+
+## Audio practice draft.8
+
+57 audio units with 114 tasks: 77 hear, 29 say, 8 hear_say. 85 private clip scripts (131 segments), plus five older integrated scripts. `reader.py --allow-draft tasks material.en.a0.listening.01.o01.audio` returns prompts and clip IDs, never recording transcripts or criteria. See [AUDIO_STANDARD.md](AUDIO_STANDARD.md). No actual recordings are shipped; speech runtime/verified audio required.

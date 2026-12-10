@@ -10,11 +10,13 @@ if __package__:
     from .recognition import check_recognition
     from .lexical_schema import check_lexical_keys
     from .skill_schema import check_skill_keys
+    from .audio_schema import check_audio_keys
 else:
     from material_schema import check_material
     from recognition import check_recognition
     from lexical_schema import check_lexical_keys
     from skill_schema import check_skill_keys
+    from audio_schema import check_audio_keys
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -139,6 +141,8 @@ def validate(root, release=False):
     grammar_tasks = {}
     lexical_tasks = {}
     skill_tasks = {}
+    audio_tasks = {}
+    audio_clips = {}
     skill_contexts = {}
     lexical_senses = set()
     for kind in ("materials", "assessments", "assets"):
@@ -179,6 +183,17 @@ def validate(root, release=False):
                             skill_tasks[tid] = (item["id"],item["revision"],item["objective_ids"][0],payload["level"],payload["domain"])
                         if payload["context_kind"] != "none":
                             skill_contexts[item["id"]] = (item["revision"],payload["context_kind"],payload["level"])
+                    if item["kind"] == "audio_unit":
+                        for task in payload["tasks"]:
+                            tid = task["id"]
+                            if tid in audio_tasks:
+                                errors.append(f"duplicate audio task ID: {tid}")
+                            audio_tasks[tid] = (item["id"],item["revision"],item["objective_ids"][0],payload["level"])
+                            cid = task["clip_id"]
+                            if cid is not None:
+                                if cid in audio_clips:
+                                    errors.append(f"duplicate audio clip ID: {cid}")
+                                audio_clips[cid] = (tid,payload["level"])
             except (OSError, ValueError, TypeError, KeyError, IndexError) as e:
                 errors.append(f"{iid}: {e}")
             if kind != "assets":
@@ -221,6 +236,9 @@ def validate(root, release=False):
     if set(skill_tasks) & (set(grammar_tasks) | set(lexical_tasks)):
         errors.append("duplicate cross-domain skill task ID")
     errors.extend(check_skill_keys(root, m.get("skill_scoring", []), read, skill_tasks, skill_contexts, LEVELS))
+    if set(audio_tasks) & (set(grammar_tasks) | set(lexical_tasks) | set(skill_tasks)):
+        errors.append("duplicate cross-domain audio task ID")
+    errors.extend(check_audio_keys(root, m.get("audio_scoring", []), read, audio_tasks, audio_clips, LEVELS))
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:
