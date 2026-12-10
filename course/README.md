@@ -72,3 +72,6 @@ Offline TTS decision: no mandatory human recordings. `audio_render.py` creates v
 
 ## Draft.10 lexical expansion
 265 additional sense records, 600 total (including 101 numbers), 1225 lexical practice prompts. 590 distinct case-insensitive expressions including numbers; not a certified vocabulary count. Per-sense receptive-first and explicit inflected scoring reference. No new assessment items. Course version bumped; existing draft exam sessions and audio indexes remain pinned to their original version and must not silently migrate. No actual learner migration performed.
+
+## Draft.11 checkpoints
+263 supplementary diagnostic items across all levels, 122 grammar and 141 other domains. Combined with 108 existing form items, all 371 outcomes now have at least one draft independent item by inventory. 12 forms unchanged; none calibrated. `python3 course/compile_checkpoints.py --check`, `checkpoints.CheckpointPackage(..., allow_draft=True)` public tasks and trusted context/scorer methods. 31 added audio scripts (139 total planned, zero verified). Do not use item coverage as a proficiency claim.

@@ -8,9 +8,11 @@ import sys
 if __package__:
     from .validate import load, read, validate, LEVELS, DOMAINS
     from .recognition import read_bank
+    from .checkpoint_schema import read_checked
 else:
     from validate import load, read, validate, LEVELS, DOMAINS
     from recognition import read_bank
+    from checkpoint_schema import read_checked
 
 class CoursePackage:
     def __init__(self, root=None, *, allow_draft=False):
@@ -111,6 +113,7 @@ class CoursePackage:
         return {"levels": by_level, "warning": "Records count senses and expressions, including repeated forms and numbers. Not unique words or mastery."}
 
     def coverage(self):
+        checkpoints = {t["outcome_id"] for e in self._manifest["checkpoint_banks"] for t in read_checked(self.root, e, read)["tasks"]}
         result = {}
         for level in LEVELS:
             domains = {}
@@ -123,6 +126,8 @@ class CoursePackage:
                     "outcomes": len(outcomes),
                     "outcomes_with_direct_material": sum(bool(o["materials"]) for o in outcomes),
                     "outcomes_with_assessment": sum(bool(o["assessments"]) for o in outcomes),
+                    "outcomes_with_checkpoint": sum(o["id"] in checkpoints for o in outcomes),
+                    "outcomes_with_any_draft_independent_item": sum(bool(o["assessments"]) or o["id"] in checkpoints for o in outcomes),
                     "validated_outcomes": sum(o["status"] == "validated" for o in outcomes),
                 }
             gates = self._manifest["release_gates"][level]

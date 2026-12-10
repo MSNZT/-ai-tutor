@@ -55,6 +55,16 @@ def recording_queue(root=ROOT):
             task = tasks[key["task_id"]]
             jobs.append({"clip_id":task["clip_id"],"level":form["level"],"task_id":task["id"],
                          "segments":key["segments"],"source_kind":"assessment","required_review_checks":sorted(REVIEW_CHECKS)})
+    # Separate supplemental check recordings from both practice and exam forms.
+    for entry in manifest["checkpoint_banks"]:
+        public = json.loads(read(root, entry["path"]).read_text(encoding="utf-8"))
+        private = json.loads(read(root, entry["scoring_path"]).read_text(encoding="utf-8"))
+        tasks = {t["id"]: t for t in public["tasks"]}
+        for key in private["keys"]:
+            if key["segments"]:
+                t = tasks[key["task_id"]]
+                jobs.append({"clip_id":t["clip_id"],"level":entry["level"],"task_id":t["id"],
+                             "segments":key["segments"],"source_kind":"checkpoint","required_review_checks":sorted(REVIEW_CHECKS)})
     if len({j["clip_id"] for j in jobs}) != len(jobs):
         raise ValueError("Duplicate recording job")
     for j in jobs:

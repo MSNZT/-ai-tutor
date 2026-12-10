@@ -12,6 +12,7 @@ if __package__:
     from .skill_schema import check_skill_keys
     from .audio_schema import check_audio_keys
     from .assessment_schema import check_assessments
+    from .checkpoint_schema import check_checkpoints
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -19,6 +20,7 @@ else:
     from skill_schema import check_skill_keys
     from audio_schema import check_audio_keys
     from assessment_schema import check_assessments
+    from checkpoint_schema import check_checkpoints
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -245,6 +247,10 @@ def validate(root, release=False):
         errors.extend(check_assessments(root, m, objectives, read, LEVELS))
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as e:
         errors.append(f"invalid assessment package: {e}")
+    try:
+        errors.extend(check_checkpoints(root, m, objectives, read, LEVELS))
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as e:
+        errors.append(f"invalid checkpoint package: {e}")
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:
