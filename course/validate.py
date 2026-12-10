@@ -48,6 +48,48 @@ def validate(root, release=False):
             errors.append(f"unvalidated/uncovered objective: {oid}")
     if seen != {(l, d) for l in LEVELS for d in DOMAINS}:
         errors.append("missing/unknown level-domain coverage")
+    atomic = load(root, m["outcomes"])
+    if atomic["schema_version"] != 1 or atomic["standard_version"] != s["standard_version"]:
+        errors.append("invalid atomic outcome version")
+    groups = dict(objectives)
+    covered_groups = set()
+    for o in atomic["outcomes"]:
+        oid = o["id"]
+        gid = o["group_id"]
+        parent = groups.get(gid)
+        if oid in objectives or not oid.startswith(gid + ".o") or parent is None:
+            errors.append(f"invalid/duplicate atomic outcome: {oid}")
+        elif (o["level"], o["domain"]) != (parent["level"], parent["domain"]):
+            errors.append(f"atomic outcome scope mismatch: {oid}")
+        if not o["statement"].strip() or not o["modalities"] or not o["source_basis"] or not set(o["source_basis"]) <= set(s["sources"]):
+            errors.append(f"missing atomic outcome fields: {oid}")
+        if o["status"] not in ("specified", "authored", "reviewed", "validated"):
+            errors.append(f"invalid atomic status: {oid}")
+        if release and (o["status"] != "validated" or o["descriptor_mapping_status"] != "reviewed"
+                        or not o["materials"] or not o["assessments"]):
+            errors.append(f"unvalidated/uncovered atomic outcome: {oid}")
+        covered_groups.add(gid)
+        objectives[oid] = o
+    if covered_groups != set(groups):
+        errors.append("missing/unknown atomic outcome groups")
+    if "legacy_crosswalk" in m:
+        legacy = load(root, "legacy_inventory.json")
+        crosswalk = load(root, m["legacy_crosswalk"])
+        legacy_ids = {b["id"] for b in legacy["blocks"]}
+        mapped_ids = set()
+        candidates = set()
+        if crosswalk["baseline_commit"] != legacy["baseline_commit"]:
+            errors.append("legacy crosswalk baseline mismatch")
+        for link in crosswalk["links"]:
+            lid = link["legacy_id"]
+            if lid in mapped_ids or not link["group_candidates"] or not set(link["group_candidates"]) <= set(groups):
+                errors.append(f"invalid legacy crosswalk: {lid}")
+            mapped_ids.add(lid)
+            candidates.update(link["group_candidates"])
+        if mapped_ids != legacy_ids:
+            errors.append("missing/unknown legacy crosswalk IDs")
+        if {g["id"] for g in crosswalk["groups_without_direct_candidate"]} != set(groups) - candidates:
+            errors.append("inconsistent legacy gap inventory")
     indexes = {}
     for kind in ("materials", "assessments", "assets"):
         index = {}
@@ -111,7 +153,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"Structural validation passed: {count} requirement groups; not pedagogical certification.")
+    print(f"Structural validation passed: {count} requirement groups and atomic outcomes; not pedagogical certification.")
     return 0
 
 if __name__ == "__main__":

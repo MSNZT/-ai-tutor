@@ -15,7 +15,7 @@ class TestCourseValidator(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ("manifest.json", "standard.json"):
+        for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json"):
             shutil.copy(ROOT / name, self.root / name)
 
     def edit(self, name, fn):
@@ -27,7 +27,7 @@ class TestCourseValidator(unittest.TestCase):
     def test_draft_valid_but_not_releasable(self):
         errors, count = module.validate(self.root)
         self.assertEqual(errors, [])
-        self.assertGreater(count, 100)
+        self.assertEqual(count, 499)
         self.assertTrue(module.validate(self.root, True)[0])
 
     def test_released_flag_cannot_bypass(self):
@@ -49,6 +49,17 @@ class TestCourseValidator(unittest.TestCase):
     def test_missing_reference(self):
         self.edit("standard.json", lambda d: d["objectives"][0]["materials"].append("missing"))
         self.assertTrue(any("broken materials" in e for e in module.validate(self.root)[0]))
+
+    def test_missing_atomic_group(self):
+        def remove(data):
+            group = data["outcomes"][0]["group_id"]
+            data["outcomes"] = [o for o in data["outcomes"] if o["group_id"] != group]
+        self.edit("outcomes.json", remove)
+        self.assertIn("missing/unknown atomic outcome groups", module.validate(self.root)[0])
+
+    def test_missing_legacy_mapping(self):
+        self.edit("legacy_crosswalk.json", lambda d: d["links"].pop())
+        self.assertIn("missing/unknown legacy crosswalk IDs", module.validate(self.root)[0])
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):
