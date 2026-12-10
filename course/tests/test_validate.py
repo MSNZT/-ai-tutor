@@ -184,7 +184,7 @@ class TestCourseValidator(unittest.TestCase):
                 self.assertNotIn("reference", task)
                 self.assertNotIn("criterion", task)
                 self.assertNotIn("meaning_ru", task)
-        numbers = p.material("material.en.a0.lexis.02.o01.unit")["senses"]
+        numbers = [s for s in p.material("material.en.a0.lexis.02.o01.unit")["senses"] if s["pos"] == "number"]
         self.assertEqual({int(s["meaning_ru"]) if s["meaning_ru"].isdigit() else {"ноль":0,"десять":10,"двадцать":20,"сто":100}[s["meaning_ru"]] for s in numbers}, set(range(101)))
 
     def test_number_recognition_does_not_show_digits(self):
@@ -192,7 +192,8 @@ class TestCourseValidator(unittest.TestCase):
         iid = "material.en.a0.lexis.02.o01.unit"
         material = p.material(iid)
         self.assertEqual([x["letter"] for x in material["alphabet_reference"]], list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
-        tasks = [t for t in p.list_tasks(iid) if t["phase"] == "recognition"]
+        number_ids = {s["id"] for s in material["senses"] if s["pos"] == "number"}
+        tasks = [t for t in p.list_tasks(iid) if t["phase"] == "recognition" and t["sense_id"] in number_ids]
         self.assertEqual(len(tasks), 101)
         for t in tasks:
             self.assertFalse(any(c.isdigit() for c in t["prompt"]))
