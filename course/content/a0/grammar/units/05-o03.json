@@ -18,9 +18,18 @@
       "text": "I don't understand — готовая фраза «Я не понимаю». Don't обозначает отрицание обычного глагола с I. Для просьбы добавь Please repeat."
     },
     {
+      "type": "form",
+      "text": "I understand — понимаю. I don't understand — не понимаю. Don't + базовая форма, не добавляй am."
+    },
+    {
+      "type": "contrast",
+      "text": "Sorry смягчает фразу. Можно попросить помощи: Please repeat. или Could you say that again? Второй вариант пока запомни целиком."
+    },
+    {
       "type": "example",
       "examples": [
-        "Sorry, I don't understand. Please repeat."
+        "Sorry, I don't understand. Please repeat.",
+        "Sorry, I don't understand. Could you say that again?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I not understand. I don't understands.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Ты не понял объяснение. Скажи об этом и попроси повторить.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На уроке ты не понял последнее предложение. Вежливо сообщи об этом и попроси повторить.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Для обычного множественного числа добавляем -s; после s, sh, ch, x часто -es; consonant+y меняется на -ies. Некоторые формы нерегулярны и учатся отдельно."
     },
     {
+      "type": "form",
+      "text": "Обычное окончание -s; после s, sh, ch, x часто -es; согласная + y → -ies, но toy → toys."
+    },
+    {
+      "type": "contrast",
+      "text": "После целого числа больше одного употребляй множественное число. Нерегулярные формы учатся отдельно: child → children."
+    },
+    {
       "type": "example",
       "examples": [
-        "book → books; box → boxes; city → cities."
+        "book → books; box → boxes; city → cities.",
+        "toy → toys; watch → watches"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: two boxs; three toyies; four bus.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Назови два стула и три коробки.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь короткий список покупок: две чашки, три яблока и четыре игрушки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

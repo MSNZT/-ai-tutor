@@ -18,9 +18,18 @@
       "text": "В обычном английском утверждении сначала подлежащее, затем глагол, затем дополнение, если оно нужно. Даже если по-русски субъект подразумевается, английский обычно требует его."
     },
     {
+      "type": "form",
+      "text": "Подлежащее отвечает на вопрос «кто/что?», глагол — «что делает?». Если объект не нужен, достаточно двух слов."
+    },
+    {
+      "type": "contrast",
+      "text": "Не переносим русский свободный порядок слов: «Кофе люблю» → I like coffee."
+    },
+    {
       "type": "example",
       "examples": [
-        "I like music. — Я люблю музыку."
+        "I like music. — Я люблю музыку.",
+        "We study. — Мы учимся."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь порядок: football play we.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи по-английски, что ты работаешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.01.o01.application",
+      "phase": "application",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи: «Я читаю книги. Мы работаем».",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

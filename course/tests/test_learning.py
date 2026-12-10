@@ -26,7 +26,7 @@ class LearningTests(unittest.TestCase):
     def test_teaching_and_delayed_practice_no_repeat(self):
         self.assertEqual(self.store.plan_target("p",self.target)["action"],"teach")
         self.store.mark_taught("p",self.target)
-        for phase in ("recognition","controlled","transfer"):
+        for phase in ("recognition","controlled","contrast","transfer","application"):
             p=self.store.present("p",self.target)
             self.assertEqual(p["task"]["phase"],phase)
             self.assertFalse(p["previously_presented"])

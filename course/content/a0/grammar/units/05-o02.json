@@ -18,9 +18,18 @@
       "text": "I want + предмет или to + глагол выражает желание; I need + предмет/to + глагол — потребность. Вежливый запрос можно позднее заменить I'd like."
     },
     {
+      "type": "form",
+      "text": "Want/need + существительное: I want tea, I need a pen. Для действия — to + базовая форма: I want to eat."
+    },
+    {
+      "type": "contrast",
+      "text": "В кафе I want может звучать прямолинейно; I'd like — мягче. Need означает необходимость."
+    },
+    {
       "type": "example",
       "examples": [
-        "I want water. I need to rest."
+        "I want water. I need to rest.",
+        "I need a ticket. I want to sit down."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I need buy a ticket. I want to coffee.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что хочешь чай и тебе нужно идти.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты в дороге: хочешь отдохнуть и тебе нужен билет. Скажи это двумя фразами.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

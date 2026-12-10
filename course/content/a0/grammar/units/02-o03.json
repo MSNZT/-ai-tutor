@@ -18,9 +18,18 @@
       "text": "Отрицание be строится добавлением not после am/is/are. I'm not, isn't и aren't — сокращённые формы. Don't здесь не требуется."
     },
     {
+      "type": "form",
+      "text": "Выбери am/is/are, затем добавь not. I'm not, he isn't / he's not, we aren't / we're not — обычные варианты."
+    },
+    {
+      "type": "contrast",
+      "text": "Не ставь don't перед be в этих утверждениях. Отрицание действия устроено иначе: I don't work."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'm not busy. She isn't here."
+        "I'm not busy. She isn't here.",
+        "The door isn't open. They're not ready."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I not tired. They don't be here.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что ты не готов.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Друг думает, что ты занят и находишься в офисе. Скажи, что это не так, двумя фразами.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

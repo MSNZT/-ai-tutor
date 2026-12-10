@@ -18,9 +18,18 @@
       "text": "How old + be + подлежащее спрашивает возраст. В ответе be + число, years old можно опустить."
     },
     {
+      "type": "form",
+      "text": "How old + am/is/are + подлежащее. В ответе возраст выражается с be, а не have."
+    },
+    {
+      "type": "contrast",
+      "text": "One year old — один год; при остальных целых числах больше одного — years old. Можно оставить только число."
+    },
+    {
       "type": "example",
       "examples": [
-        "How old are you? I'm twenty."
+        "How old are you? I'm twenty.",
+        "How old is he? He's one year old."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I have eighteen years.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Спроси возраст собеседника и ответь за себя: 19.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.03.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Спроси возраст двух детей, а затем сообщи, что им по пять лет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

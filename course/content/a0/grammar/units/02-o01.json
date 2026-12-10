@@ -18,9 +18,18 @@
       "text": "Формы be зависят от подлежащего: I am, he/she/it is, you/we/they are. В речи I'm, she's, they're естественны."
     },
     {
+      "type": "form",
+      "text": "I + am; he/she/it + is; you/we/they + are. Существительное в единственном числе обычно требует is, во множественном — are."
+    },
+    {
+      "type": "contrast",
+      "text": "Полные и сокращённые формы правильны: I am / I'm, you are / you're, he is / he's."
+    },
+    {
       "type": "example",
       "examples": [
-        "She is happy. We're ready."
+        "She is happy. We're ready.",
+        "The shop is open. The shops are open."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.02.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь обе ошибки: My friends is here. I are cold.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.02.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что мы дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o01.application",
+      "phase": "application",
+      "format": "translation",
+      "modality": "text",
+      "prompt": "Переведи: «Моя мама дома, а мои друзья здесь».",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

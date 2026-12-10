@@ -87,7 +87,9 @@ def check_material(payload, entry, objectives):
     return errors
 
 PHASES = {"controlled": ("allowed_recorded", "controlled_production"),
+          "contrast": ("none", "novel_transfer"),
           "transfer": ("none", "novel_transfer"),
+          "application": ("none", "novel_transfer"),
           "retention": ("none", "delayed_recall")}
 FORMATS = {"cloze", "correction", "selection_text", "transformation", "translation", "reorder_text", "free_response"}
 TASK_FIELDS = {"id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate"}
@@ -95,8 +97,8 @@ TASK_FIELDS = {"id", "phase", "format", "modality", "prompt", "assistance", "evi
 def check_tasks(payload):
     errors = []
     tasks = payload.get("tasks")
-    if not isinstance(tasks, list) or len(tasks) != 3:
-        return ["grammar unit requires three distinct practice tasks"]
+    if not isinstance(tasks, list) or len(tasks) not in (3, 5):
+        return ["grammar unit requires three core or five expanded practice tasks"]
     phases, ids, prompts = set(), set(), set()
     for t in tasks:
         if not isinstance(t, dict) or set(t) != TASK_FIELDS:
@@ -117,6 +119,7 @@ def check_tasks(payload):
         prompts.add(t["prompt"])
         if t["format"] not in FORMATS or t["modality"] != "text":
             errors.append("unsupported grammar task format/modality")
-    if phases != set(PHASES):
-        errors.append("missing task phase")
+    expected = ["controlled", "contrast", "transfer", "application", "retention"] if len(tasks) == 5 else ["controlled", "transfer", "retention"]
+    if phases != set(expected) or [t.get("phase") for t in tasks if isinstance(t, dict)] != expected:
+        errors.append("missing or out-of-order task phase")
     return errors

@@ -18,9 +18,18 @@
       "text": "I — говорящий; you — один или несколько собеседников; he/she — человек; it — предмет или ситуация; we — мы; they — они. I всегда с большой буквы."
     },
     {
+      "type": "form",
+      "text": "I и we включают говорящего; you обращено к собеседнику. It обычно заменяет один предмет, they — несколько предметов или людей."
+    },
+    {
+      "type": "contrast",
+      "text": "You значит и «ты», и «вы». They также может относиться к одному человеку, если его пол неизвестен или он предпочитает это местоимение."
+    },
+    {
       "type": "example",
       "examples": [
-        "It is a phone. They are friends."
+        "It is a phone. They are friends.",
+        "The keys are here. They are here."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Замени подлежащее: The cups are clean.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Представь себя и друга как «мы».",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты обращаешься сразу к двум друзьям. Каким одним местоимением заменишь их имена в обращении?",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "My/your/his/her стоят перед существительным и обозначают владельца, а не род предмета. His — его, her — её."
     },
     {
+      "type": "form",
+      "text": "My — мой, your — твой/ваш, his — его, her — её. Ставь перед предметом или человеком, связанным с владельцем."
+    },
+    {
+      "type": "contrast",
+      "text": "Не ставь a/an перед my/your/his/her: my book, не a my book. Не путай her bag и she."
+    },
+    {
       "type": "example",
       "examples": [
-        "His bag is blue. Her phone is new."
+        "His bag is blue. Her phone is new.",
+        "His sister is here. Your bag is blue."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.04.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She phone is here. A my bag is blue.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.04.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи собеседнику, что его ключ здесь, а твой дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "У Анны красная сумка, у Бена чёрный телефон. Назови их вещи, используя притяжательные слова.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

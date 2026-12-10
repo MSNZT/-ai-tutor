@@ -18,9 +18,18 @@
       "text": "I have сообщает о наличии, I like — о предпочтении. Оба уже содержат глагол; am перед ними не нужен."
     },
     {
+      "type": "form",
+      "text": "Have + предмет сообщает, что он есть у тебя. Like + предмет или занятие сообщает, что оно нравится."
+    },
+    {
+      "type": "contrast",
+      "text": "I have a cat — у меня есть кошка; I like cats — мне нравятся кошки вообще. Не добавляй am."
+    },
+    {
       "type": "example",
       "examples": [
-        "I have a dog. I like coffee."
+        "I have a dog. I like coffee.",
+        "I have a guitar. I like films."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I am have a bike. I am like apples.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что у тебя есть велосипед и ты любишь музыку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о себе двумя фразами: у тебя есть ноутбук и тебе нравятся фильмы.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

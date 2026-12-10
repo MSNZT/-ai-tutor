@@ -18,9 +18,18 @@
       "text": "Who спрашивает, кто это; where — где или откуда. С be используем who/where + be + подлежащее; from добавляет значение происхождения."
     },
     {
+      "type": "form",
+      "text": "Who + be помогает выяснить личность, where + be — место. Where ... from? относится к происхождению."
+    },
+    {
+      "type": "contrast",
+      "text": "Where is she? — где сейчас; Where is she from? — откуда она. В стандартной форме не пропускай is/are."
+    },
+    {
       "type": "example",
       "examples": [
-        "Who is that? Where are you from?"
+        "Who is that? Where are you from?",
+        "Who are they? Where are they from?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Where your bag is?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Узнай, кто этот человек и откуда он.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Новый коллега показывает фото двух людей. Спроси, кто они и где они сейчас.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

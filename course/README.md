@@ -87,3 +87,7 @@ Draft.12: 823 lexical records and 1660 lexical practice prompts, 223 new records
 Draft.13: 67 original contextual V1 expressions reused in V2 with manual goal mappings; 890 lexical records and 1792 lexical practice prompts. Crosswalk records material provenance, not learner-state equivalence.
 
 Draft.13 corpus authoring: `python3 course/corpus_workspace.py --lexicon data/learning_lexicon.db --dictionary data/dictionary.db --per-level 500 --output /tmp/course-corpus-queue.json` prepares a separate queue; `uv run python scripts/author_course_corpus.py --queue /tmp/course-corpus-queue.json --output /tmp/course-corpus-drafts.json --limit 20` generates and screens a bounded batch offline. Repeat with same output/model to resume. No automatic publication or course coverage credit; see LEXICAL_STANDARD.md for provenance, license and review limits.
+
+## Draft.14 A0 grammar depth
+
+All 16 A0 grammar outcomes now have form and contrast explanations, an additional example and two new context/contrast tasks. Six practice stages including recognition; retention remains delayed by at least 24 hours after application. 32 new tasks, 568 grammar prompts and 2,720 total practice prompts. A1–C1 unchanged. Draft only; no new exam or reviewed evidence. Existing draft profile stores remain pinned; no automatic migration.

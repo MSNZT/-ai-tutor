@@ -18,9 +18,18 @@
       "text": "Be связывает человека или предмет с профессией, состоянием или местом. Перед одной профессией обычно a/an; перед прилагательным артикль не нужен."
     },
     {
+      "type": "form",
+      "text": "После be может стоять существительное (кто?), прилагательное (какой?) или выражение места (где?)."
+    },
+    {
+      "type": "contrast",
+      "text": "Сравни I am a student и I am hungry: артикль относится к исчисляемому существительному, не к прилагательному."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'm a student. I'm tired. I'm at home."
+        "I'm a student. I'm tired. I'm at home.",
+        "He's a nurse. She's happy. We're in London."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She a teacher. He is a hungry.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что ты устал и находишься дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Представь себя: ты студент, тебе холодно, ты в кафе. Напиши три короткие фразы.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

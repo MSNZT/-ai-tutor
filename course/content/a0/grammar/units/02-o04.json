@@ -18,9 +18,18 @@
       "text": "В общем вопросе am/is/are ставится перед подлежащим. Короткий ответ повторяет подходящую форму be, отрицание может сокращаться."
     },
     {
+      "type": "form",
+      "text": "She is here → Is she here? Перемещаем be. Короткий ответ: yes/no + местоимение + be (или be + not)."
+    },
+    {
+      "type": "contrast",
+      "text": "На Are you ...? собеседник отвечает Yes, I am, а не Yes, you are. Утвердительный короткий ответ не сокращаем до Yes, I'm."
+    },
+    {
       "type": "example",
       "examples": [
-        "Are you ready? Yes, I am. Is she here? No, she isn't."
+        "Are you ready? Yes, I am. Is she here? No, she isn't.",
+        "Is the shop open? No, it isn't."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.02.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь диалог, используя обычный общий вопрос: You are hungry? — Yes, I'm.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.02.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Уточни, дома ли твои друзья, и ответь отрицательно за них.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.02.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В кафе спроси, свободен ли стол. Напиши отрицательный короткий ответ сотрудника.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

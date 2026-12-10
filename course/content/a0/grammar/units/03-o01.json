@@ -18,9 +18,18 @@
       "text": "What спрашивает о вещи или информации. What's — сокращение what is. Вопрос об имени: What's your name? Ответ My name is... или I'm..."
     },
     {
+      "type": "form",
+      "text": "Для имени используй What + is + притяжательное слово + name: your, his или her."
+    },
+    {
+      "type": "contrast",
+      "text": "What's your name? — нейтральное знакомство. Ответ My name is Alex и I'm Alex естественен."
+    },
+    {
       "type": "example",
       "examples": [
-        "What's her name? — Как её зовут?"
+        "What's her name? — Как её зовут?",
+        "What's his name? His name is Ben."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: What's she name?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Узнай имя женщины у собеседника.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты знакомишься с новым соседом: спроси его имя напрямую и представься как Max.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

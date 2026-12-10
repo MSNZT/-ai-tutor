@@ -18,9 +18,18 @@
       "text": "A/an ставится перед одним неопределённым исчисляемым предметом. Выбор зависит от первого звука: a перед согласным, an перед гласным."
     },
     {
+      "type": "form",
+      "text": "A/an означает один неопределённый предмет. Не нужен с множественным числом и в базовых примерах с неисчисляемым water."
+    },
+    {
+      "type": "contrast",
+      "text": "Ориентируйся на звук: hour начинается с гласного звука, university — с /j/. Артикль относится к следующему произносимому слову."
+    },
+    {
       "type": "example",
       "examples": [
-        "a book; an apple; an hour; a university."
+        "a book; an apple; an hour; a university.",
+        "an old house; a red apple"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: an new phone; a old bag.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Назови один зонт и одну сумку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В магазине назови одну зелёную сумку, один апельсин и одну старую книгу.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

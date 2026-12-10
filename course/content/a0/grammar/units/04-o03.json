@@ -18,9 +18,18 @@
       "text": "This/these указывают на близкое, that/those — на далёкое; this/that для одного, these/those для нескольких. Be согласуется с числом."
     },
     {
+      "type": "form",
+      "text": "Выбор по двум параметрам: один/много и близко/далеко. This/that + is, these/those + are, когда называем предметы целым предложением."
+    },
+    {
+      "type": "contrast",
+      "text": "This book / these books можно употребить перед существительным; This is a book / These are books — самостоятельные указания."
+    },
+    {
       "type": "example",
       "examples": [
-        "This is my cup. Those are my shoes."
+        "This is my cup. Those are my shoes.",
+        "That is a bike. These are my pens."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a0.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: These is a bag; those is cars.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a0.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Покажи один далёкий дом и несколько близких ключей.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a0.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На столе рядом с тобой два телефона, за окном виден один автобус. Укажи на них двумя предложениями.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
