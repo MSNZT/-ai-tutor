@@ -74,7 +74,8 @@ def build(root=ROOT, check=False):
                 task(sid,"recognition",prompt,answer,"recognition")
                 if mode == "productive_target":
                     answer = PAST[expression] if "(past)" in sense["cloze"] else expression
-                    task(sid,"production",f"Заполни пропуск по смыслу ({meaning}). {sense['cloze']}",answer,"controlled_production")
+                    cue = sense.get("production_cue_ru", meaning)
+                    task(sid,"production",f"Заполни пропуск по смыслу ({cue}). {sense['cloze']}",answer,"controlled_production")
             task(None,"transfer",record["transfer_prompt"],record["transfer_reference"],"novel_transfer")
             payload = {"schema_version":1,"id":iid,"revision":1,"kind":"lexical_unit","level":source["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":record["title"],"instructions":INSTRUCTIONS,"senses":senses,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":LIMITS}
             if "alphabet_reference" in record:
