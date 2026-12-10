@@ -57,3 +57,7 @@ Use `python3 course/compile_skills.py --check` to verify all authored case, publ
 57 audio units with 114 tasks: 77 hear, 29 say, 8 hear_say. 85 private clip scripts (131 segments), plus five older integrated scripts. `reader.py --allow-draft tasks material.en.a0.listening.01.o01.audio` returns prompts and clip IDs, never recording transcripts or criteria. See [AUDIO_STANDARD.md](AUDIO_STANDARD.md). No actual recordings are shipped; speech runtime/verified audio required.
 
 `python3 course/compile_audio.py --check` reproduces audio units and private keys. `python3 course/audio_assets.py queue --output /tmp/tutor-recording-queue.json` exports 90 private recording jobs. See AUDIO_STANDARD.md for WAV verification and human review contract. No recordings have been produced or reviewed in this revision.
+
+## Assessment draft.9
+
+12 independent diagnostic draft forms (A/B per level), 108 tasks / 108 sampled outcomes across all nine domains; 263 outcomes still lack an exam item. 18 new recording scripts, 15 role policies. Public forms in assessments/, separate examiner keys in scoring/assessment/. No calibrated scores, real audio or level certification. See [ASSESSMENT_STANDARD.md](ASSESSMENT_STANDARD.md).

@@ -21,6 +21,7 @@ class TestCourseValidator(unittest.TestCase):
             shutil.copy(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "content", self.root / "content")
         shutil.copytree(ROOT / "scoring", self.root / "scoring")
+        shutil.copytree(ROOT / "assessments", self.root / "assessments")
 
     def edit(self, name, fn):
         path = self.root / name
@@ -103,6 +104,7 @@ class TestCourseValidator(unittest.TestCase):
         self.assertEqual(sum(d["groups_with_any_material"] for l in c.values() for d in l["domains"].values()), 35)
         self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 371)
         self.assertEqual(sum(l["gates_passed"] for l in c.values()), 0)
+        self.assertEqual(sum(d["outcomes_with_assessment"] for l in c.values() for d in l["domains"].values()), 108)
         material = p.material(p.list_materials("A0")[0]["id"])
         self.assertNotIn("reference_cards", material)
         self.assertIn("steps", material)
@@ -321,6 +323,30 @@ class TestCourseValidator(unittest.TestCase):
         digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
         self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == e["id"]).update(sha256=digest))
         self.assertTrue(any("audio draft cannot claim ready assets" in x for x in module.validate(self.root)[0]))
+
+    def test_assessment_public_leak(self):
+        e = module.load(self.root, "manifest.json")["assessments"][0]
+        self.edit(e["path"], lambda d: d["tasks"][0].update(criterion="leak"))
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["assessments"][0].update(sha256=digest))
+        self.assertTrue(any("invalid assessment public task fields" in x for x in module.validate(self.root)[0]))
+
+    def test_assessment_missing_key(self):
+        e = module.load(self.root, "manifest.json")["assessment_scoring"][0]
+        self.edit(e["path"], lambda d: d["keys"].pop())
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["assessment_scoring"][0].update(sha256=digest))
+        self.assertIn("missing/unknown assessment forms or keys", module.validate(self.root)[0])
+
+    def test_assessment_audio_cannot_be_text(self):
+        e = module.load(self.root, "manifest.json")["assessments"][0]
+        def edit(d):
+            t = next(t for t in d["tasks"] if t["domain"] == "listening")
+            t.update(modality="text", requirements=["written_response"], clip_id=None, availability="draft_text")
+        self.edit(e["path"], edit)
+        digest = hashlib.sha256((self.root / e["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["assessments"][0].update(sha256=digest))
+        self.assertTrue(any("invalid assessment domain modality" in x for x in module.validate(self.root)[0]))
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

@@ -52,3 +52,7 @@ Manifest `grammar_recognition` contains public/key paths and SHA-256. Bank has o
 ## Audio units draft.8
 
 `audio_unit` targets one atomic listening/phonology goal, with two public prompts, stable clip IDs when input is required, requirements and evidence modality. Private `audio_scoring` files hash-indexed by level contain criteria and recording scripts, one per clip with ordered speaker/text/direction segments. `hear`, `say`, `hear_say` must preserve real input/output modality. `awaiting_reviewed_audio` and `requires_speech_runtime` are draft blockers; no transcript substitution, no synthetic waveform or STT alone as acoustic proficiency. Keep reviewer and recording tools separate from learner reader.
+
+## Assessment draft.9
+
+Manifest assessments entries pin diagnostic_form public payload, level/variant, revision and sampled objective IDs; separate assessment_scoring entries pin private keys, dimensions, scripts and role facts. `exam.*` IDs are separate from practice `task.*`. No direct form-to-mastery mapping. Draft assessment requires independent evidence, not completion; no level promotion or passing threshold. Public availability is explicit; audio and speech need real assets/runtime. A/B equivalence is unverified. Local separation is not tamper-proof exam security.

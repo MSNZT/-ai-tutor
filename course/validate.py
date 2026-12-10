@@ -11,12 +11,14 @@ if __package__:
     from .lexical_schema import check_lexical_keys
     from .skill_schema import check_skill_keys
     from .audio_schema import check_audio_keys
+    from .assessment_schema import check_assessments
 else:
     from material_schema import check_material
     from recognition import check_recognition
     from lexical_schema import check_lexical_keys
     from skill_schema import check_skill_keys
     from audio_schema import check_audio_keys
+    from assessment_schema import check_assessments
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -239,6 +241,10 @@ def validate(root, release=False):
     if set(audio_tasks) & (set(grammar_tasks) | set(lexical_tasks) | set(skill_tasks)):
         errors.append("duplicate cross-domain audio task ID")
     errors.extend(check_audio_keys(root, m.get("audio_scoring", []), read, audio_tasks, audio_clips, LEVELS))
+    try:
+        errors.extend(check_assessments(root, m, objectives, read, LEVELS))
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as e:
+        errors.append(f"invalid assessment package: {e}")
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:
