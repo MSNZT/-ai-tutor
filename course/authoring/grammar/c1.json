@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "C1",
+  "records": [
+    {
+      "outcome_id": "en.c1.grammar.01.o01",
+      "level": "C1",
+      "title": "Использовать отрицательную и условную инверсию по стилистической задаче",
+      "rule": "Fronted negative/restrictive adverbials вызывают инверсию вспомогательного: Never have I..., Only after... did we...; условная инверсия Had I known, Were it not for, Should you need заменяет if. Формальный/эмфатический эффект, не default.",
+      "example": "Not until the audit did we notice the discrepancy. Had we known, we would have acted.",
+      "pitfall": "Never I have seen → Never have I seen.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши с инверсией: We realised the risk only after the inspection.",
+          "reference": "Only after the inspection did we realise the risk."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Напиши формальное предостережение с условной инверсией и усиленное утверждение с negative inversion.",
+          "reference": "Should you need assistance, contact us. Rarely have we encountered such a problem."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши: If I had known about the delay, I would have called.",
+          "reference": "Had I known about the delay, I would have called."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.01.o02",
+      "level": "C1",
+      "title": "Выделить информацию cleft sentence или fronting",
+      "rule": "Clefts (It was X that..., What matters is...) выделяют информацию; fronting переносит тему/контраст в начало. Выбирай по коммуникативной цели, сохраняй исходный смысл.",
+      "example": "It was the delay that caused the loss. What we need is time.",
+      "pitfall": "Не добавляй инверсию автоматически после любого fronting.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выдели причину через cleft: The lack of data caused the delay.",
+          "reference": "It was the lack of data that caused the delay."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "В ответе на спор выдели, что важна надёжность, а не скорость.",
+          "reference": "What matters is reliability, not speed. Speed we can improve later."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Выдели субъект: Mia spotted the error, not Jo.",
+          "reference": "It was Mia who spotted the error, not Jo."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.01.o03",
+      "level": "C1",
+      "title": "Использовать ellipsis/substitution",
+      "rule": "Ellipsis опускает восстанавливаемые слова; substitution заменяет их do/so/one/ones/that/those. Сохраняй ясный antecedent и согласование.",
+      "example": "I wanted to attend, but couldn't. The first plan failed; the second didn't.",
+      "pitfall": "One не заменяет mass noun в обычном значении (some advice, not an advice one).",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Убери повтор: She likes the proposal, but I don't like the proposal.",
+          "reference": "She likes the proposal, but I don't."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сожми: The first team completed its work. The second team did not complete its work. We expected the second team to complete its work.",
+          "reference": "The first team completed its work; the second didn't. We had expected it to."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши с substitution: I prefer the blue shoes to the red shoes.",
+          "reference": "I prefer the blue ones to the red ones."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.01.o04",
+      "level": "C1",
+      "title": "Преобразовать конструкцию через nominalisation без потери смысла",
+      "rule": "Nominalisation превращает процесс/качество в noun phrase, позволяет связать аргументы; сохраняй участников и степень уверенности, если они существенны. Слишком много номинализаций затрудняет чтение.",
+      "example": "The board rejected the plan. The board's rejection of the plan delayed the launch.",
+      "pitfall": "The rejection of the plan может скрыть, кто отверг.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши с noun: The team investigated the incident carefully.",
+          "reference": "The team's careful investigation of the incident."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сожми в одно предложение, сохрани агента: The regulator refused the application. This delayed the project.",
+          "reference": "The regulator's refusal of the application delayed the project."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши более прямо: The implementation of the policy was undertaken by the team.",
+          "reference": "The team implemented the policy."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.02.o01",
+      "level": "C1",
+      "title": "Выразить степень уверенности и hedging",
+      "rule": "Hedging калибрует силу утверждения: may, appears to, tends to, is likely to, arguably. Выбор зависит от evidence, не от желания звучать сложно.",
+      "example": "The results suggest a possible association, not causation.",
+      "pitfall": "Не заменяй ограниченные данные категоричным proves.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Смягчи: The policy caused the improvement (данные только корреляционные).",
+          "reference": "The policy may be associated with the improvement."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Напиши вывод из малой выборки, сохрани неопределённость и не заявляй причинность.",
+          "reference": "The findings appear to indicate an association, but the small sample prevents firm causal conclusions."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перефразируй: The intervention definitely works (есть предварительные данные).",
+          "reference": "The intervention appears promising, although further evidence is needed."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.02.o02",
+      "level": "C1",
+      "title": "Дистанцироваться от чужой позиции через reporting",
+      "rule": "Reporting forms (is alleged to, according to, reportedly, claims) отделяют позицию источника от утверждения автора. Reporting verbs различаются оценкой достоверности.",
+      "example": "The company is alleged to have withheld information.",
+      "pitfall": "Alleged факт не превращать в подтверждённый.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Передай нейтрально непроверенное заявление: The company broke the rules.",
+          "reference": "The company is alleged to have broken the rules."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сопоставь мнение поставщика и аудитора, не утверждая правоту ни одного.",
+          "reference": "The supplier claims that the system is reliable, whereas the auditor reports unresolved concerns."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши: The minister says the plan succeeded, but независимой проверки нет.",
+          "reference": "According to the minister, the plan succeeded; this has not been independently verified."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.02.o03",
+      "level": "C1",
+      "title": "Управлять временной и повествовательной перспективой",
+      "rule": "Временная перспектива зависит от точки отсчёта: would/was going to для future-in-the-past, perfect для предшествования; narrative present возможен как стилистика. Не менять временные отношения при пересказе.",
+      "example": "At the time, we expected the work would be finished by June.",
+      "pitfall": "He said he would come не обязательно означает, что он не пришёл.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Передай из прошлого: We expect the launch to happen next month.",
+          "reference": "At the time, we expected the launch to happen the following month."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о прежнем прогнозе, последующем изменении и нынешнем состоянии.",
+          "reference": "We had expected the project to finish in June, but delays forced us to revise the plan. It remains incomplete."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши: She planned to finish by Friday, but didn't.",
+          "reference": "She had expected to finish by Friday, but she was unable to do so."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.03.o01",
+      "level": "C1",
+      "title": "Выбирать nuanced mixed conditionals",
+      "rule": "Mixed conditionals допускают разные временные планы: past condition → present result, present condition → past result. Сохраняй причинную связь и не смешивай факты с гипотезой.",
+      "example": "If I'd listened then, I wouldn't be in this situation now.",
+      "pitfall": "If I were more careful, I wouldn't have made that mistake — допустимый present-to-past mixed.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши: I am impatient, so I made the wrong decision yesterday.",
+          "reference": "If I were more patient, I wouldn't have made the wrong decision yesterday."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Вырази обе перспективы: отсутствие обучения в прошлом влияет сейчас; нынешняя склонность к риску объясняет прошлое решение.",
+          "reference": "If I'd trained earlier, I'd be more confident now. If I were less inclined to take risks, I wouldn't have made that decision."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши: We didn't invest earlier, so we're struggling now.",
+          "reference": "If we'd invested earlier, we wouldn't be struggling now."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.03.o02",
+      "level": "C1",
+      "title": "Управлять пассивом и обозначением агента",
+      "rule": "Passive меняет информационный фокус; агент можно опустить, когда неизвестен или неважен, но для ответственности назови его. Get-passive часто разговорный; complex passive сохраняет aspect.",
+      "example": "The data had been reviewed by the board before publication.",
+      "pitfall": "An error was made может уклоняться от существенного указания агента.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши пассив с сохранением ответственности: The board approved the flawed plan.",
+          "reference": "The flawed plan was approved by the board."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Отредактируй сообщение: «Ошибки были допущены»; известно, что подрядчик не проверил данные.",
+          "reference": "The contractor failed to verify the data, which led to the errors."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши с фокусом на документе, сохрани время и агента: The editor has revised the report.",
+          "reference": "The report has been revised by the editor."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.03.o03",
+      "level": "C1",
+      "title": "Употреблять сложные participle и relative clauses",
+      "rule": "Participle clause требует ясного контролируемого субъекта; complex relative (whose, preposition + which/whom) уточняет отношения. Сжатие не должно скрывать временные связи.",
+      "example": "Having been warned about the risk, the team postponed the launch. The criteria against which it was assessed...",
+      "pitfall": "Having reviewed the evidence, the decision was made — неясный субъект.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь dangling clause: Having read the report, the policy seemed flawed.",
+          "reference": "Having read the report, we considered the policy flawed."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сожми два предложения: The committee reviewed the evidence. It rejected the plan, whose assumptions were unclear.",
+          "reference": "Having reviewed the evidence, the committee rejected the plan, whose assumptions were unclear."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сделай relative: The method was controversial. The results were based on it.",
+          "reference": "The method on which the results were based was controversial."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.03.o04",
+      "level": "C1",
+      "title": "Выражать ограничительные условия",
+      "rule": "Provided that/as long as/subject to задают условия; unless исключение; otherwise альтернативное следствие. Формулируй необходимое условие точно.",
+      "example": "The agreement remains valid provided that payments are made on time.",
+      "pitfall": "Unless не автоматически эквивалентно if not при сложном отрицании.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перефразируй: We will approve the request only if the documents are complete.",
+          "reference": "We will approve the request provided that the documents are complete."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сформулируй условное предложение сотрудничества и последствие нарушения.",
+          "reference": "We are willing to proceed provided that the deadline is agreed in writing; otherwise, we will reconsider the arrangement."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши с unless: If the fee is not paid, access will be suspended.",
+          "reference": "Access will be suspended unless the fee is paid."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.04.o01",
+      "level": "C1",
+      "title": "Выразить сложную уступку и опровержение",
+      "rule": "Much as/granted/while/although признают довод, nevertheless/yet/even so выражают опровержение. Признай реальный аргумент и покажи ограничение, не создавая ложного противоречия.",
+      "example": "Granted, the plan is cheaper. Nevertheless, its risks remain unclear.",
+      "pitfall": "Despite + finite clause требует другой конструкции.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перефразируй: Although I admire the idea, I doubt it will work. Используй much as.",
+          "reference": "Much as I admire the idea, I doubt it will work."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Возрази аргументу о низкой цене, признав его и объяснив риск.",
+          "reference": "Granted, the option is less expensive. Nevertheless, the lack of support may make it costlier in the long run."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сформулируй уступку к преимуществу скорости и контраргумент о качестве.",
+          "reference": "While speed is valuable, it should not come at the expense of quality."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.04.o02",
+      "level": "C1",
+      "title": "Выразить сложную причинную и временную связь",
+      "rule": "Given that/in light of вводят основание; owing to + noun — причину; thereby + -ing — результат; once/by the time/until задают временное отношение. Причина должна быть доказана или оговорена.",
+      "example": "Given that the sample was small, we cannot generalise. By the time we arrived, the meeting had ended.",
+      "pitfall": "Given that не доказывает причинность само по себе.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши: Because the sample is small, caution is necessary. Используй given that.",
+          "reference": "Given that the sample is small, caution is necessary."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Свяжи задержку, момент проверки и следствие, не придумывая причин.",
+          "reference": "By the time the review was completed, the deadline had passed. Given that the cause of the delay is unclear, further investigation is needed."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Соедини: The team automated the process. This reduced errors. Используй thereby.",
+          "reference": "The team automated the process, thereby reducing errors."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.04.o03",
+      "level": "C1",
+      "title": "Управлять информационной структурой и референцией",
+      "rule": "Information structure организует известное и новое; reference (this finding, the former, which) должно однозначно отсылать к нужной мысли. При нескольких кандидатах назови сущность.",
+      "example": "The pilot failed to reduce errors. This finding prompted a review.",
+      "pitfall": "The manager told the analyst that he was wrong — he неоднозначно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Уточни: Mia told Jo that she should revise the report (ревизия нужна Jo).",
+          "reference": "Mia told Jo to revise the report."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Свяжи два результата: время сократилось, ошибки не измеряли; вывод относится к отсутствию данных об ошибках.",
+          "reference": "Processing time decreased, but error rates were not measured. This lack of error data prevents a full assessment."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Уточни antecedent: The board rejected the plan. This upset the team.",
+          "reference": "The board's rejection of the plan upset the team."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.05.o01",
+      "level": "C1",
+      "title": "Использовать сложные фразовые конструкции",
+      "rule": "Multi-word verbs различают separable particles (put it off), inseparable prepositional verbs (look into it), и three-part (put up with). Значение часто идиоматично, регистр варьируется.",
+      "example": "We put off the meeting. We looked into the complaint.",
+      "pitfall": "Look it into неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: We need to look the issue into.",
+          "reference": "We need to look into the issue."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Опиши перенос встречи, расследование проблемы и нежелание терпеть задержки, используя phrasal verbs.",
+          "reference": "We put off the meeting to look into the problem, but we cannot put up with further delays."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши с местоимением: They called off the event.",
+          "reference": "They called it off."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.05.o02",
+      "level": "C1",
+      "title": "Выбирать синтаксис по регистру",
+      "rule": "Формальность выражается выбором конструкций, прямотой, степенью вежливости и точностью. Не заменяй нейтральную простоту тяжёлой номинализацией без причины.",
+      "example": "Could you get back to me? / I would appreciate a response by Friday.",
+      "pitfall": "Сленг не ошибка в подходящем регистре, но может быть неуместен в жалобе.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перепиши формально: Hey, send me the stuff ASAP.",
+          "reference": "Please send me the requested documents as soon as possible."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Напиши одну просьбу другу и одну клиенту, сохрани содержание и срок.",
+          "reference": "Can you send me the file by Friday? / I would appreciate it if you could send the file by Friday."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сделай сообщение менее формальным для коллеги: I would be grateful for your confirmation.",
+          "reference": "Could you confirm that for me?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.05.o03",
+      "level": "C1",
+      "title": "Управлять discourse markers и когезией",
+      "rule": "Discourse markers обозначают отношения между тезисами: nevertheless, consequently, by contrast, in other words. Cohesion требует ясного referent и последовательного развития, не обилия связок.",
+      "example": "The trial reduced costs. However, it did not measure quality.",
+      "pitfall": "Не использовать therefore, если логический вывод не следует из данных.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери контраст: The sample is small. ___, the results are informative.",
+          "reference": "Nevertheless"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Свяжи три тезиса: пилот экономит время, ошибок не измеряли, нужен дальнейший тест.",
+          "reference": "The pilot reduced processing time. However, error rates were not measured; consequently, further testing is required."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Перепиши связно: Sales rose. Costs rose too. Profits stayed stable.",
+          "reference": "Sales rose, but costs also increased; as a result, profits remained stable."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.05.o04",
+      "level": "C1",
+      "title": "Устранить двусмысленность и нарушение параллелизма",
+      "rule": "Parallelism сохраняет одинаковую синтаксическую форму равноправных элементов. Ambiguity устраняется явными участниками, размещением modifiers и пунктуацией.",
+      "example": "We aim to reduce costs, improve access and protect privacy.",
+      "pitfall": "We aim to reduce costs, improving access and privacy — нарушено соответствие.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: We value accuracy, being reliable and transparency.",
+          "reference": "We value accuracy, reliability and transparency."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Отредактируй: The manager told the analyst that he must revise the report and checking the figures (analyst должен оба действия).",
+          "reference": "The manager told the analyst to revise the report and check the figures."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: She enjoys reading, to swim and cycling.",
+          "reference": "She enjoys reading, swimming and cycling."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.06.o01",
+      "level": "C1",
+      "title": "Выбрать точную конструкцию из всего изученного диапазона",
+      "rule": "C1 не требует редкой формы в каждой реплике: выбирай грамматику по смыслу, адресату, уверенности и информационному фокусу; сохраняй точность в сложном тексте.",
+      "example": "The findings suggest a trend, although the sample is too small to draw firm conclusions.",
+      "pitfall": "Не усложняй нейтральное утверждение инверсией без смысловой причины.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери более точное утверждение для предварительных данных: proves/suggests an association.",
+          "reference": "suggests an association"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Напиши краткую рекомендацию на основе ограниченных данных, признавая альтернативное объяснение.",
+          "reference": "The results suggest that the change may be beneficial, although other factors could explain the improvement. We recommend a further trial before expansion."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сформулируй формальный условный ответ на предложение с неопределённой ценой.",
+          "reference": "We would be willing to proceed provided that the final cost remains within budget."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.grammar.06.o02",
+      "level": "C1",
+      "title": "Самостоятельно обнаружить и исправить грамматическую ошибку в связном тексте",
+      "rule": "Редактура проверяет согласование, время, артикли, модели глаголов, референцию, параллелизм и регистр. Исправляй только реальные проблемы, сохраняй исходный смысл.",
+      "example": "The results suggest, not suggests; the evidence is limited.",
+      "pitfall": "Не менять корректный British/American вариант только по личному вкусу.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: The findings suggests that the policy have worked.",
+          "reference": "The findings suggest that the policy has worked."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Отредактируй: The team have completed the report yesterday. It recommends to test the system and improving access. Сохрани значение.",
+          "reference": "The team completed the report yesterday. It recommends testing the system and improving access."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: Despite the data was limited, the authors claims that the policy worked.",
+          "reference": "Although the data were limited, the authors claim that the policy worked."
+        }
+      ]
+    }
+  ]
+}

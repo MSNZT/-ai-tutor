@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A0",
+  "records": [
+    {
+      "outcome_id": "en.a0.grammar.01.o01",
+      "level": "A0",
+      "title": "Построить простое утвердительное предложение с явно выраженным подлежащим",
+      "rule": "В обычном английском утверждении сначала подлежащее, затем глагол, затем дополнение, если оно нужно. Даже если по-русски субъект подразумевается, английский обычно требует его.",
+      "example": "I like music. — Я люблю музыку.",
+      "pitfall": "Like music. без I не обычное утверждение; это может читаться как приказ.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Собери: tea / I / like.",
+          "reference": "I like tea."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи по-английски, что ты работаешь.",
+          "reference": "I work."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что ты живёшь здесь.",
+          "reference": "I live here."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.01.o02",
+      "level": "A0",
+      "title": "Выбрать личное местоимение для человека или предмета, включая it и you",
+      "rule": "I — говорящий; you — один или несколько собеседников; he/she — человек; it — предмет или ситуация; we — мы; they — они. I всегда с большой буквы.",
+      "example": "It is a phone. They are friends.",
+      "pitfall": "Не заменяй неодушевлённый предмет на he только потому, что по-русски он мужского рода.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Замени a bag местоимением: A bag is here.",
+          "reference": "It is here."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Представь себя и друга как «мы».",
+          "reference": "We"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Замени Tom and Mia одним местоимением.",
+          "reference": "They"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.02.o01",
+      "level": "A0",
+      "title": "Выбрать am/is/are по подлежащему",
+      "rule": "Формы be зависят от подлежащего: I am, he/she/it is, you/we/they are. В речи I'm, she's, they're естественны.",
+      "example": "She is happy. We're ready.",
+      "pitfall": "I is и they is неверны.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь am/is/are: I ___ ready. He ___ here. They ___ late.",
+          "reference": "am; is; are"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи, что мы дома.",
+          "reference": "We are at home."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Вставь форму be: You ___ tired. It ___ cold.",
+          "reference": "are; is"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.02.o02",
+      "level": "A0",
+      "title": "Описать личность, состояние или местоположение с be",
+      "rule": "Be связывает человека или предмет с профессией, состоянием или местом. Перед одной профессией обычно a/an; перед прилагательным артикль не нужен.",
+      "example": "I'm a student. I'm tired. I'm at home.",
+      "pitfall": "I student и I am a tired неверны.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Переведи: «Она врач».",
+          "reference": "She is a doctor."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сообщи, что ты устал и находишься дома.",
+          "reference": "I'm tired and I'm at home."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что он учитель.",
+          "reference": "He is a teacher."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.02.o03",
+      "level": "A0",
+      "title": "Построить отрицание с be",
+      "rule": "Отрицание be строится добавлением not после am/is/are. I'm not, isn't и aren't — сокращённые формы. Don't здесь не требуется.",
+      "example": "I'm not busy. She isn't here.",
+      "pitfall": "She doesn't be here неверно в этом значении.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай отрицание: We are late.",
+          "reference": "We aren't late."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сообщи, что ты не готов.",
+          "reference": "I'm not ready."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что он не дома.",
+          "reference": "He isn't at home."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.02.o04",
+      "level": "A0",
+      "title": "Задать общий вопрос с be и дать короткий ответ",
+      "rule": "В общем вопросе am/is/are ставится перед подлежащим. Короткий ответ повторяет подходящую форму be, отрицание может сокращаться.",
+      "example": "Are you ready? Yes, I am. Is she here? No, she isn't.",
+      "pitfall": "Yes, I'm не является полным коротким ответом.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай вопрос из He is tired и ответь утвердительно.",
+          "reference": "Is he tired? Yes, he is."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Уточни, дома ли твои друзья, и ответь отрицательно за них.",
+          "reference": "Are they at home? No, they aren't."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси собеседника, готов ли он, и ответь за себя «да».",
+          "reference": "Are you ready? Yes, I am."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.03.o01",
+      "level": "A0",
+      "title": "Задать вопрос об имени с what",
+      "rule": "What спрашивает о вещи или информации. What's — сокращение what is. Вопрос об имени: What's your name? Ответ My name is... или I'm...",
+      "example": "What's her name? — Как её зовут?",
+      "pitfall": "What your name? пропускает is.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: What your name?",
+          "reference": "What's your name?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Узнай имя женщины у собеседника.",
+          "reference": "What's her name?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси имя мужчины.",
+          "reference": "What's his name?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.03.o02",
+      "level": "A0",
+      "title": "Уточнить личность с who и место с where",
+      "rule": "Who спрашивает, кто это; where — где или откуда. С be используем who/where + be + подлежащее; from добавляет значение происхождения.",
+      "example": "Who is that? Where are you from?",
+      "pitfall": "Where you from? встречается в редуцированной речи, но полная учебная форма Where are you from?",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Спроси, где Том.",
+          "reference": "Where is Tom?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Узнай, кто этот человек и откуда он.",
+          "reference": "Who is he? Where is he from?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси, где твой телефон.",
+          "reference": "Where is my phone?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.03.o03",
+      "level": "A0",
+      "title": "Спросить возраст с how old",
+      "rule": "How old + be + подлежащее спрашивает возраст. В ответе be + число, years old можно опустить.",
+      "example": "How old are you? I'm twenty.",
+      "pitfall": "I have twenty years — не обычная форма возраста.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Спроси возраст Анны.",
+          "reference": "How old is Anna?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Спроси возраст собеседника и ответь за себя: 19.",
+          "reference": "How old are you? I'm nineteen."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что ему 30 лет.",
+          "reference": "He's thirty."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.04.o01",
+      "level": "A0",
+      "title": "Выбрать a/an перед знакомым существительным по начальному звуку",
+      "rule": "A/an ставится перед одним неопределённым исчисляемым предметом. Выбор зависит от первого звука: a перед согласным, an перед гласным.",
+      "example": "a book; an apple; an hour; a university.",
+      "pitfall": "Не выбирай an только по первой букве.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь артикли: ___ orange, ___ pen, ___ hour.",
+          "reference": "an; a; an"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Назови один зонт и одну сумку.",
+          "reference": "an umbrella; a bag"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Выбери: ___ egg, ___ university.",
+          "reference": "an; a"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.04.o02",
+      "level": "A0",
+      "title": "Образовать регулярное множественное число",
+      "rule": "Для обычного множественного числа добавляем -s; после s, sh, ch, x часто -es; consonant+y меняется на -ies. Некоторые формы нерегулярны и учатся отдельно.",
+      "example": "book → books; box → boxes; city → cities.",
+      "pitfall": "Не добавляй a перед множественным числом.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай множественное число: cup, bus, baby.",
+          "reference": "cups; buses; babies"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Назови два стула и три коробки.",
+          "reference": "two chairs; three boxes"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Образуй plural: class, pen, story.",
+          "reference": "classes; pens; stories"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.04.o03",
+      "level": "A0",
+      "title": "Выбрать this/that/these/those по числу и расстоянию",
+      "rule": "This/these указывают на близкое, that/those — на далёкое; this/that для одного, these/those для нескольких. Be согласуется с числом.",
+      "example": "This is my cup. Those are my shoes.",
+      "pitfall": "These is неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери: близко несколько книг — this или these?",
+          "reference": "these"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Покажи один далёкий дом и несколько близких ключей.",
+          "reference": "That is a house. These are keys."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Назови несколько далёких машин.",
+          "reference": "Those are cars."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.04.o04",
+      "level": "A0",
+      "title": "Выбрать my/your/his/her по владельцу",
+      "rule": "My/your/his/her стоят перед существительным и обозначают владельца, а не род предмета. His — его, her — её.",
+      "example": "His bag is blue. Her phone is new.",
+      "pitfall": "Не используй her для мужчины из-за женского рода слова «сумка».",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Замени имя: Anna's book → ___ book.",
+          "reference": "her"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи собеседнику, что его ключ здесь, а твой дома.",
+          "reference": "Your key is here. My key is at home."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что это его машина.",
+          "reference": "This is his car."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.05.o01",
+      "level": "A0",
+      "title": "Сообщить о наличии или предпочтении готовой конструкцией I have/I like",
+      "rule": "I have сообщает о наличии, I like — о предпочтении. Оба уже содержат глагол; am перед ними не нужен.",
+      "example": "I have a dog. I like coffee.",
+      "pitfall": "I am like coffee неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Переведи «У меня есть телефон».",
+          "reference": "I have a phone."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сообщи, что у тебя есть велосипед и ты любишь музыку.",
+          "reference": "I have a bike and I like music."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что любишь чай.",
+          "reference": "I like tea."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.05.o02",
+      "level": "A0",
+      "title": "Выразить желание или потребность I want/I need",
+      "rule": "I want + предмет или to + глагол выражает желание; I need + предмет/to + глагол — потребность. Вежливый запрос можно позднее заменить I'd like.",
+      "example": "I want water. I need to rest.",
+      "pitfall": "I want go → I want to go.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: I need sleep (если речь о действии «поспать», используй to).",
+          "reference": "I need to sleep."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи, что хочешь чай и тебе нужно идти.",
+          "reference": "I want tea. I need to go."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что хочешь учиться.",
+          "reference": "I want to study."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.grammar.05.o03",
+      "level": "A0",
+      "title": "Сообщить о непонимании I don't understand",
+      "rule": "I don't understand — готовая фраза «Я не понимаю». Don't обозначает отрицание обычного глагола с I. Для просьбы добавь Please repeat.",
+      "example": "Sorry, I don't understand. Please repeat.",
+      "pitfall": "I am not understand неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: I am not understand.",
+          "reference": "I don't understand."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Ты не понял объяснение. Скажи об этом и попроси повторить.",
+          "reference": "Sorry, I don't understand. Please repeat."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сообщи, что ты не понимаешь.",
+          "reference": "I don't understand."
+        }
+      ]
+    }
+  ]
+}

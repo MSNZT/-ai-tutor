@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A1",
+  "records": [
+    {
+      "outcome_id": "en.a1.grammar.01.o01",
+      "level": "A1",
+      "title": "Построить Present Simple для I/you/we/they и he/she/it",
+      "rule": "Present Simple описывает привычки, факты и регулярность. I/you/we/they + base; he/she/it + форма с -s.",
+      "example": "I work on Mondays. She works on Fridays.",
+      "pitfall": "Не добавляй be перед обычным глаголом.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь work/works: They ___ here. He ___ here.",
+          "reference": "work; works"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о привычке себя и друга.",
+          "reference": "I read every day. My friend reads at night."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Переведи: «Она живёт здесь, мы живём там».",
+          "reference": "She lives here. We live there."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.01.o02",
+      "level": "A1",
+      "title": "Образовать third-person -s/-es",
+      "rule": "В третьем лице добавляется -s; -es после ch/sh/s/x и у do/go; consonant+y → -ies. Have → has.",
+      "example": "He watches TV. She studies English.",
+      "pitfall": "He study → He studies.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Образуй he-формы: wash, try, have.",
+          "reference": "washes; tries; has"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Опиши, что Анна ходит на работу и смотрит фильмы.",
+          "reference": "Anna goes to work and watches films."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Вставь формы: He ___ (fix) bikes. She ___ (play) tennis.",
+          "reference": "fixes; plays"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.01.o03",
+      "level": "A1",
+      "title": "Построить отрицание и общий вопрос с do/does",
+      "rule": "Do/does + subject + base в вопросе; don't/doesn't + base в отрицании. Does уже несёт признак третьего лица.",
+      "example": "Does he drive? He doesn't drive.",
+      "pitfall": "Does she works? → Does she work?",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай вопрос и отрицание: Mia likes tea.",
+          "reference": "Does Mia like tea? Mia doesn't like tea."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Уточни, работает ли друг по субботам, и сообщи, что ты не работаешь.",
+          "reference": "Does your friend work on Saturdays? I don't work on Saturdays."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: He don't knows me.",
+          "reference": "He doesn't know me."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.01.o04",
+      "level": "A1",
+      "title": "Задать WH-вопрос и различить вопрос к подлежащему",
+      "rule": "WH-вопрос к дополнению: WH + do/does + subject + base. Если who/what само подлежащее, do обычно не нужно.",
+      "example": "Who lives here? Who do you know?",
+      "pitfall": "Where does she lives? → Where does she live?",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Спроси, кто звонит каждый день (не знаешь субъекта).",
+          "reference": "Who calls every day?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Узнай, где человек работает и кто работает с ним.",
+          "reference": "Where do you work? Who works with you?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси, что он ест на завтрак.",
+          "reference": "What does he eat for breakfast?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.01.o05",
+      "level": "A1",
+      "title": "Разместить наречие частотности",
+      "rule": "Always/usually/often/sometimes/never обычно перед смысловым глаголом, после be; sometimes также возможен в начале.",
+      "example": "I often walk. She is never late.",
+      "pitfall": "She never is late возможно при особом акценте, но обычный порядок She is never late.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Поставь usually: He gets up early.",
+          "reference": "He usually gets up early."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о привычке и состоянии с двумя наречиями частотности.",
+          "reference": "I often cook. I'm usually tired after work."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Поставь never: They are busy on Sundays.",
+          "reference": "They are never busy on Sundays."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.02.o01",
+      "level": "A1",
+      "title": "Использовать be/have/have got в базовых контекстах",
+      "rule": "Be описывает состояние или личность, have/have got — наличие. Have you got...? и Do you have...? — две системы вопросов.",
+      "example": "She's a student. She's got a laptop.",
+      "pitfall": "Does she have got? смешивает две модели.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай вопрос: He has got a bike.",
+          "reference": "Has he got a bike?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Уточни наличие телефона двумя естественными способами.",
+          "reference": "Do you have a phone? Have you got a phone?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Сообщи, что у тебя нет машины с have got.",
+          "reference": "I haven't got a car."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.02.o02",
+      "level": "A1",
+      "title": "Выбрать притяжательное прилагательное и possessive 's",
+      "rule": "My/your/his/her/our/their определяют владельца; имя + 's также обозначает принадлежность. После множественного -s обычно один апостроф.",
+      "example": "This is Mia's bag. Their house is big.",
+      "pitfall": "Mias bag → Mia's bag.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Перефразируй: the car of Ben.",
+          "reference": "Ben's car"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи, что это телефон твоей сестры и её сумка.",
+          "reference": "This is my sister's phone and her bag."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Напиши «комната моих родителей» (parents).",
+          "reference": "my parents' room"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.02.o03",
+      "level": "A1",
+      "title": "Выбрать объектное местоимение",
+      "rule": "Object pronouns me/you/him/her/it/us/them стоят после глагола или предлога, не в роли подлежащего.",
+      "example": "She knows me. Come with us.",
+      "pitfall": "I know he → I know him.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Замени Tom and Anna: I can see Tom and Anna.",
+          "reference": "I can see them."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Скажи, что ты часто звонишь ей и работаешь с ним.",
+          "reference": "I often call her and work with him."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: Please help we.",
+          "reference": "Please help us."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.02.o04",
+      "level": "A1",
+      "title": "Использовать mine/yours и другие базовые притяжательные местоимения",
+      "rule": "Mine/yours/his/hers/ours/theirs заменяют целую именную группу, после них не ставится существительное.",
+      "example": "This is my coat. It's mine.",
+      "pitfall": "This is mine coat неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Замени my bag: This bag is ___.",
+          "reference": "mine"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Объясни, что красная чашка твоя, а синяя её.",
+          "reference": "The red cup is mine and the blue one is hers."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что эти ключи принадлежат нам.",
+          "reference": "These keys are ours."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.03.o01",
+      "level": "A1",
+      "title": "Выбрать a/an/the или нулевой артикль в простом контексте",
+      "rule": "A/an вводит один неизвестный предмет; the обозначает конкретный или уже известный; общий plural/mass обычно без артикля.",
+      "example": "I saw a dog. The dog was black. Dogs are friendly.",
+      "pitfall": "I like the dogs относится к конкретным собакам.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: I bought ___ pen. ___ pen is blue.",
+          "reference": "a; the"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о покупке книги и её цвете, затем скажи, что любишь книги вообще.",
+          "reference": "I bought a book. The book is red. I like books."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Вставь артикль или —: ___ water in this glass is cold. ___ water is important.",
+          "reference": "the; —"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.03.o02",
+      "level": "A1",
+      "title": "Различить исчисляемые и неисчисляемые существительные",
+      "rule": "Count nouns имеют singular/plural; mass nouns обычно не считают поштучно. Для порции используй a piece of/a glass of и т.п.",
+      "example": "two chairs; some furniture; a piece of advice.",
+      "pitfall": "An advice → some advice.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери: two information / two pieces of information.",
+          "reference": "two pieces of information"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Попроси стакан воды и два яблока.",
+          "reference": "A glass of water and two apples, please."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: I need an information.",
+          "reference": "I need some information."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.03.o03",
+      "level": "A1",
+      "title": "Выбрать some/any",
+      "rule": "Some обычно в утверждениях и предложениях/просьбах, any — в отрицаниях и открытых вопросах. Any может означать «любой» в другом контексте.",
+      "example": "We have some milk. Do we have any eggs? Would you like some tea?",
+      "pitfall": "Не считать some запрещённым в вопросах.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: We don't have ___ bread. Would you like ___ coffee?",
+          "reference": "any; some"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Спроси, есть ли яйца, и ответь, что есть немного.",
+          "reference": "Do we have any eggs? Yes, we have some."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Заполни: There isn't ___ sugar, but there is ___ milk.",
+          "reference": "any; some"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.03.o04",
+      "level": "A1",
+      "title": "Использовать much/many и простые количества",
+      "rule": "Many с исчисляемым plural, much с неисчисляемым, a lot of с обоими. В вопросе how much/many спрашивает количество.",
+      "example": "How many cups? How much water?",
+      "pitfall": "How many money? → How much money?",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь much/many: How ___ time? How ___ people?",
+          "reference": "much; many"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Спроси, сколько у нас молока и стульев.",
+          "reference": "How much milk do we have? How many chairs do we have?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что у тебя много друзей и времени.",
+          "reference": "I have a lot of friends and a lot of time."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.04.o01",
+      "level": "A1",
+      "title": "Описать наличие с there is/are",
+      "rule": "There is/are вводит наличие: is с singular или mass, are с plural. Вопрос Is/Are there...?",
+      "example": "There's a shop nearby. There are two parks.",
+      "pitfall": "There is two parks → There are two parks.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: There ___ a table and there ___ three chairs.",
+          "reference": "is; are"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Опиши комнату с одной кроватью и двумя окнами.",
+          "reference": "There is a bed and there are two windows."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси, есть ли рядом магазины.",
+          "reference": "Are there any shops nearby?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.04.o02",
+      "level": "A1",
+      "title": "Выбрать указательное слово",
+      "rule": "This/that — один; these/those — несколько. Близость может быть физической или связанной с контекстом.",
+      "example": "These shoes are cheap. That coat is expensive.",
+      "pitfall": "This shoes → these shoes.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери для далёких нескольких сумок: those/that.",
+          "reference": "those"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сравни две пары обуви, ближнюю и дальнюю.",
+          "reference": "These shoes are cheap, but those shoes are expensive."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Спроси цену одной близкой куртки.",
+          "reference": "How much is this jacket?"
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.04.o03",
+      "level": "A1",
+      "title": "Выбрать предлог места, времени или направления",
+      "rule": "In — внутри/месяц; on — поверхность/день; at — точка/время. To/from обозначают движение к/от; into — внутрь. Конкретные сочетания запоминаются.",
+      "example": "at six on Friday; in May; go to school.",
+      "pitfall": "In Monday → on Monday.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: ___ Monday, ___ 8 o'clock, ___ July.",
+          "reference": "on; at; in"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Назначь встречу у станции в пятницу в 7 и предложи пойти в кафе.",
+          "reference": "Let's meet at the station on Friday at seven and go to a café."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Опиши движение из дома в магазин.",
+          "reference": "I go from home to the shop."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.04.o04",
+      "level": "A1",
+      "title": "Дать простую инструкцию императивом",
+      "rule": "Императив — base verb без явного you; Don't + base — запрет. Please смягчает просьбу.",
+      "example": "Open the door, please. Don't touch that.",
+      "pitfall": "Don't to turn left неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Дай запрет «Не открывай окно».",
+          "reference": "Don't open the window."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Объясни дорогу: иди прямо и не поворачивай направо.",
+          "reference": "Go straight and don't turn right."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Попроси сесть.",
+          "reference": "Sit down, please."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.05.o01",
+      "level": "A1",
+      "title": "Выразить способность, разрешение или просьбу с can/could",
+      "rule": "Can + base выражает способность или разрешение; Could you...? — вежливая просьба, can тоже возможен. После модального нет to или -s.",
+      "example": "I can swim. Could you help me?",
+      "pitfall": "She can swims → She can swim.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: Can you to speak English?",
+          "reference": "Can you speak English?"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Попроси помощи в магазине и спроси разрешение примерить вещь.",
+          "reference": "Could you help me? Can I try this on?"
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что не умеешь водить.",
+          "reference": "I can't drive."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.05.o02",
+      "level": "A1",
+      "title": "Сформулировать желание с would like и предпочтение с like + ing",
+      "rule": "Would like + noun/to + verb — вежливое желание сейчас; like + -ing — общее предпочтение. Like + to тоже возможно в других контекстах.",
+      "example": "I'd like some tea. I like cooking.",
+      "pitfall": "I would like go → I'd like to go.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: I'd like ___ (order) soup. I like ___ (cook).",
+          "reference": "to order; cooking"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Закажи кофе и скажи, что любишь готовить дома.",
+          "reference": "I'd like a coffee. I like cooking at home."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что хотел бы встретиться завтра.",
+          "reference": "I'd like to meet tomorrow."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.05.o03",
+      "level": "A1",
+      "title": "Образовать сравнительную и превосходную степень",
+      "rule": "Короткие прилагательные чаще -er/-est, длинные more/most; good/bad → better/worse → best/worst. Than после сравнительной; the перед типичной превосходной.",
+      "example": "This is cheaper than that. It's the best option.",
+      "pitfall": "More cheaper неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Образуй comparative/superlative: big, expensive.",
+          "reference": "bigger/biggest; more expensive/most expensive"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Сравни два отеля и выбери лучший.",
+          "reference": "Hotel A is cheaper than Hotel B, but Hotel B is the best option."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: This is the more cheap room.",
+          "reference": "This is the cheapest room."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.05.o04",
+      "level": "A1",
+      "title": "Усилить простое описание уместным наречием",
+      "rule": "Very/really усиливают прилагательное; not very смягчает. Too означает избыточность, не просто very.",
+      "example": "It's really cold. The bag isn't very heavy.",
+      "pitfall": "Too good не нейтральная замена very good.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай «очень устал»: I'm tired.",
+          "reference": "I'm very tired."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Опиши хороший, но не очень дешёвый ресторан.",
+          "reference": "It's really good, but it isn't very cheap."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что комната очень маленькая.",
+          "reference": "The room is very small."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.06.o01",
+      "level": "A1",
+      "title": "Построить Present Continuous и отличить от Present Simple",
+      "rule": "Present Continuous = am/is/are + -ing для происходящего сейчас/временного; Simple для привычек и многих состояний. Не все глаголы естественны в continuous.",
+      "example": "I usually work at home. Today I'm working in the office.",
+      "pitfall": "I am work → I am working.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: Every day I ___ (walk). Now I ___ (wait).",
+          "reference": "walk; am waiting"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи, что обычно пьёшь чай, но сейчас пьёшь кофе.",
+          "reference": "I usually drink tea, but I'm drinking coffee now."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Выбери: She knows/is knowing the answer.",
+          "reference": "She knows the answer."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.06.o02",
+      "level": "A1",
+      "title": "Использовать was/were и регулярные/частые неправильные формы Past Simple",
+      "rule": "Past Simple — завершённое прошлое. Be: was с I/he/she/it, were с you/we/they. Regular -ed; go/went, see/saw, have/had и другие irregular.",
+      "example": "I was tired. We went home. She called me.",
+      "pitfall": "I goed → I went.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Вставь: I ___ (be) at home. They ___ (go) out. She ___ (call).",
+          "reference": "was; went; called"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о вчерашнем дне: был дома, посмотрел фильм, увидел друга.",
+          "reference": "I was at home, watched a film and saw a friend."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Переведи «Мы были в школе и поели».",
+          "reference": "We were at school and ate."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.06.o03",
+      "level": "A1",
+      "title": "Построить вопрос и отрицание с did",
+      "rule": "Did + subject + base в вопросе, didn't + base в отрицании. Was/were образуют вопрос сами.",
+      "example": "Did you go? I didn't go. Were you there?",
+      "pitfall": "Did you went? неверно.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Сделай вопрос и отрицание: He bought a ticket.",
+          "reference": "Did he buy a ticket? He didn't buy a ticket."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Уточни, звонил ли друг вчера, и скажи, что ты не звонил.",
+          "reference": "Did your friend call yesterday? I didn't call."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Исправь: She didn't saw me.",
+          "reference": "She didn't see me."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.06.o04",
+      "level": "A1",
+      "title": "Сообщить план с going to",
+      "rule": "Be going to + base выражает намерение или прогноз по признакам. Форма be согласуется с субъектом.",
+      "example": "I'm going to study. They're going to travel.",
+      "pitfall": "I going to study → I'm going to study.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Исправь: She going to cook.",
+          "reference": "She's going to cook."
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Расскажи о двух планах на выходные.",
+          "reference": "I'm going to visit a friend and I'm going to cook dinner."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Скажи, что они собираются купить машину.",
+          "reference": "They're going to buy a car."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a1.grammar.06.o05",
+      "level": "A1",
+      "title": "Связать простые предложения and/but/because",
+      "rule": "And добавляет, but противопоставляет, because объясняет причину. Соединяй идеи, не просто перечисляй слова.",
+      "example": "I stayed home because I was tired.",
+      "pitfall": "Because I was tired само по себе обычно фрагмент, хотя допустимо как ответ на why.",
+      "tasks": [
+        {
+          "phase": "controlled",
+          "prompt": "Выбери: I like tea, ___ I don't like coffee.",
+          "reference": "but"
+        },
+        {
+          "phase": "transfer",
+          "prompt": "Объясни, что хотел выйти, но остался дома, потому что устал.",
+          "reference": "I wanted to go out, but I stayed home because I was tired."
+        },
+        {
+          "phase": "retention",
+          "prompt": "Соедини: I like music. I like films.",
+          "reference": "I like music and films."
+        }
+      ]
+    }
+  ]
+}
