@@ -121,13 +121,16 @@ class TestCourseValidator(unittest.TestCase):
         ids = set()
         for u in units:
             tasks = p.list_tasks(u["id"])
-            self.assertEqual({t["phase"] for t in tasks}, {"controlled", "transfer", "retention"})
+            self.assertEqual({t["phase"] for t in tasks}, {"recognition", "controlled", "transfer", "retention"})
             for task in tasks:
                 self.assertNotIn("reference_answers", task)
                 self.assertNotIn("criterion", task)
+                self.assertNotIn("correct_index", task)
+                if task["format"] in ("choice", "selection_text") and task["phase"] in ("recognition", "controlled"):
+                    self.assertEqual(task["evidence_candidate"], "recognition")
                 ids.add(task["id"])
             self.assertNotIn("tasks", p.material(u["id"]))
-        self.assertEqual(len(ids), 402)
+        self.assertEqual(len(ids), 536)
 
     def test_scoring_key_hash(self):
         entry = module.load(self.root, "manifest.json")["scoring_keys"][0]
@@ -148,6 +151,20 @@ class TestCourseValidator(unittest.TestCase):
         digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
         self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == entry["id"]).update(sha256=digest))
         self.assertTrue(any("no scoring data allowed" in e for e in module.validate(self.root)[0]))
+
+    def test_recognition_key_corruption(self):
+        entry = module.load(self.root, "manifest.json")["grammar_recognition"]
+        self.edit(entry["key_path"], lambda d: d["keys"][0].update(correct_index=7))
+        digest = hashlib.sha256((self.root / entry["key_path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["grammar_recognition"].update(key_sha256=digest))
+        self.assertTrue(any("invalid recognition key" in e for e in module.validate(self.root)[0]))
+
+    def test_recognition_public_key_leak(self):
+        entry = module.load(self.root, "manifest.json")["grammar_recognition"]
+        self.edit(entry["public_path"], lambda d: d["tasks"][0].update(correct_index=0))
+        digest = hashlib.sha256((self.root / entry["public_path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["grammar_recognition"].update(public_sha256=digest))
+        self.assertIn("invalid recognition public fields", module.validate(self.root)[0])
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

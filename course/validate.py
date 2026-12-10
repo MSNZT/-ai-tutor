@@ -7,8 +7,10 @@ import sys
 
 if __package__:
     from .material_schema import check_material
+    from .recognition import check_recognition
 else:
     from material_schema import check_material
+    from recognition import check_recognition
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -186,6 +188,7 @@ def validate(root, release=False):
                 errors.append(f"invalid scoring reference: {tid}")
     if keyed != set(grammar_tasks):
         errors.append("missing/unknown grammar scoring keys")
+    errors.extend(check_recognition(root, m["grammar_recognition"], read, objectives, indexes["materials"], grammar_tasks))
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:

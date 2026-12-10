@@ -7,8 +7,10 @@ import sys
 
 if __package__:
     from .validate import load, read, validate, LEVELS, DOMAINS
+    from .recognition import read_bank
 else:
     from validate import load, read, validate, LEVELS, DOMAINS
+    from recognition import read_bank
 
 class CoursePackage:
     def __init__(self, root=None, *, allow_draft=False):
@@ -68,7 +70,14 @@ class CoursePackage:
         if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError("Material changed since validation")
         fields = ("id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate")
-        return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
+        result = [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
+        # A separate recognition item is weak receptive evidence, never production.
+        for task in result:
+            if task["format"] == "selection_text" and task["phase"] == "controlled":
+                task["evidence_candidate"] = "recognition"
+        recognition = read_bank(self.root, self._manifest["grammar_recognition"], read)
+        public_fields = fields + ("options",)
+        return [{k: deepcopy(t[k]) for k in public_fields} for t in recognition if t["material_id"] == iid] + result
 
 
     def coverage(self):

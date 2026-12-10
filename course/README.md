@@ -31,3 +31,7 @@ V1 остаётся рабочим экспериментальным маршр
 ## Grammar units draft.3
 
 134 индивидуальных грамматических units (A0–C1), каждый содержит отдельное объяснение, пример, типичную ошибку, controlled, transfer и retention practice. 402 текстовых задания; эталонные ответы/критерии вынесены в `scoring/grammar/`. `reader.py --allow-draft tasks material.en.a0.grammar.01.o01.unit` показывает только условия. `python3 course/compile_grammar.py --check` сверяет с исходниками `authoring/grammar/`. Это первая поцелeвая редакция, не завершение grammar curriculum: требуется расширение вариантов и поднавыков, отдельная рецептивная и устная практика, независимые формы, рецензия и калибровка. Локальные файлы scoring и authoring доступны владельцу устройства, поэтому это логическое разделение, не защита экзамена от намеренного чтения файлов.
+
+## Recognition draft.4
+
+Добавлено 134 самостоятельных задания выбора из двух вариантов (распознавание смысла/формы) по всем grammar outcomes. Публичный `content/grammar_recognition.json`, отдельные ключи `scoring/grammar_recognition.json`, reader объединяет задания при `tasks`. Всего 536 письменных заданий: 134 recognition, 402 controlled/transfer/retention. Выбор ответа на controlled этапе также выдаётся как recognition candidate; не засчитывать его в production. Нужны больше вариантов, проверка всех поднавыков и отдельная независимая аттестация. 20 тестов и compiler --check версии draft.3 реально прошли в [CI](https://github.com/MSNZT/-ai-tutor/actions/runs/48656216122); результат draft.4 проверяется отдельно.
