@@ -94,6 +94,8 @@ class AssessmentPackage:
         return next(k["role"] for k in keys if k["task_id"]==task["id"])
     def diagnostic_report(self,session):
         form=self._session_form(session)
+        if len(session["submitted"]) != len(form["tasks"]):
+            raise ValueError("Diagnostic ratings are withheld until the form is complete")
         keys={k["task_id"]:k for k in self._checked(self.keys[session["assessment_id"]])["keys"]}
         by_id={r["task_id"]:r for r in session["submitted"]}
         items=[]

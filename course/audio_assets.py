@@ -42,6 +42,19 @@ def recording_queue(root=ROOT):
             jobs.append({"clip_id":f"clip.{oid}.integrated","level":entry["level"],"task_id":f"task.{oid}.case.1",
                          "segments":[{"speaker":"A","text":ctx["content"],"direction":"Ясная естественная речь соответствующего уровня."}],
                          "source_kind":"integrated","required_review_checks":sorted(REVIEW_CHECKS)})
+    # Exam scripts are separate from practice, with independent identifiers.
+    for entry in manifest.get("assessment_scoring", []):
+        data = json.loads(read(root, entry["path"]).read_text(encoding="utf-8"))
+        aid = entry["assessment_id"]
+        form_entry = next(x for x in manifest["assessments"] if x["id"] == aid)
+        form = json.loads(read(root, form_entry["path"]).read_text(encoding="utf-8"))
+        tasks = {t["id"]: t for t in form["tasks"]}
+        for key in data["keys"]:
+            if not key["segments"]:
+                continue
+            task = tasks[key["task_id"]]
+            jobs.append({"clip_id":task["clip_id"],"level":form["level"],"task_id":task["id"],
+                         "segments":key["segments"],"source_kind":"assessment","required_review_checks":sorted(REVIEW_CHECKS)})
     if len({j["clip_id"] for j in jobs}) != len(jobs):
         raise ValueError("Duplicate recording job")
     for j in jobs:

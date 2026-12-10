@@ -63,3 +63,5 @@ Use `python3 course/compile_skills.py --check` to verify all authored case, publ
 12 independent diagnostic draft forms (A/B per level), 108 tasks / 108 sampled outcomes across all nine domains; 263 outcomes still lack an exam item. 18 new recording scripts, 15 role policies. Public forms in assessments/, separate examiner keys in scoring/assessment/. No calibrated scores, real audio or level certification. See [ASSESSMENT_STANDARD.md](ASSESSMENT_STANDARD.md).
 
 Use `python3 course/compile_assessment.py --check` to reproduce diagnostic forms. `assessment.AssessmentPackage(..., allow_draft=True)` exposes a separate catalog, sequenced task protocol, private examiner role and provisional observation report. Session revision/hash pinned; caller must supply exposure history and real artifact hashes/review, not yet connected to a persistent trusted store. No level awarded.
+
+Draft.9 recording queue now has 108 jobs including 18 exam-only clips. Assessment reports are available only after all nine tasks are submitted. Keep practice and exam recordings separate.

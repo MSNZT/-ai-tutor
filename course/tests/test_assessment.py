@@ -55,6 +55,10 @@ class AssessmentTests(unittest.TestCase):
     def test_assisted_exposed_and_missing_evidence(self):
         s=self.p.begin("assessment.en.a0.a",previously_exposed=True)
         s=self.p.submit(s,self.observation(self.p.next_task(s),assistance_used=True,artifacts={}))
+        with self.assertRaisesRegex(ValueError,"withheld"):
+            self.p.diagnostic_report(s)
+        while (t:=self.p.next_task(s)) is not None:
+            s=self.p.submit(s,self.observation(t))
         r=self.p.diagnostic_report(s)["items"][0]
         self.assertEqual(r["observation_status"],"ungraded")
         self.assertEqual(set(r["reasons"]),{"previous_exposure","assisted","missing_required_evidence"})
