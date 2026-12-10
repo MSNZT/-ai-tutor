@@ -96,11 +96,11 @@ class TestCourseValidator(unittest.TestCase):
 
     def test_reader_portable_and_coverage_honest(self):
         p = CoursePackage(self.root, allow_draft=True)
-        self.assertEqual(len(p.list_materials()), 169)
+        self.assertEqual(len(p.list_materials()), 226)
         self.assertEqual(len(p.outcomes()), 371)
         c = p.coverage()["levels"]
         self.assertEqual(sum(d["groups_with_any_material"] for l in c.values() for d in l["domains"].values()), 35)
-        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 134)
+        self.assertEqual(sum(d["outcomes_with_direct_material"] for l in c.values() for d in l["domains"].values()), 191)
         self.assertEqual(sum(l["gates_passed"] for l in c.values()), 0)
         material = p.material(p.list_materials("A0")[0]["id"])
         self.assertNotIn("reference_cards", material)
@@ -165,6 +165,38 @@ class TestCourseValidator(unittest.TestCase):
         digest = hashlib.sha256((self.root / entry["public_path"]).read_bytes()).hexdigest()
         self.edit("manifest.json", lambda d: d["grammar_recognition"].update(public_sha256=digest))
         self.assertIn("invalid recognition public fields", module.validate(self.root)[0])
+
+    def test_lexical_inventory(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        inventory = p.lexical_inventory()["levels"]
+        self.assertEqual(sum(row["units"] for row in inventory.values()), 57)
+        self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 335)
+        self.assertEqual(sum(row["tasks"] for row in inventory.values()), 711)
+        units = [m for m in p.list_materials() if m["kind"] == "lexical_unit"]
+        for entry in units:
+            lesson = p.material(entry["id"])
+            self.assertNotIn("tasks", lesson)
+            tasks = p.list_tasks(entry["id"])
+            for task in tasks:
+                self.assertNotIn("reference", task)
+                self.assertNotIn("criterion", task)
+                self.assertNotIn("meaning_ru", task)
+        numbers = p.material("material.en.a0.lexis.02.o01.unit")["senses"]
+        self.assertEqual({int(s["meaning_ru"]) if s["meaning_ru"].isdigit() else {"ноль":0,"десять":10,"двадцать":20,"сто":100}[s["meaning_ru"]] for s in numbers}, set(range(101)))
+
+    def test_lexical_missing_key_even_with_valid_hash(self):
+        entry = module.load(self.root, "manifest.json")["lexical_scoring"][0]
+        self.edit(entry["path"], lambda d: d["keys"].pop())
+        digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: d["lexical_scoring"][0].update(sha256=digest))
+        self.assertIn("missing/unknown lexical scoring keys", module.validate(self.root)[0])
+
+    def test_lexical_public_leak(self):
+        entry = next(m for m in module.load(self.root, "manifest.json")["materials"] if m["kind"] == "lexical_unit")
+        self.edit(entry["path"], lambda d: d["tasks"][0].update(reference="leak"))
+        digest = hashlib.sha256((self.root / entry["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json", lambda d: next(m for m in d["materials"] if m["id"] == entry["id"]).update(sha256=digest))
+        self.assertTrue(any("invalid lexical public task fields" in e for e in module.validate(self.root)[0]))
 
     def test_path_escape(self):
         with self.assertRaises(ValueError):

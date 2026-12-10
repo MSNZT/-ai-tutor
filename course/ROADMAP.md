@@ -8,8 +8,8 @@
 | EDU-02 | Полная атомарная карта компетенций всех уровней | in progress | каждая группа раскрыта; шкала CEFR, условия, prerequisite, способ проверки, нет orphan |
 | EDU-03 | Полный переносимый schema/loader и генератор отчёта покрытия | in progress | standalone tests, hash/path checks, fixtures, private assessment boundary, migrations |
 | EDU-04 | Полная грамматика A0–C1 | in progress | каждая grammar outcome имеет смысл/форму/контрасты/ошибки/практику/проверку; expert review |
-| EDU-05 | Полная лексическая программа | pending | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
-| EDU-06 | Разнообразные учебные задания всех уровней | pending | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
+| EDU-05 | Полная лексическая программа | in progress | sense-level syllabus, тематическая/частотная приоритизация, receptive/productive, контексты, workload and retention; лицензии |
+| EDU-06 | Разнообразные учебные задания всех уровней | in progress | новые контексты, независимые варианты, уровневые рубрики, no answer leakage/repetition, покрытие всех outcomes |
 | EDU-07 | Полные reading/writing/speaking/mediation материалы | pending | жанры, объём, диалоги без сценарного ответа, монологи, дискуссии, развёрнутое письмо |
 | EDU-08 | Полные listening/phonology материалы | pending | все уровни, лицензированные и проверенные аудио, реальные задания на слух, acoustic validation, no transcript-only scoring |
 | EDU-09 | Независимые контрольные формы A0–C1 | pending | отдельные задания, рубрики, реальные образцы ответов, калибровка порогов и альтернативные формы |
@@ -25,7 +25,7 @@
 EDU-02 и EDU-03: разложить все 128 групп на атомарные outcomes, проверить каждую против CEFR/EAQUALS, сопоставить legacy IDs и содержимое, завершить schema и coverage checker. Затем подготовить материалы по всей утвержденной карте, а не подгонять карту под имеющиеся упражнения. До этого V2 не подключать как основной учебный маршрут.
 
 ## Known blockers
-Педагогическая экспертиза и реальные данные учеников отсутствуют; текущий голосовой курс A0-only; фонетика экспериментальна; содержимое и release gates V2 пусты; реальная интеграция и Mac тесты не проведены. Никакой сертификат CEFR не выдается.
+Педагогическая экспертиза и реальные данные учеников отсутствуют; текущий голосовой курс A0-only; фонетика экспериментальна; release gates V2 открыты, материалы V2 частичные; реальная интеграция и Mac тесты не проведены. Никакой сертификат CEFR не выдается.
 
 ## Проверка первого набора артефактов
 
@@ -54,3 +54,7 @@ EDU-04/06: 134/134 grammar outcomes имеют прямой черновой uni
 ## Grammar recognition draft.4
 
 134 additional original recognition items cover all 134 grammar outcomes, with separate fixed-choice keys. 536 written tasks total; 134/371 outcomes have direct material. Draft.3 CI passed (20 tests, compiler and isolated validation, run 48656216122). Draft.4 expands tests to include key corruption and public leakage. All 66 release gates remain pending. Next: lexical course (sense-level and contextual, distinct reception/production), missing 237 direct outcomes, expanded grammar variant/subskill depth, independent assessment, audio and actual expert review. No learner mastery or release is claimed.
+
+## Lexical draft.5
+
+57 lexical outcomes now have direct draft units (335 records, including 101 number forms; 711 text tasks). Combined: 191/371 direct outcomes, 226 material files, 1,247 text tasks (536 grammar + 711 lexis); 180 direct outcomes still missing. V1 lexical inventory: 494 rows + 108 contextual rows, separately tracked candidates. Official EFLLex/Kaikki source pages checked, licenses recorded in LEXICAL_STANDARD.md; actual local databases not accessed. Need frequency/theme selection, verified dictionary sense linkage, more complete required syllabus, real audio and delayed variants, expert review and scheduler. EDU-05 is NOT done. Next: finish lexical candidate tooling, then reading/writing/speaking/pragmatics/integration and listening/phonology, independent assessments. Draft.4 CI verified 22 tests (run 48656971457). Draft.5 CI result to be checked after publish.

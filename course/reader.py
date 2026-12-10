@@ -50,7 +50,7 @@ class CoursePackage:
         # Only the supported explanation schema is currently exposed. Do not
         # return future task/scoring payloads without a separate allowlist.
         entry = self._materials[iid]
-        if entry["kind"] not in ("explanation", "grammar_unit"):
+        if entry["kind"] not in ("explanation", "grammar_unit", "lexical_unit"):
             raise ValueError("Unsupported learner material kind")
         import hashlib
         raw = read(self.root, entry["path"]).read_bytes()
@@ -59,16 +59,21 @@ class CoursePackage:
         payload = json.loads(raw)
         allowed = ("id", "revision", "kind", "level", "language", "instruction_language",
                    "title", "instructions", "steps", "review_status", "limits")
+        if entry["kind"] == "lexical_unit":
+            allowed = tuple(k for k in allowed if k != "steps") + ("senses",)
         return {k: deepcopy(payload[k]) for k in allowed}
 
     def list_tasks(self, iid):
         entry = self._materials[iid]
-        if entry["kind"] != "grammar_unit":
+        if entry["kind"] not in ("grammar_unit", "lexical_unit"):
             return []
         import hashlib
         raw = read(self.root, entry["path"]).read_bytes()
         if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError("Material changed since validation")
+        if entry["kind"] == "lexical_unit":
+            fields = ("id", "sense_id", "phase", "modality", "prompt", "assistance", "evidence_candidate")
+            return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
         fields = ("id", "phase", "format", "modality", "prompt", "assistance", "evidence_candidate")
         result = [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
         # A separate recognition item is weak receptive evidence, never production.
@@ -79,6 +84,19 @@ class CoursePackage:
         public_fields = fields + ("options",)
         return [{k: deepcopy(t[k]) for k in public_fields} for t in recognition if t["material_id"] == iid] + result
 
+
+    def lexical_inventory(self):
+        units = [m for m in self.list_materials() if m["kind"] == "lexical_unit"]
+        by_level = {level: {"units": 0, "sense_records": 0, "productive_targets": 0, "receptive_first": 0, "tasks": 0} for level in LEVELS}
+        for entry in units:
+            lesson = self.material(entry["id"])
+            row = by_level[lesson["level"]]
+            row["units"] += 1
+            row["sense_records"] += len(lesson["senses"])
+            for sense in lesson["senses"]:
+                row["productive_targets" if sense["learning_target"] == "productive_target" else "receptive_first"] += 1
+            row["tasks"] += len(self.list_tasks(entry["id"]))
+        return {"levels": by_level, "warning": "Records count senses and expressions, including repeated forms and numbers. Not unique words or mastery."}
 
     def coverage(self):
         result = {}
@@ -107,6 +125,7 @@ def main():
     parser.add_argument("--allow-draft", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("coverage")
+    sub.add_parser("lexical-inventory")
     ls = sub.add_parser("materials")
     ls.add_argument("--level", choices=LEVELS)
     show = sub.add_parser("show")
@@ -121,6 +140,8 @@ def main():
         package = CoursePackage(args.root, allow_draft=args.allow_draft)
         if args.command == "coverage":
             data = package.coverage()
+        elif args.command == "lexical-inventory":
+            data = package.lexical_inventory()
         elif args.command == "materials":
             data = package.list_materials(args.level)
         elif args.command == "show":

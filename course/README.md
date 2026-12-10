@@ -35,3 +35,7 @@ V1 остаётся рабочим экспериментальным маршр
 ## Recognition draft.4
 
 Добавлено 134 самостоятельных задания выбора из двух вариантов (распознавание смысла/формы) по всем grammar outcomes. Публичный `content/grammar_recognition.json`, отдельные ключи `scoring/grammar_recognition.json`, reader объединяет задания при `tasks`. Всего 536 письменных заданий: 134 recognition, 402 controlled/transfer/retention. Выбор ответа на controlled этапе также выдаётся как recognition candidate; не засчитывать его в production. Нужны больше вариантов, проверка всех поднавыков и отдельная независимая аттестация. 20 тестов и compiler --check версии draft.3 реально прошли в [CI](https://github.com/MSNZT/-ai-tutor/actions/runs/48656216122); результат draft.4 проверяется отдельно.
+
+## Lexical seeds draft.5
+
+57/57 lexical outcomes now have draft units, 335 sense/phrase records (including numbers 0–100), 711 text tasks. `python3 course/reader.py --allow-draft lexical-inventory` reports record counts, not unique words. Teaching cards and scoring keys are separate. See [LEXICAL_STANDARD.md](LEXICAL_STANDARD.md), [authoring/lexis](authoring/lexis), and `content/<level>/lexis/`. Corpus records not embedded. Legacy candidates are inventory only, not mastered or reviewed. No real CEFR certification.

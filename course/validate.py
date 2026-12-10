@@ -8,9 +8,11 @@ import sys
 if __package__:
     from .material_schema import check_material
     from .recognition import check_recognition
+    from .lexical_schema import check_lexical_keys
 else:
     from material_schema import check_material
     from recognition import check_recognition
+    from lexical_schema import check_lexical_keys
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -133,6 +135,8 @@ def validate(root, release=False):
         visit(oid)
     indexes = {}
     grammar_tasks = {}
+    lexical_tasks = {}
+    lexical_senses = set()
     for kind in ("materials", "assessments", "assets"):
         index = {}
         for item in m[kind]:
@@ -153,7 +157,17 @@ def validate(root, release=False):
                             if tid in grammar_tasks:
                                 errors.append(f"duplicate global task ID: {tid}")
                             grammar_tasks[tid] = (item["id"], item["revision"], item["objective_ids"][0], payload["level"])
-            except (OSError, ValueError, TypeError, KeyError) as e:
+                    if item["kind"] == "lexical_unit":
+                        for sense in payload["senses"]:
+                            if sense["id"] in lexical_senses:
+                                errors.append(f"duplicate global lexical sense ID: {sense['id']}")
+                            lexical_senses.add(sense["id"])
+                        for task in payload["tasks"]:
+                            tid = task["id"]
+                            if tid in lexical_tasks or tid in grammar_tasks:
+                                errors.append(f"duplicate global task ID: {tid}")
+                            lexical_tasks[tid] = (item["id"], item["revision"], item["objective_ids"][0], payload["level"], task["sense_id"])
+            except (OSError, ValueError, TypeError, KeyError, IndexError) as e:
                 errors.append(f"{iid}: {e}")
             if kind != "assets":
                 if not item["objective_ids"] or not set(item["objective_ids"]) <= set(objectives):
@@ -189,6 +203,9 @@ def validate(root, release=False):
     if keyed != set(grammar_tasks):
         errors.append("missing/unknown grammar scoring keys")
     errors.extend(check_recognition(root, m["grammar_recognition"], read, objectives, indexes["materials"], grammar_tasks))
+    if set(lexical_tasks) & set(grammar_tasks):
+        errors.append("duplicate grammar/lexical task ID")
+    errors.extend(check_lexical_keys(root, m.get("lexical_scoring", []), read, lexical_tasks, LEVELS))
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:
