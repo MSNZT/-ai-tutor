@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a2.reading.01.o01",
+      "level": "A2",
+      "domain": "reading",
+      "title": "Понять содержание простого письма",
+      "strategy": "Сначала определи отправителя и цель письма, затем условия.",
+      "stimulus": "Dear Alex, your room is ready from 2 pm on Friday. Breakfast is included, but parking costs €8 per day. If you arrive after 9 pm, call us before you travel. The main door closes at 9. Kind regards, River Hotel.",
+      "tasks": [
+        {
+          "prompt": "Зачем написано письмо?",
+          "criterion": "Подтверждение условий прибытия/заселения."
+        },
+        {
+          "prompt": "Что делать при прибытии после девяти и сколько стоит парковка?",
+          "criterion": "Позвонить заранее; €8 в день."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.reading.01.o02",
+      "level": "A2",
+      "domain": "reading",
+      "title": "Извлечь правила и инструкции",
+      "strategy": "В инструкции выделяй глаголы и порядок действий.",
+      "stimulus": "To return the router: turn it off, disconnect the cable, put the router and power adapter in the box. Attach the return label to the outside. Keep the receipt from the parcel shop until you receive confirmation.",
+      "tasks": [
+        {
+          "prompt": "Что должно лежать в коробке?",
+          "criterion": "Роутер и адаптер питания."
+        },
+        {
+          "prompt": "Что делать с квитанцией?",
+          "criterion": "Хранить до подтверждения возврата."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.reading.01.o03",
+      "level": "A2",
+      "domain": "reading",
+      "title": "Понять главную мысль простой статьи или рассказа",
+      "strategy": "Отличай центральное событие от отдельных примеров.",
+      "stimulus": "When a new bike repair shop opened in our neighbourhood, many people thought it would only sell bikes. Instead, the owner started free repair classes on Sundays. Students bring old bikes and learn to fix them. Some people now cycle to work instead of taking the bus. The shop has become a place where neighbours meet and share skills.",
+      "tasks": [
+        {
+          "prompt": "Какова главная мысль?",
+          "criterion": "Мастерская стала местом обучения и общения и помогает людям ездить на велосипеде."
+        },
+        {
+          "prompt": "Какой пример показывает влияние на повседневную жизнь?",
+          "criterion": "Некоторые стали ездить на работу на велосипеде вместо автобуса."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.reading.02.o01",
+      "level": "A2",
+      "domain": "reading",
+      "title": "Восстановить последовательность событий",
+      "strategy": "Временные связки важнее порядка предложений в пересказе.",
+      "stimulus": "By the time Eva arrived at the station, her train had already left. She had stopped to buy a ticket after leaving home. First she checked the next departure, then called her friend. Finally she took a bus.",
+      "tasks": [
+        {
+          "prompt": "Расположи: позвонила другу, вышла из дома, купила билет, села в автобус.",
+          "criterion": "Вышла, купила билет, позвонила, села в автобус."
+        },
+        {
+          "prompt": "Почему она проверила следующий поезд?",
+          "criterion": "Её поезд уже ушёл."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.reading.02.o02",
+      "level": "A2",
+      "domain": "reading",
+      "title": "Различить требования и необязательные действия",
+      "strategy": "Must/mustn't — требование/запрет, don't have to — необязательно.",
+      "stimulus": "Library workshop: All visitors must register at the desk. You mustn't bring drinks into the computer room. You don't have to bring a laptop; computers are available. You can borrow headphones if you need them.",
+      "tasks": [
+        {
+          "prompt": "Что обязательно, а что запрещено?",
+          "criterion": "Регистрация обязательна; напитки в компьютерном зале запрещены."
+        },
+        {
+          "prompt": "Нужен ли свой ноутбук и обязательны ли наушники?",
+          "criterion": "Нет; компьютеры есть, наушники можно взять по необходимости."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.writing.01.o01",
+      "level": "A2",
+      "domain": "writing",
+      "title": "Написать связный короткий рассказ",
+      "strategy": "Связный рассказ имеет начало, событие и результат; используй временные связки.",
+      "stimulus": "Во время поездки ты потерял кошелёк, попросил помощи и нашёл его в кафе.",
+      "tasks": [
+        {
+          "prompt": "Напиши 70–100 слов с последовательностью, эмоцией и результатом.",
+          "criterion": "Понятный сюжет, три события, чувства, логичные времена и связки."
+        },
+        {
+          "prompt": "Добавь короткий абзац о том, что сделаешь иначе в следующий раз.",
+          "criterion": "Реалистичный план, связанный с потерей кошелька."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.writing.01.o02",
+      "level": "A2",
+      "domain": "writing",
+      "title": "Написать запрос о бронировании",
+      "strategy": "Запрос о бронировании включает даты, число гостей, нужные условия и вопрос о цене.",
+      "stimulus": "Нужен номер на двоих с 12 по 15 мая, позднее заселение около 22:00.",
+      "tasks": [
+        {
+          "prompt": "Напиши 60–90 слов отелю: даты, гости, поздний приезд, цена и подтверждение.",
+          "criterion": "Все данные, вежливый запрос, цена, подтверждение возможности позднего заселения."
+        },
+        {
+          "prompt": "Отель отвечает, что стойка закрыта в 21:00. Уточни альтернативный способ получить ключ.",
+          "criterion": "Конкретный вежливый вопрос о ключе/самостоятельном заселении."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a2.writing.01.o03",
+      "level": "A2",
+      "domain": "writing",
+      "title": "Написать сообщение с объяснением проблемы и просьбой",
+      "strategy": "Опиши факт, последствие и конкретную просьбу; не переходи на обвинения.",
+      "stimulus": "Ты заказал наушники, но получил другую модель. Номер заказа 5831.",
+      "tasks": [
+        {
+          "prompt": "Напиши 70–100 слов в поддержку: проблема, номер, желаемое решение.",
+          "criterion": "Неверная модель, заказ 5831, замена или возврат, понятный и вежливый тон."
+        },
+        {
+          "prompt": "Поддержка просит фото и удобное время связи. Ответь, когда сможешь отправить фото.",
+          "criterion": "Уточняет сроки и время, не выдумывает уже отправленное фото."
+        }
+      ]
+    }
+  ]
+}

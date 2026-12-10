@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.c1.reading.01.o01",
+      "level": "C1",
+      "domain": "reading",
+      "title": "Понять объёмный сложный текст разных жанров",
+      "strategy": "Отслеживай развёртывание аргумента, жанр и статус каждого утверждения; сравнивай текстовые свидетельства, а не общие знания.",
+      "stimulus": "The architecture of inconvenience\nA city's digital services are often judged by how efficiently a request can be completed. Such a measure is attractive: completion times can be logged automatically, compared across departments and translated into a clear target. The difficulty is that the measure begins only after a resident has reached the relevant form. It says remarkably little about those who never locate the service, abandon the process before logging in, or ask a relative to complete it on their behalf.\nOne department recently introduced an online application that reduced the average time recorded for successful submissions. The improvement was real within the boundaries of the measurement. What remained uncertain was whether the service had become easier to access overall. A telephone helpline reported more enquiries about eligibility, while community organisations described spending additional time helping residents create accounts. Neither observation established that the new form was responsible: the application coincided with changes to eligibility rules and a publicity campaign. But the observations exposed a gap between the official indicator and the experience that the indicator was supposed to represent.\nThe problem is not an argument against measurement. On the contrary, an institution that cannot describe the consequences of its decisions is poorly equipped to improve them. Nor is the solution simply to collect every conceivable indicator. Measurement has costs, and indicators themselves influence behaviour. A department rewarded for successful submissions may have little incentive to investigate failed attempts; one judged solely on call volumes may discourage useful conversations. The question is whether the measures chosen make the institution more attentive to its purpose or merely more efficient at reporting activity.\nAn alternative approach would combine completion data with a small, deliberately diverse sample of journeys, including unsuccessful ones. It would also ask whether costs had been transferred from the institution to residents and intermediaries. Such an approach would not produce a single reassuring number. It might, however, expose the kinds of inconvenience that an apparently successful reform can conceal. The distinction matters because a public service is not merely a transaction: it is a means of exercising an entitlement. The value of speed depends on who is able to reach the starting line. ",
+      "tasks": [
+        {
+          "prompt": "Сформулируй основной тезис и различие между истинностью показателя и его валидностью.",
+          "criterion": "Скорость успешных заявок реально улучшилась в рамках метрики, но метрика не отражает доступность всей услуги; издержки могут переноситься на пользователей."
+        },
+        {
+          "prompt": "Объясни две альтернативные причины роста обращений и почему предлагаемый дизайн измерения лучше.",
+          "criterion": "Изменение критериев и рекламная кампания; выборка успешных/неуспешных путей и учёт внешних затрат расширяют измерение, но не гарантируют причинность."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.reading.01.o02",
+      "level": "C1",
+      "domain": "reading",
+      "title": "Интерпретировать неявную позицию автора",
+      "strategy": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.",
+      "stimulus": "The committee celebrated its commitment to transparency by publishing the full report on a Friday evening. Its summary, prominently displayed on the homepage, highlighted three improvements. The appendices, accessible through a separate registration form, contained the figures on unresolved cases. No rule had been broken. Indeed, the institution could now describe itself as more transparent than ever.",
+      "tasks": [
+        {
+          "prompt": "Какова вероятная неявная позиция автора?",
+          "criterion": "Скепсис/ирония: формальная прозрачность скрывает неудобные данные и затрудняет доступ."
+        },
+        {
+          "prompt": "Какие языковые и композиционные признаки подтверждают вывод?",
+          "criterion": "Контраст celebrated/prominently vs appendices/registration, фраза No rule had been broken, ироническое more transparent than ever; не утверждает незаконность."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.reading.01.o03",
+      "level": "C1",
+      "domain": "reading",
+      "title": "Объяснить эффект стилистического средства",
+      "strategy": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.",
+      "stimulus": "The building was not empty. It contained fifty desks, fifty chairs, a coffee machine that still displayed READY, and a silence large enough to hold every conversation that had once taken place there.",
+      "tasks": [
+        {
+          "prompt": "Какие средства создают эффект отсутствия людей?",
+          "criterion": "Перечисление материальных объектов, повтор fifty, персонификация/метафора silence large enough, контраст READY и пустоты."
+        },
+        {
+          "prompt": "Как изменится эффект, если заменить финальную метафору на It was very quiet?",
+          "criterion": "Исчезает эмоциональный объём и память о прежней жизни; останется буквальное описание."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.reading.02.o01",
+      "level": "C1",
+      "domain": "reading",
+      "title": "Критически сопоставить аргументы и ограничения",
+      "strategy": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.",
+      "stimulus": "Source A: A controlled trial of 120 volunteers found that daily reminders improved completion of a four-week study programme. Participants knew their progress was being observed; the trial ended immediately after the final week. Source B: Interviews with 24 former participants in a different programme suggest that repeated reminders can become intrusive, particularly when learners already have established routines. The interviews recruited people who had stopped using the programme. Neither study measured retention of subject knowledge after three months.",
+      "tasks": [
+        {
+          "prompt": "Сравни силу и ограничения доказательств, не объявляя один источник бесполезным.",
+          "criterion": "A контролируемое краткосрочное поведение, наблюдение/длительность; B глубина опыта ушедших, selection bias, иной контекст; оба не измеряют retention."
+        },
+        {
+          "prompt": "Какое исследование позволило бы сопоставить эффективность и навязчивость?",
+          "criterion": "Более длительный контролируемый дизайн, разнообразные участники, частота/адаптивность, retention, отказы и субъективная нагрузка."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.reading.02.o02",
+      "level": "C1",
+      "domain": "reading",
+      "title": "Синтезировать противоречивые источники без упрощения",
+      "strategy": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.",
+      "stimulus": "A: City planners report that the pedestrian zone increased weekend footfall by 18% across six monitored streets. B: Independent interviews with shopkeepers indicate lower weekday sales for some businesses that rely on quick car access. C: A transport survey finds fewer car journeys into the centre but more bus journeys, with no change in total visits on weekdays. The reports use different periods and do not track the same people.",
+      "tasks": [
+        {
+          "prompt": "Синтезируй результаты в 80–120 словах, сохранив различие показателей.",
+          "criterion": "Рост weekend footfall, неодинаковые weekday sales, смена транспорта без роста weekday visits; разные периоды/выборки, нет общего вывода о доходах."
+        },
+        {
+          "prompt": "Назови два вопроса, которые следует исследовать перед расширением зоны.",
+          "criterion": "Сопоставимые периоды/типы бизнеса, продажи и посещения, доступность, сезонность, альтернативные объяснения."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.writing.01.o01",
+      "level": "C1",
+      "domain": "writing",
+      "title": "Написать развёрнутый структурированный отчёт или эссе",
+      "strategy": "Для развёрнутого отчёта формулируй вопрос, оцени доказательства и ограничения, предлагай реалистичные рекомендации.",
+      "stimulus": "A university is considering replacing all recorded lectures with interactive summaries. A pilot with 60 volunteers found that 45 preferred summaries for revision; 20 reported missing detailed explanations; no exam outcomes were compared. Counts can overlap.",
+      "tasks": [
+        {
+          "prompt": "Напиши отчёт 240–320 слов для учебного комитета с выводом, ограничениями и рекомендациями.",
+          "criterion": "Корректные числа и возможность пересечения, preference ≠ learning effectiveness, ясная структура, обоснованная рекомендация и дальнейшая проверка."
+        },
+        {
+          "prompt": "Напиши альтернативное резюме для комиссии в 60–80 слов, сохранив ограничения.",
+          "criterion": "Сжатие без потери точности и границ доказательства."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.writing.01.o02",
+      "level": "C1",
+      "domain": "writing",
+      "title": "Написать предложение или обзор для заданной аудитории",
+      "strategy": "Предложение для конкретной аудитории учитывает потребности, ресурсы, риски и критерии успеха.",
+      "stimulus": "Небольшая библиотека хочет организовать бесплатный разговорный клуб. Доступны одна комната, два волонтёра и два часа в неделю. Цель — участие новичков и продвинутых учеников.",
+      "tasks": [
+        {
+          "prompt": "Напиши proposal 220–280 слов директору: модель работы, доступность, риски и оценка результата.",
+          "criterion": "Реалистичность ресурсов, разные уровни, критерии участия/качества, профессиональный тон, аргументация."
+        },
+        {
+          "prompt": "Добавь короткое письмо волонтёрам, объяснив их роль без повторения всего proposal.",
+          "criterion": "Уместная аудитория, ясные обязанности, дружелюбный тон."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.writing.01.o03",
+      "level": "C1",
+      "domain": "writing",
+      "title": "Аргументировать с точными переходами, стилем и языком",
+      "strategy": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.",
+      "stimulus": "Question: Should public organisations publish all internal performance indicators? Consider transparency, privacy and incentives; no empirical data supplied.",
+      "tasks": [
+        {
+          "prompt": "Напиши эссе 240–320 слов, различая принципы и гипотетические примеры. Укажи сильное возражение и ответ.",
+          "criterion": "Нюансированная позиция, логические связи, точность, контраргумент, нет выдуманных подтверждённых фактов."
+        },
+        {
+          "prompt": "Переработай вывод так, чтобы он обозначал условие, при котором твоя позиция изменилась бы.",
+          "criterion": "Условие релевантно и логически связано с аргументацией."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.writing.02.o01",
+      "level": "C1",
+      "domain": "writing",
+      "title": "Адаптировать один материал к двум разным аудиториям",
+      "strategy": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.",
+      "stimulus": "A scheduling pilot reduced median waiting time from 18 to 12 minutes among 80 participating appointments. Twenty eligible appointments were excluded because their records were incomplete. Satisfaction was not measured.",
+      "tasks": [
+        {
+          "prompt": "Напиши 100–130 слов для руководства и 70–100 для пациентов, отдельно.",
+          "criterion": "Обе версии сохраняют числа, исключённые записи, отсутствие satisfaction data; различаются терминологией и тоном."
+        },
+        {
+          "prompt": "Поясни, почему нельзя сказать пациентам, что качество услуги доказанно выросло.",
+          "criterion": "Скорость не равна качеству, исключения и отсутствие показателя удовлетворения."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.c1.writing.02.o02",
+      "level": "C1",
+      "domain": "writing",
+      "title": "Самостоятельно отредактировать сложный текст, сохраняя смысл",
+      "strategy": "Редактура высокого уровня сохраняет модальность, агентность, смысл и логическую последовательность.",
+      "stimulus": "Draft: The committee, having reviewed the limited data, its decision was to implement the measure. The results clearly proves it is effective, although no control group was included. The supplier reported that errors had fallen; this was not independently verified. The aim is to reduce costs, improving access and that privacy is protected.",
+      "tasks": [
+        {
+          "prompt": "Перепиши 80–120 слов, исправив синтаксис, необоснованную категоричность и параллелизм.",
+          "criterion": "Комитет субъект, ограниченные данные, нет контроля, заявление поставщика непроверено, цели costs/access/privacy сохранены."
+        },
+        {
+          "prompt": "Назови четыре изменения и поясни, почему они улучшают текст.",
+          "criterion": "Dangling clause, agreement, hedging/attribution, parallelism; допускаются другие обоснованные правки."
+        }
+      ]
+    }
+  ]
+}

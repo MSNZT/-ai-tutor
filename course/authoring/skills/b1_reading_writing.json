@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.b1.reading.01.o01",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Понять связную статью, рассказ или отзыв",
+      "strategy": "Прочитай текст целиком; выдели тезис и примеры, затем проверь выводы по источнику.",
+      "stimulus": "Last spring, our town opened a tool library in an empty shop. Members pay a small annual fee and borrow equipment they might only need once a year, such as drills or garden tools. At first, the organisers worried that tools would be lost or broken. Instead, members began offering to repair items and teach others how to use them safely. The library now runs monthly repair sessions. It still struggles to cover rent, and some popular tools are often unavailable at weekends. Nevertheless, members say the service saves them money and makes it easier to meet neighbours. The organisers are looking for a larger space, but they will not move until they have secured enough funding.",
+      "tasks": [
+        {
+          "prompt": "Каковы два преимущества и две проблемы библиотеки?",
+          "criterion": "Экономия/общение/обучение; аренда и нехватка популярных инструментов."
+        },
+        {
+          "prompt": "Почему организаторы пока не переезжают?",
+          "criterion": "Не обеспечили достаточное финансирование."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.reading.01.o02",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Извлечь цель и детали рабочего письма",
+      "strategy": "Определи цель рабочего письма, дедлайн и ответственного; различай обязательное и предложение.",
+      "stimulus": "Subject: Friday demonstration. Hi Maya, the client has moved the demo to 3 pm on Friday. Please send me the revised slides by Thursday at noon so I can check the figures. Leo will handle the technical setup. If you think we need another rehearsal, suggest a time tomorrow. We should avoid promising the new feature until testing is complete. Thanks, Jo.",
+      "tasks": [
+        {
+          "prompt": "Что должна сделать Maya и к какому сроку?",
+          "criterion": "Отправить обновлённые слайды до полудня четверга."
+        },
+        {
+          "prompt": "Кто отвечает за технику и что нельзя обещать?",
+          "criterion": "Leo; новую функцию до окончания тестирования."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.reading.01.o03",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Различить факт и мнение",
+      "strategy": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.",
+      "stimulus": "The museum opened a new exhibition on 4 April. According to its report, 800 visitors attended during the first weekend. I found the audio guide too long, and I think the old layout was easier to follow. The museum plans to collect feedback next month.",
+      "tasks": [
+        {
+          "prompt": "Назови два сообщённых факта и одно мнение.",
+          "criterion": "Дата, 800 посетителей по отчёту, план опроса; оценка аудиогида/планировки — мнение."
+        },
+        {
+          "prompt": "Доказывает ли число посетителей, что им понравилась выставка?",
+          "criterion": "Нет, посещаемость не доказывает удовлетворённость."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.reading.02.o01",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Определить аргументы и причины",
+      "strategy": "Аргумент включает позицию и основания; отделяй причину от результата.",
+      "stimulus": "Our college should keep some evening classes online. Many students work during the day, so travelling to campus costs them time and money. Online lessons also make it easier for students who live far away to attend. However, practical subjects need equipment and face-to-face guidance. A mixed timetable could give students more flexibility without losing important practical training.",
+      "tasks": [
+        {
+          "prompt": "Какую позицию защищает автор и какими двумя аргументами?",
+          "criterion": "Часть вечерних занятий онлайн; экономия времени/денег и доступ для живущих далеко."
+        },
+        {
+          "prompt": "Какое ограничение признаёт автор?",
+          "criterion": "Практическим предметам нужны оборудование и очное руководство."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.reading.02.o02",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Сделать обоснованный вывод",
+      "strategy": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.",
+      "stimulus": "The bus company introduced an express service on Monday. During its first week, average travel time on the route fell by ten minutes. Passenger numbers remained almost unchanged. The company did not record delays caused by roadworks, which ended on the same Monday.",
+      "tasks": [
+        {
+          "prompt": "Какой вывод о времени поездки подтверждён?",
+          "criterion": "Среднее время снизилось на 10 минут в первую неделю."
+        },
+        {
+          "prompt": "Можно ли уверенно приписать изменение экспрессу?",
+          "criterion": "Нет, дорожные работы тоже закончились; причинность не установлена."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.reading.02.o03",
+      "level": "B1",
+      "domain": "reading",
+      "title": "Вывести значение незнакомого слова по контексту",
+      "strategy": "Для незнакомого слова используй соседние предложения, противопоставление и примеры.",
+      "stimulus": "The campsite was rather secluded. The nearest village was five kilometres away, and there were no other houses nearby. We enjoyed the quiet, although buying food meant a long walk.",
+      "tasks": [
+        {
+          "prompt": "Что примерно значит secluded?",
+          "criterion": "Уединённый/отдалённый."
+        },
+        {
+          "prompt": "Какие две детали помогли понять смысл?",
+          "criterion": "Деревня в 5 км, домов рядом нет (также тишина/долгий путь)."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.writing.01.o01",
+      "level": "B1",
+      "domain": "writing",
+      "title": "Написать связное письмо с учётом адресата",
+      "strategy": "Подстрой письмо под адресата: цель в начале, детали и ясная просьба в конце.",
+      "stimulus": "Ты пропустил рабочее обучение из-за болезни и хочешь получить материалы и новую дату.",
+      "tasks": [
+        {
+          "prompt": "Напиши 100–140 слов координатору. Объясни ситуацию, попроси материалы и предложи два времени.",
+          "criterion": "Ясная цель, корректный тон, причина, материалы, два времени и просьба подтвердить."
+        },
+        {
+          "prompt": "Координатор предлагает третье время. Напиши короткое подтверждение и уточни подготовку.",
+          "criterion": "Подтверждает или обоснованно отклоняет, задаёт уместный вопрос."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.writing.01.o02",
+      "level": "B1",
+      "domain": "writing",
+      "title": "Написать историю с логической последовательностью",
+      "strategy": "История должна связывать фон, неожиданное событие и реакцию; не требуй сложных времён без смысла.",
+      "stimulus": "Начало: I was waiting for a friend when I noticed an unattended bag. Ситуация безопасная: хозяин вскоре возвращается.",
+      "tasks": [
+        {
+          "prompt": "Напиши 100–140 слов: фон, что произошло, действия, результат и чувства.",
+          "criterion": "Логичный сюжет, ясная временная последовательность, уместные времена, завершение."
+        },
+        {
+          "prompt": "Перепиши финал с другой эмоциональной реакцией, сохранив факты.",
+          "criterion": "Факты сохранены, новая реакция понятна, связный финал."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b1.writing.01.o03",
+      "level": "B1",
+      "domain": "writing",
+      "title": "Написать обзор или статью с аргументированным мнением",
+      "strategy": "Обзор сочетает описание, оценку, пример и рекомендацию для аудитории.",
+      "stimulus": "Местный языковой клуб: занятия по средам, дружелюбные участники, иногда мало времени говорить.",
+      "tasks": [
+        {
+          "prompt": "Напиши отзыв 100–140 слов для новых участников. Укажи плюс, минус и рекомендацию.",
+          "criterion": "Описание, аргументированная оценка с примерами, уместная рекомендация."
+        },
+        {
+          "prompt": "Добавь один абзац о том, кому клуб не подойдёт и почему.",
+          "criterion": "Конкретная аудитория и разумная причина, без ложных фактов."
+        }
+      ]
+    }
+  ]
+}

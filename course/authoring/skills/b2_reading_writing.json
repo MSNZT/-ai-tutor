@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.b2.reading.01.o01",
+      "level": "B2",
+      "domain": "reading",
+      "title": "Понять сложную длинную статью",
+      "strategy": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.",
+      "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
+      "tasks": [
+        {
+          "prompt": "Объясни, как изменилась дискуссия, и назови два ограничения первого исследования.",
+          "criterion": "От популярности часов к функциям библиотеки; неясно, новые ли пользователи, нет оценки staffing models; visits не равны unique users."
+        },
+        {
+          "prompt": "Какие данные второго пилота помогут принять решение?",
+          "criterion": "Сравнение моделей персонала, сведения от непользователей, стоимость на дополнительного пользователя."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.reading.01.o02",
+      "level": "B2",
+      "domain": "reading",
+      "title": "Интерпретировать аналитический или художественный текст",
+      "strategy": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.",
+      "stimulus": "The keys were waiting on the kitchen table, exactly where Mara had left them three years earlier. The room smelled of fresh paint, but the old clock still ran five minutes fast. Her father asked whether she wanted tea. She said yes, although she had promised herself she would stay only ten minutes. He filled two cups and began talking about the garden. Neither mentioned the letter. When the clock struck eleven, Mara put her coat back on the chair.",
+      "tasks": [
+        {
+          "prompt": "Какую роль играют часы, ключи и письмо?",
+          "criterion": "Детали связывают прошлое с настоящим; письмо подразумевает нерешённый конфликт, часы/ключи — неизменность."
+        },
+        {
+          "prompt": "Что показывает последний жест Мары? Укажи степень уверенности.",
+          "criterion": "Вероятно, решает остаться дольше/отложить уход; не доказывает полного примирения."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.reading.01.o03",
+      "level": "B2",
+      "domain": "reading",
+      "title": "Определить авторскую позицию",
+      "strategy": "Позиция автора видна в оценочных словах, уступках и выводе.",
+      "stimulus": "The new booking system is undeniably faster for routine requests. For users with unusual needs, however, it replaces a conversation with a series of rigid choices. Efficiency is worth pursuing, but a service designed around the average user can become inaccessible to everyone else. Rather than abandoning automation, the organisation should retain a route to human support.",
+      "tasks": [
+        {
+          "prompt": "Какова позиция автора по автоматизации?",
+          "criterion": "Поддерживает эффективность, но требует человеческой поддержки для нестандартных случаев."
+        },
+        {
+          "prompt": "Какая уступка предшествует критике и почему она важна?",
+          "criterion": "Признаёт скорость для рутинных запросов, аргумент сбалансирован."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.reading.02.o01",
+      "level": "B2",
+      "domain": "reading",
+      "title": "Сопоставить независимые источники",
+      "strategy": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.",
+      "stimulus": "Source A: A survey of 300 employees found that 72% preferred working from home at least twice a week. Respondents volunteered via the company intranet. Source B: Internal records from two teams showed that project completion times increased by 8% during a remote-working trial. No records of project complexity were included.",
+      "tasks": [
+        {
+          "prompt": "Что измеряют два источника и почему нельзя напрямую сопоставить проценты?",
+          "criterion": "A предпочтения добровольцев; B сроки двух команд, разные показатели и выборки."
+        },
+        {
+          "prompt": "Какие данные нужны для решения о политике?",
+          "criterion": "Репрезентативные предпочтения, сопоставимая сложность проектов, качество, baseline и условия работы."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.reading.02.o02",
+      "level": "B2",
+      "domain": "reading",
+      "title": "Оценить аргумент, подтверждение и ограничения",
+      "strategy": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.",
+      "stimulus": "A retailer claims that its new training course reduced customer complaints by 30%. It compares complaints in June with those in December, when order volumes were much higher. The course began in May, but a new delivery partner was introduced in June. The report does not include complaints per order or a comparison group.",
+      "tasks": [
+        {
+          "prompt": "Какой аргумент заявлен и почему доказательство недостаточно?",
+          "criterion": "Курс якобы снизил жалобы; сезонность/объём заказов и доставка — альтернативы, нет нормализации/контроля."
+        },
+        {
+          "prompt": "Предложи более убедительный способ проверки.",
+          "criterion": "Жалобы на заказ, сопоставимые периоды/команды, учёт смены партнёра, качество и выборка."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o01",
+      "level": "B2",
+      "domain": "writing",
+      "title": "Написать развёрнутое аргументированное эссе",
+      "strategy": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.",
+      "stimulus": "Should employers offer a four-day working week? No external facts are supplied; examples may be hypothetical.",
+      "tasks": [
+        {
+          "prompt": "Напиши 180–230 слов: позиция, два аргумента, контраргумент, ответ и вывод.",
+          "criterion": "Ясная позиция, логика, примеры, признание ограничения, связность; не выдавать вымышленные данные за факты."
+        },
+        {
+          "prompt": "Переработай один абзац, усилив причинно-следственную связь без выдуманных цифр.",
+          "criterion": "Уточнённая логика, сохранённый тезис, корректный регистр."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o02",
+      "level": "B2",
+      "domain": "writing",
+      "title": "Написать обзор или формальную жалобу",
+      "strategy": "Формальная жалоба фиксирует факты, влияние и конкретное решение; тон сдержанный.",
+      "stimulus": "Курс обещал четыре индивидуальные консультации, проведена одна. Ты заплатил €180, обращался дважды, ответа не получил.",
+      "tasks": [
+        {
+          "prompt": "Напиши формальную жалобу 150–190 слов: факты, последствия, запрос решения и срок ответа.",
+          "criterion": "Точные факты, 4 обещано/1 проведена, €180, два обращения, разумная просьба и срок, формальный тон."
+        },
+        {
+          "prompt": "Перепиши два наиболее резких предложения нейтрально, не смягчая сути требования.",
+          "criterion": "Факты и требование сохранены, тон профессиональный."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o03",
+      "level": "B2",
+      "domain": "writing",
+      "title": "Написать отчёт с ясной структурой",
+      "strategy": "Отчёт разделяет цель, наблюдения, ограничения и рекомендации.",
+      "stimulus": "Pilot data: 40 users tried a new form; 30 completed it without help; 10 asked for clarification; no previous-form comparison was collected.",
+      "tasks": [
+        {
+          "prompt": "Напиши 150–200 слов для руководителя: цель, результаты, ограничение, рекомендации.",
+          "criterion": "30/40 и 10/40 верно, нет причинных выводов без сравнения, конкретные рекомендации."
+        },
+        {
+          "prompt": "Сформулируй краткое резюме для начала отчёта, 35–50 слов.",
+          "criterion": "Ключевые факты и ограничение сохранены."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o04",
+      "level": "B2",
+      "domain": "writing",
+      "title": "Самостоятельно отредактировать текст по регистру и логике",
+      "strategy": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.",
+      "stimulus": "Draft: Hey, the new app is obviously better because 12 people tried it. Nobody checked the old app. We should totally launch it everywhere, and the users was happy. The survey asked only about loading speed.",
+      "tasks": [
+        {
+          "prompt": "Перепиши 80–110 слов для менеджера, сохранив данные и ограничив вывод.",
+          "criterion": "12 участников, нет сравнения, только скорость, нет подтверждённого общего удовлетворения; нейтральный тон и осторожная рекомендация."
+        },
+        {
+          "prompt": "Объясни три существенных изменения и зачем они нужны.",
+          "criterion": "Согласование/регистр/необоснованная причинность или обобщение, конкретные пояснения."
+        }
+      ]
+    }
+  ]
+}

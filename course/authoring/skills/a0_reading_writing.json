@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "records": [
+    {
+      "outcome_id": "en.a0.reading.01.o01",
+      "level": "A0",
+      "domain": "reading",
+      "title": "Распознать буквы и цифры",
+      "strategy": "Сравни написание символов: не угадывай слово по одному знаку.",
+      "stimulus": "Locker B7. Room D2. Gate A9.",
+      "tasks": [
+        {
+          "prompt": "Какой номер шкафчика?",
+          "criterion": "B7."
+        },
+        {
+          "prompt": "Какая буква в номере комнаты?",
+          "criterion": "D."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.reading.01.o02",
+      "level": "A0",
+      "domain": "reading",
+      "title": "Прочитать знакомые слова и соотнести с простым значением",
+      "strategy": "Сначала найди знакомое слово; затем соотнеси со значением.",
+      "stimulus": "Items on a desk: pen, book, cup, phone.",
+      "tasks": [
+        {
+          "prompt": "Какое слово означает «книга»?",
+          "criterion": "book."
+        },
+        {
+          "prompt": "Какое слово означает «чашка»?",
+          "criterion": "cup."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.reading.01.o03",
+      "level": "A0",
+      "domain": "reading",
+      "title": "Понять назначение простой вывески",
+      "strategy": "На вывеске ищи действие или назначение места.",
+      "stimulus": "ENTRANCE → / EXIT ← / NO ENTRY — STAFF ONLY.",
+      "tasks": [
+        {
+          "prompt": "Куда идти, чтобы выйти?",
+          "criterion": "Налево, по EXIT."
+        },
+        {
+          "prompt": "Кому разрешён вход в последнюю зону?",
+          "criterion": "Только сотрудникам."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.reading.02.o01",
+      "level": "A0",
+      "domain": "reading",
+      "title": "Найти имя и фамилию в анкете",
+      "strategy": "В анкете first name — имя, last name — фамилия.",
+      "stimulus": "First name: Leo. Last name: Brown. City: Bristol.",
+      "tasks": [
+        {
+          "prompt": "Как зовут человека?",
+          "criterion": "Leo."
+        },
+        {
+          "prompt": "Какая у него фамилия?",
+          "criterion": "Brown."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.reading.02.o02",
+      "level": "A0",
+      "domain": "reading",
+      "title": "Извлечь номер и страну из анкеты",
+      "strategy": "Ищи подпись поля, затем перепиши значение без изменений.",
+      "stimulus": "Name: Ava Clark. Country: Ireland. Phone: 083 417 2096.",
+      "tasks": [
+        {
+          "prompt": "Из какой страны человек?",
+          "criterion": "Ireland."
+        },
+        {
+          "prompt": "Запиши телефон без пропусков цифр.",
+          "criterion": "0834172096; допускаются пробелы."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.writing.01.o01",
+      "level": "A0",
+      "domain": "writing",
+      "title": "Заполнить простую анкету личными данными",
+      "strategy": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.",
+      "stimulus": "Вымышленный посетитель: Sofia Martin, 19, France, Paris, 06 12 34 56 78. Поля: First name; Last name; Age; Country; City; Phone.",
+      "tasks": [
+        {
+          "prompt": "Заполни все шесть полей на английском.",
+          "criterion": "Sofia; Martin; 19; France; Paris; 06 12 34 56 78. Все поля верны."
+        },
+        {
+          "prompt": "Теперь заполни те же поля для вымышленного Daniel Reed, 22, Canada, Ottawa, 613 555 0142.",
+          "criterion": "Daniel; Reed; 22; Canada; Ottawa; 613 555 0142."
+        }
+      ]
+    },
+    {
+      "outcome_id": "en.a0.writing.01.o02",
+      "level": "A0",
+      "domain": "writing",
+      "title": "Написать короткое представление о себе",
+      "strategy": "Для короткого знакомства достаточно I am, My name is и I live in.",
+      "stimulus": "Напиши знакомство для нового ученика. Можно использовать вымышленные данные.",
+      "tasks": [
+        {
+          "prompt": "Напиши три коротких предложения: имя, страна, город.",
+          "criterion": "Например: I'm Mia. I'm from Italy. I live in Rome. Все три сведения понятны."
+        },
+        {
+          "prompt": "Напиши ещё одно предложение о занятии или предпочтении.",
+          "criterion": "Например: I'm a student. / I like music. Уместная короткая фраза."
+        }
+      ]
+    }
+  ]
+}
