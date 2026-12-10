@@ -184,6 +184,17 @@ class TestCourseValidator(unittest.TestCase):
         numbers = p.material("material.en.a0.lexis.02.o01.unit")["senses"]
         self.assertEqual({int(s["meaning_ru"]) if s["meaning_ru"].isdigit() else {"ноль":0,"десять":10,"двадцать":20,"сто":100}[s["meaning_ru"]] for s in numbers}, set(range(101)))
 
+    def test_number_recognition_does_not_show_digits(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        iid = "material.en.a0.lexis.02.o01.unit"
+        material = p.material(iid)
+        self.assertEqual([x["letter"] for x in material["alphabet_reference"]], list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
+        tasks = [t for t in p.list_tasks(iid) if t["phase"] == "recognition"]
+        self.assertEqual(len(tasks), 101)
+        for t in tasks:
+            self.assertFalse(any(c.isdigit() for c in t["prompt"]))
+        self.assertNotIn("tasks", material)
+
     def test_lexical_missing_key_even_with_valid_hash(self):
         entry = module.load(self.root, "manifest.json")["lexical_scoring"][0]
         self.edit(entry["path"], lambda d: d["keys"].pop())

@@ -16,6 +16,10 @@ def check_lexical(payload, objectives):
     oid = payload["objective_ids"][0]
     if len(payload["objective_ids"]) != 1 or oid not in objectives or objectives[oid].get("domain") != "lexis" or "group_id" not in objectives[oid]:
         errors.append("lexical unit must target one atomic lexical outcome")
+    if "alphabet_reference" in payload:
+        alphabet = payload["alphabet_reference"]
+        if oid != "en.a0.lexis.02.o01" or not nonempty(payload.get("alphabet_note")) or [a["letter"] for a in alphabet] != list("ABCDEFGHIJKLMNOPQRSTUVWXYZ") or any(set(a) != {"letter", "name_ipa_us", "alternative_ipa"} or not nonempty(a["name_ipa_us"]) or not isinstance(a["alternative_ipa"], list) or not all(nonempty(x) for x in a["alternative_ipa"]) for a in alphabet):
+            errors.append("invalid alphabet reference")
     senses = {}
     seen_meanings = set()
     for sense in payload["senses"]:

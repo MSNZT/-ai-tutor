@@ -41,3 +41,7 @@ V1 остаётся рабочим экспериментальным маршр
 57/57 lexical outcomes now have draft units, 335 sense/phrase records (including numbers 0–100), 711 text tasks. `python3 course/reader.py --allow-draft lexical-inventory` reports record counts, not unique words. Teaching cards and scoring keys are separate. See [LEXICAL_STANDARD.md](LEXICAL_STANDARD.md), [authoring/lexis](authoring/lexis), and `content/<level>/lexis/`. Corpus records not embedded. Legacy candidates are inventory only, not mastered or reviewed. No real CEFR certification.
 
 Optional offline candidate preparation: `python3 course/lexical_candidates.py --tsv data/lexicon_sources/EFLLex.tsv --level B1 --limit 500 --output /tmp/efllex-b1-candidates.json`. Source-derived outputs remain outside course/. No external data needed for existing draft lessons or tests.
+
+## Draft.6
+
+`python3 course/compile_lexis.py --check` verifies reproducibility of the 57 lexical units and scoring files from authoring sources. Fixed number recognition prompts so digits are not shown; added 26-letter name reference with IPA variants (not reviewed audio), clarified half past. Candidate queue CI passed (run 48658573483, 29 tests). Draft.6 CI adds lexical compiler and numeric leakage check; confirm result separately.

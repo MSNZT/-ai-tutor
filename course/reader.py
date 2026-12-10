@@ -61,6 +61,8 @@ class CoursePackage:
                    "title", "instructions", "steps", "review_status", "limits")
         if entry["kind"] == "lexical_unit":
             allowed = tuple(k for k in allowed if k != "steps") + ("senses",)
+            if "alphabet_reference" in payload:
+                allowed += ("alphabet_reference", "alphabet_note")
         return {k: deepcopy(payload[k]) for k in allowed}
 
     def list_tasks(self, iid):
