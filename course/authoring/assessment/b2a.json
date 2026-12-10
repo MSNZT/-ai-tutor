@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "B2",
+  "variant": "A",
+  "records": [
+    {
+      "outcome_id": "en.b2.grammar.02.o04",
+      "domain": "grammar",
+      "modality": "text",
+      "stimulus": "I paid for delivery, but later discovered that collection was free. I did pay.",
+      "prompt": "Вырази, что совершённое действие оказалось ненужным, и объясни отличие от didn't need to.",
+      "criterion": "I needn't have paid for delivery. Действие произошло; didn't need to не утверждает факт действия.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.lexis.02.o02",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "We need to ___ awareness of the risk. The report ___ a distinction between access and speed. Please confirm your postal ___. We must ___ this issue.",
+      "prompt": "Заполни естественными словами в подходящей форме.",
+      "criterion": "raise, draws/makes, address, address; оба смысла address.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.reading.02.o02",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "A company reports that training reduced errors by 20%. The comparison is between a busy December and a quiet February. The number of orders fell, and a new checking tool was introduced during January. The report counts errors, not errors per order, and does not compare untrained teams.",
+      "prompt": "Оцени доказательство и предложи более убедительный дизайн проверки.",
+      "criterion": "Сезон/объём, checking tool, отсутствие нормализации/контроля; сопоставимые команды, ошибки на заказ, учёт инструмента.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.writing.01.o01",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "Should universities make attendance at all lectures compulsory? No empirical evidence is supplied.",
+      "prompt": "Напиши 180–230 слов: тезис, два аргумента, контраргумент, ответ и вывод.",
+      "criterion": "Ясная позиция, аргументы и примеры, корректная оговорка гипотез, организация, диапазон языка.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.listening.01.o01",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сопоставь три позиции и условие компромисса.",
+      "criterion": "A сроки, B качество, C нагрузка; ограниченный запуск при успешных тестах и готовности поддержки.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "We need the service available before the summer break.",
+          "direction": "Руководитель."
+        },
+        {
+          "speaker": "B",
+          "text": "The accessibility checks aren't complete. Launching everywhere now could exclude some users.",
+          "direction": "Тестирование."
+        },
+        {
+          "speaker": "C",
+          "text": "We can support a small trial if we know exactly which users are included.",
+          "direction": "Поддержка."
+        },
+        {
+          "speaker": "A",
+          "text": "Then let's consider a limited launch once the critical checks pass and support has agreed the scope.",
+          "direction": "Руководитель."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.speaking.02.o01",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Организуешь конференцию: бюджет €1,500, 60 человек, нужна доступность.",
+      "prompt": "Выясни условия площадки и согласуй вариант.",
+      "criterion": "Уточняет доступность, вместимость, цену, сроки; согласует условия или объясняет невозможность.",
+      "segments": [],
+      "role": "Зал A €1,400, 60 мест, доступный вход; экран +€150. Зал B €1,650, всё включено. Можно предоставить экран в A бесплатно при оплате до пятницы."
+    },
+    {
+      "outcome_id": "en.b2.phonology.01.o02",
+      "domain": "phonology",
+      "modality": "say",
+      "stimulus": "The issue is not whether we collect data, but how we interpret it.",
+      "prompt": "Произнеси фразу, выделив смысловое противопоставление.",
+      "criterion": "Различимые фокус и группы, естественная просодия; оценка аудио.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.pragmatics.02.o01",
+      "domain": "pragmatics",
+      "modality": "text",
+      "stimulus": "A: 84/120 prefer online support. B: 12/30 observed users could not resolve a complex request. C: no comparison with phone support.",
+      "prompt": "Составь нейтральное резюме для менеджера.",
+      "criterion": "Различает предпочтение и успешность, точные числа, нет сравнения, без вывода о превосходстве.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.b2.integration.01.o01",
+      "domain": "integration",
+      "modality": "hear",
+      "stimulus": "Report: 100 users tested a booking form; 75 preferred its layout. No previous form was tested.",
+      "prompt": "Прослушай второй источник, сопоставь результаты и предложи следующее измерение.",
+      "criterion": "Из 25 других пользователей 7 не завершили; разные выборки и показатели; baseline, completion и ошибки.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "In a separate observation of twenty-five users, seven failed to complete the booking without help. We didn't collect their preferences, and the previous version wasn't included.",
+          "direction": "Естественная речь."
+        }
+      ],
+      "role": null
+    }
+  ]
+}

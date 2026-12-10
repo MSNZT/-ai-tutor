@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "C1",
+  "variant": "A",
+  "records": [
+    {
+      "outcome_id": "en.c1.grammar.02.o01",
+      "domain": "grammar",
+      "modality": "text",
+      "stimulus": "The pilot proves that the new policy caused the improvement. The data are observational, and other changes occurred at the same time.",
+      "prompt": "Переформулируй вывод, сохранив возможную связь и обозначив границы уверенности.",
+      "criterion": "The findings suggest a possible association, but do not establish causation; уместный hedging и сохранение фактов.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.lexis.02.o01",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "The chair's persistent questioning uncovered a flaw. The chair's stubborn refusal to consider objections prolonged the meeting. The issue appeared in the latest issue of the newsletter.",
+      "prompt": "Объясни оттенки первых двух прилагательных и два значения issue.",
+      "criterion": "Persistent настойчивый/положительно или нейтрально, stubborn негативный; issue проблема/вопрос и выпуск.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.reading.02.o01",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "A: A controlled trial with 160 volunteers found that an automated reminder improved submission rates over six weeks. Participants knew they were observed; no long-term outcomes were measured. B: Interviews with 30 people who stopped using a different reminder service suggest that repeated notifications disrupted established routines. Recruitment was limited to former users. The studies concern different programmes and populations.",
+      "prompt": "Критически сопоставь выводы и ограничения; предложи дизайн исследования.",
+      "criterion": "A краткосрочное поведение и наблюдение, B опыт ушедших и selection; разные популяции; более длительный дизайн с retention, burden и dropout.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.writing.01.o02",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "A small university wants to improve access to feedback. It has two advisers, eight hours weekly and a limited software budget. Students report difficulty finding feedback, but no learning data were collected.",
+      "prompt": "Напиши proposal 220–280 слов для учебного комитета: модель, ресурсы, риски, оценка.",
+      "criterion": "Реалистичные ресурсы, доступность, ограничения, критерии обучения отдельно от satisfaction, структура и стиль.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.listening.01.o02",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сформулируй тезис и уточнения из вопросов аудитории.",
+      "criterion": "Сокращение времени обработки успешных заявок; не учтены незавершённые, неизвестно влияние на доступ; нужен сравнительный follow-up.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Our evaluation shows that successful applications were processed more quickly after the redesign. We have proposed expanding the system, subject to further evidence on access.",
+          "direction": "Доклад."
+        },
+        {
+          "speaker": "B",
+          "text": "Did the data include people who started but didn't finish?",
+          "direction": "Вопрос."
+        },
+        {
+          "speaker": "A",
+          "text": "No, the dataset includes completed applications only. We cannot estimate how many abandoned the process.",
+          "direction": "Ответ."
+        },
+        {
+          "speaker": "C",
+          "text": "Would you therefore conclude that access deteriorated?",
+          "direction": "Вопрос."
+        },
+        {
+          "speaker": "A",
+          "text": "Not on these data. We need to compare complete and incomplete journeys before drawing that conclusion.",
+          "direction": "Ответ."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.speaking.02.o02",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Research: 70 volunteers tried a study tool; 52 completed; no independent performance measure.",
+      "prompt": "Представь осторожный вывод и ответь на два неожиданных вопроса.",
+      "criterion": "Числа, completion ≠ proficiency, точные ответы, ограничения, предложения проверки.",
+      "segments": [],
+      "role": "Спроси, могли ли добровольцы быть более мотивированными; затем спроси, как измерить долгосрочное обучение. Не выдавай ответы."
+    },
+    {
+      "outcome_id": "en.c1.phonology.02.o02",
+      "domain": "phonology",
+      "modality": "say",
+      "stimulus": "",
+      "prompt": "Без подготовки за 90–120 секунд объясни, как обеспечить доступность цифровой услуги без неоправданного роста затрат.",
+      "criterion": "Реальная запись: разборчивость, смысловые группы, контролируемые паузы и восстановление после затруднений.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.02.o01",
+      "domain": "pragmatics",
+      "modality": "dialogue",
+      "stimulus": "Две команды спорят: первая требует публичных отчётов, вторая опасается раскрытия чувствительных данных.",
+      "prompt": "Уточни интересы и предложи условное соглашение, проверь согласие.",
+      "criterion": "Нейтральное представление, интересы, конкретные условия, согласие не выдумано.",
+      "segments": [],
+      "role": "Играй обе стороны: исследователь требует проверяемости данных, специалист по приватности допускает агрегированные отчёты при достаточных размерах групп."
+    },
+    {
+      "outcome_id": "en.c1.integration.01.o01",
+      "domain": "integration",
+      "modality": "hear",
+      "stimulus": "Written A: 160 successful online applications took 25% less time after redesign; abandoned attempts not tracked. B: community organisations reported increased support requests, reasons unknown.",
+      "prompt": "Прослушай C и напиши синтез 120–160 слов с ограничениями.",
+      "criterion": "Три источника, разные показатели, 25% только успешные, опрос ограничен, нет доказательства причинности; предложить полный путь пользователя.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "A telephone survey of sixty residents found that twelve had not attempted the online service. Some lacked suitable devices, while others preferred face-to-face advice. The survey did not compare experiences before and after the redesign.",
+          "direction": "Естественная речь."
+        }
+      ],
+      "role": null
+    }
+  ]
+}

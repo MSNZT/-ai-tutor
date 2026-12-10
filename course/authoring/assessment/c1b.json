@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "C1",
+  "variant": "B",
+  "records": [
+    {
+      "outcome_id": "en.c1.grammar.05.o04",
+      "domain": "grammar",
+      "modality": "text",
+      "stimulus": "The plan aims to reduce costs, improving access and that data will be protected. The team reviewed the report with a colleague who was incomplete.",
+      "prompt": "Исправь параллелизм и неоднозначную ссылку, сохранив смысл: неполным был отчёт.",
+      "criterion": "The plan aims to reduce costs, improve access and protect data. The team and a colleague reviewed the incomplete report. Допустимы эквиваленты.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.lexis.02.o04",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "The findings ___ support to the hypothesis. The deadline ___ a challenge. We need to ___ risk without ignoring benefits. The report ___ a distinction between correlation and causation.",
+      "prompt": "Заполни естественными коллокациями в подходящих формах.",
+      "criterion": "lend/provide, poses/presents, mitigate/reduce, draws/makes.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.reading.01.o02",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "The department's new dashboard was described as a model of openness. Its homepage displayed the number of cases resolved, updated every hour. To find the unresolved cases, visitors had to download a separate archive, register for access and interpret a table without headings. The department had indeed published more information than ever. Whether it had become easier to understand was a different question.",
+      "prompt": "Интерпретируй позицию автора и обоснуй двумя языковыми/структурными признаками.",
+      "criterion": "Скепсис к формальной открытости; контраст homepage/archive, indeed/more vs easier, финальное различие публикации и понятности.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.writing.02.o01",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "A clinic trial: median waiting time decreased from 22 to 16 minutes among 90 recorded appointments; 15 incomplete records excluded; no patient satisfaction measure.",
+      "prompt": "Напиши 100–130 слов для руководства и 70–100 для пациентов, сохранив данные и неопределённость.",
+      "criterion": "Обе версии содержат числа, исключения, отсутствие satisfaction; регистр различается, нет гарантии улучшения качества.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.listening.01.o03",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Синтезируй позиции, условия согласия и открытый вопрос.",
+      "criterion": "A гибкость, B зависимость групповых сроков, C разграничение; правила заранее, открыты исключения.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Many learners need more flexibility because their shifts change from week to week.",
+          "direction": "Студент."
+        },
+        {
+          "speaker": "B",
+          "text": "I agree for individual tasks, but a delayed contribution can hold up an entire group project.",
+          "direction": "Преподаватель."
+        },
+        {
+          "speaker": "C",
+          "text": "We might distinguish individual deadlines from shared milestones.",
+          "direction": "Координатор."
+        },
+        {
+          "speaker": "A",
+          "text": "I'd support that if the distinction is clear from the beginning.",
+          "direction": "Студент."
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, though we still need a fair procedure for exceptional circumstances.",
+          "direction": "Преподаватель."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.speaking.01.o01",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Обсуди, следует ли использовать показатели популярности при распределении городских культурных бюджетов.",
+      "prompt": "Развей аргумент, уточни понятия и ответь на неожиданное возражение.",
+      "criterion": "Нюансы, критерии, реакция, гибкий язык, отсутствие вымышленных фактов.",
+      "segments": [],
+      "role": "Возрази: популярность отражает прежний доступ, а не все потребности; спроси, как учесть малообеспеченные районы."
+    },
+    {
+      "outcome_id": "en.c1.phonology.01.o01",
+      "domain": "phonology",
+      "modality": "say",
+      "stimulus": "We didn't recommend removing the service.",
+      "prompt": "Произнеси два варианта, выделив recommend и removing, затем объясни смысловое различие.",
+      "criterion": "Два слышимых контрастных фокуса и корректное объяснение, не требовать конкретного контура.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.pragmatics.01.o01",
+      "domain": "pragmatics",
+      "modality": "text",
+      "stimulus": "A promised update arrived a week late. A colleague wrote: Perfect timing. We've already had to make the decision without it.",
+      "prompt": "Объясни вероятный подтекст и напиши конструктивный ответ.",
+      "criterion": "Вероятный сарказм/раздражение, контраст, признание задержки и предложение дальнейшего действия.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.c1.integration.01.o03",
+      "domain": "integration",
+      "modality": "text",
+      "stimulus": "A: 180/250 staff favour flexible schedules. B: 4 teams recorded more missed deadlines during a trial, but task complexity was not recorded. C: 20 managers interviewed cited coordination problems, no pre-trial comparison.",
+      "prompt": "Напиши 230–300 слов для HR: синтез, ограничения, предложение и критерии оценки.",
+      "criterion": "Три источника, разные показатели, точные числа, нет причинного вывода, реалистичный пилот и критерии.",
+      "segments": [],
+      "role": null
+    }
+  ]
+}

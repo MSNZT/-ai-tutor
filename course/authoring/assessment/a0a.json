@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "level": "A0",
+  "variant": "A",
+  "records": [
+    {
+      "outcome_id": "en.a0.grammar.02.o03",
+      "domain": "grammar",
+      "modality": "text",
+      "stimulus": "Nina is at home.",
+      "prompt": "Перепиши предложение, сообщив, что Нины нет дома.",
+      "criterion": "Nina isn't at home / Nina is not at home. Сохраняет субъект и место.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.lexis.01.o03",
+      "domain": "lexis",
+      "modality": "text",
+      "stimulus": "Ты не расслышал слово, которое сказал преподаватель.",
+      "prompt": "Напиши короткую просьбу повторить.",
+      "criterion": "Repeat, please / Can you say that again? и эквиваленты.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.reading.02.o01",
+      "domain": "reading",
+      "modality": "text",
+      "stimulus": "First name: Oliver. Last name: King. Class: 4.",
+      "prompt": "Запиши имя и фамилию отдельно.",
+      "criterion": "Oliver; King.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.writing.01.o02",
+      "domain": "writing",
+      "modality": "text",
+      "stimulus": "Ты вступаешь в клуб. Можно использовать вымышленные сведения.",
+      "prompt": "Напиши три короткие фразы: имя, страна, занятие.",
+      "criterion": "Все три сведения понятны; допустимы простые конструкции и мелкие ошибки.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.listening.01.o02",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши три числа цифрами в услышанном порядке.",
+      "criterion": "12, 40, 93.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "Twelve. Forty. Ninety-three.",
+          "direction": "Медленно, пауза между числами."
+        }
+      ],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.speaking.01.o01",
+      "domain": "speaking",
+      "modality": "say",
+      "stimulus": "Первая встреча в новом клубе.",
+      "prompt": "Поздоровайся и представься устно.",
+      "criterion": "Приветствие и понятное имя, не требовать длинного монолога.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.phonology.03.o01",
+      "domain": "phonology",
+      "modality": "say",
+      "stimulus": "morning; fifteen",
+      "prompt": "Произнеси оба слова.",
+      "criterion": "Первый слог morning, второй fifteen в изоляции; оценка реальной записи, допустимые варианты.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.pragmatics.01.o02",
+      "domain": "pragmatics",
+      "modality": "text",
+      "stimulus": "В кафе тебе нужен стакан воды.",
+      "prompt": "Сформулируй вежливую короткую просьбу.",
+      "criterion": "Вода и вежливость, например Water, please; не требовать полную форму.",
+      "segments": [],
+      "role": null
+    },
+    {
+      "outcome_id": "en.a0.integration.01.o02",
+      "domain": "integration",
+      "modality": "hear",
+      "stimulus": "Поля: First name; Last name; Country; City.",
+      "prompt": "Заполни анкету по услышанному сообщению.",
+      "criterion": "Anna; Hill; Spain; Madrid.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "My first name is Anna. My last name is Hill. I'm from Spain. I live in Madrid.",
+          "direction": "Медленная ясная речь."
+        }
+      ],
+      "role": null
+    }
+  ]
+}
