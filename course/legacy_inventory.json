@@ -1,0 +1,5167 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "0cd6027920f8c9a4e7137c2874a1eec600faa9b2",
+  "status": "inventory_only_not_crosswalk",
+  "notes": "Every V1 block is accounted for. V2 mapping remains pending, no legacy progress is certified. Audio blocks have no authored text bank.",
+  "blocks": [
+    {
+      "id": "en.greetings",
+      "level": "A0",
+      "kind": "integration",
+      "title": "Приветствия и вежливость",
+      "goal": "Поздороваться, попрощаться, поблагодарить и попросить повторить.",
+      "prerequisites": [],
+      "knowledge_ids": [
+        "greetings"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "greet",
+        "farewell",
+        "thanks",
+        "repeat"
+      ],
+      "task_count": 16,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.introductions",
+      "level": "A0",
+      "kind": "integration",
+      "title": "Знакомство",
+      "goal": "Назвать своё имя и спросить имя собеседника.",
+      "prerequisites": [
+        "en.greetings"
+      ],
+      "knowledge_ids": [
+        "be_present",
+        "greetings"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "name",
+        "ask_name"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.numbers",
+      "level": "A0",
+      "kind": "integration",
+      "title": "Числа и личные данные",
+      "goal": "Назвать возраст, продиктовать номер и понять простые числа.",
+      "prerequisites": [
+        "en.introductions"
+      ],
+      "knowledge_ids": [
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "small_numbers",
+        "large_numbers",
+        "age",
+        "phone"
+      ],
+      "task_count": 16,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.identity",
+      "level": "A0",
+      "kind": "integration",
+      "title": "Кто я и откуда",
+      "goal": "Сообщить страну, город, профессию или статус.",
+      "prerequisites": [
+        "en.numbers"
+      ],
+      "knowledge_ids": [
+        "be_present",
+        "articles"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "origin",
+        "occupation"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g01",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "Личные местоимения и подлежащее",
+      "goal": "Самостоятельно применять конструкцию: Личные местоимения и подлежащее.",
+      "prerequisites": [
+        "en.identity"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g01",
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "subjects_singular",
+        "subjects_plural"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g02",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "To be: am/is/are",
+      "goal": "Самостоятельно применять конструкцию: To be: am/is/are.",
+      "prerequisites": [
+        "en.a0.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g02",
+        "be_present",
+        "verb_be"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "be_forms",
+        "be_short"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t01",
+      "level": "A0",
+      "kind": "pronunciation",
+      "title": "Алфавит и имена",
+      "goal": "Продиктовать имя по буквам и распознать написание имени собеседника",
+      "prerequisites": [
+        "en.a0.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t02",
+      "level": "A0",
+      "kind": "pronunciation",
+      "title": "Базовые звуки и ударение",
+      "goal": "Различать и воспроизводить базовые контрасты звуков в знакомых словах",
+      "prerequisites": [
+        "en.a0.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g03",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "To be: отрицание",
+      "goal": "Самостоятельно применять конструкцию: To be: отрицание.",
+      "prerequisites": [
+        "en.a0.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g03",
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "be_not",
+        "negative_short"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g04",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "To be: вопросы",
+      "goal": "Самостоятельно применять конструкцию: To be: вопросы.",
+      "prerequisites": [
+        "en.a0.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g04",
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "be_questions",
+        "short_answers"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t03",
+      "level": "A0",
+      "kind": "communication",
+      "title": "Цвета и предметы",
+      "goal": "Назвать цвет и выбрать один предмет из нескольких",
+      "prerequisites": [
+        "en.a0.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "colours",
+        "objects"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t04",
+      "level": "A0",
+      "kind": "listening",
+      "title": "Инструкции репетитора",
+      "goal": "Понять простую инструкцию и попросить повторить её медленнее",
+      "prerequisites": [
+        "en.a0.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g05",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "Артикли a/an",
+      "goal": "Самостоятельно применять конструкцию: Артикли a/an.",
+      "prerequisites": [
+        "en.a0.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g05",
+        "articles"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "articles_sound",
+        "articles_sentence"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g06",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "Множественное число",
+      "goal": "Самостоятельно применять конструкцию: Множественное число.",
+      "prerequisites": [
+        "en.a0.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "plural_regular",
+        "plural_irregular"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t05",
+      "level": "A0",
+      "kind": "writing",
+      "title": "Короткая анкета",
+      "goal": "Заполнить поля имени, страны и возраста",
+      "prerequisites": [
+        "en.a0.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "form_labels",
+        "form_write"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g07",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "This/that",
+      "goal": "Самостоятельно применять конструкцию: This/that.",
+      "prerequisites": [
+        "en.a0.t05"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "demonstratives",
+        "demonstrative_questions"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.g08",
+      "level": "A0",
+      "kind": "grammar",
+      "title": "My/your/his/her",
+      "goal": "Самостоятельно применять конструкцию: My/your/his/her.",
+      "prerequisites": [
+        "en.a0.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.a0.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "my_your",
+        "his_her"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a0.t06",
+      "level": "A0",
+      "kind": "review",
+      "title": "Первый мини-диалог",
+      "goal": "Без подсказки представиться, назвать личные данные и ответить на три знакомых вопроса",
+      "prerequisites": [
+        "en.a0.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a0_v1.json",
+      "legacy_goal_ids": [
+        "self_intro",
+        "dialogue_replies"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g01",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Present Simple: I/you/we/they",
+      "goal": "Самостоятельно применять конструкцию: Present Simple: I/you/we/they.",
+      "prerequisites": [
+        "en.a0.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g01",
+        "present_simple"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g02",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Present Simple: he/she и -s",
+      "goal": "Самостоятельно применять конструкцию: Present Simple: he/she и -s.",
+      "prerequisites": [
+        "en.a1.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g02",
+        "present_simple"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t01",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Дом и комнаты",
+      "goal": "Описать свою комнату и расположение трёх предметов",
+      "prerequisites": [
+        "en.a1.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t02",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Одежда и размеры",
+      "goal": "Попросить нужный размер и сравнить два предмета одежды",
+      "prerequisites": [
+        "en.a1.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g03",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Do/does: вопросы",
+      "goal": "Самостоятельно применять конструкцию: Do/does: вопросы.",
+      "prerequisites": [
+        "en.a1.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g03",
+        "do_support"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g04",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Don't/doesn't: отрицание",
+      "goal": "Самостоятельно применять конструкцию: Don't/doesn't: отрицание.",
+      "prerequisites": [
+        "en.a1.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g04",
+        "do_support"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t03",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Погода и сезоны",
+      "goal": "Назвать текущую погоду и любимый сезон",
+      "prerequisites": [
+        "en.a1.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t04",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Транспорт и билеты",
+      "goal": "Купить билет и уточнить пункт назначения",
+      "prerequisites": [
+        "en.a1.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g05",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Наречия частотности",
+      "goal": "Самостоятельно применять конструкцию: Наречия частотности.",
+      "prerequisites": [
+        "en.a1.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g05"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g06",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Have/has и possessive 's",
+      "goal": "Самостоятельно применять конструкцию: Have/has и possessive 's.",
+      "prerequisites": [
+        "en.a1.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t05",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Работа и учёба",
+      "goal": "Рассказать о своём занятии и обычном учебном дне",
+      "prerequisites": [
+        "en.a1.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t06",
+      "level": "A1",
+      "kind": "communication",
+      "title": "Приглашения и встречи",
+      "goal": "Пригласить собеседника, согласовать время и вежливо отказаться",
+      "prerequisites": [
+        "en.a1.t05"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g07",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "There is/are",
+      "goal": "Самостоятельно применять конструкцию: There is/are.",
+      "prerequisites": [
+        "en.a1.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g08",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Предлоги места",
+      "goal": "Самостоятельно применять конструкцию: Предлоги места.",
+      "prerequisites": [
+        "en.a1.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t07",
+      "level": "A1",
+      "kind": "pronunciation",
+      "title": "Ритм, окончания и сокращения",
+      "goal": "Различать формы в коротких фразах, повторять их с естественным ритмом",
+      "prerequisites": [
+        "en.a1.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t08",
+      "level": "A1",
+      "kind": "listening",
+      "title": "Объявления и расписания",
+      "goal": "Из короткого объявления извлечь место, время и номер",
+      "prerequisites": [
+        "en.a1.t07"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g09",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Предлоги времени at/on/in",
+      "goal": "Самостоятельно применять конструкцию: Предлоги времени at/on/in.",
+      "prerequisites": [
+        "en.a1.t08"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g09"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g10",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Countable/uncountable; some/any",
+      "goal": "Самостоятельно применять конструкцию: Countable/uncountable; some/any.",
+      "prerequisites": [
+        "en.a1.g09"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g10",
+        "uncountable_nouns",
+        "quantifiers"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t09",
+      "level": "A1",
+      "kind": "reading",
+      "title": "Меню, вывески и короткие сообщения",
+      "goal": "Найти цену, часы работы и нужное блюдо в коротком тексте",
+      "prerequisites": [
+        "en.a1.g10"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.t10",
+      "level": "A1",
+      "kind": "writing",
+      "title": "Сообщение другу",
+      "goal": "Написать короткое сообщение о встрече с местом и временем",
+      "prerequisites": [
+        "en.a1.t09"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g11",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "How much/how many",
+      "goal": "Самостоятельно применять конструкцию: How much/how many.",
+      "prerequisites": [
+        "en.a1.t10"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g11",
+        "quantifiers"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g12",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Can/can't/could: способность и просьба",
+      "goal": "Самостоятельно применять конструкцию: Can/can't/could: способность и просьба.",
+      "prerequisites": [
+        "en.a1.g11"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g12",
+        "modal_verbs"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g13",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Like + -ing; would like",
+      "goal": "Самостоятельно применять конструкцию: Like + -ing; would like.",
+      "prerequisites": [
+        "en.a1.g12"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g13"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g14",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Imperatives",
+      "goal": "Самостоятельно применять конструкцию: Imperatives.",
+      "prerequisites": [
+        "en.a1.g13"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g14"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g15",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Comparative/superlative",
+      "goal": "Самостоятельно применять конструкцию: Comparative/superlative.",
+      "prerequisites": [
+        "en.a1.g14"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g15"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g16",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Present Continuous",
+      "goal": "Самостоятельно применять конструкцию: Present Continuous.",
+      "prerequisites": [
+        "en.a1.g15"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g16"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g17",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Present Simple vs Continuous",
+      "goal": "Самостоятельно применять конструкцию: Present Simple vs Continuous.",
+      "prerequisites": [
+        "en.a1.g16"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g17",
+        "present_simple",
+        "verb_be"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g18",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Past Simple: was/were",
+      "goal": "Самостоятельно применять конструкцию: Past Simple: was/were.",
+      "prerequisites": [
+        "en.a1.g17"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g18",
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g19",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Past Simple: regular/irregular",
+      "goal": "Самостоятельно применять конструкцию: Past Simple: regular/irregular.",
+      "prerequisites": [
+        "en.a1.g18"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g19"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g20",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Past Simple: did/didn't",
+      "goal": "Самостоятельно применять конструкцию: Past Simple: did/didn't.",
+      "prerequisites": [
+        "en.a1.g19"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g20"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g21",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "Be going to",
+      "goal": "Самостоятельно применять конструкцию: Be going to.",
+      "prerequisites": [
+        "en.a1.g20"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g21",
+        "going_to"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a1.g22",
+      "level": "A1",
+      "kind": "grammar",
+      "title": "And/but/because",
+      "goal": "Самостоятельно применять конструкцию: And/but/because.",
+      "prerequisites": [
+        "en.a1.g21"
+      ],
+      "knowledge_ids": [
+        "course.en.a1.g22"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.people",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Люди, семья и описание",
+      "goal": "Описать знакомого человека и его семью.",
+      "prerequisites": [
+        "en.a1.g22"
+      ],
+      "knowledge_ids": [
+        "present_simple",
+        "articles"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.objects",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Предметы вокруг нас",
+      "goal": "Назвать предметы, количество и расположение.",
+      "prerequisites": [
+        "en.people"
+      ],
+      "knowledge_ids": [
+        "articles",
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.routines",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Повседневная жизнь",
+      "goal": "Рассказать о распорядке, работе или учёбе.",
+      "prerequisites": [
+        "en.objects"
+      ],
+      "knowledge_ids": [
+        "present_simple",
+        "do_support"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.time",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Время и расписание",
+      "goal": "Назвать время, дату и договориться о встрече.",
+      "prerequisites": [
+        "en.routines"
+      ],
+      "knowledge_ids": [
+        "present_simple",
+        "do_support"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.preferences",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Интересы и возможности",
+      "goal": "Рассказать о любимых занятиях и навыках.",
+      "prerequisites": [
+        "en.time"
+      ],
+      "knowledge_ids": [
+        "modal_verbs",
+        "present_simple"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.food_shopping",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Еда и покупки",
+      "goal": "Заказать еду и узнать цену товара.",
+      "prerequisites": [
+        "en.preferences"
+      ],
+      "knowledge_ids": [
+        "uncountable_nouns",
+        "quantifiers",
+        "articles"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.directions",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Город и дорога",
+      "goal": "Спросить дорогу и понять короткие указания.",
+      "prerequisites": [
+        "en.food_shopping"
+      ],
+      "knowledge_ids": [
+        "be_present"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.now",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Что происходит сейчас",
+      "goal": "Описать текущие действия и отличить их от привычек.",
+      "prerequisites": [
+        "en.directions"
+      ],
+      "knowledge_ids": [
+        "be_present",
+        "present_simple"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.past",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Что было вчера",
+      "goal": "Кратко сообщить о недавнем завершённом событии.",
+      "prerequisites": [
+        "en.now"
+      ],
+      "knowledge_ids": [
+        "do_support",
+        "past_simple_present_perfect"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.plans_review",
+      "level": "A1",
+      "kind": "integration",
+      "title": "Планы и итоговая практика",
+      "goal": "Рассказать о простом плане и провести бытовой диалог.",
+      "prerequisites": [
+        "en.past"
+      ],
+      "knowledge_ids": [
+        "going_to",
+        "do_support",
+        "modal_verbs"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g01",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Past Continuous",
+      "goal": "Самостоятельно применять конструкцию: Past Continuous.",
+      "prerequisites": [
+        "en.plans_review"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g01"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g02",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Past Simple vs Continuous",
+      "goal": "Самостоятельно применять конструкцию: Past Simple vs Continuous.",
+      "prerequisites": [
+        "en.a2.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g02"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t01",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Бронирование жилья",
+      "goal": "Уточнить наличие комнаты, даты и условия бронирования",
+      "prerequisites": [
+        "en.a2.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t02",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Аэропорт и поездки",
+      "goal": "Уточнить пересадку и объяснить проблему с багажом",
+      "prerequisites": [
+        "en.a2.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g03",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Present Perfect: experience",
+      "goal": "Самостоятельно применять конструкцию: Present Perfect: experience.",
+      "prerequisites": [
+        "en.a2.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g03"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g04",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Present Perfect: just/already/yet",
+      "goal": "Самостоятельно применять конструкцию: Present Perfect: just/already/yet.",
+      "prerequisites": [
+        "en.a2.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g04"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t03",
+      "level": "A2",
+      "kind": "communication",
+      "title": "В ресторане: предпочтения и проблемы",
+      "goal": "Уточнить состав блюда и попросить заменить заказ",
+      "prerequisites": [
+        "en.a2.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t04",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Здоровье и запись к врачу",
+      "goal": "Описать простые симптомы и их длительность",
+      "prerequisites": [
+        "en.a2.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g05",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Present Perfect vs Past Simple",
+      "goal": "Самостоятельно применять конструкцию: Present Perfect vs Past Simple.",
+      "prerequisites": [
+        "en.a2.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g05",
+        "past_simple_present_perfect"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g06",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "For/since with present perfect",
+      "goal": "Самостоятельно применять конструкцию: For/since with present perfect.",
+      "prerequisites": [
+        "en.a2.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t05",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Аптека",
+      "goal": "Попросить объяснить инструкцию к товару и частоту применения",
+      "prerequisites": [
+        "en.a2.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t06",
+      "level": "A2",
+      "kind": "communication",
+      "title": "События прошлого",
+      "goal": "Рассказать о недавнем событии в хронологическом порядке",
+      "prerequisites": [
+        "en.a2.t05"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g07",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Will: prediction/decision",
+      "goal": "Самостоятельно применять конструкцию: Will: prediction/decision.",
+      "prerequisites": [
+        "en.a2.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g08",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Going to vs will",
+      "goal": "Самостоятельно применять конструкцию: Going to vs will.",
+      "prerequisites": [
+        "en.a2.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t07",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Покупки и возврат",
+      "goal": "Объяснить, почему товар не подходит, и попросить обмен",
+      "prerequisites": [
+        "en.a2.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t08",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Съёмное жильё",
+      "goal": "Сравнить две квартиры по цене, расположению и удобствам",
+      "prerequisites": [
+        "en.a2.t07"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g09",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Present Continuous for arrangements",
+      "goal": "Самостоятельно применять конструкцию: Present Continuous for arrangements.",
+      "prerequisites": [
+        "en.a2.t08"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g09"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g10",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Must/have to/don't have to",
+      "goal": "Самостоятельно применять конструкцию: Must/have to/don't have to.",
+      "prerequisites": [
+        "en.a2.g09"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g10",
+        "modal_verbs"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t09",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Соседи и бытовые просьбы",
+      "goal": "Попросить решить простую бытовую проблему без конфликта",
+      "prerequisites": [
+        "en.a2.g10"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t10",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Интернет и техника",
+      "goal": "Описать сбой и понять простые инструкции по устранению",
+      "prerequisites": [
+        "en.a2.t09"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g11",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Should/could for suggestions",
+      "goal": "Самостоятельно применять конструкцию: Should/could for suggestions.",
+      "prerequisites": [
+        "en.a2.t10"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g11",
+        "modal_verbs"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g12",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Zero conditional",
+      "goal": "Самостоятельно применять конструкцию: Zero conditional.",
+      "prerequisites": [
+        "en.a2.g11"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g12"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t11",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Образование и курсы",
+      "goal": "Обсудить расписание, требования и цели курса",
+      "prerequisites": [
+        "en.a2.g12"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t12",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Спорт и привычки",
+      "goal": "Рассказать о частоте занятий и предложить здоровую привычку",
+      "prerequisites": [
+        "en.a2.t11"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g13",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "First conditional",
+      "goal": "Самостоятельно применять конструкцию: First conditional.",
+      "prerequisites": [
+        "en.a2.t12"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g13"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g14",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Gerund vs infinitive: basic",
+      "goal": "Самостоятельно применять конструкцию: Gerund vs infinitive: basic.",
+      "prerequisites": [
+        "en.a2.g13"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g14"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t13",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Кино и книги",
+      "goal": "Кратко описать сюжет и рекомендовать произведение",
+      "prerequisites": [
+        "en.a2.g14"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t14",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Эмоции и планы",
+      "goal": "Объяснить, почему изменились планы, и предложить альтернативу",
+      "prerequisites": [
+        "en.a2.t13"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g15",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Too/enough",
+      "goal": "Самостоятельно применять конструкцию: Too/enough.",
+      "prerequisites": [
+        "en.a2.t14"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g15"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g16",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Much/many/a few/a little",
+      "goal": "Самостоятельно применять конструкцию: Much/many/a few/a little.",
+      "prerequisites": [
+        "en.a2.g15"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g16",
+        "quantifiers",
+        "uncountable_nouns"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t15",
+      "level": "A2",
+      "kind": "communication",
+      "title": "Банк и платежи",
+      "goal": "Уточнить комиссию, способ оплаты и проблему с картой",
+      "prerequisites": [
+        "en.a2.g16"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t16",
+      "level": "A2",
+      "kind": "pronunciation",
+      "title": "Связная речь и слабые формы",
+      "goal": "Распознавать привычные сокращения и соединения звуков в простых фразах",
+      "prerequisites": [
+        "en.a2.t15"
+      ],
+      "knowledge_ids": [
+        "wanna",
+        "going_to"
+      ],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g17",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Articles: general vs specific",
+      "goal": "Самостоятельно применять конструкцию: Articles: general vs specific.",
+      "prerequisites": [
+        "en.a2.t16"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g17",
+        "articles"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g18",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Object pronouns and reflexives",
+      "goal": "Самостоятельно применять конструкцию: Object pronouns and reflexives.",
+      "prerequisites": [
+        "en.a2.g17"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g18"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t17",
+      "level": "A2",
+      "kind": "listening",
+      "title": "Телефонный разговор",
+      "goal": "Из короткого звонка извлечь причину, время и следующий шаг",
+      "prerequisites": [
+        "en.a2.g18"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t18",
+      "level": "A2",
+      "kind": "reading",
+      "title": "Инструкции и правила",
+      "goal": "Найти обязательные и необязательные действия в инструкции",
+      "prerequisites": [
+        "en.a2.t17"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3",
+        "goal4"
+      ],
+      "task_count": 16,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g19",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Indirect objects and word order",
+      "goal": "Самостоятельно применять конструкцию: Indirect objects and word order.",
+      "prerequisites": [
+        "en.a2.t18"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g19"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g20",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Relative clauses: who/which/that",
+      "goal": "Самостоятельно применять конструкцию: Relative clauses: who/which/that.",
+      "prerequisites": [
+        "en.a2.g19"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g20"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t19",
+      "level": "A2",
+      "kind": "writing",
+      "title": "Письмо о бронировании",
+      "goal": "Написать запрос о цене и наличии с датами",
+      "prerequisites": [
+        "en.a2.g20"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3",
+        "goal4"
+      ],
+      "task_count": 16,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g21",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Phrasal verbs: separable basics",
+      "goal": "Самостоятельно применять конструкцию: Phrasal verbs: separable basics.",
+      "prerequisites": [
+        "en.a2.t19"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g21"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.g22",
+      "level": "A2",
+      "kind": "grammar",
+      "title": "Past-time sequencing",
+      "goal": "Самостоятельно применять конструкцию: Past-time sequencing.",
+      "prerequisites": [
+        "en.a2.g21"
+      ],
+      "knowledge_ids": [
+        "course.en.a2.g22"
+      ],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.a2.t20",
+      "level": "A2",
+      "kind": "review",
+      "title": "Поездка: итоговый сценарий",
+      "goal": "Решить цепочку задач: билет, жильё, ресторан и непредвиденная проблема",
+      "prerequisites": [
+        "en.a2.g22"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_a2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2",
+        "goal3"
+      ],
+      "task_count": 12,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g01",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Present Perfect Continuous",
+      "goal": "Самостоятельно применять конструкцию: Present Perfect Continuous.",
+      "prerequisites": [
+        "en.a2.t20"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g01"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g02",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Past Perfect",
+      "goal": "Самостоятельно применять конструкцию: Past Perfect.",
+      "prerequisites": [
+        "en.b1.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g02"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t01",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Собеседование",
+      "goal": "Объяснить опыт, сильные стороны и планы развития",
+      "prerequisites": [
+        "en.b1.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t02",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Рабочие задачи и сроки",
+      "goal": "Объяснить задержку и согласовать новый срок",
+      "prerequisites": [
+        "en.b1.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g03",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Narrative tenses",
+      "goal": "Самостоятельно применять конструкцию: Narrative tenses.",
+      "prerequisites": [
+        "en.b1.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g03"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g04",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Future Continuous",
+      "goal": "Самостоятельно применять конструкцию: Future Continuous.",
+      "prerequisites": [
+        "en.b1.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g04"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t03",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Опыт учёбы",
+      "goal": "Рассказать, что изменилось в подходе к обучению и почему",
+      "prerequisites": [
+        "en.b1.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t04",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Дружба и отношения",
+      "goal": "Описать конфликт и предложить способ договориться",
+      "prerequisites": [
+        "en.b1.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g05",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Second conditional",
+      "goal": "Самостоятельно применять конструкцию: Second conditional.",
+      "prerequisites": [
+        "en.b1.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g05"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g06",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Third conditional: introduction",
+      "goal": "Самостоятельно применять конструкцию: Third conditional: introduction.",
+      "prerequisites": [
+        "en.b1.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t05",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Самочувствие и образ жизни",
+      "goal": "Обсудить влияние привычек и дать аргументированный совет",
+      "prerequisites": [
+        "en.b1.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t06",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Личные финансы",
+      "goal": "Сравнить варианты расходов и объяснить свой бюджет",
+      "prerequisites": [
+        "en.b1.t05"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g07",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Passive: present/past",
+      "goal": "Самостоятельно применять конструкцию: Passive: present/past.",
+      "prerequisites": [
+        "en.b1.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g08",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Reported statements",
+      "goal": "Самостоятельно применять конструкцию: Reported statements.",
+      "prerequisites": [
+        "en.b1.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t07",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Жизнь в другой стране",
+      "goal": "Описать адаптацию и культурное различие без обобщений",
+      "prerequisites": [
+        "en.b1.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t08",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Путешествия и жалобы",
+      "goal": "Объяснить проблему с услугой и договориться о решении",
+      "prerequisites": [
+        "en.b1.t07"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g09",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Reported questions/requests",
+      "goal": "Самостоятельно применять конструкцию: Reported questions/requests.",
+      "prerequisites": [
+        "en.b1.t08"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g09"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g10",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Indirect questions",
+      "goal": "Самостоятельно применять конструкцию: Indirect questions.",
+      "prerequisites": [
+        "en.b1.g09"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g10"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t09",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Новости и события",
+      "goal": "Пересказать новость, отделив сообщённый факт от личного мнения",
+      "prerequisites": [
+        "en.b1.g10"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t10",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Технологии и приватность",
+      "goal": "Объяснить преимущества и недостатки знакомого приложения",
+      "prerequisites": [
+        "en.b1.t09"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g11",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Used to vs be used to",
+      "goal": "Самостоятельно применять конструкцию: Used to vs be used to.",
+      "prerequisites": [
+        "en.b1.t10"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g11"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g12",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Question tags",
+      "goal": "Самостоятельно применять конструкцию: Question tags.",
+      "prerequisites": [
+        "en.b1.g11"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g12"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t11",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Экология в быту",
+      "goal": "Предложить реалистичные способы уменьшить отходы и обосновать выбор",
+      "prerequisites": [
+        "en.b1.g12"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t12",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Культура и развлечения",
+      "goal": "Выразить оценку фильма или книги с двумя аргументами",
+      "prerequisites": [
+        "en.b1.t11"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g13",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Modal deduction present",
+      "goal": "Самостоятельно применять конструкцию: Modal deduction present.",
+      "prerequisites": [
+        "en.b1.t12"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g13",
+        "modal_verbs"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g14",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Modals of past possibility",
+      "goal": "Самостоятельно применять конструкцию: Modals of past possibility.",
+      "prerequisites": [
+        "en.b1.g13"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g14"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t13",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Планы и гипотезы",
+      "goal": "Обсудить варианты будущего и условные последствия",
+      "prerequisites": [
+        "en.b1.g14"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t14",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Решение проблем в группе",
+      "goal": "Предложить несколько решений и добиться общего решения",
+      "prerequisites": [
+        "en.b1.t13"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g15",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Gerund vs infinitive: meaning",
+      "goal": "Самостоятельно применять конструкцию: Gerund vs infinitive: meaning.",
+      "prerequisites": [
+        "en.b1.t14"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g15"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g16",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Defining/non-defining relatives",
+      "goal": "Самостоятельно применять конструкцию: Defining/non-defining relatives.",
+      "prerequisites": [
+        "en.b1.g15"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g16"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t15",
+      "level": "B1",
+      "kind": "communication",
+      "title": "Неформальное общение",
+      "goal": "Поддержать small talk, сменить тему и отреагировать на новость",
+      "prerequisites": [
+        "en.b1.g16"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t16",
+      "level": "B1",
+      "kind": "pronunciation",
+      "title": "Фразовое ударение и смысл",
+      "goal": "Менять фокус высказывания и распознавать контраст при прослушивании",
+      "prerequisites": [
+        "en.b1.t15"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g17",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Both/either/neither",
+      "goal": "Самостоятельно применять конструкцию: Both/either/neither.",
+      "prerequisites": [
+        "en.b1.t16"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g17"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g18",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Reflexives/reciprocals",
+      "goal": "Самостоятельно применять конструкцию: Reflexives/reciprocals.",
+      "prerequisites": [
+        "en.b1.g17"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g18"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t17",
+      "level": "B1",
+      "kind": "listening",
+      "title": "Интервью и подкасты",
+      "goal": "Понять основную мысль и несколько деталей короткого интервью",
+      "prerequisites": [
+        "en.b1.g18"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t18",
+      "level": "B1",
+      "kind": "reading",
+      "title": "Статьи и отзывы",
+      "goal": "Выделить тезис, причины оценки и фактические детали",
+      "prerequisites": [
+        "en.b1.t17"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g19",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "So/such and result clauses",
+      "goal": "Самостоятельно применять конструкцию: So/such and result clauses.",
+      "prerequisites": [
+        "en.b1.t18"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g19"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g20",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Purpose: to/in order to",
+      "goal": "Самостоятельно применять конструкцию: Purpose: to/in order to.",
+      "prerequisites": [
+        "en.b1.g19"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g20"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t19",
+      "level": "B1",
+      "kind": "writing",
+      "title": "Рабочее письмо",
+      "goal": "Написать письмо с объяснением проблемы и просьбой о действии",
+      "prerequisites": [
+        "en.b1.g20"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t20",
+      "level": "B1",
+      "kind": "writing",
+      "title": "Связный рассказ",
+      "goal": "Написать историю с завязкой, событием и результатом",
+      "prerequisites": [
+        "en.b1.t19"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g21",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Concession: although/despite",
+      "goal": "Самостоятельно применять конструкцию: Concession: although/despite.",
+      "prerequisites": [
+        "en.b1.t20"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g21"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g22",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Connectors: cause and contrast",
+      "goal": "Самостоятельно применять конструкцию: Connectors: cause and contrast.",
+      "prerequisites": [
+        "en.b1.g21"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g22"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t21",
+      "level": "B1",
+      "kind": "mediation",
+      "title": "Пересказ инструкции",
+      "goal": "Передать другу своими словами суть инструкции и проверить понимание",
+      "prerequisites": [
+        "en.b1.g22"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g23",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Imperative/reporting advice",
+      "goal": "Самостоятельно применять конструкцию: Imperative/reporting advice.",
+      "prerequisites": [
+        "en.b1.t21"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g23"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.g24",
+      "level": "B1",
+      "kind": "grammar",
+      "title": "Past participles as adjectives",
+      "goal": "Самостоятельно применять конструкцию: Past participles as adjectives.",
+      "prerequisites": [
+        "en.b1.g23"
+      ],
+      "knowledge_ids": [
+        "course.en.b1.g24"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b1.t22",
+      "level": "B1",
+      "kind": "review",
+      "title": "B1: самостоятельная беседа",
+      "goal": "Поддержать диалог на знакомую тему, рассказать опыт и уточнить непонятное",
+      "prerequisites": [
+        "en.b1.g24"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g01",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Future Perfect",
+      "goal": "Самостоятельно применять конструкцию: Future Perfect.",
+      "prerequisites": [
+        "en.b1.t22"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g01"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g02",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Future Perfect Continuous",
+      "goal": "Самостоятельно применять конструкцию: Future Perfect Continuous.",
+      "prerequisites": [
+        "en.b2.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g02"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t01",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Карьерные решения",
+      "goal": "Сопоставить предложения работы с учётом рисков и приоритетов",
+      "prerequisites": [
+        "en.b2.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t02",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Переговоры о сроках",
+      "goal": "Сформулировать ограничения и найти взаимоприемлемый компромисс",
+      "prerequisites": [
+        "en.b2.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g03",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Past Perfect Continuous",
+      "goal": "Самостоятельно применять конструкцию: Past Perfect Continuous.",
+      "prerequisites": [
+        "en.b2.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g03"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g04",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Mixed conditionals",
+      "goal": "Самостоятельно применять конструкцию: Mixed conditionals.",
+      "prerequisites": [
+        "en.b2.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g04"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t03",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Обратная связь",
+      "goal": "Дать конструктивную критику с примером и предложением улучшения",
+      "prerequisites": [
+        "en.b2.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t04",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Наука и исследования",
+      "goal": "Объяснить результаты исследования и ограничения выводов",
+      "prerequisites": [
+        "en.b2.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g05",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Third conditional: control",
+      "goal": "Самостоятельно применять конструкцию: Third conditional: control.",
+      "prerequisites": [
+        "en.b2.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g05"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g06",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Wish/if only",
+      "goal": "Самостоятельно применять конструкцию: Wish/if only.",
+      "prerequisites": [
+        "en.b2.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t05",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Экономика и потребление",
+      "goal": "Обсудить последствия роста цен для разных участников рынка",
+      "prerequisites": [
+        "en.b2.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t06",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Медиа и достоверность",
+      "goal": "Сравнить две интерпретации и объяснить, что требует проверки",
+      "prerequisites": [
+        "en.b2.t05"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g07",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Modal perfect: criticism/regret",
+      "goal": "Самостоятельно применять конструкцию: Modal perfect: criticism/regret.",
+      "prerequisites": [
+        "en.b2.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g08",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Modal perfect: deduction",
+      "goal": "Самостоятельно применять конструкцию: Modal perfect: deduction.",
+      "prerequisites": [
+        "en.b2.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t07",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Цифровая безопасность",
+      "goal": "Объяснить угрозу и обсудить профилактические меры на понятном языке",
+      "prerequisites": [
+        "en.b2.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t08",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Психология и мотивация",
+      "goal": "Сопоставить причины привычек и выразить осторожное предположение",
+      "prerequisites": [
+        "en.b2.t07"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g09",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Needn't have vs didn't need to",
+      "goal": "Самостоятельно применять конструкцию: Needn't have vs didn't need to.",
+      "prerequisites": [
+        "en.b2.t08"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g09"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g10",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Advanced passive: reporting",
+      "goal": "Самостоятельно применять конструкцию: Advanced passive: reporting.",
+      "prerequisites": [
+        "en.b2.g09"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g10"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t09",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Образовательные системы",
+      "goal": "Аргументировать преимущества разных подходов к обучению",
+      "prerequisites": [
+        "en.b2.g10"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t10",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Экологическая политика",
+      "goal": "Сравнить меры по снижению загрязнения по эффективности и стоимости",
+      "prerequisites": [
+        "en.b2.t09"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g11",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Causative have/get",
+      "goal": "Самостоятельно применять конструкцию: Causative have/get.",
+      "prerequisites": [
+        "en.b2.t10"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g11"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g12",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Passive with modals",
+      "goal": "Самостоятельно применять конструкцию: Passive with modals.",
+      "prerequisites": [
+        "en.b2.g11"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g12"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t11",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Здоровье общества",
+      "goal": "Обсудить доступность услуг с учётом разных обстоятельств",
+      "prerequisites": [
+        "en.b2.g12"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t12",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Культура и идентичность",
+      "goal": "Обсудить различия в нормах без стереотипов",
+      "prerequisites": [
+        "en.b2.t11"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g13",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Participle clauses",
+      "goal": "Самостоятельно применять конструкцию: Participle clauses.",
+      "prerequisites": [
+        "en.b2.t12"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g13"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g14",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Reported speech: reporting verbs",
+      "goal": "Самостоятельно применять конструкцию: Reported speech: reporting verbs.",
+      "prerequisites": [
+        "en.b2.g13"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g14"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t13",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Этика технологий",
+      "goal": "Сопоставить выгоды автоматизации и возможные последствия",
+      "prerequisites": [
+        "en.b2.g14"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t14",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Городская среда",
+      "goal": "Защитить предложение по улучшению инфраструктуры",
+      "prerequisites": [
+        "en.b2.t13"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g15",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Would for past habits",
+      "goal": "Самостоятельно применять конструкцию: Would for past habits.",
+      "prerequisites": [
+        "en.b2.t14"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g15"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g16",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Relative clauses: prepositions",
+      "goal": "Самостоятельно применять конструкцию: Relative clauses: prepositions.",
+      "prerequisites": [
+        "en.b2.g15"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g16"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t15",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Юмор и сарказм",
+      "goal": "Распознать и объяснить роль интонации и ситуации в шутке",
+      "prerequisites": [
+        "en.b2.g16"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t16",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Регистр и неформальные выражения",
+      "goal": "Переформулировать неформальное сообщение в нейтральное и формальное",
+      "prerequisites": [
+        "en.b2.t15"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g17",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Reduced relatives",
+      "goal": "Самостоятельно применять конструкцию: Reduced relatives.",
+      "prerequisites": [
+        "en.b2.t16"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g17"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g18",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Advanced gerund/infinitive",
+      "goal": "Самостоятельно применять конструкцию: Advanced gerund/infinitive.",
+      "prerequisites": [
+        "en.b2.g17"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g18"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t17",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Аргументация и контраргумент",
+      "goal": "Ответить на возражение, признав обоснованную часть",
+      "prerequisites": [
+        "en.b2.g18"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t18",
+      "level": "B2",
+      "kind": "communication",
+      "title": "Решения в условиях неопределённости",
+      "goal": "Сформулировать допущения и сравнить сценарии",
+      "prerequisites": [
+        "en.b2.t17"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g19",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Adverb placement and focus",
+      "goal": "Самостоятельно применять конструкцию: Adverb placement and focus.",
+      "prerequisites": [
+        "en.b2.t18"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g19"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g20",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Adjective/adverb gradability",
+      "goal": "Самостоятельно применять конструкцию: Adjective/adverb gradability.",
+      "prerequisites": [
+        "en.b2.g19"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g20"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t19",
+      "level": "B2",
+      "kind": "pronunciation",
+      "title": "Интонация и позиция говорящего",
+      "goal": "Различать уверенность, сомнение и вежливое несогласие по интонации",
+      "prerequisites": [
+        "en.b2.g20"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t20",
+      "level": "B2",
+      "kind": "listening",
+      "title": "Дискуссии нескольких участников",
+      "goal": "Различать позиции говорящих и моменты согласия или возражения",
+      "prerequisites": [
+        "en.b2.t19"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g21",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Articles and generic reference",
+      "goal": "Самостоятельно применять конструкцию: Articles and generic reference.",
+      "prerequisites": [
+        "en.b2.t20"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g21"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g22",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Concession: even though/even if",
+      "goal": "Самостоятельно применять конструкцию: Concession: even though/even if.",
+      "prerequisites": [
+        "en.b2.g21"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g22"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t21",
+      "level": "B2",
+      "kind": "listening",
+      "title": "Лекции и доклады",
+      "goal": "Выделить структуру объяснения, переходы и примеры из короткого доклада",
+      "prerequisites": [
+        "en.b2.g22"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t22",
+      "level": "B2",
+      "kind": "reading",
+      "title": "Аналитические статьи",
+      "goal": "Определить аргументы, допущения и вывод автора",
+      "prerequisites": [
+        "en.b2.t21"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g23",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Complex purpose/result clauses",
+      "goal": "Самостоятельно применять конструкцию: Complex purpose/result clauses.",
+      "prerequisites": [
+        "en.b2.t22"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g23"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.g24",
+      "level": "B2",
+      "kind": "grammar",
+      "title": "Complex comparison",
+      "goal": "Самостоятельно применять конструкцию: Complex comparison.",
+      "prerequisites": [
+        "en.b2.g23"
+      ],
+      "knowledge_ids": [
+        "course.en.b2.g24"
+      ],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t23",
+      "level": "B2",
+      "kind": "writing",
+      "title": "Аргументированное эссе",
+      "goal": "Построить тезис, аргументы, контраргумент и итог",
+      "prerequisites": [
+        "en.b2.g24"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t24",
+      "level": "B2",
+      "kind": "writing",
+      "title": "Официальная жалоба",
+      "goal": "Описать нарушение условий и потребовать конкретного решения",
+      "prerequisites": [
+        "en.b2.t23"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t25",
+      "level": "B2",
+      "kind": "mediation",
+      "title": "Синтез двух источников",
+      "goal": "Сравнить выводы двух материалов и кратко объяснить общую картину",
+      "prerequisites": [
+        "en.b2.t24"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.b2.t26",
+      "level": "B2",
+      "kind": "review",
+      "title": "B2: дискуссия и письмо",
+      "goal": "Провести обсуждение с аргументами и затем написать краткое резюме позиции",
+      "prerequisites": [
+        "en.b2.t25"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_b2_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g01",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Negative inversion",
+      "goal": "Самостоятельно применять конструкцию: Negative inversion.",
+      "prerequisites": [
+        "en.b2.t26"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g01"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g02",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Inversion in conditional clauses",
+      "goal": "Самостоятельно применять конструкцию: Inversion in conditional clauses.",
+      "prerequisites": [
+        "en.c1.g01"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g02"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t01",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Сложные переговоры",
+      "goal": "Выявить скрытые интересы сторон и предложить условный компромисс",
+      "prerequisites": [
+        "en.c1.g02"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t02",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Профессиональная презентация",
+      "goal": "Адаптировать структуру доклада к аудитории и ответить на неожиданный вопрос",
+      "prerequisites": [
+        "en.c1.t01"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g03",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Cleft sentences",
+      "goal": "Самостоятельно применять конструкцию: Cleft sentences.",
+      "prerequisites": [
+        "en.c1.t02"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g03"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g04",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Fronting and emphasis",
+      "goal": "Самостоятельно применять конструкцию: Fronting and emphasis.",
+      "prerequisites": [
+        "en.c1.g03"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g04"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t03",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Стратегия и управление рисками",
+      "goal": "Разграничить краткосрочные выгоды и системные последствия",
+      "prerequisites": [
+        "en.c1.g04"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t04",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Исследования: критика методологии",
+      "goal": "Оценить надёжность аргумента с учётом выборки и альтернативных объяснений",
+      "prerequisites": [
+        "en.c1.t03"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g05",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Ellipsis/substitution",
+      "goal": "Самостоятельно применять конструкцию: Ellipsis/substitution.",
+      "prerequisites": [
+        "en.c1.t04"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g05"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g06",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Nominalisation",
+      "goal": "Самостоятельно применять конструкцию: Nominalisation.",
+      "prerequisites": [
+        "en.c1.g05"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g06"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t05",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Научно-популярное объяснение",
+      "goal": "Объяснить сложную концепцию неспециалисту без искажения смысла",
+      "prerequisites": [
+        "en.c1.g06"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t06",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Этика и моральные дилеммы",
+      "goal": "Разграничить факты, ценности и конфликтующие принципы",
+      "prerequisites": [
+        "en.c1.t05"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g07",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Hedging and stance",
+      "goal": "Самостоятельно применять конструкцию: Hedging and stance.",
+      "prerequisites": [
+        "en.c1.t06"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g07"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g08",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced modality: shades of certainty",
+      "goal": "Самостоятельно применять конструкцию: Advanced modality: shades of certainty.",
+      "prerequisites": [
+        "en.c1.g07"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g08"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t07",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Философия и абстрактные идеи",
+      "goal": "Определить абстрактное понятие и рассмотреть контрпример",
+      "prerequisites": [
+        "en.c1.g08"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t08",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Общество и институты",
+      "goal": "Объяснить причинные связи без чрезмерных обобщений",
+      "prerequisites": [
+        "en.c1.t07"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g09",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Mixed conditionals: nuances",
+      "goal": "Самостоятельно применять конструкцию: Mixed conditionals: nuances.",
+      "prerequisites": [
+        "en.c1.t08"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g09"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g10",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced narrative perspective",
+      "goal": "Самостоятельно применять конструкцию: Advanced narrative perspective.",
+      "prerequisites": [
+        "en.c1.g09"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g10"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t09",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Правовая и административная речь",
+      "goal": "Разъяснить условия и ограничения документа обычным языком, не давая юридических советов",
+      "prerequisites": [
+        "en.c1.g10"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t10",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Макроэкономика и неопределённость",
+      "goal": "Объяснить сценарии и оговорить пределы прогноза",
+      "prerequisites": [
+        "en.c1.t09"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g11",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Future forms and temporal perspective",
+      "goal": "Самостоятельно применять конструкцию: Future forms and temporal perspective.",
+      "prerequisites": [
+        "en.c1.t10"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g11"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g12",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Complex passive and agency",
+      "goal": "Самостоятельно применять конструкцию: Complex passive and agency.",
+      "prerequisites": [
+        "en.c1.g11"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g12"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t11",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Литература и интерпретация",
+      "goal": "Предложить и обосновать интерпретацию текста с учётом неоднозначности",
+      "prerequisites": [
+        "en.c1.g12"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t12",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Кино и культурная критика",
+      "goal": "Дать нюансированную оценку художественных решений",
+      "prerequisites": [
+        "en.c1.t11"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g13",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced participle clauses",
+      "goal": "Самостоятельно применять конструкцию: Advanced participle clauses.",
+      "prerequisites": [
+        "en.c1.t12"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g13"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g14",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Complex relative clauses",
+      "goal": "Самостоятельно применять конструкцию: Complex relative clauses.",
+      "prerequisites": [
+        "en.c1.g13"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g14"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t13",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Стилистические оттенки лексики",
+      "goal": "Различить близкие по смыслу слова по коннотации и контексту",
+      "prerequisites": [
+        "en.c1.g14"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t14",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Идиомы, метафоры и образность",
+      "goal": "Понять переносный смысл и использовать выражения уместно, без буквального перевода",
+      "prerequisites": [
+        "en.c1.t13"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g15",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Concession and rebuttal syntax",
+      "goal": "Самостоятельно применять конструкцию: Concession and rebuttal syntax.",
+      "prerequisites": [
+        "en.c1.t14"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g15"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g16",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Restrictive conditions",
+      "goal": "Самостоятельно применять конструкцию: Restrictive conditions.",
+      "prerequisites": [
+        "en.c1.g15"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g16"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t15",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Дипломатичное несогласие",
+      "goal": "Оспорить предпосылку аргумента, сохранив уважительный тон",
+      "prerequisites": [
+        "en.c1.g16"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t16",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Подтекст и импликатуры",
+      "goal": "Объяснить подразумеваемый отказ или просьбу и предложить уточнение",
+      "prerequisites": [
+        "en.c1.t15"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g17",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Complex temporal subordination",
+      "goal": "Самостоятельно применять конструкцию: Complex temporal subordination.",
+      "prerequisites": [
+        "en.c1.t16"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g17"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g18",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced causal constructions",
+      "goal": "Самостоятельно применять конструкцию: Advanced causal constructions.",
+      "prerequisites": [
+        "en.c1.g17"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g18"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t17",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Региональные варианты и регистр",
+      "goal": "Распознавать региональные варианты и выбирать нейтральный вариант для смешанной аудитории",
+      "prerequisites": [
+        "en.c1.g18"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t18",
+      "level": "C1",
+      "kind": "communication",
+      "title": "Управление сложной беседой",
+      "goal": "Вежливо вернуть разговор к тезису и распределить время между участниками",
+      "prerequisites": [
+        "en.c1.t17"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g19",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced reporting: distancing",
+      "goal": "Самостоятельно применять конструкцию: Advanced reporting: distancing.",
+      "prerequisites": [
+        "en.c1.t18"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g19"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g20",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Information structure and reference",
+      "goal": "Самостоятельно применять конструкцию: Information structure and reference.",
+      "prerequisites": [
+        "en.c1.g19"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g20"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t19",
+      "level": "C1",
+      "kind": "pronunciation",
+      "title": "Просодия и нюансы отношения",
+      "goal": "Передать и различить уступку, иронию и сомнение посредством просодии",
+      "prerequisites": [
+        "en.c1.g20"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t20",
+      "level": "C1",
+      "kind": "listening",
+      "title": "Быстрая естественная беседа",
+      "goal": "Восстановить основную линию и скрытые реакции в разговоре с перебоями и разговорными формами",
+      "prerequisites": [
+        "en.c1.t19"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g21",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Advanced phrasal verbs and syntax",
+      "goal": "Самостоятельно применять конструкцию: Advanced phrasal verbs and syntax.",
+      "prerequisites": [
+        "en.c1.t20"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g21"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g22",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Register-sensitive syntax",
+      "goal": "Самостоятельно применять конструкцию: Register-sensitive syntax.",
+      "prerequisites": [
+        "en.c1.g21"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g22"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t21",
+      "level": "C1",
+      "kind": "listening",
+      "title": "Сложный доклад и вопросы аудитории",
+      "goal": "Выделить тезис, предпосылки, оговорки и ответ на возражение",
+      "prerequisites": [
+        "en.c1.g22"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": null,
+      "legacy_goal_ids": [],
+      "task_count": 0,
+      "status": "audio_deferred",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t22",
+      "level": "C1",
+      "kind": "reading",
+      "title": "Неявная авторская позиция",
+      "goal": "Выявить оценочную лексику и отличить позицию автора от цитируемой",
+      "prerequisites": [
+        "en.c1.t21"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g23",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Discourse markers and cohesion",
+      "goal": "Самостоятельно применять конструкцию: Discourse markers and cohesion.",
+      "prerequisites": [
+        "en.c1.t22"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g23"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.g24",
+      "level": "C1",
+      "kind": "grammar",
+      "title": "Editing ambiguity and parallelism",
+      "goal": "Самостоятельно применять конструкцию: Editing ambiguity and parallelism.",
+      "prerequisites": [
+        "en.c1.g23"
+      ],
+      "knowledge_ids": [
+        "course.en.c1.g24"
+      ],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1"
+      ],
+      "task_count": 4,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t23",
+      "level": "C1",
+      "kind": "writing",
+      "title": "Аналитический отчёт",
+      "goal": "Написать структурированный отчёт с ограничениями данных и рекомендациями",
+      "prerequisites": [
+        "en.c1.g24"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t24",
+      "level": "C1",
+      "kind": "writing",
+      "title": "Адаптация текста к аудитории",
+      "goal": "Переписать один тезис для коллег, специалистов и широкой публики",
+      "prerequisites": [
+        "en.c1.t23"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t25",
+      "level": "C1",
+      "kind": "mediation",
+      "title": "Синтез противоречивых материалов",
+      "goal": "Передать согласие, конфликт и степень уверенности трёх источников",
+      "prerequisites": [
+        "en.c1.t24"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    },
+    {
+      "id": "en.c1.t26",
+      "level": "C1",
+      "kind": "review",
+      "title": "C1: комплексная задача",
+      "goal": "Прочитать материал, обсудить неоднозначную проблему, возразить и оформить аргументированный итог",
+      "prerequisites": [
+        "en.c1.t25"
+      ],
+      "knowledge_ids": [],
+      "legacy_bank": "resources/pedagogy/en_c1_v1.json",
+      "legacy_goal_ids": [
+        "goal1",
+        "goal2"
+      ],
+      "task_count": 8,
+      "status": "legacy_text_unvalidated",
+      "v2_mapping_status": "pending",
+      "v2_outcomes": []
+    }
+  ]
+}
