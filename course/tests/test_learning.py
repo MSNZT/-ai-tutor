@@ -1,0 +1,110 @@
+import sys
+import tempfile
+import unittest
+from datetime import datetime,timedelta,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from reader import CoursePackage
+from learning import PracticeCourse,PracticeStore
+
+class LearningTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.course=PracticeCourse(CoursePackage(ROOT,allow_draft=True))
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path=Path(temp.name)/"learner.sqlite"
+        self.time=datetime(2026,1,1,tzinfo=timezone.utc)
+        self.store=PracticeStore(self.path,self.course,clock=lambda:self.time)
+        self.target="en.a0.grammar.01.o01"
+    def advance(self,days):
+        self.time+=timedelta(days=days)
+    def answer(self,p,rating="demonstrated",assisted=False):
+        return self.store.record("p",p["attempt_id"],response="fixture response",rating=rating,assisted=assisted,reviewer="fixture",notes="synthetic test only")
+    def test_teaching_and_delayed_practice_no_repeat(self):
+        self.assertEqual(self.store.plan_target("p",self.target)["action"],"teach")
+        self.store.mark_taught("p",self.target)
+        for phase in ("recognition","controlled","transfer"):
+            p=self.store.present("p",self.target)
+            self.assertEqual(p["task"]["phase"],phase)
+            self.assertFalse(p["previously_presented"])
+            self.answer(p)
+        wait=self.store.plan_target("p",self.target)
+        self.assertEqual(wait["action"],"review_wait")
+        self.assertEqual(wait["reason"],"minimum_retention_interval")
+        self.assertFalse(wait["initial_practice_complete"])
+        with self.assertRaisesRegex(ValueError,"No task ready"):
+            self.store.present("p",self.target)
+        self.advance(1)
+        p=self.store.present("p",self.target)
+        self.assertEqual(p["task"]["phase"],"retention")
+        self.assertEqual(p["purpose"],"delayed_practice")
+        self.assertEqual(self.answer(p)["mastery_status"],"not_validated")
+        self.assertTrue(self.store.plan_target("p",self.target)["initial_practice_complete"])
+        self.advance(1)
+        p=self.store.present("p",self.target)
+        self.assertEqual(p["purpose"],"scheduled_review")
+        self.assertTrue(p["previously_presented"])
+        self.answer(p)
+        self.advance(2)
+        self.assertEqual(self.store.plan_target("p",self.target)["action"],"review_wait")
+        self.advance(1)
+        self.assertEqual(self.store.plan_target("p",self.target)["action"],"review_due")
+    def test_assisted_not_success_and_cooldown(self):
+        self.store.mark_taught("p",self.target)
+        p=self.store.present("p",self.target)
+        self.answer(p,assisted=True)
+        wait=self.store.plan_target("p",self.target)
+        self.assertEqual(wait["reason"],"avoid_immediate_repetition")
+        other=self.store.plan("p","A0","grammar")
+        self.assertNotEqual(other["target"],self.target)
+        self.advance(1)
+        retry=self.store.present("p",self.target)
+        self.assertEqual(retry["task"]["id"],p["task"]["id"])
+        self.assertEqual(retry["purpose"],"retry_practice")
+        self.assertTrue(retry["previously_presented"])
+    def test_resume_and_profile_isolation(self):
+        self.store.mark_taught("p",self.target)
+        p=self.store.present("p",self.target)
+        resumed=PracticeStore(self.path,self.course,clock=lambda:self.time)
+        self.assertEqual(resumed.present("p",self.target)["attempt_id"],p["attempt_id"])
+        self.assertEqual(resumed.plan_target("other",self.target)["action"],"teach")
+        with self.assertRaises(KeyError):
+            resumed.record("other",p["attempt_id"],response="x",rating="demonstrated",assisted=False,reviewer="fixture",notes="fixture")
+        self.answer(p)
+        with self.assertRaisesRegex(ValueError,"already completed"):
+            self.answer(p)
+        row=self.store.history("p")[0]
+        self.assertIsNone(row["response_text"])
+        self.assertEqual(len(row["response_sha256"]),64)
+    def test_lexical_per_sense_and_receptive_first(self):
+        target=next(t for t in self.course.targets.values() if t["sense_id"] and len(t["tasks"])==1)
+        sid=target["id"]
+        teach=self.store.plan_target("p",sid)
+        self.assertEqual(len(teach["lesson"]["senses"]),1)
+        self.assertEqual(teach["lesson"]["senses"][0]["id"],sid)
+        self.store.mark_taught("p",sid)
+        p=self.store.present("p",sid)
+        self.assertEqual(p["task"]["phase"],"recognition")
+        self.answer(p)
+        self.assertTrue(self.store.plan_target("p",sid)["initial_practice_complete"])
+        self.assertEqual(self.store.plan_target("p",target["outcome_id"])["reason"],"lexical_sense_practice_incomplete")
+    def test_no_voice_credit_from_text(self):
+        a=self.store.plan_target("p","en.a0.listening.01.o01")
+        self.assertEqual(a["action"],"blocked")
+        self.assertEqual(a["reason"],"requires_audio_or_speech_runtime")
+        with self.assertRaisesRegex(ValueError,"No task ready"):
+            self.store.present("p","en.a0.listening.01.o01")
+    def test_store_revision_pin_and_delete(self):
+        self.store.mark_taught("p",self.target)
+        p=self.store.present("p",self.target)
+        self.answer(p)
+        self.store.delete_profile("p")
+        self.assertEqual(self.store.history("p"),[])
+        self.assertEqual(self.store.plan_target("p",self.target)["action"],"teach")
+        with self.store._connection() as db:
+            db.execute("UPDATE meta SET value='old' WHERE key='version'")
+        with self.assertRaisesRegex(ValueError,"pinned"):
+            PracticeStore(self.path,self.course)

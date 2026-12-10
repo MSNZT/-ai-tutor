@@ -75,3 +75,6 @@ Offline TTS decision: no mandatory human recordings. `audio_render.py` creates v
 
 ## Draft.11 checkpoints
 263 supplementary diagnostic items across all levels, 122 grammar and 141 other domains. Combined with 108 existing form items, all 371 outcomes now have at least one draft independent item by inventory. 12 forms unchanged; none calibrated. `python3 course/compile_checkpoints.py --check`, `checkpoints.CheckpointPackage(..., allow_draft=True)` public tasks and trusted context/scorer methods. 31 added audio scripts (139 total planned, zero verified). Do not use item coverage as a proficiency claim.
+
+## Practice planner draft.11
+`learning.PracticeCourse` and `PracticeStore` add a separate local text-practice scheduler, per-sense lexical targets, one active attempt/resume, provisional observations, 24-hour minimum grammar delayed practice and 1/3/7/14/30-day repeat intervals. No independent mastery, no speech credit from text, no model integration. See [LEARNING_STANDARD.md](LEARNING_STANDARD.md).
