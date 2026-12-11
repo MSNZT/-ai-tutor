@@ -12,31 +12,32 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 class VoiceBranchIO:
-    def __init__(self,config,*,read=input,write=print,speed=.95):
+    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None):
         from ai_tutor.tutor.voice_learning import LocalVoiceIO
         self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
         self.read,self.write=read,write
+        self.measure=measure or (lambda stage,operation:operation())
         self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
-        self.io.speak(text)
+        self.measure("tts",lambda:self.io.speak(text))
     def capture(self):
         # Use the existing microphone and recognizer; keep the actual captured
         # PCM in memory. Confirm uncertain transcription, don't fake acoustic
         # evidence from a corrected transcript.
         from ai_tutor.audio.processing import pcm16
-        raw=self.io.mic.record(wait_seconds=8)
+        raw=self.measure("microphone",lambda:self.io.mic.record(wait_seconds=8))
         if raw is None or not len(raw):
             self.write("Речь не распознана; попытка остаётся открытой.")
             return None
-        result=self.io.stt.recognize(raw,"en")
+        result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
         if result is None or not result.text.strip():
             self.write("Не удалось распознать речь; попробуй ещё раз.")
             return None
         text=result.text
         self.write("Распознано: "+text)
         if not getattr(result,"auto_acceptable",False):
-            confirmed=self.read("Enter — верно; исправь текст; /quit — отмена: ").strip()
+            confirmed=self.measure("transcript_confirmation",lambda:self.read("Enter — верно; исправь текст; /quit — отмена: ")).strip()
             if confirmed=="/quit":
                 return None
             if confirmed:
@@ -50,7 +51,7 @@ class VoiceBranchIO:
         # Existing HuBERT feedback is advisory only. Never copy its status to
         # the course's acoustic rating.
         try:
-            feedback=self.io.pronunciation.assess_transcript(text,raw)
+            feedback=self.measure("phoneme_hint",lambda:self.io.pronunciation.assess_transcript(text,raw))
             if feedback and feedback.status not in ("unavailable","not_english"):
                 self.write("Фонемная подсказка (не оценка): "+feedback.text)
         finally:

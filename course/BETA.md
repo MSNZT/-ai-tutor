@@ -16,8 +16,14 @@ created by preflight. Existing voice checkout path must be adjusted locally.
 
 ## Step 2 — start restricted formative voice/text beta immediately
 
-    ../ai-tutor-voice/.venv/bin/python scripts/run_course_pilot.py --db data/course-beta-45.sqlite --provider deepseek --voice-app-root ../ai-tutor-voice --phase a0.phase.01
+    ../ai-tutor-voice/.venv/bin/python scripts/run_course_pilot.py --db data/course-beta-45.sqlite --provider deepseek --voice-app-root ../ai-tutor-voice --phase a0.phase.01 --report data/beta-session-01.jsonl
 
+Use a new report filename per session. The opt-in report records only bounded
+metadata: course identity, task IDs, repeated/resumed presentations, provisional
+ratings, provider identity and timing of actual provider, TTS, microphone, STT,
+confirmation, phoneme-hint and playback operations. No response text, prompts,
+keys, raw audio, profile name or exception message. It is local and can be
+inspected before sharing; task IDs and timestamps still reveal study activity.
 Use the existing secure local API key setup. This CLI is not the SwiftUI
 application, and written questions still use typed answers. Without reviewed
 recordings listening targets remain blocked; never count a missing modality as
