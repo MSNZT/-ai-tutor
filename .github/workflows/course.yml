@@ -8,6 +8,9 @@ on:
       - 'scripts/course_voice_io.py'
       - 'scripts/evaluate_course_grading.py'
       - 'scripts/render_course_audio.py'
+      - 'scripts/course_desktop_bridge.py'
+      - 'scripts/course_desktop.sh'
+      - 'desktop/**'
       - '.github/workflows/course.yml'
   pull_request:
     paths:
@@ -17,6 +20,9 @@ on:
       - 'scripts/course_voice_io.py'
       - 'scripts/evaluate_course_grading.py'
       - 'scripts/render_course_audio.py'
+      - 'scripts/course_desktop_bridge.py'
+      - 'scripts/course_desktop.sh'
+      - 'desktop/**'
       - '.github/workflows/course.yml'
 permissions:
   contents: read
@@ -30,7 +36,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py
+          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py scripts/course_desktop_bridge.py
+          bash -n scripts/course_desktop.sh
+          python3 scripts/course_desktop_bridge.py --help
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --preflight > "$RUNNER_TEMP/pilot.json"
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --phase a0.phase.01 --preflight > "$RUNNER_TEMP/phase.json"
           python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert len(p["phases"])==1 and p["practice_audio"] and not p["live_devices_tested"]' "$RUNNER_TEMP/phase.json"
@@ -62,3 +70,11 @@ jobs:
               exit 1
             fi
           fi
+
+  swift-beta:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native beta (no microphone or models)
+        run: swift build --package-path desktop --product AITutorCourseBeta

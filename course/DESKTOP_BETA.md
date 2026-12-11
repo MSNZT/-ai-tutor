@@ -1,0 +1,38 @@
+# Native personal beta
+
+From the repository on main:
+
+    git pull --ff-only origin main
+    bash scripts/course_desktop.sh
+
+The launcher uses ../ai-tutor-voice (or AI_TUTOR_VOICE_ROOT if provided).
+If absent, it creates a detached worktree from voice-first/phase-1 and installs
+that branch's dependencies. Existing worktrees, V1 data, and models are not
+overwritten. It copies VAD and optional HuBERT only when the target is missing.
+Cached Whisper/SuperTonic models and microphone access are required. If the
+DeepSeek key is not exported, the launcher prompts privately once; choose
+Gemma in the window if not using a key. The key stays in process environment.
+No terminal input during the actual lesson.
+
+The separate SwiftUI product AITutorCourseBeta starts the real V2 planner in
+a local Python subprocess. No HTTP server. The first beta is A0 phase 01.
+Use Start / Continue, allow the microphone, and wait for Listening before
+speaking. The system uses half duplex; automatic submission is for confident
+recognition only, otherwise edit/confirm or discard in the window. Teaching
+and choice tasks still use explicit on-screen controls. Dictation is offered
+for free-text grammar/lexis drills as assisted evidence, not writing credit.
+The Pause action cooperatively interrupts the current audio operation and
+resumes the saved attempt from the start; it does not persist in-progress
+dialogue turns. Finish closes the session without deleting its DB.
+Provider switching is available at interactive boundaries, not in mid-request.
+The app shows current tutor turns, recognized text, task/stimulus, feedback,
+errors, and an optional phoneme hint; no automatic acoustic grade.
+The journal button opens the folder with the local metadata-only report.
+Practice listening is blocked unless reviewed clips are installed under
+data/course-beta-audio45/reviewed.json. The two practice clips are separate
+from diagnostic recordings. Follow BETA.md to prepare them.
+
+Independent SQLite: data/course-beta-desktop-45.sqlite.
+Reports: data/desktop-beta-*.jsonl (private metadata, no audio/text/keys).
+No migration from console pilot or V1 is performed. No exam or validated
+proficiency is implied. Local device and real provider test required.

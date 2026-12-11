@@ -12,11 +12,13 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 class VoiceBranchIO:
-    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None):
+    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None,on_transcript=None,confirm_always=False):
         from ai_tutor.tutor.voice_learning import LocalVoiceIO
         self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
         self.read,self.write=read,write
         self.measure=measure or (lambda stage,operation:operation())
+        self.on_transcript=on_transcript or (lambda text,automatic:None)
+        self.confirm_always=confirm_always
         self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
@@ -36,9 +38,11 @@ class VoiceBranchIO:
             return None
         text=result.text
         self.write("Распознано: "+text)
-        if not getattr(result,"auto_acceptable",False):
+        automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always
+        self.on_transcript(text,automatic)
+        if not automatic:
             confirmed=self.measure("transcript_confirmation",lambda:self.read("Enter — верно; исправь текст; /quit — отмена: ")).strip()
-            if confirmed=="/quit":
+            if confirmed in ("/quit","/discard"):
                 return None
             if confirmed:
                 text=confirmed
