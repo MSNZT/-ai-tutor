@@ -1,6 +1,6 @@
 # Personal pilot: two existing branches
 
-**Course source:** main (draft.43). **Existing voice application:** voice-first/phase-1.
+**Course source:** main (draft.44). **Existing voice application:** voice-first/phase-1.
 Keep the two checkouts separate; no automatic merge, old lesson DB modification,
 or conversion of old completion into V2 competence.
 
@@ -81,3 +81,5 @@ Draft.43 conversation pacing: optional session-level conversation-first preferen
 Draft.43 presentation expansion: authored individual learner-facing explanations and independent teaching examples for every A1 and A2 outcome (66 + 62, in addition to A0's 57). Includes grammar contrasts, natural collocations and conversational reductions, listening/reading strategies, spoken interaction, writing, phonology, pragmatics and integrated skills. Exact per-level coverage checked against outcomes; no scoring or manifest pin changes. Standalone presentation remains separately versioned. Detailed grammar retained on request; lexical sense cards still presented individually. Authored draft, not external pedagogy review. Prior conversation pacing CI 48790812341 passed.
 
 Draft.43 presentation completed for all 371 outcomes: B1 61, B2 62, C1 63 newly authored (A0 57, A1 66, A2 62). Each level guide addresses learner directly; advanced levels emphasize semantic contrasts, register, pragmatic interpretation, argument and evidence, source fidelity and nuanced prosody, not merely harder vocabulary. Presentation-only draft assets, no task/scorer/manifest changes, no CEFR certification. Exact coverage and selected contrast tests. Correction: preceding A2 note should read 62, not 61.
+
+Draft.44 adds 85 original A1 lexical records with two initial tasks and a distinct delayed review context per record, in four existing outcomes: home 14, food/clothes/shopping 34, time/weather 28, directions/transport 9. Two duplicate forms (autumn, journey) excluded against the entire authored A0–C1 inventory. Totals: 1,567 sense records (101 number forms), 1,520 distinct case-insensitive expressions, 1,419 distinct non-number forms, 3,100 initial lexical tasks, 5,947 total practice prompts including review variants. Existing sense IDs/tasks/scorers unchanged; appended records and rebuilt hashes; course version bumped. Corpus-derived materials remain outside course, no EFLLex import or full CEFR coverage claim. Existing draft.43 learner DB and audio index require explicit compatibility migration; do not silently repin. Historical draft.42->.43 migration tests now use a synthetic version-paired fixture independent of current active revision. Full CI pending.

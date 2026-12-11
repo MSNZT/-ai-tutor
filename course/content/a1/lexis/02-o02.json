@@ -408,6 +408,114 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.034",
+      "expression": "bridge",
+      "meaning_ru": "мост",
+      "pos": "noun",
+      "example": "The bridge crosses the river.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.035",
+      "expression": "corner",
+      "meaning_ru": "угол (улицы, здания)",
+      "pos": "noun",
+      "example": "The shop is on the corner.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.036",
+      "expression": "traffic lights",
+      "meaning_ru": "светофор",
+      "pos": "phrase",
+      "example": "The traffic lights are red.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.037",
+      "expression": "pedestrian crossing",
+      "meaning_ru": "пешеходный переход",
+      "pos": "phrase",
+      "example": "There's a pedestrian crossing near the school.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.038",
+      "expression": "entrance",
+      "meaning_ru": "вход",
+      "pos": "noun",
+      "example": "The entrance is at the front.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.039",
+      "expression": "exit",
+      "meaning_ru": "выход",
+      "pos": "noun",
+      "example": "The exit is near the stairs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.040",
+      "expression": "centre",
+      "meaning_ru": "центр (города, BrE)",
+      "pos": "noun",
+      "example": "The hotel is near the centre.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.041",
+      "expression": "station",
+      "meaning_ru": "станция",
+      "pos": "noun",
+      "example": "The station is closed at night.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o02.042",
+      "expression": "library card",
+      "meaning_ru": "читательский билет",
+      "pos": "phrase",
+      "example": "I use my library card to borrow books.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -1002,6 +1110,168 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (танцевать). Can you ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.034.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.034",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The bridge crosses the river.» объясни по-русски значение выражения «bridge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.034.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.034",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мост). Walk across the ___ and turn left.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.035.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.035",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The shop is on the corner.» объясни по-русски значение выражения «corner».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.035.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.035",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (угол (улицы, здания)). Turn left at the next ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.036.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.036",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The traffic lights are red.» объясни по-русски значение выражения «traffic lights».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.036.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.036",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (светофор). Stop at the ___ when they're red.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.037.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.037",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a pedestrian crossing near the school.» объясни по-русски значение выражения «pedestrian crossing».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.037.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.037",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пешеходный переход). Use the ___ to cross the road.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.038.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.038",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The entrance is at the front.» объясни по-русски значение выражения «entrance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.038.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.038",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вход). Meet me by the main ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.039.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.039",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The exit is near the stairs.» объясни по-русски значение выражения «exit».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.039.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.039",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выход). Follow the sign to the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.040.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.040",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The hotel is near the centre.» объясни по-русски значение выражения «centre».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.040.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.040",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (центр (города, BrE)). Take the bus to the city ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.041.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.041",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The station is closed at night.» объясни по-русски значение выражения «station».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.041.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.041",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (станция). Meet me at the ___ before the train leaves.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.042.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o02.042",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I use my library card to borrow books.» объясни по-русски значение выражения «library card».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o02.042.production",
+      "sense_id": "sense.en.a1.lexis.02.o02.042",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (читательский билет). Show your ___ at the desk.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
