@@ -25,3 +25,5 @@ Draft.25: delayed grammar written pairs now cover A0–C1, with no change to sev
 Draft.26: TextDiagnostic is the combined written grammar/lexis catalogue. A single ExposureStore for it enforces one active diagnostic across both domains. Lexical delayed checks sample thematic outcomes and cannot automatically promote individual senses or substitute for listening. The two audio-based lexical outcomes remain blocked for this runtime.
 
 Draft.27: shared text diagnostics cover grammar, lexis, reading and writing. Reading/writing require a fresh stimulus and separate rubric. Textual evidence is not evidence of oral or acoustic competence. Same seven-day draft policy, no automatic promotion.
+
+Draft.28: all outcomes now have an initial and a delayed draft context. RemainingDiagnostic is a read-only catalogue; it does not authorize presentation or credit. The exact initial modality and requirements are retained. The 7-day text ledger is not yet a unified multimodal runtime. Oral/acoustic evidence must come from real recordings and reviewed audio, not transcripts; no stage is promoted solely by structural coverage.

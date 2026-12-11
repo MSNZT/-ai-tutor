@@ -65,6 +65,15 @@ def recording_queue(root=ROOT):
                 t = tasks[key["task_id"]]
                 jobs.append({"clip_id":t["clip_id"],"level":entry["level"],"task_id":t["id"],
                              "segments":key["segments"],"source_kind":"checkpoint","required_review_checks":sorted(REVIEW_CHECKS)})
+    entry=manifest["remaining_delayed"]
+    public=json.loads(read(root,entry["path"]).read_bytes())
+    private=json.loads(read(root,entry["scoring_path"]).read_bytes())
+    tasks={t["id"]:t for t in public["tasks"]}
+    for key in private["keys"]:
+        if key["segments"]:
+            t=tasks[key["task_id"]]
+            jobs.append({"clip_id":t["clip_id"],"level":t["outcome_id"].split(".")[1].upper(),"task_id":t["id"],
+                         "segments":key["segments"],"source_kind":"delayed","required_review_checks":sorted(REVIEW_CHECKS)})
     if len({j["clip_id"] for j in jobs}) != len(jobs):
         raise ValueError("Duplicate recording job")
     for j in jobs:

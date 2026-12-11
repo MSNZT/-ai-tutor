@@ -1,0 +1,2178 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "tasks": [
+    {
+      "id": "delayed.en.a0.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши услышанное имя латинскими буквами.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши три числа цифрами в порядке звучания.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Определи функцию реплики: приветствие или прощание?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "По-русски напиши, какую информацию спрашивают.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.listening.02.o03.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a0.listening.02.o03",
+      "modality": "hear_action",
+      "stimulus": "",
+      "prompt": "Выбери действие: A — открыть книгу; B — закрыть книгу; C — поднять ручку.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "action_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.listening.02.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.01.o01",
+      "modality": "say",
+      "stimulus": "Ты впервые пришёл на встречу клуба.",
+      "prompt": "Устно поздоровайся и назови вымышленное имя.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.01.o02",
+      "modality": "hear_say",
+      "stimulus": "",
+      "prompt": "Ответь устно на услышанный вопрос о себе.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.delayed.en.a0.speaking.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.speaking.01.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.01.o03",
+      "modality": "dialogue",
+      "stimulus": "Ты знакомишься с соседом.",
+      "prompt": "Ответь на его вопрос и задай вопрос о нём.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Сотрудник говорит номер комнаты, но ты его не расслышал.",
+      "prompt": "Попроси повторить сказанное.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Тебе сказали незнакомое слово при регистрации.",
+      "prompt": "Сообщи о непонимании и попроси объяснить.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.speaking.02.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a0.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Ты встретил нового одноклассника.",
+      "prompt": "Поддержи три коротких обмена и попрощайся.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.01.o01",
+      "modality": "say",
+      "stimulus": "Mia",
+      "prompt": "Произнеси имя по буквам, используя английские названия букв.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Выбери услышанное: A — ship; B — sheep.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.phonology.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Выбери по порядку: thin/then; west/vest; sit/seat.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.phonology.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a0.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.02.o02",
+      "modality": "say",
+      "stimulus": "thin — then; west — vest; sit — seat",
+      "prompt": "Произнеси пары слов.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.phonology.03.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.03.o01",
+      "modality": "say",
+      "stimulus": "hotel; teacher",
+      "prompt": "Произнеси два слова с естественным ударением.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.phonology.03.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a0.phonology.03.o02",
+      "modality": "say",
+      "stimulus": "Hi, Emma! Come in, please.",
+      "prompt": "Произнеси обращение и приглашение с понятным членением.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "Утром ты встречаешь преподавателя, вечером — близкого друга.",
+      "prompt": "Напиши два приветствия и укажи адресата.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a0.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "В библиотеке хочешь одолжить ручку.",
+      "prompt": "Напиши короткую вежливую просьбу.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a0.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Ты записываешь имя и страну нового ученика.",
+      "prompt": "Уточни данные и подтверди их.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a0.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "First name: Noah. Country: Australia. City: Perth.",
+      "prompt": "Передай три сведения другому человеку по-английски.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a0.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a0.integration.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Ты пришёл на первое занятие языка.",
+      "prompt": "Познакомься, ответь на вопрос, задай встречный вопрос и закончи обмен.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a0.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a0.integration.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Заполни поля: first name, country, age.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a0.integration.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши дату, время и стоимость.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Когда начинается и заканчивается занятие? В какой день его нет?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Что посетитель заказал? Что заменили и на что?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови место встречи и время.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.listening.02.o03.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a1.listening.02.o03",
+      "modality": "hear_say",
+      "stimulus": "",
+      "prompt": "Устно ответь на вопрос своими словами.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.delayed.en.a1.listening.02.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.01.o01",
+      "modality": "say",
+      "stimulus": "Расскажи о вымышленном или реальном обычном дне.",
+      "prompt": "Говори 30–45 секунд: семья, утро, вечер.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.01.o02",
+      "modality": "say",
+      "stimulus": "Выбираешь занятие на выходных.",
+      "prompt": "Назови два предпочтения и объясни одно из них.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.speaking.01.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.01.o03",
+      "modality": "dialogue",
+      "stimulus": "Хочешь записаться в кружок рисования.",
+      "prompt": "Узнай день, время и цену, подтверди информацию.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Ты в кафе. Хочешь суп и чай.",
+      "prompt": "Сделай заказ, уточни цену, выбери замену.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Нужно доехать до Brighton.",
+      "prompt": "Купи билет туда и обратно, спроси платформу и направление.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.speaking.02.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a1.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Ты хочешь встретиться с другом в субботу утром.",
+      "prompt": "Предложи место и время, согласуй альтернативу.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.01.o01",
+      "modality": "say",
+      "stimulus": "My sister works in a small hotel.",
+      "prompt": "Произнеси фразу, выделяя смысловые слова.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.01.o02",
+      "modality": "hear_say_write",
+      "stimulus": "",
+      "prompt": "Запиши полные формы сокращений; устно скажи, что сам не готов.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.phonology.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.phonology.01.o03.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.01.o03",
+      "modality": "say",
+      "stimulus": "books, bags, watches; washed, played, wanted",
+      "prompt": "Произнеси слова.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.02.o01",
+      "modality": "hear_say_write",
+      "stimulus": "",
+      "prompt": "Выбери услышанное: fill/feel; wine/vine. Затем устно произнеси обе пары.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.phonology.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a1.phonology.02.o02",
+      "modality": "hear_say_write",
+      "stimulus": "",
+      "prompt": "Укажи, какая версия вопрос, а какая утверждение. Затем произнеси We're late как вопрос и утверждение.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a1.phonology.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a1.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "Ты опоздал в кафе и хочешь стакан воды.",
+      "prompt": "Извинись, попроси воду, поблагодари.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a1.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Друг приглашает в парк в воскресенье; ты свободен только в понедельник.",
+      "prompt": "Вежливо откажись и предложи другое время.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a1.pragmatics.01.o03.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.01.o03",
+      "modality": "text",
+      "stimulus": "Сообщение: Let's meet near the station later.",
+      "prompt": "Уточни, у какого входа и в какое время.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a1.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "Class moved to Room 9 at 11:00. Bring your notebook.",
+      "prompt": "Сообщи другу, который пропустил занятие.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a1.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a1.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "Ты не успеваешь сдать домашнюю работу сегодня.",
+      "prompt": "Напиши короткое вежливое сообщение учителю с просьбой сдать завтра.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a1.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a1.integration.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Купи подарок на день рождения: бюджет 12 евро, нужен синий блокнот или другой подходящий предмет.",
+      "prompt": "Спроси варианты и цену, выбери товар и подтверди покупку.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a1.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a1.integration.01.o02",
+      "modality": "text",
+      "stimulus": "Can you meet at 4 or 6 on Friday? Please bring the English book. — Mia",
+      "prompt": "Ответь, выбрав 6 часов и подтвердив, что принесёшь книгу.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a2.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Кто звонит, что изменилось и что надо сделать?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Что просит клиент, какой вариант ему предложили и что согласовали?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови место, время и два предмета, которые нужно взять.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.a2.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Что обязательно сделать перед выходом и что делать затем?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Ты записываешься на экскурсию по городу.",
+      "prompt": "Узнай дату, стоимость, место и что взять; подтверди.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.01.o02",
+      "modality": "say",
+      "stimulus": "Расскажи о недавних выходных и следующих выходных.",
+      "prompt": "Говори 45–75 секунд: два прошлых события и два плана.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Заказанный стул пришёл без винтов.",
+      "prompt": "Объясни проблему и договорись о решении.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Вы с другом хотите посетить музей, но у вас разные расписания.",
+      "prompt": "Предложи маршрут и время, согласуй компромисс.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.speaking.02.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.a2.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "В магазине не знаешь слово для предмета, который открывает бутылку.",
+      "prompt": "Объясни назначение, попроси уточнить нужную вещь.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Запиши фразу и назови служебные слова, которые звучали слабо.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.phonology.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "She wanted to visit the shops, but the buses stopped early.",
+      "prompt": "Произнеси фразу.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай реплику в полной нейтральной форме.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.phonology.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.a2.phonology.02.o02",
+      "modality": "say",
+      "stimulus": "After the meeting, we can pick up the tickets and go straight to the station.",
+      "prompt": "Произнеси фразу с естественными смысловыми группами.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "You must show ID. You don't have to print the ticket. You shouldn't arrive late. Could you close the door?",
+      "prompt": "Назови четыре функции по-русски.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a2.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Попроси друга одолжить зарядку, а сотрудника отеля — предоставить дополнительное полотенце.",
+      "prompt": "Напиши две просьбы, учитывая адресата.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a2.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "Scan the QR code, choose a locker, put your bag inside and keep the code until you return.",
+      "prompt": "Объясни инструкцию другу своими словами по-английски.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a2.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.a2.pragmatics.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Другу нужно добраться до аэропорта, но ты не знаешь его время и бюджет.",
+      "prompt": "Уточни данные, предложи вариант и проверь согласие.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.a2.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a2.integration.01.o01",
+      "modality": "hear_say",
+      "stimulus": "",
+      "prompt": "Устно перескажи детали и задай вопрос о получении.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.delayed.en.a2.integration.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.a2.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.a2.integration.01.o02",
+      "modality": "text",
+      "stimulus": "Returns are accepted within 14 days with proof of purchase. Exchanges for faulty goods are available at the service desk. You bought a faulty kettle 8 days ago and have the receipt.",
+      "prompt": "Напиши короткий запрос, решающий проблему по правилам.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.a2.lexis.03.o03.v1",
+      "revision": 1,
+      "domain": "lexis",
+      "outcome_id": "en.a2.lexis.03.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Перепиши две реплики в нейтральной полной форме.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.a2.lexis.03.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какую проблему описывает человек, что он изменил и какой результат заметил?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови три изменения и срок подтверждения.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Восстанови последовательность четырёх событий.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b1.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Определи позицию, причину и предложенную альтернативу.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Обсуждаете, стоит ли открыть книжный клуб в рабочем пространстве.",
+      "prompt": "Поддержи 4–5 ходов, задай вопрос и ответь на возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Поезд отменили, а тебе нужно приехать до 15:00.",
+      "prompt": "Узнай альтернативы, объясни приоритет, выбери вариант.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.02.o01",
+      "modality": "say",
+      "stimulus": "Расскажи о случае, когда изменил планы из-за неожиданности.",
+      "prompt": "Говори 1–2 минуты: фон, событие, решение, результат.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b1.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Предложи план для небольшого учебного клуба.",
+      "prompt": "Обоснуй двумя причинами и ответь на возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "В каждой реплике укажи, что исправляют: место или день.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.phonology.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "Although the train was late, we arrived before the presentation and had time to prepare.",
+      "prompt": "Произнеси, выделяя смысловые группы.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.phonology.01.o03.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.01.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какая версия выражает удивление, а какая нейтрально уточняет факт?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.phonology.01.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.02.o01",
+      "modality": "say",
+      "stimulus": "Почему ты решил бы отказаться от одной привычки?",
+      "prompt": "Ответь без подготовки 45–60 секунд.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b1.phonology.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Ты объясняешь, где оставил документы.",
+      "prompt": "Если собеседник не понял, уточни и перефразируй.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.01.o01",
+      "modality": "dialogue",
+      "stimulus": "В обсуждении бюджета собеседник перебивает тебя.",
+      "prompt": "Вежливо попроси закончить мысль, затем передай слово.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.01.o02",
+      "modality": "text",
+      "stimulus": "Коллега хочет отменить все очные встречи, ты считаешь часть встреч полезными.",
+      "prompt": "Возрази вежливо, приведи причину и компромисс.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b1.pragmatics.01.o03.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.01.o03",
+      "modality": "dialogue",
+      "stimulus": "Друг сказал, что записался на новый курс, но не уточнил детали.",
+      "prompt": "Задай уточняющий вопрос и отреагируй на ответ.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "Workshop: moved to Tuesday 14:00; attendance optional; send questions by Monday; recording available afterwards.",
+      "prompt": "Передай информацию отсутствующему коллеге своими словами.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b1.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b1.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "The manager says the new schedule is better. Staff recorded 12 fewer missed appointments. No satisfaction survey was conducted.",
+      "prompt": "Передай данные нейтрально, отделив мнение от наблюдений.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b1.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.b1.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "Original plan: Friday 11:00, Room 2, bring notebook; registration closes Thursday.",
+      "prompt": "Прочитай исходный план и прослушай изменение. Напиши актуальный план.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.integration.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b1.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.b1.integration.01.o02",
+      "modality": "dialogue_write",
+      "stimulus": "Клуб может арендовать тихую комнату на 12 человек или бесплатный шумный зал на 25. Обсуди выбор.",
+      "prompt": "Затем напиши итог 60–90 слов с причиной и условием.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b1.lexis.03.o02.v1",
+      "revision": 1,
+      "domain": "lexis",
+      "outcome_id": "en.b1.lexis.03.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай реплику в полной нейтральной форме.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b1.lexis.03.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сопоставь три позиции и условие компромисса.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови три этапа аргумента и главный вывод.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.listening.01.o03.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.01.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Определи позицию, признанную уступку и основания.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.listening.01.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай содержание двух сообщений, включая сроки и условия. Отметь различия речи только если слышны.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.b2.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови результат, ограничение и следующую проверку.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Обсудите, нужно ли организациям запрещать личные телефоны во время встреч.",
+      "prompt": "Развей аргументы, реагируй на возражения, уточняй позицию.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Предлагаешь гибкий график обучения.",
+      "prompt": "Развей аргумент, приведи пример и ответь на возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Организуешь семинар на 24 человека, бюджет 300 евро.",
+      "prompt": "Выясни условия, согласуй вариант.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Объясни новичку, почему резервная копия отличается от синхронизации.",
+      "prompt": "Приведи простой пример, проверь понимание, ответь на вопрос.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.speaking.02.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.b2.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Команда выбирает между быстрым выпуском и дополнительным тестированием.",
+      "prompt": "Выясни интересы и согласуй компромисс.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Где контраст относится к человеку, а где ко времени?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.phonology.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.01.o02",
+      "modality": "say",
+      "stimulus": "We need a faster process, not a less accurate one.",
+      "prompt": "Произнеси, выделив смысловой контраст.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.02.o01",
+      "modality": "say",
+      "stimulus": "Как сократить время ожидания в общественных службах, не ухудшая доступность?",
+      "prompt": "Ответь спонтанно за 60–90 секунд.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.b2.phonology.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай оба условия, отметь различия только если они слышны.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.phonology.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "Нужны исправленные данные до среды. Адресаты: коллега в чате и внешний подрядчик.",
+      "prompt": "Напиши две версии просьбы и объясни тон.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b2.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Две стороны спорят о переносе срока: одна хочет качества, другая — выпуска вовремя.",
+      "prompt": "Уточни приоритеты, суммируй и передай слово.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.b2.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.02.o01",
+      "modality": "text",
+      "stimulus": "A: 32 of 40 customers completed the form. B: interviews with 8 users mentioned confusion. C: no old-form comparison.",
+      "prompt": "Составь нейтральное резюме для менеджера.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b2.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.b2.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "Support wants more time for training. Operations fears reduced staffing during peak hours.",
+      "prompt": "Переформулируй интересы и предложи следующий шаг.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.b2.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.b2.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "Survey: 78% of 100 current users prefer the new booking page. No completion data.",
+      "prompt": "Сопоставь письменные данные и услышанный источник. Предложи следующее измерение.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.b2.integration.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.b2.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.b2.integration.01.o02",
+      "modality": "dialogue_write",
+      "stimulus": "Обсуди внедрение автоматического расписания: экономия времени против риска исключить людей без доступа к приложению.",
+      "prompt": "После обсуждения напиши 160–210 слов с контраргументом.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review",
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.listening.01.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.01.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Сформулируй тезис, структуру аргумента, два ограничения и вывод.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.listening.01.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.01.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай тезис доклада и два уточнения из вопросов аудитории.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.01.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.listening.01.o03.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.01.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Синтезируй позиции, возможное условие согласия и открытый вопрос.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.01.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.listening.02.o01.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Объясни вероятное отношение говорящего и признаки; отдели интерпретацию от факта.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.listening.02.o02.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.02.o02",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какую косвенную просьбу можно вывести из первой реплики? Как меняется регистр во второй части?",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.02.o02.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.listening.02.o03.v1",
+      "revision": 1,
+      "domain": "listening",
+      "outcome_id": "en.c1.listening.02.o03",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Назови неявную связь и предел вывода.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.listening.02.o03.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.speaking.01.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.01.o01",
+      "modality": "dialogue",
+      "stimulus": "Обсуди, должны ли государственные службы сохранять нецифровые каналы, даже если большинство пользователей предпочитает онлайн.",
+      "prompt": "Развей аргумент, уточни понятия и ответь на неожиданное возражение.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.speaking.01.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Ты объясняешь, почему удобство интерфейса не равнозначно эффективности.",
+      "prompt": "Уточни термин, переформулируй и вернись к аргументу.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.speaking.02.o01.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.02.o01",
+      "modality": "say",
+      "stimulus": "Pilot: 50 applications, 38 completed without help, 12 needed assistance; no comparison group; no time data.",
+      "prompt": "Представь руководству 2–3 минуты: наблюдения, ограничения, рекомендации.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.speaking.02.o02.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.02.o02",
+      "modality": "dialogue",
+      "stimulus": "Оцени предложение заменить очные консультации чат-ботом. Известно лишь, что пилот сократил число звонков.",
+      "prompt": "Представь осторожный вывод и ответь на два неожиданных вопроса.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.speaking.02.o03.v1",
+      "revision": 1,
+      "domain": "speaking",
+      "outcome_id": "en.c1.speaking.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Ты модерируешь спор о сокращении времени проверок.",
+      "prompt": "Выясни позиции, суммируй согласие и открытые вопросы.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.phonology.01.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.01.o01",
+      "modality": "say",
+      "stimulus": "We should review the proposal again.",
+      "prompt": "Произнеси два варианта с контрастным выделением review и again; объясни разницу устно.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.phonology.01.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Коллега утверждает, что ускорение обязательно означает улучшение качества.",
+      "prompt": "Ответь с уступкой, сохрани возражение и резюмируй различие.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.phonology.02.o01.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.02.o01",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Передай смысл двух реплик и ограничения. Отметь варианты произношения только если слышны.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.phonology.02.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.phonology.02.o02.v1",
+      "revision": 1,
+      "domain": "phonology",
+      "outcome_id": "en.c1.phonology.02.o02",
+      "modality": "say",
+      "stimulus": "Как организация может улучшать качество принятия решений, не создавая лишней бюрократии?",
+      "prompt": "Ответь без подготовки за 90–120 секунд.",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.01.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.01.o01",
+      "modality": "text",
+      "stimulus": "After the third missed deadline, a colleague writes: Well, at least we're consistent.",
+      "prompt": "Объясни вероятный подтекст и дай конструктивный ответ.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.01.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Руководитель говорит, что высокий процент завершения курса доказывает обучение.",
+      "prompt": "Дипломатично оспорь вывод и предложи проверку.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.01.o03.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.01.o03",
+      "modality": "text",
+      "stimulus": "Ты не можешь участвовать в назначенном обсуждении из-за другой встречи. Свободен после 16:00. Адресаты: близкий коллега и международный партнёр.",
+      "prompt": "Напиши две версии, объясни тон и не прибегай к культурным стереотипам.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.02.o01.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.02.o01",
+      "modality": "dialogue",
+      "stimulus": "Отдел A требует срочного запуска; отдел B требует повторной проверки из-за возможного риска.",
+      "prompt": "Уточни интересы, предложи условное соглашение и проверь согласие.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.02.o02.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.02.o02",
+      "modality": "text",
+      "stimulus": "A: trial reduced recorded errors in supervised tasks. B: staff interviews raise concerns about unusual cases. C: no long-term monitoring.",
+      "prompt": "Синтезируй для руководства 90–130 слов.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    },
+    {
+      "id": "delayed.en.c1.pragmatics.02.o03.v1",
+      "revision": 1,
+      "domain": "pragmatics",
+      "outcome_id": "en.c1.pragmatics.02.o03",
+      "modality": "dialogue",
+      "stimulus": "Группа обсуждает перевод учебного курса в гибридный формат.",
+      "prompt": "Задай рамку, вовлеки стороны и суммируй согласие/разногласия.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.integration.01.o01.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.c1.integration.01.o01",
+      "modality": "hear",
+      "stimulus": "A: A controlled trial found higher short-term completion after weekly reminders. B: Interviews with former learners suggest frequent reminders can feel intrusive. Neither source measured long-term retention.",
+      "prompt": "Сопоставь письменные A/B и услышанный C. Напиши синтез 120–160 слов с ограничениями.",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.delayed.en.c1.integration.01.o01.v1",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio"
+    },
+    {
+      "id": "delayed.en.c1.integration.01.o02.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.c1.integration.01.o02",
+      "modality": "dialogue",
+      "stimulus": "Предложение: вводить обязательную автоматическую проверку всех заявок. Пилот показал меньше ошибок на стандартных случаях; нестандартные случаи не изучались.",
+      "prompt": "Устно защити рекомендацию и ответь на два неожиданных вопроса.",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "delayed.en.c1.integration.01.o03.v1",
+      "revision": 1,
+      "domain": "integration",
+      "outcome_id": "en.c1.integration.01.o03",
+      "modality": "text",
+      "stimulus": "A: 68 of 80 trainees completed a workshop. B: Interviews with 12 volunteers reported useful examples, but some found the pace difficult. C: Managers observed fewer routine questions, without baseline counts. No delayed learning assessment.",
+      "prompt": "Напиши для HR 230–300 слов: синтез, ограничения, рекомендация, критерии следующей оценки.",
+      "requirements": [
+        "written_response"
+      ],
+      "clip_id": null,
+      "assistance": "none",
+      "availability": "draft_text"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ if __package__:
     from .assessment_schema import check_assessments
     from .checkpoint_schema import check_checkpoints
     from .grammar_diagnostic_schema import load_delayed
+    from .remaining_diagnostic_schema import load_remaining
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -25,6 +26,7 @@ else:
     from assessment_schema import check_assessments
     from checkpoint_schema import check_checkpoints
     from grammar_diagnostic_schema import load_delayed
+    from remaining_diagnostic_schema import load_remaining
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -263,6 +265,7 @@ def validate(root, release=False):
         load_delayed(root,m,objectives,read,LEVELS)
         for domain in ("lexis","reading","writing"):
             load_delayed(root,m,objectives,read,LEVELS,domain=domain)
+        load_remaining(root,m,objectives,read)
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
         errors.append(f"invalid grammar delayed bank: {e}")
     for oid, o in objectives.items():

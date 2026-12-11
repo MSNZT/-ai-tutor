@@ -128,12 +128,15 @@ class CoursePackage:
         checkpoints = {t["outcome_id"] for e in self._manifest["checkpoint_banks"] for t in read_checked(self.root, e, read)["tasks"]}
         import hashlib
         delayed = set()
-        for name in ("grammar_delayed","lexis_delayed","reading_delayed","writing_delayed"):
+        delayed_all = set()
+        for name in ("grammar_delayed","lexis_delayed","reading_delayed","writing_delayed","remaining_delayed"):
             entry=self._manifest[name]
             raw=read(self.root,entry["path"]).read_bytes()
             if hashlib.sha256(raw).hexdigest()!=entry["sha256"]:
                 raise ValueError("Delayed bank changed since validation")
-            delayed.update(t["outcome_id"] for t in json.loads(raw)["tasks"])
+            tasks=json.loads(raw)["tasks"]
+            delayed_all.update(t["outcome_id"] for t in tasks)
+            delayed.update(t["outcome_id"] for t in tasks if t["modality"]=="text")
         result = {}
         for level in LEVELS:
             domains = {}
@@ -149,6 +152,7 @@ class CoursePackage:
                     "outcomes_with_checkpoint": sum(o["id"] in checkpoints for o in outcomes),
                     "outcomes_with_any_draft_independent_item": sum(bool(o["assessments"]) or o["id"] in checkpoints for o in outcomes),
                     "outcomes_with_draft_delayed_text_item": sum(o["id"] in delayed for o in outcomes),
+                    "outcomes_with_any_draft_delayed_item": sum(o["id"] in delayed_all for o in outcomes),
                     "validated_outcomes": sum(o["status"] == "validated" for o in outcomes),
                 }
             gates = self._manifest["release_gates"][level]
