@@ -18,9 +18,18 @@
       "text": "Question tag обычно повторяет вспомогательный и меняет полярность: positive + negative, negative + positive. Интонация различает проверку и ожидание согласия."
     },
     {
+      "type": "form",
+      "text": "Tag повторяет вспомогательный глагол и использует подходящее местоимение; если в утверждении нет вспомогательного, добавляется do/does/did."
+    },
+    {
+      "type": "contrast",
+      "text": "You're coming, aren't you? — проверка. You're not coming, are you? — подтверждение отрицания. I am → aren't I? В речи также есть неизменяемые right? и yeah?"
+    },
+    {
       "type": "example",
       "examples": [
-        "You're ready, aren't you? She doesn't drive, does she?"
+        "You're ready, aren't you? She doesn't drive, does she?",
+        "He called yesterday, didn't he? They haven't paid, have they?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.03.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь обычные tags: She's finished, isn't she? You don't mind, don't you? Первая фраза означает she has finished.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.03.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Уточни у коллеги два предположения о встрече с tags.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Проверь с коллегой, что встреча начинается в десять и он ещё не отправил документы.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

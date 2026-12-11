@@ -18,9 +18,18 @@
       "text": "Выбор времени определяется точкой отсчёта, завершённостью, длительностью и связью с настоящим. Сначала установи смысл, затем форму."
     },
     {
+      "type": "form",
+      "text": "Выбери сначала временную рамку: законченная прошлая, текущая, будущая. Затем реши, важны ли процесс, результат, привычка или предшествование."
+    },
+    {
+      "type": "contrast",
+      "text": "Сравни I lived there for two years (период закончился) и I've lived there for two years (обычно продолжается). Контекст, а не только for, определяет форму."
+    },
+    {
       "type": "example",
       "examples": [
-        "I worked there in 2020. I've worked here since 2021."
+        "I worked there in 2020. I've worked here since 2021.",
+        "I usually work remotely, but this week I'm staying near the office."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.01.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь противоречие: I live here since 2020, but last year I've worked abroad for two months.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.01.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи: переехал в 2020, живёшь там до сих пор, сейчас ищешь работу.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи новому коллеге: раньше ты работал в кафе, сейчас работаешь в офисе, последние две недели проходишь обучение и завтра встречаешься с руководителем.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

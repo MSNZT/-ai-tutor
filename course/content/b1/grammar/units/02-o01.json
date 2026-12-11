@@ -18,9 +18,18 @@
       "text": "If + past, would + base описывает гипотезу сейчас/в будущем; were часто употребляется с I/he/she в формальном или устойчивом выражении."
     },
     {
+      "type": "form",
+      "text": "If + past simple, would/could/might + base описывает гипотетическую ситуацию. В if-части past здесь не обязательно относится к прошлому."
+    },
+    {
+      "type": "contrast",
+      "text": "If I have time, I'll help — реальная возможность. If I had more time, I'd help — воображаемая ситуация. If I were you — устойчивый совет."
+    },
+    {
       "type": "example",
       "examples": [
-        "If I were you, I'd ask."
+        "If I were you, I'd ask.",
+        "If we lived closer, we could meet more often."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.02.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: If I would have more money, I will buy a bigger flat. Подразумевается нереальная сейчас ситуация.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.02.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Предложи решение воображаемой проблемы: если бы был руководителем, что изменил бы?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.02.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Представь, что можешь работать из любой страны: объясни, где бы жил и как изменился бы твой день.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

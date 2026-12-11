@@ -18,9 +18,18 @@
       "text": "Both — оба, either — любой из двух, neither — ни один. Both + plural; either/neither + singular noun; of + plural group. Согласование может варьироваться в речи."
     },
     {
+      "type": "form",
+      "text": "Both + plural, both of + definite group; either/neither + singular, either/neither of + plural group. Neither обычно отрицателен без дополнительного not."
+    },
+    {
+      "type": "contrast",
+      "text": "Both restaurants are open — два открыты. Either restaurant is fine — любой из двух подходит. Neither restaurant is cheap — ни один не дешёвый."
+    },
+    {
       "type": "example",
       "examples": [
-        "Both options work. Either option is fine. Neither option is free."
+        "Both options work. Either option is fine. Neither option is free.",
+        "Both of us can come. Neither of the tickets includes a meal."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Both option is available. Neither of them aren't free. Используй стандартную нейтральную форму.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что оба рейса удобны, любой подойдёт, но ни один не дешёвый.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "У тебя два предложения работы: оба интересные, ни одно не включает жильё, любое подойдёт по графику.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -9,3 +9,5 @@ Actual local response text is required for graded observations; store hash, opti
 Draft.16: A0 and A1 expanded grammar uses recognition → controlled → contrast → transfer → application → retention. The 24-hour minimum is measured from the preceding successful application, not from first introduction. Existing A2–C1 grammar retains recognition → controlled → transfer → retention until expanded. Added contrast and application are practice, not independent evidence. No extra automatic model calls beyond grading each presented response.
 
 Draft.17 extends the six-stage grammar practice sequence to A2. B1–C1 retain four stages. No change to scheduling rules.
+
+Draft.18 extends six-stage grammar practice to B1. B2–C1 retain four stages. Contrast prompts may request a semantic explanation in Russian; such answers are evidence of understanding, not spoken production.

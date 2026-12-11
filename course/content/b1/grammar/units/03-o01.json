@@ -18,9 +18,18 @@
       "text": "Passive = be в нужном времени + participle. Фокус на действии/объекте, агент с by при необходимости. Present is/are, past was/were."
     },
     {
+      "type": "form",
+      "text": "Present passive: am/is/are + participle; past passive: was/were + participle. Вопрос и отрицание меняют вспомогательное be."
+    },
+    {
+      "type": "contrast",
+      "text": "Active: Someone stole my bike. Passive: My bike was stolen. Агент неизвестен, поэтому by someone обычно не нужен. Если агент важен, назови его."
+    },
+    {
       "type": "example",
       "examples": [
-        "The letters are sent daily. The bridge was built in 1990."
+        "The letters are sent daily. The bridge was built in 1990.",
+        "The rooms are cleaned every day. The windows were replaced last month."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: The parcels delivered every morning. This building was build in 1980.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что заказ отправляют каждый день, а твой отправили вчера.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши работу гостиницы: полотенца меняют ежедневно, входную дверь заменили вчера.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

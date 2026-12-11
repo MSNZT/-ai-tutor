@@ -18,9 +18,18 @@
       "text": "Past Simple ведёт события, Past Continuous задаёт фон, Past Perfect объясняет предысторию. Не ставь каждое событие в Past Perfect."
     },
     {
+      "type": "form",
+      "text": "Past Simple — основная линия событий; Past Continuous — фон в момент события; Past Perfect — то, что произошло раньше выбранной прошлой точки."
+    },
+    {
+      "type": "contrast",
+      "text": "Не нужно постоянно повторять had после того, как предыстория уже установлена. Возврат к основной линии через then или when помогает слушателю."
+    },
+    {
       "type": "example",
       "examples": [
-        "I was walking home when I realised I'd lost my keys."
+        "I was walking home when I realised I'd lost my keys.",
+        "I was waiting outside when I noticed that someone had taken my bag."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.01.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь хронологию: I had walked to the office when my phone had rung. I realised I left the keys at home. Звонок прервал путь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.01.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи короткую историю: ждал автобус, увидел друга, забыл телефон дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи короткую историю: ты ехал на велосипеде, заметил закрытую дорогу и понял, что не проверил маршрут перед выездом.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

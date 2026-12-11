@@ -18,9 +18,18 @@
       "text": "Have/has been + -ing выделяет процесс, длительность или недавнюю активность с видимым эффектом. Simple perfect выделяет результат/количество; stative know обычно simple."
     },
     {
+      "type": "form",
+      "text": "Have/has been + -ing связывает процесс с настоящим; действие могло только что прекратиться или продолжаться. Have/has + participle часто подчёркивает завершённый результат."
+    },
+    {
+      "type": "contrast",
+      "text": "I've written five emails — измеримый результат; I've been writing emails all morning — процесс. I've known her for years — состояние, обычно не continuous."
+    },
+    {
       "type": "example",
       "examples": [
-        "I've been reading for an hour. I've read three chapters."
+        "I've been reading for an hour. I've read three chapters.",
+        "Your eyes are red. Have you been crying?"
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I've been knowing him for six years. I've been written three pages.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что два часа чинишь велосипед, но пока починил только колесо.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Ты объясняешь руководителю, что два часа анализируешь заявки и уже обработал десять.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

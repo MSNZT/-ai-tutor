@@ -18,9 +18,18 @@
       "text": "Reported statements меняют лицо и иногда время; questions имеют порядок утверждения, yes/no с if/whether; requests ask + object + to. Backshift не обязателен для всё ещё верного факта."
     },
     {
+      "type": "form",
+      "text": "При пересказе меняются местоимения и, если нужно, временные и пространственные указатели. Вопросы: ask + if/whether или WH + порядок утверждения. Просьба: ask + person + to."
+    },
+    {
+      "type": "contrast",
+      "text": "She said she was ill — обычный backshift. She says she's ill — сообщение сейчас. Если факт всё ещё актуален, после said настоящее иногда сохраняют."
+    },
+    {
       "type": "example",
       "examples": [
-        "She said she was tired. He asked where I lived. She asked me to wait."
+        "She said she was tired. He asked where I lived. She asked me to wait.",
+        "He asked whether I was free and told me to call later."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She asked me where was the station. She asked me wait here.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Передай три реплики: “I'm late”, “Where are you?”, “Please wait.”",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай три реплики руководителя, сказанные вчера: «Я занят», «Когда ты закончишь?», «Отправь мне файл, пожалуйста».",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

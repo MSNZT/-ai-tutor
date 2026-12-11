@@ -18,9 +18,18 @@
       "text": "Defining identifies; non-defining adds information with commas, no that and no omission of relative pronoun."
     },
     {
+      "type": "form",
+      "text": "Defining clause без запятых ограничивает референт. Non-defining с запятыми добавляет сведения о уже известном человеке/предмете; who/which/whose, но не that."
+    },
+    {
+      "type": "contrast",
+      "text": "My brothers who live abroad... — те братья, которые живут за рубежом. My brothers, who live abroad,... — все упомянутые братья живут за рубежом."
+    },
+    {
       "type": "example",
       "examples": [
-        "My sister, who lives in Leeds, is visiting."
+        "My sister, who lives in Leeds, is visiting.",
+        "The report, which arrived yesterday, is confidential."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: My only sister, that lives in York, is a nurse. The book, which I need for the exam, is the one on the left. Во второй фразе уточни, какая книга нужна, без добавочной информации.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши двух людей: одного идентифицируй, о другом добавь необязательную информацию.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши знакомого тебе инженера, добавив информацию о городе, и выдели из нескольких заявок те, которые поступили вчера.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

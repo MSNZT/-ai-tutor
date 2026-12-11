@@ -18,9 +18,18 @@
       "text": "Modal + have + participle выражает вывод/возможность о прошлом: might have missed, must have forgotten, can't have seen."
     },
     {
+      "type": "form",
+      "text": "Modal + have + past participle относится к прошлому. Might/may/could have — возможность; must have — сильный вывод; can't have — сильное отрицание."
+    },
+    {
+      "type": "contrast",
+      "text": "She must have left — вывод. She had to leave — обязанность в прошлом. Could have бывает также нереализованной возможностью; контекст различает."
+    },
+    {
       "type": "example",
       "examples": [
-        "She might have missed the bus."
+        "She might have missed the bus.",
+        "The floor is wet. It might have rained during the night."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: He must has forgotten. She might have went home.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Предположи две причины, почему друг не приехал.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На работе обнаружили пустой ящик: возможно, коллега перенёс бумаги; запись показывает, что другой коллега был в отпуске, поэтому он не мог их забрать вчера.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -138,3 +138,6 @@ Draft.15 final CI 48676745968 passed; real Gemma benchmark rerun underway on lea
 
 ## Draft.17 A2 grammar expansion
 Draft.16 CI 48677311409 passed. Expanded all 26 A2 grammar outcomes, 52 new practice tasks and 52 teaching steps, 26 examples, private scoring criteria; original prompts/IDs unchanged. A0–A2 now 68/134 expanded outcomes; 672 grammar and 2,824 total practice prompts. No new release gate passed, no real model inference; benchmark unchanged. Version pinned, no automatic migration. Next B1–C1 expansion. CI pending.
+
+## Draft.18 B1 grammar expansion
+Expanded all 23 B1 grammar outcomes: 46 teaching steps, 23 examples, 46 new practice tasks with separate keys; preserves original prompt IDs and draft.15 task criteria. 91/134 expanded outcomes; 718 grammar and 2,870 total prompts. Draft.17 CI not yet checked at authoring time; draft.18 CI pending. No new release gate passed, no model changes. Continue B2–C1 and independent evidence. Existing draft stores pinned.

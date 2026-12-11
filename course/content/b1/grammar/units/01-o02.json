@@ -18,9 +18,18 @@
       "text": "Had + past participle обозначает действие до другой точки в прошлом. Когда порядок ясен, Past Simple тоже возможен."
     },
     {
+      "type": "form",
+      "text": "Had + participle устанавливает более раннее событие относительно прошлого. Отрицание hadn't + participle, вопрос Had ... + participle?"
+    },
+    {
+      "type": "contrast",
+      "text": "When I arrived, he left — сначала я пришёл, затем он ушёл. When I arrived, he had left — он уже ушёл. С before/after порядок может быть ясен без perfect."
+    },
+    {
       "type": "example",
       "examples": [
-        "When I arrived, the train had left."
+        "When I arrived, the train had left.",
+        "I couldn't pay because I'd left my wallet at home."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни порядок событий: The meeting ended before we arrived. Перепиши с when, сохрани хронологию.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что пропустил встречу, потому что записал неправильное время.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о несостоявшемся заселении: когда ты приехал, гостиница уже отдала номер другому гостю, поскольку не получила подтверждение.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

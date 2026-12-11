@@ -17,15 +17,40 @@
           "reference": "has been running"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I've been knowing him for six years. I've been written three pages.",
+          "reference": "I've known him for six years. I've written three pages.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Скажи, что два часа чинишь велосипед, но пока починил только колесо.",
           "reference": "I've been fixing the bike for two hours, but I've only fixed the wheel."
+        },
+        {
+          "phase": "application",
+          "prompt": "Ты объясняешь руководителю, что два часа анализируешь заявки и уже обработал десять.",
+          "reference": "I've been reviewing applications for two hours, and I've processed ten so far.",
+          "criterion": "Проверить длительность процесса и количественный результат."
         },
         {
           "phase": "retention",
           "prompt": "Объясни грязные руки недавней работой в саду.",
           "reference": "I've been gardening."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Have/has been + -ing связывает процесс с настоящим; действие могло только что прекратиться или продолжаться. Have/has + participle часто подчёркивает завершённый результат."
+        },
+        {
+          "type": "contrast",
+          "text": "I've written five emails — измеримый результат; I've been writing emails all morning — процесс. I've known her for years — состояние, обычно не continuous."
+        }
+      ],
+      "extra_examples": [
+        "Your eyes are red. Have you been crying?"
       ]
     },
     {
@@ -42,15 +67,40 @@
           "reference": "had closed"
         },
         {
+          "phase": "contrast",
+          "prompt": "Объясни порядок событий: The meeting ended before we arrived. Перепиши с when, сохрани хронологию.",
+          "reference": "When we arrived, the meeting had ended.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, что пропустил встречу, потому что записал неправильное время.",
           "reference": "I missed the meeting because I'd written down the wrong time."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи о несостоявшемся заселении: когда ты приехал, гостиница уже отдала номер другому гостю, поскольку не получила подтверждение.",
+          "reference": "When I arrived, the hotel had already given my room to another guest because it hadn't received my confirmation.",
+          "criterion": "Проверить два предшествующих события, связь с точкой прибытия; допускается ясное выражение порядка с другими временами, но не полный зачёт целевой формы."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что к моменту звонка он уже ушёл.",
           "reference": "By the time I called, he had already left."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Had + participle устанавливает более раннее событие относительно прошлого. Отрицание hadn't + participle, вопрос Had ... + participle?"
+        },
+        {
+          "type": "contrast",
+          "text": "When I arrived, he left — сначала я пришёл, затем он ушёл. When I arrived, he had left — он уже ушёл. С before/after порядок может быть ясен без perfect."
+        }
+      ],
+      "extra_examples": [
+        "I couldn't pay because I'd left my wallet at home."
       ]
     },
     {
@@ -67,15 +117,40 @@
           "reference": "was cooking; realised; had forgotten"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь хронологию: I had walked to the office when my phone had rung. I realised I left the keys at home. Звонок прервал путь.",
+          "reference": "I was walking to the office when my phone rang. I realised I'd left the keys at home.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи короткую историю: ждал автобус, увидел друга, забыл телефон дома.",
           "reference": "I was waiting for the bus when I saw a friend. I'd left my phone at home."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи короткую историю: ты ехал на велосипеде, заметил закрытую дорогу и понял, что не проверил маршрут перед выездом.",
+          "reference": "I was cycling when I noticed that the road was closed. I realised I hadn't checked my route before leaving.",
+          "criterion": "Проверить фон, основное событие и предысторию; не требовать past perfect там, где он не нужен."
         },
         {
           "phase": "retention",
           "prompt": "Расскажи, что шёл домой, когда заметил, что потерял кошелёк.",
           "reference": "I was walking home when I noticed I'd lost my wallet."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Past Simple — основная линия событий; Past Continuous — фон в момент события; Past Perfect — то, что произошло раньше выбранной прошлой точки."
+        },
+        {
+          "type": "contrast",
+          "text": "Не нужно постоянно повторять had после того, как предыстория уже установлена. Возврат к основной линии через then или when помогает слушателю."
+        }
+      ],
+      "extra_examples": [
+        "I was waiting outside when I noticed that someone had taken my bag."
       ]
     },
     {
@@ -92,15 +167,40 @@
           "reference": "will be flying"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: At nine tomorrow I will working. Will you be use the car?",
+          "reference": "At nine tomorrow I'll be working. Will you be using the car?",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, почему не сможешь ответить завтра в 9: будешь на встрече.",
           "reference": "I'll be attending a meeting at nine tomorrow."
+        },
+        {
+          "phase": "application",
+          "prompt": "Согласуй совместную работу: завтра в 11 ты будешь выступать на конференции; спроси, будет ли коллега в это время проверять почту.",
+          "reference": "At eleven tomorrow I'll be speaking at a conference. Will you be checking your email then?",
+          "criterion": "Проверить будущий процесс и нейтральный вопрос с will be -ing."
         },
         {
           "phase": "retention",
           "prompt": "Спроси, будет ли человек пользоваться машиной вечером.",
           "reference": "Will you be using the car this evening?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Will be + -ing описывает процесс в выбранный будущий момент. В вопросе: Will you be using...? — может нейтрально проверять ожидаемый план."
+        },
+        {
+          "type": "contrast",
+          "text": "I'll call you at nine — действие/обещание; I'll be working at nine — процесс. Will you be staying long? часто менее требовательно, чем Will you stay long?"
+        }
+      ],
+      "extra_examples": [
+        "This time tomorrow we'll be crossing the border."
       ]
     },
     {
@@ -117,15 +217,40 @@
           "reference": "I moved here in 2021."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь противоречие: I live here since 2020, but last year I've worked abroad for two months.",
+          "reference": "I've lived here since 2020, but last year I worked abroad for two months.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи: переехал в 2020, живёшь там до сих пор, сейчас ищешь работу.",
           "reference": "I moved here in 2020. I've lived here ever since. I'm looking for a job now."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи новому коллеге: раньше ты работал в кафе, сейчас работаешь в офисе, последние две недели проходишь обучение и завтра встречаешься с руководителем.",
+          "reference": "I used to work in a café. I work in an office now. I've been training for the last two weeks, and I'm meeting my manager tomorrow.",
+          "criterion": "Проверить логическую последовательность и аспект в четырёх временных рамках; не требовать единственного допустимого времени."
         },
         {
           "phase": "retention",
           "prompt": "Расскажи: вчера закончил отчёт; сегодня уже отправил его.",
           "reference": "I finished the report yesterday. I've already sent it today."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Выбери сначала временную рамку: законченная прошлая, текущая, будущая. Затем реши, важны ли процесс, результат, привычка или предшествование."
+        },
+        {
+          "type": "contrast",
+          "text": "Сравни I lived there for two years (период закончился) и I've lived there for two years (обычно продолжается). Контекст, а не только for, определяет форму."
+        }
+      ],
+      "extra_examples": [
+        "I usually work remotely, but this week I'm staying near the office."
       ]
     },
     {
@@ -142,15 +267,40 @@
           "reference": "had; would read"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: If I would have more money, I will buy a bigger flat. Подразумевается нереальная сейчас ситуация.",
+          "reference": "If I had more money, I'd buy a bigger flat.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Предложи решение воображаемой проблемы: если бы был руководителем, что изменил бы?",
           "reference": "If I were the manager, I'd change the schedule."
+        },
+        {
+          "phase": "application",
+          "prompt": "Представь, что можешь работать из любой страны: объясни, где бы жил и как изменился бы твой день.",
+          "reference": "If I could work from any country, I'd live near the sea. I'd go for a swim before work.",
+          "criterion": "Проверить гипотетическое настоящее/будущее и согласование условной конструкции."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что путешествовал бы, если бы имел больше денег.",
           "reference": "If I had more money, I'd travel."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "If + past simple, would/could/might + base описывает гипотетическую ситуацию. В if-части past здесь не обязательно относится к прошлому."
+        },
+        {
+          "type": "contrast",
+          "text": "If I have time, I'll help — реальная возможность. If I had more time, I'd help — воображаемая ситуация. If I were you — устойчивый совет."
+        }
+      ],
+      "extra_examples": [
+        "If we lived closer, we could meet more often."
       ]
     },
     {
@@ -167,15 +317,40 @@
           "reference": "had booked; would have saved"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: If we would have booked earlier, we had found cheaper tickets.",
+          "reference": "If we had booked earlier, we'd have found cheaper tickets.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, что не пропустил бы встречу, если бы проверил время.",
           "reference": "If I'd checked the time, I wouldn't have missed the meeting."
+        },
+        {
+          "phase": "application",
+          "prompt": "Вчера вы не проверили расписание, пропустили поезд и заплатили за такси. Объясни, чего можно было избежать.",
+          "reference": "If we had checked the timetable, we wouldn't have missed the train or had to pay for a taxi.",
+          "criterion": "Проверить нереализованное прошлое условие и альтернативное прошлое следствие."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что она пришла бы, если бы знала.",
           "reference": "She would have come if she'd known."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "If + had + participle, would/could/might have + participle обозначает альтернативное прошлое. Фактически условие не выполнилось."
+        },
+        {
+          "type": "contrast",
+          "text": "If I'd set an alarm, I wouldn't have overslept — будильник не поставил и проспал. 'd в if-части = had, в результате = would."
+        }
+      ],
+      "extra_examples": [
+        "If she had saved the file, she wouldn't have lost her work."
       ]
     },
     {
@@ -192,15 +367,40 @@
           "reference": "working"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I'm used to wake up early. I used to working nights. Во второй фразе речь о прошлом.",
+          "reference": "I'm used to waking up early. I used to work nights.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи о прежней привычке, новой привычности и текущей адаптации.",
           "reference": "I used to drive. I'm used to taking the train now, and I'm getting used to waking up early."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи о смене работы: раньше ездил на машине, уже привык ходить пешком, сейчас привыкаешь к ранним встречам.",
+          "reference": "I used to drive to work. I'm used to walking now, and I'm getting used to early meetings.",
+          "criterion": "Проверить три разные модели и их значения."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что привык к холодной погоде.",
           "reference": "I'm used to cold weather."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Used to + base — прежняя привычка; be used to + noun/-ing — уже привык; get used to + noun/-ing — процесс привыкания. В последних двух to — предлог."
+        },
+        {
+          "type": "contrast",
+          "text": "I used to get up late — раньше вставал поздно. I'm used to getting up early — теперь привычно. I'm getting used to getting up early — ещё привыкаю."
+        }
+      ],
+      "extra_examples": [
+        "She used to work alone. She's getting used to working in a team."
       ]
     },
     {
@@ -217,15 +417,40 @@
           "reference": "Phones are repaired here."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: The parcels delivered every morning. This building was build in 1980.",
+          "reference": "The parcels are delivered every morning. This building was built in 1980.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что заказ отправляют каждый день, а твой отправили вчера.",
           "reference": "Orders are sent every day, and mine was sent yesterday."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши работу гостиницы: полотенца меняют ежедневно, входную дверь заменили вчера.",
+          "reference": "The towels are changed every day, and the entrance door was replaced yesterday.",
+          "criterion": "Проверить настоящий и прошедший пассив и причастия."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: Someone stole my bike.",
           "reference": "My bike was stolen."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Present passive: am/is/are + participle; past passive: was/were + participle. Вопрос и отрицание меняют вспомогательное be."
+        },
+        {
+          "type": "contrast",
+          "text": "Active: Someone stole my bike. Passive: My bike was stolen. Агент неизвестен, поэтому by someone обычно не нужен. Если агент важен, назови его."
+        }
+      ],
+      "extra_examples": [
+        "The rooms are cleaned every day. The windows were replaced last month."
       ]
     },
     {
@@ -242,15 +467,40 @@
           "reference": "Mia said she was busy."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: She asked me where was the station. She asked me wait here.",
+          "reference": "She asked me where the station was. She asked me to wait there.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Передай три реплики: “I'm late”, “Where are you?”, “Please wait.”",
           "reference": "He said he was late, asked where I was and asked me to wait."
+        },
+        {
+          "phase": "application",
+          "prompt": "Передай три реплики руководителя, сказанные вчера: «Я занят», «Когда ты закончишь?», «Отправь мне файл, пожалуйста».",
+          "reference": "He said he was busy, asked when I'd finish and asked me to send him the file.",
+          "criterion": "Проверить statement, indirect question, request; учитывать изменившуюся перспективу."
         },
         {
           "phase": "retention",
           "prompt": "Передай вопрос: “Do you work here?”",
           "reference": "She asked if I worked there."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "При пересказе меняются местоимения и, если нужно, временные и пространственные указатели. Вопросы: ask + if/whether или WH + порядок утверждения. Просьба: ask + person + to."
+        },
+        {
+          "type": "contrast",
+          "text": "She said she was ill — обычный backshift. She says she's ill — сообщение сейчас. Если факт всё ещё актуален, после said настоящее иногда сохраняют."
+        }
+      ],
+      "extra_examples": [
+        "He asked whether I was free and told me to call later."
       ]
     },
     {
@@ -267,15 +517,40 @@
           "reference": "Do you know where she lives?"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Do you know where does she work? Could you tell me is the shop open?",
+          "reference": "Do you know where she works? Could you tell me if the shop is open?",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Вежливо спроси, когда отправляется поезд и открыт ли офис.",
           "reference": "Could you tell me when the train leaves and whether the office is open?"
+        },
+        {
+          "phase": "application",
+          "prompt": "На стойке информации вежливо узнай, во сколько закрывается музей и принимают ли там карты.",
+          "reference": "Could you tell me what time the museum closes and whether they accept cards?",
+          "criterion": "Проверить WH и yes/no косвенные вопросы без инверсии внутри."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: Do you know where is he?",
           "reference": "Do you know where he is?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "В embedded question после вводной части ставь WH + subject + verb. Yes/no вводится if/whether. Внешняя часть может быть вопросом, внутренняя имеет порядок утверждения."
+        },
+        {
+          "type": "contrast",
+          "text": "Where is the station? → Could you tell me where the station is? Do you know if it is open? — уже не требует do во внутренней части."
+        }
+      ],
+      "extra_examples": [
+        "I'd like to know when the next train leaves."
       ]
     },
     {
@@ -292,15 +567,40 @@
           "reference": "weren't they?"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь обычные tags: She's finished, isn't she? You don't mind, don't you? Первая фраза означает she has finished.",
+          "reference": "She's finished, hasn't she? You don't mind, do you?",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Уточни у коллеги два предположения о встрече с tags.",
           "reference": "The meeting is at ten, isn't it? We don't need tickets, do we?"
+        },
+        {
+          "phase": "application",
+          "prompt": "Проверь с коллегой, что встреча начинается в десять и он ещё не отправил документы.",
+          "reference": "The meeting starts at ten, doesn't it? You haven't sent the documents yet, have you?",
+          "criterion": "Проверить противоположную полярность и вспомогательные глаголы; не оценивать интонацию по тексту."
         },
         {
           "phase": "retention",
           "prompt": "Добавь tag: He can swim, ...?",
           "reference": "can't he?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Tag повторяет вспомогательный глагол и использует подходящее местоимение; если в утверждении нет вспомогательного, добавляется do/does/did."
+        },
+        {
+          "type": "contrast",
+          "text": "You're coming, aren't you? — проверка. You're not coming, are you? — подтверждение отрицания. I am → aren't I? В речи также есть неизменяемые right? и yeah?"
+        }
+      ],
+      "extra_examples": [
+        "He called yesterday, didn't he? They haven't paid, have they?"
       ]
     },
     {
@@ -317,15 +617,40 @@
           "reference": "He might be busy."
         },
         {
+          "phase": "contrast",
+          "prompt": "Выбери и объясни: It must/can't be Ana; Ana is abroad and the person is at our door.",
+          "reference": "It can't be Ana; she's abroad.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни предположение: офис тёмный и закрыт, возможно, люди уже дома.",
           "reference": "They might be at home. The office must be closed."
+        },
+        {
+          "phase": "application",
+          "prompt": "Друг не отвечает на сообщения, а его телефон выключен. Предложи возможное объяснение, не утверждая его как факт; затем сделай сильный вывод по признаку, что в квартире горит свет и слышны голоса.",
+          "reference": "He might be busy or asleep. Someone must be at home because the lights are on and I can hear voices.",
+          "criterion": "Проверить возможность и сильный вывод; не выдавать догадку за доказанный факт."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что человек не может быть дома: ты видишь его в офисе.",
           "reference": "He can't be at home."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Must + base — уверенный вывод по признакам; can't + base — сильное сомнение/невозможность; might/may/could — возможное объяснение."
+        },
+        {
+          "type": "contrast",
+          "text": "Must be tired — вывод, не обязанность. You mustn't be late — запрет, не отрицательный логический вывод. Степень уверенности зависит от данных."
+        }
+      ],
+      "extra_examples": [
+        "His office is dark. He might be at home."
       ]
     },
     {
@@ -342,15 +667,40 @@
           "reference": "He might have forgotten the address."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: He must has forgotten. She might have went home.",
+          "reference": "He must have forgotten. She might have gone home.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Предположи две причины, почему друг не приехал.",
           "reference": "He might have missed the train, or he could have forgotten the time."
+        },
+        {
+          "phase": "application",
+          "prompt": "На работе обнаружили пустой ящик: возможно, коллега перенёс бумаги; запись показывает, что другой коллега был в отпуске, поэтому он не мог их забрать вчера.",
+          "reference": "A colleague might have moved the papers. The other colleague can't have taken them yesterday because he was on holiday.",
+          "criterion": "Проверить возможность и отрицательный вывод о прошлом."
         },
         {
           "phase": "retention",
           "prompt": "Сделай сильный вывод: наверняка она ушла.",
           "reference": "She must have left."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Modal + have + past participle относится к прошлому. Might/may/could have — возможность; must have — сильный вывод; can't have — сильное отрицание."
+        },
+        {
+          "type": "contrast",
+          "text": "She must have left — вывод. She had to leave — обязанность в прошлом. Could have бывает также нереализованной возможностью; контекст различает."
+        }
+      ],
+      "extra_examples": [
+        "The floor is wet. It might have rained during the night."
       ]
     },
     {
@@ -368,10 +718,22 @@
           "criterion": "Цель — stop + to-infinitive для цели остановки. Ответ с одной формой достаточен для этого пропуска; buying передаёт другой смысл."
         },
         {
+          "phase": "contrast",
+          "prompt": "Объясни разницу в двух фразах: I stopped to check my phone. I stopped checking my phone.",
+          "reference": "В первой остановился, чтобы проверить телефон; во второй перестал проверять телефон.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, что бросил пить кофе и остановился купить чай.",
           "reference": "I stopped drinking coffee and stopped to buy tea.",
           "criterion": "Для демонстрации нужны оба контраста stop + -ing (прекращение привычки) и stop + to-infinitive (цель остановки), каждый с нужным смыслом. Естественный пересказ другими глаголами может быть корректным, но не демонстрирует этот контраст. Один верный целевой контраст из двух — partial; ни одного в правильном пересказе — correct/not_demonstrated."
+        },
+        {
+          "phase": "application",
+          "prompt": "В рассказе сообщи, что перестал играть в игры по ночам, остановился по дороге купить воду и не забыл позвонить маме.",
+          "reference": "I stopped playing games at night, stopped to buy some water and remembered to call my mum.",
+          "criterion": "Проверить три смысловые модели; пересказ без них может быть правильным, но не подтверждает цель."
         },
         {
           "phase": "retention",
@@ -379,6 +741,19 @@
           "reference": "I remember locking the door.",
           "criterion": "Цель — remember + -ing для воспоминания о завершённом действии. Remember to lock относится к необходимости не забыть действие; не считай это тем же смыслом. Правильный пересказ без remember + -ing не подтверждает целевую конструкцию."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Stop + -ing прекращает действие, stop + to-infinitive выражает цель остановки. Remember + -ing относится к воспоминанию, remember + to-infinitive — к выполнению обязанности."
+        },
+        {
+          "type": "contrast",
+          "text": "I stopped to smoke — остановился ради сигареты; I stopped smoking — бросил курить. I remember locking the door не то же, что I remembered to lock it."
+        }
+      ],
+      "extra_examples": [
+        "Please remember to call me. I remember meeting you last year."
       ]
     },
     {
@@ -395,15 +770,40 @@
           "reference": "My father, who is sixty, is retiring."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: My only sister, that lives in York, is a nurse. The book, which I need for the exam, is the one on the left. Во второй фразе уточни, какая книга нужна, без добавочной информации.",
+          "reference": "My only sister, who lives in York, is a nurse. The book which I need for the exam is the one on the left.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши двух людей: одного идентифицируй, о другом добавь необязательную информацию.",
           "reference": "The person who called is my colleague. My manager, who lives nearby, is away."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши знакомого тебе инженера, добавив информацию о городе, и выдели из нескольких заявок те, которые поступили вчера.",
+          "reference": "My colleague, who lives in Bristol, is an engineer. The applications that arrived yesterday need to be reviewed.",
+          "criterion": "Проверить non-defining с запятыми и defining без запятых."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: The car, that I bought last year, is broken.",
           "reference": "The car, which I bought last year, is broken."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Defining clause без запятых ограничивает референт. Non-defining с запятыми добавляет сведения о уже известном человеке/предмете; who/which/whose, но не that."
+        },
+        {
+          "type": "contrast",
+          "text": "My brothers who live abroad... — те братья, которые живут за рубежом. My brothers, who live abroad,... — все упомянутые братья живут за рубежом."
+        }
+      ],
+      "extra_examples": [
+        "The report, which arrived yesterday, is confidential."
       ]
     },
     {
@@ -420,15 +820,40 @@
           "reference": "They helped each other."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь смысл: They hugged themselves. Они обняли друг друга.",
+          "reference": "They hugged each other.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Скажи, что два коллеги представились и затем помогли друг другу.",
           "reference": "They introduced themselves and then helped each other."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи о первой встрече команды: участники представились, затем помогли друг другу и самостоятельно подготовили свои презентации.",
+          "reference": "They introduced themselves, helped each other and prepared their presentations themselves.",
+          "criterion": "Проверить возвратное, взаимное и усилительное употребление."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что она поранила себя.",
           "reference": "She hurt herself."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Reflexive -self/-selves показывает действие на себя или усиление. Each other/one another показывает взаимность между участниками."
+        },
+        {
+          "type": "contrast",
+          "text": "They blamed themselves — каждый винил себя или свою группу. They blamed each other — взаимно винили друг друга. Эти варианты не взаимозаменяемы."
+        }
+      ],
+      "extra_examples": [
+        "We introduced ourselves and then introduced our guests to each other."
       ]
     },
     {
@@ -445,15 +870,40 @@
           "reference": "Neither"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Both option is available. Neither of them aren't free. Используй стандартную нейтральную форму.",
+          "reference": "Both options are available. Neither of them is free.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, что оба рейса удобны, любой подойдёт, но ни один не дешёвый.",
           "reference": "Both flights are convenient. Either will do, but neither is cheap."
+        },
+        {
+          "phase": "application",
+          "prompt": "У тебя два предложения работы: оба интересные, ни одно не включает жильё, любое подойдёт по графику.",
+          "reference": "Both jobs are interesting. Neither includes accommodation. Either would suit my schedule.",
+          "criterion": "Проверить both/either/neither и соответствующие значения."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что оба друга согласны.",
           "reference": "Both friends agree."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Both + plural, both of + definite group; either/neither + singular, either/neither of + plural group. Neither обычно отрицателен без дополнительного not."
+        },
+        {
+          "type": "contrast",
+          "text": "Both restaurants are open — два открыты. Either restaurant is fine — любой из двух подходит. Neither restaurant is cheap — ни один не дешёвый."
+        }
+      ],
+      "extra_examples": [
+        "Both of us can come. Neither of the tickets includes a meal."
       ]
     },
     {
@@ -470,15 +920,40 @@
           "reference": "It was such a boring film that I left."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: It was so a difficult task that we needed help. The room was such small that we left.",
+          "reference": "It was such a difficult task that we needed help. The room was so small that we left.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши сильный дождь, из-за которого отменили поездку.",
           "reference": "It was such heavy rain that we cancelled the trip."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши поездку: автобус был настолько переполнен, что пришлось стоять; это был настолько долгий путь, что ты устал.",
+          "reference": "The bus was so crowded that I had to stand. It was such a long journey that I got tired.",
+          "criterion": "Проверить so + adjective и such + noun phrase с результатом."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с so: It was such a loud noise that I woke up.",
           "reference": "The noise was so loud that I woke up."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "So + adjective/adverb + that; such + (a/an) + adjective + noun + that. So many/few/much/little + noun — особая количественная модель."
+        },
+        {
+          "type": "contrast",
+          "text": "So noisy that... — степень качества; such a noisy room that... — характеристика именной группы. Не ставь a после so в базовой модели."
+        }
+      ],
+      "extra_examples": [
+        "There were so many people that we couldn't get in."
       ]
     },
     {
@@ -495,15 +970,40 @@
           "reference": "I went to the shop to buy milk."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I sent you the address for you can find the place. I went there for buy bread.",
+          "reference": "I sent you the address so that you could find the place. I went there to buy bread.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, зачем отправил инструкцию и почему сделал её простой.",
           "reference": "I sent the instructions so that everyone could follow them. I simplified them to avoid confusion."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни два решения: ты выключил уведомления, чтобы сосредоточиться, и оставил коллегам инструкцию, чтобы они могли работать без тебя.",
+          "reference": "I turned off notifications to concentrate, and I left instructions so that my colleagues could work without me.",
+          "criterion": "Проверить инфинитив цели и so that с другим субъектом."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что пришёл раньше, чтобы подготовиться.",
           "reference": "I arrived early to prepare."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "To/in order to + base выражает намерение, обычно субъекта главной части. In order not to — отрицательная цель. So that + clause позволяет явно указать другого исполнителя."
+        },
+        {
+          "type": "contrast",
+          "text": "I left early to catch the train — цель, а не факт успеха. I wrote it down so that you could remember — другой субъект."
+        }
+      ],
+      "extra_examples": [
+        "We took a taxi in order not to miss the flight."
       ]
     },
     {
@@ -520,15 +1020,40 @@
           "reference": "Despite being tired, she worked."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Despite it was raining, we went out. Although he was tired, but he kept working.",
+          "reference": "Although it was raining, we went out. Although he was tired, he kept working.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Признай нехватку времени и объясни, что проект закончили.",
           "reference": "Although we had little time, we finished the project."
+        },
+        {
+          "phase": "application",
+          "prompt": "В отзыве признай два недостатка: несмотря на шум, ты хорошо спал; хотя номер был маленьким, в нём было удобно.",
+          "reference": "Despite the noise, I slept well. Although the room was small, it was comfortable.",
+          "criterion": "Проверить уступку с despite + noun и although + clause."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с although: Despite the cost, we bought it.",
           "reference": "Although it was expensive, we bought it."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Although/even though + clause; despite/in spite of + noun or -ing. Despite the fact that + clause тоже допустимо."
+        },
+        {
+          "type": "contrast",
+          "text": "Although he was ill... и Despite being ill... — близки по смыслу. Не употребляй despite of и не соединяй although с but в обычной паре частей."
+        }
+      ],
+      "extra_examples": [
+        "Despite the delay, we arrived before the meeting started."
       ]
     },
     {
@@ -545,15 +1070,40 @@
           "reference": "Because it rained, we stayed home."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Because we were late, so we missed the talk. It was useful, however it was long.",
+          "reference": "Because we were late, we missed the talk. It was useful; however, it was long.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни причину отмены встречи и противопоставь новый план.",
           "reference": "We cancelled because the speaker was ill. However, we arranged an online meeting."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши три предложения о покупке: товар был дорогим, но ты его купил из-за гарантии; позже обнаружил дефект, поэтому вернул.",
+          "reference": "The product was expensive; however, I bought it because of the warranty. Later I found a defect, so I returned it.",
+          "criterion": "Проверить контраст, причину и следствие с нормальной пунктуацией."
         },
         {
           "phase": "retention",
           "prompt": "Соедини причину и следствие с so: The shop closed. We went home.",
           "reference": "The shop closed, so we went home."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Because вводит основание, so связывает результат, although — уступку. However обычно связывает отдельные предложения или части через соответствующую пунктуацию."
+        },
+        {
+          "type": "contrast",
+          "text": "It was raining, but we left. It was raining; however, we left. Не используй however как обычный coordinating conjunction с одной запятой между полными предложениями."
+        }
+      ],
+      "extra_examples": [
+        "The deadline was tight, so we prioritised the main tasks. However, we checked the results carefully."
       ]
     },
     {
@@ -570,15 +1120,40 @@
           "reference": "bored"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I'm interesting in photography. The lecture was bored. She's responsible of the project.",
+          "reference": "I'm interested in photography. The lecture was boring. She's responsible for the project.",
+          "criterion": "Оцени целевое различие формы и смысла. Сохрани значение и не требуй совпадения с эталоном; при объяснении смыслового контраста допустим русский ответ."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши интересную работу и то, чем обеспокоен или за что отвечаешь.",
           "reference": "The work is interesting. I'm responsible for the schedule and worried about the deadline."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи о новом курсе: тема тебе интересна, первое занятие было захватывающим, но ты обеспокоен сроками.",
+          "reference": "I'm interested in the subject. The first lesson was exciting, but I'm worried about the deadlines.",
+          "criterion": "Проверить три естественных сочетания и различие между эмоцией и источником."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: I'm interested on history.",
           "reference": "I'm interested in history."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "-ed обычно описывает испытываемое чувство, -ing — его источник: bored/boring, interested/interesting. Предлоги зависят от сочетания: excited about, good at."
+        },
+        {
+          "type": "contrast",
+          "text": "I'm boring — я скучный; I'm bored — мне скучно. Not all adjectives end in -ed/-ing; responsible for — отдельное сочетание."
+        }
+      ],
+      "extra_examples": [
+        "The instructions were confusing, so I was confused about the task."
       ]
     }
   ]

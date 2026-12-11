@@ -18,9 +18,18 @@
       "text": "Will be + -ing описывает процесс в будущий момент или ожидаемый ход событий; может нейтрально уточнять планы."
     },
     {
+      "type": "form",
+      "text": "Will be + -ing описывает процесс в выбранный будущий момент. В вопросе: Will you be using...? — может нейтрально проверять ожидаемый план."
+    },
+    {
+      "type": "contrast",
+      "text": "I'll call you at nine — действие/обещание; I'll be working at nine — процесс. Will you be staying long? часто менее требовательно, чем Will you stay long?"
+    },
+    {
       "type": "example",
       "examples": [
-        "At ten tomorrow I'll be working."
+        "At ten tomorrow I'll be working.",
+        "This time tomorrow we'll be crossing the border."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.01.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: At nine tomorrow I will working. Will you be use the car?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.01.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, почему не сможешь ответить завтра в 9: будешь на встрече.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.01.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Согласуй совместную работу: завтра в 11 ты будешь выступать на конференции; спроси, будет ли коллега в это время проверять почту.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

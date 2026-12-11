@@ -18,9 +18,18 @@
       "text": "Although + clause; despite/in spite of + noun/-ing. Оба признают препятствие, не меняющее результат."
     },
     {
+      "type": "form",
+      "text": "Although/even though + clause; despite/in spite of + noun or -ing. Despite the fact that + clause тоже допустимо."
+    },
+    {
+      "type": "contrast",
+      "text": "Although he was ill... и Despite being ill... — близки по смыслу. Не употребляй despite of и не соединяй although с but в обычной паре частей."
+    },
+    {
       "type": "example",
       "examples": [
-        "Although it rained, we walked. Despite the rain, we walked."
+        "Although it rained, we walked. Despite the rain, we walked.",
+        "Despite the delay, we arrived before the meeting started."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.06.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Despite it was raining, we went out. Although he was tired, but he kept working.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.06.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Признай нехватку времени и объясни, что проект закончили.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В отзыве признай два недостатка: несмотря на шум, ты хорошо спал; хотя номер был маленьким, в нём было удобно.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Because объясняет причину, so результат; however/although показывают контраст. However обычно отделяется пунктуацией, не соединяет как but."
     },
     {
+      "type": "form",
+      "text": "Because вводит основание, so связывает результат, although — уступку. However обычно связывает отдельные предложения или части через соответствующую пунктуацию."
+    },
+    {
+      "type": "contrast",
+      "text": "It was raining, but we left. It was raining; however, we left. Не используй however как обычный coordinating conjunction с одной запятой между полными предложениями."
+    },
+    {
       "type": "example",
       "examples": [
-        "It was late, so we left. However, we returned the next day."
+        "It was late, so we left. However, we returned the next day.",
+        "The deadline was tight, so we prioritised the main tasks. However, we checked the results carefully."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.06.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Because we were late, so we missed the talk. It was useful, however it was long.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.06.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни причину отмены встречи и противопоставь новый план.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши три предложения о покупке: товар был дорогим, но ты его купил из-за гарантии; позже обнаружил дефект, поэтому вернул.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

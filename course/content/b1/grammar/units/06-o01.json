@@ -18,9 +18,18 @@
       "text": "So + adjective/adverb; such + noun phrase. Result: so/such...that. Перед singular count после such нужен a/an."
     },
     {
+      "type": "form",
+      "text": "So + adjective/adverb + that; such + (a/an) + adjective + noun + that. So many/few/much/little + noun — особая количественная модель."
+    },
+    {
+      "type": "contrast",
+      "text": "So noisy that... — степень качества; such a noisy room that... — характеристика именной группы. Не ставь a после so в базовой модели."
+    },
+    {
       "type": "example",
       "examples": [
-        "It was so cold that we left. It was such a cold day that we left."
+        "It was so cold that we left. It was such a cold day that we left.",
+        "There were so many people that we couldn't get in."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.06.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: It was so a difficult task that we needed help. The room was such small that we left.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.06.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши сильный дождь, из-за которого отменили поездку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши поездку: автобус был настолько переполнен, что пришлось стоять; это был настолько долгий путь, что ты устал.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

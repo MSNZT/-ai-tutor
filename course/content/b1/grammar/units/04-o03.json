@@ -18,9 +18,18 @@
       "text": "Stop doing — прекратить действие; stop to do — остановиться ради другого. Remember doing — помнить прошлое, remember to do — не забыть действие."
     },
     {
+      "type": "form",
+      "text": "Stop + -ing прекращает действие, stop + to-infinitive выражает цель остановки. Remember + -ing относится к воспоминанию, remember + to-infinitive — к выполнению обязанности."
+    },
+    {
+      "type": "contrast",
+      "text": "I stopped to smoke — остановился ради сигареты; I stopped smoking — бросил курить. I remember locking the door не то же, что I remembered to lock it."
+    },
+    {
       "type": "example",
       "examples": [
-        "I stopped smoking. I stopped to buy coffee."
+        "I stopped smoking. I stopped to buy coffee.",
+        "Please remember to call me. I remember meeting you last year."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни разницу в двух фразах: I stopped to check my phone. I stopped checking my phone.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что бросил пить кофе и остановился купить чай.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В рассказе сообщи, что перестал играть в игры по ночам, остановился по дороге купить воду и не забыл позвонить маме.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

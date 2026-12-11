@@ -18,9 +18,18 @@
       "text": "Reflexive обозначает действие на себя; each other/one another — взаимное действие. Сравни themselves и each other."
     },
     {
+      "type": "form",
+      "text": "Reflexive -self/-selves показывает действие на себя или усиление. Each other/one another показывает взаимность между участниками."
+    },
+    {
+      "type": "contrast",
+      "text": "They blamed themselves — каждый винил себя или свою группу. They blamed each other — взаимно винили друг друга. Эти варианты не взаимозаменяемы."
+    },
+    {
       "type": "example",
       "examples": [
-        "They looked at themselves in the mirror. They looked at each other."
+        "They looked at themselves in the mirror. They looked at each other.",
+        "We introduced ourselves and then introduced our guests to each other."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь смысл: They hugged themselves. Они обняли друг друга.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что два коллеги представились и затем помогли друг другу.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о первой встрече команды: участники представились, затем помогли друг другу и самостоятельно подготовили свои презентации.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

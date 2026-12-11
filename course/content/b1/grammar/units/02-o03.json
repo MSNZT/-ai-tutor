@@ -18,9 +18,18 @@
       "text": "Used to + base — прежняя привычка; be used to + noun/-ing — привычность; get used to — процесс адаптации."
     },
     {
+      "type": "form",
+      "text": "Used to + base — прежняя привычка; be used to + noun/-ing — уже привык; get used to + noun/-ing — процесс привыкания. В последних двух to — предлог."
+    },
+    {
+      "type": "contrast",
+      "text": "I used to get up late — раньше вставал поздно. I'm used to getting up early — теперь привычно. I'm getting used to getting up early — ещё привыкаю."
+    },
+    {
       "type": "example",
       "examples": [
-        "I used to drive. I'm used to taking the bus. I'm getting used to it."
+        "I used to drive. I'm used to taking the bus. I'm getting used to it.",
+        "She used to work alone. She's getting used to working in a team."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I'm used to wake up early. I used to working nights. Во второй фразе речь о прошлом.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о прежней привычке, новой привычности и текущей адаптации.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о смене работы: раньше ездил на машине, уже привык ходить пешком, сейчас привыкаешь к ранним встречам.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

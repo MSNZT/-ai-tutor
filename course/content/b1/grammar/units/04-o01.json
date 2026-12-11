@@ -18,9 +18,18 @@
       "text": "Must — сильный вывод, can't — невозможность по имеющимся данным, may/might/could — возможность. Base infinitive после modal."
     },
     {
+      "type": "form",
+      "text": "Must + base — уверенный вывод по признакам; can't + base — сильное сомнение/невозможность; might/may/could — возможное объяснение."
+    },
+    {
+      "type": "contrast",
+      "text": "Must be tired — вывод, не обязанность. You mustn't be late — запрет, не отрицательный логический вывод. Степень уверенности зависит от данных."
+    },
+    {
       "type": "example",
       "examples": [
-        "The lights are on. She must be home."
+        "The lights are on. She must be home.",
+        "His office is dark. He might be at home."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери и объясни: It must/can't be Ana; Ana is abroad and the person is at our door.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни предположение: офис тёмный и закрыт, возможно, люди уже дома.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.04.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Друг не отвечает на сообщения, а его телефон выключен. Предложи возможное объяснение, не утверждая его как факт; затем сделай сильный вывод по признаку, что в квартире горит свет и слышны голоса.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

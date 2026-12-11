@@ -18,9 +18,18 @@
       "text": "To/in order to + base выражает цель того же субъекта; so that + clause позволяет назвать другого субъекта или возможность."
     },
     {
+      "type": "form",
+      "text": "To/in order to + base выражает намерение, обычно субъекта главной части. In order not to — отрицательная цель. So that + clause позволяет явно указать другого исполнителя."
+    },
+    {
+      "type": "contrast",
+      "text": "I left early to catch the train — цель, а не факт успеха. I wrote it down so that you could remember — другой субъект."
+    },
+    {
       "type": "example",
       "examples": [
-        "I called to check. I wrote it down so that she could read it."
+        "I called to check. I wrote it down so that she could read it.",
+        "We took a taxi in order not to miss the flight."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.06.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I sent you the address for you can find the place. I went there for buy bread.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.06.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, зачем отправил инструкцию и почему сделал её простой.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни два решения: ты выключил уведомления, чтобы сосредоточиться, и оставил коллегам инструкцию, чтобы они могли работать без тебя.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

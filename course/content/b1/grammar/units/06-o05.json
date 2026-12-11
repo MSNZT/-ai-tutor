@@ -18,9 +18,18 @@
       "text": "Adjectives -ed описывают переживание, -ing источник чувства (не абсолютно для всех слов). Dependent prepositions учатся с выражением: interested in, worried about, responsible for."
     },
     {
+      "type": "form",
+      "text": "-ed обычно описывает испытываемое чувство, -ing — его источник: bored/boring, interested/interesting. Предлоги зависят от сочетания: excited about, good at."
+    },
+    {
+      "type": "contrast",
+      "text": "I'm boring — я скучный; I'm bored — мне скучно. Not all adjectives end in -ed/-ing; responsible for — отдельное сочетание."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'm interested in the topic. The talk was interesting."
+        "I'm interested in the topic. The talk was interesting.",
+        "The instructions were confusing, so I was confused about the task."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.06.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I'm interesting in photography. The lecture was bored. She's responsible of the project.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.06.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши интересную работу и то, чем обеспокоен или за что отвечаешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.06.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о новом курсе: тема тебе интересна, первое занятие было захватывающим, но ты обеспокоен сроками.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "If + past perfect, would have + participle описывает нереализованное прошлое и его гипотетический результат."
     },
     {
+      "type": "form",
+      "text": "If + had + participle, would/could/might have + participle обозначает альтернативное прошлое. Фактически условие не выполнилось."
+    },
+    {
+      "type": "contrast",
+      "text": "If I'd set an alarm, I wouldn't have overslept — будильник не поставил и проспал. 'd в if-части = had, в результате = would."
+    },
+    {
       "type": "example",
       "examples": [
-        "If I'd left earlier, I'd have caught the train."
+        "If I'd left earlier, I'd have caught the train.",
+        "If she had saved the file, she wouldn't have lost her work."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: If we would have booked earlier, we had found cheaper tickets.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что не пропустил бы встречу, если бы проверил время.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Вчера вы не проверили расписание, пропустили поезд и заплатили за такси. Объясни, чего можно было избежать.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

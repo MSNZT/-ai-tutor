@@ -18,9 +18,18 @@
       "text": "Indirect question: вводная фраза + WH + порядок утверждения; общий вопрос if/whether. Вежливая рамка не меняет вопросительное значение."
     },
     {
+      "type": "form",
+      "text": "В embedded question после вводной части ставь WH + subject + verb. Yes/no вводится if/whether. Внешняя часть может быть вопросом, внутренняя имеет порядок утверждения."
+    },
+    {
+      "type": "contrast",
+      "text": "Where is the station? → Could you tell me where the station is? Do you know if it is open? — уже не требует do во внутренней части."
+    },
+    {
       "type": "example",
       "examples": [
-        "Could you tell me where the station is?"
+        "Could you tell me where the station is?",
+        "I'd like to know when the next train leaves."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b1.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Do you know where does she work? Could you tell me is the shop open?",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b1.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Вежливо спроси, когда отправляется поезд и открыт ли офис.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b1.grammar.03.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На стойке информации вежливо узнай, во сколько закрывается музей и принимают ли там карты.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
