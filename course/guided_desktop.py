@@ -41,16 +41,7 @@ class GuidedDesktopLesson:
         full example, never invent a learner name or ask for an empty prefix.
         """
         if step["kind"]=="personal":
-            example=None
-            for _,previous in self.planner.plan.steps.values():
-                if previous["id"]==step["id"]:
-                    break
-                if previous["kind"]=="model" and any(
-                    previous["accept"][0].startswith(prefix+" ") for prefix in step["accept"]
-                ):
-                    example=previous["cue"]
-            if example is None:
-                raise ValueError("Missing previously taught personal example")
+            example=self.planner.plan.personal_example(step)
             self.say("Вспомни пример: "+example+" Вместо имени в примере скажи своё имя.")
         elif step["kind"]=="model":
             self.say("Послушай и повтори за мной.")
@@ -101,6 +92,8 @@ class GuidedDesktopLesson:
                 done=self.planner.next()
                 h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
                 h.emit("feedback",text="Фраза распознана. Продолжаем.")
+                if step.get("reply"):
+                    self.say(step["reply"])
                 return True
             intent=speech_intent(text)
             if intent=="skip":
@@ -165,7 +158,10 @@ class GuidedDesktopLesson:
                         if intro_for is not None:
                             previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
                             self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+".")
-                        self.say("Ты прошёл этот учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
+                        if action.get("next_phase_title"):
+                            self.say("Этот этап закончен. В следующий раз — "+action["next_phase_title"]+".")
+                        else:
+                            self.say("Ты прошёл подготовленный учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
                         h.emit("summary",reason="guided_route_complete")
                         return
                     lesson,step=action["lesson"],action["step"]
