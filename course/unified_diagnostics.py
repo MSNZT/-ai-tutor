@@ -1,6 +1,6 @@
 """Portable diagnostic routing for all outcomes, using the existing exposure ledger.
 
-Draft only. Audio playback is fail-closed until a reviewed asset adapter exists.
+Draft only. Audio playback requires a version-pinned reviewed asset adapter.
 Speech evidence is supplied by a trusted local caller; structural checks cannot
 authenticate a recording, establish acoustic competence or validate a reviewer.
 No raw response or recording is stored, no automatic level or mastery update.
@@ -12,6 +12,7 @@ import io
 import json
 import struct
 import wave
+import uuid
 
 if __package__:
     from .grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, profile_ok, utc, stamp
@@ -19,12 +20,14 @@ if __package__:
     from .checkpoint_schema import read_checked
     from .remaining_diagnostic_schema import load_remaining
     from .validate import read
+    from .reviewed_audio import ReviewedAudio
 else:
     from grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, profile_ok, utc, stamp
     from grammar_diagnostic_schema import checked
     from checkpoint_schema import read_checked
     from remaining_diagnostic_schema import load_remaining
     from validate import read
+    from reviewed_audio import ReviewedAudio
 
 EVIDENCE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS modality_observations(
@@ -32,8 +35,15 @@ CREATE TABLE IF NOT EXISTS modality_observations(
  artifact_hashes TEXT NOT NULL, dimension_ratings TEXT NOT NULL,
  technical_failure INTEGER NOT NULL CHECK(technical_failure IN (0,1))
 );
+CREATE TABLE IF NOT EXISTS diagnostic_playbacks(
+ id TEXT PRIMARY KEY, exposure_id TEXT NOT NULL REFERENCES exposures(id),
+ clip_id TEXT NOT NULL, asset_sha256 TEXT NOT NULL, script_sha256 TEXT NOT NULL,
+ speed REAL NOT NULL, started_at TEXT NOT NULL, completed_at TEXT,
+ successful INTEGER CHECK(successful IN (0,1))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_playback ON diagnostic_playbacks(exposure_id) WHERE completed_at IS NULL;
 """
-CAPABILITIES={"speech_recording","turn_history","acoustic_or_human_review","written_response"}
+CAPABILITIES={"speech_recording","turn_history","acoustic_or_human_review","written_response","action_response","playback_log"}
 MAX_ARTIFACT=32*1024*1024
 
 def nonempty(x):
@@ -123,9 +133,12 @@ def validate_recording(raw):
 
 class UnifiedExposureStore(ExposureStore):
     """Shares the existing text exposure DB, not the separate full-form store."""
-    def __init__(self,path,diagnostic,*,capabilities=(),clock=None):
+    def __init__(self,path,diagnostic,*,capabilities=(),audio=None,clock=None):
         if not isinstance(diagnostic,UnifiedDiagnostic):
             raise TypeError("UnifiedDiagnostic required")
+        if audio is not None and (not isinstance(audio,ReviewedAudio) or audio.manifest_hash!=diagnostic.manifest_hash or audio.root!=diagnostic.root):
+            raise ValueError("Reviewed audio must match diagnostic course")
+        self.audio=audio
         self.capabilities=frozenset(capabilities)
         if not self.capabilities<=CAPABILITIES:
             raise ValueError("Unknown local evidence capability")
@@ -137,16 +150,83 @@ class UnifiedExposureStore(ExposureStore):
         task=self.diagnostic.public_task(tid)
         missing=set()
         if task["clip_id"]:
-            missing.add("reviewed_audio_adapter")
+            if self.audio is None:
+                missing.add("reviewed_audio_adapter")
+            elif not self.audio.available(task["clip_id"],task["id"]):
+                missing.add("reviewed_clip")
         if task["modality"]!="text":
-            missing.update(set(task["requirements"])-self.capabilities-
-                           {"reviewed_audio","playback_log","action_response"})
+            missing.update(set(task["requirements"])-self.capabilities-{"reviewed_audio"})
         return {"ready":not missing,"missing":sorted(missing),"modality":task["modality"]}
     def _check_presentation(self,task):
         if task["clip_id"]:
-            raise ValueError("Reviewed audio adapter unavailable; no text substitution")
-        if task["modality"]!="text" and not set(task["requirements"])<=self.capabilities:
+            if self.audio is None:
+                raise ValueError("Reviewed audio adapter unavailable; no text substitution")
+            if not self.audio.available(task["clip_id"],task["id"]):
+                raise ValueError("Reviewed clip unavailable; no text substitution")
+        if task["modality"]!="text" and not set(task["requirements"])-{"reviewed_audio"}<=self.capabilities:
             raise ValueError("Required local evidence capability unavailable")
+    def _active_task(self,db,profile,attempt_id):
+        row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
+        if not row or row["completed_at"] is not None:
+            raise ValueError("Unknown or closed diagnostic")
+        task=self.diagnostic.public_task(row["task"])
+        if self.diagnostic.task_id(row["outcome"],row["stage"])!=task["id"]:
+            raise ValueError("Diagnostic task identity mismatch")
+        return row,task
+    def begin_playback(self,profile,attempt_id,*,speed=1.0):
+        """Return verified WAV bytes to trusted local playback adapter, not learner UI text."""
+        profile_ok(profile)
+        if type(speed) not in (int,float) or not 0.5<=speed<=1.5:
+            raise ValueError("Invalid playback speed")
+        now=utc(self.clock())
+        with self._transaction() as db:
+            row,task=self._active_task(db,profile,attempt_id)
+            if not task["clip_id"]:
+                raise ValueError("Task has no playback")
+            self._check_presentation(task)
+            if now<datetime.fromisoformat(row["presented_at"]):
+                raise ValueError("Playback before presentation")
+            if db.execute("SELECT 1 FROM diagnostic_playbacks WHERE exposure_id=? AND completed_at IS NULL",(attempt_id,)).fetchone():
+                raise ValueError("Finish or interrupt active playback")
+            asset=self.audio.load(task["clip_id"],task["id"])
+            pid=uuid.uuid4().hex
+            db.execute("INSERT INTO diagnostic_playbacks(id,exposure_id,clip_id,asset_sha256,script_sha256,speed,started_at) VALUES (?,?,?,?,?,?,?)",
+                       (pid,attempt_id,task["clip_id"],asset["asset_sha256"],asset["script_sha256"],float(speed),stamp(now)))
+            return {"playback_id":pid,"wav":asset["wav"],"clip_id":task["clip_id"],"speed":float(speed)}
+    def finish_playback(self,profile,attempt_id,playback_id,*,completed):
+        """Caller attests actual player completion; cannot prove the user heard it."""
+        profile_ok(profile)
+        if type(completed) is not bool:
+            raise ValueError("Explicit playback completion required")
+        now=utc(self.clock())
+        with self._transaction() as db:
+            _,task=self._active_task(db,profile,attempt_id)
+            row=db.execute("SELECT * FROM diagnostic_playbacks WHERE id=? AND exposure_id=?",(playback_id,attempt_id)).fetchone()
+            if not row or row["completed_at"] is not None:
+                raise ValueError("Unknown or closed playback")
+            if now<datetime.fromisoformat(row["started_at"]):
+                raise ValueError("Playback completion before start")
+            if completed:
+                self._check_presentation(task)
+                info=self.audio.info(task["clip_id"],task["id"])
+                if (row["asset_sha256"],row["script_sha256"])!=(info["asset_sha256"],info["script_sha256"]):
+                    raise ValueError("Playback asset changed")
+                elapsed=(now-datetime.fromisoformat(row["started_at"])).total_seconds()
+                if elapsed+0.05<info["duration_s"]/row["speed"]:
+                    raise ValueError("Playback completed before expected duration")
+            db.execute("UPDATE diagnostic_playbacks SET completed_at=?,successful=? WHERE id=?",
+                       (stamp(now),int(completed),playback_id))
+    def _playback_evidence(self,db,row,task):
+        info=self.audio.info(task["clip_id"],task["id"])
+        # Re-read and hash current bytes; a file changed since playback cannot be credited.
+        self.audio.load(task["clip_id"],task["id"])
+        events=[dict(r) for r in db.execute("SELECT * FROM diagnostic_playbacks WHERE exposure_id=? ORDER BY started_at,rowid",(row["id"],))]
+        if not events or any(e["completed_at"] is None for e in events) or not any(e["successful"]==1 for e in events):
+            raise ValueError("Completed playback required")
+        if any((e["clip_id"],e["asset_sha256"],e["script_sha256"])!=(task["clip_id"],info["asset_sha256"],info["script_sha256"]) for e in events):
+            raise ValueError("Playback does not match reviewed clip")
+        assisted=len(events)!=1 or any(e["successful"]!=1 or e["speed"]!=1.0 for e in events)
+        return {"reviewed_audio":info["asset_sha256"],"playback_log":digest(canonical(events).encode("utf-8"))},assisted
     def record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,
                         technical_failure=False):
         """Close a non-text attempt with actual artifacts and explicit review.
@@ -180,16 +260,22 @@ class UnifiedExposureStore(ExposureStore):
                 rating="ungraded"
             else:
                 self._check_presentation(task)
-                if set(artifacts)!=required or set(ratings)!=dims or any(not isinstance(v,str) or v not in RATINGS for v in ratings.values()):
+                supplied=required-{"reviewed_audio","playback_log"}
+                if set(artifacts)!=supplied or set(ratings)!=dims or any(not isinstance(v,str) or v not in RATINGS for v in ratings.values()):
                     raise ValueError("Complete modality evidence and dimension ratings required")
-                recording=validate_recording(artifacts["speech_recording"])
-                hashes["speech_recording"]=recording
-                review=artifacts["acoustic_or_human_review"]
-                if not isinstance(review,dict) or set(review)!={"recording_sha256","reviewer","notes","ratings"} or review["recording_sha256"]!=recording or review["reviewer"]!=reviewer or not nonempty(review["notes"]) or review["ratings"]!=ratings:
-                    raise ValueError("Acoustic review must match actual recording, reviewer and ratings")
-                if len(review["notes"])>20000:
-                    raise ValueError("Review notes too long")
-                hashes["acoustic_or_human_review"]=digest(canonical(review).encode("utf-8"))
+                if task["clip_id"]:
+                    playback_hashes,playback_assisted=self._playback_evidence(db,row,task)
+                    hashes.update(playback_hashes)
+                    assisted=assisted or playback_assisted
+                if "speech_recording" in required:
+                    recording=validate_recording(artifacts["speech_recording"])
+                    hashes["speech_recording"]=recording
+                    review=artifacts["acoustic_or_human_review"]
+                    if not isinstance(review,dict) or set(review)!={"recording_sha256","reviewer","notes","ratings"} or review["recording_sha256"]!=recording or review["reviewer"]!=reviewer or not nonempty(review["notes"]) or review["ratings"]!=ratings:
+                        raise ValueError("Acoustic review must match actual recording, reviewer and ratings")
+                    if len(review["notes"])>20000:
+                        raise ValueError("Review notes too long")
+                    hashes["acoustic_or_human_review"]=digest(canonical(review).encode("utf-8"))
                 if "turn_history" in required:
                     turns=artifacts["turn_history"]
                     if not isinstance(turns,list) or not 2<=len(turns)<=200 or any(
@@ -202,11 +288,20 @@ class UnifiedExposureStore(ExposureStore):
                     if not nonempty(response) or len(response)>20000:
                         raise ValueError("Actual written response required")
                     hashes["written_response"]=digest(response.encode("utf-8"))
+                if "action_response" in required:
+                    # The two current action tasks have three displayed choices.
+                    # Index is zero-based in the published stimulus/prompt order.
+                    action=artifacts["action_response"]
+                    if task["outcome_id"]!="en.a0.listening.02.o03" or type(action) is not int or not 0<=action<3:
+                        raise ValueError("Actual displayed action selection required")
+                    hashes["action_response"]=digest(canonical(action).encode("utf-8"))
                 if set(hashes)!=required:
                     raise ValueError("Unsupported evidence requirement")
                 values=set(ratings.values())
                 rating=("ungraded" if "ungraded" in values else "not_demonstrated" if "not_demonstrated" in values
                         else "partial" if "partial" in values else "demonstrated")
+            if technical_failure:
+                db.execute("UPDATE diagnostic_playbacks SET completed_at=?,successful=0 WHERE exposure_id=? AND completed_at IS NULL",(stamp(now),attempt_id))
             db.execute("INSERT INTO modality_observations VALUES (?,?,?,?)",
                        (attempt_id,canonical(hashes),canonical(ratings),int(technical_failure)))
             db.execute("UPDATE exposures SET completed_at=?,rating=?,assisted=?,response_sha256=?,reviewer=? WHERE id=?",
@@ -238,5 +333,6 @@ class UnifiedExposureStore(ExposureStore):
     def delete_profile(self,profile):
         profile_ok(profile)
         with self._transaction() as db:
+            db.execute("DELETE FROM diagnostic_playbacks WHERE exposure_id IN (SELECT id FROM exposures WHERE profile=?)",(profile,))
             db.execute("DELETE FROM modality_observations WHERE exposure_id IN (SELECT id FROM exposures WHERE profile=?)",(profile,))
             db.execute("DELETE FROM exposures WHERE profile=?",(profile,))
