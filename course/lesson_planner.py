@@ -327,6 +327,11 @@ CREATE TABLE IF NOT EXISTS guided_lesson_steps(
  step_id TEXT NOT NULL, observed_at TEXT NOT NULL,
  PRIMARY KEY(profile,route_id,step_id)
 );
+CREATE TABLE IF NOT EXISTS guided_deferred_steps(
+ profile TEXT NOT NULL, route_id TEXT NOT NULL, route_hash TEXT NOT NULL,
+ step_id TEXT NOT NULL, deferred_at TEXT NOT NULL,
+ PRIMARY KEY(profile,route_id,step_id)
+);
 """
 
 class LessonPlanner:
@@ -339,49 +344,115 @@ class LessonPlanner:
         with store._connection() as db:
             db.executescript(SCHEMA)
         self.completed()  # reject incompatible saved route rather than resetting it
-    def _completed_for(self,db,plan):
-        rows=list(db.execute("SELECT step_id,route_hash FROM guided_lesson_steps WHERE profile=? AND route_id=?",(self.profile,plan.route_id)))
-        if any(r["step_id"] not in plan.steps or (r["route_hash"]!=plan.digest and not (r["route_hash"]==plan.base_digest and r["step_id"] in plan.base_step_ids)) for r in rows):
-            raise ValueError("Guided route changed; explicit migration required")
-        done={r["step_id"] for r in rows}
+    @staticmethod
+    def _can_defer_kind(step):
+        # Never bypass a teaching/model step. A later lesson must still
+        # wait for ALL steps of the current lesson.
+        return step["kind"] in {"recall","respond","personal","number",
+                                "listen_choice","read_choice","write","dictation","conversation"}
+
+    def _route_state(self,db,plan):
+        def read_rows(table):
+            # Table names below are fixed internal constants, not input.
+            rows=list(db.execute("SELECT step_id,route_hash FROM "+table+" WHERE profile=? AND route_id=?",(self.profile,plan.route_id)))
+            if any(r["step_id"] not in plan.steps or (r["route_hash"]!=plan.digest and not (r["route_hash"]==plan.base_digest and r["step_id"] in plan.base_step_ids)) for r in rows):
+                raise ValueError("Guided route changed; explicit migration required")
+            return {r["step_id"] for r in rows}
+        done=read_rows("guided_lesson_steps")
+        deferred=read_rows("guided_deferred_steps")
+        if done & deferred:
+            raise ValueError("Completed step cannot remain deferred")
+        if any(not self._can_defer_kind(plan.steps[sid][1]) for sid in deferred):
+            raise ValueError("Teaching step cannot be deferred")
+        covered=done|deferred
         order=list(plan.steps)
-        if done!=set(order[:len(done)]):
+        if covered!=set(order[:len(covered)]):
             raise ValueError("Guided lesson history is not a contiguous prefix")
-        return done
-    def _completed(self,db):
+        # Only the first unfinished lesson may contain deferred work;
+        # no work in a subsequent lesson may precede its completion.
+        unfinished=False
+        for lesson in plan.lessons:
+            ids={step["id"] for step in lesson["steps"]}
+            if unfinished and ids & covered:
+                raise ValueError("Progress crossed an unfinished lesson")
+            if not ids<=done:
+                unfinished=True
+        return done,deferred
+
+    def _completed_for(self,db,plan):
+        return self._route_state(db,plan)[0]
+
+    def _state(self,db):
         previous=self.plan.previous
         while previous is not None:
             if len(self._completed_for(db,previous))!=len(previous.steps):
                 raise ValueError("Guided prerequisite route is incomplete")
             previous=previous.previous
-        return self._completed_for(db,self.plan)
+        return self._route_state(db,self.plan)
+
+    def _completed(self,db):
+        return self._state(db)[0]
+
     def completed(self):
         with self.store._connection() as db:
             return self._completed(db)
-    def next(self):
-        done=self.completed()
+
+    def deferred(self):
+        with self.store._connection() as db:
+            return self._state(db)[1]
+
+    def _next(self,done,deferred):
         for lesson in self.plan.lessons:
             pending=[s for s in lesson["steps"] if s["id"] not in done]
-            if pending:
-                return {"action":"guided_step","lesson":lesson,"step":pending[0],
-                        "lesson_completed_steps":len(lesson["steps"])-len(pending),
-                        "lesson_total_steps":len(lesson["steps"]),
-                        "completed_steps":len(done),"total_steps":len(self.plan.steps)}
+            if not pending:
+                continue
+            fresh=[s for s in pending if s["id"] not in deferred]
+            step=fresh[0] if fresh else pending[0]
+            return {"action":"guided_step","lesson":lesson,"step":step,
+                    "lesson_completed_steps":len(lesson["steps"])-len(pending),
+                    "lesson_total_steps":len(lesson["steps"]),
+                    "completed_steps":len(done),"total_steps":len(self.plan.steps),
+                    "deferred_steps":len(deferred),"revisiting_deferred":step["id"] in deferred,
+                    "can_defer":len(fresh)>1 and self._can_defer_kind(step)}
         return {"action":"guided_route_complete","completed_steps":len(done),"total_steps":len(self.plan.steps),
                 "next_phase":self.plan.next_phase["id"] if self.plan.next_phase else None,
-                "next_phase_title":self.plan.next_phase["title"] if self.plan.next_phase else None}
+                "next_phase_title":self.plan.next_phase["title"] if self.plan.next_phase else None,
+                "deferred_steps":0}
+
+    def next(self):
+        with self.store._connection() as db:
+            return self._next(*self._state(db))
+
     def _pending_step(self,db,step_id):
-        done=self._completed(db)
-        pending=next((sid for sid in self.plan.steps if sid not in done),None)
-        if pending!=step_id:
+        action=self._next(*self._state(db))
+        if action["action"]!="guided_step" or action["step"]["id"]!=step_id:
             raise ValueError("Guided step is not the next pending step")
-        return self.plan.steps[step_id][1]
+        return action["step"]
+
+    def defer(self,step_id):
+        """Postpone eligible practice to the end of the SAME lesson.
+
+        Explicit action only. Deferred work is not completion, and cannot
+        be postponed again once the lesson reaches its recovery queue.
+        """
+        with self.store._transaction() as db:
+            action=self._next(*self._state(db))
+            if action["action"]!="guided_step" or action["step"]["id"]!=step_id:
+                raise ValueError("Guided step is not the next pending step")
+            if not action["can_defer"]:
+                return False
+            digest=self.plan.base_digest if step_id in self.plan.base_step_ids else self.plan.digest
+            db.execute("INSERT INTO guided_deferred_steps VALUES (?,?,?,?,?)",
+                       (self.profile,self.plan.route_id,digest,step_id,self.store._now().isoformat()))
+            return True
 
     def _record_step(self,db,step_id):
         now=self.store._now().isoformat()
         digest=self.plan.base_digest if step_id in self.plan.base_step_ids else self.plan.digest
         db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
                    (self.profile,self.plan.route_id,digest,step_id,now))
+        db.execute("DELETE FROM guided_deferred_steps WHERE profile=? AND route_id=? AND step_id=?",
+                   (self.profile,self.plan.route_id,step_id))
 
     def observe(self,step_id,*,transcript,confirmed,source="speech"):
         # Caller must obtain actual confirmed input in the requested modality.
