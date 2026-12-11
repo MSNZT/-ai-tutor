@@ -97,8 +97,13 @@ class DesktopPort:
             self.capture_submit=False
         self.emit({"event":"capture_closed","id":token})
     def ask(self,kind,actions,*,timeout=None,**payload):
-        self.checkpoint()
         with self.lock:
+            if self.stopped:
+                raise SessionControl("finished")
+            if self.paused:
+                raise SessionControl("paused")
+            if self.current is not None or self.capture_id is not None:
+                raise ValueError("Overlapping interactive operation")
             self.counter+=1
             token=self.counter
             self.current=token
