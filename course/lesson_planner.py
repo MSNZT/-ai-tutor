@@ -516,42 +516,46 @@ class LessonPlanner:
                                   assisted=assisted,transcript_reviewed=transcript_reviewed)
         return result
 
+    def _observations(self,db,done):
+        rows=[dict(r) for r in db.execute(
+            "SELECT step_id,route_hash,observed_at,source,observation,assisted,transcript_reviewed "
+            "FROM guided_step_observations WHERE profile=? AND route_id=? ORDER BY observed_at,rowid",
+            (self.profile,self.plan.route_id))]
+        for row in rows:
+            sid=row["step_id"]
+            expected=self.plan.base_digest if sid in self.plan.base_step_ids else self.plan.digest
+            if sid not in done or row["route_hash"]!=expected:
+                raise ValueError("Invalid guided observation linkage")
+            step=self.plan.steps[sid][1]
+            source=input_mode(step)
+            observation=("rubric_task_fulfilled" if step["kind"]=="conversation" else
+                         {"speech":"transcript_match","written":"written_match","acknowledgement":"acknowledged"}[source])
+            if row["source"]!=source or row["observation"]!=observation:
+                raise ValueError("Invalid guided observation modality")
+            if source!="speech" and row["transcript_reviewed"] is not None:
+                raise ValueError("Unexpected transcript review")
+        return rows
+
     def observations(self):
         """Read only typed formative observations, never infer missing history."""
         with self.store._connection() as db:
             db.execute("BEGIN")
             done,_=self._state(db)
-            rows=[dict(r) for r in db.execute(
-                "SELECT step_id,route_hash,observed_at,source,observation,assisted,transcript_reviewed "
-                "FROM guided_step_observations WHERE profile=? AND route_id=? ORDER BY observed_at,rowid",
-                (self.profile,self.plan.route_id))]
-            for row in rows:
-                sid=row["step_id"]
-                expected=self.plan.base_digest if sid in self.plan.base_step_ids else self.plan.digest
-                if sid not in done or row["route_hash"]!=expected:
-                    raise ValueError("Invalid guided observation linkage")
-                step=self.plan.steps[sid][1]
-                source=input_mode(step)
-                observation=("rubric_task_fulfilled" if step["kind"]=="conversation" else
-                             {"speech":"transcript_match","written":"written_match","acknowledgement":"acknowledged"}[source])
-                if row["source"]!=source or row["observation"]!=observation:
-                    raise ValueError("Invalid guided observation modality")
-                if source!="speech" and row["transcript_reviewed"] is not None:
-                    raise ValueError("Unexpected transcript review")
-            return rows
+            return self._observations(db,done)
 
     def progress_snapshot(self):
-        done=self.completed()
-        deferred=self.deferred()
-        observations=self.observations()
-        return {"route_id":self.plan.route_id,"level":self.plan.level,"phase":self.plan.phase,
-                "completed_steps":len(done),"total_steps":len(self.plan.steps),
-                "deferred_steps":len(deferred),
-                "typed_observations":len(observations),
-                "legacy_completion_without_observation":len(done)-len(observations),
-                "assisted_observations":sum(r["assisted"] for r in observations),
-                "human_reviewed_transcripts":sum(r["transcript_reviewed"]==1 for r in observations),
-                "acoustic_evidence":0,"mastery_status":"not_validated"}
+        with self.store._connection() as db:
+            db.execute("BEGIN")
+            done,deferred=self._state(db)
+            observations=self._observations(db,done)
+            return {"route_id":self.plan.route_id,"level":self.plan.level,"phase":self.plan.phase,
+                    "completed_steps":len(done),"total_steps":len(self.plan.steps),
+                    "deferred_steps":len(deferred),
+                    "typed_observations":len(observations),
+                    "legacy_completion_without_observation":len(done)-len(observations),
+                    "assisted_observations":sum(r["assisted"] for r in observations),
+                    "human_reviewed_transcripts":sum(r["transcript_reviewed"]==1 for r in observations),
+                    "acoustic_evidence":0,"mastery_status":"not_validated"}
 
 
 def select_guided_phase(store,profile,level="A0"):
