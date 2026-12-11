@@ -451,7 +451,8 @@ struct BetaView: View {
         if client.requestKind == "teaching" {
             HStack {
                 Button("Продолжить") { client.respond("continue") }.buttonStyle(.borderedProminent)
-                if !client.details.isEmpty { Button("Подробнее") { client.respond("more") } }
+                if !client.details.isEmpty && client.actions.contains("more") { Button("Подробнее") { client.respond("more") } }
+                if client.actions.contains("replay") { Button("Повторить аудио") { client.respond("replay") } }
             }
         } else if client.requestKind == "answer" || client.requestKind == "guided_answer" {
             if !client.options.isEmpty {
