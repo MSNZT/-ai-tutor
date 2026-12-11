@@ -55,7 +55,7 @@ class TeachingPresentationTests(unittest.TestCase):
         ):
             guide=self.p.guides[oid]
             for part in parts:
-                self.assertIn(part,guide["explanation"])
+                self.assertIn(part.casefold(),guide["explanation"].casefold())
 
     def test_advanced_guides_are_about_meaning_and_register(self):
         for oid,parts in (
@@ -66,4 +66,4 @@ class TeachingPresentationTests(unittest.TestCase):
         ):
             guide=self.p.guides[oid]
             for part in parts:
-                self.assertIn(part,guide["explanation"])
+                self.assertIn(part.casefold(),guide["explanation"].casefold())

@@ -287,3 +287,5 @@ Draft.43 presentation expansion: authored individual learner-facing explanations
 
 ## B1–C1 learner presentation completion
 Draft.43 presentation completed for all 371 outcomes: B1 61, B2 62, C1 63 newly authored (A0 57, A1 66, A2 62). Each level guide addresses learner directly; advanced levels emphasize semantic contrasts, register, pragmatic interpretation, argument and evidence, source fidelity and nuanced prosody, not merely harder vocabulary. Presentation-only draft assets, no task/scorer/manifest changes, no CEFR certification. Exact coverage and selected contrast tests. Correction: preceding A2 note should read 62, not 61.
+
+Presentation CI 48791701982 failed a case-sensitive assertion for Mustn't vs mustn't. Corrected contrast assertions to be case-insensitive without altering authored explanations. Full A0–C1 CI pending.
