@@ -45,7 +45,7 @@ def profile_ok(profile):
         raise ValueError("Invalid profile")
 
 class TextDiagnostic:
-    DOMAINS=("grammar","lexis")
+    DOMAINS=("grammar","lexis","reading","writing")
     def __init__(self,root=None,*,allow_draft=False):
         self.package=CoursePackage(root,allow_draft=allow_draft)
         self.root=self.package.root
@@ -114,6 +114,9 @@ class GrammarDiagnostic(TextDiagnostic):
 
 class LexicalDiagnostic(TextDiagnostic):
     DOMAINS=("lexis",)
+
+class ReadingWritingDiagnostic(TextDiagnostic):
+    DOMAINS=("reading","writing")
 
 class ExposureStore:
     """One initial and one delayed exposure per profile/outcome/version, no replay as unseen."""

@@ -2,6 +2,12 @@
 import hashlib
 import json
 import unicodedata
+if __package__:
+    from .assessment_schema import DIMENSIONS
+else:
+    from assessment_schema import DIMENSIONS
+
+MATERIAL_KINDS={"grammar":"grammar_unit","lexis":"lexical_unit","reading":"skill_case","writing":"skill_case"}
 
 TASK_FIELDS={"id","outcome_id","revision","domain","modality","stimulus","prompt","assistance","availability"}
 KEY_FIELDS={"task_id","outcome_id","criterion","dimensions","status"}
@@ -16,7 +22,7 @@ def signature(text):
     return " ".join(unicodedata.normalize("NFKC",text).casefold().split())
 
 def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
-    if domain not in ("grammar","lexis"):
+    if domain not in MATERIAL_KINDS:
         raise ValueError("Unsupported text diagnostic domain")
     e=manifest[domain+"_delayed"]
     if set(e)!={"levels","path","sha256","scoring_path","scoring_sha256"} or not e["levels"] or len(set(e["levels"]))!=len(e["levels"]) or not set(e["levels"])<=set(levels):
@@ -28,23 +34,32 @@ def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
         if set(payload)!={"schema_version","status",field} or payload["schema_version"]!=1 or payload["status"]!="draft" or not isinstance(payload[field],list):
             raise ValueError("Invalid text delayed payload")
     known=set()
+    known_stimuli=set()
     initial_modes={}
     for entry in manifest["materials"]:
-        if entry["kind"]==("grammar_unit" if domain=="grammar" else "lexical_unit"):
+        if entry["kind"]==MATERIAL_KINDS[domain]:
             material=json.loads(read(root,entry["path"]).read_bytes())
+            if domain in ("reading","writing") and material["domain"]!=domain:
+                continue
             known.update(signature(t["prompt"]) for t in material["tasks"])
+            if material.get("stimulus"):
+                known_stimuli.add(signature(material["stimulus"]))
     for entry in manifest["assessments"]:
         exam=checked(root,entry["path"],entry["sha256"],read)
         for t in exam["tasks"]:
             if t["domain"]==domain:
                 known.add(signature(t["prompt"]))
                 initial_modes[t["outcome_id"]]=t["modality"]
+                if t["stimulus"]:
+                    known_stimuli.add(signature(t["stimulus"]))
     for entry in manifest["checkpoint_banks"]:
         bank=checked(root,entry["path"],entry["sha256"],read)
         for t in bank["tasks"]:
             if t["domain"]==domain:
                 known.add(signature(t["prompt"]))
                 initial_modes[t["outcome_id"]]=t["modality"]
+                if t["stimulus"]:
+                    known_stimuli.add(signature(t["stimulus"]))
     if not expected<=set(initial_modes):
         raise ValueError("Missing initial diagnostic outcomes")
     expected={oid for oid in expected if initial_modes[oid]=="text"}
@@ -63,6 +78,11 @@ def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
         if sig in known:
             raise ValueError("Reused text delayed prompt: "+t["id"])
         known.add(sig)
+        if domain in ("reading","writing"):
+            stimulus=signature(t["stimulus"])
+            if not stimulus or stimulus in known_stimuli:
+                raise ValueError("Missing or reused delayed stimulus: "+t["id"])
+            known_stimuli.add(stimulus)
         seen.add(oid)
         by_id[t["id"]]=t
     if seen!=expected:
@@ -70,7 +90,7 @@ def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
     keys={}
     for k in private["keys"]:
         tid=k["task_id"]
-        if set(k)!=KEY_FIELDS or tid not in by_id or tid in keys or k["outcome_id"]!=by_id[tid]["outcome_id"] or k["dimensions"]!=(["target_form","meaning"] if domain=="grammar" else ["target_sense","appropriateness"]) or k["status"]!="draft" or not isinstance(k["criterion"],str) or not k["criterion"].strip():
+        if set(k)!=KEY_FIELDS or tid not in by_id or tid in keys or k["outcome_id"]!=by_id[tid]["outcome_id"] or k["dimensions"]!=DIMENSIONS[domain] or k["status"]!="draft" or not isinstance(k["criterion"],str) or not k["criterion"].strip():
             raise ValueError("Invalid text delayed scorer")
         keys[tid]=k
     if set(keys)!=set(by_id):

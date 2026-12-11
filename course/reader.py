@@ -128,7 +128,7 @@ class CoursePackage:
         checkpoints = {t["outcome_id"] for e in self._manifest["checkpoint_banks"] for t in read_checked(self.root, e, read)["tasks"]}
         import hashlib
         delayed = set()
-        for name in ("grammar_delayed","lexis_delayed"):
+        for name in ("grammar_delayed","lexis_delayed","reading_delayed","writing_delayed"):
             entry=self._manifest[name]
             raw=read(self.root,entry["path"]).read_bytes()
             if hashlib.sha256(raw).hexdigest()!=entry["sha256"]:

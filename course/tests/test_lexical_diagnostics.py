@@ -12,7 +12,7 @@ class LexicalDiagnosticsTests(unittest.TestCase):
     def setUpClass(cls):
         cls.d=TextDiagnostic(ROOT,allow_draft=True)
     def test_coverage_and_real_audio_boundary(self):
-        self.assertEqual(self.d.coverage(),{"initial":189,"paired":189,"status":"draft_not_calibrated"})
+        self.assertEqual(self.d.coverage(),{"initial":240,"paired":240,"status":"draft_not_calibrated"})
         self.assertEqual(self.d.blocked_outcomes(),{"en.a2.lexis.03.o03":"hear","en.b1.lexis.03.o02":"hear"})
         for oid in self.d.blocked_outcomes():
             with self.assertRaisesRegex(ValueError,"text substitution not permitted"):

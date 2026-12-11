@@ -23,3 +23,5 @@ Draft.24: standalone grammar diagnostic ledger is separate from known practice. 
 Draft.25: delayed grammar written pairs now cover A0–C1, with no change to seven-day policy. One unseen-within-ledger candidate per stage is insufficient for robust mastery; no replacement pool after failed/abandoned items.
 
 Draft.26: TextDiagnostic is the combined written grammar/lexis catalogue. A single ExposureStore for it enforces one active diagnostic across both domains. Lexical delayed checks sample thematic outcomes and cannot automatically promote individual senses or substitute for listening. The two audio-based lexical outcomes remain blocked for this runtime.
+
+Draft.27: shared text diagnostics cover grammar, lexis, reading and writing. Reading/writing require a fresh stimulus and separate rubric. Textual evidence is not evidence of oral or acoustic competence. Same seven-day draft policy, no automatic promotion.

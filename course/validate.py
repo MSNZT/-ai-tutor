@@ -261,7 +261,8 @@ def validate(root, release=False):
         errors.append(f"invalid checkpoint package: {e}")
     try:
         load_delayed(root,m,objectives,read,LEVELS)
-        load_delayed(root,m,objectives,read,LEVELS,domain="lexis")
+        for domain in ("lexis","reading","writing"):
+            load_delayed(root,m,objectives,read,LEVELS,domain=domain)
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
         errors.append(f"invalid grammar delayed bank: {e}")
     for oid, o in objectives.items():
