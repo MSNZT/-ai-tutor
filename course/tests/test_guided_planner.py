@@ -432,3 +432,27 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertTrue(run.step(a["lesson"],a["step"]))
         self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
         self.assertFalse(any("Распознал другую фразу" in str(e) for e in events))
+
+    def test_dynamic_dialogue_contract_reuses_formative_cases_not_transfer_tests(self):
+        from guided_conversation import validate_step,confirmed_history
+        course=self.session.practice.course
+        oid="en.a1.speaking.01.o01"
+        lesson={"id":"daily","outcomes":[oid]}
+        step={"id":"daily.01","kind":"conversation","instruction":"Расскажи о себе и привычках.",
+              "target":oid,"task_id":"task."+oid+".case.1","cues":[],"closing":"",
+              "hint":"Вспомни знакомые фразы.","min_turns":2,"max_turns":4}
+        validate_step(course,"A1",lesson,step,set(),normalize)
+        with self.assertRaisesRegex(ValueError,"conversation history"):
+            confirmed_history(step,[{"role":"interlocutor","text":"Hello"},
+                                    {"role":"learner","text":"Hi","confirmed":True}])
+        step["task_id"]="task."+oid+".case.3"
+        with self.assertRaisesRegex(ValueError,"formative dialogue case"):
+            validate_step(course,"A1",lesson,step,set(),normalize)
+
+    def test_unintroduced_letter_audio_is_rejected(self):
+        lesson={"id":"letters"}
+        step={"id":"letters.01","kind":"listen_choice","instruction":"Выбери букву.",
+              "cue":"Z","stimulus":"","accept":["Z"],"options":["A","Z"],"hint":"Послушай ещё раз."}
+        with self.assertRaisesRegex(ValueError,"Unintroduced guided audio cue"):
+            LessonPlan.validate_board_step(step,lesson,set(),{"a"})
+        LessonPlan.validate_board_step(step,lesson,set(),{"a","z"})
