@@ -180,6 +180,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.015",
+      "expression": "I'm hungry",
+      "meaning_ru": "я голоден",
+      "pos": "phrase",
+      "example": "I'm hungry. Let's eat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.016",
+      "expression": "I'm thirsty",
+      "meaning_ru": "я хочу пить",
+      "pos": "phrase",
+      "example": "I'm thirsty. Can I have water?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.017",
+      "expression": "come in",
+      "meaning_ru": "входите",
+      "pos": "phrase",
+      "example": "Come in, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.018",
+      "expression": "here you are",
+      "meaning_ru": "вот, держите (при передаче)",
+      "pos": "phrase",
+      "example": "Here you are. One ticket.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.019",
+      "expression": "this way",
+      "meaning_ru": "сюда, в эту сторону",
+      "pos": "phrase",
+      "example": "This way, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.020",
+      "expression": "what's this?",
+      "meaning_ru": "что это?",
+      "pos": "phrase",
+      "example": "What's this? A key?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.021",
+      "expression": "where is the toilet?",
+      "meaning_ru": "где туалет?",
+      "pos": "phrase",
+      "example": "Excuse me, where is the toilet?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o02.022",
+      "expression": "see you on Monday",
+      "meaning_ru": "увидимся в понедельник",
+      "pos": "phrase",
+      "example": "Bye! See you on Monday.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +528,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (вон там). Look! It's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.015.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm hungry. Let's eat.» объясни по-русски значение выражения «I'm hungry».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.015.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я голоден). I need food. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.016.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm thirsty. Can I have water?» объясни по-русски значение выражения «I'm thirsty».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.016.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я хочу пить). I need a drink. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.017.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Come in, please.» объясни по-русски значение выражения «come in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.017.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (входите). The door is open. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.018.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Here you are. One ticket.» объясни по-русски значение выражения «here you are».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.018.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вот, держите (при передаче)). A: A pen, please. B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.019.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This way, please.» объясни по-русски значение выражения «this way».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.019.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сюда, в эту сторону). Follow me. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.020.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What's this? A key?» объясни по-русски значение выражения «what's this?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.020.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (что это?). I don't know this thing. ___",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.021.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Excuse me, where is the toilet?» объясни по-русски значение выражения «where is the toilet?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.021.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (где туалет?). I'm in a café. ___",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.022.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Bye! See you on Monday.» объясни по-русски значение выражения «see you on Monday».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o02.022.production",
+      "sense_id": "sense.en.a0.lexis.04.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (увидимся в понедельник). Have a good weekend. ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

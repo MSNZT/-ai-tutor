@@ -240,6 +240,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.020",
+      "expression": "ceiling",
+      "meaning_ru": "потолок",
+      "pos": "noun",
+      "example": "The ceiling is white.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.021",
+      "expression": "wall",
+      "meaning_ru": "стена",
+      "pos": "noun",
+      "example": "The wall is blue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.022",
+      "expression": "stairs",
+      "meaning_ru": "лестница, ступени",
+      "pos": "noun",
+      "example": "The stairs are narrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.023",
+      "expression": "sofa",
+      "meaning_ru": "диван",
+      "pos": "noun",
+      "example": "We sit on the sofa.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.024",
+      "expression": "fridge",
+      "meaning_ru": "холодильник",
+      "pos": "noun",
+      "example": "The milk is in the fridge.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.025",
+      "expression": "shower",
+      "meaning_ru": "душ",
+      "pos": "noun",
+      "example": "There's a shower in the bathroom.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.026",
+      "expression": "sink",
+      "meaning_ru": "раковина",
+      "pos": "noun",
+      "example": "The sink is in the kitchen.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.027",
+      "expression": "mirror",
+      "meaning_ru": "зеркало",
+      "pos": "noun",
+      "example": "Look in the mirror.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.028",
+      "expression": "thin",
+      "meaning_ru": "худой, тонкий",
+      "pos": "adjective",
+      "example": "He's tall and thin.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.029",
+      "expression": "young",
+      "meaning_ru": "молодой",
+      "pos": "adjective",
+      "example": "She's a young teacher.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.030",
+      "expression": "old",
+      "meaning_ru": "старый, пожилой",
+      "pos": "adjective",
+      "example": "My grandfather is old.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.01.o01.031",
+      "expression": "balcony",
+      "meaning_ru": "балкон",
+      "pos": "noun",
+      "example": "Our flat has a balcony.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -582,6 +726,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (по соседству). My friend lives ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.020.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The ceiling is white.» объясни по-русски значение выражения «ceiling».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.020.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (потолок). There's a light on the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.021.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The wall is blue.» объясни по-русски значение выражения «wall».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.021.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стена). The picture is on the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.022.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The stairs are narrow.» объясни по-русски значение выражения «stairs».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.022.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (лестница, ступени). Go up the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.023.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We sit on the sofa.» объясни по-русски значение выражения «sofa».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.023.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (диван). The ___ is in the living room.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.024.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The milk is in the fridge.» объясни по-русски значение выражения «fridge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.024.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (холодильник). Put the cheese in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.025.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a shower in the bathroom.» объясни по-русски значение выражения «shower».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.025.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (душ). The ___ is next to the sink.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.026.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The sink is in the kitchen.» объясни по-русски значение выражения «sink».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.026.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (раковина). Wash the cups in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.027.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Look in the mirror.» объясни по-русски значение выражения «mirror».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.027.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зеркало). There's a ___ above the sink.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.028.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He's tall and thin.» объясни по-русски значение выражения «thin».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.028.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (худой, тонкий). My brother is quite ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.029.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.029",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's a young teacher.» объясни по-русски значение выражения «young».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.029.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.029",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (молодой). He's too ___ to drive.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.030.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.030",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My grandfather is old.» объясни по-русски значение выражения «old».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.030.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.030",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (старый, пожилой). It's a very ___ building.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.031.recognition",
+      "sense_id": "sense.en.a1.lexis.01.o01.031",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our flat has a balcony.» объясни по-русски значение выражения «balcony».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.01.o01.031.production",
+      "sense_id": "sense.en.a1.lexis.01.o01.031",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (балкон). We sit on the ___ in summer.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

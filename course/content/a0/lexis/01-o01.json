@@ -132,6 +132,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.011",
+      "expression": "good to meet you",
+      "meaning_ru": "рад познакомиться",
+      "pos": "phrase",
+      "example": "Hi, good to meet you.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.012",
+      "expression": "see you",
+      "meaning_ru": "увидимся, пока",
+      "pos": "phrase",
+      "example": "See you, Mia!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.013",
+      "expression": "welcome",
+      "meaning_ru": "добро пожаловать",
+      "pos": "interjection",
+      "example": "Welcome to our home!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o01.014",
+      "expression": "how's it going?",
+      "meaning_ru": "как дела? (неформально)",
+      "pos": "phrase",
+      "example": "Hey, how's it going?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -312,6 +360,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (Приятно было познакомиться). I enjoyed our chat. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.011.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Hi, good to meet you.» объясни по-русски значение выражения «good to meet you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.011.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (рад познакомиться). I'm Alex. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.012.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «See you, Mia!» объясни по-русски значение выражения «see you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.012.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (увидимся, пока). I have to go. ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.013.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Welcome to our home!» объясни по-русски значение выражения «welcome».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.013.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (добро пожаловать). ___ to the class!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.014.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Hey, how's it going?» объясни по-русски значение выражения «how's it going?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o01.014.production",
+      "sense_id": "sense.en.a0.lexis.01.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (как дела? (неформально)). Hi, Sam! ___",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -156,6 +156,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.013",
+      "expression": "make sure",
+      "meaning_ru": "убедиться, проверить",
+      "pos": "phrase",
+      "example": "Make sure the door is locked.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.014",
+      "expression": "take your time",
+      "meaning_ru": "не торопиться",
+      "pos": "phrase",
+      "example": "Take your time. There's no rush.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.015",
+      "expression": "have a chance",
+      "meaning_ru": "иметь возможность",
+      "pos": "phrase",
+      "example": "I hope to have a chance to visit.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.016",
+      "expression": "do a favour",
+      "meaning_ru": "оказать услугу",
+      "pos": "phrase",
+      "example": "Could you do me a favour?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.017",
+      "expression": "make money",
+      "meaning_ru": "зарабатывать деньги",
+      "pos": "phrase",
+      "example": "He wants to make money online.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.018",
+      "expression": "take care of",
+      "meaning_ru": "заботиться о",
+      "pos": "phrase",
+      "example": "She takes care of her cat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.019",
+      "expression": "have trouble",
+      "meaning_ru": "испытывать трудности",
+      "pos": "phrase",
+      "example": "I have trouble sleeping.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o01.020",
+      "expression": "make an appointment",
+      "meaning_ru": "записаться на приём, назначить встречу",
+      "pos": "phrase",
+      "example": "I need to make an appointment.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +468,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (сделать всё возможное). Try to ___ in the exam.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.013.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Make sure the door is locked.» объясни по-русски значение выражения «make sure».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.013.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (убедиться, проверить). Please ___ you have your passport.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.014.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take your time. There's no rush.» объясни по-русски значение выражения «take your time».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.014.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (не торопиться). You can ___ with the test.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.015.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I hope to have a chance to visit.» объясни по-русски значение выражения «have a chance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.015.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (иметь возможность). I want to ___ to explain.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.016.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Could you do me a favour?» объясни по-русски значение выражения «do a favour».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.016.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оказать услугу). Can you ___ for a friend?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.017.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He wants to make money online.» объясни по-русски значение выражения «make money».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.017.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зарабатывать деньги). It's hard to ___ with this hobby.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.018.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She takes care of her cat.» объясни по-русски значение выражения «take care of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.018.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заботиться о). Can you ___ my plants?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.019.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have trouble sleeping.» объясни по-русски значение выражения «have trouble».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.019.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (испытывать трудности). Do you ___ finding the address?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.020.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I need to make an appointment.» объясни по-русски значение выражения «make an appointment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o01.020.production",
+      "sense_id": "sense.en.a2.lexis.03.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (записаться на приём, назначить встречу). Can I ___ with the dentist?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

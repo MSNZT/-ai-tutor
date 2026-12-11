@@ -216,6 +216,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.018",
+      "expression": "check-in desk",
+      "meaning_ru": "стойка регистрации",
+      "pos": "noun",
+      "example": "Go to the check-in desk first.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.019",
+      "expression": "carry-on bag",
+      "meaning_ru": "ручная кладь",
+      "pos": "noun",
+      "example": "I only have a carry-on bag.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.020",
+      "expression": "gate",
+      "meaning_ru": "выход на посадку",
+      "pos": "noun",
+      "example": "Our flight leaves from gate 12.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.021",
+      "expression": "aisle seat",
+      "meaning_ru": "место у прохода",
+      "pos": "noun",
+      "example": "I'd prefer an aisle seat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.022",
+      "expression": "window seat",
+      "meaning_ru": "место у окна",
+      "pos": "noun",
+      "example": "She booked a window seat.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.023",
+      "expression": "twin room",
+      "meaning_ru": "номер с двумя отдельными кроватями",
+      "pos": "noun",
+      "example": "We booked a twin room.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.024",
+      "expression": "stay",
+      "meaning_ru": "проживание, пребывание",
+      "pos": "noun",
+      "example": "Enjoy your stay.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.025",
+      "expression": "tour guide",
+      "meaning_ru": "гид",
+      "pos": "noun",
+      "example": "Our tour guide speaks English.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.026",
+      "expression": "sightseeing",
+      "meaning_ru": "осмотр достопримечательностей",
+      "pos": "noun",
+      "example": "We went sightseeing in Rome.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.027",
+      "expression": "travel abroad",
+      "meaning_ru": "путешествовать за границу",
+      "pos": "phrase",
+      "example": "I'd like to travel abroad.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.028",
+      "expression": "miss a flight",
+      "meaning_ru": "пропустить рейс",
+      "pos": "phrase",
+      "example": "I don't want to miss a flight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o01.029",
+      "expression": "check out of",
+      "meaning_ru": "выписаться из гостиницы",
+      "pos": "phrase",
+      "example": "We check out of the hotel at ten.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -522,6 +666,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (счёт в ресторане (BrE)). Can I have ___, please?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.018.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Go to the check-in desk first.» объясни по-русски значение выражения «check-in desk».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.018.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стойка регистрации). Show your passport at the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.019.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I only have a carry-on bag.» объясни по-русски значение выражения «carry-on bag».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.019.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ручная кладь). Put your ___ under the seat.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.020.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our flight leaves from gate 12.» объясни по-русски значение выражения «gate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.020.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выход на посадку). Boarding starts at ___ 7.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.021.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd prefer an aisle seat.» объясни по-русски значение выражения «aisle seat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.021.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (место у прохода). Could I have an ___, please?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.022.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She booked a window seat.» объясни по-русски значение выражения «window seat».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.022.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (место у окна). I like looking outside, so I want a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.023.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We booked a twin room.» объясни по-русски значение выражения «twin room».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.023.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (номер с двумя отдельными кроватями). Two separate beds, please. A ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.024.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Enjoy your stay.» объясни по-русски значение выражения «stay».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.024.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проживание, пребывание). We had a pleasant ___ at the hotel.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.025.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Our tour guide speaks English.» объясни по-русски значение выражения «tour guide».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.025.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (гид). Ask the ___ about the castle.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.026.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We went sightseeing in Rome.» объясни по-русски значение выражения «sightseeing».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.026.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (осмотр достопримечательностей). We plan to go ___ tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.027.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like to travel abroad.» объясни по-русски значение выражения «travel abroad».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.027.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (путешествовать за границу). Do you often ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.028.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I don't want to miss a flight.» объясни по-русски значение выражения «miss a flight».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.028.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пропустить рейс). Leave early so you don't ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.029.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o01.029",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We check out of the hotel at ten.» объясни по-русски значение выражения «check out of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o01.029.production",
+      "sense_id": "sense.en.a2.lexis.01.o01.029",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выписаться из гостиницы). When do you ___ the hostel?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

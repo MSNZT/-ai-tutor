@@ -216,6 +216,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.018",
+      "expression": "rash",
+      "meaning_ru": "сыпь",
+      "pos": "noun",
+      "example": "I have a rash on my arm.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.019",
+      "expression": "painkiller",
+      "meaning_ru": "обезболивающее",
+      "pos": "noun",
+      "example": "She asked a pharmacist about a painkiller.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.020",
+      "expression": "pharmacy",
+      "meaning_ru": "аптека",
+      "pos": "noun",
+      "example": "There's a pharmacy nearby.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.021",
+      "expression": "sneeze",
+      "meaning_ru": "чихать",
+      "pos": "verb",
+      "example": "I sneeze when it's dusty.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.022",
+      "expression": "injury",
+      "meaning_ru": "травма",
+      "pos": "noun",
+      "example": "He has a knee injury.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.023",
+      "expression": "upload",
+      "meaning_ru": "загружать на сервер",
+      "pos": "verb",
+      "example": "Please upload your homework.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.024",
+      "expression": "file",
+      "meaning_ru": "файл",
+      "pos": "noun",
+      "example": "Open the file on your computer.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.025",
+      "expression": "keyboard",
+      "meaning_ru": "клавиатура",
+      "pos": "noun",
+      "example": "My keyboard is broken.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.026",
+      "expression": "headphones",
+      "meaning_ru": "наушники",
+      "pos": "noun",
+      "example": "She uses headphones to listen to music.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.027",
+      "expression": "log in",
+      "meaning_ru": "войти в систему",
+      "pos": "phrase",
+      "example": "Log in to your account.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.028",
+      "expression": "pass an exam",
+      "meaning_ru": "сдать экзамен",
+      "pos": "phrase",
+      "example": "I hope to pass an exam next week.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.01.o02.029",
+      "expression": "revise",
+      "meaning_ru": "повторять учебный материал (BrE)",
+      "pos": "verb",
+      "example": "I'm revising for my exam.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -522,6 +666,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (чувствовать головокружение). Sometimes I ___ when I stand up.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.018.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I have a rash on my arm.» объясни по-русски значение выражения «rash».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.018.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сыпь). The doctor looked at the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.019.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She asked a pharmacist about a painkiller.» объясни по-русски значение выражения «painkiller».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.019.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (обезболивающее). I asked whether this ___ was suitable.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.020.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a pharmacy nearby.» объясни по-русски значение выражения «pharmacy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.020.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (аптека). Where's the nearest ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.021.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I sneeze when it's dusty.» объясни по-русски значение выражения «sneeze».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.021.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чихать). I often ___ in spring.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.022.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He has a knee injury.» объясни по-русски значение выражения «injury».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.022.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (травма). The doctor checked her ankle ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.023.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please upload your homework.» объясни по-русски значение выражения «upload».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.023.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (загружать на сервер). I need to ___ the photo to the website.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.024.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Open the file on your computer.» объясни по-русски значение выражения «file».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.024.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (файл). Please send me the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.025.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My keyboard is broken.» объясни по-русски значение выражения «keyboard».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.025.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (клавиатура). I type on a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.026.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She uses headphones to listen to music.» объясни по-русски значение выражения «headphones».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.026.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (наушники). I need ___ for my laptop.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.027.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Log in to your account.» объясни по-русски значение выражения «log in».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.027.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (войти в систему). Please ___ before you start.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.028.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I hope to pass an exam next week.» объясни по-русски значение выражения «pass an exam».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.028.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сдать экзамен). You need to study to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.029.recognition",
+      "sense_id": "sense.en.a2.lexis.01.o02.029",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm revising for my exam.» объясни по-русски значение выражения «revise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.01.o02.029.production",
+      "sense_id": "sense.en.a2.lexis.01.o02.029",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (повторять учебный материал (BrE)). I need to ___ before the test.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

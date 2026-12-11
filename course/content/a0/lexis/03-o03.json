@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.009",
+      "expression": "right",
+      "meaning_ru": "верно, правильно",
+      "pos": "interjection",
+      "example": "Right, let's go.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.010",
+      "expression": "really?",
+      "meaning_ru": "правда? неужели?",
+      "pos": "interjection",
+      "example": "Really? That's nice.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.011",
+      "expression": "great",
+      "meaning_ru": "отлично",
+      "pos": "interjection",
+      "example": "Great! See you tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.03.o03.012",
+      "expression": "not now",
+      "meaning_ru": "не сейчас",
+      "pos": "phrase",
+      "example": "Sorry, not now.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (ещё нет). Finished? — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.009.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Right, let's go.» объясни по-русски значение выражения «right».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.009.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (верно, правильно). A: It's Monday. B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.010.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Really? That's nice.» объясни по-русски значение выражения «really?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.010.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (правда? неужели?). A: I'm from Canada. B: ___",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.011.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Great! See you tomorrow.» объясни по-русски значение выражения «great».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.011.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отлично). A: The room is ready. B: ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.012.recognition",
+      "sense_id": "sense.en.a0.lexis.03.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Sorry, not now.» объясни по-русски значение выражения «not now».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.03.o03.012.production",
+      "sense_id": "sense.en.a0.lexis.03.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (не сейчас). A: Can we go? B: ___, I'm busy.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

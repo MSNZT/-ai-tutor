@@ -192,6 +192,126 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.016",
+      "expression": "wake up",
+      "meaning_ru": "просыпаться",
+      "pos": "phrase",
+      "example": "I wake up at seven.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.017",
+      "expression": "have dinner",
+      "meaning_ru": "ужинать",
+      "pos": "phrase",
+      "example": "We have dinner at eight.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.018",
+      "expression": "get home",
+      "meaning_ru": "добраться домой",
+      "pos": "phrase",
+      "example": "I get home at six.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.019",
+      "expression": "go to work",
+      "meaning_ru": "идти на работу",
+      "pos": "phrase",
+      "example": "I go to work by bus.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.020",
+      "expression": "take a bath",
+      "meaning_ru": "принимать ванну",
+      "pos": "phrase",
+      "example": "I take a bath on Sundays.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.021",
+      "expression": "rest",
+      "meaning_ru": "отдыхать",
+      "pos": "verb",
+      "example": "You need to rest.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.022",
+      "expression": "feel well",
+      "meaning_ru": "хорошо себя чувствовать",
+      "pos": "phrase",
+      "example": "I don't feel well today.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.023",
+      "expression": "toothache",
+      "meaning_ru": "зубная боль",
+      "pos": "noun",
+      "example": "I've got a toothache.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.024",
+      "expression": "backache",
+      "meaning_ru": "боль в спине",
+      "pos": "noun",
+      "example": "He has backache.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o03.025",
+      "expression": "medicine",
+      "meaning_ru": "лекарство",
+      "pos": "noun",
+      "example": "Take your medicine.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +582,186 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (вовремя). Please be ___ for class.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.016.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I wake up at seven.» объясни по-русски значение выражения «wake up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.016.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (просыпаться). What time do you ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.017.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have dinner at eight.» объясни по-русски значение выражения «have dinner».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.017.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ужинать). Let's ___ together tonight.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.018.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I get home at six.» объясни по-русски значение выражения «get home».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.018.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (добраться домой). When do you ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.019.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I go to work by bus.» объясни по-русски значение выражения «go to work».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.019.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (идти на работу). I ___ at eight every morning.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.020.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I take a bath on Sundays.» объясни по-русски значение выражения «take a bath».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.020.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (принимать ванну). I want to ___ before bed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.021.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You need to rest.» объясни по-русски значение выражения «rest».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.021.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отдыхать). Let's ___ for a while.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.022.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I don't feel well today.» объясни по-русски значение выражения «feel well».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.022.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (хорошо себя чувствовать). I ___ again after a good night's sleep.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.023.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I've got a toothache.» объясни по-русски значение выражения «toothache».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.023.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зубная боль). I need a dentist. I have a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.024.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He has backache.» объясни по-русски значение выражения «backache».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.024.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (боль в спине). My back hurts. I've got ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.025.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o03.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take your medicine.» объясни по-русски значение выражения «medicine».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o03.025.production",
+      "sense_id": "sense.en.a1.lexis.02.o03.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (лекарство). The doctor gave me some ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

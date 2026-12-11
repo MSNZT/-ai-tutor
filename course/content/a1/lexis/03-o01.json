@@ -156,6 +156,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.013",
+      "expression": "make the bed",
+      "meaning_ru": "застилать кровать",
+      "pos": "phrase",
+      "example": "I make the bed every morning.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.014",
+      "expression": "have a drink",
+      "meaning_ru": "выпить что-нибудь",
+      "pos": "phrase",
+      "example": "Let's have a drink.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.015",
+      "expression": "take a bus",
+      "meaning_ru": "поехать на автобусе",
+      "pos": "phrase",
+      "example": "We can take a bus to town.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.016",
+      "expression": "do the laundry",
+      "meaning_ru": "стирать бельё",
+      "pos": "phrase",
+      "example": "I do the laundry on Sundays.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.017",
+      "expression": "make a sandwich",
+      "meaning_ru": "сделать бутерброд",
+      "pos": "phrase",
+      "example": "I'll make a sandwich for lunch.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.018",
+      "expression": "have a party",
+      "meaning_ru": "устроить вечеринку",
+      "pos": "phrase",
+      "example": "We're going to have a party.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.019",
+      "expression": "take a look",
+      "meaning_ru": "взглянуть",
+      "pos": "phrase",
+      "example": "Take a look at this photo.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o01.020",
+      "expression": "do the cleaning",
+      "meaning_ru": "заниматься уборкой",
+      "pos": "phrase",
+      "example": "I do the cleaning on Fridays.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +468,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (веселиться). ___ at the party!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.013.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I make the bed every morning.» объясни по-русски значение выражения «make the bed».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.013.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (застилать кровать). Please ___ before you leave.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.014.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's have a drink.» объясни по-русски значение выражения «have a drink».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.014.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выпить что-нибудь). Would you like to ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.015.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We can take a bus to town.» объясни по-русски значение выражения «take a bus».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.015.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (поехать на автобусе). Let's ___ instead of walking.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.016.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I do the laundry on Sundays.» объясни по-русски значение выражения «do the laundry».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.016.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стирать бельё). It's time to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.017.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll make a sandwich for lunch.» объясни по-русски значение выражения «make a sandwich».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.017.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сделать бутерброд). Can you ___ for me?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.018.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We're going to have a party.» объясни по-русски значение выражения «have a party».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.018.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (устроить вечеринку). Let's ___ on Saturday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.019.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Take a look at this photo.» объясни по-русски значение выражения «take a look».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.019.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взглянуть). Can you ___ at my work?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.020.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I do the cleaning on Fridays.» объясни по-русски значение выражения «do the cleaning».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o01.020.production",
+      "sense_id": "sense.en.a1.lexis.03.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заниматься уборкой). We need to ___ today.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

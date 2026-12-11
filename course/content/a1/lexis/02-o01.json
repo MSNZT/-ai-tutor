@@ -180,6 +180,114 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.015",
+      "expression": "notebook",
+      "meaning_ru": "тетрадь, блокнот",
+      "pos": "noun",
+      "example": "Write it in your notebook.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.016",
+      "expression": "dictionary",
+      "meaning_ru": "словарь",
+      "pos": "noun",
+      "example": "Use a dictionary to check the word.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.017",
+      "expression": "classmate",
+      "meaning_ru": "одноклассник, одногруппник",
+      "pos": "noun",
+      "example": "She's my classmate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.018",
+      "expression": "course",
+      "meaning_ru": "учебный курс",
+      "pos": "noun",
+      "example": "I'm taking an English course.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.019",
+      "expression": "test",
+      "meaning_ru": "тест, проверочная работа",
+      "pos": "noun",
+      "example": "We have a test tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.020",
+      "expression": "science",
+      "meaning_ru": "естественные науки (учебный предмет)",
+      "pos": "noun",
+      "example": "She likes science.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.021",
+      "expression": "meeting",
+      "meaning_ru": "встреча, совещание",
+      "pos": "noun",
+      "example": "The meeting starts at ten.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.022",
+      "expression": "break",
+      "meaning_ru": "перерыв",
+      "pos": "noun",
+      "example": "Let's have a short break.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.02.o01.023",
+      "expression": "salary",
+      "meaning_ru": "зарплата",
+      "pos": "noun",
+      "example": "His salary is paid monthly.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +540,168 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (сдавать (работу)). I need to ___ my assignment.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.015.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Write it in your notebook.» объясни по-русски значение выражения «notebook».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.015.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (тетрадь, блокнот). Open your ___ and write the date.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.016.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Use a dictionary to check the word.» объясни по-русски значение выражения «dictionary».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.016.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (словарь). Look it up in a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.017.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's my classmate.» объясни по-русски значение выражения «classmate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.017.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (одноклассник, одногруппник). I'm studying with a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.018.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm taking an English course.» объясни по-русски значение выражения «course».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.018.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (учебный курс). I want to join a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.019.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We have a test tomorrow.» объясни по-русски значение выражения «test».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.019.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (тест, проверочная работа). I studied for the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.020.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She likes science.» объясни по-русски значение выражения «science».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.020.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (естественные науки (учебный предмет)). We learn about plants in ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.021.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The meeting starts at ten.» объясни по-русски значение выражения «meeting».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.021.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (встреча, совещание). I have a ___ with my manager.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.022.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's have a short break.» объясни по-русски значение выражения «break».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.022.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перерыв). We have a ten-minute ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.023.recognition",
+      "sense_id": "sense.en.a1.lexis.02.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «His salary is paid monthly.» объясни по-русски значение выражения «salary».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.02.o01.023.production",
+      "sense_id": "sense.en.a1.lexis.02.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зарплата). My ___ goes into my bank account.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -108,6 +108,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.009",
+      "expression": "thank you very much",
+      "meaning_ru": "большое спасибо",
+      "pos": "phrase",
+      "example": "Thank you very much for the tea.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.010",
+      "expression": "I'm sorry",
+      "meaning_ru": "мне очень жаль, извините",
+      "pos": "phrase",
+      "example": "I'm sorry I'm late.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.011",
+      "expression": "pardon me",
+      "meaning_ru": "простите (вежливо)",
+      "pos": "phrase",
+      "example": "Pardon me, is this your seat?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.012",
+      "expression": "that's fine",
+      "meaning_ru": "ничего страшного, всё в порядке",
+      "pos": "phrase",
+      "example": "That's fine. Don't worry.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -252,6 +300,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (Ничего страшного). Sorry about the delay. — ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.009.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Thank you very much for the tea.» объясни по-русски значение выражения «thank you very much».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.009.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (большое спасибо). ___ for your help.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.010.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm sorry I'm late.» объясни по-русски значение выражения «I'm sorry».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.010.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (мне очень жаль, извините). ___ about the noise.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.011.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Pardon me, is this your seat?» объясни по-русски значение выражения «pardon me».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.011.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (простите (вежливо)). ___, can I pass?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.012.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's fine. Don't worry.» объясни по-русски значение выражения «that's fine».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.012.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ничего страшного, всё в порядке). A: Sorry I'm late. B: ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

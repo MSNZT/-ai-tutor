@@ -144,6 +144,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.012",
+      "expression": "surname",
+      "meaning_ru": "фамилия",
+      "pos": "noun",
+      "example": "My surname is Brown.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.013",
+      "expression": "number",
+      "meaning_ru": "номер",
+      "pos": "noun",
+      "example": "What's your number?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.014",
+      "expression": "town",
+      "meaning_ru": "небольшой город",
+      "pos": "noun",
+      "example": "I live in a small town.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.015",
+      "expression": "from",
+      "meaning_ru": "из, родом из",
+      "pos": "preposition",
+      "example": "I'm from Spain.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.016",
+      "expression": "language",
+      "meaning_ru": "язык",
+      "pos": "noun",
+      "example": "English is a language.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.017",
+      "expression": "birthday",
+      "meaning_ru": "день рождения",
+      "pos": "noun",
+      "example": "My birthday is in May.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.018",
+      "expression": "years old",
+      "meaning_ru": "лет от роду",
+      "pos": "phrase",
+      "example": "I'm twenty years old.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.019",
+      "expression": "nationality",
+      "meaning_ru": "гражданство, национальность (в анкетах)",
+      "pos": "noun",
+      "example": "Write your nationality on the form.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -342,6 +438,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (улица). What is the name of your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.012.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My surname is Brown.» объясни по-русски значение выражения «surname».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.012.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (фамилия). Please write your ___ here.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.013.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What's your number?» объясни по-русски значение выражения «number».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.013.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (номер). My room ___ is twenty.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.014.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I live in a small town.» объясни по-русски значение выражения «town».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.014.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (небольшой город). This ___ is near the sea.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.015.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm from Spain.» объясни по-русски значение выражения «from».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.015.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (из, родом из). She's ___ Poland.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.016.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «English is a language.» объясни по-русски значение выражения «language».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.016.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (язык). What ___ do you speak?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.017.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My birthday is in May.» объясни по-русски значение выражения «birthday».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.017.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (день рождения). Happy ___!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.018.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm twenty years old.» объясни по-русски значение выражения «years old».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.018.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (лет от роду). My sister is twelve ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.019.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Write your nationality on the form.» объясни по-русски значение выражения «nationality».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.019.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (гражданство, национальность (в анкетах)). What's your ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

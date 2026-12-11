@@ -180,6 +180,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.015",
+      "expression": "see what I mean?",
+      "meaning_ru": "понимаешь, что я имею в виду?",
+      "pos": "phrase",
+      "example": "It's too expensive, see what I mean?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.016",
+      "expression": "you're right",
+      "meaning_ru": "ты прав",
+      "pos": "phrase",
+      "example": "You're right. It's too late.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.017",
+      "expression": "I'm not ready",
+      "meaning_ru": "я не готов",
+      "pos": "phrase",
+      "example": "Wait, I'm not ready.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.018",
+      "expression": "that's a good idea",
+      "meaning_ru": "это хорошая идея",
+      "pos": "phrase",
+      "example": "That's a good idea! Let's go.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.019",
+      "expression": "I think so",
+      "meaning_ru": "думаю, да",
+      "pos": "phrase",
+      "example": "I think so, but I'm not sure.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.020",
+      "expression": "I'm afraid not",
+      "meaning_ru": "боюсь, что нет",
+      "pos": "phrase",
+      "example": "I'm afraid not. We're closed.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.021",
+      "expression": "just a minute",
+      "meaning_ru": "одну минуту",
+      "pos": "phrase",
+      "example": "Just a minute, please.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a1.lexis.03.o03.022",
+      "expression": "it depends",
+      "meaning_ru": "зависит от обстоятельств",
+      "pos": "phrase",
+      "example": "It depends on the price.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +528,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (осторожно). ___! The floor is wet.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.015.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's too expensive, see what I mean?» объясни по-русски значение выражения «see what I mean?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.015.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (понимаешь, что я имею в виду?). A: So we need more time. ___",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.016.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You're right. It's too late.» объясни по-русски значение выражения «you're right».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.016.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ты прав). A: It's better to wait. B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.017.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Wait, I'm not ready.» объясни по-русски значение выражения «I'm not ready».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.017.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я не готов). Give me a minute. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.018.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's a good idea! Let's go.» объясни по-русски значение выражения «that's a good idea».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.018.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (это хорошая идея). A: Let's take the bus. B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.019.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I think so, but I'm not sure.» объясни по-русски значение выражения «I think so».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.019.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (думаю, да). A: Is the shop open? B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.020.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm afraid not. We're closed.» объясни по-русски значение выражения «I'm afraid not».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.020.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (боюсь, что нет). A: Can I come in? B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.021.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Just a minute, please.» объясни по-русски значение выражения «just a minute».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.021.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (одну минуту). Wait here. ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.022.recognition",
+      "sense_id": "sense.en.a1.lexis.03.o03.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It depends on the price.» объясни по-русски значение выражения «it depends».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a1.lexis.03.o03.022.production",
+      "sense_id": "sense.en.a1.lexis.03.o03.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (зависит от обстоятельств). A: Are you coming? B: ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

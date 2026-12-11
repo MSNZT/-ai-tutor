@@ -96,6 +96,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.008",
+      "expression": "that's",
+      "meaning_ru": "это, то есть (that is)",
+      "pos": "contraction",
+      "example": "That's my book.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.009",
+      "expression": "what's",
+      "meaning_ru": "что, какой (what is)",
+      "pos": "contraction",
+      "example": "What's this?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.010",
+      "expression": "where's",
+      "meaning_ru": "где (where is)",
+      "pos": "contraction",
+      "example": "Where's the bus stop?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.04.o01.011",
+      "expression": "there's",
+      "meaning_ru": "есть, имеется (there is)",
+      "pos": "contraction",
+      "example": "There's a pen here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -222,6 +270,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (они есть или находятся, сокращение they are). ___ students.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.008.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's my book.» объясни по-русски значение выражения «that's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.008.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (это, то есть (that is)). ___ my phone.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.009.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What's this?» объясни по-русски значение выражения «what's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.009.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (что, какой (what is)). ___ your name?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.010.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Where's the bus stop?» объясни по-русски значение выражения «where's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.010.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (где (where is)). ___ my key?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.011.recognition",
+      "sense_id": "sense.en.a0.lexis.04.o01.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There's a pen here.» объясни по-русски значение выражения «there's».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.04.o01.011.production",
+      "sense_id": "sense.en.a0.lexis.04.o01.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (есть, имеется (there is)). ___ a chair by the door.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

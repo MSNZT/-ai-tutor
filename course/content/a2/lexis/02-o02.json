@@ -168,6 +168,126 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.014",
+      "expression": "return policy",
+      "meaning_ru": "правила возврата товара",
+      "pos": "noun",
+      "example": "Check the return policy before buying.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.015",
+      "expression": "receipt number",
+      "meaning_ru": "номер чека",
+      "pos": "noun",
+      "example": "Enter your receipt number.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.016",
+      "expression": "damaged",
+      "meaning_ru": "повреждённый",
+      "pos": "adjective",
+      "example": "The box was damaged.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.017",
+      "expression": "missing",
+      "meaning_ru": "отсутствующий, потерянный",
+      "pos": "adjective",
+      "example": "One part is missing.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.018",
+      "expression": "customer service",
+      "meaning_ru": "служба поддержки покупателей",
+      "pos": "noun",
+      "example": "I contacted customer service.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.019",
+      "expression": "delivery address",
+      "meaning_ru": "адрес доставки",
+      "pos": "noun",
+      "example": "Change the delivery address online.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.020",
+      "expression": "discount",
+      "meaning_ru": "скидка",
+      "pos": "noun",
+      "example": "Students get a discount.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.021",
+      "expression": "replace",
+      "meaning_ru": "заменить",
+      "pos": "verb",
+      "example": "Can you replace the broken item?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.022",
+      "expression": "collect",
+      "meaning_ru": "забирать (товар, заказ)",
+      "pos": "verb",
+      "example": "Collect your order at the counter.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.02.o02.023",
+      "expression": "cancel",
+      "meaning_ru": "отменять",
+      "pos": "verb",
+      "example": "I need to cancel my appointment.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -402,6 +522,186 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (получить возврат денег). I'd like to ___ for this item.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.014.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Check the return policy before buying.» объясни по-русски значение выражения «return policy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.014.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (правила возврата товара). What's your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.015.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Enter your receipt number.» объясни по-русски значение выражения «receipt number».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.015.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (номер чека). Can I have the ___, please?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.016.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The box was damaged.» объясни по-русски значение выражения «damaged».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.016.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (повреждённый). The item arrived ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.017.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «One part is missing.» объясни по-русски значение выражения «missing».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.017.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отсутствующий, потерянный). A screw is ___ from the package.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.018.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I contacted customer service.» объясни по-русски значение выражения «customer service».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.018.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (служба поддержки покупателей). Please call ___ about the order.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.019.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Change the delivery address online.» объясни по-русски значение выражения «delivery address».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.019.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (адрес доставки). Please confirm your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.020.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Students get a discount.» объясни по-русски значение выражения «discount».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.020.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (скидка). Is there a ___ for children?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.021.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Can you replace the broken item?» объясни по-русски значение выражения «replace».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.021.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (заменить). I'd like you to ___ this charger.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.022.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Collect your order at the counter.» объясни по-русски значение выражения «collect».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.022.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (забирать (товар, заказ)). When can I ___ my parcel?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.023.recognition",
+      "sense_id": "sense.en.a2.lexis.02.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I need to cancel my appointment.» объясни по-русски значение выражения «cancel».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.02.o02.023.production",
+      "sense_id": "sense.en.a2.lexis.02.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (отменять). Can I ___ the order?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

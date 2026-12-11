@@ -96,6 +96,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.008",
+      "expression": "I don't know",
+      "meaning_ru": "я не знаю",
+      "pos": "phrase",
+      "example": "I don't know his name.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.009",
+      "expression": "I don't understand",
+      "meaning_ru": "я не понимаю",
+      "pos": "phrase",
+      "example": "Sorry, I don't understand this word.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.010",
+      "expression": "what does it mean?",
+      "meaning_ru": "что это значит?",
+      "pos": "phrase",
+      "example": "What does it mean in English?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.011",
+      "expression": "a little",
+      "meaning_ru": "немного",
+      "pos": "phrase",
+      "example": "I speak English a little.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -222,6 +270,78 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (ещё один раз). Say it ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.008.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.008",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I don't know his name.» объясни по-русски значение выражения «I don't know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.008.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.008",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я не знаю). A: Where is Jo? B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.009.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.009",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Sorry, I don't understand this word.» объясни по-русски значение выражения «I don't understand».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.009.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.009",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (я не понимаю). Can you repeat that? ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.010.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.010",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What does it mean in English?» объясни по-русски значение выражения «what does it mean?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.010.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.010",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (что это значит?). I see a new word. ___",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.011.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I speak English a little.» объясни по-русски значение выражения «a little».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.011.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.011",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (немного). Please speak ___ more slowly.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
