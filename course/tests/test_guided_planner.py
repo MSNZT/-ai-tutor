@@ -147,3 +147,68 @@ class GuidedPlannerTests(unittest.TestCase):
         host.run()
         self.assertEqual(io.spoken[0],io.spoken[1])
         self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")
+
+    def runtime_at(self,step_id,responses):
+        """Use real course data and planner, with deterministic voice transport."""
+        planner=LessonPlanner(self.session.practice,"guided")
+        while planner.next()["step"]["id"]!=step_id:
+            step=planner.next()["step"]
+            answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
+            self.assertTrue(planner.observe(step["id"],transcript=answer,confirmed=True))
+        class IO:
+            def __init__(self):
+                self.responses=list(responses)
+                self.spoken=[]
+            def speak(self,text):
+                self.spoken.append(text)
+            def capture(self):
+                text=self.responses.pop(0)
+                if text is None or isinstance(text,dict):
+                    return text
+                return {"text":text,"confirmed":True}
+            def close(self):
+                pass
+        class Provider:
+            reviewer="local:fixture"
+            def evaluate(self,system,user,schema):
+                return '{"reply":"Эта фраза используется при знакомстве."}'
+        io=IO()
+        events=[]
+        host=DesktopLesson(self.session,Provider(),io,DesktopPort([],events.append),
+                           profile="guided",clock=lambda:self.now,hands_free=True)
+        run=GuidedDesktopLesson(host)
+        action=run.planner.next()
+        return run,action,io,events
+
+    def test_personal_remediation_reuses_complete_taught_example(self):
+        run,a,io,events=self.runtime_at("meet.03",["не знаю","My name is Alex"])
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertTrue(any("I'm Sam." in line and "имя" in line for line in io.spoken))
+        self.assertEqual(io.spoken.count("What's your name?"),2)
+        task=next(e for e in events if e["event"]=="task")
+        self.assertEqual(task["stimulus"],"What's your name?")
+        self.assertEqual(run.planner.next()["step"]["id"],"meet.04")
+
+    def test_dialogue_help_restores_question_without_revealing_answer(self):
+        run,a,io,_=self.runtime_at("meet.06",["Что значит эта фраза?","Nice to meet you too"])
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.spoken.count("I'm Sam. Nice to meet you."),2)
+        self.assertFalse(any("nice to meet you too" in line.casefold() for line in io.spoken))
+
+    def test_replay_and_continue_keep_step_pending_until_confirmed(self):
+        run,a,io,_=self.runtime_at("yesno.05",["повтори аудио","дальше",{"text":"yes","confirmed":False},"yes"])
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.spoken.count("Are you Sam?"),3)
+        self.assertEqual(run.planner.next()["step"]["id"],"yesno.06")
+
+    def test_mixed_nonanswers_have_finite_budget(self):
+        run,a,io,_=self.runtime_at("greetings.01",["дальше",None]*5)
+        self.assertFalse(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.01")
+
+    def test_unconfirmed_help_does_not_invoke_provider_or_complete(self):
+        run,a,io,_=self.runtime_at("greetings.01",[{"text":"не знаю","confirmed":False}]*3)
+        self.assertFalse(run.step(a["lesson"],a["step"]))
+        self.assertEqual(len(io.spoken),2)
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.01")
