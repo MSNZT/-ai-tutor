@@ -593,3 +593,26 @@ class GuidedPlannerTests(unittest.TestCase):
                         queue.append((done,deferred|{expected}))
                 earlier.update(ids)
             self.assertEqual(planner._next(earlier,set())["action"],"guided_route_complete")
+
+    def test_exact_lexical_exposure_is_not_whole_outcome_mastery(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertEqual(self.session.snapshot("guided")["guided_lexical_exposure"],[])
+        self.assertTrue(p.observe("greetings.01",transcript="Hello",confirmed=True,transcript_reviewed=True))
+        items=self.session.snapshot("guided")["guided_lexical_exposure"]
+        self.assertEqual(len(items),1)
+        self.assertEqual(items[0]["target"],"sense.en.a0.lexis.01.o01.001")
+        self.assertEqual(items[0]["status"],"modeled_exposure_only")
+        self.assertFalse(items[0]["independent_mastery"])
+        self.assertEqual(self.session.practice.history("guided"),[])
+        self.assertEqual(self.session.snapshot("other-guided")["guided_lexical_exposure"],[])
+        self.session.delete_profile("guided")
+        self.assertEqual(self.session.snapshot("guided")["guided_lexical_exposure"],[])
+
+    def test_lexical_alignment_is_exact_and_only_on_models(self):
+        from guided_alignment import load_alignment,exposure_snapshot
+        p=LessonPlanner(self.session.practice,"guided")
+        links=load_alignment(self.session.practice.course)
+        self.assertEqual(len(links[p.plan.route_id]),11)
+        self.assertTrue(all(p.plan.steps[sid][1]["kind"]=="model" for sid in links[p.plan.route_id]))
+        self.assertEqual(exposure_snapshot(p.plan,[{"step_id":"greetings.01","source":"written","observation":"written_match"}],links),[])
+        self.assertEqual(exposure_snapshot(p.plan,[{"step_id":"greetings.03","source":"speech","observation":"transcript_match"}],links),[])
