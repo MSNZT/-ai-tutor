@@ -21,6 +21,7 @@ else:
     from lexical_review import load_review_banks
 
 REVIEW_DAYS=(1,3,7,14,30)
+LEVEL_ORDER=("A0","A1","A2","B1","B2","C1")
 MIN_DELAY=timedelta(days=1)
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
 SCHEMA="""
@@ -196,6 +197,9 @@ class PracticeStore:
                 # Require the latest unassisted positive observation for every
                 # previous practice item; a display or receptive-only card is not enough.
                 known=prior is not None and prior["kind"]=="lexical_unit" and any(k.get("phase")=="production" for k in prior["tasks"]) and all(successful(next((r for r in reversed(prior_rows) if r["task"]==k["id"]),None)) for k in prior["tasks"])
+                reviews=[r for r in prior_rows if r["purpose"]=="scheduled_review"]
+                if reviews and not successful(reviews[-1]):
+                    known=False
                 if known and link["relation"]=="same_meaning_revisit":
                     mode="brief_revisit"
                 elif known and link["relation"] in ("inflection_revisit","contrast_revisit","register_revisit"):
@@ -237,7 +241,8 @@ class PracticeStore:
                 purpose="delayed_practice"
             else:
                 purpose="initial_practice"
-            return result("practice",task=self.course.public_task(target,tid),purpose=purpose,previously_presented=bool(history))
+            timing={"due_at":iso(due)} if purpose in ("delayed_practice","retry_practice") else {}
+            return result("practice",task=self.course.public_task(target,tid),purpose=purpose,previously_presented=bool(history),**timing)
         if varied:
             reviews=[r for r in rows if r["purpose"]=="scheduled_review"]
             last=reviews[-1] if reviews else initial_rows[-1]
@@ -256,7 +261,7 @@ class PracticeStore:
             def last_seen(task):
                 return max((r["presented_at"] for r in rows if r["task"]==task["id"]),default="")
             chosen=min(candidates,key=last_seen)
-            return result("review_due",task=self.course.public_task(target,chosen["id"]),purpose="scheduled_review",previously_presented=bool(last_seen(chosen)),initial_practice_complete=True,review_context="additional_authored" if chosen is candidates[0] else "original_practice")
+            return result("review_due",task=self.course.public_task(target,chosen["id"]),purpose="scheduled_review",previously_presented=bool(last_seen(chosen)),initial_practice_complete=True,due_at=iso(due),review_context="additional_authored" if chosen is candidates[0] else "original_practice")
         # All practice stages have current positive observations. Reusing an
         # already seen task is explicitly review, not independent recall.
         last_task=t["tasks"][-1]
@@ -269,7 +274,7 @@ class PracticeStore:
             streak+=1
         due=parse(last["completed_at"])+timedelta(days=REVIEW_DAYS[min(streak,len(REVIEW_DAYS)-1)])
         if now>=due:
-            return result("review_due",task=self.course.public_task(target,last_task["id"]),purpose="scheduled_review",previously_presented=True,initial_practice_complete=True)
+            return result("review_due",task=self.course.public_task(target,last_task["id"]),purpose="scheduled_review",previously_presented=True,initial_practice_complete=True,due_at=iso(due))
         return result("review_wait",due_at=iso(due),initial_practice_complete=True,reason="scheduled_spacing")
 
     def plan_target(self,profile,target):
@@ -312,6 +317,88 @@ class PracticeStore:
             return {**choices[0],"mastery_status":"not_validated"}
         return {"action":"no_ready_task","waiting":len(waiting),"blocked":len(blocked),
                 "next_due_at":min((a["due_at"] for a in waiting),default=None),"mastery_status":"not_validated"}
+
+    def plan_session(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6):
+        """One recommendation for a bounded session with cumulative reviews.
+
+        Counts actual presentations and introductions in the local ledger from a
+        caller-supplied fixed session start. Earlier levels contribute due work,
+        never fresh introductions. Not a reservation or a proficiency decision.
+        Session boundaries and total time remain the caller's responsibility.
+        """
+        check_profile(profile)
+        if level not in LEVEL_ORDER:
+            raise ValueError("Unknown level")
+        if type(max_reviews) is not int or type(max_new_targets) is not int or not 0<=max_reviews<=500 or not 0<=max_new_targets<=500:
+            raise ValueError("Invalid session budgets")
+        now=self._now()
+        start=utc(started_at)
+        if start>now:
+            raise ValueError("Session starts in the future")
+        start_text=iso(start)
+        with self._connection() as db:
+            taught,attempts=self._history(db,profile)
+        # Budget is based on actual recorded presentations, not how many times
+        # the caller asks for a recommendation. Resuming doesn't consume again.
+        review_purposes={"scheduled_review","delayed_practice","retry_practice"}
+        used_reviews=sum(r["purpose"] in review_purposes and r["presented_at"]>=start_text
+                         for rows in attempts.values() for r in rows)
+        introduced={t:at for t,at in taught.items()}
+        for tid,rows in attempts.items():
+            first=min(r["presented_at"] for r in rows)
+            introduced[tid]=min(introduced.get(tid,first),first)
+        used_new=sum(at>=start_text for at in introduced.values())
+        meta={"session_started_at":start_text,"review_presentations":used_reviews,
+              "new_targets_started":used_new,"max_reviews":max_reviews,
+              "max_new_targets":max_new_targets,"mastery_status":"not_validated"}
+        active=next((r for rows in attempts.values() for r in rows if r["completed_at"] is None),None)
+        if active:
+            return {**self._action(active["target"],taught,attempts,now),**meta}
+        current=LEVEL_ORDER.index(level)
+        targets=[t for t in self.course.targets.values()
+                 if LEVEL_ORDER.index(t["level"])<=current and (domain is None or t["domain"]==domain)]
+        if not any(t["level"]==level for t in targets):
+            raise ValueError("Unknown or empty level/domain")
+        due,continuing,new,waiting=[],[],[],[]
+        blocked=0
+        new_available=False
+        for t in targets:
+            tid=t["id"]
+            known=tid in introduced
+            if t["level"]!=level and not known:
+                continue
+            # An unintroduced, teachable target cannot produce a due review.
+            # Only materialize the first fresh candidate, not hundreds of cards.
+            if not known and t["teaching_required"] and t["text_ready"] and (new or used_new>=max_new_targets):
+                new_available=True
+                continue
+            action=self._action(tid,taught,attempts,now)
+            kind=action["action"]
+            if kind=="review_due" or kind=="practice" and action["purpose"] in review_purposes:
+                due.append(action)
+            elif kind in ("teach","practice") and t["level"]==level:
+                if known:
+                    continuing.append(action)
+                else:
+                    new_available=True
+                    if used_new<max_new_targets:
+                        new.append(action)
+            elif kind=="review_wait":
+                waiting.append(action)
+            elif kind=="blocked":
+                blocked+=1
+        due.sort(key=lambda a:a["due_at"])
+        info={**meta,"review_backlog":len(due),"waiting":len(waiting),"blocked":blocked,
+              "next_due_at":min((a["due_at"] for a in waiting),default=None)}
+        if due and used_reviews<max_reviews:
+            return {**due[0],**info}
+        if continuing:
+            return {**continuing[0],**info}
+        if new and used_new<max_new_targets:
+            return {**new[0],**info}
+        return {"action":"no_ready_task","reason":"session_budget_exhausted"
+                if (due and used_reviews>=max_reviews) or (new_available and used_new>=max_new_targets)
+                else "no_eligible_target",**info}
 
     def mark_taught(self,profile,target):
         check_profile(profile)

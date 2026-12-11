@@ -152,3 +152,68 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(plan["lexical_link"]["relation"],"inflection_revisit")
         distinct="sense.en.b2.lexis.02.o02.001"
         self.assertEqual(self.store.plan_target("p",distinct)["teaching_mode"],"distinct_sense")
+
+    def test_cumulative_session_review_and_budgets(self):
+        target="sense.en.a0.lexis.01.o01.001"
+        self.store.mark_taught("p",target)
+        for _ in range(2):
+            self.answer(self.store.present("p",target))
+        self.advance(1)
+        start=self.time
+        def plan():
+            return self.store.plan_session("p","A1","lexis",started_at=start,max_reviews=1,max_new_targets=1)
+        due=plan()
+        self.assertEqual(due["target"],target)
+        self.assertEqual(due["action"],"review_due")
+        self.assertEqual(due["review_presentations"],0)
+        first=self.store.present("p",target)
+        self.assertEqual(plan()["action"],"resume")
+        self.assertEqual(plan()["review_presentations"],1)
+        self.answer(first)
+        new=plan()
+        self.assertEqual(new["action"],"teach")
+        self.assertIn(".a1.",new["target"])
+        self.store.mark_taught("p",new["target"])
+        for _ in range(2):
+            next_action=plan()
+            self.assertEqual(next_action["target"],new["target"])
+            self.assertEqual(next_action["new_targets_started"],1)
+            self.answer(self.store.present("p",new["target"]))
+        done=plan()
+        self.assertEqual(done["action"],"no_ready_task")
+        self.assertEqual(done["reason"],"session_budget_exhausted")
+        self.assertEqual(done["review_presentations"],1)
+        self.assertEqual(done["new_targets_started"],1)
+
+    def test_session_oldest_due_first_and_profile_isolation(self):
+        first="sense.en.a0.lexis.01.o01.001"
+        second="sense.en.a0.lexis.01.o01.002"
+        for sid in (first,second):
+            self.store.mark_taught("p",sid)
+            for _ in range(2):
+                self.answer(self.store.present("p",sid))
+            self.advance(1)
+        start=self.time
+        a=self.store.plan_session("p","A2","lexis",started_at=start,max_reviews=2,max_new_targets=0)
+        self.assertEqual(a["target"],first)
+        self.assertEqual(a["review_backlog"],2)
+        self.answer(self.store.present("p",first))
+        b=self.store.plan_session("p","A2","lexis",started_at=start,max_reviews=2,max_new_targets=0)
+        self.assertEqual(b["target"],second)
+        other=self.store.plan_session("other","A2","lexis",started_at=start,max_reviews=2,max_new_targets=0)
+        self.assertEqual(other["review_backlog"],0)
+        self.assertEqual(other["action"],"no_ready_task")
+        with self.assertRaisesRegex(ValueError,"future"):
+            self.store.plan_session("p","A2","lexis",started_at=start+timedelta(days=1))
+
+    def test_failed_additional_review_blocks_shortcut_for_later_revisit(self):
+        prior="sense.en.a0.lexis.03.o01.008"
+        revisit="sense.en.a1.lexis.01.o01.001"
+        self.store.mark_taught("p",prior)
+        for _ in range(2):
+            self.answer(self.store.present("p",prior))
+        self.advance(1)
+        self.answer(self.store.present("p",prior),rating="not_demonstrated")
+        plan=self.store.plan_target("p",revisit)
+        self.assertEqual(plan["teaching_mode"],"new")
+        self.assertFalse(plan["prior_practice_observed"])
