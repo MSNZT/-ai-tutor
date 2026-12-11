@@ -37,7 +37,7 @@ def build(root=ROOT, check=False):
         if entry["sha256"] != digest or not path.is_file() or path.read_bytes() != raw:
             changes.append((path, raw, entry, digest))
     for level in LEVELS:
-        keys, contexts = [], []
+        keys, contexts, task_contexts = [], [], []
         for suffix in ("reading_writing", "interaction"):
             source_path = f"authoring/skills/{level}_{suffix}.json"
             source = json.loads((root / source_path).read_text(encoding="utf-8"))
@@ -60,8 +60,14 @@ def build(root=ROOT, check=False):
                     tid = f"task.{oid}.case.{i}"
                     keys.append({"task_id":tid,"material_id":iid,"revision":1,"outcome_id":oid,"criterion":t["criterion"],"rubric_dimensions":DIMENSIONS[r["domain"]],"status":"draft"})
                     transfer="stimulus" in t
-                    if transfer and (i!=3 or r["domain"] not in ("reading","writing") or kind!="none" or modality!="text"):
+                    if transfer and (i!=3 or kind=="audio_script" or (modality,kind) not in (("text","none"),("speech","interlocutor_policy"))):
                         raise ValueError("Invalid skill transfer source")
+                    if "private_context" in t:
+                        if not transfer or modality!="speech" or kind!="interlocutor_policy":
+                            raise ValueError("Unexpected task-local private context")
+                        task_contexts.append({"task_id":tid,"material_id":iid,"revision":1,"kind":"interlocutor_policy","content":t["private_context"],"status":"draft"})
+                    elif transfer and modality=="speech":
+                        raise ValueError("Speech transfer requires its own role")
                     task={"id":tid,"sequence":i,"modality":modality,"prompt":t["prompt"],"assistance":"none" if transfer else "allowed_recorded","evidence_candidate":MODALITIES[modality],"availability":CONTEXT[kind]}
                     if transfer:
                         task["stimulus"]=t["stimulus"]
@@ -70,7 +76,10 @@ def build(root=ROOT, check=False):
                     contexts.append({"material_id":iid,"revision":1,"kind":kind,"content":r["private_context"],"status":"draft"})
                 payload = {"schema_version":1,"id":iid,"revision":1,"kind":"skill_case","level":r["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":r["title"],"instructions":r["strategy"],"domain":r["domain"],"stimulus":r["stimulus"],"context_kind":kind,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":TRANSFER_LIMITS if len(tasks)==3 else LIMITS}
                 emit(entry, payload)
-        emit(score_index[level.upper()], {"schema_version":1,"level":level.upper(),"keys":keys,"contexts":contexts})
+        score={"schema_version":1,"level":level.upper(),"keys":keys,"contexts":contexts}
+        if task_contexts:
+            score["task_contexts"]=task_contexts
+        emit(score_index[level.upper()], score)
     if seen != set(expected) or set(index) != {f"material.{oid}.case" for oid in seen}:
         raise ValueError("Skill authoring coverage mismatch")
     if changes and check:

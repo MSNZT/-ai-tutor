@@ -156,6 +156,7 @@ def validate(root, release=False):
     audio_tasks = {}
     audio_clips = {}
     skill_contexts = {}
+    skill_transfer_contexts = {}
     lexical_senses = set()
     for kind in ("materials", "assessments", "assets"):
         index = {}
@@ -193,6 +194,8 @@ def validate(root, release=False):
                             if tid in skill_tasks:
                                 errors.append(f"duplicate skill task ID: {tid}")
                             skill_tasks[tid] = (item["id"],item["revision"],item["objective_ids"][0],payload["level"],payload["domain"])
+                            if task.get("sequence")==3 and task["modality"]=="speech":
+                                skill_transfer_contexts[tid]=(item["id"],item["revision"],"interlocutor_policy",payload["level"])
                         if payload["context_kind"] != "none":
                             skill_contexts[item["id"]] = (item["revision"],payload["context_kind"],payload["level"])
                     if item["kind"] == "audio_unit":
@@ -251,7 +254,7 @@ def validate(root, release=False):
         errors.append(f"invalid lexical progression: {e}")
     if set(skill_tasks) & (set(grammar_tasks) | set(lexical_tasks)):
         errors.append("duplicate cross-domain skill task ID")
-    errors.extend(check_skill_keys(root, m.get("skill_scoring", []), read, skill_tasks, skill_contexts, LEVELS))
+    errors.extend(check_skill_keys(root, m.get("skill_scoring", []), read, skill_tasks, skill_contexts, LEVELS, skill_transfer_contexts))
     if set(audio_tasks) & (set(grammar_tasks) | set(lexical_tasks) | set(skill_tasks)):
         errors.append("duplicate cross-domain audio task ID")
     errors.extend(check_audio_keys(root, m.get("audio_scoring", []), read, audio_tasks, audio_clips, LEVELS))

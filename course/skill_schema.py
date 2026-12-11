@@ -34,14 +34,14 @@ def check_skill(payload, objectives):
     if set(payload) != allowed:
         errors.append("invalid skill public fields (private data forbidden)")
     tasks = payload["tasks"]
-    if not isinstance(tasks, list) or len(tasks) not in ((2,3) if domain in ("reading","writing") else (2,)):
+    if not isinstance(tasks, list) or len(tasks) not in ((2,3) if context!="audio_script" else (2,)):
         return errors + ["invalid skill case practice count"]
     for i, t in enumerate(tasks, 1):
         transfer=i==3
         if set(t) != (TASK_FIELDS|{"stimulus"} if transfer else TASK_FIELDS):
             errors.append("invalid skill public task fields")
             continue
-        if transfer and (context!="none" or t["modality"]!="text" or not nonempty(t["stimulus"]) or normalized(t["stimulus"])==normalized(payload["stimulus"])):
+        if transfer and ((t["modality"],context) not in (("text","none"),("speech","interlocutor_policy")) or not nonempty(t["stimulus"]) or normalized(t["stimulus"])==normalized(payload["stimulus"])):
             errors.append("invalid skill transfer context")
         if t["id"] != f"task.{oid}.case.{i}" or t["sequence"] != i or not nonempty(t["prompt"]):
             errors.append("invalid skill task identity")
@@ -55,7 +55,9 @@ def check_skill(payload, objectives):
             errors.append("speaking requires speech")
     return errors
 
-def check_skill_keys(root, entries, read, tasks, contexts, levels):
+def check_skill_keys(root, entries, read, tasks, contexts, levels, transfer_contexts=None):
+    transfer_contexts=transfer_contexts or {}
+    seen_transfer=set()
     errors, keyed, seen_contexts, seen_levels = [], set(), set(), set()
     for entry in entries:
         level = entry["level"]
@@ -78,6 +80,13 @@ def check_skill_keys(root, entries, read, tasks, contexts, levels):
             if not nonempty(key["criterion"]) or key["status"] != "draft":
                 errors.append(f"invalid skill criterion: {tid}")
             keyed.add(tid)
+        if set(data) not in ({"schema_version","level","keys","contexts"},{"schema_version","level","keys","contexts","task_contexts"}):
+            errors.append("invalid skill scorer payload fields")
+        for ctx in data.get("task_contexts",[]):
+            tid=ctx["task_id"]
+            if set(ctx)!={"task_id","material_id","revision","kind","content","status"} or tid in seen_transfer or transfer_contexts.get(tid)!=(ctx["material_id"],ctx["revision"],ctx["kind"],level) or not nonempty(ctx["content"]) or ctx["status"]!="draft":
+                errors.append(f"invalid/duplicate private task role: {tid}")
+            seen_transfer.add(tid)
         for ctx in data["contexts"]:
             mid = ctx["material_id"]
             if set(ctx) != {"material_id","revision","kind","content","status"} or mid in seen_contexts or contexts.get(mid) != (ctx["revision"],ctx["kind"],level) or not nonempty(ctx["content"]) or ctx["status"] != "draft":
@@ -85,6 +94,8 @@ def check_skill_keys(root, entries, read, tasks, contexts, levels):
             seen_contexts.add(mid)
     if keyed != set(tasks):
         errors.append("missing/unknown skill scoring keys")
+    if seen_transfer != set(transfer_contexts):
+        errors.append("missing/unknown private task roles")
     if seen_contexts != set(contexts):
         errors.append("missing/unknown private skill contexts")
     return errors
