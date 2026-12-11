@@ -43,3 +43,21 @@ class TrajectoryTests(unittest.TestCase):
         m["trajectory"]["sha256"]="0"*64
         with self.assertRaisesRegex(ValueError,"hash mismatch"):
             load_trajectory(ROOT,m,self.c.package.outcomes(),read)
+
+    def test_chronology_audit_distinguishes_recommendations_and_bank_links(self):
+        from curriculum_audit import chronology
+        report=chronology(self.c)
+        self.assertEqual(report["phase_count"],24)
+        self.assertEqual(report["outcome_count"],371)
+        self.assertEqual(report["dependency_edges"]["recommended"],243)
+        self.assertEqual(len(report["recommended_order_warnings"]),35)
+        self.assertEqual(report["hard_order_violations"],[])
+        self.assertEqual(sum(p["outcomes"] for p in report["phases"]),371)
+        first,second,third=report["phases"][:3]
+        self.assertEqual((first["guided_lessons"],first["guided_steps"]),(8,62))
+        self.assertEqual((second["guided_lessons"],second["guided_steps"]),(27,178))
+        self.assertEqual(second["guided_mapped_outcomes"],19)
+        self.assertEqual(len(second["explicit_bank_case_links"]),3)
+        self.assertGreater(third["bank_tasks"],0)
+        self.assertEqual(third["guided_steps"],0)
+        self.assertGreater(sum(p["bank_tasks"] for p in report["phases"]),1000)
