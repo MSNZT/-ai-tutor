@@ -36,3 +36,17 @@ class RemainingDiagnosticsTests(unittest.TestCase):
         new={j["clip_id"] for j in jobs if j["source_kind"]=="delayed"}
         self.assertEqual(new,{t["clip_id"] for t in self.d.tasks() if t["clip_id"]})
         self.assertEqual(len(new),49)
+
+    def test_all_text_pairs_routed_without_private_context(self):
+        from grammar_diagnostics import TextDiagnostic
+        text=TextDiagnostic(ROOT,allow_draft=True)
+        self.assertEqual(text.coverage()["paired"],263)
+        for t in self.d.tasks():
+            oid=t["outcome_id"]
+            if t["modality"]=="text":
+                self.assertEqual(text.task_id(oid,"delayed"),t["id"])
+                self.assertNotIn("segments",text.public_task(t["id"]))
+                self.assertNotIn("role",text.scorer_reference(t["id"]))
+            else:
+                with self.assertRaisesRegex(ValueError,"text substitution not permitted"):
+                    text.task_id(oid,"delayed")

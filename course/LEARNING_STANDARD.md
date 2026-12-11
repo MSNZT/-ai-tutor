@@ -27,3 +27,5 @@ Draft.26: TextDiagnostic is the combined written grammar/lexis catalogue. A sing
 Draft.27: shared text diagnostics cover grammar, lexis, reading and writing. Reading/writing require a fresh stimulus and separate rubric. Textual evidence is not evidence of oral or acoustic competence. Same seven-day draft policy, no automatic promotion.
 
 Draft.28: all outcomes now have an initial and a delayed draft context. RemainingDiagnostic is a read-only catalogue; it does not authorize presentation or credit. The exact initial modality and requirements are retained. The 7-day text ledger is not yet a unified multimodal runtime. Oral/acoustic evidence must come from real recordings and reviewed audio, not transcripts; no stage is promoted solely by structural coverage.
+
+Draft.29: TextDiagnostic routes all 263 written pairs through a single exposure ledger. It refuses 108 non-text pairs, including acoustic and interactive tasks; remaining catalogue does not provide evidence capture. Existing databases stay pinned to their course manifest.

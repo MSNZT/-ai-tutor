@@ -15,11 +15,13 @@ if __package__:
     from .validate import load,read,LEVELS
     from .grammar_diagnostic_schema import checked,load_delayed
     from .checkpoint_schema import read_checked
+    from .remaining_diagnostic_schema import load_remaining
 else:
     from reader import CoursePackage
     from validate import load,read,LEVELS
     from grammar_diagnostic_schema import checked,load_delayed
     from checkpoint_schema import read_checked
+    from remaining_diagnostic_schema import load_remaining
 
 MIN_DELAY=timedelta(days=7)
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
@@ -45,7 +47,7 @@ def profile_ok(profile):
         raise ValueError("Invalid profile")
 
 class TextDiagnostic:
-    DOMAINS=("grammar","lexis","reading","writing")
+    DOMAINS=("grammar","lexis","reading","writing","listening","speaking","phonology","pragmatics","integration")
     def __init__(self,root=None,*,allow_draft=False):
         self.package=CoursePackage(root,allow_draft=allow_draft)
         self.root=self.package.root
@@ -55,9 +57,17 @@ class TextDiagnostic:
         outcomes={o["id"]:o for o in self.package.outcomes()}
         tasks,keys=[],[]
         for domain in self.DOMAINS:
+            if domain not in ("grammar","lexis","reading","writing"):
+                continue
             ts,ks=load_delayed(self.root,self.manifest,outcomes,read,LEVELS,domain=domain)
             tasks.extend(ts)
             keys.extend(ks)
+        if set(self.DOMAINS)-{"grammar","lexis","reading","writing"}:
+            remaining,private=load_remaining(self.root,self.manifest,outcomes,read)
+            selected=[t for t in remaining if t["domain"] in self.DOMAINS and t["modality"]=="text"]
+            selected_ids={t["id"] for t in selected}
+            tasks.extend(selected)
+            keys.extend(k for k in private if k["task_id"] in selected_ids)
         self._blocked={}
         self._tasks={}
         self._keys={}
@@ -89,8 +99,10 @@ class TextDiagnostic:
             raise ValueError("Missing initial diagnostic coverage")
         for t in tasks:
             self._pairs[t["outcome_id"]]["delayed"]=t["id"]
-            self._tasks[t["id"]]=t
-        self._keys.update({k["task_id"]:k for k in keys})
+            self._tasks[t["id"]]={name:deepcopy(t[name]) for name in ("id","outcome_id","domain","modality","stimulus","prompt","assistance","availability")}
+        self._keys.update({k["task_id"]:{name:deepcopy(k[name]) for name in ("task_id","outcome_id","criterion","dimensions","status")} for k in keys})
+        if any("delayed" not in p for p in self._pairs.values()):
+            raise ValueError("Missing delayed text pair")
     def coverage(self):
         return {"initial":len(self._pairs),"paired":sum("delayed" in p for p in self._pairs.values()),"status":"draft_not_calibrated"}
     def blocked_outcomes(self):
