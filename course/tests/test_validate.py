@@ -22,6 +22,9 @@ class TestCourseValidator(unittest.TestCase):
         shutil.copytree(ROOT / "content", self.root / "content")
         shutil.copytree(ROOT / "scoring", self.root / "scoring")
         shutil.copytree(ROOT / "assessments", self.root / "assessments")
+        shutil.copytree(ROOT / "authoring" / "lessons", self.root / "authoring" / "lessons")
+        for path in ROOT.glob("*.py"):
+            shutil.copy(path,self.root/path.name)
 
     def edit(self, name, fn):
         path = self.root / name
