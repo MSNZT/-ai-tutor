@@ -26,6 +26,9 @@ def subject_hash(root,manifest,read):
     registry_path="authoring/lessons/index.json"
     registry_raw=read(root,registry_path).read_bytes()
     sources[registry_path]=digest(registry_raw)
+    alignment_path="authoring/lessons/alignment.json"
+    if (root/alignment_path).is_file():
+        sources[alignment_path]=digest(read(root,alignment_path).read_bytes())
     for route in json.loads(registry_raw)["routes"]:
         for key in ("path","extension"):
             if key in route:
