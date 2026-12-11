@@ -17,7 +17,7 @@ class TestCourseValidator(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json", "outcome_policy.json"):
+        for name in ("manifest.json", "standard.json", "outcomes.json", "legacy_inventory.json", "legacy_crosswalk.json", "outcome_policy.json", "trajectory.json"):
             shutil.copy(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "content", self.root / "content")
         shutil.copytree(ROOT / "scoring", self.root / "scoring")

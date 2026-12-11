@@ -15,10 +15,12 @@ if __package__:
     from .reader import CoursePackage
     from .validate import read,load
     from .lexical_review import load_review_banks
+    from .trajectory import load_trajectory
 else:
     from reader import CoursePackage
     from validate import read,load
     from lexical_review import load_review_banks
+    from trajectory import load_trajectory
 
 REVIEW_DAYS=(1,3,7,14,30)
 LEVEL_ORDER=("A0","A1","A2","B1","B2","C1")
@@ -68,6 +70,8 @@ class PracticeCourse:
         self.version=package.metadata()["version"]
         self.manifest_hash=hashlib.sha256((package.root/"manifest.json").read_bytes()).hexdigest()
         self.targets={}
+        self.trajectory=load_trajectory(package.root,load(package.root,"manifest.json"),package.outcomes(),read)
+        self.phase_order={oid:(p["id"],i,j) for phases in self.trajectory.values() for i,p in enumerate(phases) for j,oid in enumerate(p["outcomes"])}
         entries={e["id"]:e for e in package.list_materials()}
         for outcome in package.outcomes():
             oid=outcome["id"]
@@ -363,6 +367,19 @@ class PracticeStore:
                  if LEVEL_ORDER.index(t["level"])<=current and (domain is None or t["domain"]==domain)]
         if not any(t["level"]==level for t in targets):
             raise ValueError("Unknown or empty level/domain")
+        if domain is None:
+            # Fresh introductions rotate by number already introduced in each
+            # outcome, rather than exhausting a whole lexical unit or domain.
+            # Earlier phase gets preference, not a hard prerequisite.
+            counts={}
+            for tid in introduced:
+                if tid in self.course.targets:
+                    oid=self.course.targets[tid]["outcome_id"]
+                    counts[oid]=counts.get(oid,0)+1
+            targets.sort(key=lambda t:(LEVEL_ORDER.index(t["level"]),
+                self.course.phase_order[t["outcome_id"]][1],
+                counts.get(t["outcome_id"],0),
+                self.course.phase_order[t["outcome_id"]][2]))
         due,continuing,new,waiting=[],[],[],[]
         blocked=0
         new_available=False
@@ -397,9 +414,11 @@ class PracticeStore:
         if due and used_reviews<max_reviews:
             return {**due[0],**info}
         if continuing:
-            return {**continuing[0],**info}
+            chosen=continuing[0]
+            return {**chosen,**info,"trajectory_phase":self.course.phase_order[chosen["outcome_id"]][0]}
         if new and used_new<max_new_targets:
-            return {**new[0],**info}
+            chosen=new[0]
+            return {**chosen,**info,"trajectory_phase":self.course.phase_order[chosen["outcome_id"]][0]}
         return {"action":"no_ready_task","reason":"session_budget_exhausted"
                 if (due and used_reviews>=max_reviews) or (new_available and used_new>=max_new_targets)
                 else "no_eligible_target",**info}

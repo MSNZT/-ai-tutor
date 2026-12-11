@@ -111,7 +111,17 @@ class LearnerModel:
             domain["paired_positive_candidates"]+=item["diagnostic"]["paired_positive_candidate"]
             domain["needs_attention"]+=item["needs_attention"]
             domain["runtime_blocked_diagnostics"]+=not (item["diagnostic"]["initial_readiness"]["ready"] and item["diagnostic"]["delayed_readiness"]["ready"])
+        trajectory={}
+        for level,phases in self.course.trajectory.items():
+            trajectory[level]=[]
+            for phase in phases:
+                items=[result[oid] for oid in phase["outcomes"]]
+                trajectory[level].append({"id":phase["id"],"title":phase["title"],"goal":phase["goal"],
+                    "outcomes":len(items),"practice_complete":sum(x["practice"]["all_initial_complete"] for x in items),
+                    "paired_positive_candidates":sum(x["diagnostic"]["paired_positive_candidate"] for x in items),
+                    "runtime_blocked":sum(x["practice"]["runtime_blocked"]>0 for x in items)})
         return {"course_version":self.course.version,"at":stamp(now),"outcomes":result,"levels":bands,
+                "trajectory":trajectory,
                 "active_form":self.diagnostics.active_form(profile),
                 "active_practice":[{"target":r["target"],"attempt_id":r["id"]} for r in active_practice],
                 "active_diagnostic":[{"outcome":r["outcome"],"stage":r["stage"],"attempt_id":r["id"]} for r in active_diagnostic],

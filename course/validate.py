@@ -17,6 +17,7 @@ if __package__:
     from .grammar_diagnostic_schema import load_delayed
     from .remaining_diagnostic_schema import load_remaining
     from .lexical_review import load_review_banks
+    from .trajectory import load_trajectory
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -29,6 +30,7 @@ else:
     from grammar_diagnostic_schema import load_delayed
     from remaining_diagnostic_schema import load_remaining
     from lexical_review import load_review_banks
+    from trajectory import load_trajectory
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -279,6 +281,10 @@ def validate(root, release=False):
             for iid in o[kind]:
                 if iid not in indexes[kind] or oid not in indexes[kind][iid]["objective_ids"]:
                     errors.append(f"broken {kind} reference: {oid}/{iid}")
+    try:
+        load_trajectory(root,m,atomic["outcomes"],read)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
+        errors.append(f"invalid trajectory: {e}")
     if set(m["release_gates"]) != set(LEVELS):
         errors.append("invalid release level set")
     for level in LEVELS:
