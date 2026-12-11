@@ -28,8 +28,8 @@ class LexicalReviewTests(unittest.TestCase):
         for _ in range(2):
             self.record(self.store.present("p",self.sid))
     def test_coverage_and_private_keys(self):
-        targets={t["id"] for t in self.course.targets.values() if t["level"] in ("A0","A1","A2","B1","B2") and t["sense_id"]}
-        self.assertEqual(len(targets),1254)
+        targets={t["id"] for t in self.course.targets.values() if t["level"] in ("A0","A1","A2","B1","B2","C1") and t["sense_id"]}
+        self.assertEqual(len(targets),1482)
         self.assertEqual(set(self.course.review_tasks),targets)
         for sid,t in self.course.review_tasks.items():
             self.assertNotIn("reference",t)

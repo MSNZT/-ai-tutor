@@ -41,3 +41,5 @@ Draft.33: `plan_session(profile,level,domain=None,started_at=...,max_reviews=12,
 Draft.34: B1 lexical review uses the same contextual rotation and receptive-only policy.
 
 Draft.35: B2 lexical review preserves separate polysemous sense identifiers and receptive-only policy.
+
+Draft.36: contextual rotation now covers every existing lexical sense across A0–C1. All observations remain practice; no additional exposure is an automatic proof of mastery.

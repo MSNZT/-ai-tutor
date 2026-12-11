@@ -196,3 +196,6 @@ Draft.33 follow-up CI 48686378172 passed. 222 new B1 review contexts (204 produc
 
 ## Draft.35 B2 lexical retention
 244 new B2 review contexts (210 productive and 34 receptive-only). A0–B2 now 1,254/1,482 senses with additional written review contexts (including 101 numbers). Academic and technical vocabulary, distinct senses, regional vocabulary, pragmatic reactions and idioms. 5,348 original+review practice prompts. No mastery or acoustic evidence claim. CI pending. Next C1; no release gates promoted, V1 unchanged.
+
+## Draft.36 complete lexical context rotation
+228 new C1 review contexts (203 productive and 25 receptive-only). All 1,482 existing lexical sense/expression records now have additional written review contexts (including 101 numbers). Academic argument, research methods, policy, professional collocations, polysemy, false friends, figurative language, register and pragmatics. 5,576 original+review practice prompts (4,094+1,482). This completes contextual rotation coverage of the current inventory, not lexical syllabus breadth, expert review or mastery. CI pending. No release gates promoted, V1 unchanged. Next: content quality audit across review banks, deeper non-grammar teaching and independent multimodal evidence runtime.
