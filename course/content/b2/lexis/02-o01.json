@@ -156,6 +156,126 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.013",
+      "expression": "disagreement",
+      "meaning_ru": "несогласие",
+      "pos": "noun",
+      "example": "There was disagreement about the results.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.014",
+      "expression": "inaccurate",
+      "meaning_ru": "неточный",
+      "pos": "adjective",
+      "example": "The estimate was inaccurate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.015",
+      "expression": "unreliable",
+      "meaning_ru": "ненадёжный",
+      "pos": "adjective",
+      "example": "The old sensor was unreliable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.016",
+      "expression": "reconsider",
+      "meaning_ru": "пересмотреть решение, обдумать заново",
+      "pos": "verb",
+      "example": "We should reconsider our approach.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.017",
+      "expression": "misleadingly",
+      "meaning_ru": "вводя в заблуждение",
+      "pos": "adverb",
+      "example": "The figures were misleadingly presented.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.018",
+      "expression": "underestimate",
+      "meaning_ru": "недооценивать",
+      "pos": "verb",
+      "example": "Don't underestimate the cost.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.019",
+      "expression": "overwhelming",
+      "meaning_ru": "подавляющий, ошеломляющий",
+      "pos": "adjective",
+      "example": "The amount of information was overwhelming.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.020",
+      "expression": "inconsistency",
+      "meaning_ru": "несогласованность, противоречие",
+      "pos": "noun",
+      "example": "The audit revealed an inconsistency.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.021",
+      "expression": "adaptability",
+      "meaning_ru": "способность адаптироваться",
+      "pos": "noun",
+      "example": "Adaptability is useful in a changing workplace.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o01.022",
+      "expression": "implementation",
+      "meaning_ru": "внедрение, реализация",
+      "pos": "noun",
+      "example": "Implementation took several months.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +492,186 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (переоценивать). We may ___ demand.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.013.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was disagreement about the results.» объясни по-русски значение выражения «disagreement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.013.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несогласие). The meeting ended in ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.014.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The estimate was inaccurate.» объясни по-русски значение выражения «inaccurate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.014.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (неточный). Some of the figures are ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.015.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The old sensor was unreliable.» объясни по-русски значение выражения «unreliable».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.015.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ненадёжный). We rejected the results because the device was ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.016.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We should reconsider our approach.» объясни по-русски значение выражения «reconsider».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.016.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пересмотреть решение, обдумать заново). The board may ___ the proposal.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.017.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The figures were misleadingly presented.» объясни по-русски значение выражения «misleadingly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.017.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вводя в заблуждение). The headline was ___ phrased.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.018.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't underestimate the cost.» объясни по-русски значение выражения «underestimate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.018.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (недооценивать). It's easy to ___ the time required.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.019.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The amount of information was overwhelming.» объясни по-русски значение выражения «overwhelming».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.019.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (подавляющий, ошеломляющий). The workload felt ___ at first.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.020.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The audit revealed an inconsistency.» объясни по-русски значение выражения «inconsistency».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.020.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несогласованность, противоречие). We found an ___ in the records.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.021.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Adaptability is useful in a changing workplace.» объясни по-русски значение выражения «adaptability».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.021.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (способность адаптироваться). The role requires ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.022.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Implementation took several months.» объясни по-русски значение выражения «implementation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o01.022.production",
+      "sense_id": "sense.en.b2.lexis.02.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (внедрение, реализация). We need a plan for the ___ of the policy.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

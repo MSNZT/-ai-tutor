@@ -39,3 +39,6 @@ From repo root: `python3 course/corpus_workspace.py --lexicon data/learning_lexi
 
 ## Draft.21 foundational breadth
 271 additional original records, 537 new lexical tasks. {"a0":{"added":76,"taskAdded":152},"a1":{"added":102,"taskAdded":204},"a2":{"added":93,"taskAdded":181}}. Totals 1161 lexical records, 2329 lexical tasks, 3493 total practice prompts. Prior sense IDs preserved by appending; no external corpus imports. A0–A2 everyday life, home, transport, food, personal data, learning, services and irregular verbs; receptive-first colloquial reductions. No claim of complete vocabulary or validated evidence.
+
+## Draft.22 intermediate and advanced breadth
+321 additional original records, 601 new lexical tasks. {"b1":{"added":101,"taskAdded":194},"b2":{"added":113,"taskAdded":206},"c1":{"added":107,"taskAdded":201}}. Totals 1482 lexical records, 2930 lexical tasks, 4094 total practice prompts. Prior sense IDs preserved by appending; no external corpus imports. B1–C1 career, technology, society, academic argument, idioms, polysemy, register, regional forms and receptive colloquial expressions. This is expansion, not a complete or expert-reviewed vocabulary.

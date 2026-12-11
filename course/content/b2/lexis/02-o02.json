@@ -204,6 +204,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.017",
+      "expression": "run",
+      "meaning_ru": "управлять, руководить",
+      "pos": "verb",
+      "example": "She runs a small business.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.018",
+      "expression": "run",
+      "meaning_ru": "работать, функционировать (о системе)",
+      "pos": "verb",
+      "example": "The software runs on Linux.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.019",
+      "expression": "issue",
+      "meaning_ru": "выпускать, выдавать официально",
+      "pos": "verb",
+      "example": "The office issues permits.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.020",
+      "expression": "issue",
+      "meaning_ru": "проблема, вопрос",
+      "pos": "noun",
+      "example": "We discussed a technical issue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.021",
+      "expression": "meet expectations",
+      "meaning_ru": "соответствовать ожиданиям",
+      "pos": "phrase",
+      "example": "The service failed to meet expectations.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.022",
+      "expression": "reach a consensus",
+      "meaning_ru": "достичь общего согласия",
+      "pos": "phrase",
+      "example": "The committee struggled to reach a consensus.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.023",
+      "expression": "conduct an interview",
+      "meaning_ru": "провести интервью",
+      "pos": "phrase",
+      "example": "Researchers conduct an interview with each participant.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.024",
+      "expression": "raise concerns",
+      "meaning_ru": "выразить обеспокоенность",
+      "pos": "phrase",
+      "example": "Employees began to raise concerns about safety.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.025",
+      "expression": "gather evidence",
+      "meaning_ru": "собрать доказательства, данные",
+      "pos": "phrase",
+      "example": "Investigators gather evidence before drawing conclusions.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.026",
+      "expression": "draw up a contract",
+      "meaning_ru": "составить договор",
+      "pos": "phrase",
+      "example": "The lawyer helped us draw up a contract.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.027",
+      "expression": "reach a compromise",
+      "meaning_ru": "достичь компромисса",
+      "pos": "phrase",
+      "example": "Both parties tried to reach a compromise.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.02.o02.028",
+      "expression": "take effect",
+      "meaning_ru": "вступить в силу",
+      "pos": "phrase",
+      "example": "The new rules take effect in June.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -492,6 +636,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (есть куда расти). The report is good, but there's ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.017.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She runs a small business.» объясни по-русски значение выражения «run».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.017.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (управлять, руководить). They ___ a local charity.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.018.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The software runs on Linux.» объясни по-русски значение выражения «run».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.018.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (работать, функционировать (о системе)). The application can ___ offline.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.019.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The office issues permits.» объясни по-русски значение выражения «issue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.019.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выпускать, выдавать официально). The bank will ___ a new card.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.020.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We discussed a technical issue.» объясни по-русски значение выражения «issue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.020.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проблема, вопрос). There is an ___ with the payment.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.021.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The service failed to meet expectations.» объясни по-русски значение выражения «meet expectations».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.021.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (соответствовать ожиданиям). The new product should ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.022.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The committee struggled to reach a consensus.» объясни по-русски значение выражения «reach a consensus».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.022.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (достичь общего согласия). We hope to ___ by Friday.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.023.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Researchers conduct an interview with each participant.» объясни по-русски значение выражения «conduct an interview».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.023.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (провести интервью). The team will ___ with the applicant.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.024.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Employees began to raise concerns about safety.» объясни по-русски значение выражения «raise concerns».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.024.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выразить обеспокоенность). The report may ___ about the procedure.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.025.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Investigators gather evidence before drawing conclusions.» объясни по-русски значение выражения «gather evidence».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.025.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (собрать доказательства, данные). We need to ___ to test the claim.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.026.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The lawyer helped us draw up a contract.» объясни по-русски значение выражения «draw up a contract».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.026.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (составить договор). We'll ask the legal team to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.027.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Both parties tried to reach a compromise.» объясни по-русски значение выражения «reach a compromise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.027.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (достичь компромисса). We need to ___ on the price.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.028.recognition",
+      "sense_id": "sense.en.b2.lexis.02.o02.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The new rules take effect in June.» объясни по-русски значение выражения «take effect».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.02.o02.028.production",
+      "sense_id": "sense.en.b2.lexis.02.o02.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вступить в силу). When will the changes ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

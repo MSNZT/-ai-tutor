@@ -132,6 +132,102 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.011",
+      "expression": "y'know",
+      "meaning_ru": "сокращённое you know (разговорное)",
+      "pos": "phrase",
+      "example": "It's difficult, y'know?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.012",
+      "expression": "wouldja",
+      "meaning_ru": "сокращённое would you (разговорное)",
+      "pos": "phrase",
+      "example": "Wouldja mind moving over?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.013",
+      "expression": "couldja",
+      "meaning_ru": "сокращённое could you (разговорное)",
+      "pos": "phrase",
+      "example": "Couldja help me out?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.014",
+      "expression": "might've",
+      "meaning_ru": "сокращение might have",
+      "pos": "contraction",
+      "example": "I might've left it at work.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.015",
+      "expression": "must've",
+      "meaning_ru": "сокращение must have",
+      "pos": "contraction",
+      "example": "He must've forgotten.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.016",
+      "expression": "whaddaya mean?",
+      "meaning_ru": "что ты имеешь в виду? (очень неформальное сокращение)",
+      "pos": "phrase",
+      "example": "Whaddaya mean? I don't get it.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.017",
+      "expression": "imma",
+      "meaning_ru": "сокращённое I'm going to (очень неформально, AmE)",
+      "pos": "phrase",
+      "example": "Imma head home now.",
+      "register": "informal",
+      "region": "American",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o02.018",
+      "expression": "tryna",
+      "meaning_ru": "сокращённое trying to (очень неформально)",
+      "pos": "phrase",
+      "example": "I'm tryna figure it out.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -222,6 +318,78 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «I ain't ready.» объясни по-русски значение выражения «ain't».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's difficult, y'know?» объясни по-русски значение выражения «y'know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Wouldja mind moving over?» объясни по-русски значение выражения «wouldja».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.013.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Couldja help me out?» объясни по-русски значение выражения «couldja».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.014.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I might've left it at work.» объясни по-русски значение выражения «might've».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.015.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He must've forgotten.» объясни по-русски значение выражения «must've».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.016.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Whaddaya mean? I don't get it.» объясни по-русски значение выражения «whaddaya mean?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.017.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Imma head home now.» объясни по-русски значение выражения «imma».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o02.018.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm tryna figure it out.» объясни по-русски значение выражения «tryna».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

@@ -132,6 +132,114 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.011",
+      "expression": "crap",
+      "meaning_ru": "ерунда, дрянь (грубоватое)",
+      "pos": "noun",
+      "example": "He called the excuse crap.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.012",
+      "expression": "bloody",
+      "meaning_ru": "чертовски (грубоватый усилитель, BrE)",
+      "pos": "adverb",
+      "example": "It's bloody cold outside.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.013",
+      "expression": "knackered",
+      "meaning_ru": "очень уставший (неформально, BrE)",
+      "pos": "adjective",
+      "example": "I'm absolutely knackered after work.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.014",
+      "expression": "gutted",
+      "meaning_ru": "крайне расстроенный (неформально, BrE)",
+      "pos": "adjective",
+      "example": "She was gutted when her team lost.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.015",
+      "expression": "bummed out",
+      "meaning_ru": "расстроенный (неформально, AmE)",
+      "pos": "adjective",
+      "example": "He's bummed out about the result.",
+      "register": "informal",
+      "region": "American",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.016",
+      "expression": "chill out",
+      "meaning_ru": "успокоиться, расслабиться (разговорное)",
+      "pos": "phrase",
+      "example": "Let's chill out for a while.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.017",
+      "expression": "freak out",
+      "meaning_ru": "запаниковать, сильно встревожиться (разговорное)",
+      "pos": "phrase",
+      "example": "Don't freak out; we can fix it.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.018",
+      "expression": "no biggie",
+      "meaning_ru": "ничего страшного (очень неформально)",
+      "pos": "phrase",
+      "example": "No biggie, I'll do it later.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o03.019",
+      "expression": "what a pain",
+      "meaning_ru": "какая морока (разговорное)",
+      "pos": "phrase",
+      "example": "What a pain! The lift is broken again.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -276,6 +384,87 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «That website looks dodgy.» объясни по-русски значение выражения «dodgy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.011.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He called the excuse crap.» объясни по-русски значение выражения «crap».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.012.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «It's bloody cold outside.» объясни по-русски значение выражения «bloody».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.013.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'm absolutely knackered after work.» объясни по-русски значение выражения «knackered».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.014.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She was gutted when her team lost.» объясни по-русски значение выражения «gutted».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.015.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He's bummed out about the result.» объясни по-русски значение выражения «bummed out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.016.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's chill out for a while.» объясни по-русски значение выражения «chill out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.017.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't freak out; we can fix it.» объясни по-русски значение выражения «freak out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.018.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «No biggie, I'll do it later.» объясни по-русски значение выражения «no biggie».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o03.019.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o03.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What a pain! The lift is broken again.» объясни по-русски значение выражения «what a pain».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

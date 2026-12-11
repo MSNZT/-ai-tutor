@@ -216,6 +216,138 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.018",
+      "expression": "bring back",
+      "meaning_ru": "вернуть, принести обратно",
+      "pos": "phrase",
+      "example": "Please bring back the keys tomorrow.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.019",
+      "expression": "carry on",
+      "meaning_ru": "продолжать",
+      "pos": "phrase",
+      "example": "Let's carry on with the lesson.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.020",
+      "expression": "drop off",
+      "meaning_ru": "завезти, высадить",
+      "pos": "phrase",
+      "example": "I'll drop off the parcel on my way home.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.021",
+      "expression": "break down",
+      "meaning_ru": "сломаться, выйти из строя",
+      "pos": "phrase",
+      "example": "The car broke down on the motorway.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.022",
+      "expression": "get rid of",
+      "meaning_ru": "избавиться от",
+      "pos": "phrase",
+      "example": "We need to get rid of this old sofa.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.023",
+      "expression": "put up",
+      "meaning_ru": "разместить, повесить",
+      "pos": "phrase",
+      "example": "We put up a notice on the wall.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.024",
+      "expression": "turn out",
+      "meaning_ru": "оказаться",
+      "pos": "phrase",
+      "example": "The trip turned out to be enjoyable.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.025",
+      "expression": "run into",
+      "meaning_ru": "случайно встретить",
+      "pos": "phrase",
+      "example": "I ran into an old classmate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.026",
+      "expression": "take over",
+      "meaning_ru": "перенять управление или обязанности",
+      "pos": "phrase",
+      "example": "Ana will take over when I leave.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.027",
+      "expression": "check in on",
+      "meaning_ru": "узнать, как кто-то, проведать",
+      "pos": "phrase",
+      "example": "I'll check in on my neighbour later.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.02.o02.028",
+      "expression": "hold up",
+      "meaning_ru": "задерживать",
+      "pos": "phrase",
+      "example": "Traffic can hold up the delivery.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -522,6 +654,204 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (придумать). Can you ___ an idea?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.018.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please bring back the keys tomorrow.» объясни по-русски значение выражения «bring back».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.018.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (вернуть, принести обратно). Don't forget to ___ the book.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.019.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Let's carry on with the lesson.» объясни по-русски значение выражения «carry on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.019.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (продолжать). Please ___ while I get some water.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.020.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll drop off the parcel on my way home.» объясни по-русски значение выражения «drop off».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.020.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (завезти, высадить). Can you ___ the children at school?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.021.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The car broke down on the motorway.» объясни по-русски значение выражения «break down».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.021.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сломаться, выйти из строя). Old machines can ___ without warning.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.022.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to get rid of this old sofa.» объясни по-русски значение выражения «get rid of».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.022.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (избавиться от). How can I ___ these files?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.023.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We put up a notice on the wall.» объясни по-русски значение выражения «put up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.023.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (разместить, повесить). Can you ___ this poster?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.024.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The trip turned out to be enjoyable.» объясни по-русски значение выражения «turn out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.024.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (оказаться). The task may ___ to be easier than expected.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.025.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I ran into an old classmate.» объясни по-русски значение выражения «run into».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.025.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (случайно встретить). You might ___ a friend at the station.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.026.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Ana will take over when I leave.» объясни по-русски значение выражения «take over».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.026.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (перенять управление или обязанности). Who will ___ the project next month?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.027.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll check in on my neighbour later.» объясни по-русски значение выражения «check in on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.027.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (узнать, как кто-то, проведать). Please ___ your grandfather tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.028.recognition",
+      "sense_id": "sense.en.b1.lexis.02.o02.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Traffic can hold up the delivery.» объясни по-русски значение выражения «hold up».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.02.o02.028.production",
+      "sense_id": "sense.en.b1.lexis.02.o02.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (задерживать). Don't let this problem ___ the whole project.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -180,6 +180,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.015",
+      "expression": "endeavour",
+      "meaning_ru": "стараться, прилагать усилия (формально, BrE)",
+      "pos": "verb",
+      "example": "We will endeavour to respond promptly.",
+      "register": "formal",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.016",
+      "expression": "endeavor",
+      "meaning_ru": "стараться, прилагать усилия (формально, AmE)",
+      "pos": "verb",
+      "example": "We endeavor to provide accurate information.",
+      "register": "formal",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.017",
+      "expression": "ascertain",
+      "meaning_ru": "установить, выяснить (формально)",
+      "pos": "verb",
+      "example": "The review sought to ascertain the cause.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.018",
+      "expression": "find out",
+      "meaning_ru": "выяснить (нейтрально-разговорное)",
+      "pos": "phrase",
+      "example": "I'll find out what happened.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.019",
+      "expression": "thereafter",
+      "meaning_ru": "после этого (формально)",
+      "pos": "adverb",
+      "example": "The rules apply from Monday and thereafter.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.020",
+      "expression": "from then on",
+      "meaning_ru": "с тех пор (нейтрально)",
+      "pos": "phrase",
+      "example": "From then on, we met every week.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.021",
+      "expression": "in accordance with",
+      "meaning_ru": "в соответствии с (формально)",
+      "pos": "phrase",
+      "example": "The procedure was carried out in accordance with the rules.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.022",
+      "expression": "as agreed",
+      "meaning_ru": "как договорились",
+      "pos": "phrase",
+      "example": "I'll send the report as agreed.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.023",
+      "expression": "notwithstanding",
+      "meaning_ru": "несмотря на (формально)",
+      "pos": "preposition",
+      "example": "Notwithstanding the difficulties, the work continued.",
+      "register": "formal",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.024",
+      "expression": "despite",
+      "meaning_ru": "несмотря на (нейтрально)",
+      "pos": "preposition",
+      "example": "Despite the rain, we continued.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.025",
+      "expression": "whilst",
+      "meaning_ru": "в то время как, хотя (BrE)",
+      "pos": "conjunction",
+      "example": "Whilst the proposal is promising, risks remain.",
+      "register": "neutral_or_context_dependent",
+      "region": "British",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.03.o01.026",
+      "expression": "while",
+      "meaning_ru": "в то время как, хотя",
+      "pos": "conjunction",
+      "example": "While the results are promising, the sample is small.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +576,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (кратко связаться, свериться (неформальная деловая речь)). I'll ___ with the team tomorrow.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.015.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We will endeavour to respond promptly.» объясни по-русски значение выражения «endeavour».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.015.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стараться, прилагать усилия (формально, BrE)). We shall ___ to resolve the matter.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.016.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We endeavor to provide accurate information.» объясни по-русски значение выражения «endeavor».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.016.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стараться, прилагать усилия (формально, AmE)). We will ___ to meet the deadline.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.017.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The review sought to ascertain the cause.» объясни по-русски значение выражения «ascertain».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.017.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (установить, выяснить (формально)). We need to ___ whether the data are complete.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.018.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll find out what happened.» объясни по-русски значение выражения «find out».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.018.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выяснить (нейтрально-разговорное)). Can you ___ when the shop closes?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.019.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The rules apply from Monday and thereafter.» объясни по-русски значение выражения «thereafter».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.019.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (после этого (формально)). The fee is payable monthly ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.020.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «From then on, we met every week.» объясни по-русски значение выражения «from then on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.020.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (с тех пор (нейтрально)). She moved in May, and ___ things changed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.021.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The procedure was carried out in accordance with the rules.» объясни по-русски значение выражения «in accordance with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.021.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в соответствии с (формально)). The work must be completed ___ the contract.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.022.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'll send the report as agreed.» объясни по-русски значение выражения «as agreed».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.022.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (как договорились). We'll meet at ten, ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.023.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Notwithstanding the difficulties, the work continued.» объясни по-русски значение выражения «notwithstanding».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.023.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несмотря на (формально)). The decision stands, ___ the objections.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.024.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Despite the rain, we continued.» объясни по-русски значение выражения «despite».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.024.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (несмотря на (нейтрально)). We arrived on time ___ the delay.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.025.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Whilst the proposal is promising, risks remain.» объясни по-русски значение выражения «whilst».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.025.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в то время как, хотя (BrE)). ___ I agree in principle, more detail is needed.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.026.recognition",
+      "sense_id": "sense.en.c1.lexis.03.o01.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «While the results are promising, the sample is small.» объясни по-русски значение выражения «while».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.03.o01.026.production",
+      "sense_id": "sense.en.c1.lexis.03.o01.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (в то время как, хотя). ___ I understand your concern, I disagree.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

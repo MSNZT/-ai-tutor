@@ -192,6 +192,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.016",
+      "expression": "bank statement",
+      "meaning_ru": "выписка из банка",
+      "pos": "noun",
+      "example": "I checked my bank statement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.017",
+      "expression": "interest rate",
+      "meaning_ru": "процентная ставка",
+      "pos": "noun",
+      "example": "The interest rate went up.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.018",
+      "expression": "monthly payment",
+      "meaning_ru": "ежемесячный платёж",
+      "pos": "noun",
+      "example": "We reduced our monthly payment.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.019",
+      "expression": "financial support",
+      "meaning_ru": "финансовая поддержка",
+      "pos": "noun",
+      "example": "Students can apply for financial support.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.020",
+      "expression": "overcharge",
+      "meaning_ru": "взимать слишком высокую плату",
+      "pos": "verb",
+      "example": "Some taxis overcharge visitors.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.021",
+      "expression": "travel restrictions",
+      "meaning_ru": "ограничения на поездки",
+      "pos": "noun",
+      "example": "Check travel restrictions before departure.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.022",
+      "expression": "local transport",
+      "meaning_ru": "местный общественный транспорт",
+      "pos": "noun",
+      "example": "Local transport is convenient here.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.023",
+      "expression": "sightseeing tour",
+      "meaning_ru": "экскурсия по достопримечательностям",
+      "pos": "noun",
+      "example": "We joined a sightseeing tour.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.024",
+      "expression": "news report",
+      "meaning_ru": "новостной репортаж",
+      "pos": "noun",
+      "example": "The news report described the storm.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.025",
+      "expression": "breaking news",
+      "meaning_ru": "срочные новости",
+      "pos": "noun",
+      "example": "The channel interrupted its show for breaking news.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.026",
+      "expression": "source of information",
+      "meaning_ru": "источник информации",
+      "pos": "phrase",
+      "example": "This report is one source of information.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o02.027",
+      "expression": "keep up with the news",
+      "meaning_ru": "следить за новостями",
+      "pos": "phrase",
+      "example": "I try to keep up with the news.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +606,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (сводить концы с концами). Many families struggle to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.016.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I checked my bank statement.» объясни по-русски значение выражения «bank statement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.016.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (выписка из банка). Download your latest ___ from the banking app.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.017.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The interest rate went up.» объясни по-русски значение выражения «interest rate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.017.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (процентная ставка). Compare the ___ before choosing a loan.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.018.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We reduced our monthly payment.» объясни по-русски значение выражения «monthly payment».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.018.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ежемесячный платёж). How much is the ___ for this loan?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.019.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Students can apply for financial support.» объясни по-русски значение выражения «financial support».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.019.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (финансовая поддержка). The charity offers ___ to families.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.020.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Some taxis overcharge visitors.» объясни по-русски значение выражения «overcharge».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.020.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (взимать слишком высокую плату). Check the bill so they don't ___ you.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.021.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Check travel restrictions before departure.» объясни по-русски значение выражения «travel restrictions».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.021.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ограничения на поездки). The airline warned passengers about new ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.022.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Local transport is convenient here.» объясни по-русски значение выражения «local transport».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.022.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (местный общественный транспорт). We relied on ___ during our stay.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.023.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We joined a sightseeing tour.» объясни по-русски значение выражения «sightseeing tour».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.023.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (экскурсия по достопримечательностям). Would you like to book a ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.024.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The news report described the storm.» объясни по-русски значение выражения «news report».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.024.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (новостной репортаж). I watched a ___ about the election.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.025.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The channel interrupted its show for breaking news.» объясни по-русски значение выражения «breaking news».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.025.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (срочные новости). A ___ alert appeared on my phone.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.026.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This report is one source of information.» объясни по-русски значение выражения «source of information».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.026.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (источник информации). Always check the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.027.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o02.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I try to keep up with the news.» объясни по-русски значение выражения «keep up with the news».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o02.027.production",
+      "sense_id": "sense.en.b1.lexis.01.o02.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (следить за новостями). It's hard to ___ when you're busy.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

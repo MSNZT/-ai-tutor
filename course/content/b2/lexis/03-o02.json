@@ -132,6 +132,126 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.011",
+      "expression": "good one",
+      "meaning_ru": "хорошая шутка, удачная реплика (тон важен)",
+      "pos": "phrase",
+      "example": "Good one! You had me there.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.012",
+      "expression": "nice try",
+      "meaning_ru": "неплохая попытка (иногда иронично)",
+      "pos": "phrase",
+      "example": "Nice try, but I know that's not true.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.013",
+      "expression": "you wish",
+      "meaning_ru": "как бы не так (неформальная шутливая реакция)",
+      "pos": "phrase",
+      "example": "You wish! I'm not giving you my last slice.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.014",
+      "expression": "fair play",
+      "meaning_ru": "молодец, уважение за поступок (неформально, BrE)",
+      "pos": "phrase",
+      "example": "Fair play, you handled that well.",
+      "register": "informal",
+      "region": "British",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.015",
+      "expression": "I mean, seriously?",
+      "meaning_ru": "ну серьёзно? (разговорное, недоверие)",
+      "pos": "phrase",
+      "example": "Another delay? I mean, seriously?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.016",
+      "expression": "oh, come on",
+      "meaning_ru": "да ладно тебе (реакция на недоверие или раздражение)",
+      "pos": "phrase",
+      "example": "Oh, come on! That's hardly fair.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.017",
+      "expression": "not bad at all",
+      "meaning_ru": "очень даже неплохо",
+      "pos": "phrase",
+      "example": "Not bad at all for a first attempt.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.018",
+      "expression": "if you say so",
+      "meaning_ru": "ну, если ты так говоришь (может выражать сомнение)",
+      "pos": "phrase",
+      "example": "If you say so. I'm still not convinced.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.019",
+      "expression": "don't get me wrong",
+      "meaning_ru": "пойми меня правильно",
+      "pos": "phrase",
+      "example": "Don't get me wrong, I like the idea.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.03.o02.020",
+      "expression": "that's one way of putting it",
+      "meaning_ru": "можно и так сказать (часто иронично)",
+      "pos": "phrase",
+      "example": "That's one way of putting it. The meeting was a disaster.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -222,6 +342,96 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «That's a bit of a stretch.» объясни по-русски значение выражения «a bit of a stretch».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.011.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.011",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Good one! You had me there.» объясни по-русски значение выражения «good one».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.012.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Nice try, but I know that's not true.» объясни по-русски значение выражения «nice try».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.013.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «You wish! I'm not giving you my last slice.» объясни по-русски значение выражения «you wish».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.014.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Fair play, you handled that well.» объясни по-русски значение выражения «fair play».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.015.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Another delay? I mean, seriously?» объясни по-русски значение выражения «I mean, seriously?».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.016.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Oh, come on! That's hardly fair.» объясни по-русски значение выражения «oh, come on».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.017.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Not bad at all for a first attempt.» объясни по-русски значение выражения «not bad at all».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.018.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «If you say so. I'm still not convinced.» объясни по-русски значение выражения «if you say so».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.019.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't get me wrong, I like the idea.» объясни по-русски значение выражения «don't get me wrong».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.03.o02.020.recognition",
+      "sense_id": "sense.en.b2.lexis.03.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's one way of putting it. The meeting was a disaster.» объясни по-русски значение выражения «that's one way of putting it».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

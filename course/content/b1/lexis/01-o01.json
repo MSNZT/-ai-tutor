@@ -192,6 +192,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.016",
+      "expression": "job vacancy",
+      "meaning_ru": "открытая вакансия",
+      "pos": "noun",
+      "example": "I found a job vacancy at a local firm.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.017",
+      "expression": "job interview",
+      "meaning_ru": "собеседование",
+      "pos": "noun",
+      "example": "My job interview went well.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.018",
+      "expression": "employment contract",
+      "meaning_ru": "трудовой договор",
+      "pos": "noun",
+      "example": "Read your employment contract carefully.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.019",
+      "expression": "shift",
+      "meaning_ru": "рабочая смена",
+      "pos": "noun",
+      "example": "She's on the night shift.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.020",
+      "expression": "salary increase",
+      "meaning_ru": "повышение зарплаты",
+      "pos": "noun",
+      "example": "He asked for a salary increase.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.021",
+      "expression": "training session",
+      "meaning_ru": "учебное занятие, тренинг",
+      "pos": "noun",
+      "example": "The training session was useful.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.022",
+      "expression": "teamwork",
+      "meaning_ru": "командная работа",
+      "pos": "noun",
+      "example": "The project requires teamwork.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.023",
+      "expression": "get to know",
+      "meaning_ru": "познакомиться ближе",
+      "pos": "phrase",
+      "example": "I'd like to get to know my neighbours.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.024",
+      "expression": "close friend",
+      "meaning_ru": "близкий друг",
+      "pos": "noun",
+      "example": "Mia is a close friend of mine.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.025",
+      "expression": "keep a promise",
+      "meaning_ru": "сдержать обещание",
+      "pos": "phrase",
+      "example": "I try to keep a promise once I've made it.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.026",
+      "expression": "fall out with",
+      "meaning_ru": "поссориться с",
+      "pos": "phrase",
+      "example": "I don't want to fall out with my sister.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.01.o01.027",
+      "expression": "make up with",
+      "meaning_ru": "помириться с",
+      "pos": "phrase",
+      "example": "She wants to make up with her brother.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -462,6 +606,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (подходящий опыт). Do you have any ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.016.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I found a job vacancy at a local firm.» объясни по-русски значение выражения «job vacancy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.016.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (открытая вакансия). Is there a ___ in your department?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.017.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My job interview went well.» объясни по-русски значение выражения «job interview».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.017.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (собеседование). I have a ___ tomorrow morning.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.018.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Read your employment contract carefully.» объясни по-русски значение выражения «employment contract».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.018.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (трудовой договор). I signed an ___ before starting work.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.019.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She's on the night shift.» объясни по-русски значение выражения «shift».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.019.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (рабочая смена). I work the morning ___ this week.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.020.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He asked for a salary increase.» объясни по-русски значение выражения «salary increase».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.020.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (повышение зарплаты). The staff received a ___ last month.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.021.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The training session was useful.» объясни по-русски значение выражения «training session».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.021.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (учебное занятие, тренинг). We have a ___ for new employees.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.022.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The project requires teamwork.» объясни по-русски значение выражения «teamwork».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.022.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (командная работа). Good ___ helps us solve problems.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.023.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I'd like to get to know my neighbours.» объясни по-русски значение выражения «get to know».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.023.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (познакомиться ближе). It takes time to ___ new colleagues.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.024.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Mia is a close friend of mine.» объясни по-русски значение выражения «close friend».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.024.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (близкий друг). I discussed the problem with a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.025.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I try to keep a promise once I've made it.» объясни по-русски значение выражения «keep a promise».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.025.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (сдержать обещание). It's important to ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.026.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I don't want to fall out with my sister.» объясни по-русски значение выражения «fall out with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.026.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (поссориться с). They often argue, but I hope they won't ___ each other.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.027.recognition",
+      "sense_id": "sense.en.b1.lexis.01.o01.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «She wants to make up with her brother.» объясни по-русски значение выражения «make up with».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.01.o01.027.production",
+      "sense_id": "sense.en.b1.lexis.01.o01.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (помириться с). I hope to ___ my friend.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

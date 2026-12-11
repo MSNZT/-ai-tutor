@@ -180,6 +180,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.015",
+      "expression": "empirical evidence",
+      "meaning_ru": "эмпирические данные, свидетельства",
+      "pos": "noun",
+      "example": "The claim lacks empirical evidence.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.016",
+      "expression": "control group",
+      "meaning_ru": "контрольная группа",
+      "pos": "noun",
+      "example": "The study included a control group.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.017",
+      "expression": "statistical significance",
+      "meaning_ru": "статистическая значимость",
+      "pos": "noun",
+      "example": "Statistical significance does not establish practical importance.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.018",
+      "expression": "economic growth",
+      "meaning_ru": "экономический рост",
+      "pos": "noun",
+      "example": "Economic growth slowed last year.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.019",
+      "expression": "purchasing power",
+      "meaning_ru": "покупательная способность",
+      "pos": "noun",
+      "example": "Rising prices can reduce purchasing power.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.020",
+      "expression": "cost of living",
+      "meaning_ru": "стоимость жизни",
+      "pos": "noun",
+      "example": "The cost of living has increased.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.021",
+      "expression": "interest rates",
+      "meaning_ru": "процентные ставки",
+      "pos": "noun",
+      "example": "Interest rates influence borrowing.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.022",
+      "expression": "market share",
+      "meaning_ru": "доля рынка",
+      "pos": "noun",
+      "example": "The company's market share declined.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.023",
+      "expression": "press release",
+      "meaning_ru": "пресс-релиз",
+      "pos": "noun",
+      "example": "The company issued a press release.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.024",
+      "expression": "verify a claim",
+      "meaning_ru": "проверить утверждение",
+      "pos": "phrase",
+      "example": "Journalists need to verify a claim before publishing it.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.025",
+      "expression": "media outlet",
+      "meaning_ru": "СМИ, конкретное издание или канал",
+      "pos": "noun",
+      "example": "A local media outlet reported the event.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o01.026",
+      "expression": "biased coverage",
+      "meaning_ru": "предвзятое освещение",
+      "pos": "noun",
+      "example": "The organisation criticised biased coverage.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -432,6 +576,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (выборочное представление результатов). The reviewer warned about ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.015.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The claim lacks empirical evidence.» объясни по-русски значение выражения «empirical evidence».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.015.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (эмпирические данные, свидетельства). We need ___ to support the hypothesis.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.016.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The study included a control group.» объясни по-русски значение выражения «control group».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.016.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (контрольная группа). Compare the results with those of the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.017.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Statistical significance does not establish practical importance.» объясни по-русски значение выражения «statistical significance».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.017.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (статистическая значимость). The authors report ___ for the difference.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.018.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Economic growth slowed last year.» объясни по-русски значение выражения «economic growth».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.018.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (экономический рост). The policy aims to support ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.019.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Rising prices can reduce purchasing power.» объясни по-русски значение выражения «purchasing power».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.019.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (покупательная способность). Inflation affected household ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.020.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The cost of living has increased.» объясни по-русски значение выражения «cost of living».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.020.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (стоимость жизни). Wages have not kept pace with the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.021.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Interest rates influence borrowing.» объясни по-русски значение выражения «interest rates».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.021.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (процентные ставки). The central bank increased ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.022.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The company's market share declined.» объясни по-русски значение выражения «market share».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.022.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доля рынка). The firm aims to increase its ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.023.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The company issued a press release.» объясни по-русски значение выражения «press release».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.023.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (пресс-релиз). The announcement appeared in a ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.024.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.024",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Journalists need to verify a claim before publishing it.» объясни по-русски значение выражения «verify a claim».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.024.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.024",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (проверить утверждение). We could not ___ without further evidence.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.025.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «A local media outlet reported the event.» объясни по-русски значение выражения «media outlet».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.025.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (СМИ, конкретное издание или канал). The story was published by a major ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.026.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o01.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The organisation criticised biased coverage.» объясни по-русски значение выражения «biased coverage».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o01.026.production",
+      "sense_id": "sense.en.b2.lexis.01.o01.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (предвзятое освещение). The report examines examples of ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

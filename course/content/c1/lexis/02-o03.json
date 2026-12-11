@@ -156,6 +156,138 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.013",
+      "expression": "accurately",
+      "meaning_ru": "точно, без ошибок",
+      "pos": "adverb",
+      "example": "The instrument measures temperature accurately.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.014",
+      "expression": "adequate",
+      "meaning_ru": "достаточный, соответствующий минимальному требованию",
+      "pos": "adjective",
+      "example": "The facilities are adequate for our needs.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.015",
+      "expression": "consequent",
+      "meaning_ru": "следующий как результат",
+      "pos": "adjective",
+      "example": "The closure led to consequent delays.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.016",
+      "expression": "conductor",
+      "meaning_ru": "дирижёр, проводник, кондуктор",
+      "pos": "noun",
+      "example": "The conductor led the orchestra.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.017",
+      "expression": "receipt",
+      "meaning_ru": "чек, подтверждение получения",
+      "pos": "noun",
+      "example": "Please keep the receipt.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.018",
+      "expression": "residue",
+      "meaning_ru": "остаток вещества",
+      "pos": "noun",
+      "example": "The solvent left a residue.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.019",
+      "expression": "principal",
+      "meaning_ru": "главный, основной",
+      "pos": "adjective",
+      "example": "The principal reason was cost.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.020",
+      "expression": "principal",
+      "meaning_ru": "директор школы (AmE)",
+      "pos": "noun",
+      "example": "The principal addressed the students.",
+      "register": "neutral_or_context_dependent",
+      "region": "American",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.021",
+      "expression": "principle",
+      "meaning_ru": "принцип, основное правило",
+      "pos": "noun",
+      "example": "The decision is based on a principle of fairness.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.022",
+      "expression": "virtually",
+      "meaning_ru": "практически, почти",
+      "pos": "adverb",
+      "example": "The two results are virtually identical.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.c1.lexis.02.o03.023",
+      "expression": "dramatic",
+      "meaning_ru": "резкий, значительный (не обязательно театральный)",
+      "pos": "adjective",
+      "example": "There was a dramatic fall in sales.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -372,6 +504,204 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (цвет и состояние кожи лица (не комплекция)). Sunlight can affect your ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.013.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The instrument measures temperature accurately.» объясни по-русски значение выражения «accurately».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.013.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (точно, без ошибок). Please record the values ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.014.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The facilities are adequate for our needs.» объясни по-русски значение выражения «adequate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.014.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (достаточный, соответствующий минимальному требованию). The evidence is not ___ to support that claim.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.015.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The closure led to consequent delays.» объясни по-русски значение выражения «consequent».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.015.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (следующий как результат). The failure and the ___ disruption were documented.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.016.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The conductor led the orchestra.» объясни по-русски значение выражения «conductor».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.016.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дирижёр, проводник, кондуктор). The orchestra followed the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.017.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please keep the receipt.» объясни по-русски значение выражения «receipt».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.017.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.017",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (чек, подтверждение получения). Ask for a ___ after paying.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.018.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The solvent left a residue.» объясни по-русски значение выражения «residue».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.018.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.018",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (остаток вещества). Clean away the sticky ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.019.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.019",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The principal reason was cost.» объясни по-русски значение выражения «principal».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.019.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.019",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (главный, основной). Our ___ concern is safety.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.020.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The principal addressed the students.» объясни по-русски значение выражения «principal».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.020.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (директор школы (AmE)). We met with the school ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.021.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The decision is based on a principle of fairness.» объясни по-русски значение выражения «principle».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.021.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (принцип, основное правило). We must uphold that ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.022.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The two results are virtually identical.» объясни по-русски значение выражения «virtually».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.022.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (практически, почти). The task is ___ impossible without help.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.023.recognition",
+      "sense_id": "sense.en.c1.lexis.02.o03.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «There was a dramatic fall in sales.» объясни по-русски значение выражения «dramatic».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.c1.lexis.02.o03.023.production",
+      "sense_id": "sense.en.c1.lexis.02.o03.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (резкий, значительный (не обязательно театральный)). The figures show a ___ improvement.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
