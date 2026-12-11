@@ -64,7 +64,7 @@ final class BetaClient: ObservableObject {
         if !requestKind.isEmpty {
             switch requestKind {
             case "teaching": return "Объяснение завершено"
-            case "answer": return "Твой ответ"
+            case "answer", "guided_answer": return "Твой ответ"
             case "confirm": return "Проверь распознавание"
             case "retry": return "Нужно повторить попытку"
             default: break
@@ -198,7 +198,7 @@ final class BetaClient: ObservableObject {
                 actions = obj["actions"] as? [String] ?? []
                 if requestKind == "start" { respond("start") }
                 else if requestKind == "confirm" { draft = str(obj["text"]) }
-                else if requestKind != "answer" { draft = "" }
+                else if requestKind != "answer" && requestKind != "guided_answer" { draft = "" }
             case "request_expired":
                 if requestID == obj["id"] as? Int { requestID = nil; requestKind = ""; actions = [] }
             case "lesson":
@@ -428,7 +428,7 @@ struct BetaView: View {
                     }.padding(16).frame(maxWidth:.infinity,alignment:.leading)
                      .background(Color(nsColor:.controlBackgroundColor)).clipShape(RoundedRectangle(cornerRadius:14))
                 }
-                if client.requestKind != "answer" && !client.options.isEmpty {
+                if client.requestKind != "answer" && client.requestKind != "guided_answer" && !client.options.isEmpty {
                     ForEach(Array(client.options.enumerated()),id: \.offset) { i, option in
                         Text("\(i+1). \(option)").frame(maxWidth:.infinity,alignment:.leading)
                     }
@@ -453,7 +453,7 @@ struct BetaView: View {
                 Button("Продолжить") { client.respond("continue") }.buttonStyle(.borderedProminent)
                 if !client.details.isEmpty { Button("Подробнее") { client.respond("more") } }
             }
-        } else if client.requestKind == "answer" {
+        } else if client.requestKind == "answer" || client.requestKind == "guided_answer" {
             if !client.options.isEmpty {
                 ForEach(Array(client.options.enumerated()),id: \.offset) { _, option in
                     Button { client.respond("answer",text:option) } label: {
@@ -473,7 +473,7 @@ struct BetaView: View {
             }
             HStack {
                 if client.actions.contains("replay") { Button("Повторить аудио") { client.respond("replay") } }
-                Button("Пропустить") { client.respond("skip") }
+                Button(client.requestKind == "guided_answer" ? "Продолжить позже" : "Пропустить") { client.respond("skip") }
             }
         } else if client.requestKind == "confirm" {
             Text("Проверь, что было распознано. Можно исправить только расшифровку, не сам ответ.")
