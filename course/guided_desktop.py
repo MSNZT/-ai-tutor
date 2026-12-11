@@ -29,6 +29,43 @@ class GuidedDesktopLesson:
         finally:
             if hasattr(io,"set_guided_capture"):
                 io.set_guided_capture(False)
+    def prompt(self,step):
+        self.say(step["instruction"])
+        if step["cue"]:
+            self.say(step["cue"])
+
+    def scaffold(self,step):
+        """Re-teach a known expression, then restore the original situation.
+
+        A personal slot is not a complete utterance; use a previously taught
+        full example, never invent a learner name or ask for an empty prefix.
+        """
+        if step["kind"]=="personal":
+            example=None
+            for _,previous in self.planner.plan.steps.values():
+                if previous["id"]==step["id"]:
+                    break
+                if previous["kind"]=="model" and any(
+                    previous["accept"][0].startswith(prefix+" ") for prefix in step["accept"]
+                ):
+                    example=previous["cue"]
+            if example is None:
+                raise ValueError("Missing previously taught personal example")
+            self.say("Вспомни пример: "+example+" Вместо имени в примере скажи своё имя.")
+        elif step["kind"]=="model":
+            self.say("Послушай и повтори за мной.")
+            self.say(step["cue"])
+            return
+        else:
+            self.say("Вспомним знакомую фразу.")
+            self.say(step["accept"][0])
+        self.prompt(step)
+
+    def pending(self,text):
+        self.host.emit("notice",text=text)
+        self.host.event("guided_step","pending")
+        return False
+
     def step(self,lesson,step):
         h=self.host
         h.current_task="task.guided."+step["id"]
@@ -36,71 +73,76 @@ class GuidedDesktopLesson:
         h.event("guided_step","presented")
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":step["kind"],
-                   "model":step["cue"] if step["kind"]=="model" else ""}
+                   "model":step["cue"] if step["kind"]=="model" else "",
+                   "dialogue_cue":step["cue"] if step["kind"] in ("respond","personal") else ""}
         # No model or accepted response on the board during retrieval.
         h.emit("lesson",title=lesson["title"],lines=[step["cue"]] if step["kind"]=="model" else [],details=[])
         h.emit("task",id=h.current_task,prompt=step["instruction"],
-               stimulus=step["cue"] if step["kind"]=="respond" else "",options=[],oral=True,has_audio=False)
-        self.say(step["instruction"])
-        if step["cue"]:
-            self.say(step["cue"])
+               stimulus=step["cue"] if step["kind"] in ("respond","personal") else "",options=[],oral=True,has_audio=False)
+        self.prompt(step)
         unsuccessful=0
         empty=0
         questions=0
-        while True:
+        for _ in range(10):
             h.port.checkpoint()
             sample=self.capture(step)
-            if not sample:
+            if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
                 empty+=1
                 if empty>=3:
-                    h.emit("notice",text="Не удалось получить ответ. Этот шаг сохранён. Начни занятие снова, когда будешь готов.")
-                    h.event("guided_step","pending")
-                    return False
-                h.emit("notice",text="Не расслышал. Я слушаю ещё раз.")
+                    return self.pending("Не удалось получить подтверждённый ответ. Этот шаг сохранён. Начни занятие снова, когда будешь готов.")
+                h.emit("notice",text="Не получил подтверждённую реплику. Я слушаю ещё раз.")
                 continue
             empty=0
-            text=sample.get("text","")
-            if speech_intent(text)=="skip":
-                h.emit("notice",text="Остановимся на этом шаге. Следующий урок не откроется, пока он не пройден.")
-                return False
-            # Only explicit help markers, not every Cyrillic ASR result.
-            # A short word transcribed as «ай» is recognition ambiguity.
-            if speech_intent(text)=="help" or "?" in text and any("а"<=c.lower()<="я" for c in text):
-                questions+=1
-                if questions>=6:
-                    self.say("Давай сохраним этот шаг и вернёмся к нему позже.")
-                    return False
-                h.assisted=True
-                lowered=text.casefold()
-                if any(marker in lowered for marker in ("что мне", "что нужно", "что делать", "не знаю", "не понял", "не понимаю")):
-                    if step["kind"]=="model":
-                        self.say("Просто повтори фразу за мной. Ничего придумывать или переводить не нужно.")
-                    else:
-                        self.say(step["instruction"])
-                else:
-                    h.help(text)
-                if step["kind"]=="model":
-                    self.say(step["cue"])
-                else:
-                    # Retrieval assistance is explicitly guided; repeat the
-                    # already taught phrase, not an independent test answer.
-                    self.say("Вспомним образец: "+step["accept"][0]+". Попробуй сказать его.")
-                continue
-            if self.planner.observe(step["id"],transcript=text,confirmed=sample.get("confirmed",False)):
+            text=sample["text"]
+            # Exact taught answers take precedence over command words.
+            # E.g. Yes and Okay are legitimate course responses.
+            if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True):
                 h.event("guided_step","completed",assisted=h.assisted)
                 done=self.planner.next()
                 h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
                 h.emit("feedback",text="Фраза распознана. Продолжаем.")
                 return True
+            intent=speech_intent(text)
+            if intent=="skip":
+                return self.pending("Остановимся на этом шаге. В следующий раз продолжим с него.")
+            if intent=="replay":
+                self.prompt(step)
+                continue
+            if intent=="help" or "?" in text and any("а"<=c.lower()<="я" for c in text):
+                questions+=1
+                if questions>=6:
+                    self.say("Давай сохраним этот шаг и вернёмся к нему позже.")
+                    return self.pending("Шаг сохранён.")
+                h.assisted=True
+                lowered=text.casefold()
+                instruction_question=any(marker in lowered for marker in (
+                    "что мне","что нужно","что делать","не знаю","не понял","не понима","повтори",
+                    "i don't know","i do not know","i don't understand"))
+                if instruction_question:
+                    if step["kind"]=="model":
+                        self.say("Просто повтори фразу за мной. Ничего придумывать или переводить не нужно.")
+                        self.say(step["cue"])
+                    else:
+                        self.scaffold(step)
+                else:
+                    # An actual grammar/meaning question deserves an answer,
+                    # not an unsolicited reveal of the target response.
+                    h.help(text)
+                    self.prompt(step)
+                continue
+            if intent=="continue":
+                self.say("Сначала попробуй ответить на этот вопрос или повторить фразу.")
+                self.prompt(step)
+                continue
             unsuccessful+=1
             h.emit("notice",text="Распознал другую фразу. Возможно, я неверно расслышал тебя; это не оценка произношения.")
             if unsuccessful>=2:
                 self.say("Не будем повторять бесконечно. Вернёмся к этой фразе позже.")
-                return False
-            if step["kind"]=="personal":
-                self.say("Начни с "+step["accept"][0]+", затем скажи своё имя.")
-            else:
-                self.say("Послушай образец ещё раз: "+step["accept"][0]+". Повтори за мной.")
+                return self.pending("Шаг сохранён.")
+            h.assisted=True
+            self.scaffold(step)
+        return self.pending("Сделаем паузу. В следующий раз продолжим с этого шага.")
+
     def run(self):
         h=self.host
         intro_for=None
@@ -120,7 +162,10 @@ class GuidedDesktopLesson:
                     action=self.planner.next()
                     if action["action"]=="guided_route_complete":
                         h.current_task=None
-                        self.say("Ты прошёл подготовленные уроки знакомства. Это не экзамен; следующие уроки ещё проверяются.")
+                        if intro_for is not None:
+                            previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
+                            self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+".")
+                        self.say("Ты прошёл этот учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
                         h.emit("summary",reason="guided_route_complete")
                         return
                     lesson,step=action["lesson"],action["step"]
@@ -128,7 +173,8 @@ class GuidedDesktopLesson:
                            lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"])
                     if intro_for is not None and intro_for!=lesson["id"]:
                         h.current_task=None
-                        self.say("Отлично, на сегодня закончим. В следующий раз — "+lesson["title"]+".")
+                        previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
+                        self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+". В следующий раз — "+lesson["title"]+".")
                         h.emit("summary",reason="guided_lesson_complete")
                         return
                     if intro_for is None:
