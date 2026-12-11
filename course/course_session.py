@@ -21,11 +21,12 @@ else:
     from grammar_diagnostics import profile_ok
 
 class CourseSession:
-    def __init__(self,path,root=None,*,allow_draft=False,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False):
+    def __init__(self,path,root=None,*,allow_draft=False,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
         self.catalog=UnifiedDiagnostic(root,allow_draft=allow_draft)
         self.practice=MultimodalPracticeStore(path,PracticeCourse(self.catalog.package),
                                     clock=clock,retain_responses=retain_responses,
-                                    capabilities=capabilities,audio=audio,formative_voice=formative_voice)
+                                    capabilities=capabilities,audio=audio,formative_voice=formative_voice,
+                                    capture_limit_seconds=capture_limit_seconds)
         self.diagnostics=UnifiedExposureStore(path,self.catalog,clock=clock,
                                               capabilities=capabilities,audio=audio)
         self.exams=UnifiedExamStore(self.diagnostics)

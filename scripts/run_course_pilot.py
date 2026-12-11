@@ -1,4 +1,4 @@
-"""Experimental V2 text/listening and supervised A0 speech pilot.
+"""Experimental V2 text/listening and level-aware speech pilot.
 
 Run on the Mac with explicit DeepSeek opt-in or cached local Gemma. No V1 writes.
 Speech requires a separate voice-first checkout; acoustic credit requires actual human review.
@@ -34,14 +34,14 @@ def main():
     p.add_argument("--allow-cloud",action="store_true",help="Allow switching from local to DeepSeek during this session")
     p.add_argument("--deepseek-budget",default="1.00",help="Estimated cloud session budget in USD")
     p.add_argument("--voice-app-root",type=Path,help="Existing separate voice-first/phase-1 checkout")
-    p.add_argument("--human-reviewer",help="Optional named human reviewer for A0 voice tasks; otherwise formative feedback only")
+    p.add_argument("--human-reviewer",help="Optional named human reviewer for voice tasks; otherwise formative feedback only")
     p.add_argument("--preflight",action="store_true",help="Report readiness without loading a model or creating a persistent learner DB")
     p.add_argument("--max-reviews",type=int,default=12)
     p.add_argument("--max-new-targets",type=int,default=6)
     p.add_argument("--max-text-drills",type=int,help="Text presentation cap; voice pilot default 6")
     args=p.parse_args()
-    if args.human_reviewer and not args.voice_app_root or args.voice_app_root and args.level!="A0":
-        p.error("Voice mode requires A0 and a voice-first checkout")
+    if args.human_reviewer and not args.voice_app_root:
+        p.error("Voice review requires a voice-first checkout")
     formative=bool(args.voice_app_root and not args.human_reviewer)
     if bool(args.asset_root)!=bool(args.reviewed_index):
         p.error("Supply both --asset-root and --reviewed-index")
@@ -54,19 +54,22 @@ def main():
     from course.pilot import PilotPractice,PILOT_CAPABILITIES,readiness
     from course.voice_practice import VoicePractice,VOICE_CAPABILITIES,FORMATIVE_CAPABILITIES
     from course.presentation import TeachingPresentation
+    from course.voice_policy import policy
     audio=ReviewedAudio(ROOT/"course",args.asset_root,json.loads(args.reviewed_index.read_bytes())) if args.reviewed_index else None
     caps=PILOT_CAPABILITIES if audio else ("written_response",)
     if args.voice_app_root:
         caps=(*caps,*(FORMATIVE_CAPABILITIES if formative else VOICE_CAPABILITIES))
+    capture_limit=None
     if args.voice_app_root:
-        from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review
+        from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review,capture_limit_seconds
         try:
-            enable_voice_checkout(args.voice_app_root)
-        except ValueError as exc:
+            root=enable_voice_checkout(args.voice_app_root)
+            capture_limit=capture_limit_seconds(root)
+        except (ValueError,OSError,SyntaxError) as exc:
             p.error(str(exc))
     if args.preflight:
         with tempfile.TemporaryDirectory() as d:
-            s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative)
+            s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative,capture_limit_seconds=capture_limit)
             print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
         return 0
     from ai_tutor.config import Config,MODELS
@@ -75,7 +78,7 @@ def main():
         p.error("Use a dedicated V2 DB, not the configured application DB")
     if args.model not in MODELS:
         p.error("Unknown cached local model")
-    s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative)
+    s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative,capture_limit_seconds=capture_limit)
     from course_provider import CourseProvider
     cloud_allowed=args.allow_cloud or args.provider=="deepseek"
     provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
@@ -107,7 +110,7 @@ def main():
                 print(line)
             if voice:
                 if voice_io is None:
-                    voice_io=VoiceBranchIO(voice_config)
+                    voice_io=VoiceBranchIO(voice_config,speed=policy(args.level)["speed"])
                 try:
                     voice_io.io.speak_many(guide["lines"])
                 except Exception as exc:
@@ -154,7 +157,7 @@ def main():
                 print("Голосовая попытка сохранена; запусти голосовой режим.")
                 return 1
             if voice_io is None:
-                voice_io=VoiceBranchIO(voice_config)
+                voice_io=VoiceBranchIO(voice_config,speed=policy(args.level)["speed"])
             try:
                 voice_io.speak(task["prompt"])
                 result=voice.run(args.profile,aid,voice_io,

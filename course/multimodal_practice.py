@@ -15,6 +15,7 @@ if __package__:
     from .skill_examiner import SkillExaminer
     from .assessment_schema import DIMENSIONS
     from .validate import load,read
+    from .voice_policy import MIN_CONTINUOUS_SECONDS
 else:
     from learning import PracticeStore,check_profile,parse,iso,RATINGS,successful
     from unified_diagnostics import CAPABILITIES,validate_recording,canonical,digest,nonempty
@@ -22,6 +23,7 @@ else:
     from skill_examiner import SkillExaminer
     from assessment_schema import DIMENSIONS
     from validate import load,read
+    from voice_policy import MIN_CONTINUOUS_SECONDS
 
 TRANSCRIPT_DIMENSIONS={"task_fulfilment","language_control","coherence","source_fidelity","organisation","appropriateness","interaction","interaction_or_mediation","comprehension"}
 
@@ -43,10 +45,13 @@ def hash_json(value):
     return digest(canonical(value).encode("utf-8"))
 
 class MultimodalPracticeStore(PracticeStore):
-    def __init__(self,path,course,*,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False):
+    def __init__(self,path,course,*,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
         if type(formative_voice) is not bool:
             raise ValueError("Explicit formative mode required")
         self.formative_voice=formative_voice
+        if capture_limit_seconds is not None and (type(capture_limit_seconds) is not int or not 1<=capture_limit_seconds<=300):
+            raise ValueError("Invalid capture duration limit")
+        self.capture_limit_seconds=capture_limit_seconds
         self.capabilities=frozenset(capabilities)
         if not self.capabilities<=CAPABILITIES:
             raise ValueError("Unknown local evidence capability")
@@ -123,13 +128,15 @@ class MultimodalPracticeStore(PracticeStore):
         """Trusted interlocutor interface only."""
         return self.examiner.role_for_task(task_id)
     def _formative_allowed(self,c):
-        return (self.formative_voice and self.course.targets[c["target"]]["level"]=="A0"
+        return (self.formative_voice
                 and "speech_recording" in c["requirements"]
                 and not (set(c["requirements"])-{"speech_recording","turn_history","acoustic_or_human_review","reviewed_audio","playback_log"}))
     def _missing(self,c):
         missing=set(c["requirements"])-self.capabilities-{"reviewed_audio"}
         if self._formative_allowed(c):
             missing.discard("acoustic_or_human_review")
+        if self.capture_limit_seconds is not None and MIN_CONTINUOUS_SECONDS.get(c["task_id"],0)>self.capture_limit_seconds:
+            missing.add("long_speech_capture")
         if c["clip_id"]:
             if self.audio is None:
                 missing.add("reviewed_audio_adapter")

@@ -12,11 +12,11 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 class VoiceBranchIO:
-    def __init__(self,config,*,read=input,write=print):
+    def __init__(self,config,*,read=input,write=print,speed=.95):
         from ai_tutor.tutor.voice_learning import LocalVoiceIO
         self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
         self.read,self.write=read,write
-        self.io.set_speed(.95)
+        self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
         self.io.speak(text)
@@ -72,6 +72,19 @@ def enable_voice_checkout(path):
     os.environ["AI_TUTOR_HOME"]=str(root)
     sys.path.insert(0,str(src))
     return root
+
+def capture_limit_seconds(root):
+    """Read the actual branch recorder bound without importing audio models."""
+    import ast
+    path=Path(root)/"src"/"ai_tutor"/"audio"/"vad.py"
+    tree=ast.parse(path.read_text(encoding="utf-8"))
+    values=[]
+    for node in tree.body:
+        if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="MAX_RECORD_SECONDS" for t in node.targets):
+            values.append(ast.literal_eval(node.value))
+    if len(values)!=1 or type(values[0]) is not int or not 1<=values[0]<=300:
+        raise ValueError("Cannot establish voice checkout capture duration")
+    return values[0]
 
 def human_review(payload,play,*,read=input,write=print):
     """Local supervised pilot only. Never use an LLM as this reviewer."""
