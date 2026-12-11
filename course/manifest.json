@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course_id": "general-en-ru",
-  "version": "2.0.0-draft.23",
+  "version": "2.0.0-draft.24",
   "status": "draft",
   "standard": "standard.json",
   "materials": [
@@ -5227,5 +5227,15 @@
   "lexical_progression": {
     "path": "content/lexical_progression.json",
     "sha256": "b62dee0641c03b0ba3aa0d52d0bae4b20ebc9c29d1df26b14b30ec7bf1cb4c5f"
+  },
+  "grammar_delayed": {
+    "levels": [
+      "A0",
+      "A1"
+    ],
+    "path": "assessments/grammar_delayed.json",
+    "sha256": "d0df788633c1f7f7a63526c0edd6305fdd01b2b5146dea977c5fbdb728acd701",
+    "scoring_path": "scoring/grammar_delayed.json",
+    "scoring_sha256": "a15a4405e9c7b8564c0b10ab940ecf54d4352e88a3e5d395495b8c529d1cc69f"
   }
 }

@@ -14,6 +14,7 @@ if __package__:
     from .audio_schema import check_audio_keys
     from .assessment_schema import check_assessments
     from .checkpoint_schema import check_checkpoints
+    from .grammar_diagnostic_schema import load_delayed
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -23,6 +24,7 @@ else:
     from audio_schema import check_audio_keys
     from assessment_schema import check_assessments
     from checkpoint_schema import check_checkpoints
+    from grammar_diagnostic_schema import load_delayed
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -257,6 +259,10 @@ def validate(root, release=False):
         errors.extend(check_checkpoints(root, m, objectives, read, LEVELS))
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as e:
         errors.append(f"invalid checkpoint package: {e}")
+    try:
+        load_delayed(root,m,objectives,read,LEVELS)
+    except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
+        errors.append(f"invalid grammar delayed bank: {e}")
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:

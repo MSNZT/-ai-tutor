@@ -1,0 +1,178 @@
+"""Offline grammar diagnostic pairs and a separate, version-pinned exposure ledger.
+
+Only presentations through this ledger are tracked. External exposure, content quality,
+calibration, speaking and mastery are not established by this prototype.
+"""
+from pathlib import Path
+from copy import deepcopy
+from contextlib import contextmanager
+from datetime import datetime,timezone,timedelta
+import hashlib
+import sqlite3
+import uuid
+if __package__:
+    from .reader import CoursePackage
+    from .validate import load,read,LEVELS
+    from .grammar_diagnostic_schema import checked,load_delayed
+    from .checkpoint_schema import read_checked
+else:
+    from reader import CoursePackage
+    from validate import load,read,LEVELS
+    from grammar_diagnostic_schema import checked,load_delayed
+    from checkpoint_schema import read_checked
+
+MIN_DELAY=timedelta(days=7)
+RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS exposures(
+ id TEXT PRIMARY KEY,profile TEXT NOT NULL,outcome TEXT NOT NULL,
+ stage TEXT NOT NULL CHECK(stage IN ('initial','delayed')),task TEXT NOT NULL,
+ presented_at TEXT NOT NULL,completed_at TEXT,rating TEXT,assisted INTEGER,
+ response_sha256 TEXT,reviewer TEXT,
+ UNIQUE(profile,outcome,stage),UNIQUE(profile,task)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_diagnostic ON exposures(profile) WHERE completed_at IS NULL;
+"""
+def utc(value):
+    if not isinstance(value,datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("Timezone-aware clock required")
+    return value.astimezone(timezone.utc)
+def stamp(value):
+    return utc(value).isoformat(timespec="microseconds")
+def profile_ok(profile):
+    if not isinstance(profile,str) or not profile.strip() or len(profile)>128:
+        raise ValueError("Invalid profile")
+
+class GrammarDiagnostic:
+    def __init__(self,root=None,*,allow_draft=False):
+        self.package=CoursePackage(root,allow_draft=allow_draft)
+        self.root=self.package.root
+        self.manifest=load(self.root,"manifest.json")
+        self.version=self.manifest["version"]
+        self.manifest_hash=hashlib.sha256((self.root/"manifest.json").read_bytes()).hexdigest()
+        outcomes={o["id"]:o for o in self.package.outcomes()}
+        tasks,keys=load_delayed(self.root,self.manifest,outcomes,read,LEVELS)
+        self._tasks={}
+        self._keys={}
+        self._pairs={}
+        def add_initial(t,k):
+            oid=t["outcome_id"]
+            if t["domain"]!="grammar":
+                return
+            if t["modality"]!="text" or oid in self._pairs:
+                raise ValueError("Invalid initial grammar diagnostic")
+            self._pairs[oid]={"initial":t["id"]}
+            self._tasks[t["id"]]={name:deepcopy(t[name]) for name in ("id","outcome_id","domain","modality","stimulus","prompt","assistance","availability")}
+            self._keys[t["id"]]={name:deepcopy(k[name]) for name in ("task_id","outcome_id","criterion","dimensions","status")}
+        scorer={x["assessment_id"]:x for x in self.manifest["assessment_scoring"]}
+        for e in self.manifest["assessments"]:
+            form=checked(self.root,e["path"],e["sha256"],read)
+            se=scorer[e["id"]]
+            ks={k["task_id"]:k for k in checked(self.root,se["path"],se["sha256"],read)["keys"]}
+            for t in form["tasks"]:
+                add_initial(t,ks[t["id"]])
+        for e in self.manifest["checkpoint_banks"]:
+            ks={k["task_id"]:k for k in read_checked(self.root,e,read,private=True)["keys"]}
+            for t in read_checked(self.root,e,read)["tasks"]:
+                add_initial(t,ks[t["id"]])
+        if set(self._pairs)!={o["id"] for o in outcomes.values() if o["domain"]=="grammar"}:
+            raise ValueError("Missing initial grammar diagnostic coverage")
+        for t in tasks:
+            self._pairs[t["outcome_id"]]["delayed"]=t["id"]
+            self._tasks[t["id"]]=t
+        self._keys.update({k["task_id"]:k for k in keys})
+    def coverage(self):
+        return {"initial":len(self._pairs),"paired":sum("delayed" in p for p in self._pairs.values()),"status":"draft_not_calibrated"}
+    def task_id(self,outcome,stage):
+        if stage not in ("initial","delayed"):
+            raise ValueError("Unknown diagnostic stage")
+        try:
+            return self._pairs[outcome][stage]
+        except KeyError:
+            raise ValueError("No diagnostic item for requested outcome/stage") from None
+    def public_task(self,task_id):
+        return deepcopy(self._tasks[task_id])
+    def scorer_reference(self,task_id):
+        return deepcopy(self._keys[task_id])
+
+class ExposureStore:
+    """One initial and one delayed exposure per profile/outcome/version, no replay as unseen."""
+    def __init__(self,path,diagnostic,*,clock=None):
+        if not isinstance(diagnostic,GrammarDiagnostic):
+            raise TypeError("GrammarDiagnostic required")
+        self.diagnostic=diagnostic
+        self.path=Path(path).resolve()
+        if self.path.is_relative_to(diagnostic.root):
+            raise ValueError("Exposure database must be outside course")
+        self.path.parent.mkdir(parents=True,exist_ok=True)
+        self.clock=clock or (lambda:datetime.now(timezone.utc))
+        with self._connection() as db:
+            db.executescript(SCHEMA)
+        with self._transaction() as db:
+            for k,v in {"version":diagnostic.version,"manifest_sha256":diagnostic.manifest_hash,"schema_version":"1"}.items():
+                db.execute("INSERT OR IGNORE INTO meta VALUES (?,?)",(k,v))
+                if db.execute("SELECT value FROM meta WHERE key=?",(k,)).fetchone()["value"]!=v:
+                    raise ValueError("Exposure database pinned to another course revision")
+    @contextmanager
+    def _connection(self):
+        db=sqlite3.connect(self.path,timeout=10,isolation_level=None)
+        db.row_factory=sqlite3.Row
+        try:
+            yield db
+        finally:
+            db.close()
+    @contextmanager
+    def _transaction(self):
+        with self._connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                yield db
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+    def present(self,profile,outcome,stage):
+        profile_ok(profile)
+        task_id=self.diagnostic.task_id(outcome,stage)
+        now=utc(self.clock())
+        with self._transaction() as db:
+            old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=?",(profile,outcome,stage)).fetchone()
+            if old:
+                if old["completed_at"] is not None:
+                    raise ValueError("Diagnostic already exposed and closed")
+                return {"attempt_id":old["id"],"task":self.diagnostic.public_task(task_id),"resumed":True,"fresh_within_ledger":False,"mastery_status":"not_validated"}
+            if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
+                raise ValueError("Finish or abandon active diagnostic")
+            if stage=="delayed":
+                initial=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage='initial'",(profile,outcome)).fetchone()
+                if not initial or not initial["completed_at"] or not initial["response_sha256"]:
+                    raise ValueError("Completed initial response required")
+                due=datetime.fromisoformat(initial["completed_at"])+MIN_DELAY
+                if now<due:
+                    raise ValueError("Delayed diagnostic not due until "+stamp(due))
+            aid=uuid.uuid4().hex
+            db.execute("INSERT INTO exposures(id,profile,outcome,stage,task,presented_at) VALUES (?,?,?,?,?,?)",(aid,profile,outcome,stage,task_id,stamp(now)))
+            return {"attempt_id":aid,"task":self.diagnostic.public_task(task_id),"resumed":False,"fresh_within_ledger":True,"mastery_status":"not_validated"}
+    def record(self,profile,attempt_id,*,response,rating,assisted,reviewer):
+        profile_ok(profile)
+        if rating not in RATINGS or type(assisted) is not bool or not isinstance(response,str) or len(response)>20000 or not isinstance(reviewer,str) or not reviewer.strip():
+            raise ValueError("Invalid diagnostic observation")
+        if rating!="ungraded" and not response.strip():
+            raise ValueError("Actual response required")
+        now=utc(self.clock())
+        digest=hashlib.sha256(response.encode("utf-8")).hexdigest() if response.strip() else None
+        with self._transaction() as db:
+            row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
+            if not row or row["completed_at"] is not None:
+                raise ValueError("Unknown or closed diagnostic")
+            if now<datetime.fromisoformat(row["presented_at"]):
+                raise ValueError("Completion before presentation")
+            db.execute("UPDATE exposures SET completed_at=?,rating=?,assisted=?,response_sha256=?,reviewer=? WHERE id=?",(stamp(now),rating,int(assisted),digest,reviewer,attempt_id))
+        return {"rating":rating,"assisted":assisted,"independent_positive_candidate":rating=="demonstrated" and not assisted and digest is not None,"mastery_status":"not_validated"}
+    def abandon(self,profile,attempt_id):
+        return self.record(profile,attempt_id,response="",rating="ungraded",assisted=False,reviewer="abandoned")
+    def history(self,profile,outcome):
+        profile_ok(profile)
+        with self._connection() as db:
+            return [dict(r) for r in db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? ORDER BY presented_at,rowid",(profile,outcome))]
