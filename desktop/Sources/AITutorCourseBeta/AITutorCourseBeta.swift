@@ -67,6 +67,7 @@ final class BetaClient: ObservableObject {
             case "answer", "guided_answer": return "Твой ответ"
             case "confirm": return "Проверь распознавание"
             case "retry": return "Нужно повторить попытку"
+            case "guided_recovery": return "Не удалось завершить задание"
             default: break
             }
         }
@@ -486,6 +487,13 @@ struct BetaView: View {
                     .keyboardShortcut(.return,modifiers:[])
                     .buttonStyle(.borderedProminent).disabled(client.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
                 Button("Перезаписать") { client.respond("discard") }
+            }
+        } else if client.requestKind == "guided_recovery" {
+            Text("Можно отложить только тренировочное задание. Мы вернёмся к нему до следующего урока.")
+                .font(.caption).foregroundStyle(.secondary)
+            HStack {
+                Button("Отложить до конца урока") { client.respond("defer") }.buttonStyle(.borderedProminent)
+                Button("Закончить занятие") { client.respond("stop") }
             }
         } else if client.requestKind == "retry" {
             HStack {
