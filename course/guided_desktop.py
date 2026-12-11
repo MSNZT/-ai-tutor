@@ -108,7 +108,7 @@ class GuidedDesktopLesson:
             if action=="skip":
                 return self.pending("Этот шаг сохранён. Продолжим с него в следующий раз.")
             answer="continue" if action=="continue" else value
-            if action in ("answer","continue") and self.planner.observe(step["id"],transcript=answer,confirmed=True,source=mode):
+            if action in ("answer","continue") and self.planner.observe(step["id"],transcript=answer,confirmed=True,source=mode,assisted=h.assisted):
                 return self.complete_step(step)
             h.assisted=True
             h.emit("notice",text=step["hint"])
@@ -123,7 +123,10 @@ class GuidedDesktopLesson:
         h.emit("notice",text="Проверь, правильно ли я расслышал твою реплику. Исправь только расшифровку, если нужно.")
         h.status("confirming")
         action,text=h.port.ask("confirm",("confirm","discard"),text=sample["text"])
-        return text.strip() if action=="confirm" and text.strip() else None
+        if action=="confirm" and text.strip():
+            sample["transcript_reviewed"]=True
+            return text.strip()
+        return None
 
     def conversation_step(self,lesson,step):
         if __package__:
@@ -145,6 +148,7 @@ class GuidedDesktopLesson:
         h.emit("task",id=h.current_task,prompt=step["instruction"],stimulus=stimulus,options=[],oral=True,has_audio=False)
         self.say(step["instruction"])
         turns=[]
+        reviews=[]
         fixed=step["cues"]
         role=None if fixed else h.store.role_for_task(step["task_id"])
         # Teacher supplies the context, never a new random assignment.
@@ -170,7 +174,9 @@ class GuidedDesktopLesson:
                 if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
                     h.emit("notice",text="Не получил подтверждённую реплику. Попробуй ещё раз.")
                     continue
-                text=self.review_mismatch(step,sample) if h.level=="A0" else sample["text"]
+                # Open responses have no exact matcher; review any automatic
+                # transcript before submitting it to the rubric judge.
+                text=self.review_mismatch(step,sample)
                 if text is None:
                     continue
                 if len(text)>1000:
@@ -189,13 +195,16 @@ class GuidedDesktopLesson:
                     self.say(step["hint"])
                     self.say(cue)
                     continue
+                reviews.append(sample.get("transcript_reviewed"))
                 turns.extend(({"role":"interlocutor","text":cue},
                               {"role":"learner","text":text,"confirmed":True}))
                 break
             else:
                 return self.pending("Не удалось получить реплику. Диалог пока не завершён.")
         try:
-            result=self.planner.observe_conversation(step["id"],turns=turns,evaluate=h.evaluate)
+            reviewed=True if reviews and all(v is True for v in reviews) else False if any(v is False for v in reviews) else None
+            result=self.planner.observe_conversation(step["id"],turns=turns,evaluate=h.evaluate,
+                                                     assisted=h.assisted,transcript_reviewed=reviewed)
         except (ValueError,KeyError):
             return self.pending("Не удалось проверить результат диалога. Шаг не засчитан.")
         feedback=result["feedback_ru"]
@@ -243,7 +252,8 @@ class GuidedDesktopLesson:
                 continue
             # Exact taught answers take precedence over command words.
             # E.g. Yes and Okay are legitimate course responses.
-            if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True):
+            if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True,assisted=h.assisted,
+                                                                        transcript_reviewed=sample.get("transcript_reviewed")):
                 h.event("guided_step","completed",assisted=h.assisted)
                 done=self.planner.next()
                 h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"],deferred=done.get("deferred_steps",0))
