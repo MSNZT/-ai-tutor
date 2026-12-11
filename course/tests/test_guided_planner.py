@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
-from lesson_planner import LessonPlanner,LessonPlan,normalize,spoken_normalize,select_guided_phase
+from lesson_planner import LessonPlanner,LessonPlan,normalize,spoken_normalize,spoken_equivalent,select_guided_phase
 from guided_desktop import GuidedDesktopLesson
 from desktop_lesson import DesktopLesson
 from desktop_protocol import DesktopPort
@@ -275,4 +275,44 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertTrue(run.step(a["lesson"],a["step"]))
         self.assertEqual(run.planner.next()["step"]["id"],"numbers_low.04")
         name=run.planner.plan.steps["name_questions.02"][1]
-        self.assertFalse(run.planner.plan.matches(name,"I am 20"))
+        for bad in ("I am 20","I am tired","I'm from Poland","I am a student","I am not Sam"):
+            self.assertFalse(run.planner.plan.matches(name,bad))
+        self.assertTrue(run.planner.plan.matches(name,"I am Alex"))
+
+    def test_equivalent_forms_accepted_but_explicit_form_drill_is_strict(self):
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.02")
+        self.assertEqual(spoken_equivalent("I'm 20"),"i am twenty")
+        self.assertTrue(plan.matches(plan.steps["origin.04"][1],"I am from Poland"))
+        self.assertTrue(plan.matches(plan.steps["age.05"][1],"I am 20"))
+        self.assertFalse(plan.matches(plan.steps["age.05"][1],"I am 30"))
+        self.assertFalse(plan.matches(plan.steps["be_negative.07"][1],"She is not here"))
+        self.assertTrue(plan.matches(plan.steps["be_negative.07"][1],"She isn't here"))
+        self.assertFalse(plan.matches(plan.steps["be_negative.02"][1],"I am not Sam"))
+
+    def test_new_route_rejects_unmodeled_cues_and_replies_and_wrong_dependency(self):
+        import json
+        from types import SimpleNamespace
+        course=self.session.practice.course
+        source=ROOT/"authoring"/"lessons"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            dest=root/"authoring"/"lessons"
+            dest.mkdir(parents=True)
+            for filename in ("index.json","a0_foundation.json","a0_personal.json"):
+                (dest/filename).write_bytes((source/filename).read_bytes())
+            fixture=SimpleNamespace(package=SimpleNamespace(root=root),trajectory=course.trajectory,phase_outcomes=course.phase_outcomes)
+            valid=json.loads((source/"a0_personal.json").read_bytes())
+            for field,value,error in (
+                ("cue","What is your telephone number?","Unintroduced dialogue cue"),
+                ("reply","I live in London.","Unintroduced dialogue reply")
+            ):
+                candidate=json.loads(json.dumps(valid))
+                candidate["lessons"][0]["steps"][0][field]=value
+                (dest/"a0_personal.json").write_text(json.dumps(candidate),encoding="utf-8")
+                with self.assertRaisesRegex(ValueError,error):
+                    LessonPlan(fixture,"A0","a0.phase.02")
+            registry=json.loads((source/"index.json").read_bytes())
+            registry["routes"][1]["requires"]=None
+            (dest/"index.json").write_text(json.dumps(registry),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"preceding authored phase"):
+                LessonPlan(fixture,"A0","a0.phase.02")
