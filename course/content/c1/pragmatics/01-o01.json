@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Распознать и передать подтекст",
-  "instructions": "Подтекст — интерпретация, не доказанный факт.",
+  "instructions": "Подтекст — интерпретация, не доказанный факт.\nПодтекст выводится из контекста и языковых сигналов, но тон не всегда однозначен. Попроси указать признаки и предложить конструктивный ответ без угадывания чувств.",
   "domain": "pragmatics",
   "stimulus": "A report arrived two days late. Colleague: Thanks for the impressively early delivery. We had already sent the figures to the client.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.pragmatics.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Объясни вероятный подтекст и напиши нейтральный ответ, который решает проблему.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The colleague has just received the fourth revised version of the schedule. Message: Lovely, another final version. I'll wait before booking the room this time."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

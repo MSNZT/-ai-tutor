@@ -214,3 +214,6 @@ Draft.37 CI 48688953319 and draft.38 CI 48689450160 passed. Generalized third no
 
 ## Draft.39 A0–A2 speaking and pragmatics
 30 A0–A2 speaking/pragmatics cases expanded with individual teaching guidance and a third fresh practice context (18 real-speech role tasks, 12 text tasks). Task-local private roles separate from criteria and public stimuli. Natural response and repair strategies, no forced verbatim repeats, no answer leakage by design. 5,657 total practice prompts. Speech remains blocked in text grader; no voice runtime, acoustic assessment or expert review claim. CI pending. Next B1–C1. No release gates promoted; V1 unchanged.
+
+## Draft.40 B1–C1 speaking and pragmatics
+29 B1–C1 speaking/pragmatics cases expanded (21 real-speech role tasks and 8 text tasks). All 59 speaking/pragmatics outcomes now have three practice contexts/tasks with individual teaching guidance and new task-specific roles/criteria. Natural conversation, negotiation, discourse management, evidence-preserving mediation, register and counterargument. 5,686 total practice prompts (4,204 base + 1,482 optional lexical review). No voice runtime, acoustic assessment, expert review or mastery claim. CI pending. Next integration and listening/phonology, then multimodal runtime. No release gates promoted; V1 unchanged.

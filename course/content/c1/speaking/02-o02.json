@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Ответить на неожиданный вопрос аудитории",
-  "instructions": "Отделяй известное от неизвестного.",
+  "instructions": "Отделяй известное от неизвестного.\nПри ответе на неожиданный вопрос сначала уточни предпосылку, затем дай ответ и обозначь предел данных. Признание неизвестного предпочтительнее выдуманной точности.",
   "domain": "speaking",
   "stimulus": "40 volunteers tried a prototype; no control group.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.speaking.02.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Устно представь осторожный вывод и ответь на два вопроса комиссии.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Организация сообщает, что новый способ записи уменьшил число звонков на 20%. Данных о неудачных попытках записи нет."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Вежливо не согласиться и объяснить причину",
-  "instructions": "Признай довод, затем возрази.",
+  "instructions": "Признай довод, затем возрази.\nРазличай несогласие с идеей и нападение на человека. Модель: I see your point, but... because... . Уступка не обязательна, если возражение уважительное.",
   "domain": "pragmatics",
   "stimulus": "Коллега за исключительно очные встречи.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.b1.pragmatics.01.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Вежливо возрази, объясни причину и предложи альтернативу.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Коллега предлагает проводить все тренировки утром. Ты знаешь, что не всем это удобно."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

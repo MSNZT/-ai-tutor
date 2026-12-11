@@ -49,3 +49,5 @@ Draft.37: reading/writing practice may have a third task with its own stimulus a
 Draft.38: all reading/writing outcomes have fresh third practice contexts. Long-form writing uses task-specific requirements and qualitative criteria, not one exact answer. Difficulty and grading remain uncalibrated; no automatic CEFR award.
 
 Draft.39: trusted SkillExaminer returns the private interlocutor role for the current speech task, not the rubric; learner reader only exposes public fields. A new task has its own role; no actual speech capture yet. A0–A2 speech strategies encourage natural exchange and selective correction, not repeating an already correct answer.
+
+Draft.40: speaking/pragmatics transfer now covers A0–C1. Keep interlocutor roles separate from criteria; acknowledge unresolved negotiations, use content-dependent follow-ups and preserve source limitations. Speech practice remains blocked in text-only runtime.

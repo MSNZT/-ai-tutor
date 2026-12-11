@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Уточнять и переформулировать без заметной потери хода разговора",
-  "instructions": "Уточняй термин и возвращайся к аргументу.",
+  "instructions": "Уточняй термин и возвращайся к аргументу.\nНаучи уточнять понятия без потери нити: By X I mean..., In other words..., To return to the point... . Оцени, улучшает ли перифраз понимание, а не количество сложных слов.",
   "domain": "speaking",
   "stimulus": "Обсуждение метрик: selection bias.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.c1.speaking.01.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Уточни ключевой термин, приведи пример и вернись к аргументу после вопроса.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Объясни собеседнику, почему справедливость распределения не всегда означает одинаковое количество ресурсов для всех."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

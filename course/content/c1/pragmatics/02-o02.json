@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Синтезировать сложные источники",
-  "instructions": "Сохраняй статус источников и несовпадение целей.",
+  "instructions": "Сохраняй статус источников и несовпадение целей.\nСинтезируй не только результаты, но и эпистемический статус: controlled findings, self-reports, operational counts. Объединяй источники через вопрос и ограничения.",
   "domain": "pragmatics",
   "stimulus": "A: A 12-week controlled trial found improved completion. B: Interviews with people who withdrew described reminder fatigue. C: No retention beyond trial measured.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.pragmatics.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши нейтральное резюме 100–140 слов для руководителя, сохранив различия источников и предложив следующий шаг.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A: a six-week trial of reading groups found higher attendance with flexible meeting times. B: interviews with 14 organisers suggest that variable schedules increase preparation time. C: the trial did not measure participants' reading progress or long-term attendance."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

@@ -34,3 +34,22 @@ class SkillExaminerTests(unittest.TestCase):
         self.assertIn(text,grader.tasks)
         with self.assertRaisesRegex(ValueError,"not an interlocutor"):
             self.e.role_for_task(text)
+
+    def test_all_speaking_pragmatics_transfer_roles(self):
+        count=0
+        for e in self.e.package.list_materials():
+            if e["kind"]!="skill_case":
+                continue
+            lesson=self.e.package.material(e["id"])
+            if lesson["domain"] not in ("speaking","pragmatics"):
+                continue
+            tasks=self.e.package.list_tasks(e["id"])
+            self.assertEqual(len(tasks),3)
+            last=tasks[-1]
+            self.assertNotEqual(last["stimulus"],lesson["stimulus"])
+            if last["modality"]=="speech":
+                role=self.e.role_for_task(last["id"])
+                self.assertNotEqual(role["content"],self.e.role_for_task(tasks[0]["id"])["content"])
+                self.assertNotIn("criterion",role)
+                count+=1
+        self.assertEqual(count,39)

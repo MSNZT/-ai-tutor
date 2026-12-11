@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сохранить смысл и не добавить неподтверждённое утверждение",
-  "instructions": "Отделяй факт от мнения.",
+  "instructions": "Отделяй факт от мнения.\nОтметь отдельно установленные числа, сообщённые мнения и неизвестное. При пересказе сохраняй атрибуцию и не добавляй выводы.",
   "domain": "pragmatics",
   "stimulus": "The team completed 18 of 20 tasks. The manager believes the tool helped, but no comparison was made. Two tasks remain open.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.pragmatics.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши краткое нейтральное сообщение для коллеги, не усиливая вывод.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The art centre sold 140 tickets for its weekend exhibition. The curator believes the new poster attracted visitors. Ticket buyers were not asked how they heard about the event. The previous exhibition was held in a different month."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

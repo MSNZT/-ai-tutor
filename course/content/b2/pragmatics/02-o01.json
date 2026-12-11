@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Синтезировать несколько источников без искажения",
-  "instructions": "Сохраняй различия показателей.",
+  "instructions": "Сохраняй различия показателей.\nДля каждого источника фиксируй знаменатель, метод и ограничения. Синтезируй общий вывод без превращения мнения или наблюдения в доказанный эффект.",
   "domain": "pragmatics",
   "stimulus": "A: 70/100 surveyed users prefer new layout. B: 8/20 users failed to find settings. C: No baseline recorded.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.pragmatics.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши нейтральное резюме для организатора 80–110 слов и один вопрос для следующей проверки.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A: 52 of 80 registered participants attended the first workshop. B: interviews with 10 attendees identified transport difficulties. C: no information was collected from non-attendees."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }
