@@ -376,3 +376,11 @@ Follow the issue IDs and closure criteria in SYSTEM_AUDIT.md instead of
 authoring more cards without resolving the shared contracts. Actual per-skill
 alignment, dependency graph, adaptive review, full route completion, calibrated
 grading, real audio and learner validation remain open.
+
+
+### 2026-12-11 — Codex handoff and precise initial lexical exposure
+
+- Confirmed baseline `6e2d72d56b4cf4e18da7d385b470031af19326c1`: 261/261 Python tests, isolated package validation and uploaded integrated audit (run 48823883312, artifact 16543278466); Swift job queued.
+- C03/P01 partial: 11 explicit lexical-sense exposure bindings from the existing A0 foundation models. Validated exact scoped target, cue and instruction. Projected typed observations in the learner snapshot across the completed phase prefix without writing independent practice or awarding mastery. The audit now distinguishes lexical exposure links from conversation case links: 226 lesson-scope-only steps remain (previously 237); outcome coverage unchanged.
+- Added regression tests for exact sense exposure, profile isolation, and rejecting unsupported observation types. New head CI must be checked before merging further changes.
+- Added root [AGENTS.md](../AGENTS.md) and [CODEX_HANDOFF.md](CODEX_HANDOFF.md) as durable development context, requirements, next block and verification protocol. Continue with C02/C03/P01/P03, then remaining A0 issues and the other levels. Do not equate exact exposure with automatic exercise eligibility.
