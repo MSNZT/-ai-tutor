@@ -191,7 +191,8 @@ final class BetaClient: ObservableObject {
                 if captureID == obj["id"] as? Int { captureID = nil }
             case "guided_progress":
                 if let done = obj["completed"] as? Int, let total = obj["total"] as? Int {
-                    guidedProgress = "Пройдено шагов: \(done) / \(total)"
+                    let deferred = obj["deferred"] as? Int ?? 0
+                    guidedProgress = "Пройдено шагов: \(done) / \(total)" + (deferred > 0 ? " · Отложено: \(deferred)" : "")
                     readiness = guidedProgress + " · учебная практика, не экзамен"
                 }
             case "request":
