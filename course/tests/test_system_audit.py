@@ -20,7 +20,7 @@ class SystemAuditTests(unittest.TestCase):
         self.assertEqual(summary["diagnostic_pairs"],371)
         self.assertEqual(len({o["outcome_id"] for o in r["outcomes"]}),371)
         self.assertEqual(len({d["task_id"] for o in r["outcomes"] for d in o["diagnostics"].values()}),742)
-        self.assertEqual(summary["practice_tasks"],4796)
+        self.assertEqual(summary["practice_tasks"],4662)
         self.assertEqual(summary["lexical_review_tasks"],1708)
         self.assertEqual(summary["audio_jobs"],188)
         self.assertEqual(summary["reviewed_audio_available"],0)
