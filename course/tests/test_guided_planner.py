@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
-from lesson_planner import LessonPlanner,normalize
+from lesson_planner import LessonPlanner,LessonPlan,normalize,spoken_normalize,select_guided_phase
 from guided_desktop import GuidedDesktopLesson
 from desktop_lesson import DesktopLesson
 from desktop_protocol import DesktopPort
@@ -89,7 +89,7 @@ class GuidedPlannerTests(unittest.TestCase):
 
     def test_unwritten_phase_never_falls_back_to_old_queue(self):
         with self.assertRaisesRegex(ValueError,"No authored guided route"):
-            self.session.guided_planner("guided","A0","a0.phase.02")
+            self.session.guided_planner("guided","A0","a0.phase.03")
         with self.assertRaisesRegex(ValueError,"No authored guided route"):
             self.session.guided_planner("guided","A1","a1.phase.01")
 
@@ -148,9 +148,20 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(io.spoken[0],io.spoken[1])
         self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")
 
-    def runtime_at(self,step_id,responses):
+    def complete_plan(self,planner):
+        for _ in planner.plan.steps:
+            action=planner.next()
+            if action["action"]=="guided_route_complete":
+                break
+            step=action["step"]
+            answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
+            self.assertTrue(planner.observe(step["id"],transcript=answer,confirmed=True))
+
+    def runtime_at(self,step_id,responses,phase="a0.phase.01"):
         """Use real course data and planner, with deterministic voice transport."""
-        planner=LessonPlanner(self.session.practice,"guided")
+        if phase=="a0.phase.02":
+            self.complete_plan(LessonPlanner(self.session.practice,"guided"))
+        planner=LessonPlanner(self.session.practice,"guided",phase=phase)
         while planner.next()["step"]["id"]!=step_id:
             step=planner.next()["step"]
             answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
@@ -175,7 +186,7 @@ class GuidedPlannerTests(unittest.TestCase):
         io=IO()
         events=[]
         host=DesktopLesson(self.session,Provider(),io,DesktopPort([],events.append),
-                           profile="guided",clock=lambda:self.now,hands_free=True)
+                           profile="guided",phase=phase,clock=lambda:self.now,hands_free=True)
         run=GuidedDesktopLesson(host)
         action=run.planner.next()
         return run,action,io,events
@@ -212,3 +223,56 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertFalse(run.step(a["lesson"],a["step"]))
         self.assertEqual(len(io.spoken),2)
         self.assertEqual(run.planner.next()["step"]["id"],"greetings.01")
+
+    def test_phase_transition_preserves_foundation_progress_and_no_mastery_award(self):
+        import hashlib
+        store=self.session.practice
+        foundation=LessonPlanner(store,"guided")
+        raw=(ROOT/"authoring"/"lessons"/"a0_foundation.json").read_bytes()
+        self.assertEqual(foundation.plan.digest,hashlib.sha256(raw).hexdigest())
+        self.assertEqual(select_guided_phase(store,"guided"),"a0.phase.01")
+        with self.assertRaisesRegex(ValueError,"prerequisite route is incomplete"):
+            LessonPlanner(store,"guided",phase="a0.phase.02")
+        self.complete_plan(foundation)
+        self.assertEqual(foundation.next()["next_phase"],"a0.phase.02")
+        self.assertEqual(select_guided_phase(store,"guided"),"a0.phase.02")
+        phase2=LessonPlanner(store,"guided",phase="a0.phase.02")
+        self.assertEqual(len(phase2.plan.lessons),10)
+        self.assertEqual(len(phase2.plan.steps),79)
+        self.assertEqual(phase2.next()["step"]["id"],"name_questions.01")
+        self.assertTrue(phase2.observe("name_questions.01",transcript="Hi",confirmed=True))
+        self.assertEqual(LessonPlanner(store,"guided",phase="a0.phase.02").next()["step"]["id"],"name_questions.02")
+        self.complete_plan(phase2)
+        self.assertIsNone(phase2.next()["next_phase"])
+        self.assertEqual(select_guided_phase(store,"guided"),"a0.phase.02")
+        self.assertEqual(self.session.practice.history("guided"),[])
+        self.assertIsNone(self.session.snapshot("guided")["level_awarded"])
+
+    def test_phase_two_personal_help_uses_pinned_example_not_last_be_phrase(self):
+        run,a,io,_=self.runtime_at("name_questions.02",["не знаю","My name is Alex"],"a0.phase.02")
+        self.assertEqual(run.planner.plan.personal_example(a["step"]),"My name is Sam.")
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertTrue(any("My name is Sam." in line and "имя" in line for line in io.spoken))
+        self.assertFalse(any("I am tired" in line for line in io.spoken))
+
+    def test_tutor_answers_question_only_after_confirmed_turn(self):
+        run,a,io,_=self.runtime_at("name_questions.04",[
+            {"text":"What's your name?","confirmed":False},
+            "What is your name?"
+        ],"a0.phase.02")
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.spoken.count("My name is Sam."),1)
+        self.assertEqual(io.spoken[-1],"My name is Sam.")
+        self.assertEqual(run.planner.next()["step"]["id"],"name_questions.05")
+
+    def test_cardinal_digit_transcripts_are_not_target_biased(self):
+        self.assertEqual(spoken_normalize("I'm 20."),"i'm twenty")
+        self.assertEqual(spoken_normalize("Number 5"),"number five")
+        self.assertEqual(spoken_normalize("Number 100"),"number one hundred")
+        self.assertEqual(spoken_normalize("Number 101"),"number 101")
+        run,a,io,_=self.runtime_at("numbers_low.03",["Number 2"],"a0.phase.02")
+        self.assertFalse(run.planner.plan.matches(a["step"],"Number 3"))
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(run.planner.next()["step"]["id"],"numbers_low.04")
+        name=run.planner.plan.steps["name_questions.02"][1]
+        self.assertFalse(run.planner.plan.matches(name,"I am 20"))
