@@ -151,6 +151,8 @@ class TextGrader:
                     self._add(k)
         for k in read_bank(root,self.manifest["grammar_recognition"],read,False):
             self._add(k)
+        for k in course.review_keys:
+            self._add(k)
         self.tasks={}
         for target in course.targets.values():
             if not target["text_ready"]:
@@ -159,6 +161,10 @@ class TextGrader:
                 if t["id"] in self.tasks or t["id"] not in self.keys:
                     raise ValueError("Duplicate or missing text scorer link")
                 self.tasks[t["id"]]=target["id"]
+        for sid,t in course.review_tasks.items():
+            if t["id"] in self.tasks or t["id"] not in self.keys:
+                raise ValueError("Duplicate or missing lexical review scorer")
+            self.tasks[t["id"]]=sid
 
     def _add(self,k):
         tid=k["task_id"]

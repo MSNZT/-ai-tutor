@@ -13,8 +13,12 @@ import sqlite3
 import uuid
 if __package__:
     from .reader import CoursePackage
+    from .validate import read,load
+    from .lexical_review import load_review_banks
 else:
     from reader import CoursePackage
+    from validate import read,load
+    from lexical_review import load_review_banks
 
 REVIEW_DAYS=(1,3,7,14,30)
 MIN_DELAY=timedelta(days=1)
@@ -89,6 +93,8 @@ class PracticeCourse:
                 else:
                     # Grammar retention remains ordered after transfer.
                     add(oid,tasks,True)
+        review_tasks,self.review_keys=load_review_banks(package.root,load(package.root,"manifest.json"),read)
+        self.review_tasks={t["sense_id"]:t for t in review_tasks}
         self.lexical_links={member["sense_id"]:member for group in package.lexical_progression()["groups"] for member in group["members"] if member["related_to"] is not None}
         self.senses_by_outcome={}
         for t in self.targets.values():
@@ -106,7 +112,11 @@ class PracticeCourse:
 
     def public_task(self,target,task_id):
         t=self.targets[target]
-        task=next(tk for tk in t["tasks"] if tk["id"]==task_id)
+        task=next((tk for tk in t["tasks"] if tk["id"]==task_id),None)
+        if task is None:
+            task=self.review_tasks.get(target)
+            if task is None or task["id"]!=task_id:
+                raise KeyError(task_id)
         result=deepcopy(task)
         if t["kind"]=="skill_case":
             result["stimulus"]=self.package.material(t["material_id"])["stimulus"]
@@ -194,10 +204,18 @@ class PracticeStore:
                     mode="distinct_sense"
                 return result("teach",lesson=self.course.lesson(target),teaching_mode=mode,lexical_link=deepcopy(link),prior_practice_observed=known)
             return result("teach",lesson=self.course.lesson(target),teaching_mode=mode)
+        # A lexical review is not an initial practice stage. A missed review
+        # should shorten the review interval, not reset the entire lesson.
+        varied=t["sense_id"] in self.course.review_tasks
+        if varied:
+            active=next((r for r in rows if r["completed_at"] is None),None)
+            if active:
+                return result("resume",attempt_id=active["id"],task=self.course.public_task(target,active["task"]),purpose=active["purpose"],previously_presented=True)
+        initial_rows=[r for r in rows if r["purpose"]!="scheduled_review"] if varied else rows
         previous_success=None
         for task in t["tasks"]:
             tid=task["id"]
-            history=[r for r in rows if r["task"]==tid]
+            history=[r for r in initial_rows if r["task"]==tid]
             last=history[-1] if history else None
             if last and last["completed_at"] is None:
                 return result("resume",attempt_id=last["id"],task=self.course.public_task(target,tid),purpose=last["purpose"],previously_presented=True)
@@ -220,6 +238,25 @@ class PracticeStore:
             else:
                 purpose="initial_practice"
             return result("practice",task=self.course.public_task(target,tid),purpose=purpose,previously_presented=bool(history))
+        if varied:
+            reviews=[r for r in rows if r["purpose"]=="scheduled_review"]
+            last=reviews[-1] if reviews else initial_rows[-1]
+            streak=0
+            for r in reversed(reviews):
+                if not successful(r):
+                    break
+                streak+=1
+            due=parse(last["completed_at"])+timedelta(days=REVIEW_DAYS[min(streak,len(REVIEW_DAYS)-1)])
+            if now<due:
+                return result("review_wait",due_at=iso(due),initial_practice_complete=True,reason="scheduled_spacing")
+            # Unseen authored context first; then least recently shown among
+            # the two productive (or receptive-only) contexts. No fresh claim
+            # after both were presented. No positive credit from mere exposure.
+            candidates=[self.course.review_tasks[target],t["tasks"][-1]]
+            def last_seen(task):
+                return max((r["presented_at"] for r in rows if r["task"]==task["id"]),default="")
+            chosen=min(candidates,key=last_seen)
+            return result("review_due",task=self.course.public_task(target,chosen["id"]),purpose="scheduled_review",previously_presented=bool(last_seen(chosen)),initial_practice_complete=True,review_context="additional_authored" if chosen is candidates[0] else "original_practice")
         # All practice stages have current positive observations. Reusing an
         # already seen task is explicitly review, not independent recall.
         last_task=t["tasks"][-1]
