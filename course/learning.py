@@ -214,14 +214,11 @@ class PracticeStore:
                     mode="distinct_sense"
                 return result("teach",lesson=self.course.lesson(target),teaching_mode=mode,lexical_link=deepcopy(link),prior_practice_observed=known)
             return result("teach",lesson=self.course.lesson(target),teaching_mode=mode)
-        # A lexical review is not an initial practice stage. A missed review
-        # should shorten the review interval, not reset the entire lesson.
+        # Reviews are observations after initial practice, never replacements
+        # for the original stages. A failed review shortens spacing rather than
+        # sending the learner back through an already completed lesson.
         varied=t["sense_id"] in self.course.review_tasks
-        if varied:
-            active=next((r for r in rows if r["completed_at"] is None),None)
-            if active:
-                return result("resume",attempt_id=active["id"],task=self.course.public_task(target,active["task"]),purpose=active["purpose"],previously_presented=True)
-        initial_rows=[r for r in rows if r["purpose"]!="scheduled_review"] if varied else rows
+        initial_rows=[r for r in rows if r["purpose"]!="scheduled_review"]
         previous_success=None
         for task in t["tasks"]:
             tid=task["id"]
@@ -249,39 +246,40 @@ class PracticeStore:
                 purpose="initial_practice"
             timing={"due_at":iso(due)} if purpose in ("delayed_practice","retry_practice") else {}
             return result("practice",task=self.course.public_task(target,tid),purpose=purpose,previously_presented=bool(history),**timing)
-        if varied:
-            reviews=[r for r in rows if r["purpose"]=="scheduled_review"]
-            last=reviews[-1] if reviews else initial_rows[-1]
-            streak=0
-            for r in reversed(reviews):
-                if not successful(r):
-                    break
-                streak+=1
-            due=parse(last["completed_at"])+timedelta(days=REVIEW_DAYS[min(streak,len(REVIEW_DAYS)-1)])
-            if now<due:
-                return result("review_wait",due_at=iso(due),initial_practice_complete=True,reason="scheduled_spacing")
-            # Unseen authored context first; then least recently shown among
-            # the two productive (or receptive-only) contexts. No fresh claim
-            # after both were presented. No positive credit from mere exposure.
-            candidates=[self.course.review_tasks[target],t["tasks"][-1]]
-            def last_seen(task):
-                return max((r["presented_at"] for r in rows if r["task"]==task["id"]),default="")
-            chosen=min(candidates,key=last_seen)
-            return result("review_due",task=self.course.public_task(target,chosen["id"]),purpose="scheduled_review",previously_presented=bool(last_seen(chosen)),initial_practice_complete=True,due_at=iso(due),review_context="additional_authored" if chosen is candidates[0] else "original_practice")
-        # All practice stages have current positive observations. Reusing an
-        # already seen task is explicitly review, not independent recall.
-        last_task=t["tasks"][-1]
-        history=[r for r in rows if r["task"]==last_task["id"]]
-        last=history[-1]
+        reviews=[r for r in rows if r["purpose"]=="scheduled_review"]
+        last=reviews[-1] if reviews else initial_rows[-1]
         streak=0
-        for r in reversed(history):
-            if r["purpose"]!="scheduled_review" or not successful(r):
+        for r in reversed(reviews):
+            if not successful(r):
                 break
             streak+=1
         due=parse(last["completed_at"])+timedelta(days=REVIEW_DAYS[min(streak,len(REVIEW_DAYS)-1)])
-        if now>=due:
-            return result("review_due",task=self.course.public_task(target,last_task["id"]),purpose="scheduled_review",previously_presented=True,initial_practice_complete=True,due_at=iso(due))
-        return result("review_wait",due_at=iso(due),initial_practice_complete=True,reason="scheduled_spacing")
+        if now<due:
+            return result("review_wait",due_at=iso(due),initial_practice_complete=True,reason="scheduled_spacing")
+        # Prefer the least recently presented eligible context. The first two
+        # tasks of a skill case are linked; never present the second alone as
+        # a new review. A third, when authored, is a separate context.
+        if varied:
+            candidates=[self.course.review_tasks[target],t["tasks"][-1]]
+            context="original_practice"
+        elif t["kind"]=="skill_case":
+            candidates=[t["tasks"][0]]+t["tasks"][2:]
+            context="case_component"
+        elif t["kind"]=="grammar_unit":
+            candidates=[k for k in t["tasks"] if k.get("phase") in ("transfer","application","retention")] or [t["tasks"][-1]]
+            context="productive_rotation"
+        else:
+            candidates=t["tasks"]
+            context="original_practice"
+        def last_seen(task):
+            return max((r["presented_at"] for r in rows if r["task"]==task["id"]),default="")
+        chosen=min(candidates,key=last_seen)
+        if varied and chosen is candidates[0]:
+            context="additional_authored"
+        return result("review_due",task=self.course.public_task(target,chosen["id"]),purpose="scheduled_review",
+                      previously_presented=bool(last_seen(chosen)),initial_practice_complete=True,
+                      due_at=iso(due),review_context=context)
+
 
     def plan_target(self,profile,target):
         check_profile(profile)
