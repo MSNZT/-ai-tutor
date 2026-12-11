@@ -71,8 +71,11 @@ def validate(root, release=False):
             errors.append(f"missing statement/source: {oid}")
         if o["status"] not in ("specified", "authored", "reviewed", "validated"):
             errors.append(f"invalid objective status: {oid}")
-        if release and (o["status"] != "validated" or not o["materials"] or not o["assessments"]):
-            errors.append(f"unvalidated/uncovered objective: {oid}")
+        # A requirement group is an aggregate, not a second assessment
+        # target. Its atom-level coverage is checked below. Requiring a
+        # separate direct form on each group contradicts the atom-level banks.
+        if release and o["status"] != "validated":
+            errors.append(f"unvalidated objective group: {oid}")
     if seen != {(l, d) for l in LEVELS for d in DOMAINS}:
         errors.append("missing/unknown level-domain coverage")
     atomic = load(root, m["outcomes"])
@@ -93,7 +96,7 @@ def validate(root, release=False):
         if o["status"] not in ("specified", "authored", "reviewed", "validated"):
             errors.append(f"invalid atomic status: {oid}")
         if release and (o["status"] != "validated" or o["descriptor_mapping_status"] != "reviewed"
-                        or not o["materials"] or not o["assessments"]):
+                        or not o["materials"]):
             errors.append(f"unvalidated/uncovered atomic outcome: {oid}")
         covered_groups.add(gid)
         objectives[oid] = o
@@ -282,7 +285,23 @@ def validate(root, release=False):
                 if iid not in indexes[kind] or oid not in indexes[kind][iid]["objective_ids"]:
                     errors.append(f"broken {kind} reference: {oid}/{iid}")
     try:
-        load_trajectory(root,m,atomic["outcomes"],read)
+        trajectory=load_trajectory(root,m,atomic["outcomes"],read)
+        if release:
+            # Atoms without sampled form items MUST have their own
+            # checkpoint; check_checkpoints above validates the exact
+            # complement. A released teaching package must also have
+            # routes for every phase, not just an exercise catalogue.
+            registry=load(root,"authoring/lessons/index.json")
+            expected={(level,p["id"]) for level,ps in trajectory.items() for p in ps}
+            registered=[(r["level"],r["phase"]) for r in registry["routes"]]
+            if set(registered)!=expected or len(registered)!=len(expected):
+                errors.append("release requires guided routes for all trajectory phases")
+            for r in registry["routes"]:
+                for k in ("path","extension"):
+                    if k in r:
+                        if Path(r[k]).name!=r[k]:
+                            raise ValueError("invalid guided route path")
+                        read(root,"authoring/lessons/"+r[k])
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
         errors.append(f"invalid trajectory: {e}")
     if set(m["release_gates"]) != set(LEVELS):
