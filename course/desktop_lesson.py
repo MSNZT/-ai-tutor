@@ -52,6 +52,10 @@ def spoken_choice(value,options):
         if key.startswith(prefix):
             key=key[len(prefix):]
             break
+    for suffix in (" вариант"," ответ"," option"):
+        if key.endswith(suffix):
+            key=key[:-len(suffix)]
+            break
     index=numbers.get(key,-1)
     return options[index] if 0<=index<len(options) else None
 
@@ -305,7 +309,7 @@ class DesktopLesson:
             if choice=="replay":
                 self.playback(aid)
                 continue
-            assisted=self.assisted or spoken
+            assisted=self.assisted or (spoken and not options and "action_response" not in required)
             if choice=="dictate":
                 try:
                     sample=self.raw_capture()

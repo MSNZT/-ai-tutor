@@ -180,7 +180,7 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(provider.request["question"],"Почему здесь am?")
         self.assertFalse(any(m["event"]=="request" for m in msgs))
         self.assertIn(self.s.practice.plan_target("p",oid)["action"],("practice","present"))
-    def test_hands_free_spoken_choice_is_assisted(self):
+    def test_hands_free_spoken_choice_not_automatically_assisted(self):
         oid="en.a0.grammar.01.o01"
         self.s.practice.mark_taught("p",oid)
         msgs=[]
@@ -195,7 +195,8 @@ class LessonTests(unittest.TestCase):
                              profile="p",clock=lambda:self.now,hands_free=True)
         self.assertTrue(lesson.practice({"action":"practice","target":oid}))
         row=self.s.practice.history("p")[0]
-        self.assertTrue(row["assisted"])
+        self.assertFalse(row["assisted"])
+        self.assertEqual(row["rating"],"demonstrated")
         self.assertFalse(any(m["event"]=="request" for m in msgs))
     def test_intent_does_not_confuse_english_question_with_help(self):
         self.assertEqual(speech_intent("What's your name?"),"answer")
@@ -203,6 +204,6 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(speech_intent("приветствие"),"answer")
         self.assertEqual(speech_intent("не знаю"),"help")
         self.assertEqual(speech_intent("понятно"),"continue")
-        self.assertEqual(spoken_choice("второй вариант",["one","two"]),None)
+        self.assertEqual(spoken_choice("второй вариант",["one","two"]),"two")
         self.assertEqual(spoken_choice("вариант два",["one","two"]),"two")
         self.assertIsNone(spoken_choice("not sure",["one","two"]))
