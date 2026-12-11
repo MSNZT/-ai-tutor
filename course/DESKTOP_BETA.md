@@ -12,7 +12,7 @@ overwritten. It copies VAD and optional HuBERT only when the target is missing.
 Cached Whisper/SuperTonic models and microphone access are required. If the
 DeepSeek key is not exported, the launcher prompts privately once; choose
 Gemma in the window if not using a key. The key stays in process environment.
-No terminal input during the actual lesson.
+No terminal input during the actual lesson. Ask a clarification using the board's voice-question button; during an oral task a Russian utterance is treated as a request for clarification and not graded as English. Silence offers retry of the same turn without restarting the dialogue. Assisted responses remain assisted. This routing is a simple Cyrillic heuristic, not validated intent detection.
 
 The separate SwiftUI product AITutorCourseBeta starts the real V2 planner in
 a local Python subprocess. No HTTP server. The first beta is A0 phase 01.

@@ -14,7 +14,7 @@ struct Turn: Identifiable {
 @MainActor
 final class BetaClient: ObservableObject {
     @Published var phase = "off"
-    @Published var provider = "deepseek"
+    @Published var provider = ProcessInfo.processInfo.environment["DEEPSEEK_API_KEY"]?.isEmpty == false ? "deepseek" : "local"
     @Published var activeProvider = ""
     @Published var confirm = false
     @Published var transcriptVisible = true
@@ -406,6 +406,9 @@ struct BetaView: View {
                 Button("Повторить") { client.respond("retry") }.buttonStyle(.borderedProminent)
                 if client.actions.contains("skip") { Button("Пропустить") { client.respond("skip") } }
             }
+        }
+        if client.actions.contains("question") {
+            Button { client.respond("question") } label: { Label("Задать вопрос голосом",systemImage:"question.bubble") }
         }
         if client.actions.contains("local") && client.requestKind != "start" {
             HStack {

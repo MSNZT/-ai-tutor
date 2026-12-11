@@ -149,7 +149,9 @@ class VoicePractice:
         self.store=store
         self.evaluate=evaluate
         self.max_turns=max_turns
-    def run(self,profile,attempt_id,io_adapter,*,reviewer,review=None,assisted=False,formative=False):
+    def run(self,profile,attempt_id,io_adapter,*,reviewer,review=None,assisted=False,formative=False,assistance_check=None):
+        if assistance_check is not None and not callable(assistance_check):
+            raise ValueError("Invalid assistance check")
         if not isinstance(reviewer,str) or not reviewer.strip() or type(assisted) is not bool or type(formative) is not bool:
             raise ValueError("Named reviewer and explicit assistance required")
         if formative:
@@ -201,6 +203,11 @@ class VoicePractice:
                 turns.append({"role":"learner","text":capture["text"]})
         if not recordings:
             return {"recorded":False,"reason":"no_confirmed_capture","mastery_status":"not_validated"}
+        if assistance_check is not None:
+            used_help=assistance_check()
+            if type(used_help) is not bool:
+                raise ValueError("Invalid assistance observation")
+            assisted=assisted or used_help
         wav=combine_recordings(recordings)
         # Trusted local review only, no API call. The actual recording is
         # replayed by the adapter/reviewer; notes and scores are separate.

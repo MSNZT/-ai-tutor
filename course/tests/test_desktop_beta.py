@@ -118,3 +118,38 @@ class LessonTests(unittest.TestCase):
         with self.assertRaises(SessionControl):
             lesson.practice({"action":"practice","target":oid})
         self.assertEqual(self.s.practice.plan_target("p",oid)["action"],"resume")
+
+    def test_russian_question_and_silence_keep_voice_attempt_and_mark_assistance(self):
+        oid="en.a0.speaking.01.o01"
+        self.s.practice.mark_taught("p",oid)
+        msgs=[]
+        def emit(m):
+            msgs.append(m)
+            if m["event"]=="request" and m["kind"]=="retry":
+                port.receive({"id":m["id"],"action":"retry"})
+        port=DesktopPort([],emit)
+        class QuestionIO(MockIO):
+            def __init__(self):
+                super().__init__()
+                self.calls=0
+            def capture(self):
+                self.calls+=1
+                if self.calls==1:
+                    return None
+                r=super().capture()
+                if self.calls==2:
+                    r["text"]="Что это значит?"
+                return r
+        class QuestionProvider(Provider):
+            def evaluate(self,system,user,schema):
+                data=json.loads(user)
+                if "question" in data:
+                    return '{"reply":"Можно ответить коротко."}'
+                return super().evaluate(system,user,schema)
+        lesson=DesktopLesson(self.s,QuestionProvider(),QuestionIO(),port,profile="p",clock=lambda:self.now)
+        self.assertTrue(lesson.practice({"action":"practice","target":oid}))
+        row=self.s.practice.history("p")[0]
+        self.assertTrue(row["assisted"])
+        self.assertEqual(row["rating"],"ungraded")
+        self.assertEqual(sum(m.get("text")=="Hello! What's your name?" for m in msgs),1)
+        self.assertTrue(any(m.get("text")=="Можно ответить коротко." for m in msgs))
