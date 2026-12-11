@@ -352,14 +352,17 @@ class LessonPlanner:
                                 "listen_choice","read_choice","write","dictation","conversation"}
 
     def _route_state(self,db,plan):
-        def read_rows(table):
-            # Table names below are fixed internal constants, not input.
-            rows=list(db.execute("SELECT step_id,route_hash FROM "+table+" WHERE profile=? AND route_id=?",(self.profile,plan.route_id)))
-            if any(r["step_id"] not in plan.steps or (r["route_hash"]!=plan.digest and not (r["route_hash"]==plan.base_digest and r["step_id"] in plan.base_step_ids)) for r in rows):
-                raise ValueError("Guided route changed; explicit migration required")
-            return {r["step_id"] for r in rows}
-        done=read_rows("guided_lesson_steps")
-        deferred=read_rows("guided_deferred_steps")
+        rows=list(db.execute("""
+            SELECT step_id,route_hash,'done' AS state FROM guided_lesson_steps
+            WHERE profile=? AND route_id=?
+            UNION ALL
+            SELECT step_id,route_hash,'deferred' AS state FROM guided_deferred_steps
+            WHERE profile=? AND route_id=?
+            """,(self.profile,plan.route_id,self.profile,plan.route_id)))
+        if any(r["step_id"] not in plan.steps or (r["route_hash"]!=plan.digest and not (r["route_hash"]==plan.base_digest and r["step_id"] in plan.base_step_ids)) for r in rows):
+            raise ValueError("Guided route changed; explicit migration required")
+        done={r["step_id"] for r in rows if r["state"]=="done"}
+        deferred={r["step_id"] for r in rows if r["state"]=="deferred"}
         if done & deferred:
             raise ValueError("Completed step cannot remain deferred")
         if any(not self._can_defer_kind(plan.steps[sid][1]) for sid in deferred):
@@ -395,10 +398,12 @@ class LessonPlanner:
 
     def completed(self):
         with self.store._connection() as db:
+            db.execute("BEGIN")
             return self._completed(db)
 
     def deferred(self):
         with self.store._connection() as db:
+            db.execute("BEGIN")
             return self._state(db)[1]
 
     def _next(self,done,deferred):
@@ -421,6 +426,7 @@ class LessonPlanner:
 
     def next(self):
         with self.store._connection() as db:
+            db.execute("BEGIN")
             return self._next(*self._state(db))
 
     def _pending_step(self,db,step_id):
@@ -474,6 +480,7 @@ class LessonPlanner:
         else:
             from guided_conversation import grade_conversation
         with self.store._connection() as db:
+            db.execute("BEGIN")
             step=self._pending_step(db,step_id)
         if step["kind"]!="conversation":
             raise ValueError("Expected a guided conversation step")
