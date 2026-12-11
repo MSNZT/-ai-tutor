@@ -144,3 +144,6 @@ Expanded all 23 B1 grammar outcomes: 46 teaching steps, 23 examples, 46 new prac
 
 ## Draft.19 B2 grammar expansion
 Expanded all 23 B2 grammar objectives: 46 tasks, 46 teaching steps and 23 examples; retained old IDs and scoring criteria. 114/134 expanded outcomes; 764 grammar and 2,916 total practice prompts. Draft.19 CI pending. No new release gate passed; no actual learner/model test; V1 unchanged. Version pinned. Next C1 expansion, then independent delayed assessment and broader skills/lexical content.
+
+## Draft.20 C1 grammar expansion and milestone
+Expanded all 20 C1 grammar outcomes: 40 tasks, 40 teaching steps and 20 examples. All 134/134 grammar objectives now expanded with six-stage practice, 804 grammar and 2,956 total practice prompts. Across A2–C1 in draft.17–20: 92 objectives, 184 tasks, 184 teaching steps, 92 examples. Original prompt IDs and existing scoring criteria preserved. No new release gate passed; no actual learner/model test; V1 unchanged. Version pinned. CI pending. Next focus: lexical coverage, varied independent checkpoints and calibrated scoring, extended reading/writing/interaction, reviewed audio and integrated learning paths. Grammar first expansion complete; pedagogical review remains open.

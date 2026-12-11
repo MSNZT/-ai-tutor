@@ -18,9 +18,18 @@
       "text": "Hedging калибрует силу утверждения: may, appears to, tends to, is likely to, arguably. Выбор зависит от evidence, не от желания звучать сложно."
     },
     {
+      "type": "form",
+      "text": "May/might, appears/seems to, tends to, is likely to, suggests that выражают разные степени уверенности и типы обобщения. Квалификаторы generally, in this sample, under these conditions ограничивают область вывода."
+    },
+    {
+      "type": "contrast",
+      "text": "The result proves X — категоричное утверждение; suggests X — наблюдение поддерживает гипотезу, но не устанавливает её. Не удваивай неопределённость без причины: may possibly perhaps."
+    },
+    {
       "type": "example",
       "examples": [
-        "The results suggest a possible association, not causation."
+        "The results suggest a possible association, not causation.",
+        "The observed pattern appears to be consistent with the hypothesis, although alternative explanations remain possible."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.02.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The results clearly prove that the programme causes better performance. Известна только связь в небольшой выборке.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.02.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши вывод из малой выборки, сохрани неопределённость и не заявляй причинность.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.02.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Даны результаты: в пилоте 12 сотрудников работали быстрее, сравнения с контрольной группой нет. Напиши два предложения для аналитического отчёта, ограничив вывод и предложив следующий шаг.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

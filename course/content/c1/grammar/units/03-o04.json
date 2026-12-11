@@ -18,9 +18,18 @@
       "text": "Provided that/as long as/subject to задают условия; unless исключение; otherwise альтернативное следствие. Формулируй необходимое условие точно."
     },
     {
+      "type": "form",
+      "text": "Provided/providing that, as long as и on condition that выражают условия. Subject to + noun phrase уместно в формальном тексте. Unless ≈ if not, otherwise вводит альтернативное следствие."
+    },
+    {
+      "type": "contrast",
+      "text": "Only if задаёт необходимое условие, if само по себе обычно достаточное в данном высказывании. Do not equate unless with if во всех контекстах; сохраняй полярность и обязательность."
+    },
+    {
       "type": "example",
       "examples": [
-        "The agreement remains valid provided that payments are made on time."
+        "The agreement remains valid provided that payments are made on time.",
+        "Access may be granted subject to approval by the review board."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.03.o04.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши без изменения логики: We cannot release the documents if written consent has not been received. Используй unless.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.03.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сформулируй условное предложение сотрудничества и последствие нарушения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь два предложения условий: сотрудничество возможно при условии письменного согласия обеих сторон; если согласия нет, публикация невозможна. Используй provided that и otherwise.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

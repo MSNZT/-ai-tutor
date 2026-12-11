@@ -18,9 +18,18 @@
       "text": "Редактура проверяет согласование, время, артикли, модели глаголов, референцию, параллелизм и регистр. Исправляй только реальные проблемы, сохраняй исходный смысл."
     },
     {
+      "type": "form",
+      "text": "Редактура связного текста требует проверки отношений между предложениями: согласование, время, complements, параллелизм, местоименные ссылки и пунктуация. Сначала установи смысл, затем исправляй форму."
+    },
+    {
+      "type": "contrast",
+      "text": "The team have completed the work может быть допустимым British English для коллективного существительного. Yesterday с Present Perfect обычно несовместимо в стандартной речи. Не исправляй региональные варианты без требования."
+    },
+    {
       "type": "example",
       "examples": [
-        "The results suggest, not suggests; the evidence is limited."
+        "The results suggest, not suggests; the evidence is limited.",
+        "The findings suggest that further testing is needed; they do not establish that the policy caused the change."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.06.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The results was published last week. They suggests that the process is faster, despite the sample was small. The authors recommend to repeat the test.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.06.o02.transfer",
       "phase": "transfer",
       "format": "correction",
       "modality": "text",
       "prompt": "Отредактируй: The team have completed the report yesterday. It recommends to test the system and improving access. Сохрани значение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o02.application",
+      "phase": "application",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй связный фрагмент, не усиливая вывод: The committee have reviewed the proposal yesterday. It recommends to reduce costs and improving access. Although the estimates are uncertain, but it claims the plan will definitely succeed. Последнее утверждение — позиция комиссии, а не автора.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

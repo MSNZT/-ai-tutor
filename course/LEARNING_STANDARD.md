@@ -13,3 +13,5 @@ Draft.17 extends the six-stage grammar practice sequence to A2. B1–C1 retain f
 Draft.18 extends six-stage grammar practice to B1. B2–C1 retain four stages. Contrast prompts may request a semantic explanation in Russian; such answers are evidence of understanding, not spoken production.
 
 Draft.19 extends six-stage grammar practice to B2; C1 remains four-stage until expanded.
+
+Draft.20: all levels A0–C1 now use the same six-stage grammar practice structure. Six practice items per outcome do not establish mastery; independent assessment, spoken transfer, longer retention and content review remain necessary.

@@ -18,9 +18,18 @@
       "text": "C1 не требует редкой формы в каждой реплике: выбирай грамматику по смыслу, адресату, уверенности и информационному фокусу; сохраняй точность в сложном тексте."
     },
     {
+      "type": "form",
+      "text": "Для выбора конструкции определи жанр, уверенность, временную перспективу, информационный фокус и ограничения. Сложность формы должна быть оправдана коммуникативной задачей."
+    },
+    {
+      "type": "contrast",
+      "text": "A preliminary finding may suggest a trend — осторожный вывод; a confirmed finding demonstrates a result — сильнее. Passive может фокусировать документ, но не должен скрывать существенного агента."
+    },
+    {
       "type": "example",
       "examples": [
-        "The findings suggest a trend, although the sample is too small to draw firm conclusions."
+        "The findings suggest a trend, although the sample is too small to draw firm conclusions.",
+        "Although the initial results are encouraging, wider implementation should be conditional on further testing."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.06.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй для предварительного отчёта: We have proved the new process works, so roll it out immediately. Известно только, что в одном тесте время сократилось.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.06.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши краткую рекомендацию на основе ограниченных данных, признавая альтернативное объяснение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.06.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй деловую рекомендацию: пилот сократил время, но не проверил безопасность; предложи расширение только после независимой проверки, не утверждая причинность.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

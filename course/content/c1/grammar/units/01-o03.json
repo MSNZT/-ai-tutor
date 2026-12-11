@@ -18,9 +18,18 @@
       "text": "Ellipsis опускает восстанавливаемые слова; substitution заменяет их do/so/one/ones/that/those. Сохраняй ясный antecedent и согласование."
     },
     {
+      "type": "form",
+      "text": "При ellipsis опускается восстановимая часть VP: I could attend, but she couldn't. One/ones заменяет count noun, do/so — действие или содержание; that/those заменяет существительное в сравнении."
+    },
+    {
+      "type": "contrast",
+      "text": "The cost of A is higher than that of B — that относится к cost. The results from A were stronger than those from B — those к results. Избегай замены, если референт неясен."
+    },
+    {
       "type": "example",
       "examples": [
-        "I wanted to attend, but couldn't. The first plan failed; the second didn't."
+        "I wanted to attend, but couldn't. The first plan failed; the second didn't.",
+        "Some participants completed the task; others chose not to."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.01.o03.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сократи без изменения смысла: The first model was accurate. The second model was not accurate. We had expected the second model to be accurate.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.01.o03.transfer",
       "phase": "transfer",
       "format": "transformation",
       "modality": "text",
       "prompt": "Сожми: The first team completed its work. The second team did not complete its work. We expected the second team to complete its work.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o03.application",
+      "phase": "application",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй деловой текст: прежние показатели продаж выше новых показателей продаж, хотя рассчитывали, что новые показатели будут выше; одна команда согласилась повторить тест, другая не согласилась.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

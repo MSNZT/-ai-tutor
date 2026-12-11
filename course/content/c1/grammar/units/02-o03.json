@@ -18,9 +18,18 @@
       "text": "Временная перспектива зависит от точки отсчёта: would/was going to для future-in-the-past, perfect для предшествования; narrative present возможен как стилистика. Не менять временные отношения при пересказе."
     },
     {
+      "type": "form",
+      "text": "Future-in-the-past: would + base, was/were going to или was/were due to. Past Perfect обозначает предшествование прошлой точке; Present Perfect может вернуть перспективу к текущему моменту."
+    },
+    {
+      "type": "contrast",
+      "text": "We expected it would work — ожидание тогда, не обещание автора сейчас. We now expect it will work — ожидание сейчас. Не сдвигай временную точку механически при неизменном факте."
+    },
+    {
       "type": "example",
       "examples": [
-        "At the time, we expected the work would be finished by June."
+        "At the time, we expected the work would be finished by June.",
+        "By the time the deadline was revised, the team had already completed most of the work."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши из точки прошлого: The team expects the system will be ready by Friday. Yesterday it has finished the prototype. Сейчас говорим об ожидании, возникшем в понедельник.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о прежнем прогнозе, последующем изменении и нынешнем состоянии.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши ситуацию: в январе планировали выпуск в марте, к февралю завершили прототип, затем выпуск отложили; сейчас тестируют обновлённую версию.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

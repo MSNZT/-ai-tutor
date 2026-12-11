@@ -18,9 +18,18 @@
       "text": "Information structure организует известное и новое; reference (this finding, the former, which) должно однозначно отсылать к нужной мысли. При нескольких кандидатах назови сущность."
     },
     {
+      "type": "form",
+      "text": "Связный абзац часто начинает предложение с уже известной информации и продвигается к новой. This + конкретное noun (this limitation, this finding) уточняет antecedent; former/latter только при двух ясно названных элементах."
+    },
+    {
+      "type": "contrast",
+      "text": "The report and the survey were revised. This was controversial — неясно, что именно. The revision of the survey was controversial — точная отсылка."
+    },
+    {
       "type": "example",
       "examples": [
-        "The pilot failed to reduce errors. This finding prompted a review."
+        "The pilot failed to reduce errors. This finding prompted a review.",
+        "The study measured speed but not accuracy. This omission limits the conclusions that can be drawn."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Уточни ссылку: The review identified two errors and recommended a second audit. This was expensive. Имеется в виду второй аудит.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Свяжи два результата: время сократилось, ошибки не измеряли; вывод относится к отсутствию данных об ошибках.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши три связанных предложения: число заявок выросло, среднее время рассмотрения снизилось, но качество решений неизвестно. Вывод должен относиться именно к отсутствию данных о качестве.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

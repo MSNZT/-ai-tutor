@@ -18,9 +18,18 @@
       "text": "Fronted negative/restrictive adverbials вызывают инверсию вспомогательного: Never have I..., Only after... did we...; условная инверсия Had I known, Were it not for, Should you need заменяет if. Формальный/эмфатический эффект, не default."
     },
     {
+      "type": "form",
+      "text": "При начальном never, rarely, not until, only then инвертируется вспомогательный глагол главной части: Rarely do we...; Only when X happened did Y happen. В условных Had/Were/Should + subject убирается if."
+    },
+    {
+      "type": "contrast",
+      "text": "Only Maria noticed не вызывает инверсию: only ограничивает подлежащее, а не обстоятельство. Had I known эквивалентно If I had known; форма более формальная, не обязательная."
+    },
+    {
       "type": "example",
       "examples": [
-        "Not until the audit did we notice the discrepancy. Had we known, we would have acted."
+        "Not until the audit did we notice the discrepancy. Had we known, we would have acted.",
+        "Only after the second review did the problem become apparent."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Only when the report arrived we did understand the scale of the problem. Had we knew, we would have intervened.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши формальное предостережение с условной инверсией и усиленное утверждение с negative inversion.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Для формального отчёта подчеркни, что только после проверки выяснилась причина сбоя; добавь, что при необходимости дополнительных данных читателю следует обратиться к команде (условная инверсия).",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

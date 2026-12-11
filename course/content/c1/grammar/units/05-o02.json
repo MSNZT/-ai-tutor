@@ -18,9 +18,18 @@
       "text": "Формальность выражается выбором конструкций, прямотой, степенью вежливости и точностью. Не заменяй нейтральную простоту тяжёлой номинализацией без причины."
     },
     {
+      "type": "form",
+      "text": "Регистр зависит от адресата, цели и отношений: direct imperative, modal request, indirect clause, nominalisation. Сохраняй срок и степень обязательности при смене формы."
+    },
+    {
+      "type": "contrast",
+      "text": "Send me the file by five — прямо. Could you send me the file by five? — вежливая просьба. I would appreciate it if you could send the file by five — формальнее, не обязательно лучше в чате."
+    },
+    {
       "type": "example",
       "examples": [
-        "Could you get back to me? / I would appreciate a response by Friday."
+        "Could you get back to me? / I would appreciate a response by Friday.",
+        "Please let me know whether you can meet the revised deadline."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши для коллеги, не создавая ложной срочности: Your confirmation is hereby requested no later than Friday.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши одну просьбу другу и одну клиенту, сохрани содержание и срок.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши две версии одного запроса: другу в чате и внешнему партнёру по email. Нужна исправленная версия файла до 12 часов среды, без угроз и изменения срока.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

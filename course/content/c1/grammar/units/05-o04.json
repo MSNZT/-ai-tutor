@@ -18,9 +18,18 @@
       "text": "Parallelism сохраняет одинаковую синтаксическую форму равноправных элементов. Ambiguity устраняется явными участниками, размещением modifiers и пунктуацией."
     },
     {
+      "type": "form",
+      "text": "Параллельные элементы должны быть одинаково устроены по синтаксису и сопоставимы по смыслу. Двусмысленные местоимения и misplaced modifiers лучше устранять явным обозначением участника."
+    },
+    {
+      "type": "contrast",
+      "text": "The aim is to cut costs, improve access and protect privacy — три параллельных infinitives. I saw the man with binoculars может означать два разных способа распределения инструмента."
+    },
+    {
       "type": "example",
       "examples": [
-        "We aim to reduce costs, improve access and protect privacy."
+        "We aim to reduce costs, improve access and protect privacy.",
+        "The policy aims to improve safety, reduce delays and clarify responsibilities."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.05.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь, сохранив смысл: Our priorities are reducing costs, to improve access and ensuring safety.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.05.o04.transfer",
       "phase": "transfer",
       "format": "correction",
       "modality": "text",
       "prompt": "Отредактируй: The manager told the analyst that he must revise the report and checking the figures (analyst должен оба действия).",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o04.application",
+      "phase": "application",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй два предложения: The director told the consultant that he should check the figures and preparing a summary (оба действия выполняет консультант). We aim to improve accuracy, reducing delays and lower costs.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

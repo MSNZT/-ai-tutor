@@ -18,9 +18,18 @@
       "text": "Participle clause требует ясного контролируемого субъекта; complex relative (whose, preposition + which/whom) уточняет отношения. Сжатие не должно скрывать временные связи."
     },
     {
+      "type": "form",
+      "text": "Participle clause должна иметь ясного контролирующего субъекта; having done выражает предшествование, having been done — предшествующий пассив. Relative clause с whose, preposition + which/whom устанавливает точную связь."
+    },
+    {
+      "type": "contrast",
+      "text": "Having reviewed the figures, the analyst revised the estimate — субъект аналитик. Having reviewed the figures, the estimate was revised — dangling modifier. Не сжимай, если теряется агент."
+    },
+    {
       "type": "example",
       "examples": [
-        "Having been warned about the risk, the team postponed the launch. The criteria against which it was assessed..."
+        "Having been warned about the risk, the team postponed the launch. The criteria against which it was assessed...",
+        "Having been assessed against the agreed criteria, the proposal was returned for revision."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Having examined the samples, several anomalies were identified. Уточни, что их обнаружила исследовательская группа.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "transformation",
       "modality": "text",
       "prompt": "Сожми два предложения: The committee reviewed the evidence. It rejected the plan, whose assumptions were unclear.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o03.application",
+      "phase": "application",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сожми описание: комиссия изучила материалы, затем отказалась от метода; метод основывался на предположениях, достоверность которых не проверялась. Сохрани агента и связь relative.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

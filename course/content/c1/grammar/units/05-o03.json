@@ -18,9 +18,18 @@
       "text": "Discourse markers обозначают отношения между тезисами: nevertheless, consequently, by contrast, in other words. Cohesion требует ясного referent и последовательного развития, не обилия связок."
     },
     {
+      "type": "form",
+      "text": "Markers выражают конкретные отношения: however — контраст; consequently — следствие; in other words — переформулировка; for instance — иллюстрация. Референция и порядок аргументов важнее количества связок."
+    },
+    {
+      "type": "contrast",
+      "text": "By contrast сопоставляет, whereas связывает части предложения. Consequently утверждает следствие, а subsequently только порядок. Не превращай корреляцию в причинность связкой."
+    },
+    {
       "type": "example",
       "examples": [
-        "The trial reduced costs. However, it did not measure quality."
+        "The trial reduced costs. However, it did not measure quality.",
+        "The process is faster. However, its reliability has yet to be established."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The survey had few respondents. Consequently, the findings are definitely representative. Also, we need more data. Сохрани факт и ограничение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Свяжи три тезиса: пилот экономит время, ошибок не измеряли, нужен дальнейший тест.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши краткий абзац: стоимость снизилась; в то же время сроки выросли; например, проверка одного заказа занимает на день больше; поэтому нужно оценить общий эффект.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

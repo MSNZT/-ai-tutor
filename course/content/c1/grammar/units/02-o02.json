@@ -18,9 +18,18 @@
       "text": "Reporting forms (is alleged to, according to, reportedly, claims) отделяют позицию источника от утверждения автора. Reporting verbs различаются оценкой достоверности."
     },
     {
+      "type": "form",
+      "text": "According to + source, source claims/reports that, is alleged/reported to + infinitive отделяют источник от автора. Perfect infinitive отмечает событие до сообщения."
+    },
+    {
+      "type": "contrast",
+      "text": "Claims может сигнализировать дистанцию или сомнение; reports обычно нейтральнее. Alleged подходит к неподтверждённым обвинениям, не к подтверждённым фактам."
+    },
+    {
       "type": "example",
       "examples": [
-        "The company is alleged to have withheld information."
+        "The company is alleged to have withheld information.",
+        "The incident is reported to have occurred before the inspection; the available evidence has not established its cause."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши, не выдавая позицию за факт: The contractor deliberately withheld the figures. Это утверждение аудитора, пока не проверенное.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сопоставь мнение поставщика и аудитора, не утверждая правоту ни одного.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сопоставь в обзоре два сообщения: поставщик утверждает, что устранил проблему; клиент говорит, что проблема продолжается. Независимой проверки нет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

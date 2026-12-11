@@ -17,15 +17,40 @@
           "reference": "Only after the inspection did we realise the risk."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Only when the report arrived we did understand the scale of the problem. Had we knew, we would have intervened.",
+          "reference": "Only when the report arrived did we understand the scale of the problem. Had we known, we would have intervened.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши формальное предостережение с условной инверсией и усиленное утверждение с negative inversion.",
           "reference": "Should you need assistance, contact us. Rarely have we encountered such a problem."
+        },
+        {
+          "phase": "application",
+          "prompt": "Для формального отчёта подчеркни, что только после проверки выяснилась причина сбоя; добавь, что при необходимости дополнительных данных читателю следует обратиться к команде (условная инверсия).",
+          "reference": "Only after the inspection did the cause of the failure become clear. Should you require further data, please contact the team.",
+          "criterion": "Проверить место инверсии, conditional should, соответствие формальному регистру."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: If I had known about the delay, I would have called.",
           "reference": "Had I known about the delay, I would have called."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "При начальном never, rarely, not until, only then инвертируется вспомогательный глагол главной части: Rarely do we...; Only when X happened did Y happen. В условных Had/Were/Should + subject убирается if."
+        },
+        {
+          "type": "contrast",
+          "text": "Only Maria noticed не вызывает инверсию: only ограничивает подлежащее, а не обстоятельство. Had I known эквивалентно If I had known; форма более формальная, не обязательная."
+        }
+      ],
+      "extra_examples": [
+        "Only after the second review did the problem become apparent."
       ]
     },
     {
@@ -42,15 +67,40 @@
           "reference": "It was the lack of data that caused the delay."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши, выделив не время, а место: We found the error in the archive, not in the live database.",
+          "reference": "It was in the archive that we found the error, not in the live database.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "В ответе на спор выдели, что важна надёжность, а не скорость.",
           "reference": "What matters is reliability, not speed. Speed we can improve later."
+        },
+        {
+          "phase": "application",
+          "prompt": "В обсуждении уточни, что задержку вызвала не техническая сложность, а отсутствие согласования; затем выдели главное требование — прозрачность процесса.",
+          "reference": "It was the lack of approval, rather than technical complexity, that caused the delay. What we need is a transparent process.",
+          "criterion": "Проверить две разные формы cleft, сохранение контраста и исходных фактов."
         },
         {
           "phase": "retention",
           "prompt": "Выдели субъект: Mia spotted the error, not Jo.",
           "reference": "It was Mia who spotted the error, not Jo."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "It-cleft: It is/was + focus + that/who + rest. Wh-cleft: What + clause + be + focus. Fronting переносит контрастный элемент в начало без обязательной инверсии."
+        },
+        {
+          "type": "contrast",
+          "text": "Mia sent the report — нейтрально. It was Mia who sent the report — исправляет представление об исполнителе. What Mia sent was the report — фокус на объекте."
+        }
+      ],
+      "extra_examples": [
+        "What concerns me is the lack of independent verification."
       ]
     },
     {
@@ -67,15 +117,40 @@
           "reference": "She likes the proposal, but I don't."
         },
         {
+          "phase": "contrast",
+          "prompt": "Сократи без изменения смысла: The first model was accurate. The second model was not accurate. We had expected the second model to be accurate.",
+          "reference": "The first model was accurate; the second wasn't, although we'd expected it to be.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сожми: The first team completed its work. The second team did not complete its work. We expected the second team to complete its work.",
           "reference": "The first team completed its work; the second didn't. We had expected it to."
+        },
+        {
+          "phase": "application",
+          "prompt": "Отредактируй деловой текст: прежние показатели продаж выше новых показателей продаж, хотя рассчитывали, что новые показатели будут выше; одна команда согласилась повторить тест, другая не согласилась.",
+          "reference": "The previous sales figures were higher than the new ones, although we'd expected the reverse. One team agreed to repeat the test; the other didn't.",
+          "criterion": "Проверить восстановимость опущенного, substitution и сохранение фактов."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с substitution: I prefer the blue shoes to the red shoes.",
           "reference": "I prefer the blue ones to the red ones."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "При ellipsis опускается восстановимая часть VP: I could attend, but she couldn't. One/ones заменяет count noun, do/so — действие или содержание; that/those заменяет существительное в сравнении."
+        },
+        {
+          "type": "contrast",
+          "text": "The cost of A is higher than that of B — that относится к cost. The results from A were stronger than those from B — those к results. Избегай замены, если референт неясен."
+        }
+      ],
+      "extra_examples": [
+        "Some participants completed the task; others chose not to."
       ]
     },
     {
@@ -92,15 +167,40 @@
           "reference": "The team's careful investigation of the incident."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши с nominalisation: The auditors identified discrepancies, and this prompted a review. Сохрани, кто выявил расхождения.",
+          "reference": "The auditors' identification of discrepancies prompted a review.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сожми в одно предложение, сохрани агента: The regulator refused the application. This delayed the project.",
           "reference": "The regulator's refusal of the application delayed the project."
+        },
+        {
+          "phase": "application",
+          "prompt": "Составь два варианта для отчёта: формально свяжи отказ комиссии с задержкой проекта через nominalisation; затем перепиши фразу The completion of the assessment was undertaken by our team более ясным прямым языком.",
+          "reference": "The committee's rejection of the proposal delayed the project. Our team completed the assessment.",
+          "criterion": "Проверить номинализацию и обратную редактуру, сохранение агента."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши более прямо: The implementation of the policy was undertaken by the team.",
           "reference": "The team implemented the policy."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Nominalisation превращает глагол/прилагательное в именную конструкцию: reject → rejection, inaccurate → inaccuracy. Агент может выражаться possessive или by; объект — of."
+        },
+        {
+          "type": "contrast",
+          "text": "The team failed to test → the team's failure to test. The tests failed → the failure of the tests: разные участники и события. Не скрывай ответственность и модальность."
+        }
+      ],
+      "extra_examples": [
+        "The regulator's rejection of the application led to a delay."
       ]
     },
     {
@@ -117,15 +217,40 @@
           "reference": "The policy may be associated with the improvement."
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй: The results clearly prove that the programme causes better performance. Известна только связь в небольшой выборке.",
+          "reference": "The results suggest an association between participation in the programme and better performance in this small sample.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши вывод из малой выборки, сохрани неопределённость и не заявляй причинность.",
           "reference": "The findings appear to indicate an association, but the small sample prevents firm causal conclusions."
+        },
+        {
+          "phase": "application",
+          "prompt": "Даны результаты: в пилоте 12 сотрудников работали быстрее, сравнения с контрольной группой нет. Напиши два предложения для аналитического отчёта, ограничив вывод и предложив следующий шаг.",
+          "reference": "The pilot suggests that the programme may be associated with faster performance in this sample. A controlled comparison would be needed to assess whether the programme caused the improvement.",
+          "criterion": "Проверить hedging, ограничение области, отсутствие необоснованной причинности."
         },
         {
           "phase": "retention",
           "prompt": "Перефразируй: The intervention definitely works (есть предварительные данные).",
           "reference": "The intervention appears promising, although further evidence is needed."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "May/might, appears/seems to, tends to, is likely to, suggests that выражают разные степени уверенности и типы обобщения. Квалификаторы generally, in this sample, under these conditions ограничивают область вывода."
+        },
+        {
+          "type": "contrast",
+          "text": "The result proves X — категоричное утверждение; suggests X — наблюдение поддерживает гипотезу, но не устанавливает её. Не удваивай неопределённость без причины: may possibly perhaps."
+        }
+      ],
+      "extra_examples": [
+        "The observed pattern appears to be consistent with the hypothesis, although alternative explanations remain possible."
       ]
     },
     {
@@ -142,15 +267,40 @@
           "reference": "The company is alleged to have broken the rules."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши, не выдавая позицию за факт: The contractor deliberately withheld the figures. Это утверждение аудитора, пока не проверенное.",
+          "reference": "The auditor alleges that the contractor deliberately withheld the figures; the allegation has not been independently verified.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сопоставь мнение поставщика и аудитора, не утверждая правоту ни одного.",
           "reference": "The supplier claims that the system is reliable, whereas the auditor reports unresolved concerns."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сопоставь в обзоре два сообщения: поставщик утверждает, что устранил проблему; клиент говорит, что проблема продолжается. Независимой проверки нет.",
+          "reference": "The supplier claims to have resolved the issue, whereas the client reports that it persists. Neither account has been independently verified.",
+          "criterion": "Проверить атрибуцию обеих позиций, временные отношения, нейтральность."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: The minister says the plan succeeded, but независимой проверки нет.",
           "reference": "According to the minister, the plan succeeded; this has not been independently verified."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "According to + source, source claims/reports that, is alleged/reported to + infinitive отделяют источник от автора. Perfect infinitive отмечает событие до сообщения."
+        },
+        {
+          "type": "contrast",
+          "text": "Claims может сигнализировать дистанцию или сомнение; reports обычно нейтральнее. Alleged подходит к неподтверждённым обвинениям, не к подтверждённым фактам."
+        }
+      ],
+      "extra_examples": [
+        "The incident is reported to have occurred before the inspection; the available evidence has not established its cause."
       ]
     },
     {
@@ -167,15 +317,40 @@
           "reference": "At the time, we expected the launch to happen the following month."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши из точки прошлого: The team expects the system will be ready by Friday. Yesterday it has finished the prototype. Сейчас говорим об ожидании, возникшем в понедельник.",
+          "reference": "On Monday, the team expected the system would be ready by Friday. It had finished the prototype the day before.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи о прежнем прогнозе, последующем изменении и нынешнем состоянии.",
           "reference": "We had expected the project to finish in June, but delays forced us to revise the plan. It remains incomplete."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши ситуацию: в январе планировали выпуск в марте, к февралю завершили прототип, затем выпуск отложили; сейчас тестируют обновлённую версию.",
+          "reference": "In January, the team expected to launch in March. By February, it had completed the prototype, but the launch was subsequently postponed. It is now testing a revised version.",
+          "criterion": "Проверить смену точки отсчёта и порядок событий."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: She planned to finish by Friday, but didn't.",
           "reference": "She had expected to finish by Friday, but she was unable to do so."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Future-in-the-past: would + base, was/were going to или was/were due to. Past Perfect обозначает предшествование прошлой точке; Present Perfect может вернуть перспективу к текущему моменту."
+        },
+        {
+          "type": "contrast",
+          "text": "We expected it would work — ожидание тогда, не обещание автора сейчас. We now expect it will work — ожидание сейчас. Не сдвигай временную точку механически при неизменном факте."
+        }
+      ],
+      "extra_examples": [
+        "By the time the deadline was revised, the team had already completed most of the work."
       ]
     },
     {
@@ -192,15 +367,40 @@
           "reference": "If I were more patient, I wouldn't have made the wrong decision yesterday."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: If the team had documented the system, new staff would have know how it works now.",
+          "reference": "If the team had documented the system, new staff would know how it works now.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Вырази обе перспективы: отсутствие обучения в прошлом влияет сейчас; нынешняя склонность к риску объясняет прошлое решение.",
           "reference": "If I'd trained earlier, I'd be more confident now. If I were less inclined to take risks, I wouldn't have made that decision."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сформулируй две контрфактические связи для ретроспективы: раннее тестирование предотвратило бы текущую проблему; склонность руководителя игнорировать предупреждения объясняет его решение вчера.",
+          "reference": "If we had tested earlier, we wouldn't be facing this problem now. If the manager weren't inclined to ignore warnings, he wouldn't have made that decision yesterday.",
+          "criterion": "Проверить обе временные модели и не добавлять фактических утверждений сверх условия."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: We didn't invest earlier, so we're struggling now.",
           "reference": "If we'd invested earlier, we wouldn't be struggling now."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Mixed conditional связывает контрфактические условие и результат на разных временных планах. Past perfect в if указывает на прошлую причину; past simple может обозначать актуальную черту."
+        },
+        {
+          "type": "contrast",
+          "text": "If we had recruited earlier, we would have finished yesterday — third. If we had recruited earlier, we would be ready now — mixed. Не используй perfect result лишь потому, что if содержит had."
+        }
+      ],
+      "extra_examples": [
+        "If the process were less complicated, fewer applicants would have abandoned it last month."
       ]
     },
     {
@@ -217,15 +417,40 @@
           "reference": "The flawed plan was approved by the board."
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй: The final report has reviewed by the committee. The decision was made. Известно, что решение принял директор, и это важно.",
+          "reference": "The final report has been reviewed by the committee. The decision was made by the director.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Отредактируй сообщение: «Ошибки были допущены»; известно, что подрядчик не проверил данные.",
           "reference": "The contractor failed to verify the data, which led to the errors."
+        },
+        {
+          "phase": "application",
+          "prompt": "Составь три предложения для аудита: до публикации данные проверил подрядчик, сейчас отчёт пересматривает комиссия, а итоговый документ должен утвердить директор.",
+          "reference": "The data had been checked by the contractor before publication. The report is being reviewed by the committee. The final document must be approved by the director.",
+          "criterion": "Проверить past perfect passive, progressive passive и modal passive, сохранить ответственность."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с фокусом на документе, сохрани время и агента: The editor has revised the report.",
           "reference": "The report has been revised by the editor."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Passive сохраняет tense/aspect: is reviewed, was reviewed, has been reviewed, had been reviewed, is being reviewed. By + agent указывает исполнителя, если он существенен."
+        },
+        {
+          "type": "contrast",
+          "text": "The payment was delayed — фокус на событии, но агент неизвестен. The payment was delayed by the finance team — ответственность ясна. Get-passive, e.g. got damaged, чаще разговорный."
+        }
+      ],
+      "extra_examples": [
+        "The application has been assessed by an independent panel."
       ]
     },
     {
@@ -242,15 +467,40 @@
           "reference": "Having read the report, we considered the policy flawed."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Having examined the samples, several anomalies were identified. Уточни, что их обнаружила исследовательская группа.",
+          "reference": "Having examined the samples, the research team identified several anomalies.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сожми два предложения: The committee reviewed the evidence. It rejected the plan, whose assumptions were unclear.",
           "reference": "Having reviewed the evidence, the committee rejected the plan, whose assumptions were unclear."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сожми описание: комиссия изучила материалы, затем отказалась от метода; метод основывался на предположениях, достоверность которых не проверялась. Сохрани агента и связь relative.",
+          "reference": "Having examined the materials, the committee rejected the method, which relied on assumptions whose validity had not been tested.",
+          "criterion": "Проверить субъект participle, временное предшествование, which/whose и ясность референции."
         },
         {
           "phase": "retention",
           "prompt": "Сделай relative: The method was controversial. The results were based on it.",
           "reference": "The method on which the results were based was controversial."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Participle clause должна иметь ясного контролирующего субъекта; having done выражает предшествование, having been done — предшествующий пассив. Relative clause с whose, preposition + which/whom устанавливает точную связь."
+        },
+        {
+          "type": "contrast",
+          "text": "Having reviewed the figures, the analyst revised the estimate — субъект аналитик. Having reviewed the figures, the estimate was revised — dangling modifier. Не сжимай, если теряется агент."
+        }
+      ],
+      "extra_examples": [
+        "Having been assessed against the agreed criteria, the proposal was returned for revision."
       ]
     },
     {
@@ -267,15 +517,40 @@
           "reference": "We will approve the request provided that the documents are complete."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши без изменения логики: We cannot release the documents if written consent has not been received. Используй unless.",
+          "reference": "We cannot release the documents unless written consent has been received.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сформулируй условное предложение сотрудничества и последствие нарушения.",
           "reference": "We are willing to proceed provided that the deadline is agreed in writing; otherwise, we will reconsider the arrangement."
+        },
+        {
+          "phase": "application",
+          "prompt": "Составь два предложения условий: сотрудничество возможно при условии письменного согласия обеих сторон; если согласия нет, публикация невозможна. Используй provided that и otherwise.",
+          "reference": "We may proceed provided that both parties give written consent. Otherwise, the material cannot be published.",
+          "criterion": "Проверить необходимое условие и последствие его отсутствия."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с unless: If the fee is not paid, access will be suspended.",
           "reference": "Access will be suspended unless the fee is paid."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Provided/providing that, as long as и on condition that выражают условия. Subject to + noun phrase уместно в формальном тексте. Unless ≈ if not, otherwise вводит альтернативное следствие."
+        },
+        {
+          "type": "contrast",
+          "text": "Only if задаёт необходимое условие, if само по себе обычно достаточное в данном высказывании. Do not equate unless with if во всех контекстах; сохраняй полярность и обязательность."
+        }
+      ],
+      "extra_examples": [
+        "Access may be granted subject to approval by the review board."
       ]
     },
     {
@@ -292,15 +567,40 @@
           "reference": "Much as I admire the idea, I doubt it will work."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши: Although I accept that the procedure is quick, I remain concerned about its accuracy. Используй granted и nevertheless.",
+          "reference": "Granted, the procedure is quick. Nevertheless, I remain concerned about its accuracy.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Возрази аргументу о низкой цене, признав его и объяснив риск.",
           "reference": "Granted, the option is less expensive. Nevertheless, the lack of support may make it costlier in the long run."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши ответ на предложение автоматизировать проверку: признай выигрыш во времени, затем аргументируй необходимость ручного контроля там, где цена ошибки высока.",
+          "reference": "Much as I appreciate the potential time savings, I believe that manual oversight remains necessary in cases where errors have serious consequences.",
+          "criterion": "Проверить реальную уступку и логически связанное возражение, не подменять позицию."
         },
         {
           "phase": "retention",
           "prompt": "Сформулируй уступку к преимуществу скорости и контраргумент о качестве.",
           "reference": "While speed is valuable, it should not come at the expense of quality."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Much as + clause, while/although и granted (that) вводят признание аргумента. Nevertheless/even so/yet вводят самостоятельный контраргумент. Выбирай степень формальности по жанру."
+        },
+        {
+          "type": "contrast",
+          "text": "While the proposal is cheaper, its long-term cost is uncertain — уступка. Whereas сравнивает два объекта; не всегда передаёт признание аргумента. Avoid concessive overload."
+        }
+      ],
+      "extra_examples": [
+        "Granted, the pilot was successful on a small scale; even so, expansion carries additional risks."
       ]
     },
     {
@@ -317,15 +617,40 @@
           "reference": "Given that the sample is small, caution is necessary."
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй необоснованную причинность: The error was discovered after the update, thereby proving that the update caused it. Известен только порядок событий.",
+          "reference": "The error was discovered after the update, but the sequence of events alone does not establish that the update caused it.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Свяжи задержку, момент проверки и следствие, не придумывая причин.",
           "reference": "By the time the review was completed, the deadline had passed. Given that the cause of the delay is unclear, further investigation is needed."
+        },
+        {
+          "phase": "application",
+          "prompt": "Свяжи факты: к моменту аудита заявки уже проверили, после аудита уточнили критерии; новая процедура исключила ручное копирование и тем самым сократила число ошибок (наблюдаемый эффект).",
+          "reference": "By the time of the audit, the applications had already been checked. The criteria were clarified after the audit. The new procedure eliminated manual copying, thereby reducing the number of errors.",
+          "criterion": "Проверить временные отношения и явно заданное следствие; не изобретать причин."
         },
         {
           "phase": "retention",
           "prompt": "Соедини: The team automated the process. This reduced errors. Используй thereby.",
           "reference": "The team automated the process, thereby reducing errors."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Given that + clause / in light of + noun — основание рассуждения; owing to + noun — причина. Thereby + -ing — следствие действия. By the time/until/once уточняют временные границы."
+        },
+        {
+          "type": "contrast",
+          "text": "Given that the sample was small, we cannot generalise — основание вывода. The sample was small, thereby causing... требует причинного механизма; не используй thereby для простой последовательности."
+        }
+      ],
+      "extra_examples": [
+        "Once the data had been verified, the team released the findings."
       ]
     },
     {
@@ -342,15 +667,40 @@
           "reference": "Mia told Jo to revise the report."
         },
         {
+          "phase": "contrast",
+          "prompt": "Уточни ссылку: The review identified two errors and recommended a second audit. This was expensive. Имеется в виду второй аудит.",
+          "reference": "The review identified two errors and recommended a second audit. The second audit was expensive.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Свяжи два результата: время сократилось, ошибки не измеряли; вывод относится к отсутствию данных об ошибках.",
           "reference": "Processing time decreased, but error rates were not measured. This lack of error data prevents a full assessment."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши три связанных предложения: число заявок выросло, среднее время рассмотрения снизилось, но качество решений неизвестно. Вывод должен относиться именно к отсутствию данных о качестве.",
+          "reference": "The number of applications increased, while average processing time fell. However, the quality of decisions was not measured. This gap in the evidence prevents us from assessing the overall effectiveness of the process.",
+          "criterion": "Проверить однозначную референцию, сохранение исходных наблюдений и вывод."
         },
         {
           "phase": "retention",
           "prompt": "Уточни antecedent: The board rejected the plan. This upset the team.",
           "reference": "The board's rejection of the plan upset the team."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Связный абзац часто начинает предложение с уже известной информации и продвигается к новой. This + конкретное noun (this limitation, this finding) уточняет antecedent; former/latter только при двух ясно названных элементах."
+        },
+        {
+          "type": "contrast",
+          "text": "The report and the survey were revised. This was controversial — неясно, что именно. The revision of the survey was controversial — точная отсылка."
+        }
+      ],
+      "extra_examples": [
+        "The study measured speed but not accuracy. This omission limits the conclusions that can be drawn."
       ]
     },
     {
@@ -367,15 +717,40 @@
           "reference": "We need to look into the issue."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: We put off it and looked the complaint into. We can't put the delays up with.",
+          "reference": "We put it off and looked into the complaint. We can't put up with the delays.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши перенос встречи, расследование проблемы и нежелание терпеть задержки, используя phrasal verbs.",
           "reference": "We put off the meeting to look into the problem, but we cannot put up with further delays."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши разговорное сообщение коллеге: встречу отменили, ты разберёшься с жалобой и свяжешься с клиентом позже. Используй call off, look into и get back to.",
+          "reference": "They've called off the meeting. I'll look into the complaint and get back to the client later.",
+          "criterion": "Проверить идиоматические значения, порядок частей и соответствие разговорному регистру."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с местоимением: They called off the event.",
           "reference": "They called it off."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Separable particle verb: put off the meeting / put the meeting off / put it off. Prepositional verb: look into the issue / look into it. Three-part: put up with, come up with."
+        },
+        {
+          "type": "contrast",
+          "text": "Call off = отменить; put off = перенести. Не меняй значение ради более сложной лексики. Formal alternatives (cancel, postpone, investigate) могут быть предпочтительнее в отчёте."
+        }
+      ],
+      "extra_examples": [
+        "We need to follow up on the complaint and work out what went wrong."
       ]
     },
     {
@@ -392,15 +767,40 @@
           "reference": "Please send me the requested documents as soon as possible."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши для коллеги, не создавая ложной срочности: Your confirmation is hereby requested no later than Friday.",
+          "reference": "Could you confirm by Friday, please?",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши одну просьбу другу и одну клиенту, сохрани содержание и срок.",
           "reference": "Can you send me the file by Friday? / I would appreciate it if you could send the file by Friday."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши две версии одного запроса: другу в чате и внешнему партнёру по email. Нужна исправленная версия файла до 12 часов среды, без угроз и изменения срока.",
+          "reference": "Hey, could you send me the corrected file by noon on Wednesday? / Could you please provide the revised file by noon on Wednesday?",
+          "criterion": "Проверить различие регистров, ясность и одинаковый срок."
         },
         {
           "phase": "retention",
           "prompt": "Сделай сообщение менее формальным для коллеги: I would be grateful for your confirmation.",
           "reference": "Could you confirm that for me?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Регистр зависит от адресата, цели и отношений: direct imperative, modal request, indirect clause, nominalisation. Сохраняй срок и степень обязательности при смене формы."
+        },
+        {
+          "type": "contrast",
+          "text": "Send me the file by five — прямо. Could you send me the file by five? — вежливая просьба. I would appreciate it if you could send the file by five — формальнее, не обязательно лучше в чате."
+        }
+      ],
+      "extra_examples": [
+        "Please let me know whether you can meet the revised deadline."
       ]
     },
     {
@@ -417,15 +817,40 @@
           "reference": "Nevertheless"
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй: The survey had few respondents. Consequently, the findings are definitely representative. Also, we need more data. Сохрани факт и ограничение.",
+          "reference": "The survey had few respondents; consequently, its representativeness remains uncertain. Further data are needed.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Свяжи три тезиса: пилот экономит время, ошибок не измеряли, нужен дальнейший тест.",
           "reference": "The pilot reduced processing time. However, error rates were not measured; consequently, further testing is required."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши краткий абзац: стоимость снизилась; в то же время сроки выросли; например, проверка одного заказа занимает на день больше; поэтому нужно оценить общий эффект.",
+          "reference": "Costs have fallen; however, processing times have increased. For instance, reviewing an individual order now takes an extra day. The overall impact should therefore be assessed.",
+          "criterion": "Проверить контраст, пример и вывод, без противоречивой или лишней связки."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши связно: Sales rose. Costs rose too. Profits stayed stable.",
           "reference": "Sales rose, but costs also increased; as a result, profits remained stable."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Markers выражают конкретные отношения: however — контраст; consequently — следствие; in other words — переформулировка; for instance — иллюстрация. Референция и порядок аргументов важнее количества связок."
+        },
+        {
+          "type": "contrast",
+          "text": "By contrast сопоставляет, whereas связывает части предложения. Consequently утверждает следствие, а subsequently только порядок. Не превращай корреляцию в причинность связкой."
+        }
+      ],
+      "extra_examples": [
+        "The process is faster. However, its reliability has yet to be established."
       ]
     },
     {
@@ -443,10 +868,22 @@
           "criterion": "Цель — устранить единственный дефект параллельной структуры списка, сохранив три исходных смысла. Однородные существительные или однородные герундиальные конструкции допустимы. Если дефект остался, частичного достижения нет, даже если изменены слова. Не требуй идентичности эталону."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь, сохранив смысл: Our priorities are reducing costs, to improve access and ensuring safety.",
+          "reference": "Our priorities are reducing costs, improving access and ensuring safety.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Отредактируй: The manager told the analyst that he must revise the report and checking the figures (analyst должен оба действия).",
           "reference": "The manager told the analyst to revise the report and check the figures.",
           "criterion": "Два независимых требования: однозначно указать analyst как исполнителя обоих действий и обеспечить параллелизм revise/check. При выполнении одного из двух возможна частичная оценка. При сохранении обоих дефектов цель не продемонстрирована."
+        },
+        {
+          "phase": "application",
+          "prompt": "Отредактируй два предложения: The director told the consultant that he should check the figures and preparing a summary (оба действия выполняет консультант). We aim to improve accuracy, reducing delays and lower costs.",
+          "reference": "The director told the consultant to check the figures and prepare a summary. We aim to improve accuracy, reduce delays and lower costs.",
+          "criterion": "Проверить устранение неоднозначного агента и все нарушения параллелизма; не засчитывать замену без исправления дефекта."
         },
         {
           "phase": "retention",
@@ -454,6 +891,19 @@
           "reference": "She enjoys reading, swimming and cycling.",
           "criterion": "В исходном списке один целевой дефект — нарушение параллелизма форм. Требуется устранить его, сохранив смысл всех трёх действий. Если изменённый список по-прежнему содержит несовместимые синтаксические формы, verdict=incorrect, target=not_demonstrated, даже если ученик изменил ошибочный элемент. Любой естественный параллельный вариант с сохранением смысла допустим."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Параллельные элементы должны быть одинаково устроены по синтаксису и сопоставимы по смыслу. Двусмысленные местоимения и misplaced modifiers лучше устранять явным обозначением участника."
+        },
+        {
+          "type": "contrast",
+          "text": "The aim is to cut costs, improve access and protect privacy — три параллельных infinitives. I saw the man with binoculars может означать два разных способа распределения инструмента."
+        }
+      ],
+      "extra_examples": [
+        "The policy aims to improve safety, reduce delays and clarify responsibilities."
       ]
     },
     {
@@ -470,15 +920,40 @@
           "reference": "suggests an association"
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй для предварительного отчёта: We have proved the new process works, so roll it out immediately. Известно только, что в одном тесте время сократилось.",
+          "reference": "The initial test suggests that the new process may reduce processing time. Further evaluation is advisable before a wider rollout.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши краткую рекомендацию на основе ограниченных данных, признавая альтернативное объяснение.",
           "reference": "The results suggest that the change may be beneficial, although other factors could explain the improvement. We recommend a further trial before expansion."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сформулируй деловую рекомендацию: пилот сократил время, но не проверил безопасность; предложи расширение только после независимой проверки, не утверждая причинность.",
+          "reference": "Although the pilot recorded shorter processing times, safety was not assessed. Wider implementation should therefore be conditional on independent safety testing.",
+          "criterion": "Проверить уступку, осторожный вывод, условие, точный регистр и сохранение фактов."
         },
         {
           "phase": "retention",
           "prompt": "Сформулируй формальный условный ответ на предложение с неопределённой ценой.",
           "reference": "We would be willing to proceed provided that the final cost remains within budget."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Для выбора конструкции определи жанр, уверенность, временную перспективу, информационный фокус и ограничения. Сложность формы должна быть оправдана коммуникативной задачей."
+        },
+        {
+          "type": "contrast",
+          "text": "A preliminary finding may suggest a trend — осторожный вывод; a confirmed finding demonstrates a result — сильнее. Passive может фокусировать документ, но не должен скрывать существенного агента."
+        }
+      ],
+      "extra_examples": [
+        "Although the initial results are encouraging, wider implementation should be conditional on further testing."
       ]
     },
     {
@@ -495,15 +970,40 @@
           "reference": "The findings suggest that the policy has worked."
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй: The results was published last week. They suggests that the process is faster, despite the sample was small. The authors recommend to repeat the test.",
+          "reference": "The results were published last week. They suggest that the process is faster, although the sample was small. The authors recommend repeating the test.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, точность, ясность и регистр. Принимай естественные альтернативы, сохраняя исходные факты."
+        },
+        {
           "phase": "transfer",
           "prompt": "Отредактируй: The team have completed the report yesterday. It recommends to test the system and improving access. Сохрани значение.",
           "reference": "The team completed the report yesterday. It recommends testing the system and improving access."
+        },
+        {
+          "phase": "application",
+          "prompt": "Отредактируй связный фрагмент, не усиливая вывод: The committee have reviewed the proposal yesterday. It recommends to reduce costs and improving access. Although the estimates are uncertain, but it claims the plan will definitely succeed. Последнее утверждение — позиция комиссии, а не автора.",
+          "reference": "The committee reviewed the proposal yesterday. It recommends reducing costs and improving access. Although the estimates are uncertain, the committee claims that the plan will definitely succeed.",
+          "criterion": "Проверить реальную редактуру tense, complement, parallelism, concessive structure; сохранить атрибуцию и не менять исходную степень уверенности комиссии."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: Despite the data was limited, the authors claims that the policy worked.",
           "reference": "Although the data were limited, the authors claim that the policy worked."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Редактура связного текста требует проверки отношений между предложениями: согласование, время, complements, параллелизм, местоименные ссылки и пунктуация. Сначала установи смысл, затем исправляй форму."
+        },
+        {
+          "type": "contrast",
+          "text": "The team have completed the work может быть допустимым British English для коллективного существительного. Yesterday с Present Perfect обычно несовместимо в стандартной речи. Не исправляй региональные варианты без требования."
+        }
+      ],
+      "extra_examples": [
+        "The findings suggest that further testing is needed; they do not establish that the policy caused the change."
       ]
     }
   ]

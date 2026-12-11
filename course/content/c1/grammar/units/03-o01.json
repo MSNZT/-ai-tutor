@@ -18,9 +18,18 @@
       "text": "Mixed conditionals допускают разные временные планы: past condition → present result, present condition → past result. Сохраняй причинную связь и не смешивай факты с гипотезой."
     },
     {
+      "type": "form",
+      "text": "Mixed conditional связывает контрфактические условие и результат на разных временных планах. Past perfect в if указывает на прошлую причину; past simple может обозначать актуальную черту."
+    },
+    {
+      "type": "contrast",
+      "text": "If we had recruited earlier, we would have finished yesterday — third. If we had recruited earlier, we would be ready now — mixed. Не используй perfect result лишь потому, что if содержит had."
+    },
+    {
       "type": "example",
       "examples": [
-        "If I'd listened then, I wouldn't be in this situation now."
+        "If I'd listened then, I wouldn't be in this situation now.",
+        "If the process were less complicated, fewer applicants would have abandoned it last month."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: If the team had documented the system, new staff would have know how it works now.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Вырази обе перспективы: отсутствие обучения в прошлом влияет сейчас; нынешняя склонность к риску объясняет прошлое решение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй две контрфактические связи для ретроспективы: раннее тестирование предотвратило бы текущую проблему; склонность руководителя игнорировать предупреждения объясняет его решение вчера.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

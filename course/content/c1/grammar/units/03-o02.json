@@ -18,9 +18,18 @@
       "text": "Passive меняет информационный фокус; агент можно опустить, когда неизвестен или неважен, но для ответственности назови его. Get-passive часто разговорный; complex passive сохраняет aspect."
     },
     {
+      "type": "form",
+      "text": "Passive сохраняет tense/aspect: is reviewed, was reviewed, has been reviewed, had been reviewed, is being reviewed. By + agent указывает исполнителя, если он существенен."
+    },
+    {
+      "type": "contrast",
+      "text": "The payment was delayed — фокус на событии, но агент неизвестен. The payment was delayed by the finance team — ответственность ясна. Get-passive, e.g. got damaged, чаще разговорный."
+    },
+    {
       "type": "example",
       "examples": [
-        "The data had been reviewed by the board before publication."
+        "The data had been reviewed by the board before publication.",
+        "The application has been assessed by an independent panel."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The final report has reviewed by the committee. The decision was made. Известно, что решение принял директор, и это важно.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "correction",
       "modality": "text",
       "prompt": "Отредактируй сообщение: «Ошибки были допущены»; известно, что подрядчик не проверил данные.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь три предложения для аудита: до публикации данные проверил подрядчик, сейчас отчёт пересматривает комиссия, а итоговый документ должен утвердить директор.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

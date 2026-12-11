@@ -18,9 +18,18 @@
       "text": "Multi-word verbs различают separable particles (put it off), inseparable prepositional verbs (look into it), и three-part (put up with). Значение часто идиоматично, регистр варьируется."
     },
     {
+      "type": "form",
+      "text": "Separable particle verb: put off the meeting / put the meeting off / put it off. Prepositional verb: look into the issue / look into it. Three-part: put up with, come up with."
+    },
+    {
+      "type": "contrast",
+      "text": "Call off = отменить; put off = перенести. Не меняй значение ради более сложной лексики. Formal alternatives (cancel, postpone, investigate) могут быть предпочтительнее в отчёте."
+    },
+    {
       "type": "example",
       "examples": [
-        "We put off the meeting. We looked into the complaint."
+        "We put off the meeting. We looked into the complaint.",
+        "We need to follow up on the complaint and work out what went wrong."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We put off it and looked the complaint into. We can't put the delays up with.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши перенос встречи, расследование проблемы и нежелание терпеть задержки, используя phrasal verbs.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши разговорное сообщение коллеге: встречу отменили, ты разберёшься с жалобой и свяжешься с клиентом позже. Используй call off, look into и get back to.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

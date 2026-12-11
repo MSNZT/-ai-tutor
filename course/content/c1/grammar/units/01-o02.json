@@ -18,9 +18,18 @@
       "text": "Clefts (It was X that..., What matters is...) выделяют информацию; fronting переносит тему/контраст в начало. Выбирай по коммуникативной цели, сохраняй исходный смысл."
     },
     {
+      "type": "form",
+      "text": "It-cleft: It is/was + focus + that/who + rest. Wh-cleft: What + clause + be + focus. Fronting переносит контрастный элемент в начало без обязательной инверсии."
+    },
+    {
+      "type": "contrast",
+      "text": "Mia sent the report — нейтрально. It was Mia who sent the report — исправляет представление об исполнителе. What Mia sent was the report — фокус на объекте."
+    },
+    {
       "type": "example",
       "examples": [
-        "It was the delay that caused the loss. What we need is time."
+        "It was the delay that caused the loss. What we need is time.",
+        "What concerns me is the lack of independent verification."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши, выделив не время, а место: We found the error in the archive, not in the live database.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "В ответе на спор выдели, что важна надёжность, а не скорость.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В обсуждении уточни, что задержку вызвала не техническая сложность, а отсутствие согласования; затем выдели главное требование — прозрачность процесса.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

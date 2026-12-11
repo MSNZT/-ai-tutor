@@ -18,9 +18,18 @@
       "text": "Nominalisation превращает процесс/качество в noun phrase, позволяет связать аргументы; сохраняй участников и степень уверенности, если они существенны. Слишком много номинализаций затрудняет чтение."
     },
     {
+      "type": "form",
+      "text": "Nominalisation превращает глагол/прилагательное в именную конструкцию: reject → rejection, inaccurate → inaccuracy. Агент может выражаться possessive или by; объект — of."
+    },
+    {
+      "type": "contrast",
+      "text": "The team failed to test → the team's failure to test. The tests failed → the failure of the tests: разные участники и события. Не скрывай ответственность и модальность."
+    },
+    {
       "type": "example",
       "examples": [
-        "The board rejected the plan. The board's rejection of the plan delayed the launch."
+        "The board rejected the plan. The board's rejection of the plan delayed the launch.",
+        "The regulator's rejection of the application led to a delay."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.01.o04.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с nominalisation: The auditors identified discrepancies, and this prompted a review. Сохрани, кто выявил расхождения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.01.o04.transfer",
       "phase": "transfer",
       "format": "transformation",
       "modality": "text",
       "prompt": "Сожми в одно предложение, сохрани агента: The regulator refused the application. This delayed the project.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.01.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь два варианта для отчёта: формально свяжи отказ комиссии с задержкой проекта через nominalisation; затем перепиши фразу The completion of the assessment was undertaken by our team более ясным прямым языком.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

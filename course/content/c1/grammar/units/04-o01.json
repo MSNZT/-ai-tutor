@@ -18,9 +18,18 @@
       "text": "Much as/granted/while/although признают довод, nevertheless/yet/even so выражают опровержение. Признай реальный аргумент и покажи ограничение, не создавая ложного противоречия."
     },
     {
+      "type": "form",
+      "text": "Much as + clause, while/although и granted (that) вводят признание аргумента. Nevertheless/even so/yet вводят самостоятельный контраргумент. Выбирай степень формальности по жанру."
+    },
+    {
+      "type": "contrast",
+      "text": "While the proposal is cheaper, its long-term cost is uncertain — уступка. Whereas сравнивает два объекта; не всегда передаёт признание аргумента. Avoid concessive overload."
+    },
+    {
       "type": "example",
       "examples": [
-        "Granted, the plan is cheaper. Nevertheless, its risks remain unclear."
+        "Granted, the plan is cheaper. Nevertheless, its risks remain unclear.",
+        "Granted, the pilot was successful on a small scale; even so, expansion carries additional risks."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши: Although I accept that the procedure is quick, I remain concerned about its accuracy. Используй granted и nevertheless.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Возрази аргументу о низкой цене, признав его и объяснив риск.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши ответ на предложение автоматизировать проверку: признай выигрыш во времени, затем аргументируй необходимость ручного контроля там, где цена ошибки высока.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

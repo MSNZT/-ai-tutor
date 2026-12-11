@@ -18,9 +18,18 @@
       "text": "Given that/in light of вводят основание; owing to + noun — причину; thereby + -ing — результат; once/by the time/until задают временное отношение. Причина должна быть доказана или оговорена."
     },
     {
+      "type": "form",
+      "text": "Given that + clause / in light of + noun — основание рассуждения; owing to + noun — причина. Thereby + -ing — следствие действия. By the time/until/once уточняют временные границы."
+    },
+    {
+      "type": "contrast",
+      "text": "Given that the sample was small, we cannot generalise — основание вывода. The sample was small, thereby causing... требует причинного механизма; не используй thereby для простой последовательности."
+    },
+    {
       "type": "example",
       "examples": [
-        "Given that the sample was small, we cannot generalise. By the time we arrived, the meeting had ended."
+        "Given that the sample was small, we cannot generalise. By the time we arrived, the meeting had ended.",
+        "Once the data had been verified, the team released the findings."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.c1.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй необоснованную причинность: The error was discovered after the update, thereby proving that the update caused it. Известен только порядок событий.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.c1.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Свяжи задержку, момент проверки и следствие, не придумывая причин.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.c1.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Свяжи факты: к моменту аудита заявки уже проверили, после аудита уточнили критерии; новая процедура исключила ручное копирование и тем самым сократила число ошибок (наблюдаемый эффект).",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
