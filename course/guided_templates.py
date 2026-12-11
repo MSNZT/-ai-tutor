@@ -62,7 +62,7 @@ def _numbers_lesson(course,recipe):
     _board(lesson,"study",recipe["explanation"],stimulus=table,accept=["continue"],hint="Посмотри на примеры на доске.")
     for n in recipe["models"]:
         w=word(n)
-        _add(lesson,"model",instruction=f"Число {n} по-английски — {w}. Повтори за мной.",
+        _add(lesson,"model",instruction=f"Послушай, как звучит число {n} по-английски, и повтори.",
              cue=w,accept=[normalize(w)])
     for n in recipe["practice"]:
         w=word(n)
