@@ -100,8 +100,10 @@ def main():
                 @property
                 def capture_status(self):
                     return self.inner.capture_status if self.inner else "idle"
-                def set_guided_capture(self,short):
-                    self.get().guided_short=short
+                def set_guided_capture(self,short,*,active=True):
+                    inner=self.get()
+                    inner.guided_short=short
+                    inner.guided_active=active
                 def capture(self):
                     return self.get().capture()
                 def close(self):
