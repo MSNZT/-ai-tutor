@@ -337,7 +337,20 @@ class GuidedDesktopLesson:
                         else:
                             self.say(lesson["intro"])
                         intro_for=lesson["id"]
+                    if action.get("revisiting_deferred"):
+                        self.say("Вернёмся к заданию, которое отложили.")
                     if not self.step(lesson,step):
+                        # Only an explicit learner choice may postpone practice.
+                        # Teaching steps and the final recovery queue remain
+                        # required before opening the next lesson.
+                        pending=self.planner.next()
+                        if pending["action"]=="guided_step" and pending["step"]["id"]==step["id"] and pending.get("can_defer"):
+                            choice,_=h.ask("guided_recovery",("defer","stop"))
+                            if choice=="defer" and self.planner.defer(step["id"]):
+                                self.say("Отложим это задание до конца текущего урока. Пока продолжим.")
+                                h.emit("guided_progress",completed=pending["completed_steps"],total=pending["total_steps"],
+                                       deferred=len(self.planner.deferred()))
+                                continue
                         h.emit("summary",reason="guided_step_pending")
                         return
                 except SessionControl as exc:
