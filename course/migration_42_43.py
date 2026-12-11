@@ -64,7 +64,19 @@ def migrate(source,destination,old_root,new_root):
         raise ValueError("Existing source and unused destination required")
     if any(p.is_relative_to(r) for p in (source,destination) for r in (old_root,new_root)):
         raise ValueError("Learner DBs must be outside course roots")
-    report=compatibility(old_root,new_root)
+    return copy_migration(source,destination,old_root,new_root,compatibility(old_root,new_root))
+
+def copy_migration(source,destination,old_root,new_root,report):
+    """Internal snapshot publication shared by explicit revision policies."""
+    source,destination=Path(source).resolve(),Path(destination).resolve()
+    old_root,new_root=Path(old_root).resolve(),Path(new_root).resolve()
+    if not source.is_file() or source==destination or destination.exists():
+        raise ValueError("Existing source and unused destination required")
+    if any(p.is_relative_to(r) for p in (source,destination) for r in (old_root,new_root)):
+        raise ValueError("Learner DBs must be outside course roots")
+    from_version,to_version=report["from_version"],report["to_version"]
+    if sha(old_root/"manifest.json")!=report["from_manifest_sha256"] or sha(new_root/"manifest.json")!=report["to_manifest_sha256"]:
+        raise ValueError("Course manifest changed during migration")
     destination.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix=".migration-",suffix=".sqlite",dir=destination.parent)
     os.close(fd)
@@ -81,7 +93,7 @@ def migrate(source,destination,old_root,new_root):
             if not REQUIRED_TABLES<=tables or tables & {"attempts","artifacts"}:
                 raise ValueError("Expected unified CourseSession DB; separate legacy stores require manual migration")
             meta=dict(dst.execute("SELECT key,value FROM meta"))
-            if any(meta.get(k)!=v for k,v in {"version":FROM_VERSION,"manifest_sha256":report["from_manifest_sha256"],"schema_version":"1"}.items()):
+            if any(meta.get(k)!=v for k,v in {"version":from_version,"manifest_sha256":report["from_manifest_sha256"],"schema_version":"1"}.items()):
                 raise ValueError("Source learner DB not pinned to supplied old package")
             if any(dst.execute(sql).fetchone() for sql in (
                 "SELECT 1 FROM practice_attempts WHERE completed_at IS NULL LIMIT 1",
@@ -93,10 +105,10 @@ def migrate(source,destination,old_root,new_root):
             if dst.execute("PRAGMA integrity_check").fetchone()[0]!="ok" or dst.execute("PRAGMA foreign_key_check").fetchone():
                 raise ValueError("Invalid source database integrity")
             counts={t:dst.execute("SELECT COUNT(*) FROM "+t).fetchone()[0] for t in sorted(REQUIRED_TABLES-{"meta"})}
-            dst.execute("UPDATE meta SET value=? WHERE key='version'",(TO_VERSION,))
+            dst.execute("UPDATE meta SET value=? WHERE key='version'",(to_version,))
             dst.execute("UPDATE meta SET value=? WHERE key='manifest_sha256'",(report["to_manifest_sha256"],))
             dst.execute("CREATE TABLE IF NOT EXISTS course_migrations(from_version TEXT NOT NULL,to_version TEXT NOT NULL,from_manifest_sha256 TEXT NOT NULL,to_manifest_sha256 TEXT NOT NULL,migrated_at TEXT NOT NULL)")
-            dst.execute("INSERT INTO course_migrations VALUES (?,?,?,?,?)",(FROM_VERSION,TO_VERSION,report["from_manifest_sha256"],report["to_manifest_sha256"],datetime.now(timezone.utc).isoformat()))
+            dst.execute("INSERT INTO course_migrations VALUES (?,?,?,?,?)",(from_version,to_version,report["from_manifest_sha256"],report["to_manifest_sha256"],datetime.now(timezone.utc).isoformat()))
             dst.execute("COMMIT")
             report["preserved_rows"]=counts
         finally:
