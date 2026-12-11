@@ -49,6 +49,14 @@ def written_normalize(text):
     """Preserve spelling, punctuation and case; only normalize whitespace."""
     return " ".join(unicodedata.normalize("NFC",text).split())
 
+def known_number_phrase(text,known):
+    value=normalize(text)
+    for n in range(101):
+        if cardinal_words(n)==value:
+            parts=value.split() if 20<n<100 else [value]
+            return all(part in known or "number "+part in known for part in parts)
+    return False
+
 def elementary_audio(text):
     words=normalize(text).split()
     if not words:
@@ -147,6 +155,7 @@ class LessonPlan:
         self.steps={}
         known=set(self.previous.known) if self.previous else set()
         prefixes=set(self.previous.prefixes) if self.previous else set()
+        known_letters=set(self.previous.known_letters) if self.previous else set()
         self.prior_models=list(self.previous.models) if self.previous else []
         self.models=list(self.prior_models)
         lesson_ids=set()
@@ -180,7 +189,7 @@ class LessonPlan:
                     self.steps[step["id"]]=(lesson,step)
                     continue
                 if schema==3 and step.get("kind") in ("study","listen_choice","read_choice","write","dictation"):
-                    self.validate_board_step(step,lesson,known)
+                    self.validate_board_step(step,lesson,known,known_letters)
                     if step["id"] in self.steps:
                         raise ValueError("Duplicate guided step")
                     self.steps[step["id"]]=(lesson,step)
@@ -239,9 +248,10 @@ class LessonPlan:
             raise ValueError("Empty guided lesson route")
         self.known=frozenset(known)
         self.prefixes=frozenset(prefixes)
+        self.known_letters=frozenset(known_letters)
 
     @staticmethod
-    def validate_board_step(step,lesson,known):
+    def validate_board_step(step,lesson,known,known_letters):
         kind=step["kind"]
         fields={"id","kind","instruction","cue","stimulus","accept","hint"}
         if kind in ("listen_choice","read_choice"):
@@ -258,16 +268,24 @@ class LessonPlan:
                 raise ValueError("Audio-only task must hide its stimulus")
         elif not step["stimulus"].strip() or (kind!="study" and step["cue"]):
             raise ValueError("Written task must use a visible stimulus")
-        if kind=="study" and step["cue"] and not elementary_audio(step["cue"]):
-            raise ValueError("Study audio must use an elementary modeled sequence")
+        if kind=="study" and step["cue"]:
+            letters=normalize(step["cue"]).split()
+            if letters and all(re.fullmatch(r"[a-z]",letter) for letter in letters):
+                known_letters.update(letters)
+            elif not known_number_phrase(step["cue"],known):
+                raise ValueError("Study audio must use an elementary modeled sequence")
         if kind=="study" and accept!=["continue"]:
             raise ValueError("Study only records explicit acknowledgement")
         if kind in ("listen_choice","read_choice"):
             options=step["options"]
             if not isinstance(options,list) or not 2<=len(options)<=5 or any(not isinstance(o,str) or not o.strip() or o!=written_normalize(o) for o in options) or len(set(options))!=len(options) or len(accept)!=1 or not set(accept)<=set(options):
                 raise ValueError("Invalid guided choice contract")
-        if kind in ("listen_choice","dictation") and normalize(step["cue"]) not in known and not elementary_audio(step["cue"]):
-            raise ValueError("Unintroduced guided audio cue")
+        if kind in ("listen_choice","dictation"):
+            cue=normalize(step["cue"])
+            letters=cue.split()
+            spelling=bool(letters) and all(letter in known_letters for letter in letters)
+            if cue not in known and not spelling and not known_number_phrase(cue,known):
+                raise ValueError("Unintroduced guided audio cue")
 
     def personal_example(self,step):
         models=list(self.prior_models)
