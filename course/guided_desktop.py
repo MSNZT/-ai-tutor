@@ -69,7 +69,7 @@ class GuidedDesktopLesson:
         h=self.host
         h.event("guided_step","completed",assisted=h.assisted)
         done=self.planner.next()
-        h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
+        h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"],deferred=done.get("deferred_steps",0))
         h.emit("feedback",text=feedback)
         if step.get("reply"):
             self.say(step["reply"])
@@ -246,7 +246,7 @@ class GuidedDesktopLesson:
             if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True):
                 h.event("guided_step","completed",assisted=h.assisted)
                 done=self.planner.next()
-                h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
+                h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"],deferred=done.get("deferred_steps",0))
                 h.emit("feedback",text="Фраза распознана. Продолжаем.")
                 if step.get("reply"):
                     self.say(step["reply"])
@@ -322,7 +322,8 @@ class GuidedDesktopLesson:
                         return
                     lesson,step=action["lesson"],action["step"]
                     h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
-                           lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"])
+                           lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"],
+                           deferred=action.get("deferred_steps",0))
                     if intro_for is not None and intro_for!=lesson["id"]:
                         h.current_task=None
                         previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
@@ -345,6 +346,7 @@ class GuidedDesktopLesson:
                         # required before opening the next lesson.
                         pending=self.planner.next()
                         if pending["action"]=="guided_step" and pending["step"]["id"]==step["id"] and pending.get("can_defer"):
+                            h.status("thinking")
                             choice,_=h.ask("guided_recovery",("defer","stop"))
                             if choice=="defer" and self.planner.defer(step["id"]):
                                 self.say("Отложим это задание до конца текущего урока. Пока продолжим.")
