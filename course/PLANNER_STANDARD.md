@@ -204,3 +204,16 @@ Native beta selects the first incomplete authored A0 phase in the same
 profile and DB. The old practice/diagnostic records remain available. No
 automatic promotion or destructive migration. Actual Mac microphone, TTS,
 Swift build and learner validation remain required.
+
+
+## Exact lexical exposure alignment (initial C03/P01 work)
+
+The optional `authoring/lessons/alignment.json` sidecar binds explicitly
+authored model steps to specific course sense IDs. The validator requires
+a scoped lexical sense, exact cue and instruction, and matching expression.
+The learner snapshot projects only typed speech/model observations; legacy
+completion rows have no inferred exposure. No bank attempt, independent
+mastery or acoustic evidence is produced. Multiple-response retrieval,
+grammar subskills, all other teaching steps, and safe exercise eligibility
+still need explicit contracts. The release-evidence subject includes the
+alignment bytes. See SYSTEM_AUDIT and CODEX_HANDOFF for closure criteria.
