@@ -37,3 +37,5 @@ Draft.31: A1 now participates in contextual rotation. Irregular verbs retain the
 Draft.32: A2 now participates in contextual rotation; receptive-only senses rotate comprehension contexts, not production tasks. Text recognition does not replace reviewed listening.
 
 Draft.33: `plan_session(profile,level,domain=None,started_at=...,max_reviews=12,max_new_targets=6)` recommends one action based on local recorded presentations and first target introductions. Review budget counts retry/delayed/scheduled presentations, not success; new-target budget counts first teaching/presentation, not every exercise. Reuse the same timezone-aware start for a session. No persistent session entity or atomic reservation; caller must use `present`/`mark_taught` and maintain a fixed session boundary. Earlier introduced due tasks remain eligible at later levels; new earlier targets are not introduced. A budget can pause due work rather than forcing every repetition in one session. Existing practice ledger, no automatic advancement or mastery.
+
+Draft.34: B1 lexical review uses the same contextual rotation and receptive-only policy.
