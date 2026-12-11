@@ -58,3 +58,5 @@ class CourseSession:
             db.execute("DELETE FROM taught WHERE profile=?",(profile,))
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_lesson_steps'").fetchone():
                 db.execute("DELETE FROM guided_lesson_steps WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_deferred_steps'").fetchone():
+                db.execute("DELETE FROM guided_deferred_steps WHERE profile=?",(profile,))
