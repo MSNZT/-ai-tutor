@@ -3,10 +3,18 @@ on:
   push:
     paths:
       - 'course/**'
+      - 'scripts/run_course_pilot.py'
+      - 'scripts/course_provider.py'
+      - 'scripts/course_voice_io.py'
+      - 'scripts/evaluate_course_grading.py'
       - '.github/workflows/course.yml'
   pull_request:
     paths:
       - 'course/**'
+      - 'scripts/run_course_pilot.py'
+      - 'scripts/course_provider.py'
+      - 'scripts/course_voice_io.py'
+      - 'scripts/evaluate_course_grading.py'
       - '.github/workflows/course.yml'
 permissions:
   contents: read
@@ -16,6 +24,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Pilot entry point smoke check without models
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py
+          python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --preflight > "$RUNNER_TEMP/pilot.json"
+          test ! -e "$RUNNER_TEMP/unused-pilot.sqlite"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["level"]=="A0" and len(p["phases"])==4 and not p["production_ready"]' "$RUNNER_TEMP/pilot.json"
       - name: Validate portable course in an isolated directory
         shell: bash
         run: |

@@ -1,0 +1,73 @@
+# Personal pilot: two existing branches
+
+**Course source:** main (draft.43). **Existing voice application:** voice-first/phase-1.
+Keep the two checkouts separate; no automatic merge, old lesson DB modification,
+or conversion of old completion into V2 competence.
+
+## 1. Prepare separate checkout
+
+From the repository on main, use an unused sibling directory (if a voice-first
+checkout already exists, use its existing path instead):
+
+    git fetch origin
+    git worktree add --detach ../ai-tutor-voice origin/voice-first/phase-1
+
+Use the Python environment that already contains the voice application's
+dependencies and cached local models. A separate worktree does not install
+dependencies, copy the local model files, or grant microphone permission.
+The voice branch requires its normal resources (VAD, optional HuBERT under
+data/models, Whisper, SuperTonic); use its existing local checkout rather than
+copying private data into Git. The bridge checks for the required voice modules
+before importing ai_tutor. It sets AI_TUTOR_HOME to the selected voice checkout.
+
+## 2. Check readiness without loading a model
+
+From the main checkout:
+
+    python3 scripts/run_course_pilot.py --db data/course-pilot.sqlite --provider deepseek --preflight
+
+The preflight is structural only and uses a temporary DB; no API call,
+microphone, real acoustic test or credential check. To include reviewed audio,
+supply --asset-root and --reviewed-index together. A preflight with the voice
+checkout and a named human reviewer declares those capabilities; it does not
+prove their actual availability.
+
+## 3. Run DeepSeek Flash as primary, Gemma as backup
+
+Use the existing secure local DEEPSEEK_API_KEY environment setup; never commit
+the key or put it in a command-line argument.
+
+    uv run python scripts/run_course_pilot.py --db data/course-pilot.sqlite --provider deepseek
+
+At a written task, /local switches to Gemma 12B Q4, /deepseek returns to Flash,
+and /usage reports the existing cloud instance's session spend estimate. The
+same attempt and budget are preserved. No silent fallback after API failure,
+no cloud request when explicitly local. Cloud use sends task/criterion/answer
+text or role/current dialogue transcript; recordings and other lesson history
+stay local. The standalone CLI starts local unless cloud is explicitly selected.
+
+## 4. Supervised A0 voice pilot
+
+Using the voice branch's already working Python environment, from main:
+
+    ../ai-tutor-voice/.venv/bin/python scripts/run_course_pilot.py \
+      --db data/course-pilot.sqlite --provider deepseek \
+      --voice-app-root ../ai-tutor-voice --human-reviewer "Reviewer"
+
+Replace paths with actual checkout/environment paths. Add reviewed audio
+options for listening-dependent tasks. The human reviewer must actually hear
+and evaluate the recording with the authored rubric. The existing acoustic
+model provides advisory feedback only. A transcript or a model's opinion
+does not establish phonology; an uncertain capture or a deferred review
+does not receive credit. This is a supervised experimental mode, not the
+final autonomous voice lesson or a CEFR certificate.
+
+## 5. Compare model grading before choosing thresholds
+
+    uv run python scripts/evaluate_course_grading.py --provider deepseek --output /tmp/course-grade-deepseek.json
+    uv run python scripts/evaluate_course_grading.py --provider local --output /tmp/course-grade-gemma.json
+
+These run the same draft synthetic probes; inspect errors, abstentions, and
+latency, not merely aggregate scores. Actual provider performance and Mac
+audio are still unverified in repository CI. Do not copy real learner data to
+the repository. No release gates are promoted by these commands.

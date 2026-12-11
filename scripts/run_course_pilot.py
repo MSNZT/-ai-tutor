@@ -1,7 +1,7 @@
-"""Experimental text/listening V2 pilot, separate from the existing voice app.
+"""Experimental V2 text/listening and supervised A0 speech pilot.
 
 Run on the Mac with explicit DeepSeek opt-in or cached local Gemma. No V1 writes.
-Speech tasks stay blocked; this is deliberately not the full A0 pilot.
+Speech requires a separate voice-first checkout and actual human review.
 """
 import argparse
 from datetime import datetime,timezone
@@ -55,14 +55,17 @@ def main():
     caps=PILOT_CAPABILITIES if audio else ("written_response",)
     if args.voice_app_root:
         caps=(*caps,*VOICE_CAPABILITIES)
+    if args.voice_app_root:
+        from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review
+        try:
+            enable_voice_checkout(args.voice_app_root)
+        except ValueError as exc:
+            p.error(str(exc))
     if args.preflight:
         with tempfile.TemporaryDirectory() as d:
             s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
             print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
         return 0
-    if args.voice_app_root:
-        from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review
-        enable_voice_checkout(args.voice_app_root)
     from ai_tutor.config import Config,MODELS
     from ai_tutor.inference.provider import create_provider
     if args.db.resolve()==Config().db.resolve():
@@ -75,7 +78,7 @@ def main():
     provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
                             budget=args.deepseek_budget,cloud_allowed=cloud_allowed)
     if cloud_allowed:
-        print("DeepSeek: при выборе облачного режима условие, критерий и текст ответа отправляются в API. Звук и полная история не отправляются.")
+        print("DeepSeek: в облачном режиме отправляются условие, критерий, текст ответа или роль и транскрипт текущего диалога. Звук и история других занятий не отправляются.")
     print("Текущий провайдер:",provider.reviewer)
     pilot=PilotPractice(s,provider.evaluate,allow_supervised_voice=bool(args.voice_app_root))
     voice=None
