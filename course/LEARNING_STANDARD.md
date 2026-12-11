@@ -21,3 +21,5 @@ Draft.23: lexical teaching action can carry teaching_mode new, brief_revisit, ta
 Draft.24: standalone grammar diagnostic ledger is separate from known practice. The 7-day delay is a draft policy; it begins after initial written response completion, not after presentation. No positive initial rating required to observe later performance. Abandoned blank initial responses cannot establish a delayed pair; fresh replacements after abandonment are not implemented. Exposures outside this ledger cannot be detected. No automatic mastery or CEFR award.
 
 Draft.25: delayed grammar written pairs now cover A0–C1, with no change to seven-day policy. One unseen-within-ledger candidate per stage is insufficient for robust mastery; no replacement pool after failed/abandoned items.
+
+Draft.26: TextDiagnostic is the combined written grammar/lexis catalogue. A single ExposureStore for it enforces one active diagnostic across both domains. Lexical delayed checks sample thematic outcomes and cannot automatically promote individual senses or substitute for listening. The two audio-based lexical outcomes remain blocked for this runtime.

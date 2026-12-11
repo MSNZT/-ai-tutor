@@ -44,7 +44,8 @@ def profile_ok(profile):
     if not isinstance(profile,str) or not profile.strip() or len(profile)>128:
         raise ValueError("Invalid profile")
 
-class GrammarDiagnostic:
+class TextDiagnostic:
+    DOMAINS=("grammar","lexis")
     def __init__(self,root=None,*,allow_draft=False):
         self.package=CoursePackage(root,allow_draft=allow_draft)
         self.root=self.package.root
@@ -52,16 +53,24 @@ class GrammarDiagnostic:
         self.version=self.manifest["version"]
         self.manifest_hash=hashlib.sha256((self.root/"manifest.json").read_bytes()).hexdigest()
         outcomes={o["id"]:o for o in self.package.outcomes()}
-        tasks,keys=load_delayed(self.root,self.manifest,outcomes,read,LEVELS)
+        tasks,keys=[],[]
+        for domain in self.DOMAINS:
+            ts,ks=load_delayed(self.root,self.manifest,outcomes,read,LEVELS,domain=domain)
+            tasks.extend(ts)
+            keys.extend(ks)
+        self._blocked={}
         self._tasks={}
         self._keys={}
         self._pairs={}
         def add_initial(t,k):
             oid=t["outcome_id"]
-            if t["domain"]!="grammar":
+            if t["domain"] not in self.DOMAINS:
                 return
-            if t["modality"]!="text" or oid in self._pairs:
-                raise ValueError("Invalid initial grammar diagnostic")
+            if oid in self._pairs or oid in self._blocked:
+                raise ValueError("Duplicate initial diagnostic")
+            if t["modality"]!="text":
+                self._blocked[oid]=t["modality"]
+                return
             self._pairs[oid]={"initial":t["id"]}
             self._tasks[t["id"]]={name:deepcopy(t[name]) for name in ("id","outcome_id","domain","modality","stimulus","prompt","assistance","availability")}
             self._keys[t["id"]]={name:deepcopy(k[name]) for name in ("task_id","outcome_id","criterion","dimensions","status")}
@@ -76,15 +85,19 @@ class GrammarDiagnostic:
             ks={k["task_id"]:k for k in read_checked(self.root,e,read,private=True)["keys"]}
             for t in read_checked(self.root,e,read)["tasks"]:
                 add_initial(t,ks[t["id"]])
-        if set(self._pairs)!={o["id"] for o in outcomes.values() if o["domain"]=="grammar"}:
-            raise ValueError("Missing initial grammar diagnostic coverage")
+        if set(self._pairs)|set(self._blocked)!={o["id"] for o in outcomes.values() if o["domain"] in self.DOMAINS}:
+            raise ValueError("Missing initial diagnostic coverage")
         for t in tasks:
             self._pairs[t["outcome_id"]]["delayed"]=t["id"]
             self._tasks[t["id"]]=t
         self._keys.update({k["task_id"]:k for k in keys})
     def coverage(self):
         return {"initial":len(self._pairs),"paired":sum("delayed" in p for p in self._pairs.values()),"status":"draft_not_calibrated"}
+    def blocked_outcomes(self):
+        return deepcopy(self._blocked)
     def task_id(self,outcome,stage):
+        if outcome in self._blocked:
+            raise ValueError("Requires "+self._blocked[outcome]+" runtime; text substitution not permitted")
         if stage not in ("initial","delayed"):
             raise ValueError("Unknown diagnostic stage")
         try:
@@ -96,11 +109,17 @@ class GrammarDiagnostic:
     def scorer_reference(self,task_id):
         return deepcopy(self._keys[task_id])
 
+class GrammarDiagnostic(TextDiagnostic):
+    DOMAINS=("grammar",)
+
+class LexicalDiagnostic(TextDiagnostic):
+    DOMAINS=("lexis",)
+
 class ExposureStore:
     """One initial and one delayed exposure per profile/outcome/version, no replay as unseen."""
     def __init__(self,path,diagnostic,*,clock=None):
-        if not isinstance(diagnostic,GrammarDiagnostic):
-            raise TypeError("GrammarDiagnostic required")
+        if not isinstance(diagnostic,TextDiagnostic):
+            raise TypeError("TextDiagnostic required")
         self.diagnostic=diagnostic
         self.path=Path(path).resolve()
         if self.path.is_relative_to(diagnostic.root):
