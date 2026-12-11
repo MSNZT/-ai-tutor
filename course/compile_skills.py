@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 LEVELS = ("a0","a1","a2","b1","b2","c1")
 LIMITS = "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
 
+TRANSFER_LIMITS = "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
+
 def dump(data):
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
@@ -57,10 +59,16 @@ def build(root=ROOT, check=False):
                     modality = t.get("modality", "text")
                     tid = f"task.{oid}.case.{i}"
                     keys.append({"task_id":tid,"material_id":iid,"revision":1,"outcome_id":oid,"criterion":t["criterion"],"rubric_dimensions":DIMENSIONS[r["domain"]],"status":"draft"})
-                    tasks.append({"id":tid,"sequence":i,"modality":modality,"prompt":t["prompt"],"assistance":"allowed_recorded","evidence_candidate":MODALITIES[modality],"availability":CONTEXT[kind]})
+                    transfer="stimulus" in t
+                    if transfer and (i!=3 or r["domain"] not in ("reading","writing") or kind!="none" or modality!="text"):
+                        raise ValueError("Invalid skill transfer source")
+                    task={"id":tid,"sequence":i,"modality":modality,"prompt":t["prompt"],"assistance":"none" if transfer else "allowed_recorded","evidence_candidate":MODALITIES[modality],"availability":CONTEXT[kind]}
+                    if transfer:
+                        task["stimulus"]=t["stimulus"]
+                    tasks.append(task)
                 if kind != "none":
                     contexts.append({"material_id":iid,"revision":1,"kind":kind,"content":r["private_context"],"status":"draft"})
-                payload = {"schema_version":1,"id":iid,"revision":1,"kind":"skill_case","level":r["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":r["title"],"instructions":r["strategy"],"domain":r["domain"],"stimulus":r["stimulus"],"context_kind":kind,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":LIMITS}
+                payload = {"schema_version":1,"id":iid,"revision":1,"kind":"skill_case","level":r["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":r["title"],"instructions":r["strategy"],"domain":r["domain"],"stimulus":r["stimulus"],"context_kind":kind,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":TRANSFER_LIMITS if len(tasks)==3 else LIMITS}
                 emit(entry, payload)
         emit(score_index[level.upper()], {"schema_version":1,"level":level.upper(),"keys":keys,"contexts":contexts})
     if seen != set(expected) or set(index) != {f"material.{oid}.case" for oid in seen}:

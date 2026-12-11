@@ -119,7 +119,7 @@ class PracticeCourse:
             if task is None or task["id"]!=task_id:
                 raise KeyError(task_id)
         result=deepcopy(task)
-        if t["kind"]=="skill_case":
+        if t["kind"]=="skill_case" and "stimulus" not in result:
             result["stimulus"]=self.package.material(t["material_id"])["stimulus"]
         return result
 

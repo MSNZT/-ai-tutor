@@ -1,6 +1,10 @@
 """Draft skill cases: public prompts and distinct private scoring and role context."""
 import hashlib
 import json
+import unicodedata
+
+def normalized(s):
+    return " ".join(unicodedata.normalize("NFKC",s).casefold().split())
 
 DOMAINS = {"reading", "writing", "speaking", "pragmatics", "integration"}
 MODALITIES = {"text": "text_practice", "speech": "speech_practice", "audio_to_text": "audio_comprehension_practice"}
@@ -30,15 +34,18 @@ def check_skill(payload, objectives):
     if set(payload) != allowed:
         errors.append("invalid skill public fields (private data forbidden)")
     tasks = payload["tasks"]
-    if not isinstance(tasks, list) or len(tasks) != 2:
-        return errors + ["skill case requires two linked practice prompts"]
+    if not isinstance(tasks, list) or len(tasks) not in ((2,3) if domain in ("reading","writing") else (2,)):
+        return errors + ["invalid skill case practice count"]
     for i, t in enumerate(tasks, 1):
-        if set(t) != TASK_FIELDS:
+        transfer=i==3
+        if set(t) != (TASK_FIELDS|{"stimulus"} if transfer else TASK_FIELDS):
             errors.append("invalid skill public task fields")
             continue
+        if transfer and (context!="none" or t["modality"]!="text" or not nonempty(t["stimulus"]) or normalized(t["stimulus"])==normalized(payload["stimulus"])):
+            errors.append("invalid skill transfer context")
         if t["id"] != f"task.{oid}.case.{i}" or t["sequence"] != i or not nonempty(t["prompt"]):
             errors.append("invalid skill task identity")
-        if t["modality"] not in MODALITIES or t["evidence_candidate"] != MODALITIES.get(t["modality"]) or t["assistance"] != "allowed_recorded" or t["availability"] != CONTEXT.get(context):
+        if t["modality"] not in MODALITIES or t["evidence_candidate"] != MODALITIES.get(t["modality"]) or t["assistance"] != ("none" if transfer else "allowed_recorded") or t["availability"] != CONTEXT.get(context):
             errors.append("invalid skill modality/evidence/availability")
         if t["modality"] == "audio_to_text" and context != "audio_script":
             errors.append("audio task lacks private audio script")

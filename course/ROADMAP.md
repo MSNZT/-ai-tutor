@@ -199,3 +199,6 @@ Draft.33 follow-up CI 48686378172 passed. 222 new B1 review contexts (204 produc
 
 ## Draft.36 complete lexical context rotation
 228 new C1 review contexts (203 productive and 25 receptive-only). All 1,482 existing lexical sense/expression records now have additional written review contexts (including 101 numbers). Academic argument, research methods, policy, professional collocations, polysemy, false friends, figurative language, register and pragmatics. 5,576 original+review practice prompts (4,094+1,482). This completes contextual rotation coverage of the current inventory, not lexical syllabus breadth, expert review or mastery. CI pending. No release gates promoted, V1 unchanged. Next: content quality audit across review banks, deeper non-grammar teaching and independent multimodal evidence runtime.
+
+## Reading/writing transfer contract (preparation)
+Draft.36 CI 48687751053 passed. Added backward-compatible optional third reading/writing practice task with its own public stimulus, unassisted transfer policy and separate private criterion; compiler, schema, reader, practice routing and diagnostic collision checks updated. No new content or version change in this preparatory commit. Next populate all 51 reading/writing outcomes. CI pending. No new release gate passed.

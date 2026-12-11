@@ -66,6 +66,7 @@ def load_remaining(root,m,objectives,read):
             material=checked(root,e0["path"],e0["sha256"],read)
             if material.get("stimulus"):
                 contexts.add(norm(material["stimulus"]))
+            contexts.update(norm(t["stimulus"]) for t in material["tasks"] if t.get("stimulus"))
     seen=set()
     by_id={}
     for t in pub["tasks"]:

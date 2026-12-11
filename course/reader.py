@@ -86,7 +86,7 @@ class CoursePackage:
             return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
         if entry["kind"] == "skill_case":
             fields = ("id", "sequence", "modality", "prompt", "assistance", "evidence_candidate", "availability")
-            return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]
+            return [{k: deepcopy(t[k]) for k in fields+("stimulus",) if k in t} for t in json.loads(raw)["tasks"]]
         if entry["kind"] == "audio_unit":
             fields = ("id", "sequence", "modality", "prompt", "clip_id", "requirements", "assistance", "evidence_candidate", "availability")
             return [{k: deepcopy(t[k]) for k in fields} for t in json.loads(raw)["tasks"]]

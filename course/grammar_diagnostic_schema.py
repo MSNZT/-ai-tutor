@@ -44,6 +44,7 @@ def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
             known.update(signature(t["prompt"]) for t in material["tasks"])
             if material.get("stimulus"):
                 known_stimuli.add(signature(material["stimulus"]))
+            known_stimuli.update(signature(t["stimulus"]) for t in material["tasks"] if t.get("stimulus"))
     for entry in manifest["assessments"]:
         exam=checked(root,entry["path"],entry["sha256"],read)
         for t in exam["tasks"]:
