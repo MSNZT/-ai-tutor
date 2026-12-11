@@ -31,3 +31,5 @@ Draft.28: all outcomes now have an initial and a delayed draft context. Remainin
 Draft.29: TextDiagnostic routes all 263 written pairs through a single exposure ledger. It refuses 108 non-text pairs, including acoustic and interactive tasks; remaining catalogue does not provide evidence capture. Existing databases stay pinned to their course manifest.
 
 Draft.30: additional authored lexical review tasks are not required initial practice. For covered senses only, reviews use a fresh authored context first, then rotate the two contexts; review history determines streak independently of initial practice. Assistance, partial, incorrect or ungraded completed reviews reset the streak. No new stage is automatically credited. Draft schedule remains 1/3/7/14/30 days.
+
+Draft.31: A1 now participates in contextual rotation. Irregular verbs retain the authored past-form reference; a correct base form alone does not demonstrate past production.

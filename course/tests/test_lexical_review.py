@@ -28,8 +28,8 @@ class LexicalReviewTests(unittest.TestCase):
         for _ in range(2):
             self.record(self.store.present("p",self.sid))
     def test_coverage_and_private_keys(self):
-        targets={t["id"] for t in self.course.targets.values() if t["level"]=="A0" and t["sense_id"]}
-        self.assertEqual(len(targets),314)
+        targets={t["id"] for t in self.course.targets.values() if t["level"] in ("A0","A1") and t["sense_id"]}
+        self.assertEqual(len(targets),569)
         self.assertEqual(set(self.course.review_tasks),targets)
         for sid,t in self.course.review_tasks.items():
             self.assertNotIn("reference",t)
@@ -69,3 +69,11 @@ class LexicalReviewTests(unittest.TestCase):
         self.assertEqual(grade["rating"],"ungraded")
         self.assertTrue(grade["recorded"])
         self.assertTrue(self.store.plan_target("p",self.sid)["initial_practice_complete"])
+
+    def test_irregular_review_keeps_past_reference(self):
+        sid="sense.en.a1.lexis.03.o02.006"
+        task=self.course.review_tasks[sid]
+        self.assertIn("This morning",task["prompt"])
+        payload=json.loads(self.grader.request(task["id"],"ate")["user"])
+        self.assertEqual(payload["reference"],"ate")
+        self.assertEqual(payload["sense"]["expression"],"eat")
