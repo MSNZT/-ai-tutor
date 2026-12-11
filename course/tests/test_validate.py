@@ -51,6 +51,17 @@ class TestCourseValidator(unittest.TestCase):
         self.edit("manifest.json", lambda d: d["release_gates"]["A0"]["coverage"].update(status="passed"))
         self.assertTrue(any("lacks evidence" in e for e in module.validate(self.root)[0]))
 
+    def test_arbitrary_existing_file_is_not_review_evidence(self):
+        self.edit("manifest.json",lambda d:d["release_gates"]["A0"]["coverage"].update(status="passed",evidence=["standard.json"]))
+        errors,_=module.validate(self.root)
+        self.assertTrue(any("Invalid release evidence schema" in e for e in errors))
+
+    def test_release_requires_all_guided_phases_and_not_direct_group_forms(self):
+        errors,_=module.validate(self.root,True)
+        self.assertIn("release requires guided routes for all trajectory phases",errors)
+        self.assertTrue(any("unvalidated objective group" in e for e in errors))
+        self.assertTrue(any("unvalidated/uncovered atomic outcome" in e for e in errors))
+
     def test_missing_reference(self):
         self.edit("standard.json", lambda d: d["objectives"][0]["materials"].append("missing"))
         self.assertTrue(any("broken materials" in e for e in module.validate(self.root)[0]))
