@@ -114,7 +114,7 @@ class LessonPlan:
         # its entire prerequisite chain, not only its own JSON.
         self.digest=hashlib.sha256(self.previous.digest.encode("ascii")+b"\\0"+raw if self.previous else raw).hexdigest()
         self.data=json.loads(raw)
-        if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"] not in (1,2) or self.data["status"]!="draft":
+        if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"] not in (1,2,3) or self.data["status"]!="draft":
             raise ValueError("Invalid guided lesson route")
         self.route_id=self.data["route_id"]
         self.level=self.data["level"]
@@ -147,6 +147,16 @@ class LessonPlan:
             if not all(isinstance(lesson[k],str) and lesson[k].strip() for k in ("title","intro","goal")):
                 raise ValueError("Missing lesson introduction")
             for step in lesson["steps"]:
+                if schema==3 and step.get("kind")=="conversation":
+                    if __package__:
+                        from .guided_conversation import validate_step
+                    else:
+                        from guided_conversation import validate_step
+                    validate_step(course,self.level,lesson,step,known,normalize)
+                    if step["id"] in self.steps:
+                        raise ValueError("Duplicate guided step")
+                    self.steps[step["id"]]=(lesson,step)
+                    continue
                 if schema==3 and step.get("kind") in ("study","listen_choice","read_choice","write","dictation"):
                     self.validate_board_step(step,lesson,known)
                     if step["id"] in self.steps:
@@ -250,6 +260,8 @@ class LessonPlan:
                 return model["cue"]
         raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
+        if step["kind"]=="conversation":
+            return False
         if step["kind"] in ("study","listen_choice","read_choice","write","dictation"):
             return written_normalize(text) in step["accept"]
         if step["kind"]=="personal":
@@ -316,24 +328,49 @@ class LessonPlanner:
         return {"action":"guided_route_complete","completed_steps":len(done),"total_steps":len(self.plan.steps),
                 "next_phase":self.plan.next_phase["id"] if self.plan.next_phase else None,
                 "next_phase_title":self.plan.next_phase["title"] if self.plan.next_phase else None}
+    def _pending_step(self,db,step_id):
+        done=self._completed(db)
+        pending=next((sid for sid in self.plan.steps if sid not in done),None)
+        if pending!=step_id:
+            raise ValueError("Guided step is not the next pending step")
+        return self.plan.steps[step_id][1]
+
+    def _record_step(self,db,step_id):
+        now=self.store._now().isoformat()
+        digest=self.plan.base_digest if step_id in self.plan.base_step_ids else self.plan.digest
+        db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
+                   (self.profile,self.plan.route_id,digest,step_id,now))
+
     def observe(self,step_id,*,transcript,confirmed,source="speech"):
-        # Caller must have obtained actual confirmed speech; the deterministic
-        # comparison checks only the transcript, not acoustic correctness.
+        # Caller must obtain actual confirmed input in the requested modality.
         if type(confirmed) is not bool or not confirmed or not isinstance(transcript,str) or not transcript.strip() or len(transcript)>1000:
             return False
         with self.store._transaction() as db:
-            done=self._completed(db)
-            pending=next((sid for sid in self.plan.steps if sid not in done),None)
-            if pending!=step_id:
-                raise ValueError("Guided step is not the next pending step")
-            _,step=self.plan.steps[step_id]
+            step=self._pending_step(db,step_id)
             if source!=input_mode(step) or not self.plan.matches(step,transcript):
                 return False
-            now=self.store._now().isoformat()
-            digest=self.plan.base_digest if step_id in self.plan.base_step_ids else self.plan.digest
-            db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
-                       (self.profile,self.plan.route_id,digest,step_id,now))
+            self._record_step(db,step_id)
         return True
+
+    def observe_conversation(self,step_id,*,turns,evaluate):
+        # The provider is not allowed to select a route, step, or DB write.
+        # Grade outside the write transaction; check the same pending step
+        # again before accepting its formative observation.
+        if __package__:
+            from .guided_conversation import grade_conversation
+        else:
+            from guided_conversation import grade_conversation
+        with self.store._connection() as db:
+            step=self._pending_step(db,step_id)
+        if step["kind"]!="conversation":
+            raise ValueError("Expected a guided conversation step")
+        result=grade_conversation(self.store,step,turns,evaluate,level=self.plan.level)
+        if result["accepted"]:
+            with self.store._transaction() as db:
+                self._pending_step(db,step_id)
+                self._record_step(db,step_id)
+        return result
+
 
 def select_guided_phase(store,profile,level="A0"):
     """Resume the first unfinished authored phase, never infer level mastery.
