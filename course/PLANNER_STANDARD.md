@@ -70,30 +70,85 @@ answers or progress. Mixed nonanswers have a bounded turn budget. Pending
 steps remain resumable. Dialogue replies and the session closing message
 are not graded evidence.
 
+## Hybrid execution and scalable authoring
+
+The planner owns the curriculum order and progress state. The provider does
+not choose the next lesson, invent required topics, write progress, or
+award a CEFR level. Use a typed strategy appropriate to the educational
+goal:
+
+- Exact models and explicit form drills check deterministic transcript
+  equivalence; contextual responses also allow documented grammatical
+  alternatives. Compositional cardinal steps derive acceptable phrases
+  from the previously modeled components, rather than memorizing 101
+  complete utterances.
+- Typed board steps: study acknowledgement, written/read choice, listening
+  choice, writing and spelling dictation. Board responses do not time out
+  into voice responses. Hidden TTS cues are not sent to the visible
+  transcript or help provider. Alphabet/number prerequisites are checked.
+  TTS listening remains formative until the actual audio is reviewed.
+- Conversation steps reference existing course skill-case IDs and rubrics;
+  only formative tasks are eligible, never independent transfer or exams.
+  A0 uses familiar fixed cues, open learner answers, and authored closing
+  replies. Later levels may use the existing bounded role generator with
+  dynamic replies; no higher-level route is registered yet. The role and
+  rubric judge are distinct calls. Only confirmed learner turns and
+  verbatim evidence quotes may support the formative judgement. Task
+  fulfilment, not exact phrasing or a role's finish flag, determines
+  completion. Failures or uncertainty leave the scenario pending. It
+  restarts on resume; intermediate conversation history is not persisted.
+  No acoustic/fluency rating or independent evidence is inferred.
+- ASR recovery: an automatically accepted but nonmatching transcript is
+  offered for actual transcript review before correction. Discarding does
+  not count as a learner error. No expected-answer substitution or
+  phonetic fuzzy acceptance; meaning-changing minimal pairs must remain
+  distinct. Reviewed-transcript HuBERT feedback remains advisory; actual
+  microphone/model validation and acoustic scoring are separate work.
+  Unreviewed auto transcripts do not generate visible phoneme advice.
+
+Registry schema 3 allows an extension after an unchanged base route.
+Recipe schema 4 compiles a finite set of reusable templates (numbers,
+alphabet, form reading) from the existing package materials, plus explicit
+authored lessons for specialized cases. The extension digest pins both
+recipe bytes and expanded output. Base steps keep their original hashes;
+extension steps have the new digest. Changes to a used extension require
+explicit migration; a future multi-segment append-only history is not yet
+implemented. The recipe compiler is independent of LLM, voice and UI.
+
 ## Current implementation and limits
 
 | Guided phase | Lessons | Steps | Mapped outcomes / phase outcomes |
 | --- | ---: | ---: | ---: |
 | A0 01 foundation | 8 | 62 | 9 / 10 |
-| A0 02 personal information | 10 | 79 | 11 / 21 |
+| A0 02 personal information | 27 | 178 | 19 / 21 |
 
-A0 phase 02 includes questions about names, be negation and short answers,
-country versus current location, professions, numbers 0–10 and a few ages,
-and a supported final exchange. Nine authored tutor replies close learner
-questions. The mapping is only an inventory of guided exposure, not evidence
-that the outcomes are comprehensively taught or independently mastered.
-Phase 01 content and hash remain unchanged.
+A0 phase 02 base: 10 lessons, 79 steps, 11/21 mapped outcomes.
+Extension: 17 lessons, 99 steps; 11 lessons / 75 steps generated from
+reusable recipes and 6 authored lessons / 24 steps. The number source
+contains all 101 cardinals and the alphabet source all 26 letters; guided
+examples and compositional practice do not claim independent mastery of
+each. Added hidden TTS listening, spelling dictation, reading forms,
+writing fictional personal details, passing facts to another person, and
+three open-response A0 conversation cases. Both original route files
+remain unchanged.
 
-Remaining: letters, full cardinal range 0–100, new listening and spelling
-tasks with appropriate audio, form reading and writing, phonetic feedback,
-independent pragmatic transfer and retention. A0 phases 03–04 and A1–C1
-have no authored guided route yet. The runtime still uses bounded ordered
-guided steps; open-ended roleplay, adaptive branching and spaced transfer
-need their own explicit contracts before enabling higher levels. Do not
-silently use the exercise bank to fill this gap.
+The two unmapped phase-02 outcomes concern phonology (letter names in a
+familiar name and sound/spelling correspondence). Phase-01 listening
+coverage remains incomplete. Synthetic audio, transcript matches, reading
+a teaching card, model-rubric success, and guided progress are not
+independent listening, writing, acoustic or CEFR evidence. The 19 mapped
+outcomes are an inventory, not a coverage or mastery percentage.
 
-The old practice/diagnostic records remain available. Native beta uses the
-guided profile, with a separate ordered progress table in the same DB.
-No automatic promotion or destructive migration. Manual submission and
-short-STT transcript review do not prove acoustic correctness. Actual
-Mac microphone, TTS, UI and learner validation remain required.
+Remaining before broader release: real audio review, reliable pronunciation
+feedback with acoustic/phoneme boundaries, model calibration on valid
+alternatives and adversarial/wrong answers, recoverable deferred-step
+queue and prerequisite-aware branching, delayed retention and independent
+transfer. A0 phases 03–04 and A1–C1 lack authored guided routes. Do not
+fill missing routes with random cards. For higher levels reuse course
+cases, teaching templates, bounded role generation and rubrics, not
+exhaustive scripted turns. Confirm real learner usability.
+
+Native beta selects the first incomplete authored A0 phase in the same
+profile and DB. The old practice/diagnostic records remain available. No
+automatic promotion or destructive migration. Actual Mac microphone, TTS,
+Swift build and learner validation remain required.
