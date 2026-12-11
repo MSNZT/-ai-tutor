@@ -23,6 +23,7 @@ class VoiceBranchIO:
         self.auto_retry_uncertain=auto_retry_uncertain
         self.capture_status="idle"
         self.guided_short=False
+        self.guided_active=False
         self.manual_port=manual_port
         self.io.set_speed(speed)
     def speak(self,text):
@@ -85,12 +86,15 @@ class VoiceBranchIO:
         # the course's acoustic rating.
         try:
             feedback=self.measure("phoneme_hint",lambda:self.io.pronunciation.assess_transcript(text,raw))
-            if feedback and feedback.status not in ("unavailable","not_english"):
+            if feedback and feedback.status not in ("unavailable","not_english") and not (self.guided_active and automatic):
                 self.write("Фонемная подсказка (не оценка): "+feedback.text)
         finally:
             self.io.pronunciation.release()
         self.capture_status="recognized"
-        return {"wav":buf.getvalue(),"text":text,"confirmed":True}
+        sample={"wav":buf.getvalue(),"text":text,"confirmed":True}
+        if self.guided_active:
+            sample["transcript_reviewed"]=not automatic
+        return sample
     def close(self):
         self.io.release_pronunciation()
 
