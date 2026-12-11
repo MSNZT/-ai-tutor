@@ -92,3 +92,58 @@ class GuidedPlannerTests(unittest.TestCase):
             self.session.guided_planner("guided","A0","a0.phase.02")
         with self.assertRaisesRegex(ValueError,"No authored guided route"):
             self.session.guided_planner("guided","A1","a1.phase.01")
+
+    def test_instruction_question_is_answered_without_new_task_and_silence_never_advances(self):
+        class IO:
+            def __init__(self):
+                self.responses=["А что мне сделать нужно?","hello",None,None,None]
+                self.spoken=[]
+            def speak(self,text):
+                self.spoken.append(text)
+            def capture(self):
+                text=self.responses.pop(0)
+                return {"text":text,"confirmed":True} if text is not None else None
+            def close(self):
+                pass
+        class Provider:
+            reviewer="local:fixture"
+        io=IO()
+        host=DesktopLesson(self.session,Provider(),io,DesktopPort([],lambda _:None),
+                           profile="guided",clock=lambda:self.now,hands_free=True)
+        run=GuidedDesktopLesson(host)
+        a=run.planner.next()
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertTrue(any("Просто повтори фразу" in s for s in io.spoken))
+        b=run.planner.next()
+        self.assertEqual(b["step"]["id"],"greetings.02")
+        self.assertFalse(run.step(b["lesson"],b["step"]))
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
+
+    def test_pause_during_intro_replays_intro_without_advancing(self):
+        msgs=[]
+        class IO:
+            def __init__(self):
+                self.spoken=[]
+                self.responses=["hello","hi","hi","bye","bye","hello"]
+            def speak(self,text):
+                self.spoken.append(text)
+                if len(self.spoken)==1:
+                    port.receive({"action":"pause"})
+            def capture(self):
+                return {"text":self.responses.pop(0),"confirmed":True}
+            def close(self):
+                pass
+        class Provider:
+            reviewer="local:fixture"
+        def emit(m):
+            msgs.append(m)
+            if m["event"]=="request":
+                port.receive({"id":m["id"],"action":"start"})
+            if m["event"]=="phase" and m["phase"]=="paused":
+                port.receive({"action":"resume"})
+        port=DesktopPort([],emit)
+        io=IO()
+        host=DesktopLesson(self.session,Provider(),io,port,profile="guided",clock=lambda:self.now,hands_free=True)
+        host.run()
+        self.assertEqual(io.spoken[0],io.spoken[1])
+        self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")

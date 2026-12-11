@@ -47,26 +47,21 @@ class VoiceBranchIO:
             return None
         self.capture_status="unrecognized"
         result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
-        if self.guided_short and len(raw)<=16000*3 and (result is None or (getattr(result,"language",None)!="en" and len(result.text.split())<=1)):
-            recognizer=self.io.stt
-            previous=recognizer.language
-            try:
-                recognizer.language="en"
-                candidate=self.measure("stt",lambda:recognizer.transcribe(raw))
-                if candidate and candidate.text.strip():
-                    result=candidate
-            finally:
-                recognizer.language=previous
-        if result is None or not result.text.strip():
+        if self.guided_short:
+            from course.short_transcript import short_english_candidate
+            result=short_english_candidate(self.io.stt,raw,result,self.measure)
+        text=result.text.strip() if result is not None else ""
+        if not text and self.manual_port is None and not self.guided_short:
             self.write("Не удалось распознать речь; попробуй ещё раз.")
             return None
-        text=result.text
+        if not text:
+            self.write("Не удалось распознать запись. Можно исправить расшифровку или перезаписать.")
         self.write("Распознано: "+text)
         # One-word ASR is particularly ambiguous. Always show the actual
         # transcript for review in a guided short response; never substitute
         # the exercise answer or use STT as pronunciation scoring.
         needs_short_review=self.guided_short and len(raw)<=16000*3
-        automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always and not needs_short_review
+        automatic=bool(text and getattr(result,"auto_acceptable",False)) and not self.confirm_always and not needs_short_review
         self.on_transcript(text,automatic)
         if not automatic and self.auto_retry_uncertain and not self.confirm_always and not needs_short_review and self.manual_port is None:
             self.write("Неуверенное распознавание; повтори фразу.")
@@ -78,6 +73,8 @@ class VoiceBranchIO:
                 return None
             if confirmed:
                 text=confirmed
+        if not text.strip():
+            return None
         buf=io.BytesIO()
         with wave.open(buf,"wb") as w:
             w.setnchannels(1)

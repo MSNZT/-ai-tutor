@@ -7,7 +7,7 @@ import re
 import time
 
 STAGES={"provider","tts","microphone","stt","transcript_confirmation","phoneme_hint",
-        "audio_playback","teach","present","answer","voice_attempt","skip","provider_switch","session_end"}
+        "audio_playback","teach","present","answer","voice_attempt","skip","provider_switch","session_end","guided_step"}
 STATUSES={"ok","error","interrupted","recorded","ungraded","skipped","pending","presented","resumed","completed"}
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
 

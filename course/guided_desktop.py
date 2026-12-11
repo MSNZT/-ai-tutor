@@ -33,8 +33,10 @@ class GuidedDesktopLesson:
         h=self.host
         h.current_task="task.guided."+step["id"]
         h.assisted=False
+        h.event("guided_step","presented")
         h.context={"title":lesson["title"],"goal":lesson["goal"],
-                   "prompt":step["instruction"],"model":step["cue"] if step["kind"]=="model" else ""}
+                   "prompt":step["instruction"],"mode":"guided","step_kind":step["kind"],
+                   "model":step["cue"] if step["kind"]=="model" else ""}
         # No model or accepted response on the board during retrieval.
         h.emit("lesson",title=lesson["title"],lines=[step["cue"]] if step["kind"]=="model" else [],details=[])
         h.emit("task",id=h.current_task,prompt=step["instruction"],
@@ -52,6 +54,7 @@ class GuidedDesktopLesson:
                 empty+=1
                 if empty>=3:
                     h.emit("notice",text="Не удалось получить ответ. Этот шаг сохранён. Начни занятие снова, когда будешь готов.")
+                    h.event("guided_step","pending")
                     return False
                 h.emit("notice",text="Не расслышал. Я слушаю ещё раз.")
                 continue
@@ -67,7 +70,15 @@ class GuidedDesktopLesson:
                 if questions>=6:
                     self.say("Давай сохраним этот шаг и вернёмся к нему позже.")
                     return False
-                h.help(text)
+                h.assisted=True
+                lowered=text.casefold()
+                if any(marker in lowered for marker in ("что мне", "что нужно", "что делать", "не знаю", "не понял", "не понимаю")):
+                    if step["kind"]=="model":
+                        self.say("Просто повтори фразу за мной. Ничего придумывать или переводить не нужно.")
+                    else:
+                        self.say(step["instruction"])
+                else:
+                    h.help(text)
                 if step["kind"]=="model":
                     self.say(step["cue"])
                 else:
@@ -76,6 +87,7 @@ class GuidedDesktopLesson:
                     self.say("Вспомним образец: "+step["accept"][0]+". Попробуй сказать его.")
                 continue
             if self.planner.observe(step["id"],transcript=text,confirmed=sample.get("confirmed",False)):
+                h.event("guided_step","completed",assisted=h.assisted)
                 done=self.planner.next()
                 h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
                 h.emit("feedback",text="Фраза распознана. Продолжаем.")
@@ -94,29 +106,39 @@ class GuidedDesktopLesson:
         intro_for=None
         h.status("idle")
         try:
-            h.ask("start",("start",))
             while True:
-                h.port.checkpoint()
-                action=self.planner.next()
-                if action["action"]=="guided_route_complete":
-                    self.say("Ты прошёл подготовленные уроки знакомства. Это не экзамен; следующие уроки ещё проверяются.")
-                    h.emit("summary",reason="guided_route_complete")
-                    return
-                lesson,step=action["lesson"],action["step"]
-                h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
-                       lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"])
-                if intro_for is not None and intro_for!=lesson["id"]:
-                    self.say("Отлично, на сегодня закончим. В следующий раз — "+lesson["title"]+".")
-                    h.emit("summary",reason="guided_lesson_complete")
-                    return
                 try:
+                    h.ask("start",("start",))
+                    break
+                except SessionControl as exc:
+                    if exc.reason=="finished":
+                        return
+                    h.port.wait_resume()
+            while True:
+                try:
+                    h.port.checkpoint()
+                    action=self.planner.next()
+                    if action["action"]=="guided_route_complete":
+                        h.current_task=None
+                        self.say("Ты прошёл подготовленные уроки знакомства. Это не экзамен; следующие уроки ещё проверяются.")
+                        h.emit("summary",reason="guided_route_complete")
+                        return
+                    lesson,step=action["lesson"],action["step"]
+                    h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
+                           lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"])
+                    if intro_for is not None and intro_for!=lesson["id"]:
+                        h.current_task=None
+                        self.say("Отлично, на сегодня закончим. В следующий раз — "+lesson["title"]+".")
+                        h.emit("summary",reason="guided_lesson_complete")
+                        return
                     if intro_for is None:
-                        intro_for=lesson["id"]
+                        h.current_task=None
                         h.emit("lesson",title=lesson["title"],lines=[lesson["goal"]],details=[])
                         if action["lesson_completed_steps"]:
                             self.say("Привет! Рад снова видеть тебя. Продолжим: "+lesson["goal"]+".")
                         else:
                             self.say(lesson["intro"])
+                        intro_for=lesson["id"]
                     if not self.step(lesson,step):
                         h.emit("summary",reason="guided_step_pending")
                         return
@@ -129,5 +151,6 @@ class GuidedDesktopLesson:
             return
         finally:
             h.io.close()
+            h.current_task=None
             h.event("session_end","completed")
             h.status("finished")
