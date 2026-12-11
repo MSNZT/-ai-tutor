@@ -70,7 +70,7 @@ class LearnerModel:
                 target_status.append({"target":tid,"sense":t["sense_id"] is not None,
                     "introduced":tid in p["taught"] or bool(attempts),"initial_complete":completed,
                     "latest_rating":last["rating"] if last else None,"needs_attention":needs_review,
-                    "runtime_blocked":not t["text_ready"]})
+                    "runtime_blocked":not self.practice.target_ready(tid)})
             states=diagnostic_rows.get(oid,{})
             initial=states.get("initial")
             delayed=states.get("delayed")

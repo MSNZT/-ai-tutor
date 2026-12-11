@@ -174,12 +174,18 @@ class PracticeStore:
             attempts.setdefault(row["target"],[]).append(dict(row))
         return taught,attempts
 
+    def target_ready(self,target):
+        return self.course.targets[target]["text_ready"]
+
     def _action(self,target,taught,attempts,now,*,dependency=False):
         t=self.course.targets[target]
         rows=attempts.get(target,[])
         def result(kind,**extra):
             return {"action":kind,"target":target,"outcome_id":t["outcome_id"],**extra}
-        if not t["text_ready"]:
+        active=next((r for r in rows if r["completed_at"] is None),None)
+        if active:
+            return result("resume",attempt_id=active["id"],task=self.course.public_task(target,active["task"]),purpose=active["purpose"],previously_presented=True)
+        if not self.target_ready(target):
             return result("blocked",reason="requires_audio_or_speech_runtime")
         if t["kind"]=="lexical_unit" and t["sense_id"] is None and not dependency:
             # One broad transfer task cannot establish every sense. Let it run
@@ -369,7 +375,7 @@ class PracticeStore:
                 continue
             # An unintroduced, teachable target cannot produce a due review.
             # Only materialize the first fresh candidate, not hundreds of cards.
-            if not known and t["teaching_required"] and t["text_ready"] and (new or used_new>=max_new_targets):
+            if not known and t["teaching_required"] and self.target_ready(tid) and (new or used_new>=max_new_targets):
                 new_available=True
                 continue
             action=self._action(tid,taught,attempts,now)
@@ -452,6 +458,8 @@ class PracticeStore:
                 raise KeyError("Unknown attempt for this profile")
             if row["completed_at"] is not None:
                 raise ValueError("Attempt already completed")
+            if not self.course.targets[row["target"]]["text_ready"]:
+                raise ValueError("Non-text practice requires modality evidence")
             if now<parse(row["presented_at"]):
                 raise ValueError("Clock precedes presentation")
             sha=hashlib.sha256(response.encode("utf-8")).hexdigest()

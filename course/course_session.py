@@ -6,13 +6,15 @@ are not silently copied or merged. Legacy APIs remain available independently.
 """
 from pathlib import Path
 if __package__:
-    from .learning import PracticeCourse,PracticeStore
+    from .learning import PracticeCourse
+    from .multimodal_practice import MultimodalPracticeStore
     from .unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore
     from .unified_exam import UnifiedExamStore
     from .learner_model import LearnerModel
     from .grammar_diagnostics import profile_ok
 else:
-    from learning import PracticeCourse,PracticeStore
+    from learning import PracticeCourse
+    from multimodal_practice import MultimodalPracticeStore
     from unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore
     from unified_exam import UnifiedExamStore
     from learner_model import LearnerModel
@@ -21,8 +23,9 @@ else:
 class CourseSession:
     def __init__(self,path,root=None,*,allow_draft=False,capabilities=(),audio=None,clock=None,retain_responses=False):
         self.catalog=UnifiedDiagnostic(root,allow_draft=allow_draft)
-        self.practice=PracticeStore(path,PracticeCourse(self.catalog.package),
-                                    clock=clock,retain_responses=retain_responses)
+        self.practice=MultimodalPracticeStore(path,PracticeCourse(self.catalog.package),
+                                    clock=clock,retain_responses=retain_responses,
+                                    capabilities=capabilities,audio=audio)
         self.diagnostics=UnifiedExposureStore(path,self.catalog,clock=clock,
                                               capabilities=capabilities,audio=audio)
         self.exams=UnifiedExamStore(self.diagnostics)
@@ -32,8 +35,7 @@ class CourseSession:
     def snapshot(self,profile):
         return self.model.snapshot(profile)
     def abandon_practice(self,profile,attempt_id):
-        return self.practice.record(profile,attempt_id,response="",rating="ungraded",
-                                    assisted=False,reviewer="abandoned",notes="No grade; practice abandoned.")
+        return self.practice.abandon(profile,attempt_id)
     def delete_profile(self,profile):
         """Delete both routes atomically; does not erase backups or external artifacts."""
         profile_ok(profile)
@@ -43,5 +45,7 @@ class CourseSession:
             db.execute("DELETE FROM unified_form_items WHERE form_attempt_id IN (SELECT id FROM unified_forms WHERE profile=?)",(profile,))
             db.execute("DELETE FROM unified_forms WHERE profile=?",(profile,))
             db.execute("DELETE FROM exposures WHERE profile=?",(profile,))
+            db.execute("DELETE FROM practice_playbacks WHERE attempt_id IN (SELECT id FROM practice_attempts WHERE profile=?)",(profile,))
+            db.execute("DELETE FROM practice_modality_observations WHERE attempt_id IN (SELECT id FROM practice_attempts WHERE profile=?)",(profile,))
             db.execute("DELETE FROM practice_attempts WHERE profile=?",(profile,))
             db.execute("DELETE FROM taught WHERE profile=?",(profile,))
