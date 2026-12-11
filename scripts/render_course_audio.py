@@ -62,7 +62,11 @@ def main():
     model=load_model(str(model_path))
     config=Config()
     default_voices={"A":args.voice_a,"B":args.voice_b,"C":args.voice_c}
+    from course.render_directions import a0_directions
+    defaults=a0_directions(ROOT/"course",queue)
     overrides=json.loads(args.overrides.read_text(encoding="utf-8")) if args.overrides else {}
+    if not isinstance(overrides,dict) or set(overrides)-{j["clip_id"] for j in queue["jobs"]}:
+        raise ValueError("Unknown render override clip")
     output.mkdir(parents=True,exist_ok=True)
     index_path=output/"index.json"
     index=json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {"schema_version":1,"course_version":queue["course_version"],"assets":[]}
@@ -87,7 +91,7 @@ def main():
             raise ValueError("Empty TTS result")
         return pcm16(np.concatenate(chunks)).tobytes()
     for j in jobs:
-        override=overrides.get(j["clip_id"],{})
+        override={**defaults.get(j["clip_id"],{}),**overrides.get(j["clip_id"],{})}
         speakers={s["speaker"] for s in j["segments"]}
         selected={**default_voices,**override.get("voices",{})}
         voices={s:ref(selected[s]) for s in sorted(speakers)}
