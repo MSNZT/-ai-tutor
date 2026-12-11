@@ -41,21 +41,31 @@ class CourseSession:
         return self.model.next_action(profile,level,domain,**session_options)
     def snapshot(self,profile):
         result=self.model.snapshot(profile)
-        # Keep guided activity visible but separate from independent practice
-        # and diagnostics. Do not mark entire lesson outcomes as mastered.
+        # Report precise exposure across the completed prefix, not merely
+        # the current phase. Keep it separate from independent evidence.
+        result["guided"]={}
+        result["guided_lexical_exposure"]=[]
         if (self.practice.course.package.root/"authoring"/"lessons"/"index.json").is_file():
             if __package__:
-                from .lesson_planner import select_guided_phase,route_registry
+                from .lesson_planner import route_registry
+                from .guided_alignment import load_alignment,exposure_snapshot
             else:
-                from lesson_planner import select_guided_phase,route_registry
+                from lesson_planner import route_registry
+                from guided_alignment import load_alignment,exposure_snapshot
             registry=route_registry(self.practice.course)
-            result["guided"]={}
-            for level in self.practice.course.trajectory:
-                if any(l==level for l,_ in registry):
-                    phase=select_guided_phase(self.practice,profile,level)
-                    result["guided"][level]=self.guided_planner(profile,level,phase).progress_snapshot()
-        else:
-            result["guided"]={}
+            alignment=load_alignment(self.practice.course)
+            for level,phases in self.practice.course.trajectory.items():
+                for phase in phases:
+                    pid=phase["id"]
+                    if (level,pid) not in registry:
+                        break
+                    planner=self.guided_planner(profile,level,pid)
+                    progress=planner.progress_snapshot()
+                    result["guided"][level]=progress
+                    result["guided_lexical_exposure"].extend(
+                        exposure_snapshot(planner.plan,planner.observations(),alignment))
+                    if progress["completed_steps"]!=progress["total_steps"]:
+                        break
         return result
     def abandon_practice(self,profile,attempt_id):
         return self.practice.abandon(profile,attempt_id)
