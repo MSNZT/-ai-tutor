@@ -456,3 +456,75 @@ class GuidedPlannerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Unintroduced guided audio cue"):
             LessonPlan.validate_board_step(step,lesson,set(),{"a"})
         LessonPlan.validate_board_step(step,lesson,set(),{"a","z"})
+
+    def test_deferral_is_explicit_and_never_opens_later_lesson(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertFalse(p.next()["can_defer"])
+        self.assertFalse(p.defer("greetings.01"))
+        self.assertTrue(p.observe("greetings.01",transcript="Hello",confirmed=True))
+        self.assertTrue(p.observe("greetings.02",transcript="Hi",confirmed=True))
+        self.assertTrue(p.next()["can_defer"])
+        self.assertTrue(p.defer("greetings.03"))
+        self.assertEqual(p.deferred(),{"greetings.03"})
+        self.assertEqual(len(p.completed()),2)
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertEqual(p.next()["step"]["id"],"greetings.04")
+        self.assertTrue(p.observe("greetings.04",transcript="Bye",confirmed=True))
+        self.assertTrue(p.observe("greetings.05",transcript="Bye",confirmed=True))
+        self.assertFalse(p.next()["can_defer"])
+        self.assertTrue(p.observe("greetings.06",transcript="Hello",confirmed=True))
+        a=p.next()
+        self.assertEqual(a["step"]["id"],"greetings.03")
+        self.assertTrue(a["revisiting_deferred"])
+        self.assertFalse(a["can_defer"])
+        self.assertFalse(p.defer("greetings.03"))
+        with self.assertRaisesRegex(ValueError,"not the next pending step"):
+            p.observe("name.01",transcript="Hello",confirmed=True)
+        self.assertTrue(p.observe("greetings.03",transcript="Hi",confirmed=True))
+        self.assertEqual(p.deferred(),set())
+        self.assertEqual(p.next()["lesson"]["id"],"name")
+        self.assertEqual(self.session.practice.history("guided"),[])
+
+    def test_deferred_profile_isolation_and_delete(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        for _ in range(2):
+            self.complete_step_fixture(p,p.next()["step"])
+        self.assertTrue(p.defer("greetings.03"))
+        other=LessonPlanner(self.session.practice,"another-guided")
+        self.assertEqual(other.next()["step"]["id"],"greetings.01")
+        self.assertEqual(other.deferred(),set())
+        self.session.delete_profile("guided")
+        self.assertEqual(p.deferred(),set())
+        self.assertEqual(p.next()["step"]["id"],"greetings.01")
+
+    def test_native_recovery_defers_only_when_requested(self):
+        msgs=[]
+        class IO:
+            def __init__(self):
+                self.responses=["hello","hi",None,None,None,"bye","bye","hello","hi"]
+                self.spoken=[]
+            def speak(self,text):
+                self.spoken.append(text)
+            def capture(self):
+                text=self.responses.pop(0)
+                return {"text":text,"confirmed":True} if text is not None else None
+            def close(self):
+                pass
+        class Provider:
+            reviewer="local:fixture"
+        def emit(m):
+            msgs.append(m)
+            if m["event"]=="request":
+                action={"start":"start","guided_recovery":"defer"}[m["kind"]]
+                port.receive({"id":m["id"],"action":action})
+        port=DesktopPort([],emit)
+        io=IO()
+        host=DesktopLesson(self.session,Provider(),io,port,profile="guided",clock=lambda:self.now,hands_free=True)
+        host.run()
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertEqual(p.next()["lesson"]["id"],"name")
+        self.assertEqual(p.deferred(),set())
+        self.assertEqual(len(p.completed()),6)
+        self.assertEqual(len(io.responses),0)
+        self.assertTrue(any("Вернёмся к заданию, которое отложили" in text for text in io.spoken))
+        self.assertEqual(sum(m.get("kind")=="guided_recovery" for m in msgs),1)
