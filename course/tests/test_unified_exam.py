@@ -79,6 +79,8 @@ class UnifiedExamTests(unittest.TestCase):
             self.s.record("p",a["attempt_id"],response="fixture",rating="demonstrated",assisted=False,reviewer="fixture")
         self.submit(f,a)
         self.assertFalse(self.s.observation_snapshot("p")[0]["response_present"])
+        self.assertIsNone(self.s.evidence_history("p",self.first)[0]["dimension_ratings"])
+        self.assertIsNone(self.s.history("p",self.first)[0]["response_sha256"])
         with self.assertRaisesRegex(ValueError,"withheld"):
             self.e.report("p",f)
         for _ in range(8):

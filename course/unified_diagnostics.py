@@ -327,12 +327,16 @@ class UnifiedExposureStore(ExposureStore):
     def evidence_history(self,profile,outcome):
         profile_ok(profile)
         with self._connection() as db:
-            rows=db.execute("SELECT e.*, m.artifact_hashes,m.dimension_ratings,m.technical_failure FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id WHERE e.profile=? AND e.outcome=? ORDER BY e.presented_at,e.rowid",(profile,outcome))
+            rows=db.execute("SELECT e.*, m.artifact_hashes,m.dimension_ratings,m.technical_failure,f.status AS form_status FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? ORDER BY e.presented_at,e.rowid",(profile,outcome))
             result=[]
             for row in rows:
                 r=dict(row)
                 for k in ("artifact_hashes","dimension_ratings"):
                     r[k]=json.loads(r[k]) if r[k] is not None else None
+                if r.pop("form_status") in ("active","abandoned"):
+                    r["rating"]="ungraded" if r["completed_at"] else None
+                    for k in ("response_sha256","reviewer","assisted","artifact_hashes","dimension_ratings"):
+                        r[k]=None
                 result.append(r)
             return result
     def observation_snapshot(self,profile):
@@ -348,6 +352,7 @@ class UnifiedExposureStore(ExposureStore):
                     r["rating"]="ungraded" if r["completed_at"] else None
                     r["response_present"]=False
                     r["dimension_ratings"]=None
+                    r["assisted"]=None
                 result.append(r)
             return result
 

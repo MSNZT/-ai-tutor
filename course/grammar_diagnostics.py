@@ -215,9 +215,9 @@ class ExposureStore:
                     raise ValueError("Only next exam task may be presented")
             old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=?",(profile,outcome,stage)).fetchone()
             if old:
-                self._check_form_access(db,profile,form_attempt_id,old["id"])
                 if old["completed_at"] is not None:
                     raise ValueError("Diagnostic already exposed and closed")
+                self._check_form_access(db,profile,form_attempt_id,old["id"])
                 return {"attempt_id":old["id"],"task":self.diagnostic.public_task(task_id),"resumed":True,"fresh_within_ledger":False,"mastery_status":"not_validated"}
             if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
                 raise ValueError("Finish or abandon active diagnostic")
@@ -260,4 +260,14 @@ class ExposureStore:
     def history(self,profile,outcome):
         profile_ok(profile)
         with self._connection() as db:
-            return [dict(r) for r in db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? ORDER BY presented_at,rowid",(profile,outcome))]
+            rows=db.execute("SELECT e.*,f.status AS form_status FROM exposures e LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? ORDER BY e.presented_at,e.rowid",(profile,outcome))
+            result=[]
+            for row in rows:
+                r=dict(row)
+                if r.pop("form_status") in ("active","abandoned"):
+                    r["rating"]="ungraded" if r["completed_at"] else None
+                    r["response_sha256"]=None
+                    r["reviewer"]=None
+                    r["assisted"]=None
+                result.append(r)
+            return result
