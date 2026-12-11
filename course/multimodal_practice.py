@@ -23,6 +23,8 @@ else:
     from assessment_schema import DIMENSIONS
     from validate import load,read
 
+TRANSCRIPT_DIMENSIONS={"task_fulfilment","language_control","coherence","source_fidelity","organisation","appropriateness","interaction","interaction_or_mediation","comprehension"}
+
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS practice_modality_observations(
  attempt_id TEXT PRIMARY KEY REFERENCES practice_attempts(id),
@@ -41,7 +43,10 @@ def hash_json(value):
     return digest(canonical(value).encode("utf-8"))
 
 class MultimodalPracticeStore(PracticeStore):
-    def __init__(self,path,course,*,capabilities=(),audio=None,clock=None,retain_responses=False):
+    def __init__(self,path,course,*,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False):
+        if type(formative_voice) is not bool:
+            raise ValueError("Explicit formative mode required")
+        self.formative_voice=formative_voice
         self.capabilities=frozenset(capabilities)
         if not self.capabilities<=CAPABILITIES:
             raise ValueError("Unknown local evidence capability")
@@ -117,8 +122,14 @@ class MultimodalPracticeStore(PracticeStore):
     def role_for_task(self,task_id):
         """Trusted interlocutor interface only."""
         return self.examiner.role_for_task(task_id)
+    def _formative_allowed(self,c):
+        return (self.formative_voice and self.course.targets[c["target"]]["level"]=="A0"
+                and "speech_recording" in c["requirements"]
+                and not (set(c["requirements"])-{"speech_recording","turn_history","acoustic_or_human_review","reviewed_audio","playback_log"}))
     def _missing(self,c):
         missing=set(c["requirements"])-self.capabilities-{"reviewed_audio"}
+        if self._formative_allowed(c):
+            missing.discard("acoustic_or_human_review")
         if c["clip_id"]:
             if self.audio is None:
                 missing.add("reviewed_audio_adapter")
@@ -188,7 +199,7 @@ class MultimodalPracticeStore(PracticeStore):
         if any((e["clip_id"],e["asset_sha256"],e["script_sha256"])!=(c["clip_id"],asset["asset_sha256"],asset["script_sha256"]) for e in events):
             raise ValueError("Playback does not match reviewed clip")
         return {"reviewed_audio":asset["asset_sha256"],"playback_log":hash_json(events)},len(events)!=1 or any(e["successful"]!=1 or e["speed"]!=1.0 for e in events)
-    def record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,notes,technical_failure=False):
+    def record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,notes,technical_failure=False,formative_transcript=None):
         check_profile(profile)
         if type(assisted) is not bool or type(technical_failure) is not bool or not nonempty(reviewer) or not nonempty(notes) or len(notes)>20000 or not isinstance(artifacts,dict) or not isinstance(ratings,dict):
             raise ValueError("Invalid practice observation")
@@ -198,6 +209,10 @@ class MultimodalPracticeStore(PracticeStore):
             if now<parse(row["presented_at"]):
                 raise ValueError("Completion before presentation")
             hashes={}
+            formative=formative_transcript is not None
+            if formative and (technical_failure or not self._formative_allowed(c)
+                    or not nonempty(formative_transcript) or len(formative_transcript)>20000):
+                raise ValueError("Unsupported formative voice observation")
             if technical_failure:
                 if artifacts or ratings:
                     raise ValueError("Technical failure cannot carry a grade")
@@ -205,6 +220,12 @@ class MultimodalPracticeStore(PracticeStore):
                 rating="ungraded"
             else:
                 required=set(c["requirements"])
+                if formative:
+                    required.remove("acoustic_or_human_review")
+                    if any(v!="ungraded" for k,v in ratings.items() if k not in TRANSCRIPT_DIMENSIONS):
+                        raise ValueError("Transcript cannot grade acoustic or modality dimensions")
+                elif "acoustic_or_human_review" in required and "acoustic_or_human_review" not in self.capabilities:
+                    raise ValueError("Actual acoustic or human reviewer required")
                 if self._missing(c):
                     raise ValueError("Required practice capability unavailable")
                 if set(artifacts)!=required-{"reviewed_audio","playback_log"} or set(ratings)!=set(c["dimensions"]) or any(not isinstance(v,str) or v not in RATINGS for v in ratings.values()):
@@ -216,14 +237,17 @@ class MultimodalPracticeStore(PracticeStore):
                 if "speech_recording" in required:
                     recording=validate_recording(artifacts["speech_recording"])
                     hashes["speech_recording"]=recording
-                    review=artifacts["acoustic_or_human_review"]
-                    if not isinstance(review,dict) or set(review)!={"recording_sha256","reviewer","notes","ratings"} or review["recording_sha256"]!=recording or review["reviewer"]!=reviewer or not nonempty(review["notes"]) or len(review["notes"])>20000 or review["ratings"]!=ratings:
-                        raise ValueError("Acoustic review must match actual recording, reviewer and ratings")
-                    hashes["acoustic_or_human_review"]=hash_json(review)
+                    if not formative:
+                        review=artifacts["acoustic_or_human_review"]
+                        if not isinstance(review,dict) or set(review)!={"recording_sha256","reviewer","notes","ratings"} or review["recording_sha256"]!=recording or review["reviewer"]!=reviewer or not nonempty(review["notes"]) or len(review["notes"])>20000 or review["ratings"]!=ratings:
+                            raise ValueError("Acoustic review must match actual recording, reviewer and ratings")
+                        hashes["acoustic_or_human_review"]=hash_json(review)
                 if "turn_history" in required:
                     turns=artifacts["turn_history"]
                     if not isinstance(turns,list) or not 2<=len(turns)<=200 or any(not isinstance(t,dict) or set(t)!={"role","text"} or t["role"] not in ("learner","interlocutor") or not nonempty(t["text"]) or len(t["text"])>20000 for t in turns) or {t["role"] for t in turns}!={"learner","interlocutor"}:
                         raise ValueError("Actual two-sided turn history required")
+                    if formative and formative_transcript!="\n".join(t["text"] for t in turns if t["role"]=="learner"):
+                        raise ValueError("Formative transcript differs from learner turns")
                     hashes["turn_history"]=hash_json(turns)
                     if c["linked_turn_task"]:
                         prior=db.execute("SELECT p.*,m.artifact_hashes FROM practice_attempts p JOIN practice_modality_observations m ON m.attempt_id=p.id WHERE p.profile=? AND p.target=? AND p.task=? AND p.completed_at IS NOT NULL AND p.presented_at<=? ORDER BY p.presented_at DESC,p.rowid DESC LIMIT 1",(profile,row["target"],c["linked_turn_task"],row["presented_at"])).fetchone()
@@ -242,11 +266,13 @@ class MultimodalPracticeStore(PracticeStore):
                 if set(hashes)!=required:
                     raise ValueError("Unsupported evidence requirement")
                 values=set(ratings.values())
-                rating=("ungraded" if "ungraded" in values else "not_demonstrated" if "not_demonstrated" in values else "partial" if "partial" in values else "demonstrated")
+                rating=("ungraded" if formative or "ungraded" in values else "not_demonstrated" if "not_demonstrated" in values else "partial" if "partial" in values else "demonstrated")
+                if formative:
+                    hashes["formative_transcript"]=digest(formative_transcript.encode("utf-8"))
             db.execute("INSERT INTO practice_modality_observations VALUES (?,?,?,?)",(attempt_id,canonical(hashes),canonical(ratings),int(technical_failure)))
             db.execute("UPDATE practice_attempts SET completed_at=?,rating=?,assisted=?,response_sha256=?,response_text=NULL,reviewer=?,notes=? WHERE id=?",
-                (iso(now),rating,int(assisted),hash_json(hashes) if hashes else None,reviewer,"Modality evidence; see dimension ratings.",attempt_id))
-        return {"status":"provisional_practice_observation","rating":rating,"assisted":assisted,"mastery_status":"not_validated"}
+                (iso(now),rating,int(assisted),hash_json(hashes) if hashes else None,reviewer,"Formative transcript only; acoustic assessment pending." if formative else "Modality evidence; see dimension ratings.",attempt_id))
+        return {"status":"formative_voice_observation" if formative else "provisional_practice_observation","rating":rating,"assisted":assisted,"mastery_status":"not_validated"}
     def abandon(self,profile,attempt_id):
         check_profile(profile)
         with self._connection() as db:

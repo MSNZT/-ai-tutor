@@ -48,7 +48,7 @@ def readiness(session,level="A0"):
                        "ready_targets":sum(session.practice.target_ready(t["id"]) for t in targets),
                        "blocked_requirements":missing})
     return {"level":level,"phases":phases,"capabilities":sorted(session.practice.capabilities),
-            "pilot_scope":"supervised_voice_and_text" if "speech_recording" in session.practice.capabilities else "text_and_reviewed_listening_only",
+            "pilot_scope":"formative_voice_and_text" if session.practice.formative_voice else "supervised_voice_and_text" if "speech_recording" in session.practice.capabilities else "text_and_reviewed_listening_only",
             "production_ready":False,"mastery_status":"not_validated"}
 
 class PilotPractice:

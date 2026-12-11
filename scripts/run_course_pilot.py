@@ -34,13 +34,14 @@ def main():
     p.add_argument("--allow-cloud",action="store_true",help="Allow switching from local to DeepSeek during this session")
     p.add_argument("--deepseek-budget",default="1.00",help="Estimated cloud session budget in USD")
     p.add_argument("--voice-app-root",type=Path,help="Existing separate voice-first/phase-1 checkout")
-    p.add_argument("--human-reviewer",help="Named human reviewer for A0 voice tasks; no automated acoustic grade")
+    p.add_argument("--human-reviewer",help="Optional named human reviewer for A0 voice tasks; otherwise formative feedback only")
     p.add_argument("--preflight",action="store_true",help="Report readiness without loading a model or creating a persistent learner DB")
     p.add_argument("--max-reviews",type=int,default=12)
     p.add_argument("--max-new-targets",type=int,default=6)
     args=p.parse_args()
-    if bool(args.voice_app_root)!=bool(args.human_reviewer) or args.voice_app_root and args.level!="A0":
-        p.error("Supervised A0 voice mode requires both --voice-app-root and --human-reviewer")
+    if args.human_reviewer and not args.voice_app_root or args.voice_app_root and args.level!="A0":
+        p.error("Voice mode requires A0 and a voice-first checkout")
+    formative=bool(args.voice_app_root and not args.human_reviewer)
     if bool(args.asset_root)!=bool(args.reviewed_index):
         p.error("Supply both --asset-root and --reviewed-index")
     if args.db.resolve()==(ROOT/"data/tutor.db").resolve():
@@ -50,11 +51,11 @@ def main():
     from course.course_session import CourseSession
     from course.reviewed_audio import ReviewedAudio
     from course.pilot import PilotPractice,PILOT_CAPABILITIES,readiness
-    from course.voice_practice import VoicePractice,VOICE_CAPABILITIES
+    from course.voice_practice import VoicePractice,VOICE_CAPABILITIES,FORMATIVE_CAPABILITIES
     audio=ReviewedAudio(ROOT/"course",args.asset_root,json.loads(args.reviewed_index.read_bytes())) if args.reviewed_index else None
     caps=PILOT_CAPABILITIES if audio else ("written_response",)
     if args.voice_app_root:
-        caps=(*caps,*VOICE_CAPABILITIES)
+        caps=(*caps,*(FORMATIVE_CAPABILITIES if formative else VOICE_CAPABILITIES))
     if args.voice_app_root:
         from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review
         try:
@@ -63,7 +64,7 @@ def main():
             p.error(str(exc))
     if args.preflight:
         with tempfile.TemporaryDirectory() as d:
-            s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
+            s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative)
             print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
         return 0
     from ai_tutor.config import Config,MODELS
@@ -72,7 +73,7 @@ def main():
         p.error("Use a dedicated V2 DB, not the configured application DB")
     if args.model not in MODELS:
         p.error("Unknown cached local model")
-    s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
+    s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative)
     from course_provider import CourseProvider
     cloud_allowed=args.allow_cloud or args.provider=="deepseek"
     provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
@@ -88,7 +89,7 @@ def main():
         voice=VoicePractice(s.practice,provider.evaluate)
         voice_config=replace(Config(),tts_backend="supertonic",tts_voice="M1",tts_switch_pause=.05,stt_backend="whisper")
     started=datetime.now(timezone.utc)
-    print("V2 — экспериментальная практика. "+("Голосовые задания оценивает человек, не STT." if voice else "Речь пока вне этого запуска.")+" Экзамены отдельно.")
+    print("V2 — экспериментальная практика. "+("Голосовая практика: обратная связь по смыслу, произношение не засчитывается." if formative else "Голосовые задания оценивает человек, не STT." if voice else "Речь пока вне этого запуска.")+" Экзамены отдельно.")
     print("Команды: /quit — выйти; /skip — без оценки; /replay — повторить запись; /local — Gemma; /deepseek — Flash; /usage — расходы.")
     while True:
         action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets)
@@ -126,14 +127,22 @@ def main():
             pilot.playback(args.profile,aid,play_wav)
         if contract and "speech_recording" in contract["requirements"]:
             if voice is None:
-                print("Голосовая попытка сохранена; запусти supervised voice mode.")
+                print("Голосовая попытка сохранена; запусти голосовой режим.")
                 return 1
             if voice_io is None:
                 voice_io=VoiceBranchIO(voice_config)
             try:
-                result=voice.run(args.profile,aid,voice_io,reviewer="human:"+args.human_reviewer,
-                                 review=lambda payload:human_review(payload,play_wav))
-                print(result)
+                voice_io.speak(task["prompt"])
+                result=voice.run(args.profile,aid,voice_io,
+                                 reviewer=provider.reviewer if formative else "human:"+args.human_reviewer,
+                                 review=None if formative else lambda payload:human_review(payload,play_wav),
+                                 formative=formative)
+                if formative and result.get("recorded"):
+                    print(result["feedback_ru"])
+                    print("Произношение не оценено; продолжим.")
+                    voice_io.speak(result["feedback_ru"])
+                else:
+                    print(result)
             except Exception as exc:
                 print("Голосовая попытка не оценена:",type(exc).__name__)
                 result={"recorded":False}
