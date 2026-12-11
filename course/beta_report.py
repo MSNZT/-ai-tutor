@@ -36,7 +36,7 @@ class BetaReport:
               repeated=None,assisted=None):
         if self.closed or stage not in STAGES or status not in STATUSES:
             raise ValueError("Invalid beta event")
-        if task_id is not None and (not isinstance(task_id,str) or not re.fullmatch(r"task\.[a-z0-9.]+",task_id)):
+        if task_id is not None and (not isinstance(task_id,str) or not re.fullmatch(r"task\.[a-z0-9._]+",task_id)):
             raise ValueError("Invalid beta task identity")
         if provider is not None and (not isinstance(provider,str) or not re.fullmatch(r"(deepseek|local):[a-zA-Z0-9._-]{1,80}",provider)):
             raise ValueError("Invalid beta provider identity")
