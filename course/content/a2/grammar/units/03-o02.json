@@ -18,9 +18,18 @@
       "text": "Should + base — рекомендация, could + base — возможный вариант. Не превращать совет в обязанность."
     },
     {
+      "type": "form",
+      "text": "Should/shouldn't + base дают рекомендацию; could + base предлагает один из вариантов. Вопрос What should I do? просит совета."
+    },
+    {
+      "type": "contrast",
+      "text": "You should call them звучит как рекомендация; You could call them — возможный вариант. Neither означает автоматическую обязанность."
+    },
+    {
       "type": "example",
       "examples": [
-        "You should rest. You could call a doctor."
+        "You should rest. You could call a doctor.",
+        "You shouldn't skip breakfast. You could prepare it the night before."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: You should to take a break. You could asking for help.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Дай два варианта человеку с проблемой Wi-Fi.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Друг потерялся в незнакомом городе. Дай один совет и предложи альтернативный способ найти дорогу.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

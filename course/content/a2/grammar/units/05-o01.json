@@ -18,9 +18,18 @@
       "text": "Generic plural/mass обычно без артикля; the — определённая группа или вещество; a/an — отдельный неопределённый count noun."
     },
     {
+      "type": "form",
+      "text": "Обобщение обычно plural или mass без артикля. Для конкретного объекта, известного из ситуации, the. A/an — один неопределённый count noun."
+    },
+    {
+      "type": "contrast",
+      "text": "I like tea — чай вообще; the tea you made — конкретный чай. A tea может обозначать порцию в кафе."
+    },
+    {
       "type": "example",
       "examples": [
-        "I like coffee. The coffee here is strong."
+        "I like coffee. The coffee here is strong.",
+        "Books help me relax. The books on this shelf are mine."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь the или —: ___ traffic is a problem in cities. ___ traffic on this road is heavy today.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сравни кошек вообще и конкретных кошек соседа.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи, что любишь музыку вообще, но музыка в соседнем кафе слишком громкая; тебе нужны новые наушники.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

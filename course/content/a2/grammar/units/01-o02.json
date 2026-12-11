@@ -18,9 +18,18 @@
       "text": "First, then, after that, finally упорядочивают события; before/after + clause уточняют относительное время. Сохраняй понятный порядок."
     },
     {
+      "type": "form",
+      "text": "First/then/after that/finally связывают шаги. Before/after соединяются с существительным, -ing или целым предложением."
+    },
+    {
+      "type": "contrast",
+      "text": "After I ate, I left = I left after I ate. Не обязательно описывать события в том порядке, в котором они произошли, если связка делает порядок ясным."
+    },
+    {
       "type": "example",
       "examples": [
-        "First I called, then I booked a room."
+        "First I called, then I booked a room.",
+        "Before I left home, I checked my keys. Then I caught the bus."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Соедини действия с after: I sent the email. I checked the attachment. Сначала проверил вложение.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о трёх действиях утром в логическом порядке.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни другу порядок регистрации в гостинице: сначала показать паспорт, затем получить ключ и перед выходом из стойки уточнить время завтрака.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

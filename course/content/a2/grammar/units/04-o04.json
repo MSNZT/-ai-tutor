@@ -18,9 +18,18 @@
       "text": "Each/every + singular noun; all + plural/mass; none означает ни одного или ничего (none of...). Every акцентирует всю группу, each — отдельных участников."
     },
     {
+      "type": "form",
+      "text": "Every/each + singular; all + plural/mass. None of + группа; neither обычно для двух. Each of the students допускает plural после of, но each остаётся singular."
+    },
+    {
+      "type": "contrast",
+      "text": "Every employee has a key — охват всей группы. Each employee has a different key — акцент на индивидуальности. None of the keys work/works — согласование зависит от контекста."
+    },
+    {
       "type": "example",
       "examples": [
-        "Every room has a key. All the keys are here. None of them work."
+        "Every room has a key. All the keys are here. None of them work.",
+        "All the seats are taken. Each passenger has a ticket."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.04.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Every rooms have a window. All the equipment are new.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.04.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что все комнаты заняты и ни одна не свободна.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.04.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши ситуацию на тренинге: у каждого участника есть карточка, все места заняты, ни один из проекторов не работает.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

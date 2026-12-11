@@ -18,9 +18,18 @@
       "text": "Be able to выражает способность с формами, недоступными can: will be able to, have been able to. Was able to часто подходит к конкретному успешному действию."
     },
     {
+      "type": "form",
+      "text": "Be able to требует подходящей формы be: was able to, will be able to, haven't been able to. После to — base."
+    },
+    {
+      "type": "contrast",
+      "text": "Could часто описывает общую прошлую способность; was able to — конкретный успех. Couldn't и wasn't able to подходят для конкретной неудачи."
+    },
+    {
       "type": "example",
       "examples": [
-        "I'll be able to help tomorrow. She was able to escape."
+        "I'll be able to help tomorrow. She was able to escape.",
+        "We were able to fix the leak. I'll be able to return tomorrow."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.03.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I haven't can contact her. Tomorrow I'll can visit.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.03.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что удалось починить компьютер и завтра сможешь работать.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи клиенту, что вчера удалось восстановить файл, а завтра сможешь отправить копию.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

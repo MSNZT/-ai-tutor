@@ -18,9 +18,18 @@
       "text": "Past Continuous описывает процесс в момент прошлого; Past Simple — завершённое событие. When/while помогают соотнести фон и событие, но не определяют время автоматически."
     },
     {
+      "type": "form",
+      "text": "Was/were + -ing помещает слушателя внутрь действия; Past Simple сообщает о событии целиком. В одном рассказе эти роли могут чередоваться."
+    },
+    {
+      "type": "contrast",
+      "text": "While I was reading, he was cooking — два одновременных процесса. When the door opened, I looked up — два последовательных события. Не выбирай время только по союзу."
+    },
+    {
       "type": "example",
       "examples": [
-        "I was cooking when the phone rang."
+        "I was cooking when the phone rang.",
+        "I was cycling when it started to rain."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I was walked home when my phone was rang.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что делал, когда отключился свет.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На вокзале ты ждал поезд, когда внезапно встретил знакомого. Опиши фон и событие.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

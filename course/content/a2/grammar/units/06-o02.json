@@ -18,9 +18,18 @@
       "text": "У separable phrasal verbs существительное может быть до/после частицы, местоимение обязательно между ними. Не все phrasal verbs отделяемы."
     },
     {
+      "type": "form",
+      "text": "У separable phrasal verbs существительное может стоять до/после частицы: pick up the bag / pick the bag up. Местоимение между: pick it up."
+    },
+    {
+      "type": "contrast",
+      "text": "Look after — неотделяемое: look after them, не look them after. Учить глагол вместе с моделью."
+    },
+    {
       "type": "example",
       "examples": [
-        "Turn off the light / turn the light off / turn it off."
+        "Turn off the light / turn the light off / turn it off.",
+        "Put your coat on. Put it on. Look after the dog."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.06.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Turn off it. Look the children after.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.06.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Попроси забрать посылку и включить свет, используя местоимения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Друг собирается выйти: попроси его надеть куртку, забрать ключи и выключить свет, заменив предметы местоимениями.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "A few/a little — некоторое количество, few/little — почти нет; few с plural count, little с mass. Различие часто прагматическое."
     },
     {
+      "type": "form",
+      "text": "A few/few + plural count; a little/little + mass. Артикль a делает акцент на наличии некоторого количества."
+    },
+    {
+      "type": "contrast",
+      "text": "We have a little time — времени немного, но есть. We have little time — времени почти нет. Quite a few значит довольно много, не несколько."
+    },
+    {
       "type": "example",
       "examples": [
-        "A few people came. Few people understood. We have a little time."
+        "A few people came. Few people understood. We have a little time.",
+        "A few customers asked for help, but few complained."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "cloze",
+      "modality": "text",
+      "prompt": "Вставь a few/few/a little/little: есть немного воды; почти нет билетов.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что есть немного денег, но почти нет друзей в городе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Организатору скажи, что есть несколько добровольцев, но почти нет времени на подготовку.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

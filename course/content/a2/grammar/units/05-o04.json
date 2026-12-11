@@ -18,9 +18,18 @@
       "text": "Некоторые глаголы имеют две модели: give/send + person + thing или thing + to person; buy + person + thing или thing + for person. Explain требует thing + to person."
     },
     {
+      "type": "form",
+      "text": "Give/send/show + person + thing или thing + to person; buy/make + person + thing или thing + for person. Explain/describe обычно thing + to person."
+    },
+    {
+      "type": "contrast",
+      "text": "She bought me a coffee = She bought a coffee for me. При местоимении вещи часто естественнее Give it to me, чем Give me it."
+    },
+    {
       "type": "example",
       "examples": [
-        "She sent me a message. She explained the rule to me."
+        "She sent me a message. She explained the rule to me.",
+        "He showed us the photos. He explained the problem to us."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.05.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Can you explain me this rule? Please send it me. Используй нейтральный вариант.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.05.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что купил маме книгу и объяснил ей правила.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.05.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "На работе сообщи, что отправил коллеге файл, сделал ему копию и объяснил ему задачу.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

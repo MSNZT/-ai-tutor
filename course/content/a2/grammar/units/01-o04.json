@@ -18,9 +18,18 @@
       "text": "Just — только что, already — уже, yet — ещё/уже в вопросе/отрицании; for — период, since — начало. Present Perfect с продолжающимся состоянием."
     },
     {
+      "type": "form",
+      "text": "Just/already обычно между have и participle, yet часто в конце вопроса или отрицания. For + длительность, since + начало."
+    },
+    {
+      "type": "contrast",
+      "text": "I've lived here for three years = длительность. I've lived here since 2023 = точка начала. Yet в вопросе проверяет, произошло ли ожидаемое событие."
+    },
+    {
       "type": "example",
       "examples": [
-        "I've just arrived. Have you paid yet? I've lived here since 2020."
+        "I've just arrived. Have you paid yet? I've lived here since 2020.",
+        "She's already left. We haven't heard from her yet."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.01.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I've known him since five years. Has she arrived already yet? Используй yet во втором вопросе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.01.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что уже оплатил заказ, но он ещё не пришёл.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сообщи, что работаешь в компании с мая, уже отправил отчёт, но пока не получил ответ.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

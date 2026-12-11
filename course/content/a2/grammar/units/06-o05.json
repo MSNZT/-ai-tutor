@@ -18,9 +18,18 @@
       "text": "Because даёт причину, so — следствие, although/but — контраст, then/after — порядок. Избегай двойного союза в одной обычной конструкции."
     },
     {
+      "type": "form",
+      "text": "Because вводит причину, so — следствие, although/but — уступку или контраст. Then/after that указывают порядок."
+    },
+    {
+      "type": "contrast",
+      "text": "Because the bus was late, I walked. The bus was late, so I walked. Не ставь because и so в одной обычной паре главной и придаточной части."
+    },
+    {
       "type": "example",
       "examples": [
-        "I missed the bus, so I took a taxi."
+        "I missed the bus, so I took a taxi.",
+        "Although the shop was crowded, we found what we needed."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.06.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Although it was raining, but we went out. Because we were late, so we took a taxi.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.06.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, почему опоздал, что сделал затем и какой был результат.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи, что поезд отменили, поэтому ты сел на автобус, потом позвонил в гостиницу; хотя опоздал, номер сохранили.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

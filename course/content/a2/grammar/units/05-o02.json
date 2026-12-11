@@ -18,9 +18,18 @@
       "text": "Someone/anyone/no one — люди; something/anything/nothing — вещи; somewhere/anywhere/nowhere — места. Обычно одна отрицательная форма в стандартной фразе."
     },
     {
+      "type": "form",
+      "text": "Somebody/someone, anybody/anyone, nobody/no one; something/anything/nothing; somewhere/anywhere/nowhere. Обычно согласуются с singular."
+    },
+    {
+      "type": "contrast",
+      "text": "I didn't see anybody = I saw nobody. В стандартной нейтральной речи не сочетай didn't и nobody для одного отрицания. Anything может быть утвердительным «что угодно»."
+    },
+    {
       "type": "example",
       "examples": [
-        "Someone called. I didn't hear anything. Nobody answered."
+        "Someone called. I didn't hear anything. Nobody answered.",
+        "Someone is waiting outside. There's nothing in the box."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I didn't find nothing. Everybody are ready.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что кто-то звонил, но ничего не оставил.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "После переезда сообщи, что кто-то оставил коробку, но внутри ничего нет и ты нигде не нашёл записку.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

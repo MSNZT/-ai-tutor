@@ -18,9 +18,18 @@
       "text": "Enjoy/avoid/finish обычно + -ing; decide/hope/plan/want + to-infinitive. Модель зависит от глагола, не от русского перевода."
     },
     {
+      "type": "form",
+      "text": "Enjoy/avoid/finish + -ing, decide/hope/plan/want + to + base. Учить лучше модель целиком: avoid doing, plan to do."
+    },
+    {
+      "type": "contrast",
+      "text": "У like/love возможны обе формы; stop/remember меняют значение в зависимости от дополнения (подробно на B1)."
+    },
+    {
       "type": "example",
       "examples": [
-        "I enjoy reading. We decided to leave."
+        "I enjoy reading. We decided to leave.",
+        "I finished writing and decided to take a break."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: He enjoys to swim and plans travelling next month.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Скажи, что закончил читать и решил купить другую книгу.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.04.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни другу, что избегаешь ездить в час пик и надеешься найти работу рядом с домом.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

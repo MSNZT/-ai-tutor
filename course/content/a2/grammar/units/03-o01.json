@@ -18,9 +18,18 @@
       "text": "Must/have to — необходимость; mustn't — запрет; don't have to — необязательность. Had to/will have to выражают прошлую/будущую необходимость."
     },
     {
+      "type": "form",
+      "text": "Must/have to — необходимость; mustn't — нельзя; don't have to/needn't — можно, но необязательно. После must базовая форма; have to меняется по лицу и времени."
+    },
+    {
+      "type": "contrast",
+      "text": "You mustn't leave — запрещено уходить. You don't have to stay — можно уйти. Must и have to часто перекрываются в настоящем."
+    },
+    {
       "type": "example",
       "examples": [
-        "You must wear a helmet. You mustn't smoke. You don't have to pay."
+        "You must wear a helmet. You mustn't smoke. You don't have to pay.",
+        "Visitors must sign in. They don't have to print a pass."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь объявление для необязательной регистрации: You mustn't register if you don't want to.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни правила: пропуск обязателен, еда запрещена, форма необязательна.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни правила офиса: нужно носить пропуск, нельзя курить в помещении, необязательно приходить в костюме.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

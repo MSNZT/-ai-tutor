@@ -18,9 +18,18 @@
       "text": "Present Perfect = have/has + past participle; опыт без законченного времени и недавний результат, важный сейчас. Ever/never подходят к опыту."
     },
     {
+      "type": "form",
+      "text": "Have/has + past participle: visited, seen, been, gone. Вопрос: Have you...? Отрицание: haven't/hasn't + participle."
+    },
+    {
+      "type": "contrast",
+      "text": "I've been to Madrid — был там и вернулся; She's gone to Madrid — уехала туда и пока не вернулась. В американской речи недавний результат также часто передают Past Simple."
+    },
+    {
       "type": "example",
       "examples": [
-        "Have you ever been to Spain? I've lost my keys."
+        "Have you ever been to Spain? I've lost my keys.",
+        "Have you ever tried Thai food? I've never tried it."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.01.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Have you ever went to Canada? I has never been there.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.01.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Спроси о посещении Лондона и сообщи, что потерял билет.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "При знакомстве спроси человека, пробовал ли он когда-либо кататься на лыжах, и сообщи, что только что потерял перчатки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

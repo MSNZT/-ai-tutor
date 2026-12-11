@@ -17,15 +17,40 @@
           "reference": "was walking; saw"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I was walked home when my phone was rang.",
+          "reference": "I was walking home when my phone rang.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, что делал, когда отключился свет.",
           "reference": "I was reading when the lights went out."
+        },
+        {
+          "phase": "application",
+          "prompt": "На вокзале ты ждал поезд, когда внезапно встретил знакомого. Опиши фон и событие.",
+          "reference": "I was waiting for the train when I bumped into a friend.",
+          "criterion": "Проверить фон в Past Continuous и наступившее событие в Past Simple."
         },
         {
           "phase": "retention",
           "prompt": "Вставь: While we ___ (wait), the bus ___ (arrive).",
           "reference": "were waiting; arrived"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Was/were + -ing помещает слушателя внутрь действия; Past Simple сообщает о событии целиком. В одном рассказе эти роли могут чередоваться."
+        },
+        {
+          "type": "contrast",
+          "text": "While I was reading, he was cooking — два одновременных процесса. When the door opened, I looked up — два последовательных события. Не выбирай время только по союзу."
+        }
+      ],
+      "extra_examples": [
+        "I was cycling when it started to rain."
       ]
     },
     {
@@ -42,15 +67,40 @@
           "reference": "First I chose a room, then checked the price and finally paid."
         },
         {
+          "phase": "contrast",
+          "prompt": "Соедини действия с after: I sent the email. I checked the attachment. Сначала проверил вложение.",
+          "reference": "I sent the email after I checked the attachment.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи о трёх действиях утром в логическом порядке.",
           "reference": "First I got up, then I had breakfast, and finally I left home."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни другу порядок регистрации в гостинице: сначала показать паспорт, затем получить ключ и перед выходом из стойки уточнить время завтрака.",
+          "reference": "First, show your passport. Then get your key. Before you leave the reception desk, ask what time breakfast is.",
+          "criterion": "Проверить порядок трёх действий и явное before для последнего ограничения."
         },
         {
           "phase": "retention",
           "prompt": "Свяжи: I checked the address. I left. Используй before.",
           "reference": "I checked the address before I left."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "First/then/after that/finally связывают шаги. Before/after соединяются с существительным, -ing или целым предложением."
+        },
+        {
+          "type": "contrast",
+          "text": "After I ate, I left = I left after I ate. Не обязательно описывать события в том порядке, в котором они произошли, если связка делает порядок ясным."
+        }
+      ],
+      "extra_examples": [
+        "Before I left home, I checked my keys. Then I caught the bus."
       ]
     },
     {
@@ -67,15 +117,40 @@
           "reference": "has visited"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Have you ever went to Canada? I has never been there.",
+          "reference": "Have you ever been to Canada? I have never been there.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Спроси о посещении Лондона и сообщи, что потерял билет.",
           "reference": "Have you ever been to London? I've lost my ticket."
+        },
+        {
+          "phase": "application",
+          "prompt": "При знакомстве спроси человека, пробовал ли он когда-либо кататься на лыжах, и сообщи, что только что потерял перчатки.",
+          "reference": "Have you ever been skiing? I've just lost my gloves.",
+          "criterion": "Проверить опыт без законченной даты и актуальный результат через Present Perfect."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что никогда не пробовал суши.",
           "reference": "I've never tried sushi."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Have/has + past participle: visited, seen, been, gone. Вопрос: Have you...? Отрицание: haven't/hasn't + participle."
+        },
+        {
+          "type": "contrast",
+          "text": "I've been to Madrid — был там и вернулся; She's gone to Madrid — уехала туда и пока не вернулась. В американской речи недавний результат также часто передают Past Simple."
+        }
+      ],
+      "extra_examples": [
+        "Have you ever tried Thai food? I've never tried it."
       ]
     },
     {
@@ -92,15 +167,40 @@
           "reference": "for; since; yet"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I've known him since five years. Has she arrived already yet? Используй yet во втором вопросе.",
+          "reference": "I've known him for five years. Has she arrived yet?",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что уже оплатил заказ, но он ещё не пришёл.",
           "reference": "I've already paid, but it hasn't arrived yet."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сообщи, что работаешь в компании с мая, уже отправил отчёт, но пока не получил ответ.",
+          "reference": "I've worked at the company since May. I've already sent the report, but I haven't received a reply yet.",
+          "criterion": "Проверить since, already, yet и их значения; допустим Perfect Continuous для работы."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что знаешь его с 2022 года.",
           "reference": "I've known him since 2022."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Just/already обычно между have и participle, yet часто в конце вопроса или отрицания. For + длительность, since + начало."
+        },
+        {
+          "type": "contrast",
+          "text": "I've lived here for three years = длительность. I've lived here since 2023 = точка начала. Yet в вопросе проверяет, произошло ли ожидаемое событие."
+        }
+      ],
+      "extra_examples": [
+        "She's already left. We haven't heard from her yet."
       ]
     },
     {
@@ -117,15 +217,40 @@
           "reference": "I saw her yesterday."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I've met Sam in 2024. I know him since then.",
+          "reference": "I met Sam in 2024. I've known him since then.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи об опыте поездки и уточни, когда ездил.",
           "reference": "I've been to Italy. I went there in 2023."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи врачу, что никогда раньше не принимал это лекарство, но вчера принял другое.",
+          "reference": "I've never taken this medicine before, but I took a different one yesterday.",
+          "criterion": "Проверить опыт и конкретное завершённое время. Не оценивать медицинский смысл вне учебного сценария."
         },
         {
           "phase": "retention",
           "prompt": "Сообщи о завершённой работе без указания законченного времени и затем скажи, что закончил вчера.",
           "reference": "I've finished the work. I finished it yesterday."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Past Simple привязывает завершённое событие к прошлому; Present Perfect рассматривает его из настоящего. В законченном периоде last week, yesterday выбирай Past Simple."
+        },
+        {
+          "type": "contrast",
+          "text": "Today/this week могут сопровождать обе формы: I've made three calls today (итог пока открыт); I made three calls this morning (утро закончилось)."
+        }
+      ],
+      "extra_examples": [
+        "I've lost my wallet. I last saw it on Monday."
       ]
     },
     {
@@ -142,15 +267,40 @@
           "reference": "I'll answer it."
         },
         {
+          "phase": "contrast",
+          "prompt": "Подбери естественные формы: видишь, как стакан падает; друг просит помощи, и ты решаешь помочь сейчас.",
+          "reference": "It's going to fall. I'll help you.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи о запланированной встрече и прогнозе по тёмным облакам.",
           "reference": "I'm meeting Jo tomorrow. It's going to rain."
+        },
+        {
+          "phase": "application",
+          "prompt": "Ты уже договорился с мастером на вторник, намерен убрать квартиру до его прихода и сейчас решаешь написать ему.",
+          "reference": "I'm meeting the repair technician on Tuesday. I'm going to clean the flat before then. I'll text him now.",
+          "criterion": "Проверить три смысловых акцента; корректную альтернативу без конкретной целевой формы не объявлять ошибкой."
         },
         {
           "phase": "retention",
           "prompt": "Сделай спонтанное предложение помочь.",
           "reference": "I'll help you."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Will + base; be going to + base; be + -ing для согласованного будущего плана. Вопрос и отрицание строятся по своему вспомогательному глаголу."
+        },
+        {
+          "type": "contrast",
+          "text": "I'm meeting Ana at six подчёркивает договорённость; I'm going to call Ana — намерение. I'll call Ana может быть решением сейчас. Это предпочтения, а не взаимоисключающие правила."
+        }
+      ],
+      "extra_examples": [
+        "Look at that sky! It's going to snow. I'll close the window."
       ]
     },
     {
@@ -167,15 +317,40 @@
           "reference": "get"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь правило для любого случая: If water will freeze, it expands.",
+          "reference": "If water freezes, it expands.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши правило: при нажатии кнопки свет включается.",
           "reference": "If you press the button, the light comes on."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши две общие инструкции для приложения: если пароль неверный, появляется ошибка; если пользователь нажимает кнопку, открывается меню.",
+          "reference": "If the password is wrong, an error appears. If the user presses the button, the menu opens.",
+          "criterion": "Проверить две закономерности, Present Simple в обеих частях."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что если не поливать растения, они сохнут.",
           "reference": "If you don't water plants, they dry out."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "В обычном zero conditional обе части в Present Simple. When подчёркивает повторяемость или ожидаемость, if — условие."
+        },
+        {
+          "type": "contrast",
+          "text": "If I miss the bus, I walk to work — привычный сценарий. If I miss the bus tomorrow, I'll walk — один будущий случай."
+        }
+      ],
+      "extra_examples": [
+        "When the battery is low, the screen goes dark."
       ]
     },
     {
@@ -192,15 +367,40 @@
           "reference": "calls"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: If we will leave now, we will catch the train.",
+          "reference": "If we leave now, we'll catch the train.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Обещай, что позвонишь, если опоздаешь.",
           "reference": "If I'm late, I'll call you."
+        },
+        {
+          "phase": "application",
+          "prompt": "Согласуй доставку: если курьер приедет после шести, позвонишь соседу; если не дозвонится, пусть оставит посылку у стойки.",
+          "reference": "If the courier arrives after six, I'll call my neighbour. If the courier can't reach me, ask them to leave the parcel at reception.",
+          "criterion": "Проверить будущее следствие и инструкцию при реальном условии."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что если закончишь рано, сможешь встретиться.",
           "reference": "If I finish early, I can meet you."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "If + Present Simple, результат с will/can или императивом. Порядок частей свободен; начальное if обычно отделяют запятой."
+        },
+        {
+          "type": "contrast",
+          "text": "If you call, I'll answer — обещание при возможном условии. If I were free, I'd come — гипотеза, которую позже изучаем как second conditional."
+        }
+      ],
+      "extra_examples": [
+        "If you feel tired, take a break."
       ]
     },
     {
@@ -217,15 +417,40 @@
           "reference": "don't have to come"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь объявление для необязательной регистрации: You mustn't register if you don't want to.",
+          "reference": "You don't have to register if you don't want to.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни правила: пропуск обязателен, еда запрещена, форма необязательна.",
           "reference": "You must have a pass. You mustn't bring food. You don't have to wear a uniform."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни правила офиса: нужно носить пропуск, нельзя курить в помещении, необязательно приходить в костюме.",
+          "reference": "You have to wear a badge. You mustn't smoke indoors. You don't have to wear a suit.",
+          "criterion": "Три отдельные функции: обязанность, запрет, отсутствие обязанности."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что вчера пришлось ждать.",
           "reference": "I had to wait yesterday."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Must/have to — необходимость; mustn't — нельзя; don't have to/needn't — можно, но необязательно. После must базовая форма; have to меняется по лицу и времени."
+        },
+        {
+          "type": "contrast",
+          "text": "You mustn't leave — запрещено уходить. You don't have to stay — можно уйти. Must и have to часто перекрываются в настоящем."
+        }
+      ],
+      "extra_examples": [
+        "Visitors must sign in. They don't have to print a pass."
       ]
     },
     {
@@ -242,15 +467,40 @@
           "reference": "You should check the address."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: You should to take a break. You could asking for help.",
+          "reference": "You should take a break. You could ask for help.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Дай два варианта человеку с проблемой Wi-Fi.",
           "reference": "You should restart the router. You could contact support."
+        },
+        {
+          "phase": "application",
+          "prompt": "Друг потерялся в незнакомом городе. Дай один совет и предложи альтернативный способ найти дорогу.",
+          "reference": "You should check the map. You could also ask someone for directions.",
+          "criterion": "Проверить should и could с базовой формой и уместные разные рекомендации."
         },
         {
           "phase": "retention",
           "prompt": "Посоветуй другу лечь спать пораньше.",
           "reference": "You should go to bed earlier."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Should/shouldn't + base дают рекомендацию; could + base предлагает один из вариантов. Вопрос What should I do? просит совета."
+        },
+        {
+          "type": "contrast",
+          "text": "You should call them звучит как рекомендация; You could call them — возможный вариант. Neither означает автоматическую обязанность."
+        }
+      ],
+      "extra_examples": [
+        "You shouldn't skip breakfast. You could prepare it the night before."
       ]
     },
     {
@@ -267,15 +517,40 @@
           "reference": "Can I open the window?"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: May I to borrow your pen? When I was six, I can read.",
+          "reference": "May I borrow your pen? When I was six, I could read.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, что в детстве умел плавать, и попроси разрешения взять книгу.",
           "reference": "I could swim as a child. Can I borrow this book?"
+        },
+        {
+          "phase": "application",
+          "prompt": "В архиве формально попроси разрешения сфотографировать документ, а затем расскажи, что в детстве умел читать по-французски.",
+          "reference": "May I photograph this document? I could read French as a child.",
+          "criterion": "Проверить формальное разрешение с may и прошлую способность с could."
         },
         {
           "phase": "retention",
           "prompt": "Попроси разрешения войти формально.",
           "reference": "May I come in?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Can/could/may + base. Can I...? обычное разрешение; Could I...? вежливее; May I...? формальнее. Could описывает также общую способность в прошлом."
+        },
+        {
+          "type": "contrast",
+          "text": "I could swim when I was five — способность. Could you open the door? — просьба сейчас. Не путай прошедшую способность с конкретным успешным действием."
+        }
+      ],
+      "extra_examples": [
+        "May I come in? My grandfather could speak three languages."
       ]
     },
     {
@@ -292,15 +567,40 @@
           "reference": "I'll be able to drive next year."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I haven't can contact her. Tomorrow I'll can visit.",
+          "reference": "I haven't been able to contact her. Tomorrow I'll be able to visit.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что удалось починить компьютер и завтра сможешь работать.",
           "reference": "I was able to fix the computer, so I'll be able to work tomorrow."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сообщи клиенту, что вчера удалось восстановить файл, а завтра сможешь отправить копию.",
+          "reference": "I was able to recover the file yesterday, and I'll be able to send a copy tomorrow.",
+          "criterion": "Проверить конкретный успех и будущую способность с be able to."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что пока не смог связаться с ними.",
           "reference": "I haven't been able to contact them yet."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Be able to требует подходящей формы be: was able to, will be able to, haven't been able to. После to — base."
+        },
+        {
+          "type": "contrast",
+          "text": "Could часто описывает общую прошлую способность; was able to — конкретный успех. Couldn't и wasn't able to подходят для конкретной неудачи."
+        }
+      ],
+      "extra_examples": [
+        "We were able to fix the leak. I'll be able to return tomorrow."
       ]
     },
     {
@@ -317,15 +617,40 @@
           "reference": "driving; to win"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: He enjoys to swim and plans travelling next month.",
+          "reference": "He enjoys swimming and plans to travel next month.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Скажи, что закончил читать и решил купить другую книгу.",
           "reference": "I finished reading and decided to buy another book."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни другу, что избегаешь ездить в час пик и надеешься найти работу рядом с домом.",
+          "reference": "I avoid travelling during rush hour and hope to find a job near home.",
+          "criterion": "Проверить avoid -ing и hope to + base."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что планируешь путешествовать и любишь готовить.",
           "reference": "I plan to travel and enjoy cooking."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Enjoy/avoid/finish + -ing, decide/hope/plan/want + to + base. Учить лучше модель целиком: avoid doing, plan to do."
+        },
+        {
+          "type": "contrast",
+          "text": "У like/love возможны обе формы; stop/remember меняют значение в зависимости от дополнения (подробно на B1)."
+        }
+      ],
+      "extra_examples": [
+        "I finished writing and decided to take a break."
       ]
     },
     {
@@ -342,15 +667,40 @@
           "reference": "The room isn't big enough."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: This chair is enough comfortable. We haven't time enough to wait. Используй обычный разговорный порядок.",
+          "reference": "This chair is comfortable enough. We don't have enough time to wait.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, что сумка слишком тяжёлая и у тебя недостаточно времени.",
           "reference": "The bag is too heavy and I don't have enough time."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни, почему не покупаешь диван: он слишком широкий для комнаты, а денег недостаточно для доставки.",
+          "reference": "The sofa is too wide for the room, and we don't have enough money for delivery.",
+          "criterion": "Проверить too + adjective и enough + noun с нужным смыслом."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что достаточно тепло, чтобы гулять.",
           "reference": "It's warm enough to go for a walk."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Too + adjective/adverb; adjective/adverb + enough; enough + noun. Возможность действия часто выражает to-infinitive."
+        },
+        {
+          "type": "contrast",
+          "text": "Very expensive — просто высокая цена. Too expensive to buy — цена мешает покупке. Not cheap enough может передавать тот же недостаток."
+        }
+      ],
+      "extra_examples": [
+        "The box is light enough to carry. We don't have enough space."
       ]
     },
     {
@@ -367,15 +717,40 @@
           "reference": "little time"
         },
         {
+          "phase": "contrast",
+          "prompt": "Вставь a few/few/a little/little: есть немного воды; почти нет билетов.",
+          "reference": "a little water; few tickets",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что есть немного денег, но почти нет друзей в городе.",
           "reference": "I have a little money, but few friends in the city."
+        },
+        {
+          "phase": "application",
+          "prompt": "Организатору скажи, что есть несколько добровольцев, но почти нет времени на подготовку.",
+          "reference": "We have a few volunteers, but we have little time to prepare.",
+          "criterion": "Проверить позитивное a few и ограничительное little."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что несколько гостей пришли.",
           "reference": "A few guests came."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "A few/few + plural count; a little/little + mass. Артикль a делает акцент на наличии некоторого количества."
+        },
+        {
+          "type": "contrast",
+          "text": "We have a little time — времени немного, но есть. We have little time — времени почти нет. Quite a few значит довольно много, не несколько."
+        }
+      ],
+      "extra_examples": [
+        "A few customers asked for help, but few complained."
       ]
     },
     {
@@ -392,15 +767,40 @@
           "reference": "has"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Every rooms have a window. All the equipment are new.",
+          "reference": "Every room has a window. All the equipment is new.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, что все комнаты заняты и ни одна не свободна.",
           "reference": "All the rooms are occupied. None of them are available."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши ситуацию на тренинге: у каждого участника есть карточка, все места заняты, ни один из проекторов не работает.",
+          "reference": "Each participant has a card. All the seats are taken. None of the projectors work.",
+          "criterion": "Проверить each/every, all и none of; допустимые варианты согласования none."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что каждому участнику дали номер.",
           "reference": "Each participant was given a number."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Every/each + singular; all + plural/mass. None of + группа; neither обычно для двух. Each of the students допускает plural после of, но each остаётся singular."
+        },
+        {
+          "type": "contrast",
+          "text": "Every employee has a key — охват всей группы. Each employee has a different key — акцент на индивидуальности. None of the keys work/works — согласование зависит от контекста."
+        }
+      ],
+      "extra_examples": [
+        "All the seats are taken. Each passenger has a ticket."
       ]
     },
     {
@@ -417,15 +817,40 @@
           "reference": "—; the"
         },
         {
+          "phase": "contrast",
+          "prompt": "Вставь the или —: ___ traffic is a problem in cities. ___ traffic on this road is heavy today.",
+          "reference": "—; the",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сравни кошек вообще и конкретных кошек соседа.",
           "reference": "Cats are independent. The cats next door are noisy."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи, что любишь музыку вообще, но музыка в соседнем кафе слишком громкая; тебе нужны новые наушники.",
+          "reference": "I like music, but the music in the café next door is too loud. I need new headphones.",
+          "criterion": "Проверить общий mass и конкретный mass, не требовать артикль для неопределённого plural."
         },
         {
           "phase": "retention",
           "prompt": "Вставь артикль: I need ___ advice about ___ problem we discussed.",
           "reference": "—; the"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Обобщение обычно plural или mass без артикля. Для конкретного объекта, известного из ситуации, the. A/an — один неопределённый count noun."
+        },
+        {
+          "type": "contrast",
+          "text": "I like tea — чай вообще; the tea you made — конкретный чай. A tea может обозначать порцию в кафе."
+        }
+      ],
+      "extra_examples": [
+        "Books help me relax. The books on this shelf are mine."
       ]
     },
     {
@@ -442,15 +867,40 @@
           "reference": "anyone"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I didn't find nothing. Everybody are ready.",
+          "reference": "I didn't find anything. Everybody is ready.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Скажи, что кто-то звонил, но ничего не оставил.",
           "reference": "Someone called, but they didn't leave anything."
+        },
+        {
+          "phase": "application",
+          "prompt": "После переезда сообщи, что кто-то оставил коробку, но внутри ничего нет и ты нигде не нашёл записку.",
+          "reference": "Someone left a box, but there's nothing inside. I couldn't find a note anywhere.",
+          "criterion": "Проверить человека, отрицание вещи и неопределённое место."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что нигде не нашёл ключи.",
           "reference": "I couldn't find my keys anywhere."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Somebody/someone, anybody/anyone, nobody/no one; something/anything/nothing; somewhere/anywhere/nowhere. Обычно согласуются с singular."
+        },
+        {
+          "type": "contrast",
+          "text": "I didn't see anybody = I saw nobody. В стандартной нейтральной речи не сочетай didn't и nobody для одного отрицания. Anything может быть утвердительным «что угодно»."
+        }
+      ],
+      "extra_examples": [
+        "Someone is waiting outside. There's nothing in the box."
       ]
     },
     {
@@ -467,15 +917,40 @@
           "reference": "himself"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Anna introduced her to us (сама представилась). We did the job ourself.",
+          "reference": "Anna introduced herself to us. We did the job ourselves.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, что Анна представилась и я помог ей.",
           "reference": "Anna introduced herself, and I helped her."
+        },
+        {
+          "phase": "application",
+          "prompt": "В рассказе о ремонте скажи, что ты сам собрал стол, а друг поранился и ты помог ему.",
+          "reference": "I assembled the table myself. My friend hurt himself, and I helped him.",
+          "criterion": "Проверить emphatic myself, reflexive himself и object him."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что они сами сделали это.",
           "reference": "They did it themselves."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Reflexive: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. Нужен при совпадении агента и объекта или для усиления."
+        },
+        {
+          "type": "contrast",
+          "text": "She hurt her — другую женщину; she hurt herself — себя. I washed обычно без myself; I did it myself подчёркивает самостоятельность."
+        }
+      ],
+      "extra_examples": [
+        "He introduced himself. I introduced him to my friends."
       ]
     },
     {
@@ -492,15 +967,40 @@
           "reference": "He gave me a key."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Can you explain me this rule? Please send it me. Используй нейтральный вариант.",
+          "reference": "Can you explain this rule to me? Please send it to me.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что купил маме книгу и объяснил ей правила.",
           "reference": "I bought my mother a book and explained the rules to her."
+        },
+        {
+          "phase": "application",
+          "prompt": "На работе сообщи, что отправил коллеге файл, сделал ему копию и объяснил ему задачу.",
+          "reference": "I sent my colleague the file, made a copy for him and explained the task to him.",
+          "criterion": "Проверить конструкции send, make for и explain to; допустимы естественные модели и singular they."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: Please explain me the problem.",
           "reference": "Please explain the problem to me."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Give/send/show + person + thing или thing + to person; buy/make + person + thing или thing + for person. Explain/describe обычно thing + to person."
+        },
+        {
+          "type": "contrast",
+          "text": "She bought me a coffee = She bought a coffee for me. При местоимении вещи часто естественнее Give it to me, чем Give me it."
+        }
+      ],
+      "extra_examples": [
+        "He showed us the photos. He explained the problem to us."
       ]
     },
     {
@@ -517,15 +1017,40 @@
           "reference": "He drives carefully."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: He speaks slow and writes very good.",
+          "reference": "He speaks slowly and writes very well.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши, как человек объясняет правило и как быстро работает.",
           "reference": "She explains the rule clearly and works quickly."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши коллегу: она быстро работает, внимательно читает инструкции и хорошо объясняет сложные вещи.",
+          "reference": "She works quickly, reads instructions carefully and explains difficult things well.",
+          "criterion": "Проверить три наречия образа действия, включая well."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что он хорошо готовит.",
           "reference": "He cooks well."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Adjective описывает существительное/состояние после linking verb; adverb характеризует действие. Обычно adjective + -ly, но fast, hard, well — отдельные формы."
+        },
+        {
+          "type": "contrast",
+          "text": "He works hard — усердно; he hardly works — почти не работает. Good — прилагательное, well — наречие или прилагательное о здоровье."
+        }
+      ],
+      "extra_examples": [
+        "The soup tastes good. She cooks very well."
       ]
     },
     {
@@ -542,15 +1067,40 @@
           "reference": "The woman who called me works here."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: The woman called me works here. The book that I bought it is great.",
+          "reference": "The woman who called me works here. The book that I bought is great.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши предмет, который ты купил вчера, и человека, который помог.",
           "reference": "The phone I bought yesterday works well. The person who helped me was kind."
+        },
+        {
+          "phase": "application",
+          "prompt": "В бюро находок опиши сумку, которую оставил вчера, и человека, который видел её.",
+          "reference": "I'm looking for the bag (that) I left yesterday and the person who saw it.",
+          "criterion": "Проверить object relative и subject relative без дублирования объекта."
         },
         {
           "phase": "retention",
           "prompt": "Соедини: I need a tool. It cuts paper.",
           "reference": "I need a tool that cuts paper."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Relative clause уточняет, о ком/чём речь: who/that для людей, which/that для вещей. Если местоимение субъект, не опускай его."
+        },
+        {
+          "type": "contrast",
+          "text": "The man who called me — who субъект; the man (who) I called — who объект, его можно опустить. Без запятых для defining clause."
+        }
+      ],
+      "extra_examples": [
+        "I need a charger that works with this phone."
       ]
     },
     {
@@ -567,15 +1117,40 @@
           "reference": "Turn it off."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Turn off it. Look the children after.",
+          "reference": "Turn it off. Look after the children.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Попроси забрать посылку и включить свет, используя местоимения.",
           "reference": "Pick it up and turn it on."
+        },
+        {
+          "phase": "application",
+          "prompt": "Друг собирается выйти: попроси его надеть куртку, забрать ключи и выключить свет, заменив предметы местоимениями.",
+          "reference": "Put it on, pick them up and turn it off.",
+          "criterion": "Проверить положение it/them между глаголом и частицей."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: Put on them (shoes).",
           "reference": "Put them on."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "У separable phrasal verbs существительное может стоять до/после частицы: pick up the bag / pick the bag up. Местоимение между: pick it up."
+        },
+        {
+          "type": "contrast",
+          "text": "Look after — неотделяемое: look after them, не look them after. Учить глагол вместе с моделью."
+        }
+      ],
+      "extra_examples": [
+        "Put your coat on. Put it on. Look after the dog."
       ]
     },
     {
@@ -592,15 +1167,40 @@
           "reference": "B isn't as cheap as A."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: My phone is as newer as yours. This room isn't as more comfortable as that one.",
+          "reference": "My phone is as new as yours. This room isn't as comfortable as that one.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сравни два автобуса по скорости и удобству.",
           "reference": "This bus is as fast as that one, but it isn't as comfortable."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сравни две квартиры: первая такая же светлая, как вторая, но не такая большая.",
+          "reference": "The first flat is as bright as the second, but it isn't as big.",
+          "criterion": "Проверить равенство и неравенство через as...as."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что фильм не такой интересный, как книга.",
           "reference": "The film isn't as interesting as the book."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "As + обычная форма adjective/adverb + as. Not as/so ... as выражает меньшую степень. Для количества as many/much ... as."
+        },
+        {
+          "type": "contrast",
+          "text": "The bike isn't as fast as the car = The car is faster. Не используй faster внутри as...as."
+        }
+      ],
+      "extra_examples": [
+        "This route is just as safe as the other one."
       ]
     },
     {
@@ -617,15 +1217,40 @@
           "reference": "I used to play tennis every week."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Did you used to work here? I used to working here (раньше работал).",
+          "reference": "Did you use to work here? I used to work here.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи о двух прежних привычках, которых больше нет.",
           "reference": "I used to get up late and I used to drive to work."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи, что раньше ездил на работу на машине, а теперь ходишь пешком; раньше не любил кофе, теперь любишь.",
+          "reference": "I used to drive to work, but now I walk. I didn't use to like coffee, but now I do.",
+          "criterion": "Проверить used to и didn't use to с ясным временным контрастом."
         },
         {
           "phase": "retention",
           "prompt": "Спроси, жил ли собеседник раньше здесь.",
           "reference": "Did you use to live here?"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Used to + base описывает прошлую привычку или состояние, обычно с контрастом сейчас. В вопросе/отрицании: did ... use to; didn't use to."
+        },
+        {
+          "type": "contrast",
+          "text": "I used to live in a village — раньше жил. I lived there in 2019 — просто прошлый факт. Не путай used to с be used to + -ing, которое изучается на B1."
+        }
+      ],
+      "extra_examples": [
+        "We used to play outside, but now we play online."
       ]
     },
     {
@@ -642,15 +1267,40 @@
           "reference": "It rained, so we stayed inside."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: Although it was raining, but we went out. Because we were late, so we took a taxi.",
+          "reference": "Although it was raining, we went out. Because we were late, we took a taxi.",
+          "criterion": "Оцени целевую конструкцию по смыслу задачи; различай исправленный дефект и незавершённое исправление. Принимай корректные альтернативы."
+        },
+        {
           "phase": "transfer",
           "prompt": "Расскажи, почему опоздал, что сделал затем и какой был результат.",
           "reference": "I missed the train because I woke up late. Then I took a taxi, so I arrived on time."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи, что поезд отменили, поэтому ты сел на автобус, потом позвонил в гостиницу; хотя опоздал, номер сохранили.",
+          "reference": "The train was cancelled, so I took a bus. Then I called the hotel. Although I was late, they kept my room.",
+          "criterion": "Проверить причинно-следственную связь, порядок и уступку."
         },
         {
           "phase": "retention",
           "prompt": "Объедини: I was tired. I finished the work. Используй although.",
           "reference": "Although I was tired, I finished the work."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Because вводит причину, so — следствие, although/but — уступку или контраст. Then/after that указывают порядок."
+        },
+        {
+          "type": "contrast",
+          "text": "Because the bus was late, I walked. The bus was late, so I walked. Не ставь because и so в одной обычной паре главной и придаточной части."
+        }
+      ],
+      "extra_examples": [
+        "Although the shop was crowded, we found what we needed."
       ]
     }
   ]

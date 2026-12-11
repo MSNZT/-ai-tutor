@@ -18,9 +18,18 @@
       "text": "First conditional: if + present, will/can/imperative + base для реального возможного условия. В обычной if-части не нужен will."
     },
     {
+      "type": "form",
+      "text": "If + Present Simple, результат с will/can или императивом. Порядок частей свободен; начальное if обычно отделяют запятой."
+    },
+    {
+      "type": "contrast",
+      "text": "If you call, I'll answer — обещание при возможном условии. If I were free, I'd come — гипотеза, которую позже изучаем как second conditional."
+    },
+    {
       "type": "example",
       "examples": [
-        "If it rains, we'll stay home."
+        "If it rains, we'll stay home.",
+        "If you feel tired, take a break."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: If we will leave now, we will catch the train.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Обещай, что позвонишь, если опоздаешь.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Согласуй доставку: если курьер приедет после шести, позвонишь соседу; если не дозвонится, пусть оставит посылку у стойки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

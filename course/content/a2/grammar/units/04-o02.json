@@ -18,9 +18,18 @@
       "text": "Too + adjective — слишком, adjective + enough — достаточно, enough + noun. Too/enough + to-infinitive описывает возможность действия."
     },
     {
+      "type": "form",
+      "text": "Too + adjective/adverb; adjective/adverb + enough; enough + noun. Возможность действия часто выражает to-infinitive."
+    },
+    {
+      "type": "contrast",
+      "text": "Very expensive — просто высокая цена. Too expensive to buy — цена мешает покупке. Not cheap enough может передавать тот же недостаток."
+    },
+    {
       "type": "example",
       "examples": [
-        "It's too heavy to carry. It's warm enough. We have enough time."
+        "It's too heavy to carry. It's warm enough. We have enough time.",
+        "The box is light enough to carry. We don't have enough space."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This chair is enough comfortable. We haven't time enough to wait. Используй обычный разговорный порядок.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что сумка слишком тяжёлая и у тебя недостаточно времени.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни, почему не покупаешь диван: он слишком широкий для комнаты, а денег недостаточно для доставки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

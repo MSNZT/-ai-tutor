@@ -18,9 +18,18 @@
       "text": "As + adjective/adverb + as — равенство; not as...as — меньшая степень. Не добавляй comparative между as."
     },
     {
+      "type": "form",
+      "text": "As + обычная форма adjective/adverb + as. Not as/so ... as выражает меньшую степень. Для количества as many/much ... as."
+    },
+    {
+      "type": "contrast",
+      "text": "The bike isn't as fast as the car = The car is faster. Не используй faster внутри as...as."
+    },
+    {
       "type": "example",
       "examples": [
-        "This room is as big as that one."
+        "This room is as big as that one.",
+        "This route is just as safe as the other one."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.06.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: My phone is as newer as yours. This room isn't as more comfortable as that one.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.06.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сравни два автобуса по скорости и удобству.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сравни две квартиры: первая такая же светлая, как вторая, но не такая большая.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

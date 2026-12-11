@@ -18,9 +18,18 @@
       "text": "Наречие образа действия часто после глагола или его объекта. Adjective описывает предмет; adverb — действие. Good/well и fast — важные исключения."
     },
     {
+      "type": "form",
+      "text": "Adjective описывает существительное/состояние после linking verb; adverb характеризует действие. Обычно adjective + -ly, но fast, hard, well — отдельные формы."
+    },
+    {
+      "type": "contrast",
+      "text": "He works hard — усердно; he hardly works — почти не работает. Good — прилагательное, well — наречие или прилагательное о здоровье."
+    },
+    {
       "type": "example",
       "examples": [
-        "She speaks English well. He drives carefully."
+        "She speaks English well. He drives carefully.",
+        "The soup tastes good. She cooks very well."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.05.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: He speaks slow and writes very good.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.05.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши, как человек объясняет правило и как быстро работает.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.05.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши коллегу: она быстро работает, внимательно читает инструкции и хорошо объясняет сложные вещи.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

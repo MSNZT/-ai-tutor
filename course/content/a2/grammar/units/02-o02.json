@@ -18,9 +18,18 @@
       "text": "Zero conditional: if/when + present, present для обычных следствий и закономерностей. Речь не об одном будущем событии."
     },
     {
+      "type": "form",
+      "text": "В обычном zero conditional обе части в Present Simple. When подчёркивает повторяемость или ожидаемость, if — условие."
+    },
+    {
+      "type": "contrast",
+      "text": "If I miss the bus, I walk to work — привычный сценарий. If I miss the bus tomorrow, I'll walk — один будущий случай."
+    },
+    {
       "type": "example",
       "examples": [
-        "If you heat ice, it melts."
+        "If you heat ice, it melts.",
+        "When the battery is low, the screen goes dark."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь правило для любого случая: If water will freeze, it expands.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши правило: при нажатии кнопки свет включается.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши две общие инструкции для приложения: если пароль неверный, появляется ошибка; если пользователь нажимает кнопку, открывается меню.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Past Simple для законченного времени (yesterday, in 2020); Present Perfect для связи с настоящим или опыта без законченной даты. Контекст важнее отдельных маркеров."
     },
     {
+      "type": "form",
+      "text": "Past Simple привязывает завершённое событие к прошлому; Present Perfect рассматривает его из настоящего. В законченном периоде last week, yesterday выбирай Past Simple."
+    },
+    {
+      "type": "contrast",
+      "text": "Today/this week могут сопровождать обе формы: I've made three calls today (итог пока открыт); I made three calls this morning (утро закончилось)."
+    },
+    {
       "type": "example",
       "examples": [
-        "I've been to Rome. I went there last year."
+        "I've been to Rome. I went there last year.",
+        "I've lost my wallet. I last saw it on Monday."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.01.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I've met Sam in 2024. I know him since then.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.01.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи об опыте поездки и уточни, когда ездил.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.01.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи врачу, что никогда раньше не принимал это лекарство, но вчера принял другое.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

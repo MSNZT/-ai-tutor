@@ -18,9 +18,18 @@
       "text": "Defining relative clause идентифицирует человека/предмет: who/that для человека, which/that для предмета. Без запятых. Object relative pronoun иногда опускают."
     },
     {
+      "type": "form",
+      "text": "Relative clause уточняет, о ком/чём речь: who/that для людей, which/that для вещей. Если местоимение субъект, не опускай его."
+    },
+    {
+      "type": "contrast",
+      "text": "The man who called me — who субъект; the man (who) I called — who объект, его можно опустить. Без запятых для defining clause."
+    },
+    {
       "type": "example",
       "examples": [
-        "The man who called is here. The book I bought is useful."
+        "The man who called is here. The book I bought is useful.",
+        "I need a charger that works with this phone."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.06.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: The woman called me works here. The book that I bought it is great.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.06.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши предмет, который ты купил вчера, и человека, который помог.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В бюро находок опиши сумку, которую оставил вчера, и человека, который видел её.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

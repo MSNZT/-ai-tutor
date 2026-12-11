@@ -18,9 +18,18 @@
       "text": "Object pronoun обозначает другого или объект, reflexive — того же участника или эмфазу. Не употребляй reflexive после каждого бытового действия."
     },
     {
+      "type": "form",
+      "text": "Reflexive: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. Нужен при совпадении агента и объекта или для усиления."
+    },
+    {
+      "type": "contrast",
+      "text": "She hurt her — другую женщину; she hurt herself — себя. I washed обычно без myself; I did it myself подчёркивает самостоятельность."
+    },
+    {
       "type": "example",
       "examples": [
-        "She saw him. She saw herself in the mirror."
+        "She saw him. She saw herself in the mirror.",
+        "He introduced himself. I introduced him to my friends."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Anna introduced her to us (сама представилась). We did the job ourself.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что Анна представилась и я помог ей.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В рассказе о ремонте скажи, что ты сам собрал стол, а друг поранился и ты помог ему.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

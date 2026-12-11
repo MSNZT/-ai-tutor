@@ -18,9 +18,18 @@
       "text": "Can выражает способность или разрешение, could — прошлую общую способность или вежливую просьбу. May формальнее для разрешения."
     },
     {
+      "type": "form",
+      "text": "Can/could/may + base. Can I...? обычное разрешение; Could I...? вежливее; May I...? формальнее. Could описывает также общую способность в прошлом."
+    },
+    {
+      "type": "contrast",
+      "text": "I could swim when I was five — способность. Could you open the door? — просьба сейчас. Не путай прошедшую способность с конкретным успешным действием."
+    },
+    {
       "type": "example",
       "examples": [
-        "Can I sit here? I could swim at six."
+        "Can I sit here? I could swim at six.",
+        "May I come in? My grandfather could speak three languages."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: May I to borrow your pen? When I was six, I can read.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи, что в детстве умел плавать, и попроси разрешения взять книгу.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.03.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В архиве формально попроси разрешения сфотографировать документ, а затем расскажи, что в детстве умел читать по-французски.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Used to + base описывает прошлую привычку или состояние, уже не актуальные. Did you use to...? Didn't use to..."
     },
     {
+      "type": "form",
+      "text": "Used to + base описывает прошлую привычку или состояние, обычно с контрастом сейчас. В вопросе/отрицании: did ... use to; didn't use to."
+    },
+    {
+      "type": "contrast",
+      "text": "I used to live in a village — раньше жил. I lived there in 2019 — просто прошлый факт. Не путай used to с be used to + -ing, которое изучается на B1."
+    },
+    {
       "type": "example",
       "examples": [
-        "I used to live in Madrid."
+        "I used to live in Madrid.",
+        "We used to play outside, but now we play online."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.a2.grammar.06.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: Did you used to work here? I used to working here (раньше работал).",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.a2.grammar.06.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Расскажи о двух прежних привычках, которых больше нет.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.a2.grammar.06.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи, что раньше ездил на работу на машине, а теперь ходишь пешком; раньше не любил кофе, теперь любишь.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

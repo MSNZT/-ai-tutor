@@ -135,3 +135,6 @@ Draft.14 CI run 48676144219 passed. User supplied actual draft.13 unguided Gemma
 ## Draft.16 A1 grammar expansion
 
 Draft.15 final CI 48676745968 passed; real Gemma benchmark rerun underway on learner hardware, not repeated here. All 26 A1 grammar outcomes expanded, 52 new practice tasks with task-specific private criteria, 26 new examples and 52 teaching steps. A0–A1 grammar 42/134 expanded outcomes; 620 grammar and 2,772 total practice prompts. Regression asserts stage order, private key separation and exact delayed boundary for A1. No changes to grading implementation or the 36-case benchmark, so the ongoing draft.15 run remains useful. No new release gate passed; no new actual learner/model test; V1 unchanged. Version 2.0.0-draft.16; no automatic migration. Next expand A2–C1, lexical coverage, independent diagnostics and authentic modality practice. CI pending.
+
+## Draft.17 A2 grammar expansion
+Draft.16 CI 48677311409 passed. Expanded all 26 A2 grammar outcomes, 52 new practice tasks and 52 teaching steps, 26 examples, private scoring criteria; original prompts/IDs unchanged. A0–A2 now 68/134 expanded outcomes; 672 grammar and 2,824 total practice prompts. No new release gate passed, no real model inference; benchmark unchanged. Version pinned, no automatic migration. Next B1–C1 expansion. CI pending.
