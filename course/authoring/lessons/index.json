@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "routes": [
     {
       "route_id": "a0.foundation.v1",
@@ -13,7 +13,8 @@
       "level": "A0",
       "phase": "a0.phase.02",
       "path": "a0_personal.json",
-      "requires": "a0.foundation.v1"
+      "requires": "a0.foundation.v1",
+      "extension": "a0_personal_recipes.json"
     }
   ]
 }
