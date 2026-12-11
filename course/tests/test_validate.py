@@ -322,6 +322,7 @@ class TestCourseValidator(unittest.TestCase):
         for u in units:
             lesson = p.material(u["id"])
             domains[lesson["domain"]] += 1
+            self.assertGreater(len(lesson["instructions"]), 200)
             self.assertNotIn("tasks", lesson)
             self.assertNotIn("segments", lesson)
             for task in p.list_tasks(u["id"]):
@@ -341,6 +342,17 @@ class TestCourseValidator(unittest.TestCase):
         self.assertEqual(domains, {"listening":29,"phonology":28})
         self.assertEqual(modes, {"hear":77,"say":29,"hear_say":8})
         self.assertEqual(len(clips), 85)
+
+    def test_audio_teaching_prompt_repairs(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        endings = p.list_tasks("material.en.a1.phonology.01.o03.audio")[0]
+        for word in ("cats", "dogs", "buses", "worked", "played", "wanted"):
+            self.assertNotIn(word, endings["prompt"].lower())
+        self.assertEqual(endings["modality"], "hear")
+        repair = p.list_tasks("material.en.b1.phonology.02.o02.audio")
+        self.assertIn("13 или 30", repair[0]["prompt"])
+        self.assertIn("Выбери любое", repair[1]["prompt"])
+        self.assertTrue(all(t["modality"] == "hear_say" for t in repair))
 
     def test_audio_script_missing(self):
         e = module.load(self.root, "manifest.json")["audio_scoring"][0]
