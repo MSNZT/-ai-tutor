@@ -355,3 +355,24 @@ Guided runtime regression follow-up: deterministic answer to explicit instructio
 - Explicit same-lesson deferral is now durable: separate guided_deferred_steps table, correct pinned digest, no completed count or diagnostic evidence. Only practice steps can be deferred and only if a fresh step remains in that lesson. Models/study cannot be skipped; retry deferred steps in original order before opening another lesson. Profile deletion clears both kinds of state. Native UI exposes a recovery choice and separate deferred count.
 - Four regression tests cover audit inventory, deferral persistence/ordering, profile isolation/delete and actual desktop recovery protocol. Full CI and Mac runtime still need verification.
 - Next: explicitly map bank tasks/lexical senses to taught subskills rather than treat all tasks in a mapped outcome as unlocked; complete missing phonology/listening instruction, then author phase 03–04. Later add actual pedagogical prerequisite graph and cross-lesson delayed remediation with separate exposure/response evidence. No random exercise fallback and no claim that all thousands of existing exercises are already connected to guided lessons.
+
+
+### System audit — mandatory gate before further course expansion
+
+Canonical findings and acceptance matrix: [SYSTEM_AUDIT.md](SYSTEM_AUDIT.md).
+The integrated audit in CI traverses every outcome, practice task, independent
+diagnostic pair, guided step, release gate and audio requirement. Baseline
+4,662 practice tasks, 1,708 review tasks, 742 diagnostics, 188 planned clips,
+97 blocked practice tasks and 108 blocked diagnostic pairs in the no-reviewed-
+audio, 60-second formative desktop configuration. 343 outcomes lack a guided
+route mapping, 237 guided steps lack explicit case alignment. No pedagogical
+release claim. Typed guided observations now persist assistance, modality,
+and reviewed-transcript status; old observations remain ungraded history.
+Release validation rejects arbitrary evidence files and requires all phases;
+the integrated release check runs in CI. Offline provider default restored,
+optional phoneme failures are nonfatal, overlapping interactive operations
+rejected and session-end status no longer calls unfinished work complete.
+Follow the issue IDs and closure criteria in SYSTEM_AUDIT.md instead of
+authoring more cards without resolving the shared contracts. Actual per-skill
+alignment, dependency graph, adaptive review, full route completion, calibrated
+grading, real audio and learner validation remain open.
