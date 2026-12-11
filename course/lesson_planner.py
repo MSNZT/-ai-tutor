@@ -19,20 +19,22 @@ _ONES=("zero","one","two","three","four","five","six","seven","eight","nine","te
        "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen")
 _TENS=("","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety")
 
+def cardinal_words(n):
+    if type(n) is not int or not 0<=n<=100:
+        raise ValueError("Unsupported cardinal")
+    if n<20:
+        return _ONES[n]
+    if n==100:
+        return "one hundred"
+    return _TENS[n//10]+(" "+_ONES[n%10] if n%10 else "")
+
 def spoken_normalize(text):
     """Cardinal digits may be an ASR rendering of actual speech.
 
     Not a writing/dictation rule; no correction toward an expected answer.
     """
     def cardinal(word):
-        if not re.fullmatch(r"0|[1-9][0-9]?|100",word):
-            return word
-        n=int(word)
-        if n<20:
-            return _ONES[n]
-        if n==100:
-            return "one hundred"
-        return _TENS[n//10]+(" "+_ONES[n%10] if n%10 else "")
+        return cardinal_words(int(word)) if re.fullmatch(r"0|[1-9][0-9]?|100",word) else word
     return " ".join(cardinal(word) for word in normalize(text).split())
 
 _UNAMBIGUOUS_CONTRACTIONS={
@@ -129,6 +131,15 @@ class LessonPlan:
         if "extension" in entry:
             extension_raw=(root/entry["extension"]).read_bytes()
             extension=json.loads(extension_raw)
+            if extension.get("schema_version")==4:
+                if __package__:
+                    from .guided_templates import compile_extension
+                else:
+                    from guided_templates import compile_extension
+                extension=compile_extension(course,extension)
+                # The expanded lesson bytes also pin the compiler/material
+                # output. Changes require an explicit progress migration.
+                extension_raw+=b"\\0"+json.dumps(extension,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")
             if set(extension)!={"schema_version","route_id","level","phase","status","lessons"} or extension["schema_version"]!=3 or extension["status"]!="draft" or (extension["route_id"],extension["level"],extension["phase"])!=(self.route_id,level,phase) or not extension["lessons"]:
                 raise ValueError("Invalid guided route extension")
             self.lessons.extend(extension["lessons"])
@@ -147,6 +158,17 @@ class LessonPlan:
             if not all(isinstance(lesson[k],str) and lesson[k].strip() for k in ("title","intro","goal")):
                 raise ValueError("Missing lesson introduction")
             for step in lesson["steps"]:
+                if schema==3 and step.get("kind")=="number":
+                    if set(step)!={"id","kind","instruction","cue","accept","value"} or not isinstance(step["id"],str) or not step["id"].startswith(lesson["id"]+".") or step["id"] in self.steps or not isinstance(step["instruction"],str) or not step["instruction"].strip() or step["cue"]:
+                        raise ValueError("Invalid guided number step")
+                    number=cardinal_words(step["value"])
+                    if step["accept"]!=[number,"number "+number]:
+                        raise ValueError("Invalid cardinal response")
+                    parts=number.split() if 20<step["value"]<100 else [number]
+                    if any(part not in known and "number "+part not in known for part in parts):
+                        raise ValueError("Number composition before modeled components")
+                    self.steps[step["id"]]=(lesson,step)
+                    continue
                 if schema==3 and step.get("kind")=="conversation":
                     if __package__:
                         from .guided_conversation import validate_step
@@ -234,8 +256,10 @@ class LessonPlan:
         if kind in ("listen_choice","dictation"):
             if not step["cue"].strip() or step["stimulus"]:
                 raise ValueError("Audio-only task must hide its stimulus")
-        elif step["cue"] or not step["stimulus"].strip():
-            raise ValueError("Written task must use a visible stimulus, not an audio cue")
+        elif not step["stimulus"].strip() or (kind!="study" and step["cue"]):
+            raise ValueError("Written task must use a visible stimulus")
+        if kind=="study" and step["cue"] and not elementary_audio(step["cue"]):
+            raise ValueError("Study audio must use an elementary modeled sequence")
         if kind=="study" and accept!=["continue"]:
             raise ValueError("Study only records explicit acknowledgement")
         if kind in ("listen_choice","read_choice"):
