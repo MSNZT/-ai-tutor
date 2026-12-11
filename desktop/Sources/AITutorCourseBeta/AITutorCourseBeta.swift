@@ -14,7 +14,7 @@ struct Turn: Identifiable {
 @MainActor
 final class BetaClient: ObservableObject {
     @Published var phase = "off"
-    @Published var provider = ProcessInfo.processInfo.environment["DEEPSEEK_API_KEY"]?.isEmpty == false ? "deepseek" : "local"
+    @Published var provider = "local"
     @Published var activeProvider = ""
     @Published var confirm = false
     @Published var manualSend = UserDefaults.standard.object(forKey:"betaManualSend") as? Bool ?? true {
