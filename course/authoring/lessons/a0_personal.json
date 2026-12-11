@@ -1,0 +1,854 @@
+{
+  "schema_version": 2,
+  "route_id": "a0.personal.v1",
+  "level": "A0",
+  "phase": "a0.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "name_questions",
+      "title": "Как спросить имя",
+      "intro": "Привет! В прошлых уроках ты научился представляться. Сегодня поменяемся ролями: не только ответим, но и сами зададим вопрос. Начнём со знакомого диалога.",
+      "goal": "Спросить имя собеседника и ответить на встречный вопрос",
+      "outcomes": [
+        "en.a0.grammar.03.o01",
+        "en.a0.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "name_questions.01",
+          "kind": "respond",
+          "instruction": "Давай начнём с короткого приветствия. Ответь по-английски.",
+          "cue": "Hi!",
+          "accept": [
+            "hi",
+            "hello"
+          ]
+        },
+        {
+          "id": "name_questions.02",
+          "kind": "personal",
+          "instruction": "Я задам знакомый вопрос. Назови своё имя или выбери вымышленное.",
+          "cue": "What's your name?",
+          "accept": [
+            "my name is",
+            "i am",
+            "i'm"
+          ],
+          "example": "my name is sam"
+        },
+        {
+          "id": "name_questions.03",
+          "kind": "model",
+          "instruction": "Помнишь вопрос What's your name? Можно произнести и полную форму: What is your name? Повтори её за мной.",
+          "cue": "What is your name?",
+          "accept": [
+            "what is your name"
+          ]
+        },
+        {
+          "id": "name_questions.04",
+          "kind": "recall",
+          "instruction": "Теперь ты задаёшь вопрос. Спроси, как меня зовут. Можно использовать любую из двух знакомых форм.",
+          "cue": "",
+          "accept": [
+            "what's your name",
+            "what is your name"
+          ]
+        },
+        {
+          "id": "name_questions.05",
+          "kind": "model",
+          "instruction": "Когда ты уже ответил на вопрос, можно коротко спросить And you? — «А ты?». Послушай и повтори.",
+          "cue": "And you?",
+          "accept": [
+            "and you"
+          ]
+        },
+        {
+          "id": "name_questions.06",
+          "kind": "respond",
+          "instruction": "В нашей игре я спрашиваю твоё имя. Представь, что ты уже ответил. Теперь задай короткий встречный вопрос «А ты?».",
+          "cue": "What's your name?",
+          "accept": [
+            "and you"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be_negative",
+      "title": "Как сказать «не»",
+      "intro": "Привет! Сегодня научимся сказать, что что-то не так. Возьмём знакомые I am, he is, she is и добавим одно маленькое слово.",
+      "goal": "Отрицать простое утверждение с be",
+      "outcomes": [
+        "en.a0.grammar.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "be_negative.01",
+          "kind": "model",
+          "instruction": "I am not Sam — «Я не Сэм». После am ставим not — «не». Повтори целую фразу.",
+          "cue": "I am not Sam.",
+          "accept": [
+            "i am not sam"
+          ]
+        },
+        {
+          "id": "be_negative.02",
+          "kind": "model",
+          "instruction": "В разговоре можно сократить I am до I'm: I'm not Sam. Повтори.",
+          "cue": "I'm not Sam.",
+          "accept": [
+            "i'm not sam"
+          ]
+        },
+        {
+          "id": "be_negative.03",
+          "kind": "model",
+          "instruction": "He is not here — «Его здесь нет». Послушай, где стоит not, и повтори.",
+          "cue": "He is not here.",
+          "accept": [
+            "he is not here"
+          ]
+        },
+        {
+          "id": "be_negative.04",
+          "kind": "model",
+          "instruction": "Is not часто сокращают до isn't. She isn't here — «Её здесь нет». Повтори.",
+          "cue": "She isn't here.",
+          "accept": [
+            "she isn't here"
+          ]
+        },
+        {
+          "id": "be_negative.05",
+          "kind": "respond",
+          "instruction": "В нашей игре тебя зовут Анна. Я ошибочно назову тебя Сэмом. Скажи, что ты не Сэм.",
+          "cue": "You are Sam.",
+          "accept": [
+            "i am not sam",
+            "i'm not sam"
+          ]
+        },
+        {
+          "id": "be_negative.06",
+          "kind": "recall",
+          "instruction": "Скажи по-английски, что его здесь нет. Мы уже учили эту фразу.",
+          "cue": "",
+          "accept": [
+            "he is not here"
+          ]
+        },
+        {
+          "id": "be_negative.07",
+          "kind": "recall",
+          "instruction": "А теперь скажи, что её здесь нет, с сокращением.",
+          "cue": "",
+          "accept": [
+            "she isn't here"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short_answers",
+      "title": "Короткие ответы на вопросы",
+      "intro": "Привет! Мы уже говорили yes и no. Сегодня сделаем ответы чуть полнее: «Да, это я» и «Нет, это не я». Потом разыграем две ситуации.",
+      "goal": "Ответить на общий вопрос с be короткой фразой",
+      "outcomes": [
+        "en.a0.grammar.02.o04",
+        "en.a0.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "short_answers.01",
+          "kind": "model",
+          "instruction": "Are you Sam? — «Ты Сэм?» В вопросе are стоит перед you. Повтори вопрос.",
+          "cue": "Are you Sam?",
+          "accept": [
+            "are you sam"
+          ]
+        },
+        {
+          "id": "short_answers.02",
+          "kind": "model",
+          "instruction": "Если ответ положительный, скажи Yes, I am — «Да». Повтори всю короткую фразу.",
+          "cue": "Yes, I am.",
+          "accept": [
+            "yes i am"
+          ]
+        },
+        {
+          "id": "short_answers.03",
+          "kind": "model",
+          "instruction": "Если нет, скажи No, I'm not — «Нет». Послушай и повтори.",
+          "cue": "No, I'm not.",
+          "accept": [
+            "no i'm not"
+          ]
+        },
+        {
+          "id": "short_answers.04",
+          "kind": "respond",
+          "instruction": "Сегодня в игре ты Сэм. Ответь полной короткой фразой.",
+          "cue": "Are you Sam?",
+          "accept": [
+            "yes i am"
+          ]
+        },
+        {
+          "id": "short_answers.05",
+          "kind": "respond",
+          "instruction": "Теперь в игре ты Анна. Ответь отрицательно полной короткой фразой.",
+          "cue": "Are you Sam?",
+          "accept": [
+            "no i'm not"
+          ]
+        },
+        {
+          "id": "short_answers.06",
+          "kind": "recall",
+          "instruction": "Мы поменялись ролями. Спроси, Сэм ли я.",
+          "cue": "",
+          "accept": [
+            "are you sam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "title": "Откуда ты?",
+      "intro": "Привет! Сегодня познакомимся с вопросом о стране и научимся отвечать. Для примеров используем две страны, а не угадываем, где ты живёшь.",
+      "goal": "Спросить, откуда собеседник, и ответить о стране",
+      "outcomes": [
+        "en.a0.grammar.03.o02",
+        "en.a0.lexis.02.o02",
+        "en.a0.pragmatics.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "origin.01",
+          "kind": "model",
+          "instruction": "Where are you from? — «Откуда ты?» Послушай и повтори вопрос целиком.",
+          "cue": "Where are you from?",
+          "accept": [
+            "where are you from"
+          ]
+        },
+        {
+          "id": "origin.02",
+          "kind": "model",
+          "instruction": "From означает «из». I'm from Germany — «Я из Германии». Повтори.",
+          "cue": "I'm from Germany.",
+          "accept": [
+            "i'm from germany"
+          ]
+        },
+        {
+          "id": "origin.03",
+          "kind": "model",
+          "instruction": "Poland — Польша. I'm from Poland — «Я из Польши». Повтори.",
+          "cue": "I'm from Poland.",
+          "accept": [
+            "i'm from poland"
+          ]
+        },
+        {
+          "id": "origin.04",
+          "kind": "respond",
+          "instruction": "Представь, что твой персонаж из Польши. Ответь на мой вопрос.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i'm from poland"
+          ]
+        },
+        {
+          "id": "origin.05",
+          "kind": "respond",
+          "instruction": "Теперь персонаж из Германии. Ответь на тот же вопрос с другими данными.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i'm from germany"
+          ]
+        },
+        {
+          "id": "origin.06",
+          "kind": "recall",
+          "instruction": "Пора узнать мою страну. Задай мне вопрос «Откуда ты?»",
+          "cue": "",
+          "accept": [
+            "where are you from"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "title": "Где ты сейчас?",
+      "intro": "Привет! В прошлый раз мы спрашивали, откуда человек. Сегодня разберём другой вопрос — где он находится прямо сейчас. Эти две фразы не означают одно и то же.",
+      "goal": "Различать место происхождения и текущее место",
+      "outcomes": [
+        "en.a0.grammar.03.o02",
+        "en.a0.lexis.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "location.01",
+          "kind": "model",
+          "instruction": "Where are you? — «Где ты?» Здесь не нужно from. Повтори вопрос.",
+          "cue": "Where are you?",
+          "accept": [
+            "where are you"
+          ]
+        },
+        {
+          "id": "location.02",
+          "kind": "model",
+          "instruction": "In означает «в». I'm in Berlin — «Я в Берлине». Повтори.",
+          "cue": "I'm in Berlin.",
+          "accept": [
+            "i'm in berlin"
+          ]
+        },
+        {
+          "id": "location.03",
+          "kind": "model",
+          "instruction": "Warsaw — Варшава. I'm in Warsaw — «Я в Варшаве». Повтори.",
+          "cue": "I'm in Warsaw.",
+          "accept": [
+            "i'm in warsaw"
+          ]
+        },
+        {
+          "id": "location.04",
+          "kind": "respond",
+          "instruction": "Твой персонаж сейчас в Варшаве, но родом из Германии. Ответь только на вопрос, где он сейчас.",
+          "cue": "Where are you?",
+          "accept": [
+            "i'm in warsaw"
+          ]
+        },
+        {
+          "id": "location.05",
+          "kind": "respond",
+          "instruction": "У того же персонажа спрашиваю, откуда он. Ответь о стране, а не о городе, где он сейчас.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i'm from germany"
+          ]
+        },
+        {
+          "id": "location.06",
+          "kind": "recall",
+          "instruction": "Хочешь узнать, где я сейчас. Задай подходящий вопрос.",
+          "cue": "",
+          "accept": [
+            "where are you"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Кто это и чем занимается?",
+      "intro": "Привет! Сегодня познакомимся с вопросом «Кто она?» и тремя профессиями. Сначала послушаем готовые примеры, затем представим людей друг другу.",
+      "goal": "Назвать человека и знакомую профессию",
+      "outcomes": [
+        "en.a0.grammar.03.o02",
+        "en.a0.lexis.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "identity.01",
+          "kind": "model",
+          "instruction": "Who is she? — «Кто она?» Повтори вопрос.",
+          "cue": "Who is she?",
+          "accept": [
+            "who is she"
+          ]
+        },
+        {
+          "id": "identity.02",
+          "kind": "model",
+          "instruction": "She is Anna — «Она Анна». Повтори.",
+          "cue": "She is Anna.",
+          "accept": [
+            "she is anna"
+          ]
+        },
+        {
+          "id": "identity.03",
+          "kind": "model",
+          "instruction": "Doctor — врач. She is a doctor — «Она врач». Перед названием одной профессии в этих примерах ставим a. Повтори.",
+          "cue": "She is a doctor.",
+          "accept": [
+            "she is a doctor"
+          ]
+        },
+        {
+          "id": "identity.04",
+          "kind": "model",
+          "instruction": "Teacher — учитель. He is a teacher — «Он учитель». Повтори.",
+          "cue": "He is a teacher.",
+          "accept": [
+            "he is a teacher"
+          ]
+        },
+        {
+          "id": "identity.05",
+          "kind": "model",
+          "instruction": "Student — студент. I am a student — «Я студент». Повтори.",
+          "cue": "I am a student.",
+          "accept": [
+            "i am a student"
+          ]
+        },
+        {
+          "id": "identity.06",
+          "kind": "respond",
+          "instruction": "Представь, что я показываю Анну и хочу узнать, кто она. Назови её по имени.",
+          "cue": "Who is she?",
+          "accept": [
+            "she is anna"
+          ]
+        },
+        {
+          "id": "identity.07",
+          "kind": "recall",
+          "instruction": "Представь, что мы знакомим двух людей. Скажи про мужчину: «Он учитель».",
+          "cue": "",
+          "accept": [
+            "he is a teacher"
+          ]
+        },
+        {
+          "id": "identity.08",
+          "kind": "recall",
+          "instruction": "А теперь представься как студент в учебной игре.",
+          "cue": "",
+          "accept": [
+            "i am a student"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbers_low",
+      "title": "Первые числа: от нуля до пяти",
+      "intro": "Привет! Сегодня начнём с маленькой порции чисел. Не будем учить весь счёт сразу. Потренируем их на номерах, как если бы выбирали дверь или стол.",
+      "goal": "Назвать числа от нуля до пяти в знакомом контексте",
+      "outcomes": [
+        "en.a0.lexis.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "numbers_low.01",
+          "kind": "model",
+          "instruction": "Number означает «номер», zero — ноль. Повтори «номер ноль».",
+          "cue": "Number zero.",
+          "accept": [
+            "number zero"
+          ]
+        },
+        {
+          "id": "numbers_low.02",
+          "kind": "model",
+          "instruction": "One — один. Повтори «номер один».",
+          "cue": "Number one.",
+          "accept": [
+            "number one"
+          ]
+        },
+        {
+          "id": "numbers_low.03",
+          "kind": "model",
+          "instruction": "Two — два. Повтори «номер два».",
+          "cue": "Number two.",
+          "accept": [
+            "number two"
+          ]
+        },
+        {
+          "id": "numbers_low.04",
+          "kind": "recall",
+          "instruction": "Выбери стол номер два. Назови его по-английски знакомой фразой.",
+          "cue": "",
+          "accept": [
+            "number two"
+          ]
+        },
+        {
+          "id": "numbers_low.05",
+          "kind": "model",
+          "instruction": "Three — три. Повтори.",
+          "cue": "Number three.",
+          "accept": [
+            "number three"
+          ]
+        },
+        {
+          "id": "numbers_low.06",
+          "kind": "model",
+          "instruction": "Four — четыре. Повтори.",
+          "cue": "Number four.",
+          "accept": [
+            "number four"
+          ]
+        },
+        {
+          "id": "numbers_low.07",
+          "kind": "model",
+          "instruction": "Five — пять. Повтори.",
+          "cue": "Number five.",
+          "accept": [
+            "number five"
+          ]
+        },
+        {
+          "id": "numbers_low.08",
+          "kind": "recall",
+          "instruction": "У тебя билет к двери номер четыре. Скажи номер.",
+          "cue": "",
+          "accept": [
+            "number four"
+          ]
+        },
+        {
+          "id": "numbers_low.09",
+          "kind": "recall",
+          "instruction": "А теперь назови номер пять.",
+          "cue": "",
+          "accept": [
+            "number five"
+          ]
+        },
+        {
+          "id": "numbers_low.10",
+          "kind": "recall",
+          "instruction": "В игре есть дверь номер ноль. Назови её.",
+          "cue": "",
+          "accept": [
+            "number zero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbers_high",
+      "title": "Числа от шести до десяти",
+      "intro": "Привет! Продолжим счёт. Вспомним два знакомых числа, добавим пять новых и используем их в маленьких ситуациях.",
+      "goal": "Назвать числа от нуля до десяти в знакомом контексте",
+      "outcomes": [
+        "en.a0.lexis.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "numbers_high.01",
+          "kind": "recall",
+          "instruction": "Вспомни, как сказать «номер один».",
+          "cue": "",
+          "accept": [
+            "number one"
+          ]
+        },
+        {
+          "id": "numbers_high.02",
+          "kind": "recall",
+          "instruction": "Назови номер три.",
+          "cue": "",
+          "accept": [
+            "number three"
+          ]
+        },
+        {
+          "id": "numbers_high.03",
+          "kind": "model",
+          "instruction": "Six — шесть. Повтори номер.",
+          "cue": "Number six.",
+          "accept": [
+            "number six"
+          ]
+        },
+        {
+          "id": "numbers_high.04",
+          "kind": "model",
+          "instruction": "Seven — семь. Повтори.",
+          "cue": "Number seven.",
+          "accept": [
+            "number seven"
+          ]
+        },
+        {
+          "id": "numbers_high.05",
+          "kind": "model",
+          "instruction": "Eight — восемь. Повтори.",
+          "cue": "Number eight.",
+          "accept": [
+            "number eight"
+          ]
+        },
+        {
+          "id": "numbers_high.06",
+          "kind": "recall",
+          "instruction": "Ты получил билет к столу номер семь. Назови номер.",
+          "cue": "",
+          "accept": [
+            "number seven"
+          ]
+        },
+        {
+          "id": "numbers_high.07",
+          "kind": "model",
+          "instruction": "Nine — девять. Повтори.",
+          "cue": "Number nine.",
+          "accept": [
+            "number nine"
+          ]
+        },
+        {
+          "id": "numbers_high.08",
+          "kind": "model",
+          "instruction": "Ten — десять. Повтори.",
+          "cue": "Number ten.",
+          "accept": [
+            "number ten"
+          ]
+        },
+        {
+          "id": "numbers_high.09",
+          "kind": "recall",
+          "instruction": "Твой стол — номер восемь. Назови его.",
+          "cue": "",
+          "accept": [
+            "number eight"
+          ]
+        },
+        {
+          "id": "numbers_high.10",
+          "kind": "recall",
+          "instruction": "Теперь назови номер десять.",
+          "cue": "",
+          "accept": [
+            "number ten"
+          ]
+        },
+        {
+          "id": "numbers_high.11",
+          "kind": "recall",
+          "instruction": "Вспомни номер шесть.",
+          "cue": "",
+          "accept": [
+            "number six"
+          ]
+        },
+        {
+          "id": "numbers_high.12",
+          "kind": "recall",
+          "instruction": "Назови номер девять.",
+          "cue": "",
+          "accept": [
+            "number nine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "title": "Как спросить возраст",
+      "intro": "Привет! Сегодня научимся спрашивать возраст. Мы пока не знаем все числа, поэтому будем использовать несколько новых готовых примеров. Можешь отвечать от имени вымышленных персонажей.",
+      "goal": "Спросить возраст и дать знакомый короткий ответ",
+      "outcomes": [
+        "en.a0.grammar.03.o03",
+        "en.a0.lexis.02.o01",
+        "en.a0.lexis.02.o02",
+        "en.a0.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "age.01",
+          "kind": "model",
+          "instruction": "How old are you? — «Сколько тебе лет?» Послушай и повтори целый вопрос.",
+          "cue": "How old are you?",
+          "accept": [
+            "how old are you"
+          ]
+        },
+        {
+          "id": "age.02",
+          "kind": "model",
+          "instruction": "Eighteen — восемнадцать. I'm eighteen — «Мне восемнадцать». В английском здесь используем am, а не have. Повтори.",
+          "cue": "I'm eighteen.",
+          "accept": [
+            "i'm eighteen"
+          ]
+        },
+        {
+          "id": "age.03",
+          "kind": "model",
+          "instruction": "Twenty — двадцать. I'm twenty — «Мне двадцать». Повтори.",
+          "cue": "I'm twenty.",
+          "accept": [
+            "i'm twenty"
+          ]
+        },
+        {
+          "id": "age.04",
+          "kind": "model",
+          "instruction": "Thirty — тридцать. I'm thirty — «Мне тридцать». Повтори.",
+          "cue": "I'm thirty.",
+          "accept": [
+            "i'm thirty"
+          ]
+        },
+        {
+          "id": "age.05",
+          "kind": "respond",
+          "instruction": "В учебной игре тебе двадцать лет. Ответь на вопрос знакомой фразой.",
+          "cue": "How old are you?",
+          "accept": [
+            "i'm twenty"
+          ]
+        },
+        {
+          "id": "age.06",
+          "kind": "respond",
+          "instruction": "Теперь персонажу восемнадцать. Ответь о его возрасте от первого лица.",
+          "cue": "How old are you?",
+          "accept": [
+            "i'm eighteen"
+          ]
+        },
+        {
+          "id": "age.07",
+          "kind": "recall",
+          "instruction": "Поменяемся ролями: спроси, сколько мне лет.",
+          "cue": "",
+          "accept": [
+            "how old are you"
+          ]
+        },
+        {
+          "id": "age.08",
+          "kind": "respond",
+          "instruction": "Последний персонаж — тридцатилетний. Ответь от его лица.",
+          "cue": "How old are you?",
+          "accept": [
+            "i'm thirty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_dialogue",
+      "title": "Знакомство: меняемся ролями",
+      "intro": "Привет! Сегодня объединим вопросы о себе в маленьком учебном разговоре. Не будем вводить новые слова. Сначала ты ответишь за персонажа, затем сам задашь вопросы.",
+      "goal": "Поддержать знакомый обмен личными сведениями с подсказками",
+      "outcomes": [
+        "en.a0.speaking.01.o02",
+        "en.a0.speaking.01.o03",
+        "en.a0.pragmatics.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "personal_dialogue.01",
+          "kind": "respond",
+          "instruction": "Начнём с приветствия. Ответь собеседнику.",
+          "cue": "Hello!",
+          "accept": [
+            "hello",
+            "hi"
+          ]
+        },
+        {
+          "id": "personal_dialogue.02",
+          "kind": "personal",
+          "instruction": "Выбери любое имя для персонажа и ответь на вопрос.",
+          "cue": "What's your name?",
+          "accept": [
+            "my name is",
+            "i am",
+            "i'm"
+          ],
+          "example": "my name is sam"
+        },
+        {
+          "id": "personal_dialogue.03",
+          "kind": "respond",
+          "instruction": "Персонаж родом из Польши. Ответь на мой вопрос.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i'm from poland"
+          ]
+        },
+        {
+          "id": "personal_dialogue.04",
+          "kind": "respond",
+          "instruction": "Сейчас персонаж в Берлине. Скажи, где он.",
+          "cue": "Where are you?",
+          "accept": [
+            "i'm in berlin"
+          ]
+        },
+        {
+          "id": "personal_dialogue.05",
+          "kind": "respond",
+          "instruction": "Персонажу двадцать лет. Ответь на вопрос о возрасте.",
+          "cue": "How old are you?",
+          "accept": [
+            "i'm twenty"
+          ]
+        },
+        {
+          "id": "personal_dialogue.06",
+          "kind": "recall",
+          "instruction": "Теперь твоя очередь задавать вопросы. Спроси, как меня зовут.",
+          "cue": "",
+          "accept": [
+            "what's your name",
+            "what is your name"
+          ]
+        },
+        {
+          "id": "personal_dialogue.07",
+          "kind": "recall",
+          "instruction": "Спроси, откуда я.",
+          "cue": "",
+          "accept": [
+            "where are you from"
+          ]
+        },
+        {
+          "id": "personal_dialogue.08",
+          "kind": "recall",
+          "instruction": "Спроси, сколько мне лет.",
+          "cue": "",
+          "accept": [
+            "how old are you"
+          ]
+        },
+        {
+          "id": "personal_dialogue.09",
+          "kind": "respond",
+          "instruction": "Я говорю, что рад знакомству. Ответь знакомой фразой.",
+          "cue": "Nice to meet you.",
+          "accept": [
+            "nice to meet you too"
+          ]
+        },
+        {
+          "id": "personal_dialogue.10",
+          "kind": "respond",
+          "instruction": "Мы заканчиваем разговор. Попрощайся.",
+          "cue": "See you later!",
+          "accept": [
+            "see you later",
+            "bye",
+            "goodbye"
+          ]
+        }
+      ]
+    }
+  ]
+}
