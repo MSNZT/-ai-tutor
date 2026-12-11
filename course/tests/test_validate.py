@@ -261,7 +261,7 @@ class TestCourseValidator(unittest.TestCase):
                     self.assertEqual(task["availability"], "awaiting_audio_asset")
                 ids.add(task["id"])
         self.assertEqual(counts, expected)
-        self.assertEqual(len(ids), 356)
+        self.assertEqual(len(ids), 362)
         for u in units:
             lesson=p.material(u["id"])
             if lesson["domain"] in ("reading","writing","speaking","pragmatics"):
@@ -269,6 +269,27 @@ class TestCourseValidator(unittest.TestCase):
                 self.assertEqual(len(tasks),3)
                 self.assertNotEqual(tasks[2]["stimulus"],lesson["stimulus"])
                 self.assertEqual(tasks[2]["assistance"],"none")
+
+    def test_integration_teaching_and_transfer(self):
+        p = CoursePackage(self.root, allow_draft=True)
+        counts = {"text_ready": 0, "requires_speech_runtime": 0, "awaiting_audio_asset": 0}
+        for u in p.list_materials():
+            if u["kind"] != "skill_case":
+                continue
+            lesson = p.material(u["id"])
+            if lesson["domain"] != "integration":
+                continue
+            self.assertGreater(len(lesson["instructions"]), 150)
+            tasks = p.list_tasks(u["id"])
+            if len(tasks) == 3:
+                self.assertEqual(tasks[2]["assistance"], "none")
+                self.assertNotEqual(tasks[2]["stimulus"], lesson["stimulus"])
+                self.assertNotEqual(tasks[2]["availability"], "awaiting_audio_asset")
+                counts[tasks[2]["availability"]] += 1
+            else:
+                self.assertEqual(len(tasks), 2)
+                counts[tasks[0]["availability"]] += 1 if tasks[0]["availability"] == "awaiting_audio_asset" else 0
+        self.assertEqual(counts, {"text_ready": 3, "requires_speech_runtime": 3, "awaiting_audio_asset": 5})
 
     def test_skill_missing_key(self):
         e = module.load(self.root, "manifest.json")["skill_scoring"][0]

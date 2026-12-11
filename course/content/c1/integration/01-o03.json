@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Написать развёрнутый письменный синтез для заданной аудитории",
-  "instructions": "Синтезируй противоречивые данные для аудитории.",
+  "instructions": "Начни с решения, которое предстоит принять аудитории, затем сгруппируй источники по общему вопросу, а не пересказывай каждый по очереди. Отделяй факт, интерпретацию и предложение; используй явные ссылки на источники и не скрывай ограничений. Для другой аудитории сохраняй фактическое ядро, но меняй объём, терминологию и призыв к действию. Сильный синтез не обязан устранять противоречие, если данных недостаточно.",
   "domain": "integration",
   "stimulus": "A: 140/200 staff want flexible hours. B: 3 teams missed more deadlines in trial, project complexity not recorded. C: 15 managers cited coordination, no prior comparison.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.integration.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Подготовь для транспортного комитета аналитическую записку на 220–280 слов: синтезируй три источника, предложи решение и критерии дальнейшей проверки. Укажи, какие выводы пока нельзя сделать.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A: Survey of 240 commuters: 156 support extending evening bus service; the sample was collected at central stations. B: Four-week trial on two routes: 620 additional passenger journeys, but staffing costs rose by £8,400. No data on displaced trips. C: Disability access group: six members described difficulty reaching the trial routes; no systematic survey. The transport committee has a limited budget and must decide whether to extend the trial."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

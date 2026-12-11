@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Прочитать правила и написать ответ, решающий проблему",
-  "instructions": "Применяй правила к ситуации.",
+  "instructions": "Раздели правило и факты своей ситуации. Найди условие, которое относится к твоему случаю, и сформулируй конкретную просьбу. Например, если отмена разрешена за 24 часа, сообщение должно содержать дату, просьбу и сведения о соблюдении срока. Не превращай неизвестные условия в установленные правила; их можно уточнить.",
   "domain": "integration",
   "stimulus": "Return within 14 days with receipt. Opened electronics can be returned only if faulty. Replacement or refund available. Your headphones stopped working after 5 days; you have the receipt.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.integration.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши в офис короткое письмо с просьбой перенести занятие, укажи нужные данные и задай вопрос о свободном времени в субботу.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Booking rules: You may change a class up to 24 hours before it starts at no extra cost. After that, a £5 fee applies. Contact the office with your booking number. Your class is on Thursday at 6 pm. It is now Tuesday morning. Booking number: K42. You cannot attend and want a Saturday class."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

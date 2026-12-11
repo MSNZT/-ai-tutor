@@ -264,7 +264,7 @@
       "level": "A2",
       "domain": "integration",
       "title": "Понять новое бытовое аудиосообщение и уточнить детали",
-      "strategy": "Выделяй цель, время и место устного сообщения.",
+      "strategy": "Слушай сначала ради цели сообщения, затем отдели время, место и нужное действие. Например, a delivery on Monday between nine and ten — это интервал, а не две встречи. Уточняй только то, чего не понял или чего в сообщении нет. Не раскрывай транскрипт до ответа; отмечай число повторов. Проверяй факты по реально услышанному сообщению, а вопрос — по его смыслу, не по предполагаемому произношению.",
       "stimulus": "Голосовое сообщение курьера.",
       "tasks": [
         {
@@ -286,7 +286,7 @@
       "level": "A2",
       "domain": "integration",
       "title": "Прочитать правила и написать ответ, решающий проблему",
-      "strategy": "Применяй правила к ситуации.",
+      "strategy": "Раздели правило и факты своей ситуации. Найди условие, которое относится к твоему случаю, и сформулируй конкретную просьбу. Например, если отмена разрешена за 24 часа, сообщение должно содержать дату, просьбу и сведения о соблюдении срока. Не превращай неизвестные условия в установленные правила; их можно уточнить.",
       "stimulus": "Return within 14 days with receipt. Opened electronics can be returned only if faulty. Replacement or refund available. Your headphones stopped working after 5 days; you have the receipt.",
       "tasks": [
         {
@@ -298,6 +298,12 @@
           "prompt": "Уточни, нужна ли упаковка.",
           "criterion": "Вопрос без выдуманного правила.",
           "modality": "text"
+        },
+        {
+          "modality": "text",
+          "stimulus": "Booking rules: You may change a class up to 24 hours before it starts at no extra cost. After that, a £5 fee applies. Contact the office with your booking number. Your class is on Thursday at 6 pm. It is now Tuesday morning. Booking number: K42. You cannot attend and want a Saturday class.",
+          "prompt": "Напиши в офис короткое письмо с просьбой перенести занятие, укажи нужные данные и задай вопрос о свободном времени в субботу.",
+          "criterion": "Просьба о переносе Thursday 6 pm на Saturday, K42, уместное применение правила (более 24 часов, без доплаты), вопрос о доступном времени. Не утверждает, что субботнее место уже подтверждено; понятное вежливое письмо."
         }
       ],
       "private_context": null,
