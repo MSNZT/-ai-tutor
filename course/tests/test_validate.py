@@ -261,10 +261,10 @@ class TestCourseValidator(unittest.TestCase):
                     self.assertEqual(task["availability"], "awaiting_audio_asset")
                 ids.add(task["id"])
         self.assertEqual(counts, expected)
-        self.assertEqual(len(ids), 297)
+        self.assertEqual(len(ids), 327)
         for u in units:
             lesson=p.material(u["id"])
-            if lesson["domain"] in ("reading","writing"):
+            if lesson["domain"] in ("reading","writing") or (lesson["domain"] in ("speaking","pragmatics") and lesson["level"] in ("A0","A1","A2")):
                 tasks=p.list_tasks(u["id"])
                 self.assertEqual(len(tasks),3)
                 self.assertNotEqual(tasks[2]["stimulus"],lesson["stimulus"])

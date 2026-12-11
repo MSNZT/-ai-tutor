@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сделать вежливую просьбу, поблагодарить или извиниться",
-  "instructions": "Краткость не равна грубости.",
+  "instructions": "Краткость не равна грубости.\nПокажи разные функции sorry, please, thanks. Не требуй много формул, если одна короткая реплика уже уместна.",
   "domain": "pragmatics",
   "stimulus": "Опоздал в класс, нужна ручка.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.pragmatics.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши извинение, просьбу и благодарность.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Ты случайно взял чужой блокнот, возвращаешь его и хочешь одолжить ручку."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

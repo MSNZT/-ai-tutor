@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Передать эти сведения другой стороне",
-  "instructions": "Передавай факты без домыслов.",
+  "instructions": "Передавай факты без домыслов.\nПокажи перенос трёх сведений от первого лица к третьему: I am → He/She is. Если пол не указан, разреши имя или they.",
   "domain": "pragmatics",
   "stimulus": "New student: Leo, from Ireland, lives in Dublin.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.pragmatics.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Передай три сведения другому сотруднику по-английски.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "New member: Jamie. From Canada. Lives in York."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

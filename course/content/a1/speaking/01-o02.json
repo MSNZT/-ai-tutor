@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Рассказать о предпочтениях",
-  "instructions": "Назови предпочтение и причину.",
+  "instructions": "Назови предпочтение и причину.\nПокажи, как связать предпочтение с причиной: I prefer ... because ... . Допускай like + -ing и другие естественные формы.",
   "domain": "speaking",
   "stimulus": "Выбираете досуг на выходных.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.speaking.01.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Объясни предпочтение, одну причину и спроси мнение партнёра.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Вы выбираете занятие в дождливый выходной: музей или настольные игры."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

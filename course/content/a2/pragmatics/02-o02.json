@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Уточнить информацию, необходимую другому человеку",
-  "instructions": "Уточни потребности адресата.",
+  "instructions": "Уточни потребности адресата.\nСначала выясни нужды другого человека, потом выбирай сведения. Не считай, что все доступные данные одинаково полезны.",
   "domain": "pragmatics",
   "stimulus": "Museum: Open 10–18, closed Monday, tickets €9, students €5.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.pragmatics.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши ему подходящий вариант и один вопрос, если нужно уточнить детали.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Concert hall: Saturday 15:00 or 20:00; tickets €18, under-18 €10; doors open 30 minutes early. Другу 17 лет, он свободен после 18:00."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

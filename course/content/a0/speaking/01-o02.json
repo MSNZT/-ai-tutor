@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Ответить на новый простой вопрос о себе",
-  "instructions": "Отвечай на конкретный вопрос.",
+  "instructions": "Отвечай на конкретный вопрос.\nНаучи распознавать вопрос по ключевым словам name, from, live, like. Дай один пример с другим вопросом. Ответ может быть коротким, если понятен.",
   "domain": "speaking",
   "stimulus": "Новый знакомый хочет узнать о тебе.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a0.speaking.01.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Ответь устно на два простых вопроса. Вымышленные сведения допустимы.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Ты разговариваешь с новым участником спортивного клуба."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сделать заказ в кафе или купить товар",
-  "instructions": "Уточни заказ и стоимость.",
+  "instructions": "Уточни заказ и стоимость.\nМодель заказа: выбрать, спросить цену, отреагировать на отсутствие товара, подтвердить. Не превращай каждую реплику в упражнение на повторение.",
   "domain": "speaking",
   "stimulus": "Кафе: чай и сэндвич, бюджет £7.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.speaking.02.o01.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Сделай заказ, уточни цену и выбери замену, если нужно.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "В булочной нужен хлеб и напиток, бюджет €7."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

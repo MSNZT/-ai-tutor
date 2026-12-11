@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Договориться о встрече в новом диалоге",
-  "instructions": "Предложи и согласуй новое время.",
+  "instructions": "Предложи и согласуй новое время.\nПредложение → проверка доступности → альтернатива → подтверждение. Отмечай, если договорённость не достигнута, не соглашайся автоматически.",
   "domain": "speaking",
   "stimulus": "Встреча с другом после учёбы.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.speaking.02.o03.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Предложи время и место; при необходимости согласуй другое.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Договорись с другом о прогулке в воскресенье."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

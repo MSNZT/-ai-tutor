@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Различить просьбу, совет, запрет и отсутствие обязанности",
-  "instructions": "Различай функции модальных выражений.",
+  "instructions": "Различай функции модальных выражений.\nРазличай коммуникативную силу modal verbs, а не только перевод: request, advice, prohibition, lack of obligation.",
   "domain": "pragmatics",
   "stimulus": "Could you close the door? You should rest. You mustn't park here. You don't have to sign today.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.pragmatics.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Определи функцию каждой реплики и объясни разницу между двумя последними.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Could you move your bag? You ought to check the address. You must not enter this room. You needn't print the confirmation."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

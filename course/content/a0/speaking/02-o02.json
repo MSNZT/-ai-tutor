@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сообщить о непонимании",
-  "instructions": "Сообщи о непонимании.",
+  "instructions": "Сообщи о непонимании.\nПокажи различие I don't understand и I don't know. Ученик может указать на непонятное слово, а собеседник объясняет его проще.",
   "domain": "speaking",
   "stimulus": "Преподаватель дал незнакомую инструкцию.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a0.speaking.02.o02.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Сообщи, что не понимаешь, и уточни нужное действие.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "В мастерской тебе дают незнакомую инструкцию."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

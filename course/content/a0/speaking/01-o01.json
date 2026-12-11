@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Представиться короткой фразой",
-  "instructions": "Приветствие и имя достаточно для начала.",
+  "instructions": "Приветствие и имя достаточно для начала.\nПокажи модель I'm Nina / My name is Nina один раз. После понятного ответа переходи к новой реплике, не требуй одновременно обе формы.",
   "domain": "speaking",
   "stimulus": "Новый участник клуба.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a0.speaking.01.o01.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Устно представься преподавателю. Можешь использовать вымышленное имя.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Ты пришёл на бесплатное занятие по рисованию."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

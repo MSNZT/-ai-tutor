@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Передать простую инструкцию своими словами",
-  "instructions": "Передай порядок и запреты.",
+  "instructions": "Передай порядок и запреты.\nПри передаче инструкции сохраняй порядок, условие и отрицание; разрешай пересказ простыми словами.",
   "domain": "pragmatics",
   "stimulus": "Bring the confirmation email to Desk 3. Show your ID. Do not open the package until staff have checked it.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.pragmatics.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Объясни инструкцию англоязычному соседу простыми фразами.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Before using the washing machine, check the pockets. Add detergent to the left compartment. Select a programme. Do not open the door until the cycle has finished."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

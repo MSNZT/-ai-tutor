@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Понять личные сведения с опорой на собеседника",
-  "instructions": "Уточняй личные сведения.",
+  "instructions": "Уточняй личные сведения.\nПокажи, что данные можно уточнить, а затем подтвердить. Не заполняй паузы ответом ученика.",
   "domain": "pragmatics",
   "stimulus": "Партнёр рассказывает о новом ученике.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a0.pragmatics.02.o01.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Уточни два сведения у собеседника и подтверди их.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Тебе нужно записать имя и город нового участника клуба."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

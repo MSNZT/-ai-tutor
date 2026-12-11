@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Попросить повторить сказанное",
-  "instructions": "Просьба повторить лучше угадывания.",
+  "instructions": "Просьба повторить лучше угадывания.\nОбъясни, что переспрос — нормальная часть общения. Покажи Sorry? / Could you repeat that? один раз; после удачной просьбы повтори информацию, а не проси повторять формулу.",
   "domain": "speaking",
   "stimulus": "Собеседник называет имя.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a0.speaking.02.o01.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Попроси повторить номер и подтверди, что понял.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Сотрудник выдаёт тебе ключ, но номер комнаты не расслышан."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

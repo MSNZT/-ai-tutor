@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Объяснить проблему и предложить решение",
-  "instructions": "Назови проблему, последствие и решение.",
+  "instructions": "Назови проблему, последствие и решение.\nРазделяй описание проблемы, её последствия, просьбу и решение. Дай модели на другой неисправности; не подсказывай итог переговоров.",
   "domain": "speaking",
   "stimulus": "В квартире не работает отопление.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a2.speaking.02.o01.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Объясни проблему и договорись о замене или возврате.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "В прокате тебе дали велосипед с плохо работающим тормозом."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

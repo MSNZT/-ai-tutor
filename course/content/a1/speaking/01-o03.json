@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Задать и уточнить простой вопрос",
-  "instructions": "Уточняй недостающие данные.",
+  "instructions": "Уточняй недостающие данные.\nПокажи различие общего вопроса и уточнения времени/места/цены. Одной удачной формулы достаточно; отвечай на вопрос, который реально задали.",
   "domain": "speaking",
   "stimulus": "Запись в спортивный клуб.",
   "context_kind": "interlocutor_policy",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "speech_practice",
       "availability": "requires_speech_runtime"
+    },
+    {
+      "id": "task.en.a1.speaking.01.o03.case.3",
+      "sequence": 3,
+      "modality": "speech",
+      "prompt": "Спроси день, продолжительность, цену и что нужно принести.",
+      "assistance": "none",
+      "evidence_candidate": "speech_practice",
+      "availability": "requires_speech_runtime",
+      "stimulus": "Ты хочешь посетить пробное занятие по музыке."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_interaction.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

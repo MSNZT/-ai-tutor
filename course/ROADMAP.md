@@ -211,3 +211,6 @@ Draft.36 CI 48687751053 passed. Added backward-compatible optional third reading
 
 ## Task-local speech transfer contract (preparation)
 Draft.37 CI 48688953319 and draft.38 CI 48689450160 passed. Generalized third non-audio skill practice tasks to separate public stimulus and, for speech, mandatory task-local private interlocutor role. Added hash-checked trusted SkillExaminer role/rubric access, never used by learner-facing reader. Existing shared roles remain valid for original two tasks. No content/version change in this preparatory commit; no audio runtime or assessment claim. Next populate speaking and pragmatics. CI pending.
+
+## Draft.39 A0–A2 speaking and pragmatics
+30 A0–A2 speaking/pragmatics cases expanded with individual teaching guidance and a third fresh practice context (18 real-speech role tasks, 12 text tasks). Task-local private roles separate from criteria and public stimuli. Natural response and repair strategies, no forced verbatim repeats, no answer leakage by design. 5,657 total practice prompts. Speech remains blocked in text grader; no voice runtime, acoustic assessment or expert review claim. CI pending. Next B1–C1. No release gates promoted; V1 unchanged.
