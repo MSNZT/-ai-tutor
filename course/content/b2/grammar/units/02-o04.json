@@ -18,9 +18,18 @@
       "text": "Needn't have done означает действие произошло, но не требовалось. Didn't need to do означает отсутствие необходимости; контекст показывает, произошло ли действие."
     },
     {
+      "type": "form",
+      "text": "Needn't have + participle прямо указывает, что действие выполнено зря. Didn't need to + base выражает отсутствие необходимости; результат узнаём из контекста."
+    },
+    {
+      "type": "contrast",
+      "text": "We didn't need to book, so we didn't — явно не бронировали. We needn't have booked — забронировали зря. Didn't need to book, but we did anyway тоже грамматично."
+    },
+    {
       "type": "example",
       "examples": [
-        "You needn't have bought milk; we had enough. I didn't need to buy any, so I didn't."
+        "You needn't have bought milk; we had enough. I didn't need to buy any, so I didn't.",
+        "You needn't have paid in advance; payment at the door was possible."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.02.o04.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни по-русски разницу: I needn't have called. I didn't need to call, so I didn't.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.02.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни два случая: зря распечатал билет и не было необходимости вызывать такси, поэтому не вызвал.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь сообщение о конференции: ты зря распечатал программу, а пропуск не требовалось покупать, поэтому не купил.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

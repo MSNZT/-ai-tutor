@@ -18,9 +18,18 @@
       "text": "Will have + participle выделяет результат к будущему сроку, will have been + -ing длительность деятельности до срока. Не ставь continuous с обычными stative verbs."
     },
     {
+      "type": "form",
+      "text": "Will have + past participle рассматривает результат из будущей точки; will have been + -ing — длительность к этой точке. By задаёт предельный срок, for — интервал."
+    },
+    {
+      "type": "contrast",
+      "text": "By Friday I'll have written the report — результат. By Friday I'll have been writing it for five days — длительность, без обязательного завершения."
+    },
+    {
       "type": "example",
       "examples": [
-        "By June I'll have finished. By June I'll have been working here for a year."
+        "By June I'll have finished. By June I'll have been working here for a year.",
+        "By next May she'll have been teaching here for ten years."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.01.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: By June I will have finish the course. By then I will have working here for two years.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.01.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши результат проекта к пятнице и длительность работы к тому же сроку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В плане проекта сообщи, что к пятнице команда завершит три модуля, а к концу месяца будет работать над проектом уже полгода.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

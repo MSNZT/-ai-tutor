@@ -18,9 +18,18 @@
       "text": "Gradable adjectives допускают степень (very cold, slightly cold); extreme adjectives часто с absolutely (absolutely freezing), но реальные сочетания зависят от регистра."
     },
     {
+      "type": "form",
+      "text": "Gradable: very/slightly/rather + adjective. Extreme или абсолютные качества часто сочетаются с absolutely/completely, но выбор зависит от устойчивого сочетания и контекста."
+    },
+    {
+      "type": "contrast",
+      "text": "Very cold / absolutely freezing — обычные сочетания. Really подходит обоим: really cold, really exhausted. Не объявляй редкий усилитель невозможным во всех контекстах."
+    },
+    {
       "type": "example",
       "examples": [
-        "very tired; absolutely exhausted."
+        "very tired; absolutely exhausted.",
+        "The room was slightly warm, but the hallway was absolutely freezing."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.05.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй для естественной нейтральной речи: The journey was absolutely long and I was slightly exhausted.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.05.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши два разных уровня усталости, нейтрально и сильно.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши краткий отзыв: зал был очень холодным, еда просто великолепной, персонал немного уставшим.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

@@ -18,9 +18,18 @@
       "text": "Wish/if only + past для настоящей нереальности, past perfect для сожаления, would для желаемого изменения поведения. If only эмоциональнее."
     },
     {
+      "type": "form",
+      "text": "Wish + past для настоящей ситуации, wish + past perfect для сожаления о прошлом, wish + would для желаемого изменения, особенно поведения другого человека."
+    },
+    {
+      "type": "contrast",
+      "text": "I wish I had more time — сейчас. I wish I'd had more time — в прошлом. I hope I have time tomorrow — реальная надежда, не контрфактическое желание."
+    },
+    {
       "type": "example",
       "examples": [
-        "I wish I knew. If only I'd listened. I wish they'd stop shouting."
+        "I wish I knew. If only I'd listened. I wish they'd stop shouting.",
+        "If only the neighbours would turn the music down."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.02.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I wish I know the answer. I wish I didn't forget the appointment yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.02.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Вырази сожаление о прошлом и желание изменить нынешнее поведение соседа.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сформулируй три желания: знать больше о работе сейчас, не пропустить вчерашнее собеседование и чтобы сосед перестал шуметь ночью.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

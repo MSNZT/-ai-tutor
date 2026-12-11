@@ -18,9 +18,18 @@
       "text": "Even though — уступка относительно факта; even if — гипотеза, не меняющая решение. Хотя в некоторых контекстах возможны разные интерпретации, выбор влияет на смысл."
     },
     {
+      "type": "form",
+      "text": "Even though вводит факт, принимаемый как истинный; even if — возможное условие, при котором решение не изменится. Оба выражают уступку."
+    },
+    {
+      "type": "contrast",
+      "text": "Even though the train is late, I'll wait — поезд уже опаздывает. Even if it's late, I'll wait — условие возможно. Контекст важнее механического выбора времени."
+    },
+    {
       "type": "example",
       "examples": [
-        "Even though it rained, we went. Even if it rains, we'll go."
+        "Even though it rained, we went. Even if it rains, we'll go.",
+        "Even if the results are disappointing, we will publish them."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.06.o01.contrast",
+      "phase": "contrast",
+      "format": "selection_text",
+      "modality": "text",
+      "prompt": "Выбери и объясни: Even if/even though the device is expensive, we bought it yesterday. Цена известна.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.06.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сформулируй уступку к известному недостатку и к возможному будущему недостатку.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши позицию по проекту: несмотря на то что пилот уже превысил бюджет, его завершат; даже если расходы снова вырастут, результаты опубликуют.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

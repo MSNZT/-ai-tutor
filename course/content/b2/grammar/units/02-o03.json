@@ -18,9 +18,18 @@
       "text": "Should have + participle — критика или сожаление; might have — возможность; must/can't have — сильный вывод. Различай оценку и степень уверенности."
     },
     {
+      "type": "form",
+      "text": "Modal perfect = modal + have + past participle. Should have оценивает прошлое решение, might have выражает возможность, must have/can't have — сильные выводы."
+    },
+    {
+      "type": "contrast",
+      "text": "You should have called — критика или сожаление. You must have called — вывод о факте, не обязанность. You didn't have to call — отсутствие необходимости."
+    },
+    {
       "type": "example",
       "examples": [
-        "You should have checked. She might have forgotten. He can't have seen it."
+        "You should have checked. She might have forgotten. He can't have seen it.",
+        "They might have misunderstood the instructions; we should have made them clearer."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.02.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She must had forgotten. We should checked the figures. He can't have wrote it.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.02.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни ошибку команды и осторожно предположи причину.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "После сбоя напиши: возможно, сотрудник перепутал файл; команда должна была проверить версию; по журналу он точно не мог изменить данные после полуночи.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

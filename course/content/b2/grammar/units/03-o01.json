@@ -18,9 +18,18 @@
       "text": "Reporting passive: It is said/believed that...; subject + is said/believed + to-infinitive; to have + participle для более раннего события."
     },
     {
+      "type": "form",
+      "text": "It is reported that + clause / subject is reported to + infinitive. To be doing описывает текущий процесс; to have done — событие раньше момента сообщения."
+    },
+    {
+      "type": "contrast",
+      "text": "He is believed to live abroad — текущее положение. He is believed to have left — более раннее событие. Источник сообщения не обязательно подтверждает факт."
+    },
+    {
       "type": "example",
       "examples": [
-        "The CEO is believed to have resigned."
+        "The CEO is believed to have resigned.",
+        "The company is reported to be reviewing its security procedures."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.03.o01.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши через личный reporting passive: It is believed that the team completed the tests yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.03.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Передай непроверенную информацию о прошлом событии в двух reporting passive формах.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В новостном обзоре нейтрально передай сообщения: компания, как сообщают, сейчас сокращает расходы, а директор, предположительно, уже подал в отставку.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

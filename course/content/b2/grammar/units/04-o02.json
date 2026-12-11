@@ -18,9 +18,18 @@
       "text": "Reduced relative: active -ing, passive past participle; возможна при подходящем отношении времени и смысла, не механически во всех clauses."
     },
     {
+      "type": "form",
+      "text": "Active relative может сокращаться до -ing: people who are waiting → people waiting. Passive relative — до participle: documents that were signed → documents signed."
+    },
+    {
+      "type": "contrast",
+      "text": "Не сокращай механически: the man who called yesterday не всегда равнозначно the man calling yesterday. Сохраняй временной смысл и ограничения."
+    },
+    {
       "type": "example",
       "examples": [
-        "The people waiting outside; the files uploaded yesterday."
+        "The people waiting outside; the files uploaded yesterday.",
+        "Applications submitted after Friday will not be considered."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.04.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сократи там, где смысл сохраняется: The files that were uploaded this morning and the people who are waiting outside.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.04.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши людей, ожидающих ответа, и документы, отправленные утром.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши объявление: заявки, полученные до пятницы, рассматриваются первыми; кандидаты, ожидающие собеседования, должны оставаться доступными.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

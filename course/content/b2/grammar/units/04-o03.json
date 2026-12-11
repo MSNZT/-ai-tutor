@@ -18,9 +18,18 @@
       "text": "Preposition + whom/which формально; в нейтральной речи preposition часто в конце. После fronted preposition не используют that."
     },
     {
+      "type": "form",
+      "text": "В формальном стиле предлог может стоять перед whom/which: to whom, on which. В обычной речи он часто в конце, а объектное относительное местоимение можно опустить."
+    },
+    {
+      "type": "contrast",
+      "text": "The colleague I spoke to — нейтрально. The colleague to whom I spoke — формальнее. The colleague to that I spoke — неверно."
+    },
+    {
       "type": "example",
       "examples": [
-        "The person to whom I spoke / the person I spoke to."
+        "The person to whom I spoke / the person I spoke to.",
+        "The issue on which we disagree is the deadline."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.04.o03.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши формально: This is the platform we rely on. She is the person I sent the report to.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.04.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши формальную фразу о критериях оценки проекта.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Для делового письма уточни, что документ основан на данных, на которые ссылается отчёт, и назови человека, с которым согласовали решение.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

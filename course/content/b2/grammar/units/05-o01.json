@@ -18,9 +18,18 @@
       "text": "Would + base описывает повторяющиеся прошлые действия после установленного прошлого контекста. Used to также подходит к состояниям."
     },
     {
+      "type": "form",
+      "text": "Would + base описывает повторяющиеся прошлые действия в уже установленном прошлом контексте. Used to + base подходит и для состояний, и для привычек."
+    },
+    {
+      "type": "contrast",
+      "text": "When we were children, we'd play outside — повторяемые действия. We used to own a dog — состояние/обладание. Would own без специального контекста не выражает эту прежнюю ситуацию."
+    },
+    {
       "type": "example",
       "examples": [
-        "As children, we'd play outside. We used to live nearby."
+        "As children, we'd play outside. We used to live nearby.",
+        "Every summer we'd visit our grandparents, who used to live near the coast."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.05.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь обычное описание прежнего состояния: I would own a small flat in those days. Every morning I used to walk to work.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.05.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши прошлое место проживания и повторяющееся действие по выходным.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Вспомни детство: раньше вы жили рядом с рекой, каждое воскресенье гуляли вдоль берега, а летом устраивали пикники.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

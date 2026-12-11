@@ -11,3 +11,5 @@ Draft.16: A0 and A1 expanded grammar uses recognition → controlled → contras
 Draft.17 extends the six-stage grammar practice sequence to A2. B1–C1 retain four stages. No change to scheduling rules.
 
 Draft.18 extends six-stage grammar practice to B1. B2–C1 retain four stages. Contrast prompts may request a semantic explanation in Russian; such answers are evidence of understanding, not spoken production.
+
+Draft.19 extends six-stage grammar practice to B2; C1 remains four-stage until expanded.

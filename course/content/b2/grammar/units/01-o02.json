@@ -18,9 +18,18 @@
       "text": "Had been + -ing выделяет процесс до прошлой точки, часто объясняет состояние. Had + participle выделяет результат/количество."
     },
     {
+      "type": "form",
+      "text": "Had been + -ing выделяет протяжённую активность до прошлого момента, иногда только что закончившуюся. Had + participle чаще выделяет достигнутый результат."
+    },
+    {
+      "type": "contrast",
+      "text": "She had painted the room — комната покрашена. She had been painting the room — внимание на работе, не обязательно на завершении."
+    },
+    {
       "type": "example",
       "examples": [
-        "She was tired because she'd been working all night."
+        "She was tired because she'd been working all night.",
+        "His clothes were dirty because he had been repairing the car."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.01.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши с двумя разными аспектами: До приезда гостей она готовила два часа и успела приготовить три блюда.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.01.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни, что команда устала после длительной подготовки до презентации.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни, почему сервер перегрелся: он работал под большой нагрузкой несколько часов, но до отключения обработал все заявки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

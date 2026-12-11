@@ -101,3 +101,5 @@ Expanded all 26 A1 grammar outcomes with two additional teaching steps, one addi
 Draft.17: all 26 A2 grammar outcomes expanded with form/contrast explanations, another example, 52 new contextual tasks and private rubrics. A0–A2 now expanded, 672 grammar prompts / 2,824 total practice prompts. B1–C1 remain initial draft. No new reviewed evidence or change to V1. Draft stores remain version pinned.
 
 Draft.18: all 23 B1 grammar outcomes expanded with explicit form/meaning contrasts, another example, 46 additional contextual tasks with private criteria. A0–B1 expanded, 718 grammar prompts / 2,870 practice prompts. B2–C1 remain initial draft. No reviewed evidence or V1 changes.
+
+Draft.19: expanded all 23 B2 grammar objectives, 46 additional practice tasks with private criteria, 46 teaching steps and 23 examples. A0–B2 expanded, 764 grammar prompts / 2,916 total practice prompts. C1 remains initial draft. No reviewed evidence or V1 changes.

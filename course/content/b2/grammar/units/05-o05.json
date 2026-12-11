@@ -18,9 +18,18 @@
       "text": "Far/much/a little + comparative, nowhere near as...as, the more...the more... выражают масштаб и взаимосвязь. Не использовать double comparative."
     },
     {
+      "type": "form",
+      "text": "Much/far/slightly + comparative выражает величину различия; as...as показывает равенство; nowhere near as...as — большой разрыв. The more..., the more... связывает изменения."
+    },
+    {
+      "type": "contrast",
+      "text": "Much cheaper, не much more cheaper. Twice as expensive — отношение величин; twice more expensive может быть двусмысленно."
+    },
+    {
       "type": "example",
       "examples": [
-        "The more you practise, the easier it gets."
+        "The more you practise, the easier it gets.",
+        "The longer we wait, the more expensive the repair becomes."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.05.o05.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: This version is far more faster. The more carefully we test, the less errors we find.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.05.o05.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сравни два продукта по цене и объясни связь практики с результатом.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o05.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Сравни две программы: первая немного дешевле, но значительно медленнее; объясни, что чем больше пользователей, тем важнее стабильность.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

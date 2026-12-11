@@ -17,15 +17,40 @@
           "reference": "will have been working"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: By June I will have finish the course. By then I will have working here for two years.",
+          "reference": "By June I'll have finished the course. By then I'll have been working here for two years.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши результат проекта к пятнице и длительность работы к тому же сроку.",
           "reference": "By Friday we'll have completed the prototype. We'll have been working on it for six weeks."
+        },
+        {
+          "phase": "application",
+          "prompt": "В плане проекта сообщи, что к пятнице команда завершит три модуля, а к концу месяца будет работать над проектом уже полгода.",
+          "reference": "By Friday the team will have completed three modules. By the end of the month, it will have been working on the project for six months.",
+          "criterion": "Проверить будущий результат и длительность, не выводить завершение из continuous."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что к полудню закончат проверку.",
           "reference": "By noon they'll have finished the inspection."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Will have + past participle рассматривает результат из будущей точки; will have been + -ing — длительность к этой точке. By задаёт предельный срок, for — интервал."
+        },
+        {
+          "type": "contrast",
+          "text": "By Friday I'll have written the report — результат. By Friday I'll have been writing it for five days — длительность, без обязательного завершения."
+        }
+      ],
+      "extra_examples": [
+        "By next May she'll have been teaching here for ten years."
       ]
     },
     {
@@ -42,15 +67,40 @@
           "reference": "had been running"
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши с двумя разными аспектами: До приезда гостей она готовила два часа и успела приготовить три блюда.",
+          "reference": "By the time the guests arrived, she'd been cooking for two hours and had prepared three dishes.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни, что команда устала после длительной подготовки до презентации.",
           "reference": "The team was exhausted because they'd been preparing for the presentation all week."
+        },
+        {
+          "phase": "application",
+          "prompt": "Объясни, почему сервер перегрелся: он работал под большой нагрузкой несколько часов, но до отключения обработал все заявки.",
+          "reference": "The server overheated because it had been operating under heavy load for several hours, but it had processed all the requests before shutting down.",
+          "criterion": "Проверить длительность до прошлого события и завершённый результат."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что к моменту звонка ждал два часа.",
           "reference": "I'd been waiting for two hours when they called."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Had been + -ing выделяет протяжённую активность до прошлого момента, иногда только что закончившуюся. Had + participle чаще выделяет достигнутый результат."
+        },
+        {
+          "type": "contrast",
+          "text": "She had painted the room — комната покрашена. She had been painting the room — внимание на работе, не обязательно на завершении."
+        }
+      ],
+      "extra_examples": [
+        "His clothes were dirty because he had been repairing the car."
       ]
     },
     {
@@ -67,15 +117,40 @@
           "reference": "By the time I joined, they had already made the decision."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: We have approved the plan last month. Since then we tested it, and we are finding three faults so far.",
+          "reference": "We approved the plan last month. Since then we've been testing it, and we've found three faults so far.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши прошлый план, текущий результат и будущую работу без названия времён.",
           "reference": "We had intended to launch in May, but we've encountered delays. We're revising the schedule and will update it next week."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши статус проекта: до аудита команда подготовила прототип, после аудита изменила требования, сейчас перерабатывает систему и намерена закончить тесты к пятнице.",
+          "reference": "The team had prepared a prototype before the audit. After the audit, it revised the requirements. It is now reworking the system and aims to have completed testing by Friday.",
+          "criterion": "Проверить временные отношения и аспект, допускаются разные естественные конструкции."
         },
         {
           "phase": "retention",
           "prompt": "Расскажи о вчерашнем сбое, который всё ещё влияет на сервис.",
           "reference": "The server crashed yesterday, and we haven't restored the service yet."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "В связном тексте времена могут меняться при смене точки отсчёта: прошлый план, его последствия сейчас, продолжающаяся работа, будущий срок. Perfect не означает просто «более далёкое» прошлое."
+        },
+        {
+          "type": "contrast",
+          "text": "We planned to launch in May — прошлый план. We'd planned to launch before the audit — план предшествовал аудиту. We've postponed the launch — изменение актуально сейчас."
+        }
+      ],
+      "extra_examples": [
+        "The team had tested the old design, but it is now reviewing a revised version."
       ]
     },
     {
@@ -92,15 +167,40 @@
           "reference": "If I'd saved money, I could travel now."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь временной смысл: If I had saved enough money, I would have own a flat now.",
+          "reference": "If I had saved enough money, I would own a flat now.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши один альтернативный прошлый результат и одно нынешнее следствие прошлого решения.",
           "reference": "If we'd tested earlier, we'd have found the bug. If we'd fixed it then, the service would be stable now."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши две альтернативы: если бы фирма вложилась раньше, сейчас была бы конкурентоспособнее; если бы её директор не был так осторожен, он бы одобрил сделку вчера.",
+          "reference": "If the firm had invested earlier, it would be more competitive now. If its director weren't so cautious, he would have approved the deal yesterday.",
+          "criterion": "Проверить оба направления mixed conditional."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что был бы на совещании сейчас, если бы не пропустил поезд.",
           "reference": "If I hadn't missed the train, I'd be at the meeting now."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Third conditional: if + past perfect → would have + participle. Mixed: if + past perfect → would + base (нынешний результат); if + past simple → would have + participle (прошлый результат)."
+        },
+        {
+          "type": "contrast",
+          "text": "If I'd taken that job, I'd have moved last year — оба события в прошлом. If I'd taken it, I'd be living abroad now — результат сейчас."
+        }
+      ],
+      "extra_examples": [
+        "If I were more organised, I wouldn't have missed yesterday's deadline."
       ]
     },
     {
@@ -117,15 +217,40 @@
           "reference": "I wish I'd checked the contract."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I wish I know the answer. I wish I didn't forget the appointment yesterday.",
+          "reference": "I wish I knew the answer. I wish I hadn't forgotten the appointment yesterday.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Вырази сожаление о прошлом и желание изменить нынешнее поведение соседа.",
           "reference": "I wish I'd spoken to him earlier. I wish he'd turn the music down."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сформулируй три желания: знать больше о работе сейчас, не пропустить вчерашнее собеседование и чтобы сосед перестал шуметь ночью.",
+          "reference": "I wish I knew more about the job. I wish I hadn't missed yesterday's interview. I wish my neighbour would stop making noise at night.",
+          "criterion": "Проверить настоящее, прошлое сожаление и желаемое изменение."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что хотел бы сейчас иметь больше времени.",
           "reference": "I wish I had more time."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Wish + past для настоящей ситуации, wish + past perfect для сожаления о прошлом, wish + would для желаемого изменения, особенно поведения другого человека."
+        },
+        {
+          "type": "contrast",
+          "text": "I wish I had more time — сейчас. I wish I'd had more time — в прошлом. I hope I have time tomorrow — реальная надежда, не контрфактическое желание."
+        }
+      ],
+      "extra_examples": [
+        "If only the neighbours would turn the music down."
       ]
     },
     {
@@ -142,15 +267,40 @@
           "reference": "You should have called."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: She must had forgotten. We should checked the figures. He can't have wrote it.",
+          "reference": "She must have forgotten. We should have checked the figures. He can't have written it.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни ошибку команды и осторожно предположи причину.",
           "reference": "We should have tested the update. The team might have underestimated the risk."
+        },
+        {
+          "phase": "application",
+          "prompt": "После сбоя напиши: возможно, сотрудник перепутал файл; команда должна была проверить версию; по журналу он точно не мог изменить данные после полуночи.",
+          "reference": "An employee might have confused the files. The team should have checked the version. According to the log, he can't have altered the data after midnight.",
+          "criterion": "Проверить предположение, оценку и отрицательный вывод, не делать недоказанный вывод фактом."
         },
         {
           "phase": "retention",
           "prompt": "Сделай сильный отрицательный вывод о прошлом: он был за границей, не мог присутствовать.",
           "reference": "He can't have attended the meeting."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Modal perfect = modal + have + past participle. Should have оценивает прошлое решение, might have выражает возможность, must have/can't have — сильные выводы."
+        },
+        {
+          "type": "contrast",
+          "text": "You should have called — критика или сожаление. You must have called — вывод о факте, не обязанность. You didn't have to call — отсутствие необходимости."
+        }
+      ],
+      "extra_examples": [
+        "They might have misunderstood the instructions; we should have made them clearer."
       ]
     },
     {
@@ -168,10 +318,22 @@
           "criterion": "Цель — распознать needn't have + past participle как явно указывающее на уже совершённое ненужное действие. Didn't need to не кодирует совершённость; в задании требуется выбор более явно выражающей данный факт формы."
         },
         {
+          "phase": "contrast",
+          "prompt": "Объясни по-русски разницу: I needn't have called. I didn't need to call, so I didn't.",
+          "reference": "В первой фразе звонок состоялся зря; во второй звонок не был необходим и не состоялся.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни два случая: зря распечатал билет и не было необходимости вызывать такси, поэтому не вызвал.",
           "reference": "I needn't have printed the ticket. I didn't need to call a taxi, so I didn't.",
           "criterion": "Проверь два независимых компонента: needn't have + past participle для уже совершённого ненужного действия; didn't need to + infinitive и указание, что действие не выполнено, для второго случая. Правильный пересказ без этих форм не подтверждает целевой контраст; не считать альтернативу ошибкой только из-за отличия от эталона."
+        },
+        {
+          "phase": "application",
+          "prompt": "Составь сообщение о конференции: ты зря распечатал программу, а пропуск не требовалось покупать, поэтому не купил.",
+          "reference": "I needn't have printed the programme. I didn't need to buy a pass, so I didn't.",
+          "criterion": "Проверить явную совершённость первого действия и отсутствие необходимости плюс факт невыполнения второго."
         },
         {
           "phase": "retention",
@@ -179,6 +341,19 @@
           "reference": "We needn't have arrived so early.",
           "criterion": "Цель — needn't have + past participle для совершённого ненужного действия. В заданном контексте уже известно, что поездка состоялась; didn't need to + infinitive грамматически допустимо и может описывать эту ситуацию, но само по себе не выражает совершённость и не подтверждает целевую форму. При таком допустимом ответе verdict=correct, target=not_demonstrated; объясни отличие без объявления ответа ошибочным. Не утверждай, что didn't need to обязательно означает невыполненное действие."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Needn't have + participle прямо указывает, что действие выполнено зря. Didn't need to + base выражает отсутствие необходимости; результат узнаём из контекста."
+        },
+        {
+          "type": "contrast",
+          "text": "We didn't need to book, so we didn't — явно не бронировали. We needn't have booked — забронировали зря. Didn't need to book, but we did anyway тоже грамматично."
+        }
+      ],
+      "extra_examples": [
+        "You needn't have paid in advance; payment at the door was possible."
       ]
     },
     {
@@ -195,15 +370,40 @@
           "reference": "The painting is believed to be authentic."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши через личный reporting passive: It is believed that the team completed the tests yesterday.",
+          "reference": "The team is believed to have completed the tests yesterday.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Передай непроверенную информацию о прошлом событии в двух reporting passive формах.",
           "reference": "It is reported that the team left early. The team is reported to have left early."
+        },
+        {
+          "phase": "application",
+          "prompt": "В новостном обзоре нейтрально передай сообщения: компания, как сообщают, сейчас сокращает расходы, а директор, предположительно, уже подал в отставку.",
+          "reference": "The company is reported to be cutting costs. The director is believed to have resigned.",
+          "criterion": "Проверить reporting passive и различие временных отношений, сохранить неопределённость."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: People say she owns the building.",
           "reference": "She is said to own the building."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "It is reported that + clause / subject is reported to + infinitive. To be doing описывает текущий процесс; to have done — событие раньше момента сообщения."
+        },
+        {
+          "type": "contrast",
+          "text": "He is believed to live abroad — текущее положение. He is believed to have left — более раннее событие. Источник сообщения не обязательно подтверждает факт."
+        }
+      ],
+      "extra_examples": [
+        "The company is reported to be reviewing its security procedures."
       ]
     },
     {
@@ -220,15 +420,40 @@
           "reference": "The file must be encrypted."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: The documents must signed. The message might have deleted.",
+          "reference": "The documents must be signed. The message might have been deleted.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Объясни требование проверки и возможность, что данные уже удалили.",
           "reference": "The data must be checked. Some records may have been deleted."
+        },
+        {
+          "phase": "application",
+          "prompt": "Составь правила обработки: записи должны быть зашифрованы, старые версии можно удалить, но один файл, возможно, уже был удалён.",
+          "reference": "The records must be encrypted. Old versions can be deleted, but one file might already have been deleted.",
+          "criterion": "Проверить present/modal passive и past modal passive."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши: They should have informed us.",
           "reference": "We should have been informed."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Modal + be + participle: must be checked, can be repaired. Modal + have been + participle: might have been sent. Объект действия занимает позицию подлежащего."
+        },
+        {
+          "type": "contrast",
+          "text": "The file must be deleted — требование. The file must have been deleted — вывод о прошлом. Не смешивай обязанность и предположение."
+        }
+      ],
+      "extra_examples": [
+        "The package should have been delivered yesterday."
       ]
     },
     {
@@ -245,15 +470,40 @@
           "reference": "I had my phone repaired."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: I had the technician to check the boiler. I got my car repair yesterday.",
+          "reference": "I had the technician check the boiler. I got my car repaired yesterday.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи, что заказал проверку отчёта и убедил коллегу позвонить клиенту.",
           "reference": "I had the report checked and got my colleague to call the client."
+        },
+        {
+          "phase": "application",
+          "prompt": "Расскажи о переезде: организовал покраску стен, поручил грузчикам перенести мебель и убедил друга помочь с коробками.",
+          "reference": "I had the walls painted, had the movers carry the furniture and got a friend to help with the boxes.",
+          "criterion": "Проверить три модели causative, различить исполнителей."
         },
         {
           "phase": "retention",
           "prompt": "Перефразируй: A dentist checked my teeth.",
           "reference": "I had my teeth checked."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Have/get + object + past participle фокусируется на результате услуги. Have + person + base поручает действие, get + person + to-infinitive подчёркивает побуждение."
+        },
+        {
+          "type": "contrast",
+          "text": "I repaired my car — сделал сам. I had my car repaired — организовал ремонт. I had my bag stolen — конструкция также может обозначать нежелательное событие."
+        }
+      ],
+      "extra_examples": [
+        "We got an electrician to inspect the wiring."
       ]
     },
     {
@@ -270,15 +520,40 @@
           "reference": "She denied taking it."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: She suggested me to wait. He denied to take the money.",
+          "reference": "She suggested that I wait. He denied taking the money.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Передай совет и предложение: «Вам стоит подождать», «Давайте проверим данные».",
           "reference": "He advised us to wait and suggested checking the data."
+        },
+        {
+          "phase": "application",
+          "prompt": "Передай итоги встречи: поставщик признал задержку, предложил изменить график и пообещал отправить документы завтра.",
+          "reference": "The supplier admitted delaying the delivery, suggested changing the schedule and promised to send the documents tomorrow.",
+          "criterion": "Проверить соответствие reporting verb функции и его модели."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: She suggested us to leave.",
           "reference": "She suggested that we leave."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Admit/deny + -ing, advise/warn + person + to, suggest + -ing или that + clause, promise/offer + to. Отрицание в дополнении меняет смысл: advise not to."
+        },
+        {
+          "type": "contrast",
+          "text": "He suggested leaving — предложение. He offered to leave — готовность сделать самому. He advised us to leave — совет нам. Не использовать suggest someone to do как нейтральный стандарт."
+        }
+      ],
+      "extra_examples": [
+        "She admitted making a mistake and promised to correct it."
       ]
     },
     {
@@ -295,15 +570,40 @@
           "reference": "While I was driving to work, an accident happened."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь dangling modifier: Having checked the report, several errors were obvious.",
+          "reference": "Having checked the report, we noticed several errors.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сожми: After the team checked the figures, it sent the report.",
           "reference": "Having checked the figures, the team sent the report."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сожми описание: аналитик проверил исходные данные, затем заметил расхождение; поскольку его предупредили о риске, он не опубликовал выводы.",
+          "reference": "Having checked the original data, the analyst noticed a discrepancy. Having been warned about the risk, he did not publish the conclusions.",
+          "criterion": "Проверить ясного субъекта, предшествование и пассивную форму."
         },
         {
           "phase": "retention",
           "prompt": "Сожми: Because she was warned about the risk, she left.",
           "reference": "Warned about the risk, she left."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "-ing clause обычно активна и имеет тот же подразумеваемый субъект, что и главная часть. Having + participle показывает предшествование; being/having been + participle — пассив."
+        },
+        {
+          "type": "contrast",
+          "text": "Walking to work, I saw a friend — шёл я. Walking to work, the rain started — ошибочно подразумевается, что шёл дождь. Нужно назвать правильного субъекта."
+        }
+      ],
+      "extra_examples": [
+        "Having been informed of the delay, the passengers requested a refund."
       ]
     },
     {
@@ -320,15 +620,40 @@
           "reference": "The documents signed yesterday are ready."
         },
         {
+          "phase": "contrast",
+          "prompt": "Сократи там, где смысл сохраняется: The files that were uploaded this morning and the people who are waiting outside.",
+          "reference": "The files uploaded this morning and the people waiting outside.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши людей, ожидающих ответа, и документы, отправленные утром.",
           "reference": "The people waiting for a reply are reviewing the documents sent this morning."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши объявление: заявки, полученные до пятницы, рассматриваются первыми; кандидаты, ожидающие собеседования, должны оставаться доступными.",
+          "reference": "Applications received before Friday are considered first. Candidates waiting for an interview should remain available.",
+          "criterion": "Проверить active и passive reduction без изменения смысла."
         },
         {
           "phase": "retention",
           "prompt": "Сократи: Students who are attending the course must register.",
           "reference": "Students attending the course must register."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Active relative может сокращаться до -ing: people who are waiting → people waiting. Passive relative — до participle: documents that were signed → documents signed."
+        },
+        {
+          "type": "contrast",
+          "text": "Не сокращай механически: the man who called yesterday не всегда равнозначно the man calling yesterday. Сохраняй временной смысл и ограничения."
+        }
+      ],
+      "extra_examples": [
+        "Applications submitted after Friday will not be considered."
       ]
     },
     {
@@ -345,15 +670,40 @@
           "reference": "the issue about which we talked"
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши формально: This is the platform we rely on. She is the person I sent the report to.",
+          "reference": "This is the platform on which we rely. She is the person to whom I sent the report.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши формальную фразу о критериях оценки проекта.",
           "reference": "The criteria against which the project was assessed were unclear."
+        },
+        {
+          "phase": "application",
+          "prompt": "Для делового письма уточни, что документ основан на данных, на которые ссылается отчёт, и назови человека, с которым согласовали решение.",
+          "reference": "The document is based on the data to which the report refers. Alex is the person with whom we agreed the decision.",
+          "criterion": "Проверить preposition + which и whom, сохранить референты."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши нейтрально: the colleague with whom I work.",
           "reference": "the colleague I work with"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "В формальном стиле предлог может стоять перед whom/which: to whom, on which. В обычной речи он часто в конце, а объектное относительное местоимение можно опустить."
+        },
+        {
+          "type": "contrast",
+          "text": "The colleague I spoke to — нейтрально. The colleague to whom I spoke — формальнее. The colleague to that I spoke — неверно."
+        }
+      ],
+      "extra_examples": [
+        "The issue on which we disagree is the deadline."
       ]
     },
     {
@@ -370,15 +720,40 @@
           "reference": "restarting"
         },
         {
+          "phase": "contrast",
+          "prompt": "Объясни разницу по-русски: Try opening the window. Try to open the window.",
+          "reference": "Первая фраза предлагает открыть окно как способ решения; вторая предлагает попытаться открыть его.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сообщи официально об отказе и вырази сожаление о том, что ранее пообещал обратное.",
           "reference": "I regret to inform you that your application was rejected. I regret promising a different outcome."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши две реплики техподдержки: сожалеем сообщить о сбое; попробуйте очистить кеш как возможное решение. Затем скажи, что пытался восстановить файл, но не смог.",
+          "reference": "We regret to inform you of an outage. Try clearing the cache. I tried to recover the file, but I couldn't.",
+          "criterion": "Проверить regret to, try -ing и try to в соответствующем контексте."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что пытался открыть дверь, но не смог.",
           "reference": "I tried to open the door, but I couldn't."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Regret + -ing описывает сожаление о совершённом; regret + to-infinitive вводит нежелательное сообщение. Try + -ing — пробовать способ; try + to-infinitive — прикладывать усилие."
+        },
+        {
+          "type": "contrast",
+          "text": "Try turning it off — испытай метод. Try to turn it off — попытайся выполнить действие. Значение важнее буквального перевода."
+        }
+      ],
+      "extra_examples": [
+        "I regret sharing the file. We regret to announce a delay."
       ]
     },
     {
@@ -395,15 +770,40 @@
           "reference": "Every summer we would visit our aunt."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь обычное описание прежнего состояния: I would own a small flat in those days. Every morning I used to walk to work.",
+          "reference": "I used to own a small flat in those days. Every morning I'd walk to work.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши прошлое место проживания и повторяющееся действие по выходным.",
           "reference": "We used to live near the coast. Every weekend we'd go swimming."
+        },
+        {
+          "phase": "application",
+          "prompt": "Вспомни детство: раньше вы жили рядом с рекой, каждое воскресенье гуляли вдоль берега, а летом устраивали пикники.",
+          "reference": "We used to live near a river. Every Sunday we'd walk along the bank, and in summer we'd have picnics.",
+          "criterion": "Проверить used to для состояния, would для повторов и установленный прошлый контекст."
         },
         {
           "phase": "retention",
           "prompt": "Исправь: I would own a car (прошлое состояние, теперь нет).",
           "reference": "I used to own a car."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Would + base описывает повторяющиеся прошлые действия в уже установленном прошлом контексте. Used to + base подходит и для состояний, и для привычек."
+        },
+        {
+          "type": "contrast",
+          "text": "When we were children, we'd play outside — повторяемые действия. We used to own a dog — состояние/обладание. Would own без специального контекста не выражает эту прежнюю ситуацию."
+        }
+      ],
+      "extra_examples": [
+        "Every summer we'd visit our grandparents, who used to live near the coast."
       ]
     },
     {
@@ -420,15 +820,40 @@
           "reference": "Only Mia called Jo."
         },
         {
+          "phase": "contrast",
+          "prompt": "Устрани двусмысленность: I only sent Mia the draft. Нужно сказать, что только Миа получила его.",
+          "reference": "I sent the draft only to Mia.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Вырази отдельно: лишь один сотрудник пожаловался; сотрудник пожаловался только на цену.",
           "reference": "Only one employee complained. The employee complained only about the price."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши три уточнения: только менеджер одобрил заявку; он одобрил только одну заявку; даже стажёр заметил проблему.",
+          "reference": "Only the manager approved the application. He approved only one application. Even the intern noticed the problem.",
+          "criterion": "Проверить фокус на субъекте, количестве и неожиданном участнике."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши, чтобы only относилось к человеку: Jo sent the report. Nobody else sent it.",
           "reference": "Only Jo sent the report."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Only/even/also должны ясно связываться с выделяемой частью. Положение рядом с фокусом помогает, но интонация также может менять интерпретацию."
+        },
+        {
+          "type": "contrast",
+          "text": "Only Alex checked the report — никто другой. Alex checked only the report — ничего другого. Alex only checked the report может подразумевать, что он лишь проверил, а не исправил."
+        }
+      ],
+      "extra_examples": [
+        "Even the newest employee noticed the mistake."
       ]
     },
     {
@@ -445,15 +870,40 @@
           "reference": "absolutely exhausted"
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй для естественной нейтральной речи: The journey was absolutely long and I was slightly exhausted.",
+          "reference": "The journey was very long and I was absolutely exhausted.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши два разных уровня усталости, нейтрально и сильно.",
           "reference": "I was rather tired yesterday, but today I'm absolutely exhausted."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши краткий отзыв: зал был очень холодным, еда просто великолепной, персонал немного уставшим.",
+          "reference": "The room was very cold, the food was absolutely delicious, and the staff seemed slightly tired.",
+          "criterion": "Проверить естественность усилителей, принимать иные устойчивые сочетания."
         },
         {
           "phase": "retention",
           "prompt": "Выбери естественный усилитель: The view was ___ stunning.",
           "reference": "absolutely"
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Gradable: very/slightly/rather + adjective. Extreme или абсолютные качества часто сочетаются с absolutely/completely, но выбор зависит от устойчивого сочетания и контекста."
+        },
+        {
+          "type": "contrast",
+          "text": "Very cold / absolutely freezing — обычные сочетания. Really подходит обоим: really cold, really exhausted. Не объявляй редкий усилитель невозможным во всех контекстах."
+        }
+      ],
+      "extra_examples": [
+        "The room was slightly warm, but the hallway was absolutely freezing."
       ]
     },
     {
@@ -470,15 +920,40 @@
           "reference": "—"
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь значение: The smartphones have changed communication. Речь о смартфонах вообще, не конкретной группе.",
+          "reference": "Smartphones have changed communication.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши общую мысль о технологиях и уточни конкретную технологию проекта.",
           "reference": "Technology can improve access. The technology used in this project is expensive."
+        },
+        {
+          "phase": "application",
+          "prompt": "В научно-популярном тексте обобщи о пчёлах и затем опиши конкретных пчёл в наблюдаемой колонии.",
+          "reference": "Bees play an important role in pollination. The bees in this colony were observed for a week.",
+          "criterion": "Проверить обобщение и конкретную группу."
         },
         {
           "phase": "retention",
           "prompt": "Сформулируй обобщение о слонах.",
           "reference": "Elephants are social animals."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Generic plural/mass обычно без артикля. The + singular может обозначать биологический вид или класс в формальном стиле; a/an + singular — типичный представитель."
+        },
+        {
+          "type": "contrast",
+          "text": "A tiger is a predator — представитель класса. Tigers are predators — класс во множественном. The tigers in this reserve — определённая группа, не вид целиком."
+        }
+      ],
+      "extra_examples": [
+        "The elephant has a highly developed social structure. Elephants live in social groups."
       ]
     },
     {
@@ -495,15 +970,40 @@
           "reference": "This is much cheaper."
         },
         {
+          "phase": "contrast",
+          "prompt": "Исправь: This version is far more faster. The more carefully we test, the less errors we find.",
+          "reference": "This version is far faster. The more carefully we test, the fewer errors we find.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сравни два продукта по цене и объясни связь практики с результатом.",
           "reference": "Product A is nowhere near as expensive as B. The more we practise, the better our results become."
+        },
+        {
+          "phase": "application",
+          "prompt": "Сравни две программы: первая немного дешевле, но значительно медленнее; объясни, что чем больше пользователей, тем важнее стабильность.",
+          "reference": "The first programme is slightly cheaper but far slower. The more users we have, the more important stability becomes.",
+          "criterion": "Проверить степень сравнения и зависимость."
         },
         {
           "phase": "retention",
           "prompt": "Скажи, что поезд гораздо быстрее автобуса.",
           "reference": "The train is far faster than the bus."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Much/far/slightly + comparative выражает величину различия; as...as показывает равенство; nowhere near as...as — большой разрыв. The more..., the more... связывает изменения."
+        },
+        {
+          "type": "contrast",
+          "text": "Much cheaper, не much more cheaper. Twice as expensive — отношение величин; twice more expensive может быть двусмысленно."
+        }
+      ],
+      "extra_examples": [
+        "The longer we wait, the more expensive the repair becomes."
       ]
     },
     {
@@ -520,15 +1020,40 @@
           "reference": "Even if"
         },
         {
+          "phase": "contrast",
+          "prompt": "Выбери и объясни: Even if/even though the device is expensive, we bought it yesterday. Цена известна.",
+          "reference": "Even though the device was expensive, we bought it yesterday.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Сформулируй уступку к известному недостатку и к возможному будущему недостатку.",
           "reference": "Even though the service is expensive, we use it. Even if the price rises, we'll consider keeping it."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши позицию по проекту: несмотря на то что пилот уже превысил бюджет, его завершат; даже если расходы снова вырастут, результаты опубликуют.",
+          "reference": "Even though the pilot has already exceeded its budget, we will complete it. Even if costs rise again, we will publish the results.",
+          "criterion": "Проверить фактическую и гипотетическую уступку."
         },
         {
           "phase": "retention",
           "prompt": "Признай факт: несмотря на то что он устал, он закончил работу.",
           "reference": "Even though he was tired, he finished the work."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "Even though вводит факт, принимаемый как истинный; even if — возможное условие, при котором решение не изменится. Оба выражают уступку."
+        },
+        {
+          "type": "contrast",
+          "text": "Even though the train is late, I'll wait — поезд уже опаздывает. Even if it's late, I'll wait — условие возможно. Контекст важнее механического выбора времени."
+        }
+      ],
+      "extra_examples": [
+        "Even if the results are disappointing, we will publish them."
       ]
     },
     {
@@ -545,15 +1070,40 @@
           "reference": "We added captions so that people could understand."
         },
         {
+          "phase": "contrast",
+          "prompt": "Перепиши без подмены цели фактом: We changed the form because we wanted applicants to finish faster. Неизвестно, помогло ли это.",
+          "reference": "We changed the form so that applicants could finish faster.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Опиши изменение интерфейса и отдельно фактический результат.",
           "reference": "We simplified the form so that users could complete it easily. It was so clear that most users finished without help."
+        },
+        {
+          "phase": "application",
+          "prompt": "Опиши эксперимент: добавили подсказки, чтобы уменьшить ошибки; в тесте подсказки оказались настолько ясными, что все участники завершили задачу.",
+          "reference": "We added hints so that users could make fewer mistakes. In the test, the hints were so clear that all participants completed the task.",
+          "criterion": "Проверить цель отдельно от наблюдаемого результата."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши с thereby: The change reduced errors and as a result saved time.",
           "reference": "The change reduced errors, thereby saving time."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "So that/in order that + clause — цель. So + adjective/such + noun phrase + that — фактический результат. Thereby + -ing связывает действие с результатом."
+        },
+        {
+          "type": "contrast",
+          "text": "We added a guide so that users could finish — намерение. The guide was so clear that users finished — заявленный результат, требующий фактического основания."
+        }
+      ],
+      "extra_examples": [
+        "The team automated the checks, thereby reducing processing time."
       ]
     },
     {
@@ -570,15 +1120,40 @@
           "reference": "However"
         },
         {
+          "phase": "contrast",
+          "prompt": "Отредактируй: The trial was small. Therefore, its results are conclusive. Данные не позволяют сделать окончательный вывод.",
+          "reference": "The trial was small; therefore, its results should be interpreted with caution.",
+          "criterion": "Оцени конкретный смысловой или структурный контраст, допускай естественные альтернативы; русский ответ допустим там, где явно запрошено объяснение по-русски."
+        },
+        {
           "phase": "transfer",
           "prompt": "Напиши два связных предложения: удалённая работа экономит время, но требует координации; предложи вывод.",
           "reference": "Remote work saves commuting time. However, it requires coordination; therefore, teams need clear communication rules."
+        },
+        {
+          "phase": "application",
+          "prompt": "Напиши 3 предложения для отчёта: новый процесс ускорил работу, но качество не измерялось; в связи с этим рекомендуется дополнительная проверка перед масштабированием.",
+          "reference": "The new process reduced processing time. However, quality was not measured. We therefore recommend further testing before wider implementation.",
+          "criterion": "Проверить референцию, контраст и обоснованный вывод без новых утверждений."
         },
         {
           "phase": "retention",
           "prompt": "Перепиши нейтрально: Anyway, the data's not great, so we can't say for sure.",
           "reference": "The data are limited; therefore, we cannot draw a firm conclusion."
         }
+      ],
+      "extra_steps": [
+        {
+          "type": "form",
+          "text": "However/nevertheless вводят ограничение или уступку; therefore/consequently — следствие; whereas — прямое сопоставление. Связка должна соответствовать логике, а не просто украшать текст."
+        },
+        {
+          "type": "contrast",
+          "text": "Anyway — разговорное возвращение к теме, therefore — логический вывод. Nevertheless не превращает слабые данные в сильные; степень уверенности нужно сохранить."
+        }
+      ],
+      "extra_examples": [
+        "The sample was small; nevertheless, the findings merit further investigation."
       ]
     }
   ]

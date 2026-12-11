@@ -18,9 +18,18 @@
       "text": "Third conditional связывает альтернативное прошлое с прошлым следствием; mixed связывает прошлое условие с настоящим следствием или настоящее состояние с прошлым событием."
     },
     {
+      "type": "form",
+      "text": "Third conditional: if + past perfect → would have + participle. Mixed: if + past perfect → would + base (нынешний результат); if + past simple → would have + participle (прошлый результат)."
+    },
+    {
+      "type": "contrast",
+      "text": "If I'd taken that job, I'd have moved last year — оба события в прошлом. If I'd taken it, I'd be living abroad now — результат сейчас."
+    },
+    {
       "type": "example",
       "examples": [
-        "If I'd studied medicine, I'd be a doctor now."
+        "If I'd studied medicine, I'd be a doctor now.",
+        "If I were more organised, I wouldn't have missed yesterday's deadline."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.02.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь временной смысл: If I had saved enough money, I would have own a flat now.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.02.o01.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши один альтернативный прошлый результат и одно нынешнее следствие прошлого решения.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.02.o01.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши две альтернативы: если бы фирма вложилась раньше, сейчас была бы конкурентоспособнее; если бы её директор не был так осторожен, он бы одобрил сделку вчера.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

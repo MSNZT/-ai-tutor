@@ -18,9 +18,18 @@
       "text": "So that/in order that + clause обозначает цель; so/such...that и thereby показывают результат. Цель не утверждает, что результат достигнут."
     },
     {
+      "type": "form",
+      "text": "So that/in order that + clause — цель. So + adjective/such + noun phrase + that — фактический результат. Thereby + -ing связывает действие с результатом."
+    },
+    {
+      "type": "contrast",
+      "text": "We added a guide so that users could finish — намерение. The guide was so clear that users finished — заявленный результат, требующий фактического основания."
+    },
+    {
       "type": "example",
       "examples": [
-        "We simplified the form so that users could complete it. It was so simple that everyone finished."
+        "We simplified the form so that users could complete it. It was so simple that everyone finished.",
+        "The team automated the checks, thereby reducing processing time."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.06.o02.contrast",
+      "phase": "contrast",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Перепиши без подмены цели фактом: We changed the form because we wanted applicants to finish faster. Неизвестно, помогло ли это.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.06.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши изменение интерфейса и отдельно фактический результат.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Опиши эксперимент: добавили подсказки, чтобы уменьшить ошибки; в тесте подсказки оказались настолько ясными, что все участники завершили задачу.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

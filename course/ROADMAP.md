@@ -141,3 +141,6 @@ Draft.16 CI 48677311409 passed. Expanded all 26 A2 grammar outcomes, 52 new prac
 
 ## Draft.18 B1 grammar expansion
 Expanded all 23 B1 grammar outcomes: 46 teaching steps, 23 examples, 46 new practice tasks with separate keys; preserves original prompt IDs and draft.15 task criteria. 91/134 expanded outcomes; 718 grammar and 2,870 total prompts. Draft.17 CI not yet checked at authoring time; draft.18 CI pending. No new release gate passed, no model changes. Continue B2–C1 and independent evidence. Existing draft stores pinned.
+
+## Draft.19 B2 grammar expansion
+Expanded all 23 B2 grammar objectives: 46 tasks, 46 teaching steps and 23 examples; retained old IDs and scoring criteria. 114/134 expanded outcomes; 764 grammar and 2,916 total practice prompts. Draft.19 CI pending. No new release gate passed; no actual learner/model test; V1 unchanged. Version pinned. Next C1 expansion, then independent delayed assessment and broader skills/lexical content.

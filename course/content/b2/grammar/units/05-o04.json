@@ -18,9 +18,18 @@
       "text": "Generic reference: plural без артикля (Dogs...), mass без артикля; the + singular иногда обозначает вид в формальной речи; a/an — типичный представитель. Не все контексты взаимозаменяемы."
     },
     {
+      "type": "form",
+      "text": "Generic plural/mass обычно без артикля. The + singular может обозначать биологический вид или класс в формальном стиле; a/an + singular — типичный представитель."
+    },
+    {
+      "type": "contrast",
+      "text": "A tiger is a predator — представитель класса. Tigers are predators — класс во множественном. The tigers in this reserve — определённая группа, не вид целиком."
+    },
+    {
       "type": "example",
       "examples": [
-        "Dogs are social. The tiger is endangered."
+        "Dogs are social. The tiger is endangered.",
+        "The elephant has a highly developed social structure. Elephants live in social groups."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.05.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь значение: The smartphones have changed communication. Речь о смартфонах вообще, не конкретной группе.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.05.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши общую мысль о технологиях и уточни конкретную технологию проекта.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "В научно-популярном тексте обобщи о пчёлах и затем опиши конкретных пчёл в наблюдаемой колонии.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

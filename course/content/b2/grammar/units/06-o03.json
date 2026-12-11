@@ -18,9 +18,18 @@
       "text": "Связность требует явных логических отношений и референции. However вводит контраст, therefore вывод, whereas сопоставляет. В формальном стиле избегай слишком разговорных связок без причины."
     },
     {
+      "type": "form",
+      "text": "However/nevertheless вводят ограничение или уступку; therefore/consequently — следствие; whereas — прямое сопоставление. Связка должна соответствовать логике, а не просто украшать текст."
+    },
+    {
+      "type": "contrast",
+      "text": "Anyway — разговорное возвращение к теме, therefore — логический вывод. Nevertheless не превращает слабые данные в сильные; степень уверенности нужно сохранить."
+    },
+    {
       "type": "example",
       "examples": [
-        "The proposal is costly. Nevertheless, it may improve access."
+        "The proposal is costly. Nevertheless, it may improve access.",
+        "The sample was small; nevertheless, the findings merit further investigation."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.06.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Отредактируй: The trial was small. Therefore, its results are conclusive. Данные не позволяют сделать окончательный вывод.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.06.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Напиши два связных предложения: удалённая работа экономит время, но требует координации; предложи вывод.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.06.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши 3 предложения для отчёта: новый процесс ускорил работу, но качество не измерялось; в связи с этим рекомендуется дополнительная проверка перед масштабированием.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

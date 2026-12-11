@@ -18,9 +18,18 @@
       "text": "Reporting verbs различают функцию и модель: deny + -ing, admit + -ing, advise + object + to, suggest + -ing/that clause, promise + to."
     },
     {
+      "type": "form",
+      "text": "Admit/deny + -ing, advise/warn + person + to, suggest + -ing или that + clause, promise/offer + to. Отрицание в дополнении меняет смысл: advise not to."
+    },
+    {
+      "type": "contrast",
+      "text": "He suggested leaving — предложение. He offered to leave — готовность сделать самому. He advised us to leave — совет нам. Не использовать suggest someone to do как нейтральный стандарт."
+    },
+    {
       "type": "example",
       "examples": [
-        "She denied taking it. He advised us to wait."
+        "She denied taking it. He advised us to wait.",
+        "She admitted making a mistake and promised to correct it."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.03.o04.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: She suggested me to wait. He denied to take the money.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.03.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Передай совет и предложение: «Вам стоит подождать», «Давайте проверим данные».",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Передай итоги встречи: поставщик признал задержку, предложил изменить график и пообещал отправить документы завтра.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

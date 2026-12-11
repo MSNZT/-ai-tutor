@@ -18,9 +18,18 @@
       "text": "Only/even/also и положение наречия меняют фокус. В неоднозначной фразе перемести наречие или перепиши явно."
     },
     {
+      "type": "form",
+      "text": "Only/even/also должны ясно связываться с выделяемой частью. Положение рядом с фокусом помогает, но интонация также может менять интерпретацию."
+    },
+    {
+      "type": "contrast",
+      "text": "Only Alex checked the report — никто другой. Alex checked only the report — ничего другого. Alex only checked the report может подразумевать, что он лишь проверил, а не исправил."
+    },
+    {
       "type": "example",
       "examples": [
-        "Only Mia called Jo. Mia called only Jo."
+        "Only Mia called Jo. Mia called only Jo.",
+        "Even the newest employee noticed the mistake."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.05.o02.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Устрани двусмысленность: I only sent Mia the draft. Нужно сказать, что только Миа получила его.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.05.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Вырази отдельно: лишь один сотрудник пожаловался; сотрудник пожаловался только на цену.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.05.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши три уточнения: только менеджер одобрил заявку; он одобрил только одну заявку; даже стажёр заметил проблему.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

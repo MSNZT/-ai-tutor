@@ -18,9 +18,18 @@
       "text": "Have/get + object + participle — услуга или событие; have + person + base, get + person + to-infinitive — поручение/побуждение."
     },
     {
+      "type": "form",
+      "text": "Have/get + object + past participle фокусируется на результате услуги. Have + person + base поручает действие, get + person + to-infinitive подчёркивает побуждение."
+    },
+    {
+      "type": "contrast",
+      "text": "I repaired my car — сделал сам. I had my car repaired — организовал ремонт. I had my bag stolen — конструкция также может обозначать нежелательное событие."
+    },
+    {
       "type": "example",
       "examples": [
-        "I had my bike repaired. I got Jo to check it."
+        "I had my bike repaired. I got Jo to check it.",
+        "We got an electrician to inspect the wiring."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.03.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: I had the technician to check the boiler. I got my car repair yesterday.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.03.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи, что заказал проверку отчёта и убедил коллегу позвонить клиенту.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Расскажи о переезде: организовал покраску стен, поручил грузчикам перенести мебель и убедил друга помочь с коробками.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

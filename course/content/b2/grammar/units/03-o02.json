@@ -18,9 +18,18 @@
       "text": "Modal + be + participle для пассива; modal + have been + participle для прошлого. Не теряй be."
     },
     {
+      "type": "form",
+      "text": "Modal + be + participle: must be checked, can be repaired. Modal + have been + participle: might have been sent. Объект действия занимает позицию подлежащего."
+    },
+    {
+      "type": "contrast",
+      "text": "The file must be deleted — требование. The file must have been deleted — вывод о прошлом. Не смешивай обязанность и предположение."
+    },
+    {
       "type": "example",
       "examples": [
-        "The documents must be signed. The file may have been deleted."
+        "The documents must be signed. The file may have been deleted.",
+        "The package should have been delivered yesterday."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.03.o02.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: The documents must signed. The message might have deleted.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.03.o02.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Объясни требование проверки и возможность, что данные уже удалили.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.03.o02.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Составь правила обработки: записи должны быть зашифрованы, старые версии можно удалить, но один файл, возможно, уже был удалён.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

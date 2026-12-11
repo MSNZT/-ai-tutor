@@ -18,9 +18,18 @@
       "text": "Аспект выражает точку отсчёта, процесс, завершённость и актуальность. В смешанной истории сохраняй перспективу, но не механически уравнивай времена."
     },
     {
+      "type": "form",
+      "text": "В связном тексте времена могут меняться при смене точки отсчёта: прошлый план, его последствия сейчас, продолжающаяся работа, будущий срок. Perfect не означает просто «более далёкое» прошлое."
+    },
+    {
+      "type": "contrast",
+      "text": "We planned to launch in May — прошлый план. We'd planned to launch before the audit — план предшествовал аудиту. We've postponed the launch — изменение актуально сейчас."
+    },
+    {
       "type": "example",
       "examples": [
-        "We had planned a launch, but we've postponed it and are revising the design."
+        "We had planned a launch, but we've postponed it and are revising the design.",
+        "The team had tested the old design, but it is now reviewing a revised version."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.01.o03.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь: We have approved the plan last month. Since then we tested it, and we are finding three faults so far.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.01.o03.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Опиши прошлый план, текущий результат и будущую работу без названия времён.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.01.o03.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши статус проекта: до аудита команда подготовила прототип, после аудита изменила требования, сейчас перерабатывает систему и намерена закончить тесты к пятнице.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

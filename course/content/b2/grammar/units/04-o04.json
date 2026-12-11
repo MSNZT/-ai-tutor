@@ -18,9 +18,18 @@
       "text": "Regret doing — сожалеть о прошлом действии; regret to inform — формально сообщать плохую новость. Try doing — испытать способ, try to do — попытаться выполнить."
     },
     {
+      "type": "form",
+      "text": "Regret + -ing описывает сожаление о совершённом; regret + to-infinitive вводит нежелательное сообщение. Try + -ing — пробовать способ; try + to-infinitive — прикладывать усилие."
+    },
+    {
+      "type": "contrast",
+      "text": "Try turning it off — испытай метод. Try to turn it off — попытайся выполнить действие. Значение важнее буквального перевода."
+    },
+    {
       "type": "example",
       "examples": [
-        "I regret telling her. I regret to inform you... Try restarting it."
+        "I regret telling her. I regret to inform you... Try restarting it.",
+        "I regret sharing the file. We regret to announce a delay."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.04.o04.contrast",
+      "phase": "contrast",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Объясни разницу по-русски: Try opening the window. Try to open the window.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.04.o04.transfer",
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
       "prompt": "Сообщи официально об отказе и вырази сожаление о том, что ранее пообещал обратное.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o04.application",
+      "phase": "application",
+      "format": "free_response",
+      "modality": "text",
+      "prompt": "Напиши две реплики техподдержки: сожалеем сообщить о сбое; попробуйте очистить кеш как возможное решение. Затем скажи, что пытался восстановить файл, но не смог.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

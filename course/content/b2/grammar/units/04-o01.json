@@ -18,9 +18,18 @@
       "text": "Participle clause обычно делит подразумеваемый субъект с главным предложением; having + participle показывает предшествование, past participle — пассив."
     },
     {
+      "type": "form",
+      "text": "-ing clause обычно активна и имеет тот же подразумеваемый субъект, что и главная часть. Having + participle показывает предшествование; being/having been + participle — пассив."
+    },
+    {
+      "type": "contrast",
+      "text": "Walking to work, I saw a friend — шёл я. Walking to work, the rain started — ошибочно подразумевается, что шёл дождь. Нужно назвать правильного субъекта."
+    },
+    {
       "type": "example",
       "examples": [
-        "Having finished the report, she left."
+        "Having finished the report, she left.",
+        "Having been informed of the delay, the passengers requested a refund."
       ]
     },
     {
@@ -39,11 +48,29 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.en.b2.grammar.04.o01.contrast",
+      "phase": "contrast",
+      "format": "correction",
+      "modality": "text",
+      "prompt": "Исправь dangling modifier: Having checked the report, several errors were obvious.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
       "id": "task.en.b2.grammar.04.o01.transfer",
       "phase": "transfer",
       "format": "transformation",
       "modality": "text",
       "prompt": "Сожми: After the team checked the figures, it sent the report.",
+      "assistance": "none",
+      "evidence_candidate": "novel_transfer"
+    },
+    {
+      "id": "task.en.b2.grammar.04.o01.application",
+      "phase": "application",
+      "format": "transformation",
+      "modality": "text",
+      "prompt": "Сожми описание: аналитик проверил исходные данные, затем заметил расхождение; поскольку его предупредили о риске, он не опубликовал выводы.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
