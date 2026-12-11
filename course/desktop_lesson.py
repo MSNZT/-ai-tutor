@@ -152,8 +152,8 @@ class DesktopLesson:
         return None
     def question(self):
         result=self.raw_capture()
-        if result is None:
-            self.emit("notice",text="Не удалось распознать вопрос.")
+        if not result or result.get("confirmed") is not True or not isinstance(result.get("text"),str) or not result["text"].strip():
+            self.emit("notice",text="Не удалось получить подтверждённый вопрос.")
         else:
             self.help(result["text"])
     def switch(self,name):
