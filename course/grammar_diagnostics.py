@@ -166,9 +166,13 @@ class ExposureStore:
             except BaseException:
                 db.execute("ROLLBACK")
                 raise
+    def _check_presentation(self,task):
+        if task["modality"]!="text":
+            raise ValueError("Non-text diagnostic requires modality-aware store")
     def present(self,profile,outcome,stage):
         profile_ok(profile)
         task_id=self.diagnostic.task_id(outcome,stage)
+        self._check_presentation(self.diagnostic.public_task(task_id))
         now=utc(self.clock())
         with self._transaction() as db:
             old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=?",(profile,outcome,stage)).fetchone()
@@ -200,6 +204,9 @@ class ExposureStore:
             row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
             if not row or row["completed_at"] is not None:
                 raise ValueError("Unknown or closed diagnostic")
+            tid=self.diagnostic.task_id(row["outcome"],row["stage"])
+            if tid!=row["task"] or self.diagnostic.public_task(tid)["modality"]!="text":
+                raise ValueError("Non-text diagnostic requires modality evidence")
             if now<datetime.fromisoformat(row["presented_at"]):
                 raise ValueError("Completion before presentation")
             db.execute("UPDATE exposures SET completed_at=?,rating=?,assisted=?,response_sha256=?,reviewer=? WHERE id=?",(stamp(now),rating,int(assisted),digest,reviewer,attempt_id))
