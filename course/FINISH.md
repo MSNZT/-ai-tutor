@@ -1,19 +1,19 @@
 # V2 — preliminary finish and release boundary
 
-**Current baseline: draft.44.** Content is present across A0–C1, not yet
+**Current baseline: draft.45.** Content is present across A0–C1, not yet
 pedagogically validated. This is a finish checklist, not permission to promote gates.
 
 ## What already exists
 
 - 371 atomic goals in nine domains; 24 thematic phases across six levels.
-- 5,947 practice prompts (4,380 base + 1,567 optional lexical review variants).
+- 6,370 practice prompts (4,662 base + 1,708 optional lexical review variants).
 - 742 independent diagnostic items (371 initial + 371 delayed), including 12
   draft full-form exams. Neither form equivalence nor thresholds are calibrated.
 - Standalone reader, practice/diagnostic/exam ledger, multimodal evidence
   protocol, course session, learner profile and spacing planner.
 - 188 recording jobs; **0 reviewed recordings in the manifest**.
-- 1,567 authored sense/expression records including 101 number forms, not
-  a complete C1 vocabulary. 1,419 distinct non-number written expressions.
+- 1,708 authored sense/expression records including 101 number forms, not
+  a complete C1 vocabulary. 1,560 distinct non-number written expressions.
 
 ## Finish 1: personal A0 pilot, explicit experimental mode
 
@@ -64,3 +64,5 @@ Draft.43 pilot handoff: PILOT_RUN.md documents separate main and voice-first che
 Draft.43 autonomous formative A0 voice mode: uses the existing local capture/interlocutor route without requiring a human present. Only transcript-observable dimensions are sent to the selected text LLM; phonology/intelligibility/modality remain ungraded, raw audio stays local. A distinct formative evidence record hashes actual WAV, transcript and dialogue where applicable, never writes acoustic-review evidence, always leaves aggregate practice ungraded and never counts as independent mastery. The existing spacing policy avoids immediate repeated attempts, allowing other targets within the session; the unresolved target remains due. Diagnostics still require actual acoustic reviewer. CLI voice checkout without --human-reviewer enables this limited mode; with reviewer retains supervised mode. Four synthetic tests, previous CI 48788749059 passed; real voice and API not run.
 
 Draft.44 adds 85 original A1 lexical records with two initial tasks and a distinct delayed review context per record, in four existing outcomes: home 14, food/clothes/shopping 34, time/weather 28, directions/transport 9. Two duplicate forms (autumn, journey) excluded against the entire authored A0–C1 inventory. Totals: 1,567 sense records (101 number forms), 1,520 distinct case-insensitive expressions, 1,419 distinct non-number forms, 3,100 initial lexical tasks, 5,947 total practice prompts including review variants. Existing sense IDs/tasks/scorers unchanged; appended records and rebuilt hashes; course version bumped. Corpus-derived materials remain outside course, no EFLLex import or full CEFR coverage claim. Existing draft.43 learner DB and audio index require explicit compatibility migration; do not silently repin. Historical draft.42->.43 migration tests now use a synthetic version-paired fixture independent of current active revision. Full CI pending.
+
+Draft.45 adds 141 original productive lexical records in seven outcomes: A2 travel/hotel 18, health/education/technology 26, money/emotions 18, household problems 16; B1 work/education/relationships 23, finance/travel/news 20, technology/environment/culture 20. All new forms checked against entire existing inventory; each has separate teaching example, two initial tasks and one distinct scheduled-review task. Totals: 1,708 records (101 number forms), 1,661 distinct written forms, 1,560 non-number forms, 3,382 initial lexical tasks, 6,370 total practice prompts (4,662 base + 1,708 review). No external corpus import, no complete CEFR vocabulary claim. Draft.44 CI 48793681320 passed all 195 tests. Additive migration reuses validated policy with explicit version and changed-outcome allowlist, including multiple levels; historical fixture remains version-paired. New audio index repin still separate; no live device/API check.

@@ -178,13 +178,13 @@ class TestCourseValidator(unittest.TestCase):
     def test_lexical_inventory(self):
         p = CoursePackage(self.root, allow_draft=True)
         report = p.lexical_inventory()
-        self.assertEqual(report["distinct_forms"], 1520)
-        self.assertEqual(report["distinct_nonnumber_forms"], 1419)
+        self.assertEqual(report["distinct_forms"], 1661)
+        self.assertEqual(report["distinct_nonnumber_forms"], 1560)
         self.assertEqual(report["repeated_forms"], 40)
         inventory = report["levels"]
         self.assertEqual(sum(row["units"] for row in inventory.values()), 57)
-        self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 1567)
-        self.assertEqual(sum(row["tasks"] for row in inventory.values()), 3100)
+        self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 1708)
+        self.assertEqual(sum(row["tasks"] for row in inventory.values()), 3382)
         units = [m for m in p.list_materials() if m["kind"] == "lexical_unit"]
         for entry in units:
             lesson = p.material(entry["id"])

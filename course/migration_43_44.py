@@ -37,11 +37,13 @@ def same_except(old,new,fields):
     if {k:v for k,v in old.items() if k not in fields}!={k:v for k,v in new.items() if k not in fields}:
         raise ValueError("Non-additive metadata change")
 
-def compatibility(old_root,new_root):
+def additive_compatibility(old_root,new_root,*,from_version,to_version,changed_outcomes):
+    """Explicit version pair and authored outcome allowlist; never infer equivalence."""
+    changed_levels={oid.split(".")[1].upper() for oid in changed_outcomes}
     old_root,new_root=Path(old_root).resolve(),Path(new_root).resolve()
     old,new=load(old_root,"manifest.json"),load(new_root,"manifest.json")
-    if old.get("version")!=FROM_VERSION or new.get("version")!=TO_VERSION:
-        raise ValueError("Only draft.43 -> draft.44 supported")
+    if old.get("version")!=from_version or new.get("version")!=to_version:
+        raise ValueError("Only "+from_version+" -> "+to_version+" supported")
     for root in (old_root,new_root):
         errors,_=validate(root)
         if errors:
@@ -60,7 +62,7 @@ def compatibility(old_root,new_root):
             continue
         same_except(a,b,{"sha256"})
         oid=".".join(a["id"].split(".")[1:-1])
-        if oid not in CHANGED_OUTCOMES or a["kind"]!="lexical_unit":
+        if oid not in changed_outcomes or a["kind"]!="lexical_unit":
             raise ValueError("Unexpected changed material")
         path=a["path"]
         before,after=load(old_root,path),load(new_root,path)
@@ -86,7 +88,7 @@ def compatibility(old_root,new_root):
         if a==b:
             continue
         same_except(a,b,{"sha256"})
-        if a["level"]!="A1":
+        if a["level"] not in changed_levels:
             raise ValueError("Unexpected changed scorer")
         path=a["path"]
         before,after=load(old_root,path),load(new_root,path)
@@ -105,13 +107,13 @@ def compatibility(old_root,new_root):
         if a==b:
             continue
         same_except(a,b,{"sha256","scoring_sha256"})
-        if a["level"]!="A1":
+        if a["level"] not in changed_levels:
             raise ValueError("Unexpected changed review bank")
         for path,field,key in ((a["path"],"tasks","id"),(a["scoring_path"],"keys","task_id")):
             before,after=load(old_root,path),load(new_root,path)
             same_except(before,after,{field})
             entries=subset(before[field],after[field],key)
-            if {r["sense_id"] for r in entries}!=new_senses:
+            if {r["sense_id"] for r in entries}!={sid for sid in new_senses if sid.split(".")[2].upper()==a["level"]}:
                 raise ValueError("New review entries differ from added senses")
             if field=="tasks":
                 reviewed.update(r["sense_id"] for r in entries)
@@ -120,11 +122,14 @@ def compatibility(old_root,new_root):
         raise ValueError("Missing new review contexts")
     if any(sha(old_root/p)!=sha(new_root/p) for p in old_files-allowed):
         raise ValueError("Other evidence files changed")
-    return {"from_version":FROM_VERSION,"to_version":TO_VERSION,
+    return {"from_version":from_version,"to_version":to_version,
             "from_manifest_sha256":sha(old_root/"manifest.json"),
             "to_manifest_sha256":sha(new_root/"manifest.json"),
             "new_senses":len(new_senses),"new_initial_tasks":len(new_tasks),
             "unchanged_evidence_files":len(old_files-allowed)}
+
+def compatibility(old_root,new_root):
+    return additive_compatibility(old_root,new_root,from_version=FROM_VERSION,to_version=TO_VERSION,changed_outcomes=CHANGED_OUTCOMES)
 
 def migrate(source,destination,old_root,new_root):
     return copy_migration(source,destination,old_root,new_root,compatibility(old_root,new_root))

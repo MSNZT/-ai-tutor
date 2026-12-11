@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
 from migration_42_43 import TOP_DATA,DATA_DIRS,sha
-from migration_43_44 import migrate,compatibility,FROM_VERSION,CHANGED_OUTCOMES
+from migration_43_44 import migrate,compatibility,FROM_VERSION,TO_VERSION,CHANGED_OUTCOMES
 
 class AdditiveMigrationTests(unittest.TestCase):
     @classmethod
@@ -19,12 +19,18 @@ class AdditiveMigrationTests(unittest.TestCase):
         cls.addClassCleanup(tmp.cleanup)
         cls.root=Path(tmp.name)
         cls.old=cls.root/"old"
+        cls.new=cls.root/"new"
         cls.old.mkdir()
+        cls.new.mkdir()
         for p in (*TOP_DATA,"trajectory.json"):
-            shutil.copyfile(ROOT/p,cls.old/p)
+            for dest in (cls.old,cls.new):
+                shutil.copyfile(ROOT/p,dest/p)
         for folder in DATA_DIRS:
-            shutil.copytree(ROOT/folder,cls.old/folder)
+            for dest in (cls.old,cls.new):
+                shutil.copytree(ROOT/folder,dest/folder)
         m=json.loads((ROOT/"manifest.json").read_bytes())
+        m["version"]=TO_VERSION
+        (cls.new/"manifest.json").write_text(json.dumps(m),encoding="utf-8")
         m["version"]=FROM_VERSION
         # Derive a synthetic prior package by removing exactly the append-only
         # additions in the four units. Not a byte-for-byte historical checkout.
@@ -68,11 +74,11 @@ class AdditiveMigrationTests(unittest.TestCase):
         p=s.practice.present("p",oid)
         s.practice.record("p",p["attempt_id"],response="fixture",rating="demonstrated",assisted=False,reviewer="fixture",notes="fixture")
         before=sha(src)
-        result=migrate(src,dst,self.old,ROOT)
+        result=migrate(src,dst,self.old,self.new)
         self.assertEqual(result["new_senses"],85)
         self.assertEqual(result["new_initial_tasks"],170)
         self.assertEqual(sha(src),before)
-        new=CourseSession(dst,ROOT,allow_draft=True,clock=lambda:self.now)
+        new=CourseSession(dst,self.new,allow_draft=True,clock=lambda:self.now)
         self.assertEqual(new.practice.history("p")[0]["rating"],"demonstrated")
         self.assertEqual(new.practice.plan_target("p",next(iter(self.removed)))["action"],"teach")
     def test_nonlexical_change_rejected_even_if_valid_json(self):
@@ -88,7 +94,7 @@ class AdditiveMigrationTests(unittest.TestCase):
             m["trajectory"]["sha256"]=sha(path)
             manifest.write_text(json.dumps(m),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"Non-additive"):
-                compatibility(self.old,ROOT)
+                compatibility(self.old,self.new)
         finally:
             path.write_bytes(raw)
             manifest.write_bytes(original)
