@@ -36,13 +36,9 @@ def load_delayed(root, manifest, objectives, read, levels):
     for entry in manifest["checkpoint_banks"]:
         bank=checked(root,entry["path"],entry["sha256"],read)
         known.update(signature(t["prompt"]) for t in bank["tasks"] if t["domain"]=="grammar")
-    for entry in manifest["grammar_recognition"]:
-        # Recognition banks use separate public prompts; inspect if present.
-        if "path" in entry:
-            bank=json.loads(read(root,entry["path"]).read_bytes())
-            for t in bank.get("tasks",[]):
-                if isinstance(t.get("prompt"),str):
-                    known.add(signature(t["prompt"]))
+    recognition=manifest["grammar_recognition"]
+    bank=checked(root,recognition["public_path"],recognition["public_sha256"],read)
+    known.update(signature(t["prompt"]) for t in bank["tasks"])
     by_id,seen={},set()
     for t in public["tasks"]:
         if set(t)!=TASK_FIELDS:

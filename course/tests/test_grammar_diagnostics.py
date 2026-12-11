@@ -19,7 +19,7 @@ class GrammarDiagnosticTests(unittest.TestCase):
         self.store=ExposureStore(self.path,self.d,clock=lambda:self.now)
         self.oid="en.a0.grammar.01.o01"
     def test_coverage_and_private_boundary(self):
-        self.assertEqual(self.d.coverage(),{"initial":134,"paired":42,"status":"draft_not_calibrated"})
+        self.assertEqual(self.d.coverage(),{"initial":134,"paired":134,"status":"draft_not_calibrated"})
         for stage in ("initial","delayed"):
             tid=self.d.task_id(self.oid,stage)
             t=self.d.public_task(tid)
@@ -71,3 +71,11 @@ class GrammarDiagnosticTests(unittest.TestCase):
             db.execute("UPDATE meta SET value='old' WHERE key='version'")
         with self.assertRaisesRegex(ValueError,"pinned"):
             ExposureStore(self.path,self.d)
+
+    def test_all_grammar_outcomes_paired(self):
+        for o in self.d.package.outcomes(domain="grammar"):
+            initial=self.d.task_id(o["id"],"initial")
+            delayed=self.d.task_id(o["id"],"delayed")
+            self.assertNotEqual(initial,delayed)
+            self.assertEqual(self.d.public_task(delayed)["outcome_id"],o["id"])
+            self.assertEqual(self.d.scorer_reference(delayed)["outcome_id"],o["id"])
