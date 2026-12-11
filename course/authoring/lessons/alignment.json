@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "a0.foundation.v1",
+      "links": [
+        {
+          "step_id": "greetings.01",
+          "target": "sense.en.a0.lexis.01.o01.001",
+          "kind": "lexical_exposure",
+          "cue": "Hello",
+          "instruction": "Hello — это «привет». Послушай и повтори за мной."
+        },
+        {
+          "step_id": "greetings.02",
+          "target": "sense.en.a0.lexis.01.o01.002",
+          "kind": "lexical_exposure",
+          "cue": "Hi",
+          "instruction": "С другом можно поздороваться ещё короче. Hi — «привет». Повтори за мной."
+        },
+        {
+          "step_id": "greetings.04",
+          "target": "sense.en.a0.lexis.01.o01.007",
+          "kind": "lexical_exposure",
+          "cue": "Bye",
+          "instruction": "Когда мы расстаёмся, можно сказать Bye — «пока». Повтори за мной."
+        },
+        {
+          "step_id": "meet.07",
+          "target": "sense.en.a0.lexis.01.o01.004",
+          "kind": "lexical_exposure",
+          "cue": "See you later.",
+          "instruction": "See you later — «До встречи». Повтори за мной."
+        },
+        {
+          "step_id": "yesno.01",
+          "target": "sense.en.a0.lexis.03.o03.001",
+          "kind": "lexical_exposure",
+          "cue": "Yes.",
+          "instruction": "Yes означает «да». Послушай и повтори."
+        },
+        {
+          "step_id": "yesno.02",
+          "target": "sense.en.a0.lexis.03.o03.002",
+          "kind": "lexical_exposure",
+          "cue": "No.",
+          "instruction": "No означает «нет». Послушай и повтори."
+        },
+        {
+          "step_id": "yesno.07",
+          "target": "sense.en.a0.lexis.03.o03.003",
+          "kind": "lexical_exposure",
+          "cue": "Okay.",
+          "instruction": "Okay означает «хорошо», «ладно». Повтори за мной."
+        },
+        {
+          "step_id": "polite.01",
+          "target": "sense.en.a0.lexis.01.o01.003",
+          "kind": "lexical_exposure",
+          "cue": "Good morning.",
+          "instruction": "Good morning — «Доброе утро». Повтори за мной."
+        },
+        {
+          "step_id": "polite.02",
+          "target": "sense.en.a0.lexis.01.o01.005",
+          "kind": "lexical_exposure",
+          "cue": "Good afternoon.",
+          "instruction": "Good afternoon — «Добрый день». Повтори."
+        },
+        {
+          "step_id": "polite.03",
+          "target": "sense.en.a0.lexis.01.o01.006",
+          "kind": "lexical_exposure",
+          "cue": "Good evening.",
+          "instruction": "Good evening — «Добрый вечер». Повтори."
+        },
+        {
+          "step_id": "polite.07",
+          "target": "sense.en.a0.lexis.01.o01.008",
+          "kind": "lexical_exposure",
+          "cue": "Goodbye.",
+          "instruction": "Goodbye — «До свидания». Это полная форма прощания. Повтори."
+        }
+      ]
+    }
+  ]
+}
