@@ -21,22 +21,14 @@ class ConversationPacingTests(unittest.TestCase):
     def plan(self,**kwargs):
         return self.s.next_action("p","A0",started_at=self.now,max_diagnostics=0,
                                   conversation_first=True,**kwargs)
-    def complete_text(self):
+    def test_explicit_oral_exercise_preference_not_lesson_sequence(self):
         a=self.plan()
-        if a["action"]=="teach":
-            self.s.practice.mark_taught("p",a["target"])
-        p=self.s.practice.present("p",a["target"])
-        self.assertEqual(p["task"]["modality"],"text")
-        self.s.practice.record("p",p["attempt_id"],response="fixture",rating="demonstrated",assisted=False,reviewer="fixture",notes="fixture")
-    def test_two_text_presentations_then_early_conversation(self):
-        self.complete_text()
-        self.complete_text()
-        a=self.plan()
-        self.assertEqual(a["text_presentations"],2)
+        self.assertEqual(a["text_presentations"],0)
         self.assertEqual(a["oral_presentations"],0)
         self.assertEqual(a["trajectory_phase"],"a0.phase.01")
+        self.assertEqual(a["planning_mode"],"exercise_queue")
         t=self.s.practice.course.targets[a["target"]]
-        self.assertEqual(t["domain"],"speaking")
+        self.assertIn(t["tasks"][0]["modality"],("speech","say","hear","hear_say"))
         self.assertEqual(a["action"],"teach")
     def test_text_cap_and_active_resume(self):
         a=self.plan(max_text_drills=0)

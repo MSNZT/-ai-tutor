@@ -31,6 +31,12 @@ class CourseSession:
                                               capabilities=capabilities,audio=audio)
         self.exams=UnifiedExamStore(self.diagnostics)
         self.model=LearnerModel(self.practice,self.diagnostics)
+    def guided_planner(self,profile,level="A0",phase="a0.phase.01"):
+        if __package__:
+            from .lesson_planner import LessonPlanner
+        else:
+            from lesson_planner import LessonPlanner
+        return LessonPlanner(self.practice,profile,level=level,phase=phase)
     def next_action(self,profile,level,domain=None,**session_options):
         return self.model.next_action(profile,level,domain,**session_options)
     def snapshot(self,profile):

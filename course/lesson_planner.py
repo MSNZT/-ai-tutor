@@ -16,10 +16,23 @@ def normalize(text):
     return " ".join(re.sub(r"[^\w\s']"," ",text).split())
 
 class LessonPlan:
-    def __init__(self,course):
+    def __init__(self,course,level="A0",phase="a0.phase.01"):
         self.course=course
-        root=course.package.root
-        raw=(root/"authoring"/"lessons"/"a0_foundation.json").read_bytes()
+        root=course.package.root/"authoring"/"lessons"
+        course.phase_outcomes(level,phase)
+        index=json.loads((root/"index.json").read_bytes())
+        if set(index)!={"schema_version","routes"} or index["schema_version"]!=1:
+            raise ValueError("Invalid guided route registry")
+        routes=index["routes"]
+        if any(set(r)!={"route_id","level","phase","path"} or Path(r["path"]).name!=r["path"] for r in routes):
+            raise ValueError("Invalid guided route entry")
+        if len({(r["level"],r["phase"]) for r in routes})!=len(routes) or len({r["route_id"] for r in routes})!=len(routes):
+            raise ValueError("Duplicate guided route")
+        matches=[r for r in routes if (r["level"],r["phase"])==(level,phase)]
+        if len(matches)!=1:
+            raise ValueError("No authored guided route for this level/phase")
+        entry=matches[0]
+        raw=(root/entry["path"]).read_bytes()
         self.digest=hashlib.sha256(raw).hexdigest()
         self.data=json.loads(raw)
         if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"]!=1 or self.data["status"]!="draft":
@@ -27,6 +40,8 @@ class LessonPlan:
         self.route_id=self.data["route_id"]
         self.level=self.data["level"]
         self.phase=self.data["phase"]
+        if (self.route_id,self.level,self.phase)!=(entry["route_id"],level,phase):
+            raise ValueError("Guided route identity mismatch")
         scope=course.phase_outcomes(self.level,self.phase)
         self.lessons=self.data["lessons"]
         self.steps={}
@@ -89,12 +104,12 @@ CREATE TABLE IF NOT EXISTS guided_lesson_steps(
 """
 
 class LessonPlanner:
-    def __init__(self,store,profile):
+    def __init__(self,store,profile,*,level="A0",phase="a0.phase.01"):
         if not isinstance(profile,str) or not profile.strip() or len(profile)>128:
             raise ValueError("Invalid guided learner profile")
         self.store=store
         self.profile=profile
-        self.plan=LessonPlan(store.course)
+        self.plan=LessonPlan(store.course,level,phase)
         with store._connection() as db:
             db.executescript(SCHEMA)
         self.completed()  # reject incompatible saved route rather than resetting it

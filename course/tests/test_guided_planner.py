@@ -86,3 +86,9 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(len([m for m in msgs if m["event"]=="request"]),1)
         self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")
         self.assertEqual(self.session.practice.history("guided"),[])
+
+    def test_unwritten_phase_never_falls_back_to_old_queue(self):
+        with self.assertRaisesRegex(ValueError,"No authored guided route"):
+            self.session.guided_planner("guided","A0","a0.phase.02")
+        with self.assertRaisesRegex(ValueError,"No authored guided route"):
+            self.session.guided_planner("guided","A1","a1.phase.01")

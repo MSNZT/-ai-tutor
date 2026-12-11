@@ -15,7 +15,7 @@ else:
 class GuidedDesktopLesson:
     def __init__(self,host):
         self.host=host
-        self.planner=LessonPlanner(host.store,host.profile)
+        self.planner=host.session.guided_planner(host.profile,host.level,host.phase)
     def say(self,text):
         self.host.speak(text)
     def capture(self,step):
