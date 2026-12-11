@@ -28,6 +28,7 @@ def main():
     with redirect_stdout(sys.stderr):
         from course_voice_io import enable_voice_checkout,capture_limit_seconds,VoiceBranchIO
         from course.course_session import CourseSession
+        from course.lesson_planner import select_guided_phase
         from course.reviewed_audio import ReviewedAudio
         from course.voice_practice import FORMATIVE_CAPABILITIES
         from course.pilot import PILOT_CAPABILITIES
@@ -54,6 +55,8 @@ def main():
                 raise ValueError("Cannot use app database")
             session=CourseSession(db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,
                                   formative_voice=True,capture_limit_seconds=limit)
+            profile="personal-guided-v1"
+            phase=select_guided_phase(session.practice,profile,"A0")
             provider=CourseProvider(Config(),create_provider,selected=args.provider,
                                     cloud_allowed=bool(os.environ.get("DEEPSEEK_API_KEY")))
             config=replace(Config(),tts_backend="supertonic",tts_voice="M1",tts_switch_pause=.05,stt_backend="whisper")
@@ -61,7 +64,7 @@ def main():
             port.start()
             name="desktop-beta-"+datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8]+".jsonl"
             path=ROOT/"data"/name
-            report=BetaReport(path,session.practice.course,"A0","a0.phase.01",db=db)
+            report=BetaReport(path,session.practice.course,"A0",phase,db=db)
             emit({"event":"report","path":str(path)})
             class LazyIO:
                 def __init__(self):
@@ -105,7 +108,7 @@ def main():
                     if self.inner:
                         self.inner.close()
             io=LazyIO()
-            lesson=DesktopLesson(session,provider,io,port,profile="personal-guided-v1",report=report,play=play_wav,hands_free=True)
+            lesson=DesktopLesson(session,provider,io,port,profile=profile,level="A0",phase=phase,report=report,play=play_wav,hands_free=True)
             try:
                 lesson.run()
             finally:
