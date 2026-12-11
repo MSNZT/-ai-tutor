@@ -21,7 +21,7 @@ class GuidedDesktopLesson:
     def capture(self,step):
         io=self.host.io
         # Context selects an STT policy, never inserts the expected answer.
-        short=(self.host.level=="A0" if step["kind"]=="conversation" else step["kind"]!="personal" and all(len(x.split())==1 for x in step["accept"]))
+        short=(self.host.level=="A0" if step["kind"]=="conversation" else step["kind"]!="personal" and any(len(x.split())==1 for x in step["accept"]))
         if hasattr(io,"set_guided_capture"):
             io.set_guided_capture(short,active=True)
         try:
@@ -137,6 +137,7 @@ class GuidedDesktopLesson:
         h.assisted=False
         h.event("guided_step","presented")
         task=h.store.course.public_task(step["target"],step["task_id"])
+        task={**task,"guided_goal":step["instruction"]}
         stimulus=task.get("stimulus","")
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":"conversation","stimulus":stimulus}
