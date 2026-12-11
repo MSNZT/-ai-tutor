@@ -79,7 +79,7 @@ class LessonPlan:
         # its entire prerequisite chain, not only its own JSON.
         self.digest=hashlib.sha256(self.previous.digest.encode("ascii")+b"\\0"+raw if self.previous else raw).hexdigest()
         self.data=json.loads(raw)
-        if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"]!=1 or self.data["status"]!="draft":
+        if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"] not in (1,2) or self.data["status"]!="draft":
             raise ValueError("Invalid guided lesson route")
         self.route_id=self.data["route_id"]
         self.level=self.data["level"]
@@ -101,7 +101,10 @@ class LessonPlan:
             if not all(isinstance(lesson[k],str) and lesson[k].strip() for k in ("title","intro","goal")):
                 raise ValueError("Missing lesson introduction")
             for step in lesson["steps"]:
-                if set(step)!={"id","kind","accept","instruction","cue"} or step["id"] in self.steps or not step["id"].startswith(lesson["id"]+"."):
+                fields={"id","kind","accept","instruction","cue"}
+                if self.data["schema_version"]==2 and step.get("kind")=="personal":
+                    fields.add("example")
+                if set(step)!=fields or step["id"] in self.steps or not step["id"].startswith(lesson["id"]+"."):
                     raise ValueError("Invalid guided step")
                 kind=step["kind"]
                 accept=step["accept"]
@@ -122,6 +125,10 @@ class LessonPlan:
                 elif kind=="personal":
                     if not set(accept)<=prefixes:
                         raise ValueError("Personal response before modeled example")
+                    if self.data["schema_version"]==2:
+                        example=step["example"]
+                        if not isinstance(example,str) or example not in known or not any(example.startswith(prefix+" ") for prefix in accept):
+                            raise ValueError("Personal step must reference a complete previously modeled example")
                 elif not set(accept)<=known:
                     raise ValueError("Unintroduced expression in retrieval")
                 if kind=="respond" and not step["cue"]:
@@ -142,7 +149,10 @@ class LessonPlan:
             if previous["kind"]=="model":
                 models.append(previous)
         for model in reversed(models):
-            if any(model["accept"][0].startswith(prefix+" ") for prefix in step["accept"]):
+            if step.get("example") is not None:
+                if model["accept"][0]==step["example"]:
+                    return model["cue"]
+            elif any(model["accept"][0].startswith(prefix+" ") for prefix in step["accept"]):
                 return model["cue"]
         raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
