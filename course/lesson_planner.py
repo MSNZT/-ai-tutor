@@ -43,19 +43,46 @@ def spoken_equivalent(text):
     """Only deterministic grammatical equivalences, not fuzzy ASR matching."""
     return " ".join(_UNAMBIGUOUS_CONTRACTIONS.get(word,word) for word in spoken_normalize(text).split())
 
+def written_normalize(text):
+    """Preserve spelling, punctuation and case; only normalize whitespace."""
+    return " ".join(unicodedata.normalize("NFC",text).split())
+
+def elementary_audio(text):
+    words=normalize(text).split()
+    if not words:
+        return False
+    if all(re.fullmatch(r"[a-z]",w) for w in words):
+        return True
+    if len(words)==1 and words[0] in (*_ONES,*_TENS[2:]):
+        return True
+    if len(words)==2 and ((words[0] in _TENS[2:] and words[1] in _ONES[1:10]) or words==["one","hundred"]):
+        return True
+    return False
+
+def input_mode(step):
+    kind=step["kind"]
+    if kind=="study":
+        return "acknowledgement"
+    if kind in ("listen_choice","read_choice","write","dictation"):
+        return "written"
+    return "speech"
+
 def route_registry(course):
     """Registry is a contiguous authored prefix per level, not a promotion rule."""
     root=course.package.root/"authoring"/"lessons"
     index=json.loads((root/"index.json").read_bytes())
-    if set(index)!={"schema_version","routes"} or index["schema_version"] not in (1,2) or not isinstance(index["routes"],list):
+    if set(index)!={"schema_version","routes"} or index["schema_version"] not in (1,2,3) or not isinstance(index["routes"],list):
         raise ValueError("Invalid guided route registry")
     fields={"route_id","level","phase","path"}
-    if index["schema_version"]==2:
+    if index["schema_version"]>=2:
         fields.add("requires")
     routes=[]
     for row in index["routes"]:
-        if not isinstance(row,dict) or set(row)!=fields or not all(isinstance(row[k],str) and row[k] for k in ("route_id","level","phase","path")) or Path(row["path"]).name!=row["path"]:
+        permitted=fields|({"extension"} if index["schema_version"]==3 else set())
+        if not isinstance(row,dict) or not fields<=set(row)<=permitted or not all(isinstance(row[k],str) and row[k] for k in ("route_id","level","phase","path")) or Path(row["path"]).name!=row["path"]:
             raise ValueError("Invalid guided route entry")
+        if "extension" in row and (not isinstance(row["extension"],str) or not row["extension"] or Path(row["extension"]).name!=row["extension"] or row["extension"]==row["path"]):
+            raise ValueError("Invalid guided route extension")
         course.phase_outcomes(row["level"],row["phase"])
         routes.append({**row,"requires":row.get("requires")})
     by_phase={(r["level"],r["phase"]):r for r in routes}
@@ -95,28 +122,45 @@ class LessonPlan:
         if (self.route_id,self.level,self.phase)!=(entry["route_id"],level,phase):
             raise ValueError("Guided route identity mismatch")
         scope=course.phase_outcomes(self.level,self.phase)
-        self.lessons=self.data["lessons"]
+        self.lessons=list(self.data["lessons"])
+        self.base_digest=self.digest
+        self.base_step_ids={s["id"] for l in self.lessons for s in l["steps"]}
+        base_lesson_count=len(self.lessons)
+        if "extension" in entry:
+            extension_raw=(root/entry["extension"]).read_bytes()
+            extension=json.loads(extension_raw)
+            if set(extension)!={"schema_version","route_id","level","phase","status","lessons"} or extension["schema_version"]!=3 or extension["status"]!="draft" or (extension["route_id"],extension["level"],extension["phase"])!=(self.route_id,level,phase) or not extension["lessons"]:
+                raise ValueError("Invalid guided route extension")
+            self.lessons.extend(extension["lessons"])
+            self.digest=hashlib.sha256(self.base_digest.encode("ascii")+b"\\0"+extension_raw).hexdigest()
         self.steps={}
         known=set(self.previous.known) if self.previous else set()
         prefixes=set(self.previous.prefixes) if self.previous else set()
         self.prior_models=list(self.previous.models) if self.previous else []
         self.models=list(self.prior_models)
         lesson_ids=set()
-        for lesson in self.lessons:
+        for lesson_index,lesson in enumerate(self.lessons):
+            schema=self.data["schema_version"] if lesson_index<base_lesson_count else 3
             if set(lesson)!={"id","title","intro","goal","outcomes","steps"} or lesson["id"] in lesson_ids or not lesson["steps"] or not set(lesson["outcomes"])<=scope:
                 raise ValueError("Invalid guided lesson")
             lesson_ids.add(lesson["id"])
             if not all(isinstance(lesson[k],str) and lesson[k].strip() for k in ("title","intro","goal")):
                 raise ValueError("Missing lesson introduction")
             for step in lesson["steps"]:
+                if schema==3 and step.get("kind") in ("study","listen_choice","read_choice","write","dictation"):
+                    self.validate_board_step(step,lesson,known)
+                    if step["id"] in self.steps:
+                        raise ValueError("Duplicate guided step")
+                    self.steps[step["id"]]=(lesson,step)
+                    continue
                 fields={"id","kind","accept","instruction","cue"}
-                if self.data["schema_version"]==2 and step.get("kind")=="personal":
+                if schema>=2 and step.get("kind")=="personal":
                     fields.add("example")
-                if self.data["schema_version"]==2 and "strict_form" in step:
+                if schema>=2 and "strict_form" in step:
                     fields.add("strict_form")
                     if type(step["strict_form"]) is not bool or step.get("kind") not in ("recall","respond"):
                         raise ValueError("Invalid guided strict form flag")
-                if self.data["schema_version"]==2 and "reply" in step:
+                if schema>=2 and "reply" in step:
                     fields.add("reply")
                     if step.get("kind")=="model" or not isinstance(step["reply"],str) or not step["reply"].strip():
                         raise ValueError("Invalid authored dialogue reply")
@@ -141,7 +185,7 @@ class LessonPlan:
                 elif kind=="personal":
                     if not set(accept)<=prefixes:
                         raise ValueError("Personal response before modeled example")
-                    if self.data["schema_version"]==2:
+                    if schema>=2:
                         example=step["example"]
                         if not isinstance(example,str) or example not in known or not any(example.startswith(prefix+" ") for prefix in accept):
                             raise ValueError("Personal step must reference a complete previously modeled example")
@@ -153,7 +197,7 @@ class LessonPlan:
                     raise ValueError("Recall must not reveal the answer")
                 # New A0 routes also bound the tutor's language. Familiar
                 # answers alone are insufficient if the question is unknown.
-                if self.level=="A0" and self.data["schema_version"]==2:
+                if self.level=="A0" and schema>=2:
                     if kind in ("respond","personal") and step["cue"] and normalize(step["cue"]) not in known:
                         raise ValueError("Unintroduced dialogue cue")
                     if step.get("reply") and normalize(step["reply"]) not in known:
@@ -163,6 +207,33 @@ class LessonPlan:
             raise ValueError("Empty guided lesson route")
         self.known=frozenset(known)
         self.prefixes=frozenset(prefixes)
+
+    @staticmethod
+    def validate_board_step(step,lesson,known):
+        kind=step["kind"]
+        fields={"id","kind","instruction","cue","stimulus","accept","hint"}
+        if kind in ("listen_choice","read_choice"):
+            fields.add("options")
+        if set(step)!=fields or not isinstance(step["id"],str) or not step["id"].startswith(lesson["id"]+"."):
+            raise ValueError("Invalid guided board step")
+        if not all(isinstance(step[k],str) for k in ("instruction","cue","stimulus","hint")) or not step["instruction"].strip() or not step["hint"].strip():
+            raise ValueError("Missing guided board instruction")
+        accept=step["accept"]
+        if not isinstance(accept,list) or not accept or any(not isinstance(a,str) or not a.strip() or a!=written_normalize(a) for a in accept) or len(set(accept))!=len(accept):
+            raise ValueError("Invalid written response contract")
+        if kind in ("listen_choice","dictation"):
+            if not step["cue"].strip() or step["stimulus"]:
+                raise ValueError("Audio-only task must hide its stimulus")
+        elif step["cue"] or not step["stimulus"].strip():
+            raise ValueError("Written task must use a visible stimulus, not an audio cue")
+        if kind=="study" and accept!=["continue"]:
+            raise ValueError("Study only records explicit acknowledgement")
+        if kind in ("listen_choice","read_choice"):
+            options=step["options"]
+            if not isinstance(options,list) or not 2<=len(options)<=5 or any(not isinstance(o,str) or not o.strip() or o!=written_normalize(o) for o in options) or len(set(options))!=len(options) or len(accept)!=1 or not set(accept)<=set(options):
+                raise ValueError("Invalid guided choice contract")
+        if kind in ("listen_choice","dictation") and normalize(step["cue"]) not in known and not elementary_audio(step["cue"]):
+            raise ValueError("Unintroduced guided audio cue")
 
     def personal_example(self,step):
         models=list(self.prior_models)
@@ -179,6 +250,8 @@ class LessonPlan:
                 return model["cue"]
         raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
+        if step["kind"] in ("study","listen_choice","read_choice","write","dictation"):
+            return written_normalize(text) in step["accept"]
         if step["kind"]=="personal":
             value=normalize(text)
             # Accept a name slot, never claim a name is acoustically correct.
@@ -214,7 +287,7 @@ class LessonPlanner:
         self.completed()  # reject incompatible saved route rather than resetting it
     def _completed_for(self,db,plan):
         rows=list(db.execute("SELECT step_id,route_hash FROM guided_lesson_steps WHERE profile=? AND route_id=?",(self.profile,plan.route_id)))
-        if any(r["route_hash"]!=plan.digest or r["step_id"] not in plan.steps for r in rows):
+        if any(r["step_id"] not in plan.steps or (r["route_hash"]!=plan.digest and not (r["route_hash"]==plan.base_digest and r["step_id"] in plan.base_step_ids)) for r in rows):
             raise ValueError("Guided route changed; explicit migration required")
         done={r["step_id"] for r in rows}
         order=list(plan.steps)
@@ -243,7 +316,7 @@ class LessonPlanner:
         return {"action":"guided_route_complete","completed_steps":len(done),"total_steps":len(self.plan.steps),
                 "next_phase":self.plan.next_phase["id"] if self.plan.next_phase else None,
                 "next_phase_title":self.plan.next_phase["title"] if self.plan.next_phase else None}
-    def observe(self,step_id,*,transcript,confirmed):
+    def observe(self,step_id,*,transcript,confirmed,source="speech"):
         # Caller must have obtained actual confirmed speech; the deterministic
         # comparison checks only the transcript, not acoustic correctness.
         if type(confirmed) is not bool or not confirmed or not isinstance(transcript,str) or not transcript.strip() or len(transcript)>1000:
@@ -254,11 +327,12 @@ class LessonPlanner:
             if pending!=step_id:
                 raise ValueError("Guided step is not the next pending step")
             _,step=self.plan.steps[step_id]
-            if not self.plan.matches(step,transcript):
+            if source!=input_mode(step) or not self.plan.matches(step,transcript):
                 return False
             now=self.store._now().isoformat()
+            digest=self.plan.base_digest if step_id in self.plan.base_step_ids else self.plan.digest
             db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
-                       (self.profile,self.plan.route_id,self.plan.digest,step_id,now))
+                       (self.profile,self.plan.route_id,digest,step_id,now))
         return True
 
 def select_guided_phase(store,profile,level="A0"):
