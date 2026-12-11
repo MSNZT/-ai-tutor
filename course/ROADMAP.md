@@ -193,3 +193,6 @@ Draft.32 CI 48686105595 failed because a runtime authoring-source check required
 
 ## Draft.34 B1 lexical retention
 Draft.33 follow-up CI 48686378172 passed. 222 new B1 review contexts (204 productive and 18 receptive-only). A0–B1 now 1,010/1,482 senses with additional written review contexts (including 101 numbers). Workplace, travel, money, news, environment, phrasal verbs, register and colloquial comprehension. 5,104 original+review practice prompts. No mastery or acoustic evidence claim. CI pending. Next B2/C1; no release gates promoted, V1 unchanged.
+
+## Draft.35 B2 lexical retention
+244 new B2 review contexts (210 productive and 34 receptive-only). A0–B2 now 1,254/1,482 senses with additional written review contexts (including 101 numbers). Academic and technical vocabulary, distinct senses, regional vocabulary, pragmatic reactions and idioms. 5,348 original+review practice prompts. No mastery or acoustic evidence claim. CI pending. Next C1; no release gates promoted, V1 unchanged.

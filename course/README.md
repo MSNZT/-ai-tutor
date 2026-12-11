@@ -135,3 +135,5 @@ Draft.33: Added cumulative session planner plan_session with fixed caller-provid
 Draft.32 CI 48686105595 failed because a runtime authoring-source check required authoring files omitted from standalone test packages. Moved source consistency to an explicit build-time test; runtime validation remains based on manifest-pinned public and private banks. No content/learner version change, no new evidence or release gate.
 
 Draft.34: 222 new B1 review contexts (204 productive and 18 receptive-only). A0–B1 now 1,010/1,482 senses with additional written review contexts (including 101 numbers). Workplace, travel, money, news, environment, phrasal verbs, register and colloquial comprehension. 5,104 original+review practice prompts. No mastery or acoustic evidence claim.
+
+Draft.35: 244 new B2 review contexts (210 productive and 34 receptive-only). A0–B2 now 1,254/1,482 senses with additional written review contexts (including 101 numbers). Academic and technical vocabulary, distinct senses, regional vocabulary, pragmatic reactions and idioms. 5,348 original+review practice prompts. No mastery or acoustic evidence claim.
