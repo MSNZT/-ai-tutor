@@ -40,7 +40,23 @@ class CourseSession:
     def next_action(self,profile,level,domain=None,**session_options):
         return self.model.next_action(profile,level,domain,**session_options)
     def snapshot(self,profile):
-        return self.model.snapshot(profile)
+        result=self.model.snapshot(profile)
+        # Keep guided activity visible but separate from independent practice
+        # and diagnostics. Do not mark entire lesson outcomes as mastered.
+        if (self.practice.course.package.root/"authoring"/"lessons"/"index.json").is_file():
+            if __package__:
+                from .lesson_planner import select_guided_phase,route_registry
+            else:
+                from lesson_planner import select_guided_phase,route_registry
+            registry=route_registry(self.practice.course)
+            result["guided"]={}
+            for level in self.practice.course.trajectory:
+                if any(l==level for l,_ in registry):
+                    phase=select_guided_phase(self.practice,profile,level)
+                    result["guided"][level]=self.guided_planner(profile,level,phase).progress_snapshot()
+        else:
+            result["guided"]={}
+        return result
     def abandon_practice(self,profile,attempt_id):
         return self.practice.abandon(profile,attempt_id)
     def delete_profile(self,profile):
@@ -60,3 +76,5 @@ class CourseSession:
                 db.execute("DELETE FROM guided_lesson_steps WHERE profile=?",(profile,))
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_deferred_steps'").fetchone():
                 db.execute("DELETE FROM guided_deferred_steps WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_step_observations'").fetchone():
+                db.execute("DELETE FROM guided_step_observations WHERE profile=?",(profile,))
