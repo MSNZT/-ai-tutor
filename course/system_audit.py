@@ -12,6 +12,7 @@ if __package__:
     from .course_session import CourseSession
     from .curriculum_audit import chronology
     from .lesson_planner import LessonPlan,route_registry,input_mode
+    from .guided_alignment import load_alignment
     from .audio_assets import recording_queue
     from .reviewed_audio import ReviewedAudio
     from .validate import load
@@ -20,6 +21,7 @@ else:
     from course_session import CourseSession
     from curriculum_audit import chronology
     from lesson_planner import LessonPlan,route_registry,input_mode
+    from guided_alignment import load_alignment
     from audio_assets import recording_queue
     from reviewed_audio import ReviewedAudio
     from validate import load
@@ -40,6 +42,7 @@ def inspect_session(session):
     manifest=load(package.root,"manifest.json")
     sequence=chronology(course)
     registry=route_registry(course)
+    alignment=load_alignment(course)
     lessons_by_outcome=defaultdict(list)
     case_links=defaultdict(list)
     steps=[]
@@ -56,10 +59,12 @@ def inspect_session(session):
                 if link:
                     oid=course.targets[step["target"]]["outcome_id"]
                     case_links[oid].append(link)
+                bound=alignment.get(plan.route_id,{}).get(step["id"])
                 steps.append({"route_id":plan.route_id,"lesson_id":lesson["id"],
                     "step_id":step["id"],"kind":step["kind"],"input":input_mode(step),
                     "lesson_outcomes":list(lesson["outcomes"]),
-                    "explicit_case":link,"step_alignment":"explicit_case" if link else "lesson_scope_only",
+                    "explicit_case":link,"lexical_target":bound["target"] if bound else None,
+                    "step_alignment":"explicit_case" if link else "lexical_exposure" if bound else "lesson_scope_only",
                     "acoustic_evidence":False})
     materials={m["id"]:m for m in package.list_materials()}
     by_outcome=defaultdict(list)
