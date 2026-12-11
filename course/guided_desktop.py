@@ -305,6 +305,7 @@ class GuidedDesktopLesson:
     def run(self):
         h=self.host
         intro_for=None
+        final_status="interrupted"
         h.status("idle")
         try:
             while True:
@@ -329,6 +330,7 @@ class GuidedDesktopLesson:
                         else:
                             self.say("Ты прошёл подготовленный учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
                         h.emit("summary",reason="guided_route_complete")
+                        final_status="completed"
                         return
                     lesson,step=action["lesson"],action["step"]
                     h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
@@ -339,6 +341,7 @@ class GuidedDesktopLesson:
                         previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
                         self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+". В следующий раз — "+lesson["title"]+".")
                         h.emit("summary",reason="guided_lesson_complete")
+                        final_status="completed"
                         return
                     if intro_for is None:
                         h.current_task=None
@@ -364,6 +367,7 @@ class GuidedDesktopLesson:
                                        deferred=len(self.planner.deferred()))
                                 continue
                         h.emit("summary",reason="guided_step_pending")
+                        final_status="pending"
                         return
                 except SessionControl as exc:
                     if exc.reason=="finished":
@@ -372,8 +376,13 @@ class GuidedDesktopLesson:
                     h.status("thinking")
         except SessionControl:
             return
+        except Exception:
+            final_status="error"
+            raise
         finally:
-            h.io.close()
-            h.current_task=None
-            h.event("session_end","completed")
-            h.status("finished")
+            try:
+                h.io.close()
+            finally:
+                h.current_task=None
+                h.event("session_end",final_status)
+                h.status("finished")
