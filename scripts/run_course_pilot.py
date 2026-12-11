@@ -1,7 +1,7 @@
 """Experimental V2 text/listening and supervised A0 speech pilot.
 
 Run on the Mac with explicit DeepSeek opt-in or cached local Gemma. No V1 writes.
-Speech requires a separate voice-first checkout and actual human review.
+Speech requires a separate voice-first checkout; acoustic credit requires actual human review.
 """
 import argparse
 from datetime import datetime,timezone
@@ -114,7 +114,7 @@ def main():
         task=attempt["task"]
         aid=attempt["attempt_id"]
         contract=s.practice.contracts.get(task["id"])
-        if contract and set(contract["requirements"])-set(caps)-{"reviewed_audio"}:
+        if contract and not s.practice.task_readiness(task["id"])["ready"]:
             print("Для продолжения необходим голосовой адаптер. Попытка сохранена.")
             return 1
         if task.get("stimulus"):

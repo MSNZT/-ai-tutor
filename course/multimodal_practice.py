@@ -139,6 +139,36 @@ class MultimodalPracticeStore(PracticeStore):
     def target_ready(self,target):
         t=self.course.targets[target]
         return t["text_ready"] or all(task["id"] in self.contracts and not self._missing(self.contracts[task["id"]]) for task in t["tasks"])
+    def task_readiness(self,task_id):
+        missing=self._missing(self.contracts[task_id])
+        return {"ready":not missing,"missing":missing}
+    def _action(self,target,taught,attempts,now,*,dependency=False):
+        action=super()._action(target,taught,attempts,now,dependency=dependency)
+        if not self.formative_voice or action.get("purpose")!="retry_practice":
+            return action
+        t=self.course.targets[target]
+        rows=attempts.get(target,[])
+        last=next((r for r in reversed(rows) if r["completed_at"] is not None),None)
+        if not last or last["notes"]!="Formative transcript only; acoustic assessment pending.":
+            return action
+        from datetime import timedelta
+        due=parse(last["completed_at"])+timedelta(days=1)
+        if now<due:
+            return {"action":"review_wait","target":target,"outcome_id":t["outcome_id"],
+                    "due_at":iso(due),"initial_practice_complete":False,"reason":"formative_acoustic_review_pending"}
+        # Rotate only independent practice contexts; no isolated linked second case.
+        candidates=t["tasks"] if t["kind"]=="audio_unit" else [t["tasks"][0]]+t["tasks"][2:]
+        candidates=[k for k in candidates if k["id"] in self.contracts
+                    and self._formative_allowed(self.contracts[k["id"]]) and not self._missing(self.contracts[k["id"]])
+                    and not successful(next((r for r in reversed(rows) if r["task"]==k["id"]),None))]
+        if not candidates:
+            return action
+        def last_seen(k):
+            return max((r["presented_at"] for r in rows if r["task"]==k["id"]),default="")
+        chosen=min(candidates,key=last_seen)
+        return {**action,"task":self.course.public_task(target,chosen["id"]),
+                "previously_presented":bool(last_seen(chosen)),"due_at":iso(due),
+                "review_context":"formative_context_rotation"}
     def readiness(self,target):
         t=self.course.targets[target]
         return {"ready":self.target_ready(target),"tasks":[{"task_id":task["id"],"missing":self._missing(self.contracts[task["id"]])}
