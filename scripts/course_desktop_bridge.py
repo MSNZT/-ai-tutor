@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--voice-root",type=Path,required=True)
     parser.add_argument("--provider",choices=("deepseek","local"),default="deepseek")
     parser.add_argument("--confirm",action="store_true")
+    parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
     parser.add_argument("--silence-ms",type=int,choices=(1500,2500,4000),default=2500)
     parser.add_argument("--asset-root",type=Path)
     parser.add_argument("--reviewed-index",type=Path)
@@ -70,7 +71,8 @@ def main():
                         lesson.status("loading")
                         self.inner=VoiceBranchIO(config,read=self.read,write=self.write,
                           measure=self.measure,on_transcript=self.transcript,confirm_always=args.confirm,
-                          beta_silence_ms=args.silence_ms,auto_retry_uncertain=True)
+                          beta_silence_ms=args.silence_ms,auto_retry_uncertain=True,
+                          manual_port=None if args.auto_send else port)
                     return self.inner
                 def measure(self,stage,operation):
                     interruption.begin()

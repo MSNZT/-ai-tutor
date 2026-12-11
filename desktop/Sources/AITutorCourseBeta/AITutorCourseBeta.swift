@@ -17,6 +17,15 @@ final class BetaClient: ObservableObject {
     @Published var provider = ProcessInfo.processInfo.environment["DEEPSEEK_API_KEY"]?.isEmpty == false ? "deepseek" : "local"
     @Published var activeProvider = ""
     @Published var confirm = false
+    @Published var manualSend = UserDefaults.standard.object(forKey:"betaManualSend") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(manualSend,forKey:"betaManualSend") }
+    }
+    @Published var sendKey = UserDefaults.standard.string(forKey:"betaSendKey") ?? "space" {
+        didSet { UserDefaults.standard.set(sendKey,forKey:"betaSendKey") }
+    }
+    @Published var captureID: Int?
+    @Published var guidedProgress = ""
+    private var keyMonitor: Any?
     @Published var silenceMS = 2500
     @Published var transcriptVisible = true
     @Published var draft = ""
@@ -46,6 +55,8 @@ final class BetaClient: ObservableObject {
     private var generation = UUID()
 
     var canStart: Bool { !running }
+    var canSendVoice: Bool { running && phase == "listening" && captureID != nil && !pendingControl }
+    var sendKeyLabel: String { sendKey == "enter" ? "Enter" : sendKey == "cmd-enter" ? "⌘ Enter" : "Space" }
     var canPause: Bool { running && !pendingControl && phase != "paused" && phase != "finished" }
     var canResume: Bool { running && phase == "paused" && !pendingControl }
     var phaseLabel: String {
@@ -64,6 +75,7 @@ final class BetaClient: ObservableObject {
         case "loading": return "Загрузка голосовых моделей"
         case "speaking": return "Репетитор говорит"
         case "listening": return "Микрофон слушает"
+        case "sending": return "Отправляю запись"
         case "recognizing": return "Распознаю речь"
         case "thinking": return "Репетитор думает"
         case "confirming": return "Проверка распознавания"
@@ -93,6 +105,7 @@ final class BetaClient: ObservableObject {
         title = "Знакомство и первые реплики"; lessonLines = []; details = []
         prompt = ""; stimulus = ""; options = []; turns = []; draft = ""; oral = false
         requestID = nil; requestKind = ""; actions = []; pendingControl = false; buffer = Data()
+        captureID = nil; guidedProgress = ""
         running = true; phase = "loading"
         let token = UUID(); generation = token
         // Explicit permission belongs to the native host, not a terminal prompt.
@@ -114,6 +127,7 @@ final class BetaClient: ObservableObject {
         p.arguments = ["-u", root.appendingPathComponent("scripts/course_desktop_bridge.py").path,
                        "--voice-root", voice.path, "--provider", provider, "--silence-ms", String(silenceMS)]
         if confirm { p.arguments?.append("--confirm") }
+        if !manualSend { p.arguments?.append("--auto-send") }
         let audio = root.appendingPathComponent("data/course-beta-audio45")
         let index = audio.appendingPathComponent("reviewed.json")
         if FileManager.default.fileExists(atPath: index.path) {
@@ -139,7 +153,7 @@ final class BetaClient: ObservableObject {
                 self.output?.readabilityHandler = nil
                 self.input = nil; self.output = nil; self.process = nil
                 self.running = false; self.pendingControl = false
-                self.requestID = nil; self.requestKind = ""; self.actions = []
+                self.requestID = nil; self.requestKind = ""; self.actions = []; self.captureID = nil
                 if status != 0 && self.error.isEmpty { self.error = "Ядро завершилось с кодом \(status). Попытка не сброшена. Подробности в терминале." }
                 self.phase = "finished"
             }
@@ -168,7 +182,16 @@ final class BetaClient: ObservableObject {
             case "phase":
                 phase = str(obj["phase"])
                 if phase == "paused" || phase == "finished" {
-                    pendingControl = false; requestID = nil; requestKind = ""; actions = []
+                    pendingControl = false; requestID = nil; requestKind = ""; actions = []; captureID = nil
+                }
+            case "capture":
+                captureID = obj["id"] as? Int
+            case "capture_closed":
+                if captureID == obj["id"] as? Int { captureID = nil }
+            case "guided_progress":
+                if let done = obj["completed"] as? Int, let total = obj["total"] as? Int {
+                    guidedProgress = "Пройдено шагов: \(done) / \(total)"
+                    readiness = guidedProgress + " · учебная практика, не экзамен"
                 }
             case "request":
                 requestID = obj["id"] as? Int; requestKind = str(obj["kind"])
@@ -225,9 +248,37 @@ final class BetaClient: ObservableObject {
             requestID = nil; requestKind = ""; actions = []; draft = ""; error = ""
         }
     }
+    func sendVoice() {
+        guard canSendVoice, let id = captureID else { return }
+        if send(["action":"submit_voice","id":id]) {
+            captureID = nil
+            phase = "sending"
+        }
+    }
+    func installShortcuts() {
+        guard keyMonitor == nil else { return }
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let self, self.canSendVoice, !event.isARepeat else { return event }
+            if let responder = event.window?.firstResponder,
+               responder is NSTextView || responder is NSTextField { return event }
+            let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            let enter = event.keyCode == 36 || event.keyCode == 76
+            let hit: Bool
+            switch self.sendKey {
+            case "enter": hit = enter && flags.isEmpty
+            case "cmd-enter": hit = enter && flags == .command
+            default: hit = event.keyCode == 49 && flags.isEmpty
+            }
+            if hit { self.sendVoice(); return nil }
+            return event
+        }
+    }
+    func removeShortcuts() {
+        if let keyMonitor { NSEvent.removeMonitor(keyMonitor); self.keyMonitor = nil }
+    }
     func pause() {
         guard canPause else { return }
-        if send(["action":"pause"]) { pendingControl = true; requestID = nil; requestKind = ""; actions = [] }
+        if send(["action":"pause"]) { pendingControl = true; requestID = nil; requestKind = ""; actions = []; captureID = nil }
     }
     func resume() {
         guard canResume else { return }
@@ -235,7 +286,7 @@ final class BetaClient: ObservableObject {
     }
     func finish() {
         if process == nil { generation = UUID(); running = false; phase = "off"; return }
-        if send(["action":"finish"]) { pendingControl = true; requestID = nil; requestKind = ""; actions = [] }
+        if send(["action":"finish"]) { pendingControl = true; requestID = nil; requestKind = ""; actions = []; captureID = nil }
     }
     func close() {
         _ = send(["action":"finish"])
@@ -266,8 +317,8 @@ struct BetaView: View {
             footer
         }
         .frame(minWidth: 850, minHeight: 620)
-        .onAppear { NSApp.setActivationPolicy(.regular); NSApp.activate(ignoringOtherApps: true) }
-        .onDisappear { client.close() }
+        .onAppear { NSApp.setActivationPolicy(.regular); NSApp.activate(ignoringOtherApps: true); client.installShortcuts() }
+        .onDisappear { client.removeShortcuts(); client.close() }
     }
 
     private var header: some View {
@@ -282,12 +333,6 @@ struct BetaView: View {
                     Text("DeepSeek Flash").tag("deepseek")
                     Text("Gemma 12B").tag("local")
                 }.frame(width: 210)
-                Toggle("Подтверждать речь",isOn: $client.confirm).toggleStyle(.switch)
-                Picker("Пауза речи", selection: $client.silenceMS) {
-                    Text("1,5 с").tag(1500)
-                    Text("2,5 с").tag(2500)
-                    Text("4 с").tag(4000)
-                }.frame(width: 155)
             } else {
                 Text(client.activeProvider.contains("deepseek") ? "DeepSeek Flash" : "Gemma 12B")
                     .font(.subheadline.weight(.medium))
@@ -304,13 +349,35 @@ struct BetaView: View {
                     Image(systemName: client.phaseIcon).font(.system(size: 42,weight: .medium)).foregroundStyle(accent)
                 }
                 Text(client.phaseLabel).font(.title3.bold())
-                Text(client.phase == "listening" ? "Говори спокойно. Можно делать паузы до \(Double(client.silenceMS)/1000) с." :
+                Text(client.phase == "listening" ? (client.manualSend ? "Говори спокойно. Когда закончишь, отправь голос." : "Говори спокойно. Можно делать паузы до \(Double(client.silenceMS)/1000) с.") :
                         "Полудуплексный режим · микрофон после реплики репетитора")
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                if ["loading","recognizing","thinking"].contains(client.phase) && client.requestKind.isEmpty {
+                if ["loading","sending","recognizing","thinking"].contains(client.phase) && client.requestKind.isEmpty {
                     ProgressView().controlSize(.small)
                 }
+                if client.canSendVoice {
+                    Button { client.sendVoice() } label: {
+                        Label("Отправить голос · \(client.sendKeyLabel)",systemImage:"paperplane.fill")
+                    }.buttonStyle(.borderedProminent).controlSize(.large)
+                }
                 if client.canStart {
+                    VStack(alignment:.leading,spacing:9) {
+                        Toggle("Ручная отправка",isOn:$client.manualSend)
+                        if client.manualSend {
+                            Picker("Клавиша отправки",selection:$client.sendKey) {
+                                Text("Space").tag("space")
+                                Text("Enter").tag("enter")
+                                Text("⌘ Enter").tag("cmd-enter")
+                            }
+                        } else {
+                            Picker("Пауза речи",selection:$client.silenceMS) {
+                                Text("1,5 с").tag(1500)
+                                Text("2,5 с").tag(2500)
+                                Text("4 с").tag(4000)
+                            }
+                        }
+                        Toggle("Проверять расшифровку",isOn:$client.confirm)
+                    }.frame(maxWidth:270)
                     Button { client.start() } label: {
                         Label("Начать / продолжить урок",systemImage:"phone.fill")
                     }.buttonStyle(.borderedProminent).controlSize(.large)
@@ -415,6 +482,7 @@ struct BetaView: View {
                 .onSubmit { client.respond("confirm",text:client.draft) }
             HStack {
                 Button("Подтвердить") { client.respond("confirm",text:client.draft) }
+                    .keyboardShortcut(.return,modifiers:[])
                     .buttonStyle(.borderedProminent).disabled(client.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
                 Button("Перезаписать") { client.respond("discard") }
             }

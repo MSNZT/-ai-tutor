@@ -32,6 +32,7 @@ class GuidedDesktopLesson:
     def step(self,lesson,step):
         h=self.host
         h.current_task="task.guided."+step["id"]
+        h.assisted=False
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"model":step["cue"] if step["kind"]=="model" else ""}
         # No model or accepted response on the board during retrieval.
@@ -75,6 +76,8 @@ class GuidedDesktopLesson:
                     self.say("Вспомним образец: "+step["accept"][0]+". Попробуй сказать его.")
                 continue
             if self.planner.observe(step["id"],transcript=text,confirmed=sample.get("confirmed",False)):
+                done=self.planner.next()
+                h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
                 h.emit("feedback",text="Фраза распознана. Продолжаем.")
                 return True
             unsuccessful+=1
@@ -100,6 +103,8 @@ class GuidedDesktopLesson:
                     h.emit("summary",reason="guided_route_complete")
                     return
                 lesson,step=action["lesson"],action["step"]
+                h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
+                       lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"])
                 if intro_for is not None and intro_for!=lesson["id"]:
                     self.say("Отлично, на сегодня закончим. В следующий раз — "+lesson["title"]+".")
                     h.emit("summary",reason="guided_lesson_complete")

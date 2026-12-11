@@ -74,3 +74,6 @@ A0 beta; then extract common transport and implement LAN/web client. Do not
 block ongoing independent course content work on mobile UI. Browser
 framework, certificate provisioning and exact key binding are proposed design
 choices, not yet final implementation.
+
+## Implementation update
+Native manual recording: explicit send is default; microphone starts automatically after tutor, capture ID binds submission, no silence-triggered send. 60-second hard limit discards unsent audio. Manual recording does not use VAD onset/minimum duration as gate; soft edge trimming preserves internal pauses and short words. Persisted Space/Enter/Cmd+Enter choices, local key monitor ignores text focus/repeats, send button and optional auto-VAD mode. Short-word transcript review remains separate; Enter confirms actual text. New guided route progress displayed independently of formal course evidence. Model-free tests added; actual microphone, latency and Swift build still need validation. Arbitrary custom shortcut, LAN browser and full course route work remain pending.

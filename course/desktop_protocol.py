@@ -19,6 +19,8 @@ class DesktopPort:
         self.stopped=False
         self.counter=0
         self.current=None
+        self.capture_id=None
+        self.capture_submit=False
         self.thread=None
     def start(self):
         self.thread=threading.Thread(target=self._read,daemon=True)
@@ -50,6 +52,10 @@ class DesktopPort:
             if action=="resume":
                 self.paused=False
                 return
+            if action=="submit_voice":
+                if not self.stopped and not self.paused and self.capture_id is not None and type(msg.get("id")) is int and msg["id"]==self.capture_id:
+                    self.capture_submit=True
+                return
             if self.stopped or self.paused or type(msg.get("id")) is not int or msg["id"]!=self.current:
                 return
             try:
@@ -62,6 +68,34 @@ class DesktopPort:
                 raise SessionControl("finished")
             if self.paused:
                 raise SessionControl("paused")
+    def open_capture(self):
+        with self.lock:
+            if self.stopped:
+                raise SessionControl("finished")
+            if self.paused:
+                raise SessionControl("paused")
+            if self.capture_id is not None or self.current is not None:
+                raise ValueError("Overlapping interactive operation")
+            self.counter+=1
+            token=self.counter
+            self.capture_id=token
+            self.capture_submit=False
+        self.emit({"event":"capture","id":token})
+        return token
+    def capture_requested(self,token):
+        with self.lock:
+            if self.stopped:
+                raise SessionControl("finished")
+            if self.paused:
+                raise SessionControl("paused")
+            return self.capture_id==token and self.capture_submit
+    def close_capture(self,token):
+        with self.lock:
+            if self.capture_id!=token:
+                return
+            self.capture_id=None
+            self.capture_submit=False
+        self.emit({"event":"capture_closed","id":token})
     def ask(self,kind,actions,*,timeout=None,**payload):
         self.checkpoint()
         with self.lock:

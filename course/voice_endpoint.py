@@ -19,3 +19,20 @@ class EndOfTurn:
         self.quiet=self.quiet+1 if quiet else 0
         self.reason="limit" if self.total>=self.total_limit else "silence" if self.quiet>=self.silence_limit else None
         return self.reason
+
+class ManualEnd:
+    """Only explicit submit ends a manual capture successfully."""
+    def __init__(self,max_frames):
+        if type(max_frames) is not int or max_frames<1:
+            raise ValueError("Invalid manual capture bound")
+        self.max_frames=max_frames
+        self.frames=0
+    def push(self,submitted):
+        if type(submitted) is not bool:
+            raise ValueError("Explicit submit flag required")
+        self.frames+=1
+        if submitted:
+            return "submitted"
+        if self.frames>=self.max_frames:
+            return "limit"
+        return None

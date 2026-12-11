@@ -71,3 +71,52 @@ def record_beta(mic,*,wait_seconds=8,silence_ms=2500):
                 start_count=0
                 end.reset()
                 mic.vad.reset()
+
+def record_manual(mic,port):
+    """Record without VAD endpoint/start gate. Preserve quiet short words.
+
+    Silence cannot submit. Limit discards the incomplete recording.
+    Edge trimming uses soft energy/VAD only; internal pauses are untouched.
+    """
+    import numpy as np
+    import sounddevice as sd
+    from ai_tutor.audio.vad import SAMPLE_RATE,FRAME_SIZE,FRAME_MS,PRE_ROLL_MS
+    from ai_tutor.audio.interruption import interrupted
+    from course.voice_endpoint import ManualEnd
+    end=ManualEnd(math.floor(MAX_SECONDS*1000/FRAME_MS))
+    frames=[]
+    audible=[]
+    mic.last_speech_s=0.
+    mic.vad.reset()
+    with sd.InputStream(samplerate=SAMPLE_RATE,blocksize=FRAME_SIZE,channels=1,
+                        dtype="float32",device=mic.device) as stream:
+        token=port.open_capture()
+        try:
+            while True:
+                if interrupted():
+                    port.checkpoint()
+                    return None
+                data,overflow=stream.read(FRAME_SIZE)
+                if overflow:
+                    return None
+                frame=data[:,0].copy()
+                prob=mic.vad.probability(frame)
+                # No minimum speech duration in this explicit recording mode.
+                # A quiet consonant or isolated vowel may be shorter than
+                # Silero's normal onset threshold.
+                frames.append(frame)
+                if prob>=mic.end_threshold or float(np.max(np.abs(frame)))>=.008:
+                    audible.append(len(frames)-1)
+                reason=end.push(port.capture_requested(token))
+                if reason=="limit":
+                    return None
+                if reason=="submitted":
+                    if not audible:
+                        return None
+                    margin=math.ceil(PRE_ROLL_MS/FRAME_MS)
+                    lo=max(0,audible[0]-margin)
+                    hi=min(len(frames),audible[-1]+margin+1)
+                    mic.last_speech_s=len(audible)*FRAME_SIZE/SAMPLE_RATE
+                    return np.concatenate(frames[lo:hi])
+        finally:
+            port.close_capture(token)

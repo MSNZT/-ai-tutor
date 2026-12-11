@@ -12,7 +12,7 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 class VoiceBranchIO:
-    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None,on_transcript=None,confirm_always=False,beta_silence_ms=None,auto_retry_uncertain=False):
+    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None,on_transcript=None,confirm_always=False,beta_silence_ms=None,auto_retry_uncertain=False,manual_port=None):
         from ai_tutor.tutor.voice_learning import LocalVoiceIO
         self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
         self.read,self.write=read,write
@@ -23,6 +23,7 @@ class VoiceBranchIO:
         self.auto_retry_uncertain=auto_retry_uncertain
         self.capture_status="idle"
         self.guided_short=False
+        self.manual_port=manual_port
         self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
@@ -33,7 +34,10 @@ class VoiceBranchIO:
         # evidence from a corrected transcript.
         self.capture_status="silence"
         from ai_tutor.audio.processing import pcm16
-        if self.beta_silence_ms is not None:
+        if self.manual_port is not None:
+            from course_recorder import record_manual
+            raw=self.measure("microphone",lambda:record_manual(self.io.mic,self.manual_port))
+        elif self.beta_silence_ms is not None:
             from course_recorder import record_beta
             raw=self.measure("microphone",lambda:record_beta(self.io.mic,silence_ms=self.beta_silence_ms))
         else:
@@ -43,7 +47,7 @@ class VoiceBranchIO:
             return None
         self.capture_status="unrecognized"
         result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
-        if self.guided_short and len(raw)<=16000*3 and (result is None or getattr(result,"language",None)!="en"):
+        if self.guided_short and len(raw)<=16000*3 and (result is None or (getattr(result,"language",None)!="en" and len(result.text.split())<=1)):
             recognizer=self.io.stt
             previous=recognizer.language
             try:
@@ -64,7 +68,7 @@ class VoiceBranchIO:
         needs_short_review=self.guided_short and len(raw)<=16000*3
         automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always and not needs_short_review
         self.on_transcript(text,automatic)
-        if not automatic and self.auto_retry_uncertain and not self.confirm_always and not needs_short_review:
+        if not automatic and self.auto_retry_uncertain and not self.confirm_always and not needs_short_review and self.manual_port is None:
             self.write("Неуверенное распознавание; повтори фразу.")
             return None
         if not automatic:
