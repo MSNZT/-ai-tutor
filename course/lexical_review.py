@@ -55,6 +55,11 @@ def load_review_banks(root,m,read):
             seen.add(sid)
         if seen!=expected:
             raise ValueError("Incomplete lexical review level")
+        source=json.loads(read(root,f"authoring/lexis/review_{level.lower()}.json").read_bytes())
+        if set(source)!={"schema_version","status","level","records"} or source["schema_version"]!=1 or source["status"]!="draft" or source["level"]!=level or not isinstance(source["records"],list):
+            raise ValueError("Invalid lexical review authoring source")
+        if source["records"]!=[{"sense_id":t["sense_id"],"context":t["prompt"]} for t in pub["tasks"]]:
+            raise ValueError("Lexical review source and published tasks differ")
         seen_keys=set()
         for k in priv["keys"]:
             tid=k["task_id"]

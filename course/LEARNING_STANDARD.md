@@ -33,3 +33,5 @@ Draft.29: TextDiagnostic routes all 263 written pairs through a single exposure 
 Draft.30: additional authored lexical review tasks are not required initial practice. For covered senses only, reviews use a fresh authored context first, then rotate the two contexts; review history determines streak independently of initial practice. Assistance, partial, incorrect or ungraded completed reviews reset the streak. No new stage is automatically credited. Draft schedule remains 1/3/7/14/30 days.
 
 Draft.31: A1 now participates in contextual rotation. Irregular verbs retain the authored past-form reference; a correct base form alone does not demonstrate past production.
+
+Draft.32: A2 now participates in contextual rotation; receptive-only senses rotate comprehension contexts, not production tasks. Text recognition does not replace reviewed listening.

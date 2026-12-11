@@ -182,3 +182,6 @@ Draft.29 CI 48684663412 passed. 314 additional written lexical review contexts a
 
 ## Draft.31 A1 lexical retention
 255 new A1 review contexts covering every A1 sense, including 31 past-form and narrative targets with preserved canonical private references. A0+A1 now 569/1482 senses with additional written review contexts (including 101 numbers). First-review rotation and conservative grading unchanged. 4,663 initial+additional practice prompts; distinguish 4,094 original practice prompts from 569 optional scheduled-review variants. No verified learning gains or mastery. CI pending. No new release gate passed; V1 unchanged. Next A2–C1 variants, cumulative review budget and independent sense-level evidence.
+
+## Draft.32 A2 lexical retention
+Draft.30 CI 48685324333 and draft.31 CI 48685627741 passed. 219 new A2 review contexts (205 productive and 14 receptive-only). A0–A2 now 788/1482 senses with additional written review contexts (including 101 numbers). Written recognition of reductions is not acoustic evidence and never requires active slang production. 4,882 initial+additional practice prompts: 4,094 original + 788 optional variants. Authoring-source/public consistency validation added. No verified learning gains or mastery. CI pending. No new release gate passed; V1 unchanged. Next B1–C1 review contexts and cumulative review budget.

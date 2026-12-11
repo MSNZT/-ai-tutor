@@ -28,8 +28,8 @@ class LexicalReviewTests(unittest.TestCase):
         for _ in range(2):
             self.record(self.store.present("p",self.sid))
     def test_coverage_and_private_keys(self):
-        targets={t["id"] for t in self.course.targets.values() if t["level"] in ("A0","A1") and t["sense_id"]}
-        self.assertEqual(len(targets),569)
+        targets={t["id"] for t in self.course.targets.values() if t["level"] in ("A0","A1","A2") and t["sense_id"]}
+        self.assertEqual(len(targets),788)
         self.assertEqual(set(self.course.review_tasks),targets)
         for sid,t in self.course.review_tasks.items():
             self.assertNotIn("reference",t)
@@ -77,3 +77,19 @@ class LexicalReviewTests(unittest.TestCase):
         payload=json.loads(self.grader.request(task["id"],"ate")["user"])
         self.assertEqual(payload["reference"],"ate")
         self.assertEqual(payload["sense"]["expression"],"eat")
+
+    def test_receptive_review_does_not_require_production(self):
+        sid="sense.en.a2.lexis.03.o03.005"
+        self.store.mark_taught("p",sid)
+        first=self.store.present("p",sid)
+        self.assertEqual(first["task"]["phase"],"recognition")
+        self.record(first)
+        self.now+=timedelta(days=1)
+        review=self.store.present("p",sid)
+        self.assertEqual(review["task"]["phase"],"recognition")
+        self.assertIn("gimme",review["task"]["prompt"].lower())
+        self.assertFalse(review["previously_presented"])
+        self.assertEqual(len(self.course.targets[sid]["tasks"]),1)
+        self.record(review)
+        self.now+=timedelta(days=3)
+        self.assertEqual(self.store.present("p",sid)["task"]["phase"],"recognition")
