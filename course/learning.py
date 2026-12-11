@@ -326,7 +326,7 @@ class PracticeStore:
         return {"action":"no_ready_task","waiting":len(waiting),"blocked":len(blocked),
                 "next_due_at":min((a["due_at"] for a in waiting),default=None),"mastery_status":"not_validated"}
 
-    def plan_session(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6):
+    def plan_session(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None):
         """One recommendation for a bounded session with cumulative reviews.
 
         Counts actual presentations and introductions in the local ledger from a
@@ -339,6 +339,8 @@ class PracticeStore:
             raise ValueError("Unknown level")
         if type(max_reviews) is not int or type(max_new_targets) is not int or not 0<=max_reviews<=500 or not 0<=max_new_targets<=500:
             raise ValueError("Invalid session budgets")
+        if type(conversation_first) is not bool or max_text_drills is not None and (type(max_text_drills) is not int or not 0<=max_text_drills<=500):
+            raise ValueError("Invalid conversation pacing")
         now=self._now()
         start=utc(started_at)
         if start>now:
@@ -351,6 +353,19 @@ class PracticeStore:
         review_purposes={"scheduled_review","delayed_practice","retry_practice"}
         used_reviews=sum(r["purpose"] in review_purposes and r["presented_at"]>=start_text
                          for rows in attempts.values() for r in rows)
+        oral_modes={"speech","say","hear","hear_say"}
+        def is_oral(task):
+            return task["modality"] in oral_modes
+        text_count=oral_count=0
+        for tid,rows in attempts.items():
+            for row in rows:
+                if row["presented_at"]>=start_text:
+                    if is_oral(self.course.public_task(tid,row["task"])):
+                        oral_count+=1
+                    else:
+                        text_count+=1
+        prefer_oral=conversation_first and text_count>=2*oral_count+2
+        text_capped=max_text_drills is not None and text_count>=max_text_drills
         introduced={t:at for t,at in taught.items()}
         for tid,rows in attempts.items():
             first=min(r["presented_at"] for r in rows)
@@ -358,7 +373,8 @@ class PracticeStore:
         used_new=sum(at>=start_text for at in introduced.values())
         meta={"session_started_at":start_text,"review_presentations":used_reviews,
               "new_targets_started":used_new,"max_reviews":max_reviews,
-              "max_new_targets":max_new_targets,"mastery_status":"not_validated"}
+              "max_new_targets":max_new_targets,"text_presentations":text_count,"oral_presentations":oral_count,
+              "max_text_drills":max_text_drills,"conversation_first":conversation_first,"mastery_status":"not_validated"}
         active=next((r for rows in attempts.values() for r in rows if r["completed_at"] is None),None)
         if active:
             return {**self._action(active["target"],taught,attempts,now),**meta}
@@ -381,6 +397,10 @@ class PracticeStore:
                 counts.get(t["outcome_id"],0),
                 self.course.phase_order[t["outcome_id"]][2]))
         due,continuing,new,waiting=[],[],[],[]
+        fresh_modes=set()
+        pacing_blocked=0
+        def action_oral(action):
+            return is_oral(action.get("task") or self.course.targets[action["target"]]["tasks"][0])
         blocked=0
         new_available=False
         for t in targets:
@@ -390,11 +410,15 @@ class PracticeStore:
                 continue
             # An unintroduced, teachable target cannot produce a due review.
             # Only materialize the first fresh candidate, not hundreds of cards.
-            if not known and t["teaching_required"] and self.target_ready(tid) and (new or used_new>=max_new_targets):
+            fresh_mode=is_oral(t["tasks"][0]) if conversation_first or max_text_drills is not None else False
+            if not known and t["teaching_required"] and self.target_ready(tid) and (fresh_mode in fresh_modes or used_new>=max_new_targets):
                 new_available=True
                 continue
             action=self._action(tid,taught,attempts,now)
             kind=action["action"]
+            if kind in ("teach","practice","review_due") and text_capped and not action_oral(action):
+                pacing_blocked+=1
+                continue
             if kind=="review_due" or kind=="practice" and action["purpose"] in review_purposes:
                 due.append(action)
             elif kind in ("teach","practice") and t["level"]==level:
@@ -404,15 +428,26 @@ class PracticeStore:
                     new_available=True
                     if used_new<max_new_targets:
                         new.append(action)
+                        fresh_modes.add(fresh_mode)
             elif kind=="review_wait":
                 waiting.append(action)
             elif kind=="blocked":
                 blocked+=1
         due.sort(key=lambda a:a["due_at"])
         info={**meta,"review_backlog":len(due),"waiting":len(waiting),"blocked":blocked,
-              "next_due_at":min((a["due_at"] for a in waiting),default=None)}
+              "next_due_at":min((a["due_at"] for a in waiting),default=None),"pacing_blocked":pacing_blocked}
         if due and used_reviews<max_reviews:
-            return {**due[0],**info}
+            chosen=next((a for a in due if action_oral(a)),due[0]) if prefer_oral else due[0]
+            return {**chosen,**info}
+        if prefer_oral:
+            candidates=continuing+(new if used_new<max_new_targets else [])
+            if candidates:
+                # Conversation preference is local to the earliest available
+                # phase, not permission to jump to unrelated new topics.
+                earliest=min(self.course.phase_order[a["outcome_id"]][1] for a in candidates)
+                oral=next((a for a in candidates if action_oral(a) and self.course.phase_order[a["outcome_id"]][1]==earliest),None)
+                if oral:
+                    return {**oral,**info,"trajectory_phase":self.course.phase_order[oral["outcome_id"]][0]}
         if continuing:
             chosen=continuing[0]
             return {**chosen,**info,"trajectory_phase":self.course.phase_order[chosen["outcome_id"]][0]}
@@ -420,7 +455,7 @@ class PracticeStore:
             chosen=new[0]
             return {**chosen,**info,"trajectory_phase":self.course.phase_order[chosen["outcome_id"]][0]}
         return {"action":"no_ready_task","reason":"session_budget_exhausted"
-                if (due and used_reviews>=max_reviews) or (new_available and used_new>=max_new_targets)
+                if pacing_blocked or (due and used_reviews>=max_reviews) or (new_available and used_new>=max_new_targets)
                 else "no_eligible_target",**info}
 
     def _check_diagnostic_access(self,db,profile):

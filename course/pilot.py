@@ -59,9 +59,10 @@ class PilotPractice:
         self.store=session.practice
         self.text=TextGrader(self.store.course)
         self.evaluate=evaluate
-    def plan(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6):
+    def plan(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None):
         return self.session.next_action(profile,level,domain,started_at=started_at,
-                 max_reviews=max_reviews,max_new_targets=max_new_targets,max_diagnostics=0)
+                 max_reviews=max_reviews,max_new_targets=max_new_targets,max_diagnostics=0,
+                 conversation_first=conversation_first,max_text_drills=max_text_drills)
     def playback(self,profile,attempt_id,play):
         """play(wav_bytes) blocks until local output completes or raises."""
         # Interrupted previous process: mark unfinished output interrupted,

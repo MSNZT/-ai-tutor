@@ -128,7 +128,7 @@ class LearnerModel:
                 "diagnostic_presentations":[r["presented_at"] for r in rows],
                 "level_awarded":None,"mastery_status":"not_validated"}
     def next_action(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,
-                    max_diagnostics=2,placement=False):
+                    max_diagnostics=2,placement=False,conversation_first=False,max_text_drills=None):
         """Resume first, then due practice, due delayed checks, fresh checks or practice.
 
         Placement permits untrained initial diagnostic candidates but never skips
@@ -159,7 +159,8 @@ class LearnerModel:
         if snap["active_diagnostic"]:
             return {"action":"resume_diagnostic",**snap["active_diagnostic"][0],**meta}
         practice=self.practice.plan_session(profile,level,domain,started_at=start,
-                                           max_reviews=max_reviews,max_new_targets=max_new_targets)
+                                           max_reviews=max_reviews,max_new_targets=max_new_targets,
+                                           conversation_first=conversation_first,max_text_drills=max_text_drills)
         if practice["action"]=="resume" or practice["action"]=="review_due" or (
             practice["action"]=="practice" and practice.get("purpose") in ("retry_practice","delayed_practice")):
             return {**practice,"route":"practice",**meta}

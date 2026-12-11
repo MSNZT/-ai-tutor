@@ -38,6 +38,7 @@ def main():
     p.add_argument("--preflight",action="store_true",help="Report readiness without loading a model or creating a persistent learner DB")
     p.add_argument("--max-reviews",type=int,default=12)
     p.add_argument("--max-new-targets",type=int,default=6)
+    p.add_argument("--max-text-drills",type=int,help="Text presentation cap; voice pilot default 6")
     args=p.parse_args()
     if args.human_reviewer and not args.voice_app_root or args.voice_app_root and args.level!="A0":
         p.error("Voice mode requires A0 and a voice-first checkout")
@@ -91,10 +92,13 @@ def main():
         voice=VoicePractice(s.practice,provider.evaluate)
         voice_config=replace(Config(),tts_backend="supertonic",tts_voice="M1",tts_switch_pause=.05,stt_backend="whisper")
     started=datetime.now(timezone.utc)
+    conversation_first=bool(voice and args.domain is None)
+    drill_cap=args.max_text_drills if args.max_text_drills is not None else (6 if conversation_first else None)
     print("V2 — экспериментальная практика. "+("Голосовая практика: обратная связь по смыслу, произношение не засчитывается." if formative else "Голосовые задания оценивает человек, не STT." if voice else "Речь пока вне этого запуска.")+" Экзамены отдельно.")
     print("Команды: /quit — выйти; /skip — без оценки; /replay — повторить запись; /local — Gemma; /deepseek — Flash; /usage — расходы.")
     while True:
-        action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets)
+        action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets,
+                          conversation_first=conversation_first,max_text_drills=drill_cap)
         kind=action["action"]
         if kind=="teach":
             guide=teaching.for_action(action)
