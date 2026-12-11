@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "route_id": "a0.foundation.v1",
+  "level": "A0",
+  "phase": "a0.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "greetings",
+      "title": "Первые приветствия",
+      "intro": "Привет! Рад, что ты здесь. Сегодня научимся здороваться и прощаться по-английски. Начнём с одного слова, я покажу, как оно звучит, а ты повторишь. Если что-то непонятно, спроси меня по-русски.",
+      "goal": "Поздороваться и попрощаться",
+      "outcomes": [
+        "en.a0.lexis.01.o01",
+        "en.a0.pragmatics.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "greetings.01",
+          "kind": "model",
+          "accept": [
+            "hello"
+          ],
+          "instruction": "Hello — это «привет». Послушай и повтори за мной.",
+          "cue": "Hello"
+        },
+        {
+          "id": "greetings.02",
+          "kind": "model",
+          "accept": [
+            "hi"
+          ],
+          "instruction": "С другом можно поздороваться ещё короче. Hi — «привет». Повтори за мной.",
+          "cue": "Hi"
+        },
+        {
+          "id": "greetings.03",
+          "kind": "respond",
+          "accept": [
+            "hello",
+            "hi"
+          ],
+          "instruction": "Представь, что мы встретились. Я поздороваюсь, а ты ответь одним из двух знакомых приветствий.",
+          "cue": "Hello!"
+        },
+        {
+          "id": "greetings.04",
+          "kind": "model",
+          "accept": [
+            "bye"
+          ],
+          "instruction": "Когда мы расстаёмся, можно сказать Bye — «пока». Повтори за мной.",
+          "cue": "Bye"
+        },
+        {
+          "id": "greetings.05",
+          "kind": "respond",
+          "accept": [
+            "bye"
+          ],
+          "instruction": "Теперь представь, что мы прощаемся. Ответь на моё прощание.",
+          "cue": "Bye!"
+        },
+        {
+          "id": "greetings.06",
+          "kind": "recall",
+          "accept": [
+            "hello",
+            "hi"
+          ],
+          "instruction": "Мы снова встретились. Как поздороваешься по-английски?",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "title": "Как представиться",
+      "intro": "Привет! Сегодня научимся говорить, как нас зовут. Сначала послушаем готовую фразу, потом попробуем сказать её с твоим именем. Не нужно пока учить таблицу местоимений.",
+      "goal": "Назвать своё имя",
+      "outcomes": [
+        "en.a0.speaking.01.o01",
+        "en.a0.grammar.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "name.01",
+          "kind": "respond",
+          "accept": [
+            "hello",
+            "hi"
+          ],
+          "instruction": "Начнём с того, что уже знакомо. Поздоровайся со мной.",
+          "cue": "Hello!"
+        },
+        {
+          "id": "name.02",
+          "kind": "model",
+          "accept": [
+            "i am sam"
+          ],
+          "instruction": "I — «я». В английском при знакомстве можно сказать I am Sam — «Я Сэм». Скажи всю фразу за мной, не нужно отдельно произносить I.",
+          "cue": "I am Sam."
+        },
+        {
+          "id": "name.03",
+          "kind": "model",
+          "accept": [
+            "i'm sam"
+          ],
+          "instruction": "В разговоре I am часто сокращают до I'm. Значение такое же. Послушай и повтори.",
+          "cue": "I'm Sam."
+        },
+        {
+          "id": "name.04",
+          "kind": "personal",
+          "accept": [
+            "i am",
+            "i'm"
+          ],
+          "instruction": "Теперь вместо Sam подставь своё имя. Начни с I am или I'm. Можешь использовать любое имя.",
+          "cue": ""
+        },
+        {
+          "id": "name.05",
+          "kind": "model",
+          "accept": [
+            "my name is sam"
+          ],
+          "instruction": "Есть ещё одна фраза: My name is Sam — «Меня зовут Сэм». Повтори её за мной.",
+          "cue": "My name is Sam."
+        },
+        {
+          "id": "name.06",
+          "kind": "personal",
+          "accept": [
+            "my name is"
+          ],
+          "instruction": "А теперь назови своё имя с помощью My name is. Вместо Sam подставь своё имя.",
+          "cue": ""
+        },
+        {
+          "id": "name.07",
+          "kind": "respond",
+          "accept": [
+            "bye"
+          ],
+          "instruction": "На сегодня достаточно. Попрощайся со мной знакомым словом.",
+          "cue": "Bye!"
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "title": "Знакомство в коротком диалоге",
+      "intro": "Привет! Сегодня потренируем маленький диалог знакомства. Ты уже умеешь здороваться и называть имя. Я научу двум новым репликам, чтобы разговор не обрывался.",
+      "goal": "Ответить на знакомство",
+      "outcomes": [
+        "en.a0.speaking.01.o01",
+        "en.a0.phonology.03.o02",
+        "en.a0.lexis.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "meet.01",
+          "kind": "respond",
+          "accept": [
+            "hello",
+            "hi"
+          ],
+          "instruction": "Я встретил тебя. Ответь на приветствие.",
+          "cue": "Hi!"
+        },
+        {
+          "id": "meet.02",
+          "kind": "model",
+          "accept": [
+            "what's your name"
+          ],
+          "instruction": "What's your name? — «Как тебя зовут?» Послушай и повтори вопрос целиком.",
+          "cue": "What's your name?"
+        },
+        {
+          "id": "meet.03",
+          "kind": "personal",
+          "accept": [
+            "i am",
+            "i'm",
+            "my name is"
+          ],
+          "instruction": "Я спрошу, как тебя зовут. Ответь знакомой фразой со своим именем.",
+          "cue": "What's your name?"
+        },
+        {
+          "id": "meet.04",
+          "kind": "model",
+          "accept": [
+            "nice to meet you"
+          ],
+          "instruction": "Nice to meet you — «Приятно познакомиться». Повтори за мной.",
+          "cue": "Nice to meet you."
+        },
+        {
+          "id": "meet.05",
+          "kind": "model",
+          "accept": [
+            "nice to meet you too"
+          ],
+          "instruction": "Чтобы ответить «Мне тоже приятно познакомиться», добавь too — «тоже». Повтори целую фразу.",
+          "cue": "Nice to meet you too."
+        },
+        {
+          "id": "meet.06",
+          "kind": "respond",
+          "accept": [
+            "nice to meet you too"
+          ],
+          "instruction": "Теперь я представлюсь и скажу, что рад знакомству. Ответь знакомой фразой.",
+          "cue": "I'm Sam. Nice to meet you."
+        },
+        {
+          "id": "meet.07",
+          "kind": "model",
+          "accept": [
+            "see you later"
+          ],
+          "instruction": "See you later — «До встречи». Повтори за мной.",
+          "cue": "See you later."
+        },
+        {
+          "id": "meet.08",
+          "kind": "respond",
+          "accept": [
+            "bye",
+            "see you later"
+          ],
+          "instruction": "Мы заканчиваем разговор. Попрощайся одним из знакомых способов.",
+          "cue": "See you later!"
+        }
+      ]
+    },
+    {
+      "id": "yesno",
+      "title": "Да, нет и простые вопросы",
+      "intro": "Привет! Сегодня научимся отвечать «да» и «нет» на короткий вопрос. Сначала разберём слова и готовую фразу, а затем сыграем короткий диалог.",
+      "goal": "Ответить на простой вопрос о себе",
+      "outcomes": [
+        "en.a0.lexis.03.o03",
+        "en.a0.grammar.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "yesno.01",
+          "kind": "model",
+          "accept": [
+            "yes"
+          ],
+          "instruction": "Yes означает «да». Послушай и повтори.",
+          "cue": "Yes."
+        },
+        {
+          "id": "yesno.02",
+          "kind": "model",
+          "accept": [
+            "no"
+          ],
+          "instruction": "No означает «нет». Послушай и повтори.",
+          "cue": "No."
+        },
+        {
+          "id": "yesno.03",
+          "kind": "model",
+          "accept": [
+            "you are sam"
+          ],
+          "instruction": "You — «ты» или «вы». You are Sam значит «Ты Сэм». Повтори целую фразу.",
+          "cue": "You are Sam."
+        },
+        {
+          "id": "yesno.04",
+          "kind": "model",
+          "accept": [
+            "are you sam"
+          ],
+          "instruction": "Если переставить are в начало, получится вопрос: Are you Sam? — «Ты Сэм?» Повтори за мной.",
+          "cue": "Are you Sam?"
+        },
+        {
+          "id": "yesno.05",
+          "kind": "respond",
+          "accept": [
+            "yes"
+          ],
+          "instruction": "Представь, что сегодня в нашей игре тебя зовут Сэм. Ответь «да» на мой вопрос.",
+          "cue": "Are you Sam?"
+        },
+        {
+          "id": "yesno.06",
+          "kind": "respond",
+          "accept": [
+            "no"
+          ],
+          "instruction": "Теперь в игре тебя зовут Анна. Ответь «нет» на тот же вопрос.",
+          "cue": "Are you Sam?"
+        },
+        {
+          "id": "yesno.07",
+          "kind": "model",
+          "accept": [
+            "okay"
+          ],
+          "instruction": "Okay означает «хорошо», «ладно». Повтори за мной.",
+          "cue": "Okay."
+        },
+        {
+          "id": "yesno.08",
+          "kind": "recall",
+          "accept": [
+            "okay"
+          ],
+          "instruction": "Я предложил продолжить. Скажи знакомое слово, которое означает «хорошо».",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Первые действия и порядок слов",
+      "intro": "Привет! Сегодня научимся говорить о простых действиях. Сначала выучим несколько готовых коротких фраз, потом увидим, как из них получается правило порядка слов.",
+      "goal": "Сказать о знакомом действии",
+      "outcomes": [
+        "en.a0.grammar.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "actions.01",
+          "kind": "model",
+          "accept": [
+            "i read"
+          ],
+          "instruction": "I read — «Я читаю». Read здесь означает «читать». Повтори целую фразу.",
+          "cue": "I read."
+        },
+        {
+          "id": "actions.02",
+          "kind": "model",
+          "accept": [
+            "i work"
+          ],
+          "instruction": "I work — «Я работаю». Work значит «работать». Повтори за мной.",
+          "cue": "I work."
+        },
+        {
+          "id": "actions.03",
+          "kind": "model",
+          "accept": [
+            "i drink water"
+          ],
+          "instruction": "I drink water — «Я пью воду». Drink — пить, water — вода. Повтори за мной.",
+          "cue": "I drink water."
+        },
+        {
+          "id": "actions.04",
+          "kind": "model",
+          "accept": [
+            "i like tea"
+          ],
+          "instruction": "I like tea — «Я люблю чай». Like — любить или нравиться, tea — чай. Повтори за мной.",
+          "cue": "I like tea."
+        },
+        {
+          "id": "actions.05",
+          "kind": "recall",
+          "accept": [
+            "i read"
+          ],
+          "instruction": "Теперь маленькое правило: во всех наших фразах сначала I — «я», затем действие. Скажи по-английски «Я читаю». Мы уже произносили эту фразу.",
+          "cue": ""
+        },
+        {
+          "id": "actions.06",
+          "kind": "recall",
+          "accept": [
+            "i work"
+          ],
+          "instruction": "А теперь скажи «Я работаю», используя знакомую фразу.",
+          "cue": ""
+        },
+        {
+          "id": "actions.07",
+          "kind": "recall",
+          "accept": [
+            "i like tea"
+          ],
+          "instruction": "Скажи «Я люблю чай». Используй фразу, которую мы уже повторили.",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Я, ты, он, она, мы, они",
+      "intro": "Привет! Сегодня научимся говорить не только о себе, но и о других людях. Возьмём знакомое действие work и несколько новых слов, не будем сразу составлять сложные предложения.",
+      "goal": "Употребить местоимения в знакомых фразах",
+      "outcomes": [
+        "en.a0.grammar.01.o02",
+        "en.a0.grammar.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "people.01",
+          "kind": "recall",
+          "accept": [
+            "i work"
+          ],
+          "instruction": "Вспомним, как сказать «Я работаю».",
+          "cue": ""
+        },
+        {
+          "id": "people.02",
+          "kind": "model",
+          "accept": [
+            "you work"
+          ],
+          "instruction": "You work — «Ты работаешь» или «Вы работаете». Повтори.",
+          "cue": "You work."
+        },
+        {
+          "id": "people.03",
+          "kind": "model",
+          "accept": [
+            "we work"
+          ],
+          "instruction": "We — «мы». We work — «Мы работаем». Повтори.",
+          "cue": "We work."
+        },
+        {
+          "id": "people.04",
+          "kind": "model",
+          "accept": [
+            "they work"
+          ],
+          "instruction": "They — «они». They work — «Они работают». Повтори.",
+          "cue": "They work."
+        },
+        {
+          "id": "people.05",
+          "kind": "model",
+          "accept": [
+            "he works"
+          ],
+          "instruction": "He — «он». He works — «Он работает». Послушай окончание s и повтори всю фразу.",
+          "cue": "He works."
+        },
+        {
+          "id": "people.06",
+          "kind": "model",
+          "accept": [
+            "she works"
+          ],
+          "instruction": "She — «она». She works — «Она работает». Повтори.",
+          "cue": "She works."
+        },
+        {
+          "id": "people.07",
+          "kind": "recall",
+          "accept": [
+            "we work"
+          ],
+          "instruction": "Скажи «Мы работаем». Вспомни знакомую фразу.",
+          "cue": ""
+        },
+        {
+          "id": "people.08",
+          "kind": "recall",
+          "accept": [
+            "she works"
+          ],
+          "instruction": "Скажи «Она работает». Мы уже произносили эту фразу.",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "be",
+      "title": "Где я и как я себя чувствую",
+      "intro": "Привет! Сегодня научимся говорить, где мы находимся и как себя чувствуем. Сначала послушай готовые фразы с am, is и are, затем попробуй их вспомнить.",
+      "goal": "Сообщить простое состояние или место",
+      "outcomes": [
+        "en.a0.grammar.02.o01",
+        "en.a0.grammar.02.o02",
+        "en.a0.grammar.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "be.01",
+          "kind": "model",
+          "accept": [
+            "i am here"
+          ],
+          "instruction": "Here — «здесь». I am here — «Я здесь». Повтори.",
+          "cue": "I am here."
+        },
+        {
+          "id": "be.02",
+          "kind": "model",
+          "accept": [
+            "you are here"
+          ],
+          "instruction": "You are here — «Ты здесь». После you употребляем are. Повтори.",
+          "cue": "You are here."
+        },
+        {
+          "id": "be.03",
+          "kind": "model",
+          "accept": [
+            "he is here"
+          ],
+          "instruction": "He is here — «Он здесь». После he употребляем is. Повтори.",
+          "cue": "He is here."
+        },
+        {
+          "id": "be.04",
+          "kind": "model",
+          "accept": [
+            "she is here"
+          ],
+          "instruction": "She is here — «Она здесь». Повтори.",
+          "cue": "She is here."
+        },
+        {
+          "id": "be.05",
+          "kind": "model",
+          "accept": [
+            "we are here"
+          ],
+          "instruction": "We are here — «Мы здесь». Повтори.",
+          "cue": "We are here."
+        },
+        {
+          "id": "be.06",
+          "kind": "model",
+          "accept": [
+            "they are here"
+          ],
+          "instruction": "They are here — «Они здесь». Повтори.",
+          "cue": "They are here."
+        },
+        {
+          "id": "be.07",
+          "kind": "model",
+          "accept": [
+            "it is cold"
+          ],
+          "instruction": "It is cold — «Холодно». Cold означает «холодный» или «холодно». В этой фразе it не переводим отдельно. Повтори.",
+          "cue": "It is cold."
+        },
+        {
+          "id": "be.08",
+          "kind": "model",
+          "accept": [
+            "i am tired"
+          ],
+          "instruction": "Tired — «уставший». I am tired — «Я устал» или «Я устала». Повтори.",
+          "cue": "I am tired."
+        },
+        {
+          "id": "be.09",
+          "kind": "recall",
+          "accept": [
+            "we are here"
+          ],
+          "instruction": "Скажи «Мы здесь». Вспомни знакомую фразу.",
+          "cue": ""
+        },
+        {
+          "id": "be.10",
+          "kind": "recall",
+          "accept": [
+            "i am tired"
+          ],
+          "instruction": "Скажи «Я устал» или «Я устала».",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "polite",
+      "title": "Приветствие по ситуации",
+      "intro": "Привет! Сегодня разберём, как поздороваться утром, днём и вечером, и чем это отличается от обычного Hi. Сначала послушаем каждую фразу, затем выберем знакомую реплику по ситуации.",
+      "goal": "Выбрать подходящее приветствие",
+      "outcomes": [
+        "en.a0.lexis.01.o01",
+        "en.a0.pragmatics.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "polite.01",
+          "kind": "model",
+          "accept": [
+            "good morning"
+          ],
+          "instruction": "Good morning — «Доброе утро». Повтори за мной.",
+          "cue": "Good morning."
+        },
+        {
+          "id": "polite.02",
+          "kind": "model",
+          "accept": [
+            "good afternoon"
+          ],
+          "instruction": "Good afternoon — «Добрый день». Повтори.",
+          "cue": "Good afternoon."
+        },
+        {
+          "id": "polite.03",
+          "kind": "model",
+          "accept": [
+            "good evening"
+          ],
+          "instruction": "Good evening — «Добрый вечер». Повтори.",
+          "cue": "Good evening."
+        },
+        {
+          "id": "polite.04",
+          "kind": "recall",
+          "accept": [
+            "good morning"
+          ],
+          "instruction": "Ты встретил преподавателя утром. Поздоровайся утренней фразой.",
+          "cue": ""
+        },
+        {
+          "id": "polite.05",
+          "kind": "recall",
+          "accept": [
+            "good evening"
+          ],
+          "instruction": "Ты встретил знакомого вечером. Поздоровайся вечерней фразой.",
+          "cue": ""
+        },
+        {
+          "id": "polite.06",
+          "kind": "respond",
+          "accept": [
+            "hello",
+            "hi"
+          ],
+          "instruction": "А теперь мы встретились с другом. Ответь обычным приветствием.",
+          "cue": "Hi!"
+        },
+        {
+          "id": "polite.07",
+          "kind": "model",
+          "accept": [
+            "goodbye"
+          ],
+          "instruction": "Goodbye — «До свидания». Это полная форма прощания. Повтори.",
+          "cue": "Goodbye."
+        },
+        {
+          "id": "polite.08",
+          "kind": "respond",
+          "accept": [
+            "goodbye",
+            "bye",
+            "see you later"
+          ],
+          "instruction": "Мы прощаемся. Выбери одно знакомое прощание.",
+          "cue": "Goodbye!"
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ class VoiceBranchIO:
         self.beta_silence_ms=beta_silence_ms
         self.auto_retry_uncertain=auto_retry_uncertain
         self.capture_status="idle"
+        self.guided_short=False
         self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
@@ -42,14 +43,28 @@ class VoiceBranchIO:
             return None
         self.capture_status="unrecognized"
         result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
+        if self.guided_short and len(raw)<=16000*3 and (result is None or getattr(result,"language",None)!="en"):
+            recognizer=self.io.stt
+            previous=recognizer.language
+            try:
+                recognizer.language="en"
+                candidate=self.measure("stt",lambda:recognizer.transcribe(raw))
+                if candidate and candidate.text.strip():
+                    result=candidate
+            finally:
+                recognizer.language=previous
         if result is None or not result.text.strip():
             self.write("Не удалось распознать речь; попробуй ещё раз.")
             return None
         text=result.text
         self.write("Распознано: "+text)
-        automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always
+        # One-word ASR is particularly ambiguous. Always show the actual
+        # transcript for review in a guided short response; never substitute
+        # the exercise answer or use STT as pronunciation scoring.
+        needs_short_review=self.guided_short and len(raw)<=16000*3
+        automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always and not needs_short_review
         self.on_transcript(text,automatic)
-        if not automatic and self.auto_retry_uncertain and not self.confirm_always:
+        if not automatic and self.auto_retry_uncertain and not self.confirm_always and not needs_short_review:
             self.write("Неуверенное распознавание; повтори фразу.")
             return None
         if not automatic:

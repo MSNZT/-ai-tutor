@@ -1,0 +1,88 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from datetime import datetime,timezone
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from course_session import CourseSession
+from lesson_planner import LessonPlanner,normalize
+from guided_desktop import GuidedDesktopLesson
+from desktop_lesson import DesktopLesson
+from desktop_protocol import DesktopPort
+from voice_practice import FORMATIVE_CAPABILITIES
+
+class GuidedPlannerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp=tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.now=datetime(2026,1,1,tzinfo=timezone.utc)
+        cls.session=CourseSession(Path(tmp.name)/"p.sqlite",ROOT,allow_draft=True,
+            capabilities=("written_response",*FORMATIVE_CAPABILITIES),formative_voice=True,clock=lambda:cls.now)
+    def setUp(self):
+        self.session.delete_profile("guided")
+    def test_exact_route_and_prerequisite_order(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertEqual(len(p.plan.lessons),8)
+        self.assertEqual(p.next()["step"]["kind"],"model")
+        self.assertEqual(p.next()["step"]["accept"],["hello"])
+        self.assertIn("Сегодня",p.next()["lesson"]["intro"])
+        actions=p.plan.lessons[4]
+        self.assertEqual(actions["id"],"actions")
+        self.assertEqual([s["kind"] for s in actions["steps"][:4]],["model"]*4)
+        self.assertEqual(actions["steps"][4]["kind"],"recall")
+        self.assertTrue(all(step["accept"]!=["i"] for _,step in p.plan.steps.values()))
+    def test_confirmed_speech_only_and_no_out_of_order(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        sid=p.next()["step"]["id"]
+        self.assertFalse(p.observe(sid,transcript="Hello",confirmed=False))
+        self.assertFalse(p.observe(sid,transcript="bye",confirmed=True))
+        self.assertFalse(p.observe(sid,transcript="ай",confirmed=True))
+        self.assertEqual(p.next()["step"]["id"],sid)
+        with self.assertRaises(ValueError):
+            p.observe("actions.01",transcript="I read",confirmed=True)
+        self.assertTrue(p.observe(sid,transcript="Hello!",confirmed=True))
+        self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["step"]["id"],"greetings.02")
+        self.assertEqual(self.session.practice.history("guided"),[])
+        self.assertIsNone(self.session.snapshot("guided")["level_awarded"])
+    def test_every_step_can_complete_in_order_without_mastery_claim(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        for _ in p.plan.steps:
+            a=p.next()
+            step=a["step"]
+            text=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
+            self.assertTrue(p.observe(step["id"],transcript=text,confirmed=True))
+        self.assertEqual(p.next()["action"],"guided_route_complete")
+        self.assertEqual(self.session.practice.history("guided"),[])
+        self.session.delete_profile("guided")
+        self.assertEqual(p.next()["step"]["id"],"greetings.01")
+    def test_desktop_start_has_real_agenda_and_model_before_response(self):
+        msgs=[]
+        class IO:
+            def __init__(self):
+                self.spoken=[]
+                self.responses=["hello","hi","hi","bye","bye","hello"]
+            def speak(self,text):
+                self.spoken.append(text)
+            def capture(self):
+                return {"text":self.responses.pop(0),"confirmed":True}
+            def close(self):
+                pass
+        class Provider:
+            reviewer="local:fixture"
+        def emit(m):
+            msgs.append(m)
+            if m["event"]=="request":
+                port.receive({"id":m["id"],"action":"start"})
+        port=DesktopPort([],emit)
+        io=IO()
+        host=DesktopLesson(self.session,Provider(),io,port,profile="guided",clock=lambda:self.now,hands_free=True)
+        host.run()
+        self.assertIn("Сегодня научимся здороваться",io.spoken[0])
+        self.assertIn("повтори",io.spoken[1].casefold())
+        self.assertEqual(io.spoken[2],"Hello")
+        self.assertEqual(len([m for m in msgs if m["event"]=="task"]),6)
+        self.assertEqual(len([m for m in msgs if m["event"]=="request"]),1)
+        self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")
+        self.assertEqual(self.session.practice.history("guided"),[])

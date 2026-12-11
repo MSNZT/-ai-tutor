@@ -95,13 +95,15 @@ def main():
                 @property
                 def capture_status(self):
                     return self.inner.capture_status if self.inner else "idle"
+                def set_guided_capture(self,short):
+                    self.get().guided_short=short
                 def capture(self):
                     return self.get().capture()
                 def close(self):
                     if self.inner:
                         self.inner.close()
             io=LazyIO()
-            lesson=DesktopLesson(session,provider,io,port,report=report,play=play_wav,hands_free=True)
+            lesson=DesktopLesson(session,provider,io,port,profile="personal-guided-v1",report=report,play=play_wav,hands_free=True)
             try:
                 lesson.run()
             finally:

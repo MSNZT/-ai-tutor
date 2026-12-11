@@ -195,7 +195,11 @@ final class BetaClient: ObservableObject {
             case "provider": activeProvider = str(obj["name"])
             case "report": report = str(obj["path"])
             case "summary":
-                notice = "На сегодня достаточно. Прогресс сохранён. Можно начать следующее занятие."
+                switch str(obj["reason"]) {
+                case "guided_step_pending": notice = "Шаг сохранён. Продолжи его в следующем занятии."
+                case "guided_route_complete": notice = "Подготовленные уроки завершены. Это не подтверждение уровня A0."
+                default: notice = "На сегодня достаточно. Прогресс сохранён. Можно начать следующее занятие."
+                }
             default: break
             }
         }

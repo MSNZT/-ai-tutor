@@ -34,7 +34,7 @@ def speech_intent(text):
         return "skip"
     if text in {"повтори запись","повтори аудио","replay","replay audio"}:
         return "replay"
-    if re.search(r"\b(не знаю|не понимаю|не понял|не поняла|что значит|что означает|как сказать|как произносится|как переводится|почему|объясни|объясните|поясни|поясните|в чем разница|в чём разница|что нужно делать|что мне сказать|можно пример|повтори|i don't know|i do not know|i don't understand|what does .+ mean|can you explain|could you explain|how do you say|how do i say|how do you pronounce|could you repeat|can you repeat)\b",text):
+    if re.search(r"\b(не знаю|не понимаю|не понял|не поняла|что значит|что означает|как сказать|как произносится|как переводится|почему|объясни|объясните|поясни|поясните|в чем разница|в чём разница|что нужно делать|что делать|что мне сделать нужно|что мне нужно сделать|что мне делать|что мне сказать|можно пример|повтори|i don't know|i do not know|i don't understand|what does .+ mean|can you explain|could you explain|how do you say|how do i say|how do you pronounce|could you repeat|can you repeat)\b",text):
         return "help"
     return "answer"
 
@@ -338,47 +338,15 @@ class DesktopLesson:
                 return True
             self.emit("notice",text="Оценка не получена. Можно повторить ответ, сменить модель или пропустить.")
     def run(self):
+        # The old card-rotation lesson loop is removed. Keep explicit
+        # single-task helpers for exercise testing, not as lesson planning.
+        if __package__:
+            from .guided_desktop import GuidedDesktopLesson
+        else:
+            from guided_desktop import GuidedDesktopLesson
         self.emit("ready",level=self.level,version=self.store.course.version,
                   provider=self.provider.reviewer,readiness=readiness(self.session,self.level,self.phase))
-        self.status("idle")
-        try:
-            choice,_=self.ask("start",("start",))
-            greeting_pending=True
-            while True:
-                self.current_task=None
-                try:
-                    self.port.checkpoint()
-                    if greeting_pending:
-                        greeting_pending=False
-                        self.speak("Привет! Начинаем занятие английским.")
-                    action=self.pilot.plan(self.profile,self.level,started_at=self.started,
-                              conversation_first=True,max_text_drills=6,phase=self.phase)
-                    kind=action["action"]
-                    if kind=="teach":
-                        self.teach(action)
-                    elif kind in ("practice","review_due","resume"):
-                        if not self.practice(action):
-                            break
-                    else:
-                        self.emit("summary",reason=action.get("reason",kind),progress=self.session.snapshot(self.profile)["trajectory"][self.level])
-                        break
-                except SessionControl as exc:
-                    if exc.reason=="finished":
-                        break
-                    self.port.wait_resume()
-                    self.status("thinking")
-                except Exception as exc:
-                    # No exception text or raw provider output is sent to the UI.
-                    self.emit("error",text="Не удалось выполнить шаг: "+type(exc).__name__+". Попытка сохранена.")
-                    try:
-                        self.ask("retry",("retry",))
-                    except SessionControl as control:
-                        if control.reason=="finished":
-                            break
-                        self.port.wait_resume()
-        except SessionControl:
-            pass
-        finally:
-            self.io.close()
-            self.event("session_end","completed")
-            self.status("finished")
+        guided=GuidedDesktopLesson(self)
+        if (self.level,self.phase)!=(guided.planner.plan.level,guided.planner.plan.phase):
+            raise ValueError("No authored guided route for this level/phase")
+        guided.run()

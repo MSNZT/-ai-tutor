@@ -45,3 +45,6 @@ Voice selection of a displayed answer is not automatically assisted; clarificati
 
 ## Next product requirements (planned)
 Manual voice send becomes the default, with a remappable keyboard shortcut and separate optional transcript review. A mobile browser client on the same Wi-Fi will use the running Mac as compute host. See [PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md). These changes are not present in the current beta.
+
+## Guided A0 foundation route
+Guided planner rewrite: the native beta no longer uses the old target-rotation lesson loop. New versioned authored A0 foundation route has eight coherent mini-lessons, ordered model/repeat -> retrieval/interaction, explicit instructions and agenda, persisted ordered guided observations. No unintroduced target phrases in recall, no isolated I requirement, no silent advancement on STT failure, no mastery claim. Short utterances use English fallback when auto-language recognition is not English and require actual transcript confirmation; no target substitution. New beta profile personal-guided-v1 starts from the beginning without deleting the old personal-pilot profile. Only first-phase foundation lessons authored; remaining course outcomes and formal practice/diagnostics stay intact, not automatically inserted into guided lessons. Manual send and LAN client remain separate P0/P1 backlog.

@@ -50,3 +50,5 @@ class CourseSession:
             db.execute("DELETE FROM practice_modality_observations WHERE attempt_id IN (SELECT id FROM practice_attempts WHERE profile=?)",(profile,))
             db.execute("DELETE FROM practice_attempts WHERE profile=?",(profile,))
             db.execute("DELETE FROM taught WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_lesson_steps'").fetchone():
+                db.execute("DELETE FROM guided_lesson_steps WHERE profile=?",(profile,))
