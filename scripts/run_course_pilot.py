@@ -33,10 +33,14 @@ def main():
                    help="Explicit cloud opt-in: --provider deepseek sends task/answer text to DeepSeek")
     p.add_argument("--allow-cloud",action="store_true",help="Allow switching from local to DeepSeek during this session")
     p.add_argument("--deepseek-budget",default="1.00",help="Estimated cloud session budget in USD")
+    p.add_argument("--voice-app-root",type=Path,help="Existing separate voice-first/phase-1 checkout")
+    p.add_argument("--human-reviewer",help="Named human reviewer for A0 voice tasks; no automated acoustic grade")
     p.add_argument("--preflight",action="store_true",help="Report readiness without loading a model or creating a persistent learner DB")
     p.add_argument("--max-reviews",type=int,default=12)
     p.add_argument("--max-new-targets",type=int,default=6)
     args=p.parse_args()
+    if bool(args.voice_app_root)!=bool(args.human_reviewer) or args.voice_app_root and args.level!="A0":
+        p.error("Supervised A0 voice mode requires both --voice-app-root and --human-reviewer")
     if bool(args.asset_root)!=bool(args.reviewed_index):
         p.error("Supply both --asset-root and --reviewed-index")
     if args.db.resolve()==(ROOT/"data/tutor.db").resolve():
@@ -46,13 +50,19 @@ def main():
     from course.course_session import CourseSession
     from course.reviewed_audio import ReviewedAudio
     from course.pilot import PilotPractice,PILOT_CAPABILITIES,readiness
+    from course.voice_practice import VoicePractice,VOICE_CAPABILITIES
     audio=ReviewedAudio(ROOT/"course",args.asset_root,json.loads(args.reviewed_index.read_bytes())) if args.reviewed_index else None
     caps=PILOT_CAPABILITIES if audio else ("written_response",)
+    if args.voice_app_root:
+        caps=(*caps,*VOICE_CAPABILITIES)
     if args.preflight:
         with tempfile.TemporaryDirectory() as d:
             s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
             print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
         return 0
+    if args.voice_app_root:
+        from course_voice_io import enable_voice_checkout,VoiceBranchIO,human_review
+        enable_voice_checkout(args.voice_app_root)
     from ai_tutor.config import Config,MODELS
     from ai_tutor.inference.provider import create_provider
     if args.db.resolve()==Config().db.resolve():
@@ -67,9 +77,15 @@ def main():
     if cloud_allowed:
         print("DeepSeek: при выборе облачного режима условие, критерий и текст ответа отправляются в API. Звук и полная история не отправляются.")
     print("Текущий провайдер:",provider.reviewer)
-    pilot=PilotPractice(s,provider.evaluate)
+    pilot=PilotPractice(s,provider.evaluate,allow_supervised_voice=bool(args.voice_app_root))
+    voice=None
+    voice_io=None
+    if args.voice_app_root:
+        from dataclasses import replace
+        voice=VoicePractice(s.practice,provider.evaluate)
+        voice_config=replace(Config(),tts_backend="supertonic",tts_voice="M1",tts_switch_pause=.05,stt_backend="whisper")
     started=datetime.now(timezone.utc)
-    print("V2 — экспериментальная письменная практика и аудирование. Речь и экзамены пока вне этого запуска.")
+    print("V2 — экспериментальная практика. "+("Голосовые задания оценивает человек, не STT." if voice else "Речь пока вне этого запуска.")+" Экзамены отдельно.")
     print("Команды: /quit — выйти; /skip — без оценки; /replay — повторить запись; /local — Gemma; /deepseek — Flash; /usage — расходы.")
     while True:
         action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets)
@@ -94,7 +110,7 @@ def main():
         task=attempt["task"]
         aid=attempt["attempt_id"]
         contract=s.practice.contracts.get(task["id"])
-        if contract and set(contract["requirements"])-set(PILOT_CAPABILITIES)-{"reviewed_audio"}:
+        if contract and set(contract["requirements"])-set(caps)-{"reviewed_audio"}:
             print("Для продолжения необходим голосовой адаптер. Попытка сохранена.")
             return 1
         if task.get("stimulus"):
@@ -105,6 +121,35 @@ def main():
             print(f"{i}. {v}")
         if contract and contract["clip_id"]:
             pilot.playback(args.profile,aid,play_wav)
+        if contract and "speech_recording" in contract["requirements"]:
+            if voice is None:
+                print("Голосовая попытка сохранена; запусти supervised voice mode.")
+                return 1
+            if voice_io is None:
+                voice_io=VoiceBranchIO(voice_config)
+            try:
+                result=voice.run(args.profile,aid,voice_io,reviewer="human:"+args.human_reviewer,
+                                 review=lambda payload:human_review(payload,play_wav))
+                print(result)
+            except Exception as exc:
+                print("Голосовая попытка не оценена:",type(exc).__name__)
+                result={"recorded":False}
+            finally:
+                voice_io.close()
+            if not result.get("recorded"):
+                choice=input("/local или /deepseek — сменить модель и продолжить, /skip — без оценки, Enter — выйти: ").strip()
+                if choice in ("/local","/deepseek"):
+                    try:
+                        provider.select(choice[1:])
+                    except ValueError as exc:
+                        print(str(exc))
+                        return 1
+                    continue
+                if choice=="/skip":
+                    s.abandon_practice(args.profile,aid)
+                    continue
+                return 1
+            continue
         while True:
             response=input("> ").strip()
             if response=="/quit":

@@ -1,0 +1,96 @@
+"""Bridge to the existing voice-first LocalVoiceIO, no new TTS/STT stack.
+
+Point --voice-app-root at a separate checkout of voice-first/phase-1.
+The independent course stays in its own checkout. Never import or mutate
+the voice branch learner storage.
+"""
+import io
+import sys
+import wave
+from pathlib import Path
+from dataclasses import replace
+from types import SimpleNamespace
+
+class VoiceBranchIO:
+    def __init__(self,config,*,read=input,write=print):
+        from ai_tutor.tutor.voice_learning import LocalVoiceIO
+        self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
+        self.read,self.write=read,write
+        self.io.set_speed(.95)
+    def speak(self,text):
+        self.write("Собеседник: "+text)
+        self.io.speak(text)
+    def capture(self):
+        # Use the existing microphone and recognizer; keep the actual captured
+        # PCM in memory. Confirm uncertain transcription, don't fake acoustic
+        # evidence from a corrected transcript.
+        from ai_tutor.audio.processing import pcm16
+        raw=self.io.mic.record(wait_seconds=8)
+        if raw is None or not len(raw):
+            self.write("Речь не распознана; попытка остаётся открытой.")
+            return None
+        result=self.io.stt.recognize(raw,"en")
+        if result is None or not result.text.strip():
+            self.write("Не удалось распознать речь; попробуй ещё раз.")
+            return None
+        text=result.text
+        self.write("Распознано: "+text)
+        if not getattr(result,"auto_acceptable",False):
+            confirmed=self.read("Enter — верно; исправь текст; /quit — отмена: ").strip()
+            if confirmed=="/quit":
+                return None
+            if confirmed:
+                text=confirmed
+        buf=io.BytesIO()
+        with wave.open(buf,"wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(pcm16(raw).tobytes())
+        # Existing HuBERT feedback is advisory only. Never copy its status to
+        # the course's acoustic rating.
+        try:
+            feedback=self.io.pronunciation.assess_transcript(text,raw)
+            if feedback and feedback.status not in ("unavailable","not_english"):
+                self.write("Фонемная подсказка (не оценка): "+feedback.text)
+        finally:
+            self.io.pronunciation.release()
+        return {"wav":buf.getvalue(),"text":text,"confirmed":True}
+    def close(self):
+        self.io.release_pronunciation()
+
+def enable_voice_checkout(path):
+    root=Path(path).resolve()
+    src=root/"src"
+    required=("ai_tutor/inference/supertonic_tts.py","ai_tutor/tutor/voice_learning.py",
+              "ai_tutor/inference/pronunciation.py")
+    if not all((src/p).is_file() for p in required):
+        raise ValueError("Expected voice-first checkout with SuperTonic and pronunciation support")
+    if any(n=="ai_tutor" or n.startswith("ai_tutor.") for n in sys.modules):
+        raise ValueError("Select voice checkout before importing app modules")
+    import os
+    os.environ["AI_TUTOR_HOME"]=str(root)
+    sys.path.insert(0,str(src))
+    return root
+
+def human_review(payload,play,*,read=input,write=print):
+    """Local supervised pilot only. Never use an LLM as this reviewer."""
+    write("\nПроверка человеком: "+payload["criterion"])
+    if payload["turns"]:
+        for turn in payload["turns"]:
+            write(turn["role"]+": "+turn["text"])
+    play(payload["wav"])
+    ratings={}
+    choices={"1":"demonstrated","2":"partial","3":"not_demonstrated","0":"ungraded"}
+    for dimension in payload["dimensions"]:
+        while True:
+            answer=read(dimension+" [1 подтверждено, 2 частично, 3 нет, 0 не оценено, q отложить]: ").strip()
+            if answer=="q":
+                return None
+            if answer in choices:
+                ratings[dimension]=choices[answer]
+                break
+    notes=read("Конкретное основание оценки (по записи, не только транскрипту): ").strip()
+    if not notes:
+        return None
+    return {"ratings":ratings,"notes":notes}
