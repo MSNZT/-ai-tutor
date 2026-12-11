@@ -52,6 +52,7 @@ def main():
     from course.reviewed_audio import ReviewedAudio
     from course.pilot import PilotPractice,PILOT_CAPABILITIES,readiness
     from course.voice_practice import VoicePractice,VOICE_CAPABILITIES,FORMATIVE_CAPABILITIES
+    from course.presentation import TeachingPresentation
     audio=ReviewedAudio(ROOT/"course",args.asset_root,json.loads(args.reviewed_index.read_bytes())) if args.reviewed_index else None
     caps=PILOT_CAPABILITIES if audio else ("written_response",)
     if args.voice_app_root:
@@ -82,6 +83,7 @@ def main():
         print("DeepSeek: в облачном режиме отправляются условие, критерий, текст ответа или роль и транскрипт текущего диалога. Звук и история других занятий не отправляются.")
     print("Текущий провайдер:",provider.reviewer)
     pilot=PilotPractice(s,provider.evaluate,allow_supervised_voice=bool(args.voice_app_root))
+    teaching=TeachingPresentation(s.practice.course)
     voice=None
     voice_io=None
     if args.voice_app_root:
@@ -95,15 +97,33 @@ def main():
         action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets)
         kind=action["action"]
         if kind=="teach":
-            lesson=action["lesson"]
-            print("\n"+lesson["title"])
-            print(lesson["instructions"])
-            for step in lesson.get("steps",[]):
-                print(json.dumps(step,ensure_ascii=False))
-            for sense in lesson.get("senses",[]):
-                print(sense["expression"],"—",sense["meaning_ru"],"\n",sense["example"])
-            if input("Enter — перейти к практике; /quit — выйти: ").strip()=="/quit":
-                return 0
+            guide=teaching.for_action(action)
+            print("\n"+guide["title"])
+            for line in guide["lines"]:
+                print(line)
+            if voice:
+                if voice_io is None:
+                    voice_io=VoiceBranchIO(voice_config)
+                try:
+                    voice_io.io.speak_many(guide["lines"])
+                except Exception as exc:
+                    print("Не удалось озвучить объяснение:",type(exc).__name__)
+                    return 1
+            while True:
+                choice=input("Enter — практика; /more — подробнее; /quit — выйти: ").strip()
+                if choice=="/quit":
+                    return 0
+                if choice=="/more":
+                    if not guide["details"]:
+                        print("Основное объяснение уже показано.")
+                    else:
+                        for line in guide["details"]:
+                            print(line)
+                        if voice:
+                            voice_io.io.speak_many(guide["details"])
+                    continue
+                if choice=="":
+                    break
             s.practice.mark_taught(args.profile,action["target"])
             continue
         if kind not in ("practice","review_due","resume"):
