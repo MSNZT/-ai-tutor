@@ -62,16 +62,29 @@ jobs:
           python3 compile_checkpoints.py --check
           python3 validate.py
           python3 -m unittest discover -s tests -v
+          python3 system_audit.py > integrated-audit.json
           python3 reader.py --allow-draft coverage > coverage.json
           python3 -c 'import json; d=json.load(open("coverage.json")); assert len(d["levels"]) == 6'
           if python3 -c 'import json; exit(json.load(open("manifest.json"))["status"] != "released")'; then
             python3 validate.py --release
+            python3 system_audit.py --require-ready --summary
           else
             if python3 validate.py --release > release.log 2>&1; then
               echo "Draft unexpectedly passed release gate"
               exit 1
             fi
+            if python3 system_audit.py --require-ready --summary > integrated-release.log; then
+              echo "Draft unexpectedly passed integrated release gate"
+              exit 1
+            fi
           fi
+      - name: Save audit inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-course-audit
+          path: ${{ runner.temp }}/standalone-course/integrated-audit.json
+          if-no-files-found: warn
 
   swift-beta:
     runs-on: macos-latest
