@@ -84,12 +84,20 @@ class VoiceBranchIO:
             w.writeframes(pcm16(raw).tobytes())
         # Existing HuBERT feedback is advisory only. Never copy its status to
         # the course's acoustic rating.
-        try:
-            feedback=self.measure("phoneme_hint",lambda:self.io.pronunciation.assess_transcript(text,raw))
-            if feedback and feedback.status not in ("unavailable","not_english") and not (self.guided_active and automatic):
-                self.write("Фонемная подсказка (не оценка): "+feedback.text)
-        finally:
-            self.io.pronunciation.release()
+        # A failed optional phoneme hint must not invalidate an otherwise
+        # usable response. Unreviewed auto-ASR never drives phoneme advice.
+        if not (self.guided_active and automatic):
+            try:
+                feedback=self.measure("phoneme_hint",lambda:self.io.pronunciation.assess_transcript(text,raw))
+                if feedback and feedback.status not in ("unavailable","not_english"):
+                    self.write("Фонемная подсказка (не оценка): "+feedback.text)
+            except Exception:
+                self.write("Фонемная подсказка недоступна. Произношение не оценено.")
+            finally:
+                try:
+                    self.io.pronunciation.release()
+                except Exception:
+                    self.write("Фонемная подсказка: не удалось освободить модель.")
         self.capture_status="recognized"
         sample={"wav":buf.getvalue(),"text":text,"confirmed":True}
         if self.guided_active:
