@@ -528,3 +528,68 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(len(io.responses),0)
         self.assertTrue(any("Вернёмся к заданию, которое отложили" in text for text in io.spoken))
         self.assertEqual(sum(m.get("kind")=="guided_recovery" for m in msgs),1)
+
+    def test_typed_guided_observations_do_not_claim_acoustic_or_independent_evidence(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        self.assertFalse(p.observe("greetings.01",transcript="Hi",confirmed=True,transcript_reviewed=True))
+        self.assertEqual(p.observations(),[])
+        self.assertTrue(p.observe("greetings.01",transcript="Hello",confirmed=True,
+                                  assisted=True,transcript_reviewed=True))
+        row=p.observations()[0]
+        self.assertEqual((row["source"],row["observation"],row["assisted"],row["transcript_reviewed"]),
+                         ("speech","transcript_match",1,1))
+        self.assertNotIn("transcript",row)
+        summary=self.session.snapshot("guided")["guided"]["A0"]
+        self.assertEqual(summary["typed_observations"],1)
+        self.assertEqual(summary["assisted_observations"],1)
+        self.assertEqual(summary["human_reviewed_transcripts"],1)
+        self.assertEqual(summary["acoustic_evidence"],0)
+        self.assertEqual(summary["mastery_status"],"not_validated")
+        self.assertEqual(self.session.practice.history("guided"),[])
+        self.session.delete_profile("guided")
+        self.assertEqual(p.observations(),[])
+
+    def test_legacy_completion_does_not_invent_new_observation(self):
+        p=LessonPlanner(self.session.practice,"guided")
+        with self.session.practice._transaction() as db:
+            db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
+                       ("guided",p.plan.route_id,p.plan.base_digest,"greetings.01",self.now.isoformat()))
+        self.assertEqual(p.progress_snapshot()["legacy_completion_without_observation"],1)
+        self.assertEqual(p.progress_snapshot()["typed_observations"],0)
+        self.assertEqual(p.next()["step"]["id"],"greetings.02")
+
+    def test_all_guided_steps_have_valid_scheduler_transitions(self):
+        # Exhaust the reachable deferral/completion states of each lesson
+        # using an independent reference model. No LLM/audio fixture answers.
+        from collections import deque
+        for phase in ("a0.phase.01","a0.phase.02"):
+            plan=LessonPlan(self.session.practice.course,"A0",phase)
+            planner=object.__new__(LessonPlanner)
+            planner.plan=plan
+            earlier=set()
+            for lesson in plan.lessons:
+                ids=[s["id"] for s in lesson["steps"]]
+                queue=deque([(frozenset(),frozenset())])
+                seen=set()
+                while queue:
+                    done,deferred=queue.popleft()
+                    if (done,deferred) in seen:
+                        continue
+                    seen.add((done,deferred))
+                    remaining=[sid for sid in ids if sid not in done]
+                    if not remaining:
+                        continue
+                    fresh=[sid for sid in remaining if sid not in deferred]
+                    expected=(fresh or remaining)[0]
+                    action=planner._next(earlier|done,deferred)
+                    self.assertEqual(action["lesson"]["id"],lesson["id"])
+                    self.assertEqual(action["step"]["id"],expected)
+                    self.assertEqual(action["completed_steps"],len(earlier)+len(done))
+                    self.assertEqual(action["revisiting_deferred"],expected in deferred)
+                    can_defer=len(fresh)>1 and plan.steps[expected][1]["kind"] not in ("model","study")
+                    self.assertEqual(action["can_defer"],can_defer)
+                    queue.append((done|{expected},deferred-{expected}))
+                    if can_defer:
+                        queue.append((done,deferred|{expected}))
+                earlier.update(ids)
+            self.assertEqual(planner._next(earlier,set())["action"],"guided_route_complete")
