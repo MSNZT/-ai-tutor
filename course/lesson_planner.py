@@ -15,25 +15,49 @@ def normalize(text):
     text=unicodedata.normalize("NFKC",text).casefold().replace("’","'")
     return " ".join(re.sub(r"[^\w\s']"," ",text).split())
 
+def route_registry(course):
+    """Registry is a contiguous authored prefix per level, not a promotion rule."""
+    root=course.package.root/"authoring"/"lessons"
+    index=json.loads((root/"index.json").read_bytes())
+    if set(index)!={"schema_version","routes"} or index["schema_version"] not in (1,2) or not isinstance(index["routes"],list):
+        raise ValueError("Invalid guided route registry")
+    fields={"route_id","level","phase","path"}
+    if index["schema_version"]==2:
+        fields.add("requires")
+    routes=[]
+    for row in index["routes"]:
+        if not isinstance(row,dict) or set(row)!=fields or not all(isinstance(row[k],str) and row[k] for k in ("route_id","level","phase","path")) or Path(row["path"]).name!=row["path"]:
+            raise ValueError("Invalid guided route entry")
+        course.phase_outcomes(row["level"],row["phase"])
+        routes.append({**row,"requires":row.get("requires")})
+    by_phase={(r["level"],r["phase"]):r for r in routes}
+    if len(by_phase)!=len(routes) or len({r["route_id"] for r in routes})!=len(routes):
+        raise ValueError("Duplicate guided route")
+    for row in routes:
+        phases=[p["id"] for p in course.trajectory[row["level"]]]
+        i=phases.index(row["phase"])
+        previous=by_phase.get((row["level"],phases[i-1])) if i else None
+        if (i and previous is None) or row["requires"]!=(previous["route_id"] if previous else None):
+            raise ValueError("Guided route prerequisite must be the preceding authored phase")
+    return by_phase
+
 class LessonPlan:
     def __init__(self,course,level="A0",phase="a0.phase.01"):
         self.course=course
         root=course.package.root/"authoring"/"lessons"
         course.phase_outcomes(level,phase)
-        index=json.loads((root/"index.json").read_bytes())
-        if set(index)!={"schema_version","routes"} or index["schema_version"]!=1:
-            raise ValueError("Invalid guided route registry")
-        routes=index["routes"]
-        if any(set(r)!={"route_id","level","phase","path"} or Path(r["path"]).name!=r["path"] for r in routes):
-            raise ValueError("Invalid guided route entry")
-        if len({(r["level"],r["phase"]) for r in routes})!=len(routes) or len({r["route_id"] for r in routes})!=len(routes):
-            raise ValueError("Duplicate guided route")
-        matches=[r for r in routes if (r["level"],r["phase"])==(level,phase)]
-        if len(matches)!=1:
+        registry=route_registry(course)
+        entry=registry.get((level,phase))
+        if entry is None:
             raise ValueError("No authored guided route for this level/phase")
-        entry=matches[0]
+        phases=course.trajectory[level]
+        i=next(i for i,p in enumerate(phases) if p["id"]==phase)
+        self.previous=LessonPlan(course,level,phases[i-1]["id"]) if i else None
+        self.next_phase=phases[i+1] if i+1<len(phases) and (level,phases[i+1]["id"]) in registry else None
         raw=(root/entry["path"]).read_bytes()
-        self.digest=hashlib.sha256(raw).hexdigest()
+        # Preserve the original first-route hash. A later route is pinned to
+        # its entire prerequisite chain, not only its own JSON.
+        self.digest=hashlib.sha256(self.previous.digest.encode("ascii")+b"\\0"+raw if self.previous else raw).hexdigest()
         self.data=json.loads(raw)
         if set(self.data)!={"schema_version","route_id","level","phase","status","lessons"} or self.data["schema_version"]!=1 or self.data["status"]!="draft":
             raise ValueError("Invalid guided lesson route")
@@ -45,8 +69,10 @@ class LessonPlan:
         scope=course.phase_outcomes(self.level,self.phase)
         self.lessons=self.data["lessons"]
         self.steps={}
-        known=set()
-        prefixes=set()
+        known=set(self.previous.known) if self.previous else set()
+        prefixes=set(self.previous.prefixes) if self.previous else set()
+        self.prior_models=list(self.previous.models) if self.previous else []
+        self.models=list(self.prior_models)
         lesson_ids=set()
         for lesson in self.lessons:
             if set(lesson)!={"id","title","intro","goal","outcomes","steps"} or lesson["id"] in lesson_ids or not lesson["steps"] or not set(lesson["outcomes"])<=scope:
@@ -67,6 +93,7 @@ class LessonPlan:
                     if len(accept)!=1 or normalize(step["cue"])!=accept[0]:
                         raise ValueError("Model must explicitly present its response")
                     known.add(accept[0])
+                    self.models.append(step)
                     # A personal response is allowed only after a modeled
                     # example containing that exact prefix plus a name.
                     for prefix in ("i am","i'm","my name is"):
@@ -84,6 +111,20 @@ class LessonPlan:
                 self.steps[step["id"]]=(lesson,step)
         if not self.steps:
             raise ValueError("Empty guided lesson route")
+        self.known=frozenset(known)
+        self.prefixes=frozenset(prefixes)
+
+    def personal_example(self,step):
+        models=list(self.prior_models)
+        for _,previous in self.steps.values():
+            if previous["id"]==step["id"]:
+                break
+            if previous["kind"]=="model":
+                models.append(previous)
+        for model in reversed(models):
+            if any(model["accept"][0].startswith(prefix+" ") for prefix in step["accept"]):
+                return model["cue"]
+        raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
         value=normalize(text)
         if step["kind"]=="personal":
@@ -113,15 +154,22 @@ class LessonPlanner:
         with store._connection() as db:
             db.executescript(SCHEMA)
         self.completed()  # reject incompatible saved route rather than resetting it
-    def _completed(self,db):
-        rows=list(db.execute("SELECT step_id,route_hash FROM guided_lesson_steps WHERE profile=? AND route_id=?",(self.profile,self.plan.route_id)))
-        if any(r["route_hash"]!=self.plan.digest or r["step_id"] not in self.plan.steps for r in rows):
+    def _completed_for(self,db,plan):
+        rows=list(db.execute("SELECT step_id,route_hash FROM guided_lesson_steps WHERE profile=? AND route_id=?",(self.profile,plan.route_id)))
+        if any(r["route_hash"]!=plan.digest or r["step_id"] not in plan.steps for r in rows):
             raise ValueError("Guided route changed; explicit migration required")
         done={r["step_id"] for r in rows}
-        order=list(self.plan.steps)
+        order=list(plan.steps)
         if done!=set(order[:len(done)]):
             raise ValueError("Guided lesson history is not a contiguous prefix")
         return done
+    def _completed(self,db):
+        previous=self.plan.previous
+        while previous is not None:
+            if len(self._completed_for(db,previous))!=len(previous.steps):
+                raise ValueError("Guided prerequisite route is incomplete")
+            previous=previous.previous
+        return self._completed_for(db,self.plan)
     def completed(self):
         with self.store._connection() as db:
             return self._completed(db)
@@ -134,7 +182,9 @@ class LessonPlanner:
                         "lesson_completed_steps":len(lesson["steps"])-len(pending),
                         "lesson_total_steps":len(lesson["steps"]),
                         "completed_steps":len(done),"total_steps":len(self.plan.steps)}
-        return {"action":"guided_route_complete","completed_steps":len(done),"total_steps":len(self.plan.steps)}
+        return {"action":"guided_route_complete","completed_steps":len(done),"total_steps":len(self.plan.steps),
+                "next_phase":self.plan.next_phase["id"] if self.plan.next_phase else None,
+                "next_phase_title":self.plan.next_phase["title"] if self.plan.next_phase else None}
     def observe(self,step_id,*,transcript,confirmed):
         # Caller must have obtained actual confirmed speech; the deterministic
         # comparison checks only the transcript, not acoustic correctness.
@@ -152,3 +202,26 @@ class LessonPlanner:
             db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
                        (self.profile,self.plan.route_id,self.plan.digest,step_id,now))
         return True
+
+def select_guided_phase(store,profile,level="A0"):
+    """Resume the first unfinished authored phase, never infer level mastery.
+
+    If the authored prefix is complete, return its last phase so the client
+    can show a completed-route summary rather than launch a random exercise.
+    """
+    course=store.course
+    registry=route_registry(course)
+    if level not in course.trajectory:
+        raise ValueError("Unknown level")
+    last=None
+    for phase in course.trajectory[level]:
+        pid=phase["id"]
+        if (level,pid) not in registry:
+            break
+        planner=LessonPlanner(store,profile,level=level,phase=pid)
+        last=pid
+        if planner.next()["action"]!="guided_route_complete":
+            return pid
+    if last is None:
+        raise ValueError("No authored guided route for this level")
+    return last
