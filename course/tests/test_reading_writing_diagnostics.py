@@ -40,3 +40,10 @@ class ReadingWritingDiagnosticTests(unittest.TestCase):
             self.assertTrue(second["fresh_within_ledger"])
             self.assertNotIn("criterion",second["task"])
             store.abandon("learner",second["attempt_id"])
+
+    def test_generic_instruction_with_new_source_is_valid(self):
+        oid="en.a0.reading.02.o01"
+        initial=self.d.public_task(self.d.task_id(oid,"initial"))
+        delayed=self.d.public_task(self.d.task_id(oid,"delayed"))
+        self.assertNotEqual(initial["stimulus"],delayed["stimulus"])
+        self.assertTrue(delayed["prompt"])

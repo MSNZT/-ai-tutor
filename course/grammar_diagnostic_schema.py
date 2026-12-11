@@ -75,14 +75,17 @@ def load_delayed(root, manifest, objectives, read, levels, domain="grammar"):
         if oid not in expected or oid in seen or t["id"]!=f"delayed.{oid}.v1" or t["revision"]!=1 or t["domain"]!=domain or t["modality"]!="text" or t["assistance"]!="none" or t["availability"]!="draft_text" or not isinstance(t["stimulus"],str) or not isinstance(t["prompt"],str) or not t["prompt"].strip():
             raise ValueError("Invalid text delayed task: "+str(oid))
         sig=signature(t["prompt"])
-        if sig in known:
-            raise ValueError("Reused text delayed prompt: "+t["id"])
-        known.add(sig)
         if domain in ("reading","writing"):
+            # A generic instruction (e.g. identify first and last name) may
+            # recur with a genuinely different source. Reject source reuse.
             stimulus=signature(t["stimulus"])
             if not stimulus or stimulus in known_stimuli:
                 raise ValueError("Missing or reused delayed stimulus: "+t["id"])
             known_stimuli.add(stimulus)
+        else:
+            if sig in known:
+                raise ValueError("Reused text delayed prompt: "+t["id"])
+            known.add(sig)
         seen.add(oid)
         by_id[t["id"]]=t
     if seen!=expected:
