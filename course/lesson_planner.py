@@ -15,6 +15,26 @@ def normalize(text):
     text=unicodedata.normalize("NFKC",text).casefold().replace("’","'")
     return " ".join(re.sub(r"[^\w\s']"," ",text).split())
 
+_ONES=("zero","one","two","three","four","five","six","seven","eight","nine","ten",
+       "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen")
+_TENS=("","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety")
+
+def spoken_normalize(text):
+    """Cardinal digits may be an ASR rendering of actual speech.
+
+    Not a writing/dictation rule; no correction toward an expected answer.
+    """
+    def cardinal(word):
+        if not re.fullmatch(r"0|[1-9][0-9]?|100",word):
+            return word
+        n=int(word)
+        if n<20:
+            return _ONES[n]
+        if n==100:
+            return "one hundred"
+        return _TENS[n//10]+(" "+_ONES[n%10] if n%10 else "")
+    return " ".join(cardinal(word) for word in normalize(text).split())
+
 def route_registry(course):
     """Registry is a contiguous authored prefix per level, not a promotion rule."""
     root=course.package.root/"authoring"/"lessons"
@@ -126,7 +146,7 @@ class LessonPlan:
                 return model["cue"]
         raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
-        value=normalize(text)
+        value=spoken_normalize(text)
         if step["kind"]=="personal":
             # Accept a name slot, never claim a name is acoustically correct.
             for prefix in step["accept"]:
@@ -134,7 +154,7 @@ class LessonPlan:
                     tail=value[len(prefix)+1:].split()
                     return 1<=len(tail)<=4 and all(re.fullmatch(r"[a-z]+(?:[-'][a-z]+)*",word) for word in tail)
             return False
-        return value in step["accept"]
+        return value in {spoken_normalize(answer) for answer in step["accept"]}
 
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS guided_lesson_steps(
