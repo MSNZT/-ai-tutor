@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
-from lesson_planner import LessonPlanner,LessonPlan,normalize,spoken_normalize,spoken_equivalent,select_guided_phase
+from lesson_planner import LessonPlanner,LessonPlan,normalize,spoken_normalize,spoken_equivalent,select_guided_phase,input_mode
 from guided_desktop import GuidedDesktopLesson
 from desktop_lesson import DesktopLesson
 from desktop_protocol import DesktopPort
@@ -148,14 +148,37 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(io.spoken[0],io.spoken[1])
         self.assertEqual(LessonPlanner(self.session.practice,"guided").next()["lesson"]["id"],"name")
 
+    @staticmethod
+    def positive_judge(system,user,schema):
+        import json
+        payload=json.loads(user)
+        evidence=payload["learner_transcript"].splitlines()[0]
+        return json.dumps({d:{"verdict":"correct","target":"demonstrated",
+            "evidence":evidence,"feedback_ru":"Цель выполнена.","correction":""}
+            for d in schema["required"]},ensure_ascii=False)
+
+    def complete_step_fixture(self,planner,step):
+        if step["kind"]=="conversation":
+            responses={
+                "open_intro.01":["Twenty"],
+                "open_intro.02":["Poland","Berlin"],
+                "open_intro.03":["I'm Alex. And you?"],
+            }[step["id"]]
+            turns=[]
+            for cue,text in zip(step["cues"],responses):
+                turns.extend(({"role":"interlocutor","text":cue},
+                              {"role":"learner","text":text,"confirmed":True}))
+            self.assertTrue(planner.observe_conversation(step["id"],turns=turns,evaluate=self.positive_judge)["accepted"])
+        else:
+            answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
+            self.assertTrue(planner.observe(step["id"],transcript=answer,confirmed=True,source=input_mode(step)))
+
     def complete_plan(self,planner):
         for _ in planner.plan.steps:
             action=planner.next()
             if action["action"]=="guided_route_complete":
                 break
-            step=action["step"]
-            answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
-            self.assertTrue(planner.observe(step["id"],transcript=answer,confirmed=True))
+            self.complete_step_fixture(planner,action["step"])
 
     def runtime_at(self,step_id,responses,phase="a0.phase.01"):
         """Use real course data and planner, with deterministic voice transport."""
@@ -164,8 +187,7 @@ class GuidedPlannerTests(unittest.TestCase):
         planner=LessonPlanner(self.session.practice,"guided",phase=phase)
         while planner.next()["step"]["id"]!=step_id:
             step=planner.next()["step"]
-            answer=step["accept"][0]+(" Alex" if step["kind"]=="personal" else "")
-            self.assertTrue(planner.observe(step["id"],transcript=answer,confirmed=True))
+            self.complete_step_fixture(planner,step)
         class IO:
             def __init__(self):
                 self.responses=list(responses)
@@ -237,8 +259,8 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(foundation.next()["next_phase"],"a0.phase.02")
         self.assertEqual(select_guided_phase(store,"guided"),"a0.phase.02")
         phase2=LessonPlanner(store,"guided",phase="a0.phase.02")
-        self.assertEqual(len(phase2.plan.lessons),10)
-        self.assertEqual(len(phase2.plan.steps),79)
+        self.assertEqual(len(phase2.plan.lessons),27)
+        self.assertEqual(len(phase2.plan.steps),178)
         self.assertEqual(phase2.next()["step"]["id"],"name_questions.01")
         self.assertTrue(phase2.observe("name_questions.01",transcript="Hi",confirmed=True))
         self.assertEqual(LessonPlanner(store,"guided",phase="a0.phase.02").next()["step"]["id"],"name_questions.02")
@@ -300,6 +322,10 @@ class GuidedPlannerTests(unittest.TestCase):
             dest.mkdir(parents=True)
             for filename in ("index.json","a0_foundation.json","a0_personal.json"):
                 (dest/filename).write_bytes((source/filename).read_bytes())
+            registry=json.loads((dest/"index.json").read_bytes())
+            for row in registry["routes"]:
+                row.pop("extension",None)
+            (dest/"index.json").write_text(json.dumps(registry),encoding="utf-8")
             fixture=SimpleNamespace(package=SimpleNamespace(root=root),trajectory=course.trajectory,phase_outcomes=course.phase_outcomes)
             valid=json.loads((source/"a0_personal.json").read_bytes())
             for field,value,error in (
@@ -311,8 +337,98 @@ class GuidedPlannerTests(unittest.TestCase):
                 (dest/"a0_personal.json").write_text(json.dumps(candidate),encoding="utf-8")
                 with self.assertRaisesRegex(ValueError,error):
                     LessonPlan(fixture,"A0","a0.phase.02")
-            registry=json.loads((source/"index.json").read_bytes())
+            registry=json.loads((dest/"index.json").read_bytes())
             registry["routes"][1]["requires"]=None
             (dest/"index.json").write_text(json.dumps(registry),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"preceding authored phase"):
                 LessonPlan(fixture,"A0","a0.phase.02")
+
+    def test_compiled_extension_preserves_base_progress_and_has_typed_outcomes(self):
+        import hashlib
+        store=self.session.practice
+        self.complete_plan(LessonPlanner(store,"guided"))
+        p=LessonPlanner(store,"guided",phase="a0.phase.02")
+        raw=(ROOT/"authoring"/"lessons"/"a0_personal.json").read_bytes()
+        expected=hashlib.sha256(p.plan.previous.digest.encode("ascii")+b"\\0"+raw).hexdigest()
+        self.assertEqual(p.plan.base_digest,expected)
+        self.assertNotEqual(p.plan.digest,p.plan.base_digest)
+        self.assertEqual(len(p.plan.base_step_ids),79)
+        kinds={s["kind"] for _,s in p.plan.steps.values()}
+        self.assertTrue({"number","study","listen_choice","read_choice","write","dictation","conversation"}<=kinds)
+        for _ in range(79):
+            self.complete_step_fixture(p,p.next()["step"])
+        self.assertEqual(p.next()["step"]["id"],"teen_first.01")
+        self.assertEqual(LessonPlanner(store,"guided",phase="a0.phase.02").next()["step"]["id"],"teen_first.01")
+        s=p.next()["step"]
+        self.assertFalse(p.observe(s["id"],transcript="continue",confirmed=True,source="speech"))
+        self.assertTrue(p.observe(s["id"],transcript="continue",confirmed=True,source="acknowledgement"))
+        self.assertEqual(LessonPlanner(store,"guided",phase="a0.phase.02").next()["step"]["id"],"teen_first.02")
+        mapped={o for l in p.plan.lessons for o in l["outcomes"]}
+        self.assertEqual(len(mapped),19)
+        self.assertEqual(self.session.practice.history("guided"),[])
+
+    def test_number_composition_accepts_unmodeled_full_phrase_from_known_parts(self):
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.02")
+        step=next(s for _,s in plan.steps.values() if s["kind"]=="number" and s["value"]==34)
+        self.assertTrue(plan.matches(step,"34"))
+        self.assertTrue(plan.matches(step,"thirty-four"))
+        self.assertTrue(plan.matches(step,"Number thirty four"))
+        self.assertFalse(plan.matches(step,"43"))
+
+    def test_board_listening_cue_is_not_published_or_accepted_from_speech(self):
+        run,a,io,events=self.runtime_at("hear_questions.01",[],"a0.phase.02")
+        step=a["step"]
+        port=run.host.port
+        original_emit=port.emit
+        def emit(m):
+            original_emit(m)
+            if m["event"]=="request":
+                self.assertEqual(m["kind"],"guided_answer")
+                port.receive({"id":m["id"],"action":"answer","text":"Страну, откуда ты"})
+        port.emit=emit
+        self.assertFalse(run.planner.observe(step["id"],transcript="Страну, откуда ты",confirmed=True,source="speech"))
+        self.assertTrue(run.step(a["lesson"],step))
+        self.assertIn(step["cue"],io.spoken)
+        self.assertFalse(any(step["cue"] in str(e) for e in events))
+        self.assertEqual(run.planner.next()["step"]["id"],"hear_questions.02")
+
+    def test_open_conversation_uses_rubric_not_an_enumerated_phrase(self):
+        run,a,io,_=self.runtime_at("open_intro.01",["Twenty"],"a0.phase.02")
+        run.host.provider.evaluate=self.positive_judge
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertIn("How old are you?",io.spoken)
+        self.assertEqual(run.planner.next()["step"]["id"],"open_intro.02")
+        self.assertEqual(self.session.practice.history("guided"),[])
+
+    def test_conversation_rejects_unconfirmed_and_unsupported_provider_evidence(self):
+        run,a,io,_=self.runtime_at("open_intro.01",[],"a0.phase.02")
+        step=a["step"]
+        turns=[{"role":"interlocutor","text":"How old are you?"},
+               {"role":"learner","text":"Twenty","confirmed":False}]
+        with self.assertRaisesRegex(ValueError,"Confirmed learner"):
+            run.planner.observe_conversation(step["id"],turns=turns,evaluate=self.positive_judge)
+        turns[1]["confirmed"]=True
+        def unsupported(system,user,schema):
+            import json
+            data=json.loads(self.positive_judge(system,user,schema))
+            for value in data.values():
+                value["evidence"]="invented evidence"
+            return json.dumps(data)
+        self.assertFalse(run.planner.observe_conversation(step["id"],turns=turns,evaluate=unsupported)["accepted"])
+        self.assertFalse(run.planner.observe(step["id"],transcript="Twenty",confirmed=True))
+        self.assertEqual(run.planner.next()["step"]["id"],step["id"])
+
+    def test_automatic_mismatch_gets_actual_transcript_review(self):
+        run,a,io,events=self.runtime_at("greetings.01",[{"text":"yellow","confirmed":True,"transcript_reviewed":False}])
+        port=run.host.port
+        original_emit=port.emit
+        def emit(m):
+            original_emit(m)
+            if m["event"]=="request":
+                self.assertEqual(m["kind"],"confirm")
+                self.assertEqual(m["text"],"yellow")
+                port.receive({"id":m["id"],"action":"confirm","text":"hello"})
+        port.emit=emit
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
+        self.assertFalse(any("Распознал другую фразу" in str(e) for e in events))
