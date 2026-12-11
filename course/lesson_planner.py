@@ -104,6 +104,10 @@ class LessonPlan:
                 fields={"id","kind","accept","instruction","cue"}
                 if self.data["schema_version"]==2 and step.get("kind")=="personal":
                     fields.add("example")
+                if self.data["schema_version"]==2 and "reply" in step:
+                    fields.add("reply")
+                    if step.get("kind")=="model" or not isinstance(step["reply"],str) or not step["reply"].strip():
+                        raise ValueError("Invalid authored dialogue reply")
                 if set(step)!=fields or step["id"] in self.steps or not step["id"].startswith(lesson["id"]+"."):
                     raise ValueError("Invalid guided step")
                 kind=step["kind"]
