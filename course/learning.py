@@ -106,6 +106,14 @@ class PracticeCourse:
             if t["sense_id"]:
                 self.senses_by_outcome.setdefault(t["outcome_id"],[]).append(t["id"])
 
+    def phase_outcomes(self,level,phase):
+        if level not in self.trajectory:
+            raise ValueError("Unknown level")
+        matches=[p for p in self.trajectory[level] if p["id"]==phase]
+        if len(matches)!=1:
+            raise ValueError("Unknown phase for selected level")
+        return frozenset(matches[0]["outcomes"])
+
     def lesson(self,target):
         t=self.targets[target]
         lesson=self.package.material(t["material_id"])
@@ -326,7 +334,7 @@ class PracticeStore:
         return {"action":"no_ready_task","waiting":len(waiting),"blocked":len(blocked),
                 "next_due_at":min((a["due_at"] for a in waiting),default=None),"mastery_status":"not_validated"}
 
-    def plan_session(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None):
+    def plan_session(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None,phase=None):
         """One recommendation for a bounded session with cumulative reviews.
 
         Counts actual presentations and introductions in the local ledger from a
@@ -341,6 +349,7 @@ class PracticeStore:
             raise ValueError("Invalid session budgets")
         if type(conversation_first) is not bool or max_text_drills is not None and (type(max_text_drills) is not int or not 0<=max_text_drills<=500):
             raise ValueError("Invalid conversation pacing")
+        scope=self.course.phase_outcomes(level,phase) if phase is not None else None
         now=self._now()
         start=utc(started_at)
         if start>now:
@@ -374,13 +383,17 @@ class PracticeStore:
         meta={"session_started_at":start_text,"review_presentations":used_reviews,
               "new_targets_started":used_new,"max_reviews":max_reviews,
               "max_new_targets":max_new_targets,"text_presentations":text_count,"oral_presentations":oral_count,
-              "max_text_drills":max_text_drills,"conversation_first":conversation_first,"mastery_status":"not_validated"}
+              "max_text_drills":max_text_drills,"conversation_first":conversation_first,"phase_scope":phase,"mastery_status":"not_validated"}
         active=next((r for rows in attempts.values() for r in rows if r["completed_at"] is None),None)
         if active:
+            if scope is not None and self.course.targets[active["target"]]["outcome_id"] not in scope:
+                return {"action":"resolve_phase_attempt","reason":"active_practice_outside_phase",
+                        "attempt_id":active["id"],"target":active["target"],**meta}
             return {**self._action(active["target"],taught,attempts,now),**meta}
         current=LEVEL_ORDER.index(level)
         targets=[t for t in self.course.targets.values()
-                 if LEVEL_ORDER.index(t["level"])<=current and (domain is None or t["domain"]==domain)]
+                 if LEVEL_ORDER.index(t["level"])<=current and (domain is None or t["domain"]==domain)
+                 and (scope is None or t["outcome_id"] in scope)]
         if not any(t["level"]==level for t in targets):
             raise ValueError("Unknown or empty level/domain")
         if domain is None:

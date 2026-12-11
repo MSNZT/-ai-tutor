@@ -26,6 +26,7 @@ def main():
     p.add_argument("--profile",default="personal-pilot")
     p.add_argument("--level",choices=("A0","A1","A2","B1","B2","C1"),default="A0")
     p.add_argument("--domain")
+    p.add_argument("--phase",help="Limit practice to one authored phase, e.g. a0.phase.01")
     p.add_argument("--asset-root",type=Path)
     p.add_argument("--reviewed-index",type=Path)
     p.add_argument("--model",default="gemma-12b-q4",help="Local backup model")
@@ -70,7 +71,7 @@ def main():
     if args.preflight:
         with tempfile.TemporaryDirectory() as d:
             s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative,capture_limit_seconds=capture_limit)
-            print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
+            print(json.dumps(readiness(s,args.level,args.phase),ensure_ascii=False,indent=2))
         return 0
     from ai_tutor.config import Config,MODELS
     from ai_tutor.inference.provider import create_provider
@@ -79,6 +80,8 @@ def main():
     if args.model not in MODELS:
         p.error("Unknown cached local model")
     s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio,formative_voice=formative,capture_limit_seconds=capture_limit)
+    if args.phase is not None:
+        s.practice.course.phase_outcomes(args.level,args.phase)
     from course_provider import CourseProvider
     cloud_allowed=args.allow_cloud or args.provider=="deepseek"
     provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
@@ -101,7 +104,7 @@ def main():
     print("Команды: /quit — выйти; /skip — без оценки; /replay — повторить запись; /local — Gemma; /deepseek — Flash; /usage — расходы.")
     while True:
         action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets,
-                          conversation_first=conversation_first,max_text_drills=drill_cap)
+                          conversation_first=conversation_first,max_text_drills=drill_cap,phase=args.phase)
         kind=action["action"]
         if kind=="teach":
             guide=teaching.for_action(action)
@@ -135,6 +138,8 @@ def main():
             continue
         if kind not in ("practice","review_due","resume"):
             print("Следующее действие:",kind,action.get("reason",""))
+            if kind=="resolve_phase_attempt":
+                print("Сначала заверши сохранённую попытку вне этого этапа; запусти без --phase.")
             print("Прогресс этапов:",json.dumps(s.snapshot(args.profile)["trajectory"][args.level],ensure_ascii=False))
             return 0
         attempt=s.practice.present(args.profile,action["target"])

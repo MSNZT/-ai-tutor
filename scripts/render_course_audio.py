@@ -14,7 +14,7 @@ import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from course.audio_assets import recording_queue,digest
+from course.audio_assets import recording_queue,digest,practice_phase_jobs
 from course.audio_render import build_recipe,render_candidate,update_index
 
 def main():
@@ -22,6 +22,7 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--clip",action="append",default=[])
     p.add_argument("--level",choices=("A0","A1","A2","B1","B2","C1"))
+    p.add_argument("--practice-phase",help="Practice recordings only; excludes all exam/diagnostic recordings")
     p.add_argument("--all",action="store_true",help="Explicitly render all selected jobs")
     p.add_argument("--voice-a",default="daniel")
     p.add_argument("--voice-b",default="emma")
@@ -34,7 +35,8 @@ def main():
     p.add_argument("--list",action="store_true")
     args=p.parse_args()
     queue=recording_queue(ROOT/"course")
-    jobs=[j for j in queue["jobs"] if (not args.clip or j["clip_id"] in args.clip) and (not args.level or j["level"]==args.level)]
+    selected=practice_phase_jobs(ROOT/"course",queue,args.practice_phase) if args.practice_phase else queue["jobs"]
+    jobs=[j for j in selected if (not args.clip or j["clip_id"] in args.clip) and (not args.level or j["level"]==args.level)]
     if not jobs or set(args.clip)-{j["clip_id"] for j in jobs}:
         p.error("Unknown clip or no matching jobs")
     if args.list:

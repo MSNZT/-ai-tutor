@@ -128,7 +128,7 @@ class LearnerModel:
                 "diagnostic_presentations":[r["presented_at"] for r in rows],
                 "level_awarded":None,"mastery_status":"not_validated"}
     def next_action(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,
-                    max_diagnostics=2,placement=False,conversation_first=False,max_text_drills=None):
+                    max_diagnostics=2,placement=False,conversation_first=False,max_text_drills=None,phase=None):
         """Resume first, then due practice, due delayed checks, fresh checks or practice.
 
         Placement permits untrained initial diagnostic candidates but never skips
@@ -138,6 +138,7 @@ class LearnerModel:
             raise ValueError("Unknown level/domain")
         if type(max_diagnostics) is not int or not 0<=max_diagnostics<=100 or type(placement) is not bool:
             raise ValueError("Invalid diagnostic budget or placement mode")
+        phase_scope=self.practice.course.phase_outcomes(level,phase) if phase is not None else None
         now=utc(self.diagnostics.clock())
         start=utc(started_at)
         if start>now:
@@ -160,13 +161,14 @@ class LearnerModel:
             return {"action":"resume_diagnostic",**snap["active_diagnostic"][0],**meta}
         practice=self.practice.plan_session(profile,level,domain,started_at=start,
                                            max_reviews=max_reviews,max_new_targets=max_new_targets,
-                                           conversation_first=conversation_first,max_text_drills=max_text_drills)
-        if practice["action"]=="resume" or practice["action"]=="review_due" or (
+                                           conversation_first=conversation_first,max_text_drills=max_text_drills,phase=phase)
+        if practice["action"] in ("resolve_phase_attempt","resume","review_due") or (
             practice["action"]=="practice" and practice.get("purpose") in ("retry_practice","delayed_practice")):
             return {**practice,"route":"practice",**meta}
         if used<max_diagnostics:
             scope=[x for x in snap["outcomes"].values() if LEVEL_ORDER.index(x["level"])<=LEVEL_ORDER.index(level)
-                   and (domain is None or x["domain"]==domain)]
+                   and (domain is None or x["domain"]==domain)
+                   and (phase_scope is None or x["outcome_id"] in phase_scope)]
             due=[x for x in scope if x["diagnostic"]["delayed_due"] and x["diagnostic"]["delayed_readiness"]["ready"]]
             if due:
                 chosen=min(due,key=lambda x:x["diagnostic"]["delayed_due_at"])

@@ -81,6 +81,18 @@ def recording_queue(root=ROOT):
     return {"schema_version":1,"course_version":manifest["version"],"status":"private_recording_queue","jobs":jobs,
             "warning":"Contains transcripts and recording directions. Do not send to learner. Script availability is not audio availability."}
 
+def practice_phase_jobs(root,queue,phase_id):
+    """Select practice recordings only; independent diagnostics stay private."""
+    root=Path(root).resolve()
+    phases=json.loads((root/"trajectory.json").read_bytes())["levels"]
+    matches=[(level,p) for level,items in phases.items() for p in items if p["id"]==phase_id]
+    if len(matches)!=1:
+        raise ValueError("Unknown practice phase")
+    level,phase=matches[0]
+    prefixes=tuple("task."+oid+"." for oid in phase["outcomes"])
+    return [j for j in queue["jobs"] if j["level"]==level
+            and j["source_kind"] in ("audio_unit","integrated") and j["task_id"].startswith(prefixes)]
+
 def inspect_wave(path):
     with wave.open(str(path), "rb") as wav:
         rate, frames, channels, width = wav.getframerate(), wav.getnframes(), wav.getnchannels(), wav.getsampwidth()

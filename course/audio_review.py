@@ -13,9 +13,9 @@ from pathlib import Path
 import tempfile
 import wave
 if __package__:
-    from .audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS
+    from .audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 else:
-    from audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS
+    from audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 
 CHECK_LABELS={
     "script_fidelity":"Все слова, числа и буквы произнесены верно, ничего не добавлено.",
@@ -63,13 +63,14 @@ class AudioReview:
         ids=[i["clip_id"] for i in self.index["assets"]]
         if len(set(ids))!=len(ids) or set(ids)-set(self.jobs):
             raise ValueError("Unknown or duplicate candidate clip")
-    def list(self,level=None):
+    def list(self,level=None,phase=None):
+        phase_ids={j["clip_id"] for j in practice_phase_jobs(self.root,self.queue,phase)} if phase is not None else None
         if level is not None and level not in {j["level"] for j in self.jobs.values()}:
             raise ValueError("Unknown level")
         candidates={a["clip_id"]:a for a in self.index["assets"]}
         rows=[]
         for cid,j in self.jobs.items():
-            if level is not None and j["level"]!=level:
+            if level is not None and j["level"]!=level or phase_ids is not None and cid not in phase_ids:
                 continue
             item=candidates.get(cid)
             rows.append({"clip_id":cid,"level":j["level"],"source_kind":j["source_kind"],
@@ -116,19 +117,19 @@ class AudioReview:
         atomic_json(self.path,updated,replace=True)
         self._reload()
         return deepcopy(review)
-    def export(self,destination,level=None):
+    def export(self,destination,level=None,phase=None):
         destination=Path(destination).resolve()
         if destination==self.path or destination.is_relative_to(self.root):
             raise ValueError("Separate external reviewed index required")
         self._reload()
-        selected={r["clip_id"] for r in self.list(level) if r["status"]=="passed"}
+        selected={r["clip_id"] for r in self.list(level,phase) if r["status"]=="passed"}
         subset={**self.index,"assets":[deepcopy(a) for a in self.index["assets"] if a["clip_id"] in selected]}
         report=verify_assets(self.root,self.asset_root,subset)
         if report["errors"]:
             raise ValueError("Invalid reviewed subset: "+"; ".join(report["errors"]))
         atomic_json(destination,subset)
         return {"exported":len(selected),"selected_level":level,
-                "planned_in_scope":len(self.list(level)),"missing_in_scope":sum(r["status"]!="passed" for r in self.list(level)),
+                "planned_in_scope":len(self.list(level,phase)),"missing_in_scope":sum(r["status"]!="passed" for r in self.list(level,phase)),
                 "destination":str(destination)}
 
 def main():
@@ -139,38 +140,51 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     ls=sub.add_parser("list")
     ls.add_argument("--level")
+    ls.add_argument("--practice-phase")
     review=sub.add_parser("review")
     review.add_argument("clip_id")
     review.add_argument("--reviewer",required=True)
+    batch=sub.add_parser("review-phase")
+    batch.add_argument("phase")
+    batch.add_argument("--reviewer",required=True)
     exp=sub.add_parser("export")
     exp.add_argument("--level")
+    exp.add_argument("--practice-phase")
     exp.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     w=AudioReview(args.root,args.asset_root,args.index)
     if args.command=="list":
-        for row in w.list(args.level):
+        for row in w.list(args.level,args.practice_phase):
             print(row["clip_id"],row["source_kind"],row["status"])
     elif args.command=="export":
-        print(json.dumps(w.export(args.output,args.level),ensure_ascii=False,indent=2))
+        print(json.dumps(w.export(args.output,args.level,args.practice_phase),ensure_ascii=False,indent=2))
     else:
         import subprocess
-        info=w.inspect(args.clip_id)
-        print(json.dumps(info,ensure_ascii=False,indent=2))
-        # Mac local player. No shell, no remote access. No automatic approval
-        # on successful exit; the human must answer all seven checks.
-        subprocess.run(["afplay",info["path"]],check=True)
-        checks={}
-        for key in sorted(REVIEW_CHECKS):
-            while True:
-                answer=input(CHECK_LABELS[key]+" [y/n, q — отмена]: ").strip().lower()
-                if answer=="q":
-                    return 1
-                if answer in ("y","n"):
-                    checks[key]=answer=="y"
-                    break
-        notes=input("Замечания и основание проверки прав: ").strip()
-        result=w.submit(args.clip_id,expected_sha256=info["sha256"],reviewer=args.reviewer,notes=notes,checks=checks)
-        print(result["status"])
+        if args.command=="review-phase":
+            rows=w.list(phase=args.phase)
+            missing=[r["clip_id"] for r in rows if r["status"]=="missing"]
+            if missing:
+                print("Missing candidates:",", ".join(missing))
+                return 1
+            ids=[r["clip_id"] for r in rows if r["status"]!="passed"]
+        else:
+            ids=[args.clip_id]
+        for cid in ids:
+            info=w.inspect(cid)
+            print(json.dumps(info,ensure_ascii=False,indent=2))
+            subprocess.run(["afplay",info["path"]],check=True)
+            checks={}
+            for key in sorted(REVIEW_CHECKS):
+                while True:
+                    answer=input(CHECK_LABELS[key]+" [y/n, q — отмена]: ").strip().lower()
+                    if answer=="q":
+                        return 1
+                    if answer in ("y","n"):
+                        checks[key]=answer=="y"
+                        break
+            notes=input("Замечания и основание проверки прав: ").strip()
+            result=w.submit(cid,expected_sha256=info["sha256"],reviewer=args.reviewer,notes=notes,checks=checks)
+            print(cid,result["status"])
     return 0
 if __name__=="__main__":
     raise SystemExit(main())

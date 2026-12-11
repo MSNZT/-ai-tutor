@@ -7,8 +7,10 @@ import json
 from copy import deepcopy
 if __package__:
     from .grading import TextGrader,SCHEMA,decode
+    from .audio_assets import recording_queue,practice_phase_jobs
 else:
     from grading import TextGrader,SCHEMA,decode
+    from audio_assets import recording_queue,practice_phase_jobs
 
 PILOT_CAPABILITIES=("written_response","playback_log","action_response")
 ACTION_KEYS={
@@ -24,13 +26,16 @@ LISTEN_SYSTEM="""Проверяй только ответ на учебное а
 evidence — точная короткая непрерывная цитата из ответа ученика, не из ключа.
 Верни только JSON по схеме: """+json.dumps(SCHEMA,ensure_ascii=False)
 
-def readiness(session,level="A0"):
+def readiness(session,level="A0",phase=None):
     course=session.practice.course
     if level not in course.trajectory:
         raise ValueError("Unknown level")
+    scope=course.phase_outcomes(level,phase) if phase is not None else None
     phases=[]
-    for phase in course.trajectory[level]:
-        ids=set(phase["outcomes"])
+    for item in course.trajectory[level]:
+        if phase is not None and item["id"]!=phase:
+            continue
+        ids=set(item["outcomes"])
         targets=[t for t in course.targets.values() if t["outcome_id"] in ids]
         missing={}
         ready_outcomes=set()
@@ -42,14 +47,23 @@ def readiness(session,level="A0"):
             for task in session.practice.readiness(t["id"])["tasks"]:
                 for reason in task["missing"]:
                     missing[reason]=missing.get(reason,0)+1
-        phases.append({"id":phase["id"],"title":phase["title"],"outcomes":len(ids),
+        phases.append({"id":item["id"],"title":item["title"],"outcomes":len(ids),
                        "fully_routable_outcomes":len(ready_outcomes),
                        "practice_targets":len(targets),
                        "ready_targets":sum(session.practice.target_ready(t["id"]) for t in targets),
                        "blocked_requirements":missing})
-    return {"level":level,"phases":phases,"capabilities":sorted(session.practice.capabilities),
+    report={"level":level,"phases":phases,"capabilities":sorted(session.practice.capabilities),
             "pilot_scope":"formative_voice_and_text" if session.practice.formative_voice else "supervised_voice_and_text" if "speech_recording" in session.practice.capabilities else "text_and_reviewed_listening_only",
             "production_ready":False,"mastery_status":"not_validated"}
+    if phase is not None:
+        root=course.package.root
+        jobs=practice_phase_jobs(root,recording_queue(root),phase)
+        reviewed=session.practice.audio
+        clips=[{"clip_id":j["clip_id"],"reviewed_available":bool(reviewed and reviewed.available(j["clip_id"],j["task_id"]))} for j in jobs]
+        report.update({"phase_scope":phase,"course_version":course.version,"practice_audio":clips,
+                       "live_devices_tested":False,"provider_tested":False,
+                       "all_practice_targets_routable":all(p["ready_targets"]==p["practice_targets"] for p in phases)})
+    return report
 
 class PilotPractice:
     def __init__(self,session,evaluate=None,*,allow_supervised_voice=False):
@@ -59,10 +73,10 @@ class PilotPractice:
         self.store=session.practice
         self.text=TextGrader(self.store.course)
         self.evaluate=evaluate
-    def plan(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None):
+    def plan(self,profile,level,domain=None,*,started_at,max_reviews=12,max_new_targets=6,conversation_first=False,max_text_drills=None,phase=None):
         return self.session.next_action(profile,level,domain,started_at=started_at,
                  max_reviews=max_reviews,max_new_targets=max_new_targets,max_diagnostics=0,
-                 conversation_first=conversation_first,max_text_drills=max_text_drills)
+                 conversation_first=conversation_first,max_text_drills=max_text_drills,phase=phase)
     def playback(self,profile,attempt_id,play):
         """play(wav_bytes) blocks until local output completes or raises."""
         # Interrupted previous process: mark unfinished output interrupted,

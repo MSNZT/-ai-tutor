@@ -7,6 +7,7 @@ on:
       - 'scripts/course_provider.py'
       - 'scripts/course_voice_io.py'
       - 'scripts/evaluate_course_grading.py'
+      - 'scripts/render_course_audio.py'
       - '.github/workflows/course.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'scripts/course_provider.py'
       - 'scripts/course_voice_io.py'
       - 'scripts/evaluate_course_grading.py'
+      - 'scripts/render_course_audio.py'
       - '.github/workflows/course.yml'
 permissions:
   contents: read
@@ -30,7 +32,11 @@ jobs:
           set -euo pipefail
           python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --preflight > "$RUNNER_TEMP/pilot.json"
+          python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --phase a0.phase.01 --preflight > "$RUNNER_TEMP/phase.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert len(p["phases"])==1 and p["practice_audio"] and not p["live_devices_tested"]' "$RUNNER_TEMP/phase.json"
+          python3 scripts/render_course_audio.py --output "$RUNNER_TEMP/unused-audio" --practice-phase a0.phase.01 --list
           test ! -e "$RUNNER_TEMP/unused-pilot.sqlite"
+          test ! -e "$RUNNER_TEMP/unused-audio"
           python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["level"]=="A0" and len(p["phases"])==4 and not p["production_ready"]' "$RUNNER_TEMP/pilot.json"
       - name: Validate portable course in an isolated directory
         shell: bash
