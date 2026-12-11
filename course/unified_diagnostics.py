@@ -330,6 +330,18 @@ class UnifiedExposureStore(ExposureStore):
                     r[k]=json.loads(r[k]) if r[k] is not None else None
                 result.append(r)
             return result
+    def observation_snapshot(self,profile):
+        """Profile-wide diagnostic snapshot without raw artifacts, hashes or reviewer notes."""
+        profile_ok(profile)
+        with self._connection() as db:
+            rows=db.execute("SELECT e.id,e.outcome,e.stage,e.task,e.presented_at,e.completed_at,e.rating,e.assisted,e.response_sha256 IS NOT NULL AS response_present,m.dimension_ratings,m.technical_failure FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id WHERE e.profile=? ORDER BY e.presented_at,e.rowid",(profile,))
+            result=[]
+            for row in rows:
+                r=dict(row)
+                r["dimension_ratings"]=json.loads(r["dimension_ratings"]) if r["dimension_ratings"] is not None else None
+                result.append(r)
+            return result
+
     def delete_profile(self,profile):
         profile_ok(profile)
         with self._transaction() as db:

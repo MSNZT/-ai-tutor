@@ -449,6 +449,16 @@ class PracticeStore:
                        (iso(now),rating,int(assisted),sha,response if self.retain else None,reviewer,notes,attempt_id))
         return {"status":"provisional_practice_observation","mastery_status":"not_validated"}
 
+    def observation_snapshot(self,profile):
+        """Read teaching and practice observations without exposing response text or notes."""
+        check_profile(profile)
+        with self._connection() as db:
+            db.execute("BEGIN")
+            taught,attempts=self._history(db,profile)
+            db.execute("COMMIT")
+        fields=("id","target","task","purpose","presented_at","completed_at","rating","assisted")
+        return {"taught":taught,"attempts":{tid:[{k:r[k] for k in fields} for r in rows] for tid,rows in attempts.items()}}
+
     def history(self,profile,target=None):
         check_profile(profile)
         with self._connection() as db:
