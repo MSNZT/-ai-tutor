@@ -12,13 +12,16 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 class VoiceBranchIO:
-    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None,on_transcript=None,confirm_always=False):
+    def __init__(self,config,*,read=input,write=print,speed=.95,measure=None,on_transcript=None,confirm_always=False,beta_silence_ms=None,auto_retry_uncertain=False):
         from ai_tutor.tutor.voice_learning import LocalVoiceIO
         self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
         self.read,self.write=read,write
         self.measure=measure or (lambda stage,operation:operation())
         self.on_transcript=on_transcript or (lambda text,automatic:None)
         self.confirm_always=confirm_always
+        self.beta_silence_ms=beta_silence_ms
+        self.auto_retry_uncertain=auto_retry_uncertain
+        self.capture_status="idle"
         self.io.set_speed(speed)
     def speak(self,text):
         self.write("Собеседник: "+text)
@@ -27,11 +30,17 @@ class VoiceBranchIO:
         # Use the existing microphone and recognizer; keep the actual captured
         # PCM in memory. Confirm uncertain transcription, don't fake acoustic
         # evidence from a corrected transcript.
+        self.capture_status="silence"
         from ai_tutor.audio.processing import pcm16
-        raw=self.measure("microphone",lambda:self.io.mic.record(wait_seconds=8))
+        if self.beta_silence_ms is not None:
+            from course_recorder import record_beta
+            raw=self.measure("microphone",lambda:record_beta(self.io.mic,silence_ms=self.beta_silence_ms))
+        else:
+            raw=self.measure("microphone",lambda:self.io.mic.record(wait_seconds=8))
         if raw is None or not len(raw):
             self.write("Речь не распознана; попытка остаётся открытой.")
             return None
+        self.capture_status="unrecognized"
         result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
         if result is None or not result.text.strip():
             self.write("Не удалось распознать речь; попробуй ещё раз.")
@@ -40,9 +49,13 @@ class VoiceBranchIO:
         self.write("Распознано: "+text)
         automatic=bool(getattr(result,"auto_acceptable",False)) and not self.confirm_always
         self.on_transcript(text,automatic)
+        if not automatic and self.auto_retry_uncertain and not self.confirm_always:
+            self.write("Неуверенное распознавание; повтори фразу.")
+            return None
         if not automatic:
             confirmed=self.measure("transcript_confirmation",lambda:self.read("Enter — верно; исправь текст; /quit — отмена: ")).strip()
             if confirmed in ("/quit","/discard"):
+                self.capture_status="discarded"
                 return None
             if confirmed:
                 text=confirmed
@@ -60,6 +73,7 @@ class VoiceBranchIO:
                 self.write("Фонемная подсказка (не оценка): "+feedback.text)
         finally:
             self.io.pronunciation.release()
+        self.capture_status="recognized"
         return {"wav":buf.getvalue(),"text":text,"confirmed":True}
     def close(self):
         self.io.release_pronunciation()

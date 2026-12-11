@@ -36,3 +36,7 @@ Independent SQLite: data/course-beta-desktop-45.sqlite.
 Reports: data/desktop-beta-*.jsonl (private metadata, no audio/text/keys).
 No migration from console pilot or V1 is performed. No exam or validated
 proficiency is implied. Local device and real provider test required.
+
+## Hands-free beta update
+
+The desktop beta automatically listens after explanations and practice prompts. Say `понятно` or simply wait through the no-speech window to continue; an explanation is not proof of mastery. Ask a question aloud; in oral practice Russian clarifications and explicit English help markers keep the current task. For choice tasks say the answer or its number, for eligible grammar/lexis tasks dictate the answer (assisted evidence). Actual writing remains typed. On silence in a text task the fallback controls appear briefly, then the microphone reopens; the controls are not prerequisites. Automatic mode retries uncertain recognition instead of requiring a confirmation click. Optional manual confirmation is still available. Before starting select 1.5, 2.5 (default) or 4 seconds of end-of-turn silence. The beta recorder uses existing Silero VAD with a separate bounded 60-second capture; a cut-off at the limit is not submitted. During tutor output, processing, and manual confirmation the microphone is not open: half-duplex, not barge-in. Device validation remains required.

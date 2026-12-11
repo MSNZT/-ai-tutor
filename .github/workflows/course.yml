@@ -9,6 +9,7 @@ on:
       - 'scripts/evaluate_course_grading.py'
       - 'scripts/render_course_audio.py'
       - 'scripts/course_desktop_bridge.py'
+      - 'scripts/course_recorder.py'
       - 'scripts/course_desktop.sh'
       - 'desktop/**'
       - '.github/workflows/course.yml'
@@ -21,6 +22,7 @@ on:
       - 'scripts/evaluate_course_grading.py'
       - 'scripts/render_course_audio.py'
       - 'scripts/course_desktop_bridge.py'
+      - 'scripts/course_recorder.py'
       - 'scripts/course_desktop.sh'
       - 'desktop/**'
       - '.github/workflows/course.yml'
@@ -36,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py scripts/course_desktop_bridge.py
+          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py scripts/course_desktop_bridge.py scripts/course_recorder.py
           bash -n scripts/course_desktop.sh
           python3 scripts/course_desktop_bridge.py --help
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --preflight > "$RUNNER_TEMP/pilot.json"

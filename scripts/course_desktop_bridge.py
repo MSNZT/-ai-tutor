@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--voice-root",type=Path,required=True)
     parser.add_argument("--provider",choices=("deepseek","local"),default="deepseek")
     parser.add_argument("--confirm",action="store_true")
+    parser.add_argument("--silence-ms",type=int,choices=(1500,2500,4000),default=2500)
     parser.add_argument("--asset-root",type=Path)
     parser.add_argument("--reviewed-index",type=Path)
     args=parser.parse_args()
@@ -38,7 +39,8 @@ def main():
             os.environ["HF_HUB_OFFLINE"]="1"
             os.environ["TRANSFORMERS_OFFLINE"]="1"
             voice_root=enable_voice_checkout(args.voice_root)
-            limit=capture_limit_seconds(voice_root)
+            from course_recorder import MAX_SECONDS
+            limit=MAX_SECONDS
             from ai_tutor.config import Config
             from ai_tutor.inference.provider import create_provider
             from ai_tutor.audio import interruption
@@ -67,7 +69,8 @@ def main():
                     if self.inner is None:
                         lesson.status("loading")
                         self.inner=VoiceBranchIO(config,read=self.read,write=self.write,
-                          measure=self.measure,on_transcript=self.transcript,confirm_always=args.confirm)
+                          measure=self.measure,on_transcript=self.transcript,confirm_always=args.confirm,
+                          beta_silence_ms=args.silence_ms,auto_retry_uncertain=True)
                     return self.inner
                 def measure(self,stage,operation):
                     interruption.begin()
@@ -82,18 +85,23 @@ def main():
                 def write(self,text):
                     if text.startswith("Фонемная подсказка"):
                         emit({"event":"phoneme","text":text})
+                    elif text.startswith("Неуверенное распознавание"):
+                        emit({"event":"notice","text":text})
                 def transcript(self,text,automatic):
                     self.last_text=text
                     emit({"event":"transcript","text":text,"automatic":automatic})
                 def speak(self,text):
                     self.get().speak(text)
+                @property
+                def capture_status(self):
+                    return self.inner.capture_status if self.inner else "idle"
                 def capture(self):
                     return self.get().capture()
                 def close(self):
                     if self.inner:
                         self.inner.close()
             io=LazyIO()
-            lesson=DesktopLesson(session,provider,io,port,report=report,play=play_wav)
+            lesson=DesktopLesson(session,provider,io,port,report=report,play=play_wav,hands_free=True)
             try:
                 lesson.run()
             finally:

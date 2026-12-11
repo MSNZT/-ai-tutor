@@ -2,6 +2,7 @@
 import json
 import queue
 import threading
+import time
 
 class SessionControl(BaseException):
     def __init__(self,reason):
@@ -61,16 +62,20 @@ class DesktopPort:
                 raise SessionControl("finished")
             if self.paused:
                 raise SessionControl("paused")
-    def ask(self,kind,actions,**payload):
+    def ask(self,kind,actions,*,timeout=None,**payload):
         self.checkpoint()
         with self.lock:
             self.counter+=1
             token=self.counter
             self.current=token
         self.emit({"event":"request","kind":kind,"id":token,"actions":list(actions),**payload})
+        deadline=time.monotonic()+timeout if timeout is not None else None
         try:
             while True:
                 self.checkpoint()
+                if deadline is not None and time.monotonic()>=deadline:
+                    self.emit({"event":"request_expired","id":token})
+                    return "timeout",""
                 try:
                     msg=self.inbox.get(timeout=.1)
                 except queue.Empty:

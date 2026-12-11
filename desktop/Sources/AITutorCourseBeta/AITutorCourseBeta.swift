@@ -17,6 +17,7 @@ final class BetaClient: ObservableObject {
     @Published var provider = ProcessInfo.processInfo.environment["DEEPSEEK_API_KEY"]?.isEmpty == false ? "deepseek" : "local"
     @Published var activeProvider = ""
     @Published var confirm = false
+    @Published var silenceMS = 2500
     @Published var transcriptVisible = true
     @Published var draft = ""
     @Published var title = "Знакомство и первые реплики"
@@ -111,7 +112,7 @@ final class BetaClient: ObservableObject {
         let p = Process(), inPipe = Pipe(), outPipe = Pipe()
         p.executableURL = voice.appendingPathComponent(".venv/bin/python")
         p.arguments = ["-u", root.appendingPathComponent("scripts/course_desktop_bridge.py").path,
-                       "--voice-root", voice.path, "--provider", provider]
+                       "--voice-root", voice.path, "--provider", provider, "--silence-ms", String(silenceMS)]
         if confirm { p.arguments?.append("--confirm") }
         let audio = root.appendingPathComponent("data/course-beta-audio45")
         let index = audio.appendingPathComponent("reviewed.json")
@@ -174,7 +175,9 @@ final class BetaClient: ObservableObject {
                 actions = obj["actions"] as? [String] ?? []
                 if requestKind == "start" { respond("start") }
                 else if requestKind == "confirm" { draft = str(obj["text"]) }
-                else { draft = "" }
+                else if requestKind != "answer" { draft = "" }
+            case "request_expired":
+                if requestID == obj["id"] as? Int { requestID = nil; requestKind = ""; actions = [] }
             case "lesson":
                 title = str(obj["title"]); lessonLines = obj["lines"] as? [String] ?? []
                 details = obj["details"] as? [String] ?? []
@@ -182,7 +185,7 @@ final class BetaClient: ObservableObject {
             case "task":
                 prompt = str(obj["prompt"]); stimulus = str(obj["stimulus"])
                 options = obj["options"] as? [String] ?? []; oral = obj["oral"] as? Bool ?? false
-                feedback = ""; notice = ""; error = ""
+                feedback = ""; notice = ""; error = ""; draft = ""
             case "tutor": append("Репетитор",str(obj["text"]))
             case "transcript": append("Ты",str(obj["text"]))
             case "phoneme": notice = str(obj["text"])
@@ -276,6 +279,11 @@ struct BetaView: View {
                     Text("Gemma 12B").tag("local")
                 }.frame(width: 210)
                 Toggle("Подтверждать речь",isOn: $client.confirm).toggleStyle(.switch)
+                Picker("Пауза речи", selection: $client.silenceMS) {
+                    Text("1,5 с").tag(1500)
+                    Text("2,5 с").tag(2500)
+                    Text("4 с").tag(4000)
+                }.frame(width: 155)
             } else {
                 Text(client.activeProvider.contains("deepseek") ? "DeepSeek Flash" : "Gemma 12B")
                     .font(.subheadline.weight(.medium))
@@ -292,7 +300,7 @@ struct BetaView: View {
                     Image(systemName: client.phaseIcon).font(.system(size: 42,weight: .medium)).foregroundStyle(accent)
                 }
                 Text(client.phaseLabel).font(.title3.bold())
-                Text(client.phase == "listening" ? "Говори обычным голосом. Микрофон завершит запись после паузы." :
+                Text(client.phase == "listening" ? "Говори спокойно. Можно делать паузы до \(Double(client.silenceMS)/1000) с." :
                         "Полудуплексный режим · микрофон после реплики репетитора")
                     .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 if ["loading","recognizing","thinking"].contains(client.phase) && client.requestKind.isEmpty {
@@ -348,6 +356,11 @@ struct BetaView: View {
                         Text(client.prompt).font(.title3.weight(.medium)).textSelection(.enabled)
                     }.padding(16).frame(maxWidth:.infinity,alignment:.leading)
                      .background(Color(nsColor:.controlBackgroundColor)).clipShape(RoundedRectangle(cornerRadius:14))
+                }
+                if client.requestKind != "answer" && !client.options.isEmpty {
+                    ForEach(Array(client.options.enumerated()),id: \.offset) { i, option in
+                        Text("\(i+1). \(option)").frame(maxWidth:.infinity,alignment:.leading)
+                    }
                 }
                 controls
                 if !client.feedback.isEmpty {

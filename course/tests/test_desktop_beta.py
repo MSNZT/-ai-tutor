@@ -7,7 +7,7 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from desktop_protocol import DesktopPort,SessionControl
-from desktop_lesson import DesktopLesson
+from desktop_lesson import DesktopLesson,speech_intent,spoken_choice
 from course_session import CourseSession
 from voice_practice import FORMATIVE_CAPABILITIES
 from test_formative_voice import IO
@@ -153,3 +153,56 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(row["rating"],"ungraded")
         self.assertEqual(sum(m.get("text")=="Hello! What's your name?" for m in msgs),1)
         self.assertTrue(any(m.get("text")=="Можно ответить коротко." for m in msgs))
+
+    def test_hands_free_teaching_question_then_silence(self):
+        oid="en.a0.grammar.01.o01"
+        msgs=[]
+        class QuestionIO(MockIO):
+            def __init__(self):
+                self.calls=0
+            def capture(self):
+                self.calls+=1
+                if self.calls==1:
+                    sample=super().capture()
+                    sample["text"]="Почему здесь am?"
+                    return sample
+                return None
+        class QuestionProvider(Provider):
+            def evaluate(self,system,user,schema):
+                self.request=json.loads(user)
+                return '{"reply":"Это форма глагола be."}'
+        io=QuestionIO()
+        provider=QuestionProvider()
+        lesson=DesktopLesson(self.s,provider,io,DesktopPort([],msgs.append),profile="p",
+                             clock=lambda:self.now,hands_free=True)
+        lesson.teach({"action":"teach","target":oid})
+        self.assertEqual(io.calls,2)
+        self.assertEqual(provider.request["question"],"Почему здесь am?")
+        self.assertFalse(any(m["event"]=="request" for m in msgs))
+        self.assertIn(self.s.practice.plan_target("p",oid)["action"],("practice","present"))
+    def test_hands_free_spoken_choice_is_assisted(self):
+        oid="en.a0.grammar.01.o01"
+        self.s.practice.mark_taught("p",oid)
+        msgs=[]
+        class ChoiceIO(MockIO):
+            def capture(self):
+                task=next(m for m in reversed(msgs) if m["event"]=="task")
+                answer=lesson.pilot.text.keys[task["id"]]["correct_index"]+1
+                sample=super().capture()
+                sample["text"]=str(answer)
+                return sample
+        lesson=DesktopLesson(self.s,Provider(),ChoiceIO(),DesktopPort([],msgs.append),
+                             profile="p",clock=lambda:self.now,hands_free=True)
+        self.assertTrue(lesson.practice({"action":"practice","target":oid}))
+        row=self.s.practice.history("p")[0]
+        self.assertTrue(row["assisted"])
+        self.assertFalse(any(m["event"]=="request" for m in msgs))
+    def test_intent_does_not_confuse_english_question_with_help(self):
+        self.assertEqual(speech_intent("What's your name?"),"answer")
+        self.assertEqual(speech_intent("Что значит hello?"),"help")
+        self.assertEqual(speech_intent("приветствие"),"answer")
+        self.assertEqual(speech_intent("не знаю"),"help")
+        self.assertEqual(speech_intent("понятно"),"continue")
+        self.assertEqual(spoken_choice("второй вариант",["one","two"]),None)
+        self.assertEqual(spoken_choice("вариант два",["one","two"]),"two")
+        self.assertIsNone(spoken_choice("not sure",["one","two"]))
