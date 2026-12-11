@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT))
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--voice-root",type=Path,required=True)
-    parser.add_argument("--provider",choices=("deepseek","local"),default="deepseek")
+    parser.add_argument("--provider",choices=("deepseek","local"),default="local")
     parser.add_argument("--confirm",action="store_true")
     parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
     parser.add_argument("--silence-ms",type=int,choices=(1500,2500,4000),default=2500)
