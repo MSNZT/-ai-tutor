@@ -1,6 +1,6 @@
 """Experimental text/listening V2 pilot, separate from the existing voice app.
 
-Run on the Mac with the already installed local model. No network or V1 writes.
+Run on the Mac with explicit DeepSeek opt-in or cached local Gemma. No V1 writes.
 Speech tasks stay blocked; this is deliberately not the full A0 pilot.
 """
 import argparse
@@ -28,7 +28,11 @@ def main():
     p.add_argument("--domain")
     p.add_argument("--asset-root",type=Path)
     p.add_argument("--reviewed-index",type=Path)
-    p.add_argument("--model",default="gemma-12b-q4")
+    p.add_argument("--model",default="gemma-12b-q4",help="Local backup model")
+    p.add_argument("--provider",choices=("deepseek","local"),default="local",
+                   help="Explicit cloud opt-in: --provider deepseek sends task/answer text to DeepSeek")
+    p.add_argument("--allow-cloud",action="store_true",help="Allow switching from local to DeepSeek during this session")
+    p.add_argument("--deepseek-budget",default="1.00",help="Estimated cloud session budget in USD")
     p.add_argument("--preflight",action="store_true",help="Report readiness without loading a model or creating a persistent learner DB")
     p.add_argument("--max-reviews",type=int,default=12)
     p.add_argument("--max-new-targets",type=int,default=6)
@@ -49,7 +53,6 @@ def main():
             s=CourseSession(Path(d)/"preflight.sqlite",ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
             print(json.dumps(readiness(s,args.level),ensure_ascii=False,indent=2))
         return 0
-    from dataclasses import replace
     from ai_tutor.config import Config,MODELS
     from ai_tutor.inference.provider import create_provider
     if args.db.resolve()==Config().db.resolve():
@@ -57,16 +60,17 @@ def main():
     if args.model not in MODELS:
         p.error("Unknown cached local model")
     s=CourseSession(args.db,ROOT/"course",allow_draft=True,capabilities=caps,audio=audio)
-    provider=None
-    def evaluate(system,user,schema):
-        nonlocal provider
-        if provider is None:
-            provider=create_provider(replace(Config(),provider="local",model=args.model))
-        return provider.extract_structured(system,user,schema)
-    pilot=PilotPractice(s,evaluate)
+    from course_provider import CourseProvider
+    cloud_allowed=args.allow_cloud or args.provider=="deepseek"
+    provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
+                            budget=args.deepseek_budget,cloud_allowed=cloud_allowed)
+    if cloud_allowed:
+        print("DeepSeek: при выборе облачного режима условие, критерий и текст ответа отправляются в API. Звук и полная история не отправляются.")
+    print("Текущий провайдер:",provider.reviewer)
+    pilot=PilotPractice(s,provider.evaluate)
     started=datetime.now(timezone.utc)
     print("V2 — экспериментальная письменная практика и аудирование. Речь и экзамены пока вне этого запуска.")
-    print("Команды: /quit — сохранить и выйти; /skip — завершить без оценки; /replay — повторить запись.")
+    print("Команды: /quit — выйти; /skip — без оценки; /replay — повторить запись; /local — Gemma; /deepseek — Flash; /usage — расходы.")
     while True:
         action=pilot.plan(args.profile,args.level,args.domain,started_at=started,max_reviews=args.max_reviews,max_new_targets=args.max_new_targets)
         kind=action["action"]
@@ -105,6 +109,16 @@ def main():
             response=input("> ").strip()
             if response=="/quit":
                 return 0
+            if response in ("/local","/deepseek"):
+                try:
+                    provider.select(response[1:])
+                    print("Текущий провайдер:",provider.reviewer)
+                except ValueError as exc:
+                    print(str(exc))
+                continue
+            if response=="/usage":
+                print(json.dumps(provider.usage(),ensure_ascii=False))
+                continue
             if response=="/skip":
                 s.abandon_practice(args.profile,aid)
                 break
@@ -126,7 +140,7 @@ def main():
                 response=int(response)-1
             if not response:
                 continue
-            grade=pilot.answer(args.profile,aid,response)
+            grade=pilot.answer(args.profile,aid,response,reviewer=provider.reviewer)
             if grade.get("recorded"):
                 print(grade.get("feedback_ru","Наблюдение записано."))
                 break

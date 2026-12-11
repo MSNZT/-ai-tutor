@@ -77,15 +77,15 @@ class PilotPractice:
             self.store.finish_playback(profile,attempt_id,event["playback_id"],completed=False)
             raise
         self.store.finish_playback(profile,attempt_id,event["playback_id"],completed=True)
-    def answer(self,profile,attempt_id,response,*,assisted=False):
-        if type(assisted) is not bool:
-            raise ValueError("Explicit assistance flag required")
+    def answer(self,profile,attempt_id,response,*,assisted=False,reviewer="local_provider_uncalibrated"):
+        if type(assisted) is not bool or not isinstance(reviewer,str) or not reviewer.strip() or len(reviewer)>256:
+            raise ValueError("Explicit assistance flag and reviewer required")
         row=next((r for r in self.store.history(profile) if r["id"]==attempt_id),None)
         if not row or row["completed_at"] is not None:
             raise ValueError("Unknown or closed practice")
         tid=row["task"]
         if tid in self.text.tasks:
-            return self.text.grade_attempt(self.store,profile,attempt_id,response=response,assisted=assisted,evaluate=self.evaluate)
+            return self.text.grade_attempt(self.store,profile,attempt_id,response=response,assisted=assisted,evaluate=self.evaluate,reviewer=reviewer)
         c=self.store.task_contract(tid)
         requirements=set(c["requirements"])
         if requirements-{"reviewed_audio","playback_log","written_response","action_response"}:
@@ -121,7 +121,6 @@ class PilotPractice:
                     feedbacks.append(grade["feedback_ru"])
             artifacts={"written_response":response}
             feedback=" ".join(feedbacks)
-            reviewer="local_provider_uncalibrated"
         result=self.store.record_evidence(profile,attempt_id,artifacts=artifacts,ratings=ratings,
                   assisted=assisted,reviewer=reviewer,notes="Pilot observation; not calibrated.")
         return {**result,"recorded":True,"feedback_ru":feedback}

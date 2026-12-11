@@ -9,6 +9,8 @@ sys.path.insert(0,str(ROOT))
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model",default="gemma-12b-q4")
+    parser.add_argument("--provider",choices=("deepseek","local"),default="local",help="Explicit opt-in to cloud grading of synthetic probes")
+    parser.add_argument("--deepseek-budget",default="1.00")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--limit",type=int,help="Run first N synthetic probes")
     parser.add_argument("--guided",action="store_true",help="Opt in to installed LLGuidance token masking")
@@ -20,19 +22,21 @@ def main():
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     from ai_tutor.config import Config,MODELS
     from ai_tutor.inference.provider import create_provider
-    from dataclasses import replace
     from course.reader import CoursePackage
     from course.learning import PracticeCourse
     from course.grading import TextGrader
     from course.grading_benchmark import run
     if args.model not in MODELS:
         parser.error("Unknown cached local model")
-    config=replace(Config(),provider="local",model=args.model)
-    provider=create_provider(config)
+    from course_provider import CourseProvider
+    provider=CourseProvider(Config(),create_provider,selected=args.provider,local_model=args.model,
+                            budget=args.deepseek_budget,cloud_allowed=args.provider=="deepseek")
     grader=TextGrader(PracticeCourse(CoursePackage(ROOT/"course",allow_draft=True)))
-    report=run(grader,provider.extract_structured,capture_raw=True,limit=args.limit)
+    report=run(grader,provider.evaluate,capture_raw=True,limit=args.limit)
     report["guided"]=args.guided
-    report["model"]=MODELS[args.model]
+    report["model"]=MODELS[args.model] if args.provider=="local" else "deepseek-flash"
+    report["provider"]=provider.reviewer
+    report["usage"]=provider.usage()
     args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"{report['passed']}/{report['cases']} draft probes passed; model {report['model_passed']}/{report['model_cases']}; invalid format {report['invalid_provider_outputs']}")
     return 0 if report["passed"]==report["cases"] else 1
