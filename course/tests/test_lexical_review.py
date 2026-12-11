@@ -93,3 +93,8 @@ class LexicalReviewTests(unittest.TestCase):
         self.record(review)
         self.now+=timedelta(days=3)
         self.assertEqual(self.store.present("p",sid)["task"]["phase"],"recognition")
+
+    def test_authoring_sources_match_published_banks(self):
+        from lexical_review import check_authoring_sources
+        from validate import load,read
+        check_authoring_sources(ROOT,load(ROOT,"manifest.json"),read)
