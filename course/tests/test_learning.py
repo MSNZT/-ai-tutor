@@ -217,3 +217,25 @@ class LearningTests(unittest.TestCase):
         plan=self.store.plan_target("p",revisit)
         self.assertEqual(plan["teaching_mode"],"new")
         self.assertFalse(plan["prior_practice_observed"])
+
+    def test_reading_transfer_uses_fresh_stimulus_in_grader(self):
+        import json
+        from grading import TextGrader
+        oid="en.a0.reading.01.o01"
+        self.store.mark_taught("p",oid)
+        for i in (1,2):
+            a=self.store.present("p",oid)
+            self.assertEqual(a["task"]["sequence"],i)
+            self.assertEqual(a["task"]["stimulus"],self.course.lesson(oid)["stimulus"])
+            self.answer(a)
+        a=self.store.present("p",oid)
+        task=a["task"]
+        self.assertEqual(task["sequence"],3)
+        self.assertEqual(task["assistance"],"none")
+        self.assertIn("Seat: K3",task["stimulus"])
+        self.assertNotIn("criterion",task)
+        request=json.loads(TextGrader(self.course).request(task["id"],"K3; 8")["user"])
+        self.assertEqual(request["task"]["stimulus"],task["stimulus"])
+        self.assertIn("K3",request["criterion"])
+        self.answer(a)
+        self.assertTrue(self.store.plan_target("p",oid)["initial_practice_complete"])

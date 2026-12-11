@@ -7,7 +7,7 @@
       "level": "A1",
       "domain": "reading",
       "title": "Найти нужную информацию в меню и объявлении",
-      "strategy": "При поиске информации сначала прочитай вопрос, затем найди нужную строку.",
+      "strategy": "При поиске информации сначала прочитай вопрос, затем найди нужную строку.\nСначала найти строку блюда, затем цену и ограничения. Отдельно объясни £2.50 как два фунта пятьдесят пенсов.",
       "stimulus": "Sunny Café: Soup £4.50; sandwich £5.20; tea £1.80; coffee £2.40. Lunch: 12–3 pm. Notice: Card payments only.",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Можно ли расплатиться наличными?",
           "criterion": "Нет, принимаются только карты."
+        },
+        {
+          "modality": "text",
+          "prompt": "Сколько стоят салат и сок? Можно ли купить пасту в 16:00? Как оплатить?",
+          "criterion": "€6; нет, закрыто в 15:30; наличными.",
+          "stimulus": "Green Café\nPasta €6; Salad €4; Water €1.50; Juice €2.\nOpen 11:00–15:30.\nCash only."
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "A1",
       "domain": "reading",
       "title": "Прочитать расписание и короткое сообщение",
-      "strategy": "Сопоставляй дату и время: сообщение может менять расписание.",
+      "strategy": "Сопоставляй дату и время: сообщение может менять расписание.\nОбъясни, что расписание даёт исходное время, а личное сообщение может его изменить. Предложи отметить день и исключение.",
       "stimulus": "Pool timetable: Monday 9–12, Tuesday 10–4, Wednesday closed. Message: Hi Sam, Tuesday's swimming lesson starts at 11, not 10. See you there!",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Можно ли прийти в бассейн в среду?",
           "criterion": "Нет, закрыт."
+        },
+        {
+          "modality": "text",
+          "prompt": "Во сколько и где клуб в пятницу? Изменилось ли время в понедельник?",
+          "criterion": "17:30, Room 4; нет, 16:00.",
+          "stimulus": "Library club: Monday 16:00; Wednesday 18:00; Friday 17:00.\nMessage: Hi Eva, Friday's club is at 17:30 this week, in Room 4. Monday is unchanged."
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "A1",
       "domain": "reading",
       "title": "Понять простое описание человека или места",
-      "strategy": "Отделяй описание человека от описания места.",
+      "strategy": "Отделяй описание человека от описания места.\nНайди героя, место, занятие и детали; не требуй дословного перевода. При ошибке верни к строке.",
       "stimulus": "Lena lives in a small flat near a park. She is a nurse and works at a hospital. Her brother lives with her. The flat has two bedrooms and a small kitchen.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Сколько спален в квартире?",
           "criterion": "Две."
+        },
+        {
+          "modality": "text",
+          "prompt": "Где работает Омар? Кто живёт в другом городе? Что есть в саду?",
+          "criterion": "В пекарне; сестра; две яблони.",
+          "stimulus": "Omar lives in a house near the river. He works in a bakery. His sister lives in another town. He has a small garden with two apple trees. On Sundays, he visits his sister."
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "A1",
       "domain": "reading",
       "title": "Назвать основную мысль незнакомого простого текста",
-      "strategy": "Главная мысль — то, о чём весь текст, а не случайная деталь.",
+      "strategy": "Главная мысль — то, о чём весь текст, а не случайная деталь.\nРазличай главную мысль и яркую деталь. Спроси, что объединяет предложения, затем попроси подтверждение.",
       "stimulus": "Every Saturday, Dan buys vegetables at the market. He likes talking to the sellers and trying new fruit. The supermarket is closer, but the market is his favourite place to shop.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Почему он предпочитает рынок?",
           "criterion": "Любит общаться с продавцами и пробовать новые фрукты."
+        },
+        {
+          "modality": "text",
+          "prompt": "О чём в основном текст? Назови подтверждающую деталь.",
+          "criterion": "Регулярные встречи друзей для игры и общения; по вторникам, играют час, хотят продолжать.",
+          "stimulus": "On Tuesdays, Nina and her friends meet at a sports centre. They play badminton for an hour. Nobody is very good at the game, but they enjoy moving and talking together. They want to keep meeting every week."
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "A1",
       "domain": "reading",
       "title": "Найти конкретные детали, не опираясь на знакомый ключ",
-      "strategy": "Ищи конкретное место, время и условие; не добавляй сведения от себя.",
+      "strategy": "Ищи конкретное место, время и условие; не добавляй сведения от себя.\nСканируй текст по вопросам что, где, когда, у кого. После ответа попроси показать опорные слова.",
       "stimulus": "Hi Jo, I left your bag at the library desk. It closes at six today. Ask for Nina, not Paul. She has the key to the cupboard. — Max",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Кого спросить и до какого времени?",
           "criterion": "Nina; до 6."
+        },
+        {
+          "modality": "text",
+          "prompt": "Где именно зонт? К кому обратиться и до какого времени?",
+          "criterion": "Room 5, next to the window; Rosa at reception; before 4:30.",
+          "stimulus": "Hi Tom, your umbrella is in Room 5, next to the window. The office closes at 4:30 today. Ask Rosa at reception to open the room. — Ella"
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "A1",
       "domain": "writing",
       "title": "Написать простое сообщение адресату",
-      "strategy": "В сообщении назови причину и нужное действие; короткое приветствие и прощание уместны.",
+      "strategy": "В сообщении назови причину и нужное действие; короткое приветствие и прощание уместны.\nРазложи сообщение на приветствие, причину, новое предложение и завершение; модель на другом примере.",
       "stimulus": "У тебя встреча с другом в 17:00, но поезд задерживается.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Друг подтвердил встречу, но не знает место. Напиши короткий ответ с местом.",
           "criterion": "Понятно, где встретиться, например at the station entrance; дружелюбный тон."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши сообщение 25–45 слов.",
+          "criterion": "Saturday, невозможность 12:00 из-за занятия, 14:00, same café, дружеский тон.",
+          "stimulus": "Ты договорился встретиться с Alex в кафе в субботу в 12:00. У тебя занятие до 13:00. Предложи 14:00 в том же кафе."
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "A1",
       "domain": "writing",
       "title": "Написать короткое описание человека или места",
-      "strategy": "Используй простые прилагательные и связки and/but; не перечисляй случайные слова.",
+      "strategy": "Используй простые прилагательные и связки and/but; не перечисляй случайные слова.\nПлан: что/кто, где, детали, мнение. Обрати внимание на there is/are и место прилагательного.",
       "stimulus": "Выбери вымышленного друга или комнату.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Добавь два предложения, сравнивающие с другим человеком или местом.",
           "criterion": "Два понятных сравнения, например bigger than, quieter than."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 40–60 слов, все данные и одно мнение.",
+          "criterion": "Небольшая светлая комната; desk, two chairs; near library; понятное мнение.",
+          "stimulus": "Опиши вымышленную комнату для нового студента: маленькая, светлая, есть письменный стол и два стула, рядом с библиотекой."
         }
       ]
     },
@@ -133,7 +175,7 @@
       "level": "A1",
       "domain": "writing",
       "title": "Написать короткую последовательность событий в прошлом",
-      "strategy": "Past Simple передаёт законченные события; first, then, after that помогают читателю.",
+      "strategy": "Past Simple передаёт законченные события; first, then, after that помогают читателю.\nПокажи временную линию first, then, after that, finally на другом событии. Исправляй ключевые ошибки порядка и прошлого.",
       "stimulus": "Вчера ты встал поздно, пропустил автобус, пошёл пешком и встретил друга.",
       "tasks": [
         {
@@ -143,6 +185,12 @@
         {
           "prompt": "Добавь причину опоздания и финальную реакцию.",
           "criterion": "Причина и реакция связаны с историей, без противоречия."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 45–70 слов о дне.",
+          "criterion": "Пять событий в правильном порядке, прошедшее время, понятные связки.",
+          "stimulus": "Вчера: вышел из дома, купил билет, посетил выставку, пообедал с другом, вернулся вечером."
         }
       ]
     }

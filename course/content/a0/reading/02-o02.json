@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Извлечь номер и страну из анкеты",
-  "instructions": "Ищи подпись поля, затем перепиши значение без изменений.",
+  "instructions": "Ищи подпись поля, затем перепиши значение без изменений.\nПокажи различия Country, City, Phone, Room на другой анкете. Ищи данные по названиям полей, а не по позиции.",
   "domain": "reading",
   "stimulus": "Name: Ava Clark. Country: Ireland. Phone: 083 417 2096.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Укажи страну и телефон.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Name: Nora Hill\nCity: Cork\nCountry: Ireland\nPhone: 555 0186\nRoom: 12"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

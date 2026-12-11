@@ -7,7 +7,7 @@
       "level": "A0",
       "domain": "reading",
       "title": "Распознать буквы и цифры",
-      "strategy": "Сравни написание символов: не угадывай слово по одному знаку.",
+      "strategy": "Сравни написание символов: не угадывай слово по одному знаку.\nНа отдельном примере C4 покажи: C — буква, 4 — цифра. Не требуй произношения при письменном чтении.",
       "stimulus": "Locker B7. Room D2. Gate A9.",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Какая буква в номере комнаты?",
           "criterion": "D."
+        },
+        {
+          "modality": "text",
+          "prompt": "Перепиши номер места и отдельно цифру номера двери.",
+          "criterion": "K3; 8. Не оценивать произношение.",
+          "stimulus": "Ticket: H6\nSeat: K3\nDoor: E8"
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "A0",
       "domain": "reading",
       "title": "Прочитать знакомые слова и соотнести с простым значением",
-      "strategy": "Сначала найди знакомое слово; затем соотнеси со значением.",
+      "strategy": "Сначала найди знакомое слово; затем соотнеси со значением.\nПокажи, как знакомое слово узнаётся целиком, на отдельной паре bag — сумка. При путанице сопоставь значения.",
       "stimulus": "Items on a desk: pen, book, cup, phone.",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Какое слово означает «чашка»?",
           "criterion": "cup."
+        },
+        {
+          "modality": "text",
+          "prompt": "Найди слова «ключ» и «тарелка», затем укажи значение spoon.",
+          "criterion": "key; plate; ложка.",
+          "stimulus": "On the table: spoon, key, plate, glass."
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "A0",
       "domain": "reading",
       "title": "Понять назначение простой вывески",
-      "strategy": "На вывеске ищи действие или назначение места.",
+      "strategy": "На вывеске ищи действие или назначение места.\nНа примере OPEN/CLOSED объясни, что короткая надпись часто сообщает действие или состояние. Проверяй практический смысл.",
       "stimulus": "ENTRANCE → / EXIT ← / NO ENTRY — STAFF ONLY.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Кому разрешён вход в последнюю зону?",
           "criterion": "Только сотрудникам."
+        },
+        {
+          "modality": "text",
+          "prompt": "Что здесь просят делать? Что запрещено?",
+          "criterion": "Соблюдать тишину; не приносить/не употреблять еду. Не выводить запрет воды.",
+          "stimulus": "LIBRARY\nQUIET PLEASE\nNO FOOD"
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "A0",
       "domain": "reading",
       "title": "Найти имя и фамилию в анкете",
-      "strategy": "В анкете first name — имя, last name — фамилия.",
+      "strategy": "В анкете first name — имя, last name — фамилия.\nНа отдельной карточке Ella Fox покажи поля имени и фамилии. Объясни last name = surname, first name = given name.",
       "stimulus": "First name: Leo. Last name: Brown. City: Bristol.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Какая у него фамилия?",
           "criterion": "Brown."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши имя и фамилию отдельно.",
+          "criterion": "Amir; Khan.",
+          "stimulus": "Given name: Amir\nSurname: Khan\nCity: Leeds"
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "A0",
       "domain": "reading",
       "title": "Извлечь номер и страну из анкеты",
-      "strategy": "Ищи подпись поля, затем перепиши значение без изменений.",
+      "strategy": "Ищи подпись поля, затем перепиши значение без изменений.\nПокажи различия Country, City, Phone, Room на другой анкете. Ищи данные по названиям полей, а не по позиции.",
       "stimulus": "Name: Ava Clark. Country: Ireland. Phone: 083 417 2096.",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Запиши телефон без пропусков цифр.",
           "criterion": "0834172096; допускаются пробелы."
+        },
+        {
+          "modality": "text",
+          "prompt": "Укажи страну и телефон.",
+          "criterion": "Ireland/Ирландия; 555 0186. Пробелы не важны.",
+          "stimulus": "Name: Nora Hill\nCity: Cork\nCountry: Ireland\nPhone: 555 0186\nRoom: 12"
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "A0",
       "domain": "writing",
       "title": "Заполнить простую анкету личными данными",
-      "strategy": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.",
+      "strategy": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.\nРазбери шесть названий полей на отдельной анкете. Покажи одно заполненное поле; не требуй настоящих персональных данных.",
       "stimulus": "Вымышленный посетитель: Sofia Martin, 19, France, Paris, 06 12 34 56 78. Поля: First name; Last name; Age; Country; City; Phone.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Теперь заполни те же поля для вымышленного Daniel Reed, 22, Canada, Ottawa, 613 555 0142.",
           "criterion": "Daniel; Reed; 22; Canada; Ottawa; 613 555 0142."
+        },
+        {
+          "modality": "text",
+          "prompt": "Заполни шесть полей самостоятельно.",
+          "criterion": "Maya, Stone, 27, Spain, Valencia, 555 0169. Имена не изменять.",
+          "stimulus": "Вымышленный посетитель: Maya Stone, 27, Spain, Valencia, 555 0169.\nFirst name: ___\nLast name: ___\nAge: ___\nCountry: ___\nCity: ___\nPhone: ___"
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "A0",
       "domain": "writing",
       "title": "Написать короткое представление о себе",
-      "strategy": "Для короткого знакомства достаточно I am, My name is и I live in.",
+      "strategy": "Для короткого знакомства достаточно I am, My name is и I live in.\nПример на других данных: I'm Eva. I'm from Italy. I live in Rome. I like music. Объясни эквивалентность I am и I'm; не требуй повторять образец.",
       "stimulus": "Напиши знакомство для нового ученика. Можно использовать вымышленные данные.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Напиши ещё одно предложение о занятии или предпочтении.",
           "criterion": "Например: I'm a student. / I like music. Уместная короткая фраза."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 3–4 короткие фразы от его лица.",
+          "criterion": "Kai; from Japan; lives in Hamburg; likes football. Первое лицо, понятность.",
+          "stimulus": "Ты представляешь вымышленного ученика: Kai, Japan, Hamburg, likes football."
         }
       ]
     }

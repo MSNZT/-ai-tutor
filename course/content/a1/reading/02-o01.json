@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Назвать основную мысль незнакомого простого текста",
-  "instructions": "Главная мысль — то, о чём весь текст, а не случайная деталь.",
+  "instructions": "Главная мысль — то, о чём весь текст, а не случайная деталь.\nРазличай главную мысль и яркую деталь. Спроси, что объединяет предложения, затем попроси подтверждение.",
   "domain": "reading",
   "stimulus": "Every Saturday, Dan buys vegetables at the market. He likes talking to the sellers and trying new fruit. The supermarket is closer, but the market is his favourite place to shop.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "О чём в основном текст? Назови подтверждающую деталь.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "On Tuesdays, Nina and her friends meet at a sports centre. They play badminton for an hour. Nobody is very good at the game, but they enjoy moving and talking together. They want to keep meeting every week."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

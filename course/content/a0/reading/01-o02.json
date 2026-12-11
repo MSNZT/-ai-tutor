@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Прочитать знакомые слова и соотнести с простым значением",
-  "instructions": "Сначала найди знакомое слово; затем соотнеси со значением.",
+  "instructions": "Сначала найди знакомое слово; затем соотнеси со значением.\nПокажи, как знакомое слово узнаётся целиком, на отдельной паре bag — сумка. При путанице сопоставь значения.",
   "domain": "reading",
   "stimulus": "Items on a desk: pen, book, cup, phone.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Найди слова «ключ» и «тарелка», затем укажи значение spoon.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "On the table: spoon, key, plate, glass."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

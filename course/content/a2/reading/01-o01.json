@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Понять содержание простого письма",
-  "instructions": "Сначала определи отправителя и цель письма, затем условия.",
+  "instructions": "Сначала определи отправителя и цель письма, затем условия.\nРазбери структуру письма: причина, условия, требуемое действие. Сначала общий смысл, затем сроки, цена, исключения.",
   "domain": "reading",
   "stimulus": "Dear Alex, your room is ready from 2 pm on Friday. Breakfast is included, but parking costs €8 per day. If you arrive after 9 pm, call us before you travel. The main door closes at 9. Kind regards, River Hotel.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a2.reading.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Зачем написано письмо? Назови цену, срок и действие, если прийти не получится.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Dear Riley,\nYour bike is ready for collection on Tuesday after 3 pm. The repair costs €45, including the new brake cable. Please collect it by Thursday evening. If you cannot come, reply to this email to arrange another date.\nBest wishes, Cycle Workshop"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

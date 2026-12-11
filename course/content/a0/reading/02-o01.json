@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Найти имя и фамилию в анкете",
-  "instructions": "В анкете first name — имя, last name — фамилия.",
+  "instructions": "В анкете first name — имя, last name — фамилия.\nНа отдельной карточке Ella Fox покажи поля имени и фамилии. Объясни last name = surname, first name = given name.",
   "domain": "reading",
   "stimulus": "First name: Leo. Last name: Brown. City: Bristol.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши имя и фамилию отдельно.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Given name: Amir\nSurname: Khan\nCity: Leeds"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

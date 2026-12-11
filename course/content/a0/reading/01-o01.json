@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Распознать буквы и цифры",
-  "instructions": "Сравни написание символов: не угадывай слово по одному знаку.",
+  "instructions": "Сравни написание символов: не угадывай слово по одному знаку.\nНа отдельном примере C4 покажи: C — буква, 4 — цифра. Не требуй произношения при письменном чтении.",
   "domain": "reading",
   "stimulus": "Locker B7. Room D2. Gate A9.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Перепиши номер места и отдельно цифру номера двери.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Ticket: H6\nSeat: K3\nDoor: E8"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

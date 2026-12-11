@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Заполнить простую анкету личными данными",
-  "instructions": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.",
+  "instructions": "В анкете не нужны полные предложения. Заполняй каждое поле отдельно.\nРазбери шесть названий полей на отдельной анкете. Покажи одно заполненное поле; не требуй настоящих персональных данных.",
   "domain": "writing",
   "stimulus": "Вымышленный посетитель: Sofia Martin, 19, France, Paris, 06 12 34 56 78. Поля: First name; Last name; Age; Country; City; Phone.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.writing.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Заполни шесть полей самостоятельно.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Вымышленный посетитель: Maya Stone, 27, Spain, Valencia, 555 0169.\nFirst name: ___\nLast name: ___\nAge: ___\nCountry: ___\nCity: ___\nPhone: ___"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

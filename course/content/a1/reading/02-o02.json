@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Найти конкретные детали, не опираясь на знакомый ключ",
-  "instructions": "Ищи конкретное место, время и условие; не добавляй сведения от себя.",
+  "instructions": "Ищи конкретное место, время и условие; не добавляй сведения от себя.\nСканируй текст по вопросам что, где, когда, у кого. После ответа попроси показать опорные слова.",
   "domain": "reading",
   "stimulus": "Hi Jo, I left your bag at the library desk. It closes at six today. Ask for Nina, not Paul. She has the key to the cupboard. — Max",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Где именно зонт? К кому обратиться и до какого времени?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Hi Tom, your umbrella is in Room 5, next to the window. The office closes at 4:30 today. Ask Rosa at reception to open the room. — Ella"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

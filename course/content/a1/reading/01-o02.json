@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Прочитать расписание и короткое сообщение",
-  "instructions": "Сопоставляй дату и время: сообщение может менять расписание.",
+  "instructions": "Сопоставляй дату и время: сообщение может менять расписание.\nОбъясни, что расписание даёт исходное время, а личное сообщение может его изменить. Предложи отметить день и исключение.",
   "domain": "reading",
   "stimulus": "Pool timetable: Monday 9–12, Tuesday 10–4, Wednesday closed. Message: Hi Sam, Tuesday's swimming lesson starts at 11, not 10. See you there!",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Во сколько и где клуб в пятницу? Изменилось ли время в понедельник?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Library club: Monday 16:00; Wednesday 18:00; Friday 17:00.\nMessage: Hi Eva, Friday's club is at 17:30 this week, in Room 4. Monday is unchanged."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

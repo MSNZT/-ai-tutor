@@ -202,3 +202,6 @@ Draft.33 follow-up CI 48686378172 passed. 222 new B1 review contexts (204 produc
 
 ## Reading/writing transfer contract (preparation)
 Draft.36 CI 48687751053 passed. Added backward-compatible optional third reading/writing practice task with its own public stimulus, unassisted transfer policy and separate private criterion; compiler, schema, reader, practice routing and diagnostic collision checks updated. No new content or version change in this preparatory commit. Next populate all 51 reading/writing outcomes. CI pending. No new release gate passed.
+
+## Draft.37 A0–A2 reading/writing teaching and transfer
+23 A0–A2 reading/writing cases expanded with individual teaching guidance and a third unassisted practice transfer task with a distinct source/scenario and private criteria. Original two tasks and IDs retained. 5,599 practice prompts including 1,482 lexical review variants (4,117 base + 1,482 optional). No expert review, difficulty equivalence or mastery claim. CI pending. Next extend B1–C1. No release gates promoted; V1 unchanged.

@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Понять простое описание человека или места",
-  "instructions": "Отделяй описание человека от описания места.",
+  "instructions": "Отделяй описание человека от описания места.\nНайди героя, место, занятие и детали; не требуй дословного перевода. При ошибке верни к строке.",
   "domain": "reading",
   "stimulus": "Lena lives in a small flat near a park. She is a nurse and works at a hospital. Her brother lives with her. The flat has two bedrooms and a small kitchen.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Где работает Омар? Кто живёт в другом городе? Что есть в саду?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Omar lives in a house near the river. He works in a bakery. His sister lives in another town. He has a small garden with two apple trees. On Sundays, he visits his sister."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

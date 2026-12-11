@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Написать короткое представление о себе",
-  "instructions": "Для короткого знакомства достаточно I am, My name is и I live in.",
+  "instructions": "Для короткого знакомства достаточно I am, My name is и I live in.\nПример на других данных: I'm Eva. I'm from Italy. I live in Rome. I like music. Объясни эквивалентность I am и I'm; не требуй повторять образец.",
   "domain": "writing",
   "stimulus": "Напиши знакомство для нового ученика. Можно использовать вымышленные данные.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.writing.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши 3–4 короткие фразы от его лица.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Ты представляешь вымышленного ученика: Kai, Japan, Hamburg, likes football."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

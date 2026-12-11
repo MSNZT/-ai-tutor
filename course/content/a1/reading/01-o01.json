@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Найти нужную информацию в меню и объявлении",
-  "instructions": "При поиске информации сначала прочитай вопрос, затем найди нужную строку.",
+  "instructions": "При поиске информации сначала прочитай вопрос, затем найди нужную строку.\nСначала найти строку блюда, затем цену и ограничения. Отдельно объясни £2.50 как два фунта пятьдесят пенсов.",
   "domain": "reading",
   "stimulus": "Sunny Café: Soup £4.50; sandwich £5.20; tea £1.80; coffee £2.40. Lunch: 12–3 pm. Notice: Card payments only.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a1.reading.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Сколько стоят салат и сок? Можно ли купить пасту в 16:00? Как оплатить?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Green Café\nPasta €6; Salad €4; Water €1.50; Juice €2.\nOpen 11:00–15:30.\nCash only."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

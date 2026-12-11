@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Понять назначение простой вывески",
-  "instructions": "На вывеске ищи действие или назначение места.",
+  "instructions": "На вывеске ищи действие или назначение места.\nНа примере OPEN/CLOSED объясни, что короткая надпись часто сообщает действие или состояние. Проверяй практический смысл.",
   "domain": "reading",
   "stimulus": "ENTRANCE → / EXIT ← / NO ENTRY — STAFF ONLY.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.a0.reading.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Что здесь просят делать? Что запрещено?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "LIBRARY\nQUIET PLEASE\nNO FOOD"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/a0_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

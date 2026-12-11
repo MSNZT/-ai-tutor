@@ -7,7 +7,7 @@
       "level": "A2",
       "domain": "reading",
       "title": "Понять содержание простого письма",
-      "strategy": "Сначала определи отправителя и цель письма, затем условия.",
+      "strategy": "Сначала определи отправителя и цель письма, затем условия.\nРазбери структуру письма: причина, условия, требуемое действие. Сначала общий смысл, затем сроки, цена, исключения.",
       "stimulus": "Dear Alex, your room is ready from 2 pm on Friday. Breakfast is included, but parking costs €8 per day. If you arrive after 9 pm, call us before you travel. The main door closes at 9. Kind regards, River Hotel.",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Что делать при прибытии после девяти и сколько стоит парковка?",
           "criterion": "Позвонить заранее; €8 в день."
+        },
+        {
+          "modality": "text",
+          "prompt": "Зачем написано письмо? Назови цену, срок и действие, если прийти не получится.",
+          "criterion": "Велосипед готов во вторник после 15; €45, трос включён; до вечера четверга; ответить на письмо.",
+          "stimulus": "Dear Riley,\nYour bike is ready for collection on Tuesday after 3 pm. The repair costs €45, including the new brake cable. Please collect it by Thursday evening. If you cannot come, reply to this email to arrange another date.\nBest wishes, Cycle Workshop"
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "A2",
       "domain": "reading",
       "title": "Извлечь правила и инструкции",
-      "strategy": "В инструкции выделяй глаголы и порядок действий.",
+      "strategy": "В инструкции выделяй глаголы и порядок действий.\nРазбери first/before/after/until и отрицательное условие на отдельном примере. Восстанови порядок действий.",
       "stimulus": "To return the router: turn it off, disconnect the cable, put the router and power adapter in the box. Attach the return label to the outside. Keep the receipt from the parcel shop until you receive confirmation.",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Что делать с квитанцией?",
           "criterion": "Хранить до подтверждения возврата."
+        },
+        {
+          "modality": "text",
+          "prompt": "Что проверить до подписи? Что и к какому сроку вернуть? Что делать при повреждении?",
+          "criterion": "Зарядку; ноутбук и зарядку до 17; сообщить сотруднику до ухода от стойки.",
+          "stimulus": "To borrow a laptop, show your library card at reception. Check the charger is included before signing the form. Return both items by 5 pm. If anything is damaged, tell a member of staff before leaving the desk."
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "A2",
       "domain": "reading",
       "title": "Понять главную мысль простой статьи или рассказа",
-      "strategy": "Отличай центральное событие от отдельных примеров.",
+      "strategy": "Отличай центральное событие от отдельных примеров.\nНачни с вопроса «что изменилось и почему?». Отделяй результат от примеров; подбирай заголовок и подкрепляй текстом.",
       "stimulus": "When a new bike repair shop opened in our neighbourhood, many people thought it would only sell bikes. Instead, the owner started free repair classes on Sundays. Students bring old bikes and learn to fix them. Some people now cycle to work instead of taking the bus. The shop has become a place where neighbours meet and share skills.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Какой пример показывает влияние на повседневную жизнь?",
           "criterion": "Некоторые стали ездить на работу на велосипеде вместо автобуса."
+        },
+        {
+          "modality": "text",
+          "prompt": "Придумай заголовок, объясни основную мысль и назови проблему.",
+          "criterion": "Школьный сад из пустого двора; практическое обучение/совместный уход; нужно финансирование инструментов.",
+          "stimulus": "A local school had an unused courtyard. Instead of leaving it empty, pupils and teachers created a small garden. They planted herbs, built benches and began holding outdoor lessons. At first, only one class used the garden. Now several classes take turns looking after it. The school still has to find money for new tools, but teachers say the garden gives pupils a practical way to learn about plants."
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "A2",
       "domain": "reading",
       "title": "Восстановить последовательность событий",
-      "strategy": "Временные связки важнее порядка предложений в пересказе.",
+      "strategy": "Временные связки важнее порядка предложений в пересказе.\nПорядок предложений не обязательно равен порядку событий. Покажи before/after и had already на отдельной временной линии.",
       "stimulus": "By the time Eva arrived at the station, her train had already left. She had stopped to buy a ticket after leaving home. First she checked the next departure, then called her friend. Finally she took a bus.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Почему она проверила следующий поезд?",
           "criterion": "Её поезд уже ушёл."
+        },
+        {
+          "modality": "text",
+          "prompt": "Расположи: упаковал сумку, приехал в центр, сестра принесла карту, позвонил, присоединился.",
+          "criterion": "Упаковал; приехал; позвонил; сестра принесла; присоединился.",
+          "stimulus": "When Ben reached the sports centre, he realised he had left his membership card at home. He had packed his bag before breakfast but forgotten the card. He called his sister, who brought it to the centre. He joined the class ten minutes late."
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "A2",
       "domain": "reading",
       "title": "Различить требования и необязательные действия",
-      "strategy": "Must/mustn't — требование/запрет, don't have to — необязательно.",
+      "strategy": "Must/mustn't — требование/запрет, don't have to — необязательно.\nНа отдельном примере сравни must, mustn't, don't have to, may/can. Оценивай практическое значение.",
       "stimulus": "Library workshop: All visitors must register at the desk. You mustn't bring drinks into the computer room. You don't have to bring a laptop; computers are available. You can borrow headphones if you need them.",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Нужен ли свой ноутбук и обязательны ли наушники?",
           "criterion": "Нет; компьютеры есть, наушники можно взять по необходимости."
+        },
+        {
+          "modality": "text",
+          "prompt": "Назови обязательное, запрещённое, необязательное и условно разрешённое действие.",
+          "criterion": "Вымыть руки; нельзя духовку без инструктора; ингредиенты не обязательны; остатки при наличии контейнера.",
+          "stimulus": "Community kitchen: You must wash your hands before cooking. You must not use the oven without an instructor. You do not have to bring ingredients. You may take leftovers home if you have a container."
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "A2",
       "domain": "writing",
       "title": "Написать связный короткий рассказ",
-      "strategy": "Связный рассказ имеет начало, событие и результат; используй временные связки.",
+      "strategy": "Связный рассказ имеет начало, событие и результат; используй временные связки.\nПлан: когда/где, проблема, действие, результат, реакция. После черновика проверить последовательность и 2–3 ключевые формы.",
       "stimulus": "Во время поездки ты потерял кошелёк, попросил помощи и нашёл его в кафе.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Добавь короткий абзац о том, что сделаешь иначе в следующий раз.",
           "criterion": "Реалистичный план, связанный с потерей кошелька."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 80–110 слов, передай события и эмоции.",
+          "criterion": "Дождь, кафе, знакомство, ожидание, продолжение прогулки; связность, времена, реакция.",
+          "stimulus": "На прогулке начался сильный дождь. Вы укрылись в маленьком кафе, познакомились с хозяином и дождались солнца. Прогулка продолжилась."
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "A2",
       "domain": "writing",
       "title": "Написать запрос о бронировании",
-      "strategy": "Запрос о бронировании включает даты, число гостей, нужные условия и вопрос о цене.",
+      "strategy": "Запрос о бронировании включает даты, число гостей, нужные условия и вопрос о цене.\nРазбери даты, гостей, тип размещения, дополнительные условия, подтверждение. Покажи вежливые начала на другом запросе.",
       "stimulus": "Нужен номер на двоих с 12 по 15 мая, позднее заселение около 22:00.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Отель отвечает, что стойка закрыта в 21:00. Уточни альтернативный способ получить ключ.",
           "criterion": "Конкретный вежливый вопрос о ключе/самостоятельном заселении."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши письмо 75–110 слов.",
+          "criterion": "Даты, две кровати, Wi-Fi, багаж, общая цена, вежливый тон.",
+          "stimulus": "Нужен хостел с 8 по 11 сентября для двух друзей. Нужны две отдельные кровати, уточни Wi-Fi, хранение багажа до заселения и общую цену."
         }
       ]
     },
@@ -133,7 +175,7 @@
       "level": "A2",
       "domain": "writing",
       "title": "Написать сообщение с объяснением проблемы и просьбой",
-      "strategy": "Опиши факт, последствие и конкретную просьбу; не переходи на обвинения.",
+      "strategy": "Опиши факт, последствие и конкретную просьбу; не переходи на обвинения.\nСтруктура обращения: факт, идентификатор, последствия, желаемое действие. Отличай просьбу от обвинения.",
       "stimulus": "Ты заказал наушники, но получил другую модель. Номер заказа 5831.",
       "tasks": [
         {
@@ -143,6 +185,12 @@
         {
           "prompt": "Поддержка просит фото и удобное время связи. Ответь, когда сможешь отправить фото.",
           "criterion": "Уточняет сроки и время, не выдумывает уже отправленное фото."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши сообщение 70–100 слов.",
+          "criterion": "Номер, дефект, доставка вчера, замена, фото после 18, вежливость; не выдумывать причины.",
+          "stimulus": "Ты получил лампу с треснувшим основанием, заказ №L-702. Доставили вчера. Хочешь заменить лампу; можешь отправить фото сегодня после 18:00."
         }
       ]
     }
