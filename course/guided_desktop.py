@@ -21,7 +21,7 @@ class GuidedDesktopLesson:
     def capture(self,step):
         io=self.host.io
         # Context selects an STT policy, never inserts the expected answer.
-        short=step["kind"]!="personal" and all(len(x.split())==1 for x in step["accept"])
+        short=(self.host.level=="A0" if step["kind"]=="conversation" else step["kind"]!="personal" and all(len(x.split())==1 for x in step["accept"]))
         if hasattr(io,"set_guided_capture"):
             io.set_guided_capture(short,active=True)
         try:
@@ -65,12 +65,12 @@ class GuidedDesktopLesson:
         h.io.speak(step["cue"])
         h.port.checkpoint()
 
-    def complete_step(self,step):
+    def complete_step(self,step,feedback="Готово. Продолжаем."):
         h=self.host
         h.event("guided_step","completed",assisted=h.assisted)
         done=self.planner.next()
         h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
-        h.emit("feedback",text="Готово. Продолжаем.")
+        h.emit("feedback",text=feedback)
         if step.get("reply"):
             self.say(step["reply"])
         return True
@@ -125,7 +125,90 @@ class GuidedDesktopLesson:
         action,text=h.port.ask("confirm",("confirm","discard"),text=sample["text"])
         return text.strip() if action=="confirm" and text.strip() else None
 
+    def conversation_step(self,lesson,step):
+        if __package__:
+            from .guided_conversation import public_turns
+            from .voice_practice import role_reply
+        else:
+            from guided_conversation import public_turns
+            from voice_practice import role_reply
+        h=self.host
+        h.current_task="task.guided."+step["id"]
+        h.assisted=False
+        h.event("guided_step","presented")
+        task=h.store.course.public_task(step["target"],step["task_id"])
+        stimulus=task.get("stimulus","")
+        h.context={"title":lesson["title"],"goal":lesson["goal"],
+                   "prompt":step["instruction"],"mode":"guided","step_kind":"conversation","stimulus":stimulus}
+        h.emit("lesson",title=lesson["title"],lines=[],details=[])
+        h.emit("task",id=h.current_task,prompt=step["instruction"],stimulus=stimulus,options=[],oral=True,has_audio=False)
+        self.say(step["instruction"])
+        turns=[]
+        fixed=step["cues"]
+        role=None if fixed else h.store.role_for_task(step["task_id"])
+        # Teacher supplies the context, never a new random assignment.
+        for index in range(step["max_turns"]):
+            if fixed:
+                cue=fixed[index]
+            else:
+                try:
+                    reply=role_reply(h.evaluate,task,role,public_turns(turns),level=h.level,
+                                    min_learner_turns=step["min_turns"],max_learner_turns=step["max_turns"])
+                except Exception:
+                    return self.pending("Не удалось продолжить диалог. Попробуем позже.")
+                if reply["status"]=="finish":
+                    if reply["reply"].strip():
+                        self.say(reply["reply"])
+                    break
+                cue=reply["reply"]
+            h.context["dialogue_cue"]=cue
+            self.say(cue)
+            for _ in range(5):
+                h.port.checkpoint()
+                sample=self.capture(step)
+                if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
+                    h.emit("notice",text="Не получил подтверждённую реплику. Попробуй ещё раз.")
+                    continue
+                text=self.review_mismatch(step,sample) if h.level=="A0" else sample["text"]
+                if text is None:
+                    continue
+                if len(text)>1000:
+                    h.emit("notice",text="Реплика слишком длинная для одного хода. Раздели её на части.")
+                    continue
+                intent=speech_intent(text)
+                russian=any("а"<=c.lower()<="я" or c.lower()=="ё" for c in text)
+                if intent=="skip":
+                    return self.pending("Диалог сохранён как незавершённый. В следующий раз начнём его сначала.")
+                if intent=="replay":
+                    self.say(cue)
+                    continue
+                if intent=="help" and (russian or h.level=="A0"):
+                    h.assisted=True
+                    h.help(text)
+                    self.say(step["hint"])
+                    self.say(cue)
+                    continue
+                turns.extend(({"role":"interlocutor","text":cue},
+                              {"role":"learner","text":text,"confirmed":True}))
+                break
+            else:
+                return self.pending("Не удалось получить реплику. Диалог пока не завершён.")
+        try:
+            result=self.planner.observe_conversation(step["id"],turns=turns,evaluate=h.evaluate)
+        except (ValueError,KeyError):
+            return self.pending("Не удалось проверить результат диалога. Шаг не засчитан.")
+        feedback=result["feedback_ru"]
+        if result["accepted"]:
+            if step["closing"]:
+                self.say(step["closing"])
+            return self.complete_step(step,feedback)
+        h.emit("feedback",text=feedback)
+        self.say(feedback)
+        return self.pending("Цель диалога пока не подтверждена. Вернёмся к этой ситуации позже.")
+
     def step(self,lesson,step):
+        if step["kind"]=="conversation":
+            return self.conversation_step(lesson,step)
         if input_mode(step)!="speech":
             return self.board_step(lesson,step)
         h=self.host
