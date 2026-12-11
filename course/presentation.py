@@ -1,6 +1,6 @@
 """Learner-facing presentation aids, separate from scoring and teacher notes.
 
-The A0 guide is a separately versioned draft presentation layer. It does not
+Each authored level guide is a separately versioned draft presentation layer. It does not
 change authored tasks, manifest pins, diagnostic evidence, or mastery criteria.
 """
 import json
@@ -10,14 +10,18 @@ class TeachingPresentation:
     def __init__(self,course):
         self.course=course
         root=course.package.root
-        data=json.loads((root/"authoring"/"presentation"/"a0.json").read_bytes())
-        expected={o["id"] for o in course.package.outcomes() if o["level"]=="A0"}
-        if set(data)!={"schema_version","version","status","guides"} or data["schema_version"]!=1 or data["version"]!="a0-presentation-v1" or data["status"]!="draft" or set(data["guides"])!=expected:
-            raise ValueError("Invalid A0 learner presentation coverage")
-        self.guides=data["guides"]
-        for oid,row in self.guides.items():
-            if set(row)!={"explanation","example"} or not all(isinstance(s,str) and 0<len(s.strip())<=500 for s in row.values()):
-                raise ValueError("Invalid learner guide: "+oid)
+        self.guides={}
+        self.levels=("A0","A1","A2")
+        for level in self.levels:
+            key=level.lower()
+            data=json.loads((root/"authoring"/"presentation"/(key+".json")).read_bytes())
+            expected={o["id"] for o in course.package.outcomes() if o["level"]==level}
+            if set(data)!={"schema_version","version","status","guides"} or data["schema_version"]!=1 or data["version"]!=key+"-presentation-v1" or data["status"]!="draft" or set(data["guides"])!=expected:
+                raise ValueError("Invalid learner presentation coverage: "+level)
+            for oid,row in data["guides"].items():
+                if set(row)!={"explanation","example"} or not all(isinstance(s,str) and 0<len(s.strip())<=500 for s in row.values()):
+                    raise ValueError("Invalid learner guide: "+oid)
+            self.guides.update(data["guides"])
     @staticmethod
     def _details(lesson):
         result=[]

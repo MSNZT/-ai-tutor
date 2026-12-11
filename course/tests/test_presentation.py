@@ -14,10 +14,12 @@ class TeachingPresentationTests(unittest.TestCase):
         cls.p=TeachingPresentation(cls.c)
     def action(self,target,mode="new"):
         return {"action":"teach","target":target,"teaching_mode":mode}
-    def test_all_a0_goals_have_separate_learner_guides(self):
-        self.assertEqual(len(self.p.guides),57)
+    def test_all_authored_goals_have_separate_learner_guides(self):
+        expected={o["id"] for o in self.c.package.outcomes() if o["level"] in self.p.levels}
+        self.assertEqual(set(self.p.guides),expected)
+        self.assertEqual(self.p.levels,("A0","A1","A2"))
         for t in self.c.targets.values():
-            if t["level"]=="A0":
+            if t["level"] in self.p.levels:
                 g=self.p.for_action(self.action(t["id"]))
                 self.assertTrue(g["lines"])
                 self.assertNotIn(self.c.lesson(t["id"])["instructions"],g["lines"])
@@ -41,3 +43,15 @@ class TeachingPresentationTests(unittest.TestCase):
         self.assertNotIn("Hi there!",str(g))
         self.assertNotIn("See you later!",str(g))
         self.assertNotIn("clip_id",g)
+
+    def test_a1_a2_examples_show_specific_contrasts(self):
+        for oid,parts in (
+            ("en.a1.grammar.01.o03",("does","начальной форме")),
+            ("en.a1.grammar.03.o03",("some","any")),
+            ("en.a2.grammar.01.o05",("Past Simple","Present Perfect")),
+            ("en.a2.grammar.03.o01",("mustn't","don't have to")),
+            ("en.a2.lexis.03.o03",("Gonna","wanna")),
+        ):
+            guide=self.p.guides[oid]
+            for part in parts:
+                self.assertIn(part,guide["explanation"])
