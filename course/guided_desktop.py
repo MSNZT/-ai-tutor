@@ -4,11 +4,11 @@ Only the authored next step can be observed. No LLM-generated assignments,
 no translation before modeling, no advance from silence or STT uncertainty.
 """
 if __package__:
-    from .lesson_planner import LessonPlanner
+    from .lesson_planner import LessonPlanner,input_mode
     from .desktop_protocol import SessionControl
     from .desktop_lesson import speech_intent
 else:
-    from lesson_planner import LessonPlanner
+    from lesson_planner import LessonPlanner,input_mode
     from desktop_protocol import SessionControl
     from desktop_lesson import speech_intent
 
@@ -23,12 +23,12 @@ class GuidedDesktopLesson:
         # Context selects an STT policy, never inserts the expected answer.
         short=step["kind"]!="personal" and all(len(x.split())==1 for x in step["accept"])
         if hasattr(io,"set_guided_capture"):
-            io.set_guided_capture(short)
+            io.set_guided_capture(short,active=True)
         try:
             return self.host.raw_capture()
         finally:
             if hasattr(io,"set_guided_capture"):
-                io.set_guided_capture(False)
+                io.set_guided_capture(False,active=False)
     def prompt(self,step):
         self.say(step["instruction"])
         if step["cue"]:
@@ -57,7 +57,77 @@ class GuidedDesktopLesson:
         self.host.event("guided_step","pending")
         return False
 
+    def play_hidden(self,step):
+        # TTS is formative here. Do not send the answer to the tutor
+        # transcript, board, provider or local report.
+        h=self.host
+        h.port.checkpoint()
+        h.io.speak(step["cue"])
+        h.port.checkpoint()
+
+    def complete_step(self,step):
+        h=self.host
+        h.event("guided_step","completed",assisted=h.assisted)
+        done=self.planner.next()
+        h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"])
+        h.emit("feedback",text="Готово. Продолжаем.")
+        if step.get("reply"):
+            self.say(step["reply"])
+        return True
+
+    def board_step(self,lesson,step):
+        h=self.host
+        kind=step["kind"]
+        mode=input_mode(step)
+        h.current_task="task.guided."+step["id"]
+        h.assisted=False
+        h.event("guided_step","presented")
+        h.context={"title":lesson["title"],"goal":lesson["goal"],
+                   "prompt":step["instruction"],"mode":"guided","step_kind":kind,
+                   "stimulus":step["stimulus"]}
+        h.emit("lesson",title=lesson["title"],lines=[step["stimulus"]] if kind=="study" else [],details=[])
+        if kind!="study":
+            h.emit("task",id=h.current_task,prompt=step["instruction"],
+                   stimulus=step["stimulus"],options=step.get("options",[]),
+                   oral=False,has_audio=bool(step["cue"]))
+        self.say(step["instruction"])
+        if step["cue"]:
+            self.play_hidden(step)
+        actions=("continue","question") if kind=="study" else ("answer","question","skip")+ (("replay",) if step["cue"] else ())
+        for _ in range(10):
+            # Do not let hands-free timeouts replace a written response.
+            h.status("thinking")
+            action,value=h.ask("teaching" if kind=="study" else "guided_answer",actions)
+            if action=="question":
+                h.assisted=True
+                h.question()
+                continue
+            if action=="replay":
+                self.play_hidden(step)
+                continue
+            if action=="skip":
+                return self.pending("Этот шаг сохранён. Продолжим с него в следующий раз.")
+            answer="continue" if action=="continue" else value
+            if action in ("answer","continue") and self.planner.observe(step["id"],transcript=answer,confirmed=True,source=mode):
+                return self.complete_step(step)
+            h.assisted=True
+            h.emit("notice",text=step["hint"])
+            self.say(step["hint"])
+        return self.pending("Сделаем паузу. Этот шаг сохранён.")
+
+    def review_mismatch(self,step,sample):
+        """Review the actual ASR output, never suggest an expected transcript."""
+        if sample.get("transcript_reviewed") is not False or self.planner.plan.matches(step,sample["text"]):
+            return sample["text"]
+        h=self.host
+        h.emit("notice",text="Проверь, правильно ли я расслышал твою реплику. Исправь только расшифровку, если нужно.")
+        h.status("confirming")
+        action,text=h.port.ask("confirm",("confirm","discard"),text=sample["text"])
+        return text.strip() if action=="confirm" and text.strip() else None
+
     def step(self,lesson,step):
+        if input_mode(step)!="speech":
+            return self.board_step(lesson,step)
         h=self.host
         h.current_task="task.guided."+step["id"]
         h.assisted=False
@@ -84,7 +154,9 @@ class GuidedDesktopLesson:
                 h.emit("notice",text="Не получил подтверждённую реплику. Я слушаю ещё раз.")
                 continue
             empty=0
-            text=sample["text"]
+            text=self.review_mismatch(step,sample)
+            if text is None:
+                continue
             # Exact taught answers take precedence over command words.
             # E.g. Yes and Okay are legitimate course responses.
             if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True):
