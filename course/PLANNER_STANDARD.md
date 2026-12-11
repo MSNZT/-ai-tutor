@@ -41,24 +41,59 @@ not for discovering what to teach next.
    without purpose. Keep guided rehearsal separate from later retrieval
    and genuinely independent transfer.
 
+## Phase progression and conversation
+
+Registry schema 2 requires each non-initial phase to identify the immediately
+preceding authored route in its level. No holes or implicit transitions
+between CEFR levels. The first-route digest is unchanged; later route hashes
+include the prerequisite digest. Runtime checks the profile's contiguous
+completed prefix for every prerequisite. On startup the native beta selects
+the first incomplete authored A0 phase, using the same profile and DB. An
+unwritten phase is not filled by the exercise queue. Completing a guided
+route is not independent evidence or level certification.
+
+Schema 2 A0 routes require each dialogue cue, response and authored tutor
+reply to be a previously modeled expression. A personal name slot references
+a full previously modeled example; name-slot syntax is formative, not name
+verification. Replies occur after the learner's confirmed response, so a
+question addressed to the tutor receives an answer. Ordinary recall and
+contextual responses accept deterministic unambiguous full/contraction
+equivalences; modeled repetition and explicit strict-form drills do not.
+Cardinal ASR digits 0–100 normalize to words in speech responses only.
+There is no fuzzy correction toward the expected response.
+
+Recovery stays on the current step. Replay repeats the current cue without
+revealing a new answer. Genuine meaning/grammar questions get a bounded
+provider explanation and then the original task; explicit difficulty uses
+a complete taught scaffold. Unconfirmed samples cannot count as questions,
+answers or progress. Mixed nonanswers have a bounded turn budget. Pending
+steps remain resumable. Dialogue replies and the session closing message
+are not graded evidence.
+
 ## Current implementation and limits
 
-A0 phase 01 foundation route: 8 short lessons, 62 ordered steps; model,
-recall, contextual response and personal name slot. The loader checks
-route identity, mapped outcomes and known-response prerequisites.
-This is a guided foundation, NOT completion of all 10 phase outcomes:
-formal reviewed listening, broader vocabulary, grammar contrasts,
-independent writing/reading and acoustic assessment need curated routes
-and appropriate evidence. A0 phases 02–04 and A1–C1 are not yet authored
-as guided routes. Do not silently use the exercise bank to fill this gap.
-Before extending a route, author and validate its vocabulary and model
-prerequisites, meaningful interactions, clarification and remedial paths,
-spaced transfer, and explicit capability requirements. For later levels
-support adaptive lesson branches with a bounded known-language envelope,
-not fixed repetition-only dialogues. Confirm real learner usability before
-declaring any level finished.
+| Guided phase | Lessons | Steps | Mapped outcomes / phase outcomes |
+| --- | ---: | ---: | ---: |
+| A0 01 foundation | 8 | 62 | 9 / 10 |
+| A0 02 personal information | 10 | 79 | 11 / 21 |
 
-The old practice/diagnostic records remain available. Native beta uses a
-new guided profile, with a separate ordered progress table in the same DB.
+A0 phase 02 includes questions about names, be negation and short answers,
+country versus current location, professions, numbers 0–10 and a few ages,
+and a supported final exchange. Nine authored tutor replies close learner
+questions. The mapping is only an inventory of guided exposure, not evidence
+that the outcomes are comprehensively taught or independently mastered.
+Phase 01 content and hash remain unchanged.
+
+Remaining: letters, full cardinal range 0–100, new listening and spelling
+tasks with appropriate audio, form reading and writing, phonetic feedback,
+independent pragmatic transfer and retention. A0 phases 03–04 and A1–C1
+have no authored guided route yet. The runtime still uses bounded ordered
+guided steps; open-ended roleplay, adaptive branching and spaced transfer
+need their own explicit contracts before enabling higher levels. Do not
+silently use the exercise bank to fill this gap.
+
+The old practice/diagnostic records remain available. Native beta uses the
+guided profile, with a separate ordered progress table in the same DB.
 No automatic promotion or destructive migration. Manual submission and
-short-STT transcript review do not prove acoustic correctness.
+short-STT transcript review do not prove acoustic correctness. Actual
+Mac microphone, TTS, UI and learner validation remain required.
