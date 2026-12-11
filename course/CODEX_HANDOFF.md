@@ -92,8 +92,7 @@ items и отсутствующие guided sources в тестовом fixture.
 typed guided observations в learner snapshot across completed phase
 prefix. Нет записи в независимую practice history и нет автоматического
 разблокирования упражнений. 3 диалога уже имели явную case link; теперь
-226 шагов имеют лишь lesson-level scope вместо 237. Проверить новые
-регрессии в CI; не считать весь C03/P01 закрытым. Старые completion
+226 шагов имеют лишь lesson-level scope вместо 237. Регрессии подтверждены: commit `be994d991f2b58e1fc76a61fbe71b0c60232e0d0`, run `48825897519`, job `150126871424`: 263/263 Python tests, integrated audit artifact `16544667844`. Последующие коммиты документации не меняют этот проверенный код. Swift job queued; реальный Mac не проверен. Не считать весь C03/P01 закрытым. Старые completion
 без observation не конвертируются в экспозицию задним числом.
 
 ## Следующий рабочий блок: C02/C03/P01/P03
