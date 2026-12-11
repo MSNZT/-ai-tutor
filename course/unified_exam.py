@@ -53,6 +53,7 @@ class UnifiedExamStore:
         now=stamp(utc(self.d.clock()))
         aid=uuid.uuid4().hex
         with self.d._transaction() as db:
+            self.d._check_practice_access(db,profile)
             if self.d._active_form(db,profile):
                 raise ValueError("Resume or abandon active exam form")
             if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():

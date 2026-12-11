@@ -400,10 +400,19 @@ class PracticeStore:
                 if (due and used_reviews>=max_reviews) or (new_available and used_new>=max_new_targets)
                 else "no_eligible_target",**info}
 
+    def _check_diagnostic_access(self,db,profile):
+        # Shared learner database: BEGIN IMMEDIATE serializes both routes.
+        tables={r["name"] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('exposures','unified_forms')")}
+        if "unified_forms" in tables and db.execute("SELECT 1 FROM unified_forms WHERE profile=? AND status='active'",(profile,)).fetchone():
+            raise ValueError("Resume or abandon active exam form")
+        if "exposures" in tables and db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
+            raise ValueError("Resume or finish active diagnostic")
+
     def mark_taught(self,profile,target):
         check_profile(profile)
         now=self._now()
         with self._transaction() as db:
+            self._check_diagnostic_access(db,profile)
             taught,attempts=self._history(db,profile)
             if self._action(target,taught,attempts,now)["action"]!="teach":
                 raise ValueError("Target is not awaiting teaching")
@@ -413,6 +422,7 @@ class PracticeStore:
         check_profile(profile)
         now=self._now()
         with self._transaction() as db:
+            self._check_diagnostic_access(db,profile)
             taught,attempts=self._history(db,profile)
             active=next((r for rows in attempts.values() for r in rows if r["completed_at"] is None),None)
             a=self._action(target,taught,attempts,now)

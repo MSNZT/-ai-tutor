@@ -180,6 +180,10 @@ class ExposureStore:
     def _check_presentation(self,task):
         if task["modality"]!="text":
             raise ValueError("Non-text diagnostic requires modality-aware store")
+    def _check_practice_access(self,db,profile):
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='practice_attempts'").fetchone() and db.execute("SELECT 1 FROM practice_attempts WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
+            raise ValueError("Resume or finish active practice")
+
     def _active_form(self,db,profile):
         return db.execute("SELECT * FROM unified_forms WHERE profile=? AND status='active'",(profile,)).fetchone()
     def _check_form_access(self,db,profile,form_attempt_id,exposure_id=None):
@@ -202,6 +206,7 @@ class ExposureStore:
         self._check_presentation(self.diagnostic.public_task(task_id))
         now=utc(self.clock())
         with self._transaction() as db:
+            self._check_practice_access(db,profile)
             self._check_form_access(db,profile,form_attempt_id)
             item=None
             if form_attempt_id is not None:
