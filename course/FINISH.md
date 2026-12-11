@@ -1,0 +1,52 @@
+# V2 — preliminary finish and release boundary
+
+**Current baseline: draft.43.** Content is present across A0–C1, not yet
+pedagogically validated. This is a finish checklist, not permission to promote gates.
+
+## What already exists
+
+- 371 atomic goals in nine domains; 24 thematic phases across six levels.
+- 5,692 practice prompts (4,210 base + 1,482 optional lexical review variants).
+- 742 independent diagnostic items (371 initial + 371 delayed), including 12
+  draft full-form exams. Neither form equivalence nor thresholds are calibrated.
+- Standalone reader, practice/diagnostic/exam ledger, multimodal evidence
+  protocol, course session, learner profile and spacing planner.
+- 188 recording jobs; **0 reviewed recordings in the manifest**.
+- 1,482 authored sense/expression records including 101 number forms, not
+  a complete C1 vocabulary. 1,334 distinct non-number written expressions.
+
+## Finish 1: personal A0 pilot, explicit experimental mode
+
+1. Produce the A0 reviewed audio index outside the course; listen to every
+   required recording and check fidelity, intelligibility, direction, speakers,
+   tempo, answer leakage and rights. Unreviewed clips stay blocked.
+2. Connect existing local audio, STT and TTS adapters to the CourseSession
+   protocol. Transcript is not acoustic evidence. Abstain where no suitable
+   validated review is available. Preserve existing V1 route and profile.
+3. Exercise the complete first thematic phase with actual user responses,
+   without repeated correct phrases or unnecessary explanations. Include at
+   least one speech interaction, listening task, writing/reading response,
+   correction, resume and delayed check. Record failures and latency.
+4. Run provider grading on a reviewed mixed set (correct alternatives, errors,
+   ambiguity, irrelevant response, Russian explanation requests and real speech
+   evidence); inspect each error rather than use aggregate pass rate alone.
+5. Check offline Mac operation, data isolation and explicit migration/rollback.
+   If a required modality cannot run, label the pilot partial and do not claim
+   full A0 completion. No automatic level promotion.
+
+These are pilot acceptance checks, not a teacher-certified level. No extra
+architecture deliverable is mandatory merely because it might be useful later.
+
+## Finish 2: complete A0–C1 release
+
+- Review exact CEFR descriptor mapping, required lexical coverage, grammar,
+  communicative genre/length and difficulty; expand only substantiated gaps.
+- Review all 188 recordings and acoustic/interaction evidence on real devices.
+- Establish independent rubric examples and compare real provider performance,
+  calibration and form difficulty. Validate delayed checks and retention.
+- Run a documented real learner pilot with external methodological review,
+  pre/post evidence and longitudinal follow-up; complete compatibility and
+  packaging checks. All 66 manifest gates must pass with real evidence.
+
+Do not turn CI or a draft coverage count into pedagogical certification.
+The personal pilot and the complete production course are separate milestones.
