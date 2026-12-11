@@ -50,3 +50,5 @@ architecture deliverable is mandatory merely because it might be useful later.
 
 Do not turn CI or a draft coverage count into pedagogical certification.
 The personal pilot and the complete production course are separate milestones.
+
+Draft.43 audio preparation: AudioReview is a private single-writer local workflow for the existing render candidate index. Review is explicit per clip and per seven checks, requires reviewer notes, pins file hash and script; Mac CLI plays actual WAV via afplay before prompting. Mixed pending/failed/passed index is never supplied directly to ReviewedAudio; export a separate verified subset (no overwrite). No auto-approval, no actual listening or generated audio here, no promotion of gates. Four synthetic tests. Migration CI 48697087460 passed.
