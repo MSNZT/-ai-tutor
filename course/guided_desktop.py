@@ -93,7 +93,7 @@ class GuidedDesktopLesson:
         self.say(step["instruction"])
         if step["cue"]:
             self.play_hidden(step)
-        actions=("continue","question") if kind=="study" else ("answer","question","skip")+ (("replay",) if step["cue"] else ())
+        actions=(("continue","question") if kind=="study" else ("answer","question","skip")) + (("replay",) if step["cue"] else ())
         for _ in range(10):
             # Do not let hands-free timeouts replace a written response.
             h.status("thinking")
