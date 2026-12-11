@@ -11,7 +11,7 @@ class TeachingPresentation:
         self.course=course
         root=course.package.root
         self.guides={}
-        self.levels=("A0","A1","A2")
+        self.levels=("A0","A1","A2","B1","B2","C1")
         for level in self.levels:
             key=level.lower()
             data=json.loads((root/"authoring"/"presentation"/(key+".json")).read_bytes())

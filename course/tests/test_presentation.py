@@ -17,7 +17,8 @@ class TeachingPresentationTests(unittest.TestCase):
     def test_all_authored_goals_have_separate_learner_guides(self):
         expected={o["id"] for o in self.c.package.outcomes() if o["level"] in self.p.levels}
         self.assertEqual(set(self.p.guides),expected)
-        self.assertEqual(self.p.levels,("A0","A1","A2"))
+        self.assertEqual(self.p.levels,("A0","A1","A2","B1","B2","C1"))
+        self.assertEqual(len(self.p.guides),371)
         for t in self.c.targets.values():
             if t["level"] in self.p.levels:
                 g=self.p.for_action(self.action(t["id"]))
@@ -51,6 +52,17 @@ class TeachingPresentationTests(unittest.TestCase):
             ("en.a2.grammar.01.o05",("Past Simple","Present Perfect")),
             ("en.a2.grammar.03.o01",("mustn't","don't have to")),
             ("en.a2.lexis.03.o03",("Gonna","wanna")),
+        ):
+            guide=self.p.guides[oid]
+            for part in parts:
+                self.assertIn(part,guide["explanation"])
+
+    def test_advanced_guides_are_about_meaning_and_register(self):
+        for oid,parts in (
+            ("en.b1.grammar.02.o03",("Used to","get used to")),
+            ("en.b2.grammar.02.o04",("Needn't have","Didn't need to")),
+            ("en.c1.grammar.02.o01",("Hedging","доказательства")),
+            ("en.c1.pragmatics.02.o01",("интересов","нейтрально")),
         ):
             guide=self.p.guides[oid]
             for part in parts:
