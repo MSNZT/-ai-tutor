@@ -146,15 +146,15 @@ class LessonPlan:
                 return model["cue"]
         raise ValueError("Missing previously taught personal example")
     def matches(self,step,text):
-        value=spoken_normalize(text)
         if step["kind"]=="personal":
+            value=normalize(text)
             # Accept a name slot, never claim a name is acoustically correct.
             for prefix in step["accept"]:
                 if value.startswith(prefix+" "):
                     tail=value[len(prefix)+1:].split()
                     return 1<=len(tail)<=4 and all(re.fullmatch(r"[a-z]+(?:[-'][a-z]+)*",word) for word in tail)
             return False
-        return value in {spoken_normalize(answer) for answer in step["accept"]}
+        return spoken_normalize(text) in {spoken_normalize(answer) for answer in step["accept"]}
 
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS guided_lesson_steps(
