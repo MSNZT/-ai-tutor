@@ -139,6 +139,13 @@ class LessonPlan:
                     raise ValueError("Missing dialogue cue")
                 if kind=="recall" and step["cue"]:
                     raise ValueError("Recall must not reveal the answer")
+                # New A0 routes also bound the tutor's language. Familiar
+                # answers alone are insufficient if the question is unknown.
+                if self.level=="A0" and self.data["schema_version"]==2:
+                    if kind in ("respond","personal") and step["cue"] and normalize(step["cue"]) not in known:
+                        raise ValueError("Unintroduced dialogue cue")
+                    if step.get("reply") and normalize(step["reply"]) not in known:
+                        raise ValueError("Unintroduced dialogue reply")
                 self.steps[step["id"]]=(lesson,step)
         if not self.steps:
             raise ValueError("Empty guided lesson route")
@@ -166,6 +173,10 @@ class LessonPlan:
             for prefix in step["accept"]:
                 if value.startswith(prefix+" "):
                     tail=value[len(prefix)+1:].split()
+                    if not tail or tail[0] in _ONES or tail[0] in _TENS[2:] or tail[0] in {"hundred","here","there","tired","cold"}:
+                        return False
+                    if len(tail)>1 and tail[0] in {"not","a","an","from","in","at"}:
+                        return False
                     return 1<=len(tail)<=4 and all(re.fullmatch(r"[a-z]+(?:[-'][a-z]+)*",word) for word in tail)
             return False
         return spoken_normalize(text) in {spoken_normalize(answer) for answer in step["accept"]}
