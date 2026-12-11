@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Вывести значение незнакомого слова по контексту",
-  "instructions": "Для незнакомого слова используй соседние предложения, противопоставление и примеры.",
+  "instructions": "Для незнакомого слова используй соседние предложения, противопоставление и примеры.\nНаучи использовать контекстные подсказки: определение, контраст, пример, последствия. Догадка может быть приблизительной; не требуй точного словарного перевода.",
   "domain": "reading",
   "stimulus": "The campsite was rather secluded. The nearest village was five kilometres away, and there were no other houses nearby. We enjoyed the quiet, although buying food meant a long walk.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.02.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Что примерно означает cumbersome? Назови две независимые подсказки и предложи простой английский синоним.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Our old tent was cumbersome. It took two people to carry it, and we had to take several poles out of the bag before setting it up. For a short walking trip, a lighter model would have been much more practical."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

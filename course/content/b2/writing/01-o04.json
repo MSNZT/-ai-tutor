@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Самостоятельно отредактировать текст по регистру и логике",
-  "instructions": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.",
+  "instructions": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.\nРедактируй в два прохода: сначала факты, ограничения и логика, затем грамматика, регистр и связки. Не усиливай исходные данные при стилистической правке.",
   "domain": "writing",
   "stimulus": "Draft: Hey, the new app is obviously better because 12 people tried it. Nobody checked the old app. We should totally launch it everywhere, and the users was happy. The survey asked only about loading speed.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o04.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Перепиши для отчёта 80–120 слов. Затем кратко укажи три исправления.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Draft: Our new volunteer scheme is a total success. Twenty people registered and twelve attended the first event. We didn't count how many came back, but it clearly improves community participation. The coordinator suggested to run more events and recruiting extra volunteers. The cost of the events were not recorded."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

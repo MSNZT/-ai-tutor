@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Написать предложение или обзор для заданной аудитории",
-  "instructions": "Предложение для конкретной аудитории учитывает потребности, ресурсы, риски и критерии успеха.",
+  "instructions": "Предложение для конкретной аудитории учитывает потребности, ресурсы, риски и критерии успеха.\nОпредели аудиторию и решение, которое от неё требуется. Proposal должен сравнить варианты и назвать ресурсы, риски, условия, измеримый следующий шаг. Не выдавай предложения за уже одобренные решения.",
   "domain": "writing",
   "stimulus": "Небольшая библиотека хочет организовать бесплатный разговорный клуб. Доступны одна комната, два волонтёра и два часа в неделю. Цель — участие новичков и продвинутых учеников.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши proposal 220–280 слов директору: модель доступа, расписание, правила, риски и способ оценки, не выдумывая бюджет.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A neighbourhood community centre has one unused room and a modest budget, with no confirmed cost estimates. It wants to support residents who need a quiet place to study or attend online interviews. Opening the room could conflict with existing evening activities."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

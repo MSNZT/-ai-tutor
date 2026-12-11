@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сделать обоснованный вывод",
-  "instructions": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.",
+  "instructions": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.\nРазличай наблюдаемый результат и его объяснение. На отдельном примере покажи, почему совпадение по времени не устанавливает причину.",
   "domain": "reading",
   "stimulus": "The bus company introduced an express service on Monday. During its first week, average travel time on the route fell by ten minutes. Passenger numbers remained almost unchanged. The company did not record delays caused by roadworks, which ended on the same Monday.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Какой вывод поддержан числами? Какие есть альтернативные объяснения? Какие данные помогли бы их различить?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A gym introduced a shorter membership application in September. The number of completed applications rose from 80 in August to 105 in September. In the same month, the gym also reduced the joining fee and began advertising at a nearby college. The manager has not recorded how applicants heard about the gym."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

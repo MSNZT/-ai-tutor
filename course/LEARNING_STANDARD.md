@@ -45,3 +45,5 @@ Draft.35: B2 lexical review preserves separate polysemous sense identifiers and 
 Draft.36: contextual rotation now covers every existing lexical sense across A0–C1. All observations remain practice; no additional exposure is an automatic proof of mastery.
 
 Draft.37: reading/writing practice may have a third task with its own stimulus and no assistance; preceding case stimulus must not be substituted. It is still practice and not an independent diagnostic. Original two tasks keep their context.
+
+Draft.38: all reading/writing outcomes have fresh third practice contexts. Long-form writing uses task-specific requirements and qualitative criteria, not one exact answer. Difficulty and grading remain uncalibrated; no automatic CEFR award.

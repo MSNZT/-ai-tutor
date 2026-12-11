@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Аргументировать с точными переходами, стилем и языком",
-  "instructions": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.",
+  "instructions": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.\nПострой цепочку claim → warrant → example → limitation. Контраргумент должен быть сильным и честным, а переходы отражать логические отношения, а не просто демонстрировать словарь.",
   "domain": "writing",
   "stimulus": "Question: Should public organisations publish all internal performance indicators? Consider transparency, privacy and incentives; no empirical data supplied.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши аргументированное эссе 260–330 слов. Определи критерии, признай сильное возражение, предложи условия и обоснуй вывод.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Should universities restrict the use of AI writing tools in assessed work? Consider learning, accessibility, academic integrity and the difference between assistance and substitution. No institutional policy or empirical data are supplied."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

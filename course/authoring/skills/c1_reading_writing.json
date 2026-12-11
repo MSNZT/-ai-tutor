@@ -7,7 +7,7 @@
       "level": "C1",
       "domain": "reading",
       "title": "Понять объёмный сложный текст разных жанров",
-      "strategy": "Отслеживай развёртывание аргумента, жанр и статус каждого утверждения; сравнивай текстовые свидетельства, а не общие знания.",
+      "strategy": "Отслеживай развёртывание аргумента, жанр и статус каждого утверждения; сравнивай текстовые свидетельства, а не общие знания.\nРаботай с аргументативной архитектурой, не только деталями: тезис, развитие, смена перспективы, контраргумент, нормативный вопрос. Попроси сформулировать различие между описательным и оценочным выводом.",
       "stimulus": "The architecture of inconvenience\nA city's digital services are often judged by how efficiently a request can be completed. Such a measure is attractive: completion times can be logged automatically, compared across departments and translated into a clear target. The difficulty is that the measure begins only after a resident has reached the relevant form. It says remarkably little about those who never locate the service, abandon the process before logging in, or ask a relative to complete it on their behalf.\nOne department recently introduced an online application that reduced the average time recorded for successful submissions. The improvement was real within the boundaries of the measurement. What remained uncertain was whether the service had become easier to access overall. A telephone helpline reported more enquiries about eligibility, while community organisations described spending additional time helping residents create accounts. Neither observation established that the new form was responsible: the application coincided with changes to eligibility rules and a publicity campaign. But the observations exposed a gap between the official indicator and the experience that the indicator was supposed to represent.\nThe problem is not an argument against measurement. On the contrary, an institution that cannot describe the consequences of its decisions is poorly equipped to improve them. Nor is the solution simply to collect every conceivable indicator. Measurement has costs, and indicators themselves influence behaviour. A department rewarded for successful submissions may have little incentive to investigate failed attempts; one judged solely on call volumes may discourage useful conversations. The question is whether the measures chosen make the institution more attentive to its purpose or merely more efficient at reporting activity.\nAn alternative approach would combine completion data with a small, deliberately diverse sample of journeys, including unsuccessful ones. It would also ask whether costs had been transferred from the institution to residents and intermediaries. Such an approach would not produce a single reassuring number. It might, however, expose the kinds of inconvenience that an apparently successful reform can conceal. The distinction matters because a public service is not merely a transaction: it is a means of exercising an entitlement. The value of speed depends on who is able to reach the starting line. ",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Объясни две альтернативные причины роста обращений и почему предлагаемый дизайн измерения лучше.",
           "criterion": "Изменение критериев и рекламная кампания; выборка успешных/неуспешных путей и учёт внешних затрат расширяют измерение, но не гарантируют причинность."
+        },
+        {
+          "modality": "text",
+          "prompt": "Синтезируй тезис в 90–130 словах. Объясни три подхода к неопределённым данным, риск структурированных данных и критерии оценки проекта.",
+          "criterion": "Цифровизация улучшает доступ, но классификация создаёт видимость уверенности; пустые поля снижают обнаружение, probable labels могут теряться, несколько вариантов с основаниями делают неопределённость видимой ценой поддержки; копирование отделяет данные от оговорок; сканы, нерешённые идентификации, revisions; поиск и способность различать документированный факт и предположение. Не объявлять архив недостоверным в целом.",
+          "stimulus": "The value of leaving something unfinished\nA regional museum recently began a project to digitise a collection of letters written by people who had emigrated from the area during the nineteenth century. Its curators initially presented digitisation as a means of improving access. Researchers who could not travel would be able to consult the letters online, and members of the public could search for references to particular places and occupations. The project attracted support from both academic institutions and local families, many of whom had donated material to the museum over the years.\nThe first difficulties emerged not from the technical process of scanning the letters but from the decision about how they should be described. Some letters referred to people by nicknames that could not be linked confidently to a particular individual. Others contained place names that no longer appeared on modern maps. A searchable database requires categories, and categories can create an impression of certainty that the original documents do not justify. Assigning a letter to a specific family, for instance, might make it easier to find while simultaneously giving a tentative identification the appearance of an established fact.\nOne suggestion was to leave uncertain fields empty. This would avoid misleading users, but it would also make potentially valuable connections harder to discover. Another was to include probable identifications accompanied by a confidence label. The difficulty with that approach was that users might overlook the label when copying information into family histories or other publications. A third option was to retain multiple possible identifications, together with a brief explanation of the evidence for each. Although more demanding to maintain, it would make disagreement visible rather than treating it as a defect to be eliminated.\nThe curators came to recognise that a digital collection does not merely reproduce an existing archive. The design of its search tools and descriptions influences which questions can be asked and which answers appear authoritative. This does not mean that digital access is inherently less reliable than consulting the originals: a visitor reading a handwritten letter may make an equally unsupported inference. The difference is that structured data can travel independently of the qualifications that accompanied its creation. Once a name has been copied into another database, the uncertainty associated with it may disappear altogether.\nThe project will therefore make an initial selection of records available with explicit links to the scans, descriptions of unresolved identifications and a mechanism for users to suggest revisions. It will assess not only how often records are found, but also whether users can distinguish a documented identification from a plausible suggestion. A useful archive, the curators argue, should enable discovery without concealing the limits of what is known. Its success may depend as much on the questions it leaves open as on the answers it provides."
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "C1",
       "domain": "reading",
       "title": "Интерпретировать неявную позицию автора",
-      "strategy": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.",
+      "strategy": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.\nОпредели неявную оценку через выбор деталей, порядок, противопоставление и understatement. Сформулируй альтернативное прочтение, если сигнал неоднозначен.",
       "stimulus": "The committee celebrated its commitment to transparency by publishing the full report on a Friday evening. Its summary, prominently displayed on the homepage, highlighted three improvements. The appendices, accessible through a separate registration form, contained the figures on unresolved cases. No rule had been broken. Indeed, the institution could now describe itself as more transparent than ever.",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Какие языковые и композиционные признаки подтверждают вывод?",
           "criterion": "Контраст celebrated/prominently vs appendices/registration, фраза No rule had been broken, ироническое more transparent than ever; не утверждает незаконность."
+        },
+        {
+          "modality": "text",
+          "prompt": "Какова вероятная позиция автора? Обоснуй минимум тремя элементами текста и назови одно ограничение интерпретации.",
+          "criterion": "Иронический скепсис к подмене слушания соблюдением графика; precisely twelve, clock/bell, efficiency, final on time; неизвестно качество обсуждений или намерения автора/директора вне текста.",
+          "stimulus": "The company introduced a listening week. Employees were invited to share concerns in a series of carefully scheduled sessions, each lasting precisely twelve minutes. A clock displayed the time remaining, and a bell signalled the end of each contribution. At the closing event, the director thanked everyone for the remarkable efficiency of the exercise. Every scheduled session had finished on time."
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "C1",
       "domain": "reading",
       "title": "Объяснить эффект стилистического средства",
-      "strategy": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.",
+      "strategy": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.\nРазбирай форму и функцию: ритм, повтор, метафора, перспектива. Сравни с буквальным пересказом и объясни, что теряется, не утверждая единственную авторскую интерпретацию.",
       "stimulus": "The building was not empty. It contained fifty desks, fifty chairs, a coffee machine that still displayed READY, and a silence large enough to hold every conversation that had once taken place there.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Как изменится эффект, если заменить финальную метафору на It was very quiet?",
           "criterion": "Исчезает эмоциональный объём и память о прежней жизни; останется буквальное описание."
+        },
+        {
+          "modality": "text",
+          "prompt": "Объясни роль параллельной структуры и олицетворения. Перепиши нейтрально и сравни эффект.",
+          "criterion": "Параллельные действия создают последовательность завершения сезона; town draws breath — олицетворение паузы/перехода; neutral: visitors left, cafés and market closed, winter approached. Теряется ощущение живого города и эмоциональный ритм.",
+          "stimulus": "The train carried away the last of the summer visitors. In the square, the cafés folded their chairs, the market packed away its colours, and the town seemed to draw a long breath before winter."
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "C1",
       "domain": "reading",
       "title": "Критически сопоставить аргументы и ограничения",
-      "strategy": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.",
+      "strategy": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.\nСопоставляй исследования по вопросу, дизайну, горизонту, выборке и метрике, не строя упрощённый рейтинг. Объясни, где данные дают причинный вывод, а где — возможный механизм.",
       "stimulus": "Source A: A controlled trial of 120 volunteers found that daily reminders improved completion of a four-week study programme. Participants knew their progress was being observed; the trial ended immediately after the final week. Source B: Interviews with 24 former participants in a different programme suggest that repeated reminders can become intrusive, particularly when learners already have established routines. The interviews recruited people who had stopped using the programme. Neither study measured retention of subject knowledge after three months.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Какое исследование позволило бы сопоставить эффективность и навязчивость?",
           "criterion": "Более длительный контролируемый дизайн, разнообразные участники, частота/адаптивность, retention, отказы и субъективная нагрузка."
+        },
+        {
+          "modality": "text",
+          "prompt": "Сопоставь типы свидетельств и их ограничения; объясни, почему они могут быть совместимы, и предложи исследование применения и удержания навыка.",
+          "criterion": "A краткосрочный causal effect in laboratory; B experiences/mechanisms, volunteers, not quantitative outcome; C observational confounds entry/assessment; возможно фактическое воспроизведение и поверхностные cues; controlled comparable materials/assessments, novel transfer and delayed recall, learner differences. Не приписывать диаграммам доказанный long-term effect.",
+          "stimulus": "Source A: A controlled laboratory study randomly assigned 90 adults to read an explanatory text with or without diagrams. The diagram group answered more factual questions correctly immediately afterwards. No delayed test was administered.\nSource B: Interviews with 18 adult learners in a workplace course found that diagrams helped some participants organise complex information, while others reported relying on visual cues rather than understanding the procedure. Participants volunteered for the interviews.\nSource C: A training provider compared final course scores before and after adding diagrams. Scores increased, but the assessment format and entry requirements also changed."
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "C1",
       "domain": "reading",
       "title": "Синтезировать противоречивые источники без упрощения",
-      "strategy": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.",
+      "strategy": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.\nСинтез требует общей рамки, а не трёх последовательных пересказов. Выдели расхождения в знаменателе, времени и населении; затем сформулируй совместимое объяснение и следующий вопрос.",
       "stimulus": "A: City planners report that the pedestrian zone increased weekend footfall by 18% across six monitored streets. B: Independent interviews with shopkeepers indicate lower weekday sales for some businesses that rely on quick car access. C: A transport survey finds fewer car journeys into the centre but more bus journeys, with no change in total visits on weekdays. The reports use different periods and do not track the same people.",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Назови два вопроса, которые следует исследовать перед расширением зоны.",
           "criterion": "Сопоставимые периоды/типы бизнеса, продажи и посещения, доступность, сезонность, альтернативные объяснения."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши синтез 110–150 слов: что подтверждено, какие различия объясняют расхождение, какие данные нужны.",
+          "criterion": "A local observed increase with weather confound; B heterogeneous benefits and crossing barriers, qualitative; C city-wide aggregate with no trial differentiation. Совместимость через разные популяции/метрики, нужны сравнимые периоды, посещения по группам/паркам, доступность переходов. Без причинного утверждения.",
+          "stimulus": "Source A: A two-month trial in four urban parks recorded a rise in visitor numbers after new shaded seating was installed. Weather was warmer than in the comparison period.\nSource B: Interviews with older residents found that some appreciated the seating, but others still avoided the parks because crossings on nearby roads were difficult.\nSource C: A city-wide mobility survey reported no change in the proportion of older residents who visited parks weekly. Its sampling method did not distinguish parks included in the trial from other parks."
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "C1",
       "domain": "writing",
       "title": "Написать развёрнутый структурированный отчёт или эссе",
-      "strategy": "Для развёрнутого отчёта формулируй вопрос, оцени доказательства и ограничения, предлагай реалистичные рекомендации.",
+      "strategy": "Для развёрнутого отчёта формулируй вопрос, оцени доказательства и ограничения, предлагай реалистичные рекомендации.\nВыбери структуру в зависимости от жанра: для отчёта — findings, interpretation, limitations, recommendation; для эссе — тезис, развитие и контраргумент. На этапе правки различай доказанное и предлагаемое.",
       "stimulus": "A university is considering replacing all recorded lectures with interactive summaries. A pilot with 60 volunteers found that 45 preferred summaries for revision; 20 reported missing detailed explanations; no exam outcomes were compared. Counts can overlap.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Напиши альтернативное резюме для комиссии в 60–80 слов, сохранив ограничения.",
           "criterion": "Сжатие без потери точности и границ доказательства."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши отчёт 240–320 слов для правления: результаты, ограничения, рекомендация, критерии дальнейшей оценки.",
+          "criterion": "72/30/22/15 с правильными знаменателями; selected applicants, no non-recipients, incomplete costs, useful feedback not proof of benefit for all; conditional recommendation, access/usage/outcomes/cost measures; register and structure.",
+          "stimulus": "A regional arts organisation is considering subsidised rehearsal spaces. In a pilot, 72 groups applied; 30 received space; 22 of those used their allocated sessions regularly. Fifteen groups responded to a follow-up survey and described the space as useful. Applicants were selected by a panel; there were no data on groups that did not receive space. Maintenance costs are still being calculated."
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "C1",
       "domain": "writing",
       "title": "Написать предложение или обзор для заданной аудитории",
-      "strategy": "Предложение для конкретной аудитории учитывает потребности, ресурсы, риски и критерии успеха.",
+      "strategy": "Предложение для конкретной аудитории учитывает потребности, ресурсы, риски и критерии успеха.\nОпредели аудиторию и решение, которое от неё требуется. Proposal должен сравнить варианты и назвать ресурсы, риски, условия, измеримый следующий шаг. Не выдавай предложения за уже одобренные решения.",
       "stimulus": "Небольшая библиотека хочет организовать бесплатный разговорный клуб. Доступны одна комната, два волонтёра и два часа в неделю. Цель — участие новичков и продвинутых учеников.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Добавь короткое письмо волонтёрам, объяснив их роль без повторения всего proposal.",
           "criterion": "Уместная аудитория, ясные обязанности, дружелюбный тон."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши proposal 220–280 слов директору: модель доступа, расписание, правила, риски и способ оценки, не выдумывая бюджет.",
+          "criterion": "Clear purpose, realistic scheduling/access and privacy, existing activity constraints, staffing and costs unknown, pilot and feedback/evaluation, decision request; appropriate professional register.",
+          "stimulus": "A neighbourhood community centre has one unused room and a modest budget, with no confirmed cost estimates. It wants to support residents who need a quiet place to study or attend online interviews. Opening the room could conflict with existing evening activities."
         }
       ]
     },
@@ -133,7 +175,7 @@
       "level": "C1",
       "domain": "writing",
       "title": "Аргументировать с точными переходами, стилем и языком",
-      "strategy": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.",
+      "strategy": "Убедительная аргументация связывает основания с тезисом, калибрует уверенность и признаёт сильные возражения.\nПострой цепочку claim → warrant → example → limitation. Контраргумент должен быть сильным и честным, а переходы отражать логические отношения, а не просто демонстрировать словарь.",
       "stimulus": "Question: Should public organisations publish all internal performance indicators? Consider transparency, privacy and incentives; no empirical data supplied.",
       "tasks": [
         {
@@ -143,6 +185,12 @@
         {
           "prompt": "Переработай вывод так, чтобы он обозначал условие, при котором твоя позиция изменилась бы.",
           "criterion": "Условие релевантно и логически связано с аргументацией."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши аргументированное эссе 260–330 слов. Определи критерии, признай сильное возражение, предложи условия и обоснуй вывод.",
+          "criterion": "Nuanced position, distinctions between support/substitution, fairness/accessibility/integrity, strong counterargument, conditional policy and evidence limits. Не заявлять вымышленные правила или исследования.",
+          "stimulus": "Should universities restrict the use of AI writing tools in assessed work? Consider learning, accessibility, academic integrity and the difference between assistance and substitution. No institutional policy or empirical data are supplied."
         }
       ]
     },
@@ -151,7 +199,7 @@
       "level": "C1",
       "domain": "writing",
       "title": "Адаптировать один материал к двум разным аудиториям",
-      "strategy": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.",
+      "strategy": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.\nСначала извлеки неизменяемые факты, потом выбери цель, объём и регистр для каждой аудитории. Не скрывай существенное ограничение ради упрощения.",
       "stimulus": "A scheduling pilot reduced median waiting time from 18 to 12 minutes among 80 participating appointments. Twenty eligible appointments were excluded because their records were incomplete. Satisfaction was not measured.",
       "tasks": [
         {
@@ -161,6 +209,12 @@
         {
           "prompt": "Поясни, почему нельзя сказать пациентам, что качество услуги доказанно выросло.",
           "criterion": "Скорость не равна качеству, исключения и отсутствие показателя удовлетворения."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши сообщение посетителям 70–100 слов и служебную записку организаторам 110–150 слов. Сохрани факты и ограничения.",
+          "criterion": "90/64/40/35 with denominators, no knowledge test/non-attendee feedback, next autumn trial. Accessible public message and analytical internal note; no claims of proven learning or universal satisfaction.",
+          "stimulus": "A public garden trialled guided nature walks. Of 90 people who booked a place, 64 attended. Forty attendees completed a short feedback form; 35 rated the walk as helpful. There was no test of participants' ecological knowledge and no feedback from non-attendees. The organisers plan another trial in autumn."
         }
       ]
     },
@@ -169,7 +223,7 @@
       "level": "C1",
       "domain": "writing",
       "title": "Самостоятельно отредактировать сложный текст, сохраняя смысл",
-      "strategy": "Редактура высокого уровня сохраняет модальность, агентность, смысл и логическую последовательность.",
+      "strategy": "Редактура высокого уровня сохраняет модальность, агентность, смысл и логическую последовательность.\nРедактируй сначала пропозиции и источники утверждений, затем синтаксис, согласование, параллелизм и регистр. Сохраняй степень уверенности и агента действия; не меняй факты без основания.",
       "stimulus": "Draft: The committee, having reviewed the limited data, its decision was to implement the measure. The results clearly proves it is effective, although no control group was included. The supplier reported that errors had fallen; this was not independently verified. The aim is to reduce costs, improving access and that privacy is protected.",
       "tasks": [
         {
@@ -179,6 +233,12 @@
         {
           "prompt": "Назови четыре изменения и поясни, почему они улучшают текст.",
           "criterion": "Dangling clause, agreement, hedging/attribution, parallelism; допускаются другие обоснованные правки."
+        },
+        {
+          "modality": "text",
+          "prompt": "Отредактируй 100–140 слов для отчёта, сохрани данные и атрибуцию. Кратко объясни четыре существенные правки.",
+          "criterion": "12 volunteers, five reported difficulties omitted from summary, no attendance/comparison; coordinator claimed turnover reduction unverified; no definite success; parallel gather/improve/assess; correct syntax/agreement/referents; separate results from goals.",
+          "stimulus": "Draft: The researchers, after conducting interviews with twelve volunteers, their conclusion was that the programme is definitely successful. Five interviewees reported difficulties, which this was not discussed in the summary. No attendance records or comparison groups were available. The coordinator claimed the course reduced staff turnover, but the claim were not checked. The next stage aims to gather attendance data, improving the training materials and that the costs are assessed."
         }
       ]
     }

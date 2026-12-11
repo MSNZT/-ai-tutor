@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Интерпретировать неявную позицию автора",
-  "instructions": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.",
+  "instructions": "Неявная позиция проявляется в контрасте между буквальным утверждением и описанными последствиями.\nОпредели неявную оценку через выбор деталей, порядок, противопоставление и understatement. Сформулируй альтернативное прочтение, если сигнал неоднозначен.",
   "domain": "reading",
   "stimulus": "The committee celebrated its commitment to transparency by publishing the full report on a Friday evening. Its summary, prominently displayed on the homepage, highlighted three improvements. The appendices, accessible through a separate registration form, contained the figures on unresolved cases. No rule had been broken. Indeed, the institution could now describe itself as more transparent than ever.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Какова вероятная позиция автора? Обоснуй минимум тремя элементами текста и назови одно ограничение интерпретации.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The company introduced a listening week. Employees were invited to share concerns in a series of carefully scheduled sessions, each lasting precisely twelve minutes. A clock displayed the time remaining, and a bell signalled the end of each contribution. At the closing event, the director thanked everyone for the remarkable efficiency of the exercise. Every scheduled session had finished on time."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

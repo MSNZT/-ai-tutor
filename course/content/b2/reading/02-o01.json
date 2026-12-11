@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Сопоставить независимые источники",
-  "instructions": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.",
+  "instructions": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.\nСначала запиши для каждого источника вопрос, выборку, показатель и ограничения. Сопоставляй только совместимые величины; объясняй возможную совместимость разных результатов.",
   "domain": "reading",
   "stimulus": "Source A: A survey of 300 employees found that 72% preferred working from home at least twice a week. Respondents volunteered via the company intranet. Source B: Internal records from two teams showed that project completion times increased by 8% during a remote-working trial. No records of project complexity were included.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Что показывает каждый источник? Почему нельзя считать данные взаимоисключающими? Какие данные нужны перед отказом от печатной версии?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Source A: A survey of 180 concert visitors found that 82% liked the festival's new mobile programme. The survey was available through the programme itself.\nSource B: Volunteers at the entrance recorded 34 requests for a printed programme during one Saturday afternoon. Total visitor numbers for that period were not recorded.\nSource C: The organisers reported that fewer printed programmes were ordered this year, but ticket sales also fell."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Понять сложную длинную статью",
-  "instructions": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.",
+  "instructions": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.\nПокажи, как длинный текст строится вокруг исследовательского вопроса. По абзацам отмечай проблему, альтернативные объяснения, ограничения и итог. Не требуй переводить всю статью; пусть ученик приводит текстовые опоры.",
   "domain": "reading",
   "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Сформулируй тезис и логику статьи. Назови три ограничения первой оценки и объясни, что поможет проверить второй этап.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "When gardens become classrooms\nA group of secondary schools recently began using their grounds for outdoor science lessons. The initiative was intended to make abstract concepts more tangible: students could compare soil types, observe insects and investigate changes in temperature across different parts of a garden. Teachers expected the new activities to benefit pupils who found conventional lessons difficult. Some were also interested in whether working outside could improve concentration.\nThe first evaluation produced encouraging comments from both teachers and pupils. Several teachers reported that students asked more questions during outdoor lessons. However, the programme was introduced by schools that already had enthusiastic staff and access to suitable outdoor space. Their experience may not be representative of schools with smaller grounds, fewer resources or different timetables. Moreover, the evaluation collected opinions immediately after the activities, when novelty might have influenced responses.\nThe project team has therefore resisted calls to replace a fixed proportion of classroom lessons with outdoor activities. Its aim is not to establish that one setting is universally superior, but to identify which kinds of learning are supported by each. A lesson involving direct observation may benefit from an outdoor location; another requiring careful use of specialised equipment may be better conducted indoors. Teachers also need a realistic plan for occasions when weather or accessibility makes a proposed activity impractical.\nIn the next stage, the team intends to compare pupils' understanding before and after comparable units, while documenting which activities were used, how much preparation they required and whether all pupils could participate. The organisers acknowledge that no single measure will capture every benefit. Nevertheless, they argue that decisions about wider adoption should depend on more than enthusiastic feedback. Outdoor learning should be evaluated as an educational approach, not simply as an attractive alternative to a familiar classroom routine."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

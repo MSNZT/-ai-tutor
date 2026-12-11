@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Критически сопоставить аргументы и ограничения",
-  "instructions": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.",
+  "instructions": "При критическом сравнении оцени исследовательский вопрос, доказательства, ограничения и переносимость.\nСопоставляй исследования по вопросу, дизайну, горизонту, выборке и метрике, не строя упрощённый рейтинг. Объясни, где данные дают причинный вывод, а где — возможный механизм.",
   "domain": "reading",
   "stimulus": "Source A: A controlled trial of 120 volunteers found that daily reminders improved completion of a four-week study programme. Participants knew their progress was being observed; the trial ended immediately after the final week. Source B: Interviews with 24 former participants in a different programme suggest that repeated reminders can become intrusive, particularly when learners already have established routines. The interviews recruited people who had stopped using the programme. Neither study measured retention of subject knowledge after three months.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Сопоставь типы свидетельств и их ограничения; объясни, почему они могут быть совместимы, и предложи исследование применения и удержания навыка.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Source A: A controlled laboratory study randomly assigned 90 adults to read an explanatory text with or without diagrams. The diagram group answered more factual questions correctly immediately afterwards. No delayed test was administered.\nSource B: Interviews with 18 adult learners in a workplace course found that diagrams helped some participants organise complex information, while others reported relying on visual cues rather than understanding the procedure. Participants volunteered for the interviews.\nSource C: A training provider compared final course scores before and after adding diagrams. Scores increased, but the assessment format and entry requirements also changed."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

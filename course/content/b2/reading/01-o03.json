@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Определить авторскую позицию",
-  "instructions": "Позиция автора видна в оценочных словах, уступках и выводе.",
+  "instructions": "Позиция автора видна в оценочных словах, уступках и выводе.\nОтмечай уступки, оценочные слова и рекомендации. На другом примере покажи, что автор может принимать цель, но критиковать способ её достижения.",
   "domain": "reading",
   "stimulus": "The new booking system is undeniably faster for routine requests. For users with unusual needs, however, it replaces a conversation with a series of rigid choices. Efficiency is worth pursuing, but a service designed around the average user can become inaccessible to everyone else. Rather than abandoning automation, the organisation should retain a route to human support.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Опиши позицию автора, уступку, конкретную критику и рекомендацию.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The proposal to introduce reusable containers at the festival is sensible in principle. A successful scheme could reduce the amount of disposable packaging. Yet the organisers have allocated only one return point for the entire site, and visitors would have to walk across the grounds to reclaim their deposit. It would be unfortunate if a well-intentioned environmental measure discouraged participation simply because its designers overlooked the practical details. The solution is to improve the return system, not to abandon the idea."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

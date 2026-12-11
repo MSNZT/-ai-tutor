@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Извлечь цель и детали рабочего письма",
-  "instructions": "Определи цель рабочего письма, дедлайн и ответственного; различай обязательное и предложение.",
+  "instructions": "Определи цель рабочего письма, дедлайн и ответственного; различай обязательное и предложение.\nРазбери рабочее письмо как набор обязательств: исполнитель, действие, срок, условия. Покажи, как отличать прежнюю договорённость от новой и не путать предложение с решением.",
   "domain": "reading",
   "stimulus": "Subject: Friday demonstration. Hi Maya, the client has moved the demo to 3 pm on Friday. Please send me the revised slides by Thursday at noon so I can check the figures. Leo will handle the technical setup. If you think we need another rehearsal, suggest a time tomorrow. We should avoid promising the new feature until testing is complete. Thanks, Jo.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Составь короткую таблицу действий: кто, что, к какому сроку. Назови условие начала и что ещё нельзя обещать.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Subject: Changes to the photo shoot\nHi Jordan,\nThe museum has asked us to use the east gallery instead of the main hall for Monday's shoot. Please collect the visitor passes from reception by 9:15. Alice will bring the lighting equipment at 9:30. We can start at ten, provided the gallery has been cleared. If the weather is good, we may also take a few photographs outside, but please don't promise this to the client yet. Send me the final selection of images by Wednesday afternoon.\nThanks, Robin"
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

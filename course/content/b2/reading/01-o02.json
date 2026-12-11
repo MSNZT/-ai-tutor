@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Интерпретировать аналитический или художественный текст",
-  "instructions": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.",
+  "instructions": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.\nРазделяй буквальные события и интерпретацию: предмет, повтор, недосказанность, поступок. Для каждого вывода укажи опору и степень уверенности, не придумывай биографию персонажей.",
   "domain": "reading",
   "stimulus": "The keys were waiting on the kitchen table, exactly where Mara had left them three years earlier. The room smelled of fresh paint, but the old clock still ran five minutes fast. Her father asked whether she wanted tea. She said yes, although she had promised herself she would stay only ten minutes. He filled two cups and began talking about the garden. Neither mentioned the letter. When the clock struck eleven, Mara put her coat back on the chair.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.01.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Объясни вероятное значение таблички, ключа и фотографии; что говорит поведение героя? Отдели факты от интерпретации.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "On the last evening before the shop closed, Arun polished the brass sign above the door. His daughter told him that the new owner was planning to replace it. He said he knew. She offered to take the sign home, but he shook his head and continued polishing. When a customer came in, he greeted her as though he would be there the following morning. Only after she had left did he remove the key from his ring. He placed it on the counter, beside a photograph of the shop taken on its opening day."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

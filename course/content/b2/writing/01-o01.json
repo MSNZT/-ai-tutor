@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Написать развёрнутое аргументированное эссе",
-  "instructions": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.",
+  "instructions": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.\nДо черновика сформулируй тезис, критерии, доводы, сильное возражение и ответ. При редактуре проверь логическую связь и различие между гипотезой и фактом. Не требуй сложных конструкций ради сложности.",
   "domain": "writing",
   "stimulus": "Should employers offer a four-day working week? No external facts are supplied; examples may be hypothetical.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.writing.01.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши 200–260 слов: аргументы обеих сторон, условная рекомендация и вывод.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Should museums make all exhibitions free of charge? Consider public access, operating costs, funding stability and the value of specialised exhibitions. No empirical data are supplied."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

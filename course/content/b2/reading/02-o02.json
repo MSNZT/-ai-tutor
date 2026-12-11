@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Оценить аргумент, подтверждение и ограничения",
-  "instructions": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.",
+  "instructions": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.\nРазбери аргумент: заявленный эффект, наблюдение, скрытые предпосылки, конкурирующее объяснение, проверка. Не считай отсутствие идеального эксперимента доказательством отсутствия эффекта.",
   "domain": "reading",
   "stimulus": "A retailer claims that its new training course reduced customer complaints by 30%. It compares complaints in June with those in December, when order volumes were much higher. The course began in May, but a new delivery partner was introduced in June. The report does not include complaints per order or a comparison group.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b2.reading.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Оцени, насколько убедителен аргумент. Предложи способ сравнения и дополнительные показатели.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A food manufacturer claims that new packaging has reduced product waste. Its report compares 220 damaged items in January with 140 in April. Production volumes were lower in April, and the company also changed the way boxes were loaded onto delivery vehicles. The report does not separate damage in storage from damage during transport."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b2_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

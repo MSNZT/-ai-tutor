@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Объяснить эффект стилистического средства",
-  "instructions": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.",
+  "instructions": "Объясняй эффект стилистического средства через конкретный контекст, а не только называй приём.\nРазбирай форму и функцию: ритм, повтор, метафора, перспектива. Сравни с буквальным пересказом и объясни, что теряется, не утверждая единственную авторскую интерпретацию.",
   "domain": "reading",
   "stimulus": "The building was not empty. It contained fifty desks, fifty chairs, a coffee machine that still displayed READY, and a silence large enough to hold every conversation that had once taken place there.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Объясни роль параллельной структуры и олицетворения. Перепиши нейтрально и сравни эффект.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The train carried away the last of the summer visitors. In the square, the cafés folded their chairs, the market packed away its colours, and the town seemed to draw a long breath before winter."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

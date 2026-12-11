@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Адаптировать один материал к двум разным аудиториям",
-  "instructions": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.",
+  "instructions": "При адаптации меняй терминологию, объём и тон, но сохраняй факты, неопределённость и действие.\nСначала извлеки неизменяемые факты, потом выбери цель, объём и регистр для каждой аудитории. Не скрывай существенное ограничение ради упрощения.",
   "domain": "writing",
   "stimulus": "A scheduling pilot reduced median waiting time from 18 to 12 minutes among 80 participating appointments. Twenty eligible appointments were excluded because their records were incomplete. Satisfaction was not measured.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.writing.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши сообщение посетителям 70–100 слов и служебную записку организаторам 110–150 слов. Сохрани факты и ограничения.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "A public garden trialled guided nature walks. Of 90 people who booked a place, 64 attended. Forty attendees completed a short feedback form; 35 rated the walk as helpful. There was no test of participants' ecological knowledge and no feedback from non-attendees. The organisers plan another trial in autumn."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

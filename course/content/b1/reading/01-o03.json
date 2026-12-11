@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Различить факт и мнение",
-  "instructions": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.",
+  "instructions": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.\nСначала выдели проверяемые утверждения, затем оценки с маркерами I think, excellent, clearly. Объясни, что число наблюдений и мнение об их качестве — разные виды информации.",
   "domain": "reading",
   "stimulus": "The museum opened a new exhibition on 4 April. According to its report, 800 visitors attended during the first weekend. I found the audio guide too long, and I think the old layout was easier to follow. The museum plans to collect feedback next month.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.01.o03.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Раздели факты текста, мнение клиента и предположение владельца. Что ещё неизвестно?",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The café began offering a breakfast menu on 2 May. According to its booking records, it served 65 breakfasts during the first week. A customer wrote that the new dishes were excellent but the room was too noisy. The owner believes the breakfast service will attract more regular customers. No information has been published about repeat visits."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

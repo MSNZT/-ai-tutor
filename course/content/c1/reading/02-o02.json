@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Синтезировать противоречивые источники без упрощения",
-  "instructions": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.",
+  "instructions": "Противоречащие данные могут отвечать на разные вопросы. Сохраняй нюансы, укажи условия каждого вывода.\nСинтез требует общей рамки, а не трёх последовательных пересказов. Выдели расхождения в знаменателе, времени и населении; затем сформулируй совместимое объяснение и следующий вопрос.",
   "domain": "reading",
   "stimulus": "A: City planners report that the pedestrian zone increased weekend footfall by 18% across six monitored streets. B: Independent interviews with shopkeepers indicate lower weekday sales for some businesses that rely on quick car access. C: A transport survey finds fewer car journeys into the centre but more bus journeys, with no change in total visits on weekdays. The reports use different periods and do not track the same people.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.c1.reading.02.o02.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Напиши синтез 110–150 слов: что подтверждено, какие различия объясняют расхождение, какие данные нужны.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "Source A: A two-month trial in four urban parks recorded a rise in visitor numbers after new shaded seating was installed. Weather was warmer than in the comparison period.\nSource B: Interviews with older residents found that some appreciated the seating, but others still avoided the parks because crossings on nearby roads were difficult.\nSource C: A city-wide mobility survey reported no change in the proportion of older residents who visited parks weekly. Its sampling method did not distinguish parks included in the trial from other parks."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/c1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

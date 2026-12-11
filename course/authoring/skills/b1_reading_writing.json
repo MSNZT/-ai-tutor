@@ -7,7 +7,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Понять связную статью, рассказ или отзыв",
-      "strategy": "Прочитай текст целиком; выдели тезис и примеры, затем проверь выводы по источнику.",
+      "strategy": "Прочитай текст целиком; выдели тезис и примеры, затем проверь выводы по источнику.\nПокажи чтение в два прохода: сначала общий смысл каждого абзаца, затем конкретные факты. Отдельно отметь however, although, nevertheless и различай проблему, действие и результат.",
       "stimulus": "Last spring, our town opened a tool library in an empty shop. Members pay a small annual fee and borrow equipment they might only need once a year, such as drills or garden tools. At first, the organisers worried that tools would be lost or broken. Instead, members began offering to repair items and teach others how to use them safely. The library now runs monthly repair sessions. It still struggles to cover rent, and some popular tools are often unavailable at weekends. Nevertheless, members say the service saves them money and makes it easier to meet neighbours. The organisers are looking for a larger space, but they will not move until they have secured enough funding.",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Почему организаторы пока не переезжают?",
           "criterion": "Не обеспечили достаточное финансирование."
+        },
+        {
+          "modality": "text",
+          "prompt": "Назови основную мысль, два результата, два ограничения и следующий приоритет.",
+          "criterion": "Возрождение местного театра жителями; отремонтировали крышу, появились выступления/занятия, доступные билеты; нет денег на ежедневное открытие, нет лифта; улучшение доступности до расширения программы.",
+          "stimulus": "The little theatre on Mill Street had been closed for several years when a group of residents decided to reopen it. They started by organising weekend performances in a nearby hall. The actors were volunteers, and a local carpenter repaired some of the old stage equipment. After a successful fundraising event, they were able to repair the roof of the original building. The theatre now offers short plays, music evenings and classes for children. Tickets are cheaper than at the larger theatre in the city, but the organisers cannot yet afford to open every night. There is also no lift to the upstairs seats. The next step is to improve access before adding more performances. For now, the residents are pleased that a place which was once empty has become part of local life again."
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Извлечь цель и детали рабочего письма",
-      "strategy": "Определи цель рабочего письма, дедлайн и ответственного; различай обязательное и предложение.",
+      "strategy": "Определи цель рабочего письма, дедлайн и ответственного; различай обязательное и предложение.\nРазбери рабочее письмо как набор обязательств: исполнитель, действие, срок, условия. Покажи, как отличать прежнюю договорённость от новой и не путать предложение с решением.",
       "stimulus": "Subject: Friday demonstration. Hi Maya, the client has moved the demo to 3 pm on Friday. Please send me the revised slides by Thursday at noon so I can check the figures. Leo will handle the technical setup. If you think we need another rehearsal, suggest a time tomorrow. We should avoid promising the new feature until testing is complete. Thanks, Jo.",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Кто отвечает за технику и что нельзя обещать?",
           "criterion": "Leo; новую функцию до окончания тестирования."
+        },
+        {
+          "modality": "text",
+          "prompt": "Составь короткую таблицу действий: кто, что, к какому сроку. Назови условие начала и что ещё нельзя обещать.",
+          "criterion": "Jordan: пропуска до 9:15 в понедельник; Alice: свет 9:30; старт 10 при освобождении галереи; east gallery; финальный выбор снимков до среды после полудня; съёмку снаружи не обещать, зависит от погоды.",
+          "stimulus": "Subject: Changes to the photo shoot\nHi Jordan,\nThe museum has asked us to use the east gallery instead of the main hall for Monday's shoot. Please collect the visitor passes from reception by 9:15. Alice will bring the lighting equipment at 9:30. We can start at ten, provided the gallery has been cleared. If the weather is good, we may also take a few photographs outside, but please don't promise this to the client yet. Send me the final selection of images by Wednesday afternoon.\nThanks, Robin"
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Различить факт и мнение",
-      "strategy": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.",
+      "strategy": "Факт проверяем по источнику; мнение выражает оценку, даже если опирается на факт.\nСначала выдели проверяемые утверждения, затем оценки с маркерами I think, excellent, clearly. Объясни, что число наблюдений и мнение об их качестве — разные виды информации.",
       "stimulus": "The museum opened a new exhibition on 4 April. According to its report, 800 visitors attended during the first weekend. I found the audio guide too long, and I think the old layout was easier to follow. The museum plans to collect feedback next month.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Доказывает ли число посетителей, что им понравилась выставка?",
           "criterion": "Нет, посещаемость не доказывает удовлетворённость."
+        },
+        {
+          "modality": "text",
+          "prompt": "Раздели факты текста, мнение клиента и предположение владельца. Что ещё неизвестно?",
+          "criterion": "Дата и 65 завтраков — сообщённые факты; вкус и шум — оценка клиента; будущие постоянные клиенты — предположение владельца; повторные посещения неизвестны.",
+          "stimulus": "The café began offering a breakfast menu on 2 May. According to its booking records, it served 65 breakfasts during the first week. A customer wrote that the new dishes were excellent but the room was too noisy. The owner believes the breakfast service will attract more regular customers. No information has been published about repeat visits."
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Определить аргументы и причины",
-      "strategy": "Аргумент включает позицию и основания; отделяй причину от результата.",
+      "strategy": "Аргумент включает позицию и основания; отделяй причину от результата.\nПокажи структуру тезис → причины → уступка → предложение. Не считай перечисление аргументов доказательством их истинности; проверяй, что ученик передаёт позицию именно автора.",
       "stimulus": "Our college should keep some evening classes online. Many students work during the day, so travelling to campus costs them time and money. Online lessons also make it easier for students who live far away to attend. However, practical subjects need equipment and face-to-face guidance. A mixed timetable could give students more flexibility without losing important practical training.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Какое ограничение признаёт автор?",
           "criterion": "Практическим предметам нужны оборудование и очное руководство."
+        },
+        {
+          "modality": "text",
+          "prompt": "Каково предложение автора? Назови два аргумента, два ограничения и смысл компромисса.",
+          "criterion": "Больше деревьев; тень и внешний вид; нужны почва/вода/уход, возможные сложности доставок; начать с подходящих мест и оценить результаты.",
+          "stimulus": "The local council should make more space for trees along busy streets. In summer, shade makes walking more comfortable, and trees can make the streets look more pleasant. However, simply planting trees is not enough. They need suitable soil, water and regular care. Some shop owners also worry that new trees could make deliveries more difficult. Instead of planting along every street at once, the council could begin with a small number of suitable locations and evaluate the results."
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Сделать обоснованный вывод",
-      "strategy": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.",
+      "strategy": "Обоснованный вывод должен следовать из фактов; укажи неопределённость.\nРазличай наблюдаемый результат и его объяснение. На отдельном примере покажи, почему совпадение по времени не устанавливает причину.",
       "stimulus": "The bus company introduced an express service on Monday. During its first week, average travel time on the route fell by ten minutes. Passenger numbers remained almost unchanged. The company did not record delays caused by roadworks, which ended on the same Monday.",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Можно ли уверенно приписать изменение экспрессу?",
           "criterion": "Нет, дорожные работы тоже закончились; причинность не установлена."
+        },
+        {
+          "modality": "text",
+          "prompt": "Какой вывод поддержан числами? Какие есть альтернативные объяснения? Какие данные помогли бы их различить?",
+          "criterion": "Рост 80→105; более короткая форма, скидка, реклама, возможны и другие факторы; данные о каналах/сравнение при одинаковых цене и рекламе, нельзя приписать рост только форме.",
+          "stimulus": "A gym introduced a shorter membership application in September. The number of completed applications rose from 80 in August to 105 in September. In the same month, the gym also reduced the joining fee and began advertising at a nearby college. The manager has not recorded how applicants heard about the gym."
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "B1",
       "domain": "reading",
       "title": "Вывести значение незнакомого слова по контексту",
-      "strategy": "Для незнакомого слова используй соседние предложения, противопоставление и примеры.",
+      "strategy": "Для незнакомого слова используй соседние предложения, противопоставление и примеры.\nНаучи использовать контекстные подсказки: определение, контраст, пример, последствия. Догадка может быть приблизительной; не требуй точного словарного перевода.",
       "stimulus": "The campsite was rather secluded. The nearest village was five kilometres away, and there were no other houses nearby. We enjoyed the quiet, although buying food meant a long walk.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Какие две детали помогли понять смысл?",
           "criterion": "Деревня в 5 км, домов рядом нет (также тишина/долгий путь)."
+        },
+        {
+          "modality": "text",
+          "prompt": "Что примерно означает cumbersome? Назови две независимые подсказки и предложи простой английский синоним.",
+          "criterion": "Тяжёлый/громоздкий/неудобный в использовании; нужно два человека, сложная сборка, предпочтение лёгкой модели; awkward/bulky/difficult to carry допустимо.",
+          "stimulus": "Our old tent was cumbersome. It took two people to carry it, and we had to take several poles out of the bag before setting it up. For a short walking trip, a lighter model would have been much more practical."
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "B1",
       "domain": "writing",
       "title": "Написать связное письмо с учётом адресата",
-      "strategy": "Подстрой письмо под адресата: цель в начале, детали и ясная просьба в конце.",
+      "strategy": "Подстрой письмо под адресата: цель в начале, детали и ясная просьба в конце.\nПеред письмом составь список коммуникативных целей; затем предложи структуру purpose → context → request → next step. После черновика проверь тон и ясность сроков, а не исправляй каждую фразу.",
       "stimulus": "Ты пропустил рабочее обучение из-за болезни и хочешь получить материалы и новую дату.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Координатор предлагает третье время. Напиши короткое подтверждение и уточни подготовку.",
           "criterion": "Подтверждает или обоснованно отклоняет, задаёт уместный вопрос."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши письмо координатору 100–140 слов.",
+          "criterion": "Причина, вторник, четверг после 18, перевод, доплата, материалы, уместный деловой тон. Не выдумывать условия курса.",
+          "stimulus": "Ты записался на курс фотографии, но по работе не сможешь посещать занятия по вторникам. По четвергам свободен после 18:00. Спроси, можно ли перевести тебя в другую группу; уточни, нужно ли доплачивать и как получить пропущенные материалы."
         }
       ]
     },
@@ -133,7 +175,7 @@
       "level": "B1",
       "domain": "writing",
       "title": "Написать историю с логической последовательностью",
-      "strategy": "История должна связывать фон, неожиданное событие и реакцию; не требуй сложных времён без смысла.",
+      "strategy": "История должна связывать фон, неожиданное событие и реакцию; не требуй сложных времён без смысла.\nРазбери фоновое событие, неожиданность, действие и развязку. Покажи разницу между Past Continuous и Past Simple на другом примере. При редактировании сначала проверь причинно-временные связи.",
       "stimulus": "Начало: I was waiting for a friend when I noticed an unattended bag. Ситуация безопасная: хозяин вскоре возвращается.",
       "tasks": [
         {
@@ -143,6 +185,12 @@
         {
           "prompt": "Перепиши финал с другой эмоциональной реакцией, сохранив факты.",
           "criterion": "Факты сохранены, новая реакция понятна, связный финал."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши историю 110–150 слов: фон, изменение, действия, результат, реакция.",
+          "criterion": "Все сюжетные элементы, связные narrative tenses, понятная развязка; вымышленные детали допустимы, не добавлять опасное поведение.",
+          "stimulus": "Начало: I was walking along the coast when the weather suddenly changed. Ты свернул на другую тропу, попросил дорогу у местного жителя и благополучно вернулся в город."
         }
       ]
     },
@@ -151,7 +199,7 @@
       "level": "B1",
       "domain": "writing",
       "title": "Написать обзор или статью с аргументированным мнением",
-      "strategy": "Обзор сочетает описание, оценку, пример и рекомендацию для аудитории.",
+      "strategy": "Обзор сочетает описание, оценку, пример и рекомендацию для аудитории.\nПокажи отличие обзора от рекламного объявления: опыт, критерии, конкретные плюсы и минусы, рекомендация адресату. Не навязывай положительный вывод.",
       "stimulus": "Местный языковой клуб: занятия по средам, дружелюбные участники, иногда мало времени говорить.",
       "tasks": [
         {
@@ -161,6 +209,12 @@
         {
           "prompt": "Добавь один абзац о том, кому клуб не подойдёт и почему.",
           "criterion": "Конкретная аудитория и разумная причина, без ложных фактов."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 120–160 слов: краткое описание, два достоинства, ограничения, кому рекомендуешь и почему.",
+          "criterion": "Указанные факты; отношение к языку подписей в контексте аудитории; сбалансированное мнение, рекомендация, ясные абзацы.",
+          "stimulus": "Ты посетил небольшую выставку фотографии. Билет недорогой, работы интересные, подписи только на английском, зал тесный. Напиши отзыв для студентов, изучающих английский."
         }
       ]
     }

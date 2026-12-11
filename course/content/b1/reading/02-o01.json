@@ -11,7 +11,7 @@
   ],
   "prerequisites": [],
   "title": "Определить аргументы и причины",
-  "instructions": "Аргумент включает позицию и основания; отделяй причину от результата.",
+  "instructions": "Аргумент включает позицию и основания; отделяй причину от результата.\nПокажи структуру тезис → причины → уступка → предложение. Не считай перечисление аргументов доказательством их истинности; проверяй, что ученик передаёт позицию именно автора.",
   "domain": "reading",
   "stimulus": "Our college should keep some evening classes online. Many students work during the day, so travelling to campus costs them time and money. Online lessons also make it easier for students who live far away to attend. However, practical subjects need equipment and face-to-face guidance. A mixed timetable could give students more flexibility without losing important practical training.",
   "context_kind": "none",
@@ -33,6 +33,16 @@
       "assistance": "allowed_recorded",
       "evidence_candidate": "text_practice",
       "availability": "text_ready"
+    },
+    {
+      "id": "task.en.b1.reading.02.o01.case.3",
+      "sequence": 3,
+      "modality": "text",
+      "prompt": "Каково предложение автора? Назови два аргумента, два ограничения и смысл компромисса.",
+      "assistance": "none",
+      "evidence_candidate": "text_practice",
+      "availability": "text_ready",
+      "stimulus": "The local council should make more space for trees along busy streets. In summer, shade makes walking more comfortable, and trees can make the streets look more pleasant. However, simply planting trees is not enough. They need suitable soil, water and regular care. Some shop owners also worry that new trees could make deliveries more difficult. Instead of planting along every street at once, the council could begin with a small number of suitable locations and evaluate the results."
     }
   ],
   "provenance": {
@@ -40,5 +50,5 @@
     "source": "authoring/skills/b1_reading_writing.json"
   },
   "review_status": "draft",
-  "limits": "Два связанных задания одного учебного кейса; это практика, не независимая аттестация. Дополнительные жанры, альтернативные контексты, отложенные проверки, экспертная рецензия и калибровка остаются открытыми."
+  "limits": "Два связанных задания и перенос на новый контекст; это практика, не независимая аттестация. Экспертная рецензия, эквивалентность сложности и калибровка остаются открытыми."
 }

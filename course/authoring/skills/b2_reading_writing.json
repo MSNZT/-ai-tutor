@@ -7,7 +7,7 @@
       "level": "B2",
       "domain": "reading",
       "title": "Понять сложную длинную статью",
-      "strategy": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.",
+      "strategy": "У длинной статьи выделяй структуру аргумента, доказательства и ограничения. Не своди позицию к одному предложению.\nПокажи, как длинный текст строится вокруг исследовательского вопроса. По абзацам отмечай проблему, альтернативные объяснения, ограничения и итог. Не требуй переводить всю статью; пусть ученик приводит текстовые опоры.",
       "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
       "tasks": [
         {
@@ -17,6 +17,12 @@
         {
           "prompt": "Какие данные второго пилота помогут принять решение?",
           "criterion": "Сравнение моделей персонала, сведения от непользователей, стоимость на дополнительного пользователя."
+        },
+        {
+          "modality": "text",
+          "prompt": "Сформулируй тезис и логику статьи. Назови три ограничения первой оценки и объясни, что поможет проверить второй этап.",
+          "criterion": "Не универсальная замена, а поиск подходящих условий; добровольный/ресурсный отбор школ, ограниченный перенос, немедленные мнения/эффект новизны, нет прямых измерений; сравнение понимания до/после сопоставимых модулей, документирование деятельности, подготовки и участия. Не приписывать доказанный эффект концентрации.",
+          "stimulus": "When gardens become classrooms\nA group of secondary schools recently began using their grounds for outdoor science lessons. The initiative was intended to make abstract concepts more tangible: students could compare soil types, observe insects and investigate changes in temperature across different parts of a garden. Teachers expected the new activities to benefit pupils who found conventional lessons difficult. Some were also interested in whether working outside could improve concentration.\nThe first evaluation produced encouraging comments from both teachers and pupils. Several teachers reported that students asked more questions during outdoor lessons. However, the programme was introduced by schools that already had enthusiastic staff and access to suitable outdoor space. Their experience may not be representative of schools with smaller grounds, fewer resources or different timetables. Moreover, the evaluation collected opinions immediately after the activities, when novelty might have influenced responses.\nThe project team has therefore resisted calls to replace a fixed proportion of classroom lessons with outdoor activities. Its aim is not to establish that one setting is universally superior, but to identify which kinds of learning are supported by each. A lesson involving direct observation may benefit from an outdoor location; another requiring careful use of specialised equipment may be better conducted indoors. Teachers also need a realistic plan for occasions when weather or accessibility makes a proposed activity impractical.\nIn the next stage, the team intends to compare pupils' understanding before and after comparable units, while documenting which activities were used, how much preparation they required and whether all pupils could participate. The organisers acknowledge that no single measure will capture every benefit. Nevertheless, they argue that decisions about wider adoption should depend on more than enthusiastic feedback. Outdoor learning should be evaluated as an educational approach, not simply as an attractive alternative to a familiar classroom routine."
         }
       ]
     },
@@ -25,7 +31,7 @@
       "level": "B2",
       "domain": "reading",
       "title": "Интерпретировать аналитический или художественный текст",
-      "strategy": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.",
+      "strategy": "В художественном тексте различай событие, внутреннюю реакцию и намёк автора.\nРазделяй буквальные события и интерпретацию: предмет, повтор, недосказанность, поступок. Для каждого вывода укажи опору и степень уверенности, не придумывай биографию персонажей.",
       "stimulus": "The keys were waiting on the kitchen table, exactly where Mara had left them three years earlier. The room smelled of fresh paint, but the old clock still ran five minutes fast. Her father asked whether she wanted tea. She said yes, although she had promised herself she would stay only ten minutes. He filled two cups and began talking about the garden. Neither mentioned the letter. When the clock struck eleven, Mara put her coat back on the chair.",
       "tasks": [
         {
@@ -35,6 +41,12 @@
         {
           "prompt": "Что показывает последний жест Мары? Укажи степень уверенности.",
           "criterion": "Вероятно, решает остаться дольше/отложить уход; не доказывает полного примирения."
+        },
+        {
+          "modality": "text",
+          "prompt": "Объясни вероятное значение таблички, ключа и фотографии; что говорит поведение героя? Отдели факты от интерпретации.",
+          "criterion": "Факты: магазин закрывается/новый владелец, полировка, отказ забрать, обычное приветствие, оставленный ключ рядом с фото. Вероятно, прощание, достоинство, связь с прошлым/принятие перемены; чувства и причины не установлены напрямую.",
+          "stimulus": "On the last evening before the shop closed, Arun polished the brass sign above the door. His daughter told him that the new owner was planning to replace it. He said he knew. She offered to take the sign home, but he shook his head and continued polishing. When a customer came in, he greeted her as though he would be there the following morning. Only after she had left did he remove the key from his ring. He placed it on the counter, beside a photograph of the shop taken on its opening day."
         }
       ]
     },
@@ -43,7 +55,7 @@
       "level": "B2",
       "domain": "reading",
       "title": "Определить авторскую позицию",
-      "strategy": "Позиция автора видна в оценочных словах, уступках и выводе.",
+      "strategy": "Позиция автора видна в оценочных словах, уступках и выводе.\nОтмечай уступки, оценочные слова и рекомендации. На другом примере покажи, что автор может принимать цель, но критиковать способ её достижения.",
       "stimulus": "The new booking system is undeniably faster for routine requests. For users with unusual needs, however, it replaces a conversation with a series of rigid choices. Efficiency is worth pursuing, but a service designed around the average user can become inaccessible to everyone else. Rather than abandoning automation, the organisation should retain a route to human support.",
       "tasks": [
         {
@@ -53,6 +65,12 @@
         {
           "prompt": "Какая уступка предшествует критике и почему она важна?",
           "criterion": "Признаёт скорость для рутинных запросов, аргумент сбалансирован."
+        },
+        {
+          "modality": "text",
+          "prompt": "Опиши позицию автора, уступку, конкретную критику и рекомендацию.",
+          "criterion": "Поддерживает reusable containers/снижение отходов; критикует единственную точку и неудобный возврат; риск низкого участия, не доказанный исход; улучшить возврат, не отменять идею.",
+          "stimulus": "The proposal to introduce reusable containers at the festival is sensible in principle. A successful scheme could reduce the amount of disposable packaging. Yet the organisers have allocated only one return point for the entire site, and visitors would have to walk across the grounds to reclaim their deposit. It would be unfortunate if a well-intentioned environmental measure discouraged participation simply because its designers overlooked the practical details. The solution is to improve the return system, not to abandon the idea."
         }
       ]
     },
@@ -61,7 +79,7 @@
       "level": "B2",
       "domain": "reading",
       "title": "Сопоставить независимые источники",
-      "strategy": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.",
+      "strategy": "Сравни цель, выборку и показатель источников, прежде чем объединять выводы.\nСначала запиши для каждого источника вопрос, выборку, показатель и ограничения. Сопоставляй только совместимые величины; объясняй возможную совместимость разных результатов.",
       "stimulus": "Source A: A survey of 300 employees found that 72% preferred working from home at least twice a week. Respondents volunteered via the company intranet. Source B: Internal records from two teams showed that project completion times increased by 8% during a remote-working trial. No records of project complexity were included.",
       "tasks": [
         {
@@ -71,6 +89,12 @@
         {
           "prompt": "Какие данные нужны для решения о политике?",
           "criterion": "Репрезентативные предпочтения, сопоставимая сложность проектов, качество, baseline и условия работы."
+        },
+        {
+          "modality": "text",
+          "prompt": "Что показывает каждый источник? Почему нельзя считать данные взаимоисключающими? Какие данные нужны перед отказом от печатной версии?",
+          "criterion": "A мнение пользователей мобильного приложения, self-selection; B абсолютные запросы без знаменателя; C тираж и продажи изменились, не измеряет потребность. Нужны данные по всем посетителям, доли, доступность, потребность/предпочтение, сравнимые периоды.",
+          "stimulus": "Source A: A survey of 180 concert visitors found that 82% liked the festival's new mobile programme. The survey was available through the programme itself.\nSource B: Volunteers at the entrance recorded 34 requests for a printed programme during one Saturday afternoon. Total visitor numbers for that period were not recorded.\nSource C: The organisers reported that fewer printed programmes were ordered this year, but ticket sales also fell."
         }
       ]
     },
@@ -79,7 +103,7 @@
       "level": "B2",
       "domain": "reading",
       "title": "Оценить аргумент, подтверждение и ограничения",
-      "strategy": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.",
+      "strategy": "Различай claim, evidence и warrant; проверяй альтернативные объяснения.\nРазбери аргумент: заявленный эффект, наблюдение, скрытые предпосылки, конкурирующее объяснение, проверка. Не считай отсутствие идеального эксперимента доказательством отсутствия эффекта.",
       "stimulus": "A retailer claims that its new training course reduced customer complaints by 30%. It compares complaints in June with those in December, when order volumes were much higher. The course began in May, but a new delivery partner was introduced in June. The report does not include complaints per order or a comparison group.",
       "tasks": [
         {
@@ -89,6 +113,12 @@
         {
           "prompt": "Предложи более убедительный способ проверки.",
           "criterion": "Жалобы на заказ, сопоставимые периоды/команды, учёт смены партнёра, качество и выборка."
+        },
+        {
+          "modality": "text",
+          "prompt": "Оцени, насколько убедителен аргумент. Предложи способ сравнения и дополнительные показатели.",
+          "criterion": "220→140 абсолютных повреждений, объём снизился, изменилась погрузка, нет разделения стадий. Сравнить rate per item/shipment при сходных условиях, отдельно стадии и типы упаковки, контроль погрузки. Эффект возможен, но не установлен.",
+          "stimulus": "A food manufacturer claims that new packaging has reduced product waste. Its report compares 220 damaged items in January with 140 in April. Production volumes were lower in April, and the company also changed the way boxes were loaded onto delivery vehicles. The report does not separate damage in storage from damage during transport."
         }
       ]
     },
@@ -97,7 +127,7 @@
       "level": "B2",
       "domain": "writing",
       "title": "Написать развёрнутое аргументированное эссе",
-      "strategy": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.",
+      "strategy": "Эссе требует тезиса, аргументов с примерами, контраргумента и вывода; сложность служит ясности.\nДо черновика сформулируй тезис, критерии, доводы, сильное возражение и ответ. При редактуре проверь логическую связь и различие между гипотезой и фактом. Не требуй сложных конструкций ради сложности.",
       "stimulus": "Should employers offer a four-day working week? No external facts are supplied; examples may be hypothetical.",
       "tasks": [
         {
@@ -107,6 +137,12 @@
         {
           "prompt": "Переработай один абзац, усилив причинно-следственную связь без выдуманных цифр.",
           "criterion": "Уточнённая логика, сохранённый тезис, корректный регистр."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши 200–260 слов: аргументы обеих сторон, условная рекомендация и вывод.",
+          "criterion": "Ясная позиция, доступ и финансирование, сильный контраргумент, обоснованное условие или компромисс, связность, регистр. Не выдумывать статистику.",
+          "stimulus": "Should museums make all exhibitions free of charge? Consider public access, operating costs, funding stability and the value of specialised exhibitions. No empirical data are supplied."
         }
       ]
     },
@@ -115,7 +151,7 @@
       "level": "B2",
       "domain": "writing",
       "title": "Написать обзор или формальную жалобу",
-      "strategy": "Формальная жалоба фиксирует факты, влияние и конкретное решение; тон сдержанный.",
+      "strategy": "Формальная жалоба фиксирует факты, влияние и конкретное решение; тон сдержанный.\nРазличай факты, последствия, запрос и срок. Предложи нейтральные формулы для несоответствия, но не формируй готовое письмо за ученика. Не требуй юридических утверждений без основания.",
       "stimulus": "Курс обещал четыре индивидуальные консультации, проведена одна. Ты заплатил €180, обращался дважды, ответа не получил.",
       "tasks": [
         {
@@ -125,6 +161,12 @@
         {
           "prompt": "Перепиши два наиболее резких предложения нейтрально, не смягчая сути требования.",
           "criterion": "Факты и требование сохранены, тон профессиональный."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши формальную жалобу 150–190 слов. Объясни несоответствия и предложи разумное решение, попроси ответ.",
+          "criterion": "€75, два обещания и два несоответствия, прошлое обращение, последствия, разумный запрос/срок, профессиональный тон; не выдумывать право на конкретную компенсацию.",
+          "stimulus": "Ты купил билет на мастер-класс за €75. В описании обещали материалы и двухчасовую практику. Материалы пришлось покупать отдельно, практическая часть длилась 35 минут. Ты уже написал организатору неделю назад и не получил ответа."
         }
       ]
     },
@@ -133,7 +175,7 @@
       "level": "B2",
       "domain": "writing",
       "title": "Написать отчёт с ясной структурой",
-      "strategy": "Отчёт разделяет цель, наблюдения, ограничения и рекомендации.",
+      "strategy": "Отчёт разделяет цель, наблюдения, ограничения и рекомендации.\nПокажи структуру отчёта: цель, данные, интерпретация, ограничения, рекомендации. Числа и знаменатели должны сохраняться, а рекомендации быть отделены от наблюдений.",
       "stimulus": "Pilot data: 40 users tried a new form; 30 completed it without help; 10 asked for clarification; no previous-form comparison was collected.",
       "tasks": [
         {
@@ -143,6 +185,12 @@
         {
           "prompt": "Сформулируй краткое резюме для начала отчёта, 35–50 слов.",
           "criterion": "Ключевые факты и ограничение сохранены."
+        },
+        {
+          "modality": "text",
+          "prompt": "Напиши отчёт 170–220 слов для координатора с конкретными рекомендациями.",
+          "criterion": "48/36/24; feedback 10, 6/4, не считать причины всех; нет сравнения и оценки обучения; рекомендации о расписании/транспорте и последующей оценке. Чёткая структура.",
+          "stimulus": "A community centre trialled a new evening language class. Of 48 registered learners, 36 attended the first lesson and 24 attended all four sessions. Ten learners who stopped attending gave feedback: six mentioned work schedules, four mentioned travel time. There was no comparison with daytime classes and no assessment of language progress."
         }
       ]
     },
@@ -151,7 +199,7 @@
       "level": "B2",
       "domain": "writing",
       "title": "Самостоятельно отредактировать текст по регистру и логике",
-      "strategy": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.",
+      "strategy": "При редактуре сначала устрани логические ошибки, затем регистр и ясность.\nРедактируй в два прохода: сначала факты, ограничения и логика, затем грамматика, регистр и связки. Не усиливай исходные данные при стилистической правке.",
       "stimulus": "Draft: Hey, the new app is obviously better because 12 people tried it. Nobody checked the old app. We should totally launch it everywhere, and the users was happy. The survey asked only about loading speed.",
       "tasks": [
         {
@@ -161,6 +209,12 @@
         {
           "prompt": "Объясни три существенных изменения и зачем они нужны.",
           "criterion": "Согласование/регистр/необоснованная причинность или обобщение, конкретные пояснения."
+        },
+        {
+          "modality": "text",
+          "prompt": "Перепиши для отчёта 80–120 слов. Затем кратко укажи три исправления.",
+          "criterion": "20 registered, 12 attended, no repeat attendance/cost data; success/participation not established; suggest running/recruiting, cost(s) agreement, professional register, separate recommendation from evidence.",
+          "stimulus": "Draft: Our new volunteer scheme is a total success. Twenty people registered and twelve attended the first event. We didn't count how many came back, but it clearly improves community participation. The coordinator suggested to run more events and recruiting extra volunteers. The cost of the events were not recorded."
         }
       ]
     }
