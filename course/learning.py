@@ -89,6 +89,7 @@ class PracticeCourse:
                 else:
                     # Grammar retention remains ordered after transfer.
                     add(oid,tasks,True)
+        self.lexical_links={member["sense_id"]:member for group in package.lexical_progression()["groups"] for member in group["members"] if member["related_to"] is not None}
         self.senses_by_outcome={}
         for t in self.targets.values():
             if t["sense_id"]:
@@ -177,7 +178,22 @@ class PracticeStore:
                 if phase["action"] not in ("review_wait","review_due") or not phase.get("initial_practice_complete"):
                     return result("blocked",reason="lexical_sense_practice_incomplete")
         if t["teaching_required"] and target not in taught:
-            return result("teach",lesson=self.course.lesson(target))
+            link=self.course.lexical_links.get(target)
+            mode="new"
+            if link:
+                prior=self.course.targets.get(link["related_to"])
+                prior_rows=attempts.get(link["related_to"],[])
+                # Require the latest unassisted positive observation for every
+                # previous practice item; a display or receptive-only card is not enough.
+                known=prior is not None and prior["kind"]=="lexical_unit" and any(k.get("phase")=="production" for k in prior["tasks"]) and all(successful(next((r for r in reversed(prior_rows) if r["task"]==k["id"]),None)) for k in prior["tasks"])
+                if known and link["relation"]=="same_meaning_revisit":
+                    mode="brief_revisit"
+                elif known and link["relation"] in ("inflection_revisit","contrast_revisit","register_revisit"):
+                    mode="targeted_extension"
+                elif link["relation"]=="distinct_sense":
+                    mode="distinct_sense"
+                return result("teach",lesson=self.course.lesson(target),teaching_mode=mode,lexical_link=deepcopy(link),prior_practice_observed=known)
+            return result("teach",lesson=self.course.lesson(target),teaching_mode=mode)
         previous_success=None
         for task in t["tasks"]:
             tid=task["id"]

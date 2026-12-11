@@ -15,3 +15,5 @@ Draft.18 extends six-stage grammar practice to B1. B2–C1 retain four stages. C
 Draft.19 extends six-stage grammar practice to B2; C1 remains four-stage until expanded.
 
 Draft.20: all levels A0–C1 now use the same six-stage grammar practice structure. Six practice items per outcome do not establish mastery; independent assessment, spoken transfer, longer retention and content review remain necessary.
+
+Draft.23: lexical teaching action can carry teaching_mode new, brief_revisit, targeted_extension or distinct_sense, and the author-draft lexical_link. Only prior positive unassisted recognition and production in the same profile trigger a shorter revisit or focused extension. Prior display, receptive-only success or another profile never suffice. No stage is automatically credited or skipped. The future app should respect the mode without repeating all explanations; this interface does not itself enforce the generated teacher speech.

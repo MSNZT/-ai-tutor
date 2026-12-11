@@ -42,3 +42,6 @@ From repo root: `python3 course/corpus_workspace.py --lexicon data/learning_lexi
 
 ## Draft.22 intermediate and advanced breadth
 321 additional original records, 601 new lexical tasks. {"b1":{"added":101,"taskAdded":194},"b2":{"added":113,"taskAdded":206},"c1":{"added":107,"taskAdded":201}}. Totals 1482 lexical records, 2930 lexical tasks, 4094 total practice prompts. Prior sense IDs preserved by appending; no external corpus imports. B1–C1 career, technology, society, academic argument, idioms, polysemy, register, regional forms and receptive colloquial expressions. This is expansion, not a complete or expert-reviewed vocabulary.
+
+## Draft.23 repeated-form progression
+All 40 repeated case-insensitive forms explicitly classified ({"first":40,"distinct_sense":14,"same_meaning_revisit":6,"register_revisit":3,"contrast_revisit":10,"inflection_revisit":14}). 1,482 records, 1,435 distinct written expressions including numbers, 1,334 distinct non-number expressions. Separate author-draft links for same meaning, inflection, contrast/register revisit and distinct sense. Reader validates hash, complete coverage and prior reference; portable runtime can expose a profile-specific brief revisit/targeted extension only after latest unassisted positive recognition and production for the earlier target. No inherited credit, no skipped practice, no equivalence claim.

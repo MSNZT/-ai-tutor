@@ -9,6 +9,7 @@ if __package__:
     from .material_schema import check_material
     from .recognition import check_recognition
     from .lexical_schema import check_lexical_keys
+    from .lexical_progression import load_progression
     from .skill_schema import check_skill_keys
     from .audio_schema import check_audio_keys
     from .assessment_schema import check_assessments
@@ -17,6 +18,7 @@ else:
     from material_schema import check_material
     from recognition import check_recognition
     from lexical_schema import check_lexical_keys
+    from lexical_progression import load_progression
     from skill_schema import check_skill_keys
     from audio_schema import check_audio_keys
     from assessment_schema import check_assessments
@@ -237,6 +239,10 @@ def validate(root, release=False):
     if set(lexical_tasks) & set(grammar_tasks):
         errors.append("duplicate grammar/lexical task ID")
     errors.extend(check_lexical_keys(root, m.get("lexical_scoring", []), read, lexical_tasks, LEVELS))
+    try:
+        load_progression(root,m,read)
+    except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
+        errors.append(f"invalid lexical progression: {e}")
     if set(skill_tasks) & (set(grammar_tasks) | set(lexical_tasks)):
         errors.append("duplicate cross-domain skill task ID")
     errors.extend(check_skill_keys(root, m.get("skill_scoring", []), read, skill_tasks, skill_contexts, LEVELS))

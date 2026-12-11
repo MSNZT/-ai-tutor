@@ -9,10 +9,12 @@ if __package__:
     from .validate import load, read, validate, LEVELS, DOMAINS
     from .recognition import read_bank
     from .checkpoint_schema import read_checked
+    from .lexical_progression import load_progression
 else:
     from validate import load, read, validate, LEVELS, DOMAINS
     from recognition import read_bank
     from checkpoint_schema import read_checked
+    from lexical_progression import load_progression
 
 class CoursePackage:
     def __init__(self, root=None, *, allow_draft=False):
@@ -99,9 +101,14 @@ class CoursePackage:
         return [{k: deepcopy(t[k]) for k in public_fields} for t in recognition if t["material_id"] == iid] + result
 
 
+    def lexical_progression(self):
+        """Author-draft context links, not equivalence or mastered knowledge."""
+        return load_progression(self.root,self._manifest,read)
+
     def lexical_inventory(self):
         units = [m for m in self.list_materials() if m["kind"] == "lexical_unit"]
         by_level = {level: {"units": 0, "sense_records": 0, "productive_targets": 0, "receptive_first": 0, "tasks": 0} for level in LEVELS}
+        forms, nonnumeric = set(), set()
         for entry in units:
             lesson = self.material(entry["id"])
             row = by_level[lesson["level"]]
@@ -109,8 +116,13 @@ class CoursePackage:
             row["sense_records"] += len(lesson["senses"])
             for sense in lesson["senses"]:
                 row["productive_targets" if sense["learning_target"] == "productive_target" else "receptive_first"] += 1
+                forms.add(sense["expression"].casefold())
+                if sense["pos"] != "number":
+                    nonnumeric.add(sense["expression"].casefold())
             row["tasks"] += len(self.list_tasks(entry["id"]))
-        return {"levels": by_level, "warning": "Records count senses and expressions, including repeated forms and numbers. Not unique words or mastery."}
+        return {"levels": by_level, "distinct_forms":len(forms), "distinct_nonnumber_forms":len(nonnumeric),
+                "repeated_forms":len(self.lexical_progression()["groups"]),
+                "warning": "Records count senses and expressions, including repeated forms and numbers. Distinct forms are not unique lemmas or mastery."}
 
     def coverage(self):
         checkpoints = {t["outcome_id"] for e in self._manifest["checkpoint_banks"] for t in read_checked(self.root, e, read)["tasks"]}

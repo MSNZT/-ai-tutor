@@ -123,3 +123,32 @@ class LearningTests(unittest.TestCase):
         p=self.store.present("p",target)
         self.assertEqual(p["task"]["phase"],"retention")
         self.assertEqual(p["purpose"],"delayed_practice")
+
+    def test_lexical_revisit_only_after_same_profile_positive_practice(self):
+        prior="sense.en.a0.lexis.03.o01.008"
+        revisit="sense.en.a1.lexis.01.o01.001"
+        self.assertEqual(self.store.plan_target("p",revisit)["teaching_mode"],"new")
+        self.store.mark_taught("p",prior)
+        for phase in ("recognition","production"):
+            p=self.store.present("p",prior)
+            self.assertEqual(p["task"]["phase"],phase)
+            self.answer(p)
+        plan=self.store.plan_target("p",revisit)
+        self.assertEqual(plan["teaching_mode"],"brief_revisit")
+        self.assertTrue(plan["prior_practice_observed"])
+        self.assertEqual(plan["mastery_status"],"not_validated")
+        self.assertEqual(self.store.plan_target("other",revisit)["teaching_mode"],"new")
+        self.store.mark_taught("p",revisit)
+        self.assertEqual(self.store.present("p",revisit)["task"]["phase"],"recognition")
+
+    def test_lexical_inflection_and_polysemy_do_not_inherit_mastery(self):
+        prior="sense.en.a0.lexis.03.o02.004"
+        revisit="sense.en.a1.lexis.03.o02.001"
+        self.store.mark_taught("p",prior)
+        for _ in range(2):
+            self.answer(self.store.present("p",prior))
+        plan=self.store.plan_target("p",revisit)
+        self.assertEqual(plan["teaching_mode"],"targeted_extension")
+        self.assertEqual(plan["lexical_link"]["relation"],"inflection_revisit")
+        distinct="sense.en.b2.lexis.02.o02.001"
+        self.assertEqual(self.store.plan_target("p",distinct)["teaching_mode"],"distinct_sense")

@@ -177,7 +177,11 @@ class TestCourseValidator(unittest.TestCase):
 
     def test_lexical_inventory(self):
         p = CoursePackage(self.root, allow_draft=True)
-        inventory = p.lexical_inventory()["levels"]
+        report = p.lexical_inventory()
+        self.assertEqual(report["distinct_forms"], 1435)
+        self.assertEqual(report["distinct_nonnumber_forms"], 1334)
+        self.assertEqual(report["repeated_forms"], 40)
+        inventory = report["levels"]
         self.assertEqual(sum(row["units"] for row in inventory.values()), 57)
         self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 1482)
         self.assertEqual(sum(row["tasks"] for row in inventory.values()), 2930)
@@ -361,3 +365,10 @@ class TestCourseValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_lexical_progression_rejects_missing_group_even_with_valid_hash(self):
+        entry=module.load(self.root,"manifest.json")["lexical_progression"]
+        self.edit(entry["path"],lambda d:d["groups"].pop())
+        digest=hashlib.sha256((self.root/entry["path"]).read_bytes()).hexdigest()
+        self.edit("manifest.json",lambda d:d["lexical_progression"].update(sha256=digest))
+        self.assertTrue(any("Unclassified repeated lexical forms" in e for e in module.validate(self.root)[0]))
