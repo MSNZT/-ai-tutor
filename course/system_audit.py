@@ -141,10 +141,10 @@ def inspect_session(session):
         "blocked_practice_tasks":sum(l["blocked_practice_tasks"] for l in levels.values()),
         "blocked_diagnostic_pairs":sum(l["diagnostic_pairs"]-l["routable_pairs"] for l in levels.values()),
         # These need separate explicit evidence, not merely a structural pass.
-        "end_to_end_learner_validation_not_established":True,
+        "learner_pilot_gate_unpassed":sum(gs["learner_pilot"]["status"]!="passed" for gs in manifest["release_gates"].values()),
     }
     summary={"course_version":course.version,"manifest_sha256":course.manifest_hash,
-        "scope":"all registered course outcomes and guided routes; no actual learner/device run",
+        "scope":"all registered course outcomes and guided routes; declared readiness only, no actual learner/device run",
         "outcomes":len(rows),"materials":len(materials),"phases":len(sequence["phases"]),
         "guided_routes":len(routes),"guided_steps":len(steps),
         "practice_tasks":len(task_ids),"lexical_review_tasks":len(reviews),
