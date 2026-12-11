@@ -56,6 +56,28 @@ class TestCourseValidator(unittest.TestCase):
         errors,_=module.validate(self.root)
         self.assertTrue(any("Invalid release evidence schema" in e for e in errors))
 
+    def test_review_evidence_pins_subject_and_artifact(self):
+        from release_evidence import subject_hash,check_evidence,digest
+        manifest=module.load(self.root,"manifest.json")
+        artifact=self.root/"fixture-review.txt"
+        artifact.write_text("Test fixture only; not real course review.",encoding="utf-8")
+        rel="fixture-evidence.json"
+        record={"schema_version":1,"course_version":manifest["version"],
+                "subject_sha256":subject_hash(self.root,manifest,module.read),
+                "level":"A0","gate":"coverage","result":"passed","reviewer":"Fixture",
+                "reviewed_on":"2026-01-01","implementation_revision":"a"*40,
+                "artifacts":[{"path":artifact.name,"sha256":digest(artifact.read_bytes()),"description":"Fixture"}]}
+        (self.root/rel).write_text(json.dumps(record),encoding="utf-8")
+        self.assertTrue(check_evidence(self.root,manifest,"A0","coverage",rel,module.read))
+        with self.assertRaisesRegex(ValueError,"scope"):
+            check_evidence(self.root,manifest,"A1","coverage",rel,module.read)
+        artifact.write_text("Changed fixture",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"changed review artifact"):
+            check_evidence(self.root,manifest,"A0","coverage",rel,module.read)
+        self.edit("outcome_policy.json",lambda d:d.update(notes="Changed subject"))
+        with self.assertRaisesRegex(ValueError,"subject mismatch"):
+            check_evidence(self.root,manifest,"A0","coverage",rel,module.read)
+
     def test_release_requires_all_guided_phases_and_not_direct_group_forms(self):
         errors,_=module.validate(self.root,True)
         self.assertIn("release requires guided routes for all trajectory phases",errors)
