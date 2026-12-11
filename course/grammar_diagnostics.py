@@ -35,6 +35,17 @@ CREATE TABLE IF NOT EXISTS exposures(
  UNIQUE(profile,outcome,stage),UNIQUE(profile,task)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_diagnostic ON exposures(profile) WHERE completed_at IS NULL;
+CREATE TABLE IF NOT EXISTS unified_forms(
+ id TEXT PRIMARY KEY, profile TEXT NOT NULL, form_id TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('active','complete','abandoned')),
+ created_at TEXT NOT NULL, closed_at TEXT, UNIQUE(profile,form_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_unified_form ON unified_forms(profile) WHERE status='active';
+CREATE TABLE IF NOT EXISTS unified_form_items(
+ form_attempt_id TEXT NOT NULL REFERENCES unified_forms(id), position INTEGER NOT NULL,
+ outcome TEXT NOT NULL, task TEXT NOT NULL, exposure_id TEXT UNIQUE REFERENCES exposures(id),
+ PRIMARY KEY(form_attempt_id,position), UNIQUE(form_attempt_id,task)
+);
 """
 def utc(value):
     if not isinstance(value,datetime) or value.tzinfo is None or value.utcoffset() is None:
@@ -169,30 +180,57 @@ class ExposureStore:
     def _check_presentation(self,task):
         if task["modality"]!="text":
             raise ValueError("Non-text diagnostic requires modality-aware store")
+    def _active_form(self,db,profile):
+        return db.execute("SELECT * FROM unified_forms WHERE profile=? AND status='active'",(profile,)).fetchone()
+    def _check_form_access(self,db,profile,form_attempt_id,exposure_id=None):
+        active=self._active_form(db,profile)
+        if active and active["id"]!=form_attempt_id:
+            raise ValueError("Resume or abandon active exam form")
+        if form_attempt_id is not None and (not active or active["id"]!=form_attempt_id):
+            raise ValueError("Unknown or closed exam form")
+        if exposure_id is not None:
+            owner=db.execute("SELECT form_attempt_id FROM unified_form_items WHERE exposure_id=?",(exposure_id,)).fetchone()
+            if owner and owner["form_attempt_id"]!=form_attempt_id:
+                raise ValueError("Exam task requires its form session")
+            if form_attempt_id is not None and not owner:
+                raise ValueError("Exposure does not belong to exam form")
     def present(self,profile,outcome,stage):
+        return self._present(profile,outcome,stage)
+    def _present(self,profile,outcome,stage,*,form_attempt_id=None):
         profile_ok(profile)
         task_id=self.diagnostic.task_id(outcome,stage)
         self._check_presentation(self.diagnostic.public_task(task_id))
         now=utc(self.clock())
         with self._transaction() as db:
+            self._check_form_access(db,profile,form_attempt_id)
+            item=None
+            if form_attempt_id is not None:
+                item=db.execute("SELECT i.* FROM unified_form_items i LEFT JOIN exposures e ON e.id=i.exposure_id WHERE i.form_attempt_id=? AND (i.exposure_id IS NULL OR e.completed_at IS NULL) ORDER BY i.position LIMIT 1",(form_attempt_id,)).fetchone()
+                if not item or stage!="initial" or item["outcome"]!=outcome or item["task"]!=task_id:
+                    raise ValueError("Only next exam task may be presented")
             old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=?",(profile,outcome,stage)).fetchone()
             if old:
+                self._check_form_access(db,profile,form_attempt_id,old["id"])
                 if old["completed_at"] is not None:
                     raise ValueError("Diagnostic already exposed and closed")
                 return {"attempt_id":old["id"],"task":self.diagnostic.public_task(task_id),"resumed":True,"fresh_within_ledger":False,"mastery_status":"not_validated"}
             if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
                 raise ValueError("Finish or abandon active diagnostic")
             if stage=="delayed":
-                initial=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage='initial'",(profile,outcome)).fetchone()
-                if not initial or not initial["completed_at"] or not initial["response_sha256"]:
+                initial=db.execute("SELECT e.*,f.status AS form_status FROM exposures e LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? AND e.stage='initial'",(profile,outcome)).fetchone()
+                if not initial or not initial["completed_at"] or not initial["response_sha256"] or initial["form_status"] not in (None,"complete"):
                     raise ValueError("Completed initial response required")
                 due=datetime.fromisoformat(initial["completed_at"])+MIN_DELAY
                 if now<due:
                     raise ValueError("Delayed diagnostic not due until "+stamp(due))
             aid=uuid.uuid4().hex
             db.execute("INSERT INTO exposures(id,profile,outcome,stage,task,presented_at) VALUES (?,?,?,?,?,?)",(aid,profile,outcome,stage,task_id,stamp(now)))
+            if item is not None:
+                db.execute("UPDATE unified_form_items SET exposure_id=? WHERE form_attempt_id=? AND position=?",(aid,form_attempt_id,item["position"]))
             return {"attempt_id":aid,"task":self.diagnostic.public_task(task_id),"resumed":False,"fresh_within_ledger":True,"mastery_status":"not_validated"}
     def record(self,profile,attempt_id,*,response,rating,assisted,reviewer):
+        return self._record(profile,attempt_id,response=response,rating=rating,assisted=assisted,reviewer=reviewer)
+    def _record(self,profile,attempt_id,*,response,rating,assisted,reviewer,form_attempt_id=None):
         profile_ok(profile)
         if rating not in RATINGS or type(assisted) is not bool or not isinstance(response,str) or len(response)>20000 or not isinstance(reviewer,str) or not reviewer.strip():
             raise ValueError("Invalid diagnostic observation")
@@ -204,6 +242,7 @@ class ExposureStore:
             row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
             if not row or row["completed_at"] is not None:
                 raise ValueError("Unknown or closed diagnostic")
+            self._check_form_access(db,profile,form_attempt_id,attempt_id)
             tid=self.diagnostic.task_id(row["outcome"],row["stage"])
             if tid!=row["task"] or self.diagnostic.public_task(tid)["modality"]!="text":
                 raise ValueError("Non-text diagnostic requires modality evidence")

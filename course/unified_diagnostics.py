@@ -229,6 +229,10 @@ class UnifiedExposureStore(ExposureStore):
         return {"reviewed_audio":info["asset_sha256"],"playback_log":digest(canonical(events).encode("utf-8"))},assisted
     def record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,
                         technical_failure=False):
+        return self._record_evidence(profile,attempt_id,artifacts=artifacts,ratings=ratings,
+            assisted=assisted,reviewer=reviewer,technical_failure=technical_failure)
+    def _record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,
+                         technical_failure=False,form_attempt_id=None):
         """Close a non-text attempt with actual artifacts and explicit review.
 
         A technical failure consumes exposure without making the learner wrong.
@@ -245,9 +249,10 @@ class UnifiedExposureStore(ExposureStore):
             row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
             if not row or row["completed_at"] is not None:
                 raise ValueError("Unknown or closed diagnostic")
+            self._check_form_access(db,profile,form_attempt_id,attempt_id)
             tid=self.diagnostic.task_id(row["outcome"],row["stage"])
             task=self.diagnostic.public_task(tid)
-            if tid!=row["task"] or task["modality"]=="text":
+            if tid!=row["task"] or (task["modality"]=="text" and form_attempt_id is None):
                 raise ValueError("Use text observation API for text task")
             if now<datetime.fromisoformat(row["presented_at"]):
                 raise ValueError("Completion before presentation")
@@ -334,17 +339,29 @@ class UnifiedExposureStore(ExposureStore):
         """Profile-wide diagnostic snapshot without raw artifacts, hashes or reviewer notes."""
         profile_ok(profile)
         with self._connection() as db:
-            rows=db.execute("SELECT e.id,e.outcome,e.stage,e.task,e.presented_at,e.completed_at,e.rating,e.assisted,e.response_sha256 IS NOT NULL AS response_present,m.dimension_ratings,m.technical_failure FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id WHERE e.profile=? ORDER BY e.presented_at,e.rowid",(profile,))
+            rows=db.execute("SELECT e.id,e.outcome,e.stage,e.task,e.presented_at,e.completed_at,e.rating,e.assisted,e.response_sha256 IS NOT NULL AS response_present,m.dimension_ratings,m.technical_failure,f.id AS form_attempt_id,f.status AS form_status FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? ORDER BY e.presented_at,e.rowid",(profile,))
             result=[]
             for row in rows:
                 r=dict(row)
                 r["dimension_ratings"]=json.loads(r["dimension_ratings"]) if r["dimension_ratings"] is not None else None
+                if r["form_status"] in ("active","abandoned"):
+                    r["rating"]="ungraded" if r["completed_at"] else None
+                    r["response_present"]=False
+                    r["dimension_ratings"]=None
                 result.append(r)
             return result
+
+    def active_form(self,profile):
+        profile_ok(profile)
+        with self._connection() as db:
+            row=self._active_form(db,profile)
+            return {"form_attempt_id":row["id"],"form_id":row["form_id"]} if row else None
 
     def delete_profile(self,profile):
         profile_ok(profile)
         with self._transaction() as db:
             db.execute("DELETE FROM diagnostic_playbacks WHERE exposure_id IN (SELECT id FROM exposures WHERE profile=?)",(profile,))
             db.execute("DELETE FROM modality_observations WHERE exposure_id IN (SELECT id FROM exposures WHERE profile=?)",(profile,))
+            db.execute("DELETE FROM unified_form_items WHERE form_attempt_id IN (SELECT id FROM unified_forms WHERE profile=?)",(profile,))
+            db.execute("DELETE FROM unified_forms WHERE profile=?",(profile,))
             db.execute("DELETE FROM exposures WHERE profile=?",(profile,))

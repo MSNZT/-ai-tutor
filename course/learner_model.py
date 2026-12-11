@@ -112,6 +112,7 @@ class LearnerModel:
             domain["needs_attention"]+=item["needs_attention"]
             domain["runtime_blocked_diagnostics"]+=not (item["diagnostic"]["initial_readiness"]["ready"] and item["diagnostic"]["delayed_readiness"]["ready"])
         return {"course_version":self.course.version,"at":stamp(now),"outcomes":result,"levels":bands,
+                "active_form":self.diagnostics.active_form(profile),
                 "active_practice":[{"target":r["target"],"attempt_id":r["id"]} for r in active_practice],
                 "active_diagnostic":[{"outcome":r["outcome"],"stage":r["stage"],"attempt_id":r["id"]} for r in active_diagnostic],
                 "diagnostic_presentations":[r["presented_at"] for r in rows],
@@ -137,6 +138,11 @@ class LearnerModel:
         used=sum(parse(t)>=start for t in snap["diagnostic_presentations"])
         meta={"diagnostic_presentations":used,"max_diagnostics":max_diagnostics,
               "mastery_status":"not_validated","level_awarded":None}
+        if snap["active_form"]:
+            if snap["active_practice"]:
+                return {"action":"resolve_active_attempts","practice":snap["active_practice"],
+                        "exam":snap["active_form"],**meta}
+            return {"action":"resume_exam",**snap["active_form"],**meta}
         if snap["active_practice"] and snap["active_diagnostic"]:
             return {"action":"resolve_active_attempts","practice":snap["active_practice"],
                     "diagnostic":snap["active_diagnostic"],**meta}
