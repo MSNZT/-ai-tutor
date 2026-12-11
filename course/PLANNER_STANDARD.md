@@ -46,8 +46,8 @@ not for discovering what to teach next.
 Registry schema 2 requires each non-initial phase to identify the immediately
 preceding authored route in its level. No holes or implicit transitions
 between CEFR levels. The first-route digest is unchanged; later route hashes
-include the prerequisite digest. Runtime checks the profile's contiguous
-completed prefix for every prerequisite. On startup the native beta selects
+include the prerequisite digest. Runtime checks the profile's contiguous scheduled prefix and complete
+prerequisite routes. Deferred practice is tracked separately from completion. On startup the native beta selects
 the first incomplete authored A0 phase, using the same profile and DB. An
 unwritten phase is not filled by the exercise queue. Completing a guided
 route is not independent evidence or level certification.
@@ -115,6 +115,58 @@ extension steps have the new digest. Changes to a used extension require
 explicit migration; a future multi-segment append-only history is not yet
 implemented. The recipe compiler is independent of LLM, voice and UI.
 
+## Chronology versus exercise inventory
+
+The ordered trajectory allocates all 371 outcomes to 24 thematic phases.
+It is the syllabus, not a requirement to exhaust every exercise. Within
+a phase, guided routes define the actual teaching order; earlier language
+can recur in a later topic. New material must be introduced before
+production. Learning a phrase as a whole before explaining its grammar
+is intentional for A0, not permission to assume general grammar knowledge.
+
+The practice catalogue, independent diagnostic items, and guided routes
+have distinct roles. Bank exercises belong to outcomes/materials but
+mapping an entire outcome does not unlock every lexical sense or every
+exercise for a beginner. Explicitly link appropriate existing cases and
+rubrics, or compile safe templates from already taught content. Do not
+use unseen independent assessment tasks in teaching. Choose representative
+exercises and additional variants by the learner's needs; retention reviews
+are separate from introduction of new topics. Do not promote CEFR from
+guided completion or require every bank item merely because it exists.
+
+Run `python3 course/curriculum_audit.py` for a read-only JSON inventory
+of every phase: outcome allocation, mapped/unmapped guided outcomes,
+guided lessons/steps, unique bank tasks, lexical review tasks and explicit
+case links. It also compares atom-level recommended and hard prerequisite
+edges to the thematic order. Current draft policy has 243 recommended
+outcome edges, 35 reverse-order warnings, and zero declared hard edges.
+These are review candidates, not 35 proven pedagogical errors: e.g.
+knowing past-tense did is not a mandatory prerequisite for going to.
+Do not globally sort the trajectory by IDs or convert all recommendations
+into gates. Review and resolve actual dependencies before broad rollout;
+a future explicit hard-prerequisite policy needs enforcement and tests.
+
+## Bounded deferred practice
+
+An unresolved practice response can be postponed only with explicit
+learner consent, only when another unattempted step remains in the same
+lesson. Model and study steps cannot be deferred. The planner records a
+separate durable deferred row with route/step identity and the correct
+route digest; it does not credit completion. The union of completed and
+deferred steps must be a contiguous prefix. Only the first unfinished
+lesson may contain unresolved work. Complete the remaining steps of that
+lesson, then retry deferred items in original order. Do not defer them
+again in the recovery tail, do not unlock a later lesson or phase, and
+do not synthesize mastery evidence. A failed tail remains resumable.
+Resume/profile deletion and route hash integrity apply to both states.
+The desktop displays deferred count separately and offers an explicit
+recovery choice after a failed eligible practice step.
+
+This is deliberately a conservative first form of branching, not full
+dependency-aware advancement across lessons. Longer-term remediation
+and spaced retrieval should use an explicit prerequisite graph and
+persisted observations rather than skip required introductions.
+
 ## Current implementation and limits
 
 | Guided phase | Lessons | Steps | Mapped outcomes / phase outcomes |
@@ -141,8 +193,8 @@ outcomes are an inventory, not a coverage or mastery percentage.
 
 Remaining before broader release: real audio review, reliable pronunciation
 feedback with acoustic/phoneme boundaries, model calibration on valid
-alternatives and adversarial/wrong answers, recoverable deferred-step
-queue and prerequisite-aware branching, delayed retention and independent
+alternatives and adversarial/wrong answers, cross-lesson prerequisite-aware
+branching beyond the bounded deferred queue, delayed retention and independent
 transfer. A0 phases 03–04 and A1–C1 lack authored guided routes. Do not
 fill missing routes with random cards. For higher levels reuse course
 cases, teaching templates, bounded role generation and rubrics, not
