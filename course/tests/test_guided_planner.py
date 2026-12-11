@@ -183,7 +183,7 @@ class GuidedPlannerTests(unittest.TestCase):
     def test_personal_remediation_reuses_complete_taught_example(self):
         run,a,io,events=self.runtime_at("meet.03",["не знаю","My name is Alex"])
         self.assertTrue(run.step(a["lesson"],a["step"]))
-        self.assertTrue(any("I'm Sam." in line and "имя" in line for line in io.spoken))
+        self.assertTrue(any("My name is Sam." in line and "имя" in line for line in io.spoken))
         self.assertEqual(io.spoken.count("What's your name?"),2)
         task=next(e for e in events if e["event"]=="task")
         self.assertEqual(task["stimulus"],"What's your name?")
