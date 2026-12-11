@@ -18,6 +18,7 @@ if __package__:
     from .remaining_diagnostic_schema import load_remaining
     from .lexical_review import load_review_banks
     from .trajectory import load_trajectory
+    from .release_evidence import subject_hash,check_evidence
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -31,6 +32,7 @@ else:
     from remaining_diagnostic_schema import load_remaining
     from lexical_review import load_review_banks
     from trajectory import load_trajectory
+    from release_evidence import subject_hash,check_evidence
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -306,6 +308,7 @@ def validate(root, release=False):
         errors.append(f"invalid trajectory: {e}")
     if set(m["release_gates"]) != set(LEVELS):
         errors.append("invalid release level set")
+    review_subject=None
     for level in LEVELS:
         gate_set = m["release_gates"].get(level, {})
         if set(gate_set) != set(GATES):
@@ -318,8 +321,10 @@ def validate(root, release=False):
                     errors.append(f"passed gate lacks evidence: {level}/{gate}")
                 for rel in record["evidence"]:
                     try:
-                        read(root, rel)
-                    except (OSError, ValueError) as e:
+                        if review_subject is None:
+                            review_subject=subject_hash(root,m,read)
+                        check_evidence(root,m,level,gate,rel,read,subject=review_subject)
+                    except (OSError, ValueError, TypeError, KeyError) as e:
                         errors.append(f"{level}/{gate}: {e}")
             if release and record["status"] != "passed":
                 errors.append(f"release gate not passed: {level}/{gate}")
