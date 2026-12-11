@@ -35,6 +35,14 @@ def spoken_normalize(text):
         return _TENS[n//10]+(" "+_ONES[n%10] if n%10 else "")
     return " ".join(cardinal(word) for word in normalize(text).split())
 
+_UNAMBIGUOUS_CONTRACTIONS={
+    "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "isn't":"is not","aren't":"are not",
+}
+def spoken_equivalent(text):
+    """Only deterministic grammatical equivalences, not fuzzy ASR matching."""
+    return " ".join(_UNAMBIGUOUS_CONTRACTIONS.get(word,word) for word in spoken_normalize(text).split())
+
 def route_registry(course):
     """Registry is a contiguous authored prefix per level, not a promotion rule."""
     root=course.package.root/"authoring"/"lessons"
@@ -104,6 +112,10 @@ class LessonPlan:
                 fields={"id","kind","accept","instruction","cue"}
                 if self.data["schema_version"]==2 and step.get("kind")=="personal":
                     fields.add("example")
+                if self.data["schema_version"]==2 and "strict_form" in step:
+                    fields.add("strict_form")
+                    if type(step["strict_form"]) is not bool or step.get("kind") not in ("recall","respond"):
+                        raise ValueError("Invalid guided strict form flag")
                 if self.data["schema_version"]==2 and "reply" in step:
                     fields.add("reply")
                     if step.get("kind")=="model" or not isinstance(step["reply"],str) or not step["reply"].strip():
@@ -179,7 +191,8 @@ class LessonPlan:
                         return False
                     return 1<=len(tail)<=4 and all(re.fullmatch(r"[a-z]+(?:[-'][a-z]+)*",word) for word in tail)
             return False
-        return spoken_normalize(text) in {spoken_normalize(answer) for answer in step["accept"]}
+        canonical=spoken_normalize if step["kind"]=="model" or step.get("strict_form",False) else spoken_equivalent
+        return canonical(text) in {canonical(answer) for answer in step["accept"]}
 
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS guided_lesson_steps(
