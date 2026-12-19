@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Короткие фонетические пары</title>
+<style>
+body{font:16px system-ui;max-width:520px;margin:20px auto;padding:16px;color:#172033}
+button,input,select{font:inherit;box-sizing:border-box;width:100%;padding:12px;margin:6px 0}
+button{border:1px solid #aeb6c5;background:white;border-radius:10px;touch-action:manipulation}
+button:disabled{opacity:.5}#prompt{font-size:30px;font-weight:650;margin:10px 0}
+audio{width:100%;margin:12px 0} [hidden]{display:none!important}
+</style>
+<h2>Диагностика короткой речи</h2>
+<p>Говори с обычной громкостью и на одном расстоянии от телефона. Запись после прослушивания сохраняется только на Mac.</p>
+<button id="prepare">Подготовить микрофон</button>
+<p id="count"></p><p id="prompt"></p><p id="instruction"></p>
+<button id="start" disabled>Начать запись</button><button id="stop" disabled>Остановить</button>
+<p id="status" role="status"></p><audio id="play" controls hidden></audio>
+<div id="review" hidden>
+<label for="transcript">Фактически сказанное (не подсказка модели)</label>
+<input id="transcript" autocomplete="off" spellcheck="false">
+<label for="onset">Начало слова / фразы</label>
+<select id="onset"><option value="">Выбери после прослушивания</option><option value="yes">Слышно полностью (для фона — речи нет)</option><option value="no">Потеряно или неясно</option></select>
+<button id="save" disabled>Сохранить</button><button id="retry">Перезаписать</button>
+</div>
+<button id="skip" disabled>Пропустить</button><button id="finish" disabled>Завершить сбор</button>
+<script type="module">
+import {createAudio,pcm16} from "./transport.js";
+const $=id=>document.getElementById(id);
+const queue=__QUEUE__;
+let idx=0, initial=null, rec=null, bytes=null, url=null, timer=null, busy=false, listened=false, count=__SAVED__, done=false;
+const audio=createAudio(()=>{},message=>{
+  $("status").textContent=message;
+  if(!audio.recording()&&!busy&&!done){clearTimeout(timer);idle()}
+},{workletUrl:"worklet.js"});
+function current(){return queue[idx]}
+function clearPreview(){
+  $("play").pause();$("play").removeAttribute("src");$("play").hidden=true;
+  if(url){URL.revokeObjectURL(url);url=null}
+  rec=bytes=null;listened=false;$("review").hidden=true;$("save").disabled=true;
+}
+function idle(){
+  $("start").disabled=!initial||!current()||done;$("stop").disabled=true;
+  $("skip").disabled=!initial||!current()||done;$("finish").disabled=!count||done;
+}
+function show(){
+  clearPreview();idle();
+  $("count").textContent=current()?(idx+1)+" / "+queue.length:"Все реплики просмотрены";
+  $("prompt").textContent=current()?.text|| (current()?"Обычный фон, не говори":"");
+  $("instruction").textContent=current()?.instruction||"";
+  $("status").textContent=current()?"":"Нажми «Завершить сбор», если пропускал реплики.";
+}
+window.addEventListener("pagehide",()=>{clearTimeout(timer);audio.release();clearPreview()});
+$("prepare").onclick=async()=>{
+  $("prepare").disabled=true;
+  try{
+    const begin=performance.now();await audio.prepare();
+    initial={prepare_ms:Math.round(performance.now()-begin),context_sample_rate:audio.sampleRate(),track:audio.captureSettings()};
+    show()
+  }catch(e){audio.release();$("prepare").disabled=false;$("status").textContent=e.message}
+};
+$("start").onclick=()=>{
+  if(!initial||!current()||busy||done||audio.recording())return;
+  clearPreview();$("start").disabled=$("skip").disabled=$("finish").disabled=true;
+  if(!audio.start({id:current().index+1,max_seconds:5,auto_send:false,silence_ms:0},1,true,()=>void stop())){idle();return}
+  $("stop").disabled=false;
+  if(current().wait_ms){$("status").textContent="Подожди сигнал…";timer=setTimeout(()=>{$("status").textContent="Говори"},current().wait_ms)}
+  else $("status").textContent="Говори"
+};
+function wav16(pcm){
+  const out=new ArrayBuffer(44+pcm.byteLength),v=new DataView(out);
+  const put=(i,s)=>{for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))};
+  put(0,"RIFF");v.setUint32(4,36+pcm.byteLength,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);
+  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,pcm.byteLength,true);
+  new Uint8Array(out,44).set(new Uint8Array(pcm));return new Blob([out],{type:"audio/wav"})
+}
+async function stop(){
+  if(!audio.recording()||busy)return;
+  clearTimeout(timer);busy=true;$("stop").disabled=true;
+  try{
+    rec=await audio.take();
+    if(!rec?.flushOk)throw Error("Запись не получена целиком. Повтори.");
+    bytes=pcm16(rec);
+    if(bytes.byteLength<6400)throw Error("Слишком короткая запись. Повтори.");
+    url=URL.createObjectURL(wav16(bytes));$("play").src=url;$("play").hidden=false;
+    $("transcript").value=current().text;$("onset").value="";$("review").hidden=false;
+    $("status").textContent="Прослушай запись до конца. Проверь текст и начало.";
+  }catch(e){clearPreview();$("status").textContent=e.message;idle()}
+  finally{busy=false}
+}
+$("stop").onclick=stop;
+function reviewState(){$("save").disabled=!listened||!$("onset").value||busy}
+$("play").onended=()=>{listened=true;reviewState()};
+$("onset").onchange=reviewState;
+$("retry").onclick=()=>{if(!busy){clearPreview();idle();$("status").textContent="Можно записать заново."}};
+$("skip").onclick=()=>{if(!busy&&!audio.recording()){idx++;show()}};
+$("save").onclick=async()=>{
+  if(!bytes||!rec||!listened||!$("onset").value||busy)return;
+  busy=true;$("save").disabled=$("retry").disabled=true;
+  try{
+    const capture={initial,measurements:[{track:rec.track,graph_ms:rec.graphMs,first_chunk_ms:rec.firstChunkMs,
+      first_nonzero_ms:rec.firstNonzeroMs,frames:rec.frames,flush_ok:rec.flushOk,beginning_audible:$("onset").value==="yes"}]};
+    const meta=encodeURIComponent(JSON.stringify({index:current().index,transcript:$("transcript").value,capture}));
+    const r=await fetch("save",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Review":meta},body:bytes});
+    const response=await r.text();if(!r.ok)throw Error(response);
+    count++;idx++;
+    // The server exits automatically when all cases have been saved.
+    if(response==="COMPLETE"){
+      done=true;audio.release();show();$("status").textContent="Готово. Вернись к терминалу Mac: распознавание началось.";
+    }else show()
+  }catch(e){$("status").textContent=e.message}
+  finally{busy=false;$("retry").disabled=false;reviewState()}
+};
+$("finish").onclick=async()=>{
+  if(busy||audio.recording()||done)return;
+  busy=true;$("start").disabled=$("skip").disabled=$("finish").disabled=true;
+  try{const r=await fetch("finish",{method:"POST"});if(!r.ok)throw Error(await r.text());
+    done=true;audio.release();clearPreview();$("status").textContent="Готово. Вернись к терминалу Mac."}
+  catch(e){$("status").textContent=e.message;idle()}finally{busy=false}
+};
+</script>
+</html>

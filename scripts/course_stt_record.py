@@ -10,6 +10,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import ipaddress
 import json
+import os
 from pathlib import Path
 import secrets
 import ssl
@@ -48,11 +49,11 @@ def dump(path,value):
     temp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
 
-def material(output,uid,index,pcm,transcript):
-    if not isinstance(index,int) or isinstance(index,bool) or not 0<=index<len(CASES):
+def material(output,uid,index,pcm,transcript,*,cases=CASES):
+    if not isinstance(index,int) or isinstance(index,bool) or not 0<=index<len(cases):
         raise ValueError("Invalid index")
     if len(pcm)%2 or not RATE//5*2<=len(pcm)<=RATE*10*2:raise ValueError("Invalid PCM size")
-    _,target,label=CASES[index]
+    _,target,label=cases[index]
     if not isinstance(transcript,str) or len(transcript)>400 or "\x00" in transcript:
         raise ValueError("Invalid transcript")
     transcript=transcript.strip()
@@ -130,12 +131,17 @@ try{const meta=encodeURIComponent(JSON.stringify({index:current()[0],transcript:
 show();
 </script>"""
 
-def serve(host,port,cert,key,output):
+def serve(host,port,cert,key,output,*,plan=None):
+    cases=CASES if plan is None else tuple((r["text"],"",r["kind"]) for r in plan)
+    finished=False
     if output.exists():raise ValueError("Создай новый каталог записи; существующий не перезаписывается.")
     output.mkdir(parents=True,mode=0o700);(output/"audio").mkdir(mode=0o700)
     token=secrets.token_urlsafe(24);prefix="/"+token+"/";uid=secrets.token_hex(8)
     refs=[];done=set()
     worklet=(ROOT/"web-svelte/public/pcm-worklet.js").read_bytes()
+    if plan is not None:
+        page=(ROOT/"scripts/stt_phonetics.html").read_text(encoding="utf-8")
+        transport=(ROOT/"web-svelte/src/audio/transport.js").read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
             self.request.settimeout(15)
@@ -151,13 +157,24 @@ def serve(host,port,cert,key,output):
             self.end_headers();self.wfile.write(data)
         def do_GET(self):
             if self.path==prefix:
-                cases=[(i,x[0]) for i,x in enumerate(CASES) if i not in done]
-                self.reply(200,PAGE.replace("__QUEUE__",json.dumps(cases,ensure_ascii=False)),"text/html; charset=utf-8")
+                queue=[(i,x[0]) for i,x in enumerate(cases) if i not in done]
+                if plan is None:
+                    body=PAGE.replace("__QUEUE__",json.dumps(queue,ensure_ascii=False))
+                else:
+                    body=page.replace("__QUEUE__",json.dumps([dict(index=i,**plan[i]) for i,_ in queue],ensure_ascii=False)).replace("__SAVED__",str(len(done)))
+                self.reply(200,body,"text/html; charset=utf-8")
             elif self.path==prefix+"worklet.js":self.reply(200,worklet,"application/javascript")
+            elif plan is not None and self.path==prefix+"transport.js":self.reply(200,transport,"application/javascript")
             else:self.reply(404,"Не найдено")
         def do_POST(self):
-            if self.path!=prefix+"save" or self.headers.get("Origin")!=f"https://{host}:{port}":
+            nonlocal finished
+            if self.headers.get("Origin")!=f"https://{host}:{port}":
                 return self.reply(403,"Нет доступа")
+            if plan is not None and self.path==prefix+"finish":
+                if not refs:return self.reply(400,"Нет сохранённых записей")
+                finished=True
+                return self.reply(200,"OK")
+            if self.path!=prefix+"save":return self.reply(403,"Нет доступа")
             try:
                 from urllib.parse import unquote
                 n=int(self.headers.get("Content-Length","0"))
@@ -166,15 +183,26 @@ def serve(host,port,cert,key,output):
                 raw=self.headers.get("X-Review","")
                 if len(raw)>6000:raise ValueError("Некорректная разметка")
                 m=json.loads(unquote(raw))
-                if not isinstance(m,dict) or set(m)!={"index","transcript"} or type(m["index"]) is not int or m["index"] in done:raise ValueError("Повтор записи")
+                keys={"index","transcript"} if plan is None else {"index","transcript","capture"}
+                if not isinstance(m,dict) or set(m)!=keys or type(m["index"]) is not int or m["index"] in done or not 0<=m["index"]<len(cases):raise ValueError("Некорректный индекс или повтор записи")
                 payload=self.rfile.read(n)
                 if len(payload)!=n:raise ValueError("Неполная запись")
-                ref=material(output,uid,m["index"],payload,m["transcript"])
+                if plan is not None:
+                    capture=validate_capture_probe(m["capture"])
+                    if len(capture["measurements"])!=1:raise ValueError("Требуется одна запись")
+                    measurement=capture["measurements"][0]
+                    if not measurement["flush_ok"] or (measurement["frames"]*RATE//capture["initial"]["context_sample_rate"])*2!=n:
+                        raise ValueError("Неполная запись или неверный размер PCM")
+                ref=material(output,uid,m["index"],payload,m["transcript"],cases=cases)
+                if plan is not None:
+                    ref.update(case_index=m["index"],capture=capture,source="reviewed_svelte_transport")
+                    if not measurement["beginning_audible"]:
+                        ref["scoring"]="unscored"
                 refs.append(ref);done.add(m["index"])
                 dump(output/"references.json",refs)
                 dump(output/"blind.json",[{k:r[k] for k in ("id","file","sha256","task")} for r in refs])
-                print(f"Сохранено {len(refs)}/{len(CASES)}",flush=True)
-                self.reply(200,"OK")
+                print(f"Сохранено {len(refs)}/{len(cases)}",flush=True)
+                self.reply(200,"COMPLETE" if plan is not None and len(done)==len(cases) else "OK")
             except (ValueError,TypeError,KeyError,OSError) as exc:self.reply(400,str(exc)[:160])
     with HTTPServer((host,port),Handler) as server:
         server.timeout=5
@@ -183,9 +211,10 @@ def serve(host,port,cert,key,output):
         print(f"Открой на телефоне в том же Wi-Fi (только для тебя):\nhttps://{host}:{port}{prefix}",flush=True)
         print("Записи остаются на Mac. После окончания Ctrl+C. Каталог:",output,flush=True)
         try:
-            while len(done)<len(CASES):server.handle_request()
+            while not finished and len(done)<len(cases):server.handle_request()
         except KeyboardInterrupt:pass
-    print(f"Сохранено {len(refs)} записей. --live {output}",flush=True)
+    print(f"Сохранено {len(refs)} записей. Каталог: {output}",flush=True)
+    return len(refs)
 
 def validate_capture_probe(value):
     """Только явный whitelist чисел и флагов; ни deviceId, ни аудио, ни текст."""
@@ -316,7 +345,9 @@ def main():
     p.add_argument("--host")
     p.add_argument("--port",type=int,default=8444)
     p.add_argument("--output",type=Path)
-    p.add_argument("--capture-probe",action="store_true",help="Только настройки/тайминги микрофона, без отправки звука")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--capture-probe",action="store_true",help="Только настройки/тайминги микрофона, без отправки звука")
+    mode.add_argument("--phonetic-pairs",action="store_true",help="Короткие фонетические пары; запись и затем штатный Qwen")
     a=p.parse_args()
     if not 1024<=a.port<=65535:p.error("Порт должен быть в диапазоне 1024–65535")
     host=a.host
@@ -327,6 +358,11 @@ def main():
         p.error("Укажи Wi-Fi IPv4 Mac, не публичный адрес")
     cert=ROOT/"data/lan-tls"/f"lan-{host}.pem";key=ROOT/"data/lan-tls"/f"lan-{host}-key.pem"
     if not cert.is_file() or not key.is_file():p.error("Сначала запусти обычное приложение, чтобы подготовить доверенный сертификат LAN.")
-    output=resolve_report_path(a.output or REPORTS/("stt-capture-probe-v2" if a.capture_probe else "stt-phone-panel-v1"))
-    (serve_probe if a.capture_probe else serve)(host,a.port,cert,key,output)
+    output=resolve_report_path(a.output or REPORTS/("stt-phonetics-v1" if a.phonetic_pairs else "stt-capture-probe-v2" if a.capture_probe else "stt-phone-panel-v1"))
+    if a.phonetic_pairs:
+        os.umask(0o077)
+        from course_stt_phonetics import PLAN, evaluate
+        if serve(host,a.port,cert,key,output,plan=PLAN):evaluate(output)
+    else:
+        (serve_probe if a.capture_probe else serve)(host,a.port,cert,key,output)
 if __name__=="__main__":main()
