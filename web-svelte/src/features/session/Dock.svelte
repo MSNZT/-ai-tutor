@@ -1,9 +1,19 @@
 <script lang="ts">
-import {onMount} from 'svelte';import type {SessionController} from './controller.svelte.js';import type {Preferences} from '../../shared/protocol';import Icon from '../../shared/Icon.svelte';import {bindHoldMic} from '../../audio/hold-mic.js';import {replyOptions} from './presentation.js';
-let {session,prefs}:{session:SessionController;prefs:Preferences}=$props();let mic:HTMLButtonElement;let dock:HTMLElement;let hold:ReturnType<typeof bindHoldMic>|undefined;
+import {onMount} from 'svelte';
+import type {SessionController} from './controller.svelte.js';
+import type {Preferences} from '../../shared/protocol';
+import Icon from '../../shared/Icon.svelte';
+import {bindHoldMic} from '../../audio/hold-mic.js';
+import {replyOptions} from './presentation.js';
+let {session,prefs}:{session:SessionController;prefs:Preferences}=$props();
+let mic:HTMLButtonElement;let hold:ReturnType<typeof bindHoldMic>|undefined;
 let ready=$derived(session.running&&!session.controlPending&&session.request?.kind==='remote_capture'&&session.phase!=='paused'&&replyOptions(session.request,session.replyMode).mode==='voice');
 let compact=$derived(!!session.request&&(!['remote_capture','remote_playback','start'].includes(session.request.kind)||replyOptions(session.request,session.replyMode).mode==='text')&&!session.recording);
-let caption=$derived(session.sending?'Отправляю запись…':session.recording?(prefs.manual_send?'Отпусти, чтобы отправить':'Говори или нажми для отправки'):ready?(prefs.manual_send?'Удерживай, чтобы говорить':'Нажми, чтобы говорить'):session.phase==='paused'?'Занятие на паузе':session.request?.kind==='remote_playback'?'Репетитор говорит':session.phase==='confirming'?'Проверь расшифровку':'Ожидаем следующий ответ');
+let caption=$derived(session.sending?'Отправляю…':session.recording?(prefs.manual_send?'Отпусти для отправки':'Нажми для отправки'):ready?(prefs.manual_send?'Удерживай и говори':'Нажми и говори'):session.phase==='paused'?'Пауза':session.phase==='loading'?'Подготовка…':session.phase==='recognizing'?'Распознаю речь…':session.phase==='thinking'?'Обдумываю ответ…':session.phase==='confirming'?'Проверка распознавания':session.request?.kind==='remote_playback'||session.phase==='speaking'?'Репетитор говорит':'Подготовка ответа…');
 $effect(()=>{if(!session.recording)hold?.reset()});
-onMount(()=>{hold=bindHoldMic(mic,{manual:()=>prefs.manual_send,recording:()=>session.recording,start:()=>session.capture(),send:()=>session.sendRecording(),cancel:()=>session.cancelCapture()});const blur=()=>hold?.cancel();window.addEventListener('blur',blur);const updateHeight=()=>document.body.style.setProperty('--dock-height',dock.offsetHeight+'px');const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(updateHeight);resize?.observe(dock);updateHeight();return()=>{hold?.cancel();window.removeEventListener('blur',blur);resize?.disconnect();document.body.style.removeProperty('--dock-height')}});
-</script><footer bind:this={dock} class:compact class="lesson-dock" hidden={compact} aria-label="Управление занятием"><div class="dock-voice" hidden={compact}><div class="dock-center"><button bind:this={mic} class:recording={session.recording} class="dock-mic" aria-label={caption} disabled={!ready||session.sending}>{#if session.recording}<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>{:else}<Icon name="mic" size={30}/>{/if}</button><div class="dock-caption">{caption}</div></div><div class="dock-side dock-secondary"><button class="dock-cancel" hidden={!session.recording} disabled={session.sending} onclick={()=>session.cancelCapture()}>Отмена</button></div></div></footer>
+onMount(()=>{hold=bindHoldMic(mic,{manual:()=>prefs.manual_send,recording:()=>session.recording,start:()=>session.capture(),send:()=>session.sendRecording(),cancel:()=>session.cancelCapture()});const blur=()=>hold?.cancel();window.addEventListener('blur',blur);return()=>{hold?.cancel();window.removeEventListener('blur',blur)}});
+</script>
+<footer class="lesson-dock" hidden={compact} aria-label="Запись голоса">
+<button bind:this={mic} class:recording={session.recording} class="dock-mic" aria-label={caption} disabled={!ready||session.sending}><Icon name="mic" size={26}/><span>{caption}</span></button>
+<button class="dock-cancel" hidden={!session.recording} disabled={session.sending} onclick={()=>session.cancelCapture()}>Отмена</button>
+</footer>

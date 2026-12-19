@@ -15,6 +15,7 @@ class MemoryTests(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.session=SimpleNamespace(practice=Store(Path(tmp.name)/"test.sqlite"))
+        mutate(self.session,"create",name="Learner",level="A0")
         self.profile,_=list_profiles(self.session)
 
     def add(self,text,share=False):
@@ -34,6 +35,10 @@ class MemoryTests(unittest.TestCase):
         self.assertFalse(self.rows()[0]["share_cloud"])
         memory_turn(host,"Зови меня Аркадий",reviewed=True)
         self.assertEqual(preferred_name(self.session,self.profile),"Аркадий")
+        self.assertIn("Хорошо",memory_turn(host,"Обращайся ко мне, хозяин.",reviewed=True))
+        self.assertEqual(preferred_name(self.session,self.profile),"хозяин")
+        self.assertNotIn("Mac",memory_turn(host,"Запомни, что я люблю шахматы",reviewed=True))
+        memory_turn(host,"Зови меня Аркадий",reviewed=True)
         self.assertEqual(len(self.rows()),1)
         self.assertIn("шахматы",memory_turn(host,"Что ты обо мне помнишь?",reviewed=True))
 

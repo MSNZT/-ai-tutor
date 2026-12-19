@@ -8,7 +8,7 @@ export class SessionController {
   recording=$state(false);sending=$state(false);phase=$state('off');
   request=$state.raw<Request|null>(null);generation=$state(0);
   lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);
-  feedback=$state('');notice=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
+  feedback=$state('');notice=$state('');currentTutor=$state('');currentLearner=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
   progress=$state.raw<Progress|null>(null);replyMode=$state<ReplyMode>('voice');
   oralTask=$state(false);transferWriting=$state(false);writingTask=$state<string|null>(null);
   level=$state('A0');profile=$state<string|null>(null);
@@ -22,7 +22,7 @@ export class SessionController {
       await this.audio.prepare();
       const result=await this.hooks.api.json<{generation:number}>('/api/start',{method:'POST',body:{...this.hooks.preferences(),mode,profile_id:profile,level,...replay}});
       this.replaying=mode==='replay';this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.phase='loading';this.request=null;
-      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.feedback='';this.notice='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
+      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
       void this.poll(++this.pollId)
     }catch(e){this.audio.release();throw e}finally{this.starting=false}
   }
@@ -68,9 +68,9 @@ export class SessionController {
     switch(e.event){
       case 'phase':this.phase=e.phase||'off';if(this.phase==='paused'){++this.epoch;this.audio.stopCapture();this.audio.stopPlayback();this.request=null}break;
       case 'guided_progress':this.progress=lessonProgress(e);break;
-      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice='';this.options=[];this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
-      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.options=e.options||[];this.feedback=this.notice='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
-      case 'tutor':case 'transcript':this.turns=[...this.turns.slice(-99),{role:e.event==='tutor'?'Репетитор':e.input_mode==='question'?'Твой вопрос':'Ты',text:e.text||''}];break;
+      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.options=[];this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
+      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.options=e.options||[];this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
+      case 'tutor':case 'transcript':if(e.event==='tutor'){this.currentTutor=e.text||'';this.notice=''}else{this.currentLearner=e.text||''}this.turns=[...this.turns.slice(-99),{role:e.event==='tutor'?'Репетитор':e.input_mode==='question'?'Твой вопрос':'Ты',text:e.text||''}];break;
       case 'feedback':this.feedback=e.text||'';if(this.writingTask)this.draft.clear();break;
       case 'notice':case 'phoneme':this.notice=e.text||'';break;
       case 'error':this.hooks.error(e.text||'Ошибка');break;

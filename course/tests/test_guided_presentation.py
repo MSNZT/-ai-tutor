@@ -45,14 +45,14 @@ class PresentationTests(unittest.TestCase):
         self.assertEqual(success_feedback(plan,step,"Hi",written=True),"Верно, письменный ответ подходит.")
         self.assertEqual(success_feedback(plan,{"kind":"study"},"continue"),"Хорошо, попробуем дальше.")
 
-    def test_transition_replaces_generic_feedback_only_inside_same_lesson(self):
+    def test_next_prompt_owns_transition_and_feedback_remains(self):
         from guided_presentation import transition_feedback
         plan=self.plans[0]
         lesson,step=plan.steps["greetings.02"]
         next_step=plan.steps["greetings.03"][1]
         action={"action":"guided_step","lesson":lesson,"step":next_step}
         generic="Да, это нужная фраза."
-        self.assertEqual(transition_feedback(plan,step,generic,action),"Верно! Теперь попробуем в разговоре.")
+        self.assertEqual(transition_feedback(plan,step,generic,action),generic)
         self.assertEqual(transition_feedback(plan,step,"Верно! Особая подсказка.",action),"Верно! Особая подсказка.")
         self.assertEqual(transition_feedback(plan,dict(step,reply="Hi!"),generic,action),generic)
         self.assertEqual(transition_feedback(plan,step,generic,dict(action,revisiting_deferred=True)),generic)
@@ -63,7 +63,7 @@ class PresentationTests(unittest.TestCase):
         listening=plan.steps["hear_greetings.02"][1]
         message=transition_feedback(plan,study,"Хорошо, попробуем дальше.",
                                     {"action":"guided_step","lesson":lesson,"step":listening})
-        self.assertEqual(message,"Теперь попробуй понять на слух.")
+        self.assertEqual(message,"Хорошо, попробуем дальше.")
         self.assertNotIn(listening["cue"],message)
 
     def test_no_unbounded_or_fabricated_alternatives(self):

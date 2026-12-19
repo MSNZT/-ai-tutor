@@ -84,7 +84,7 @@ def personalize_greeting(text,name):
 
 def introduction(routes,plan,lesson,*,resuming=False,progress=None,name=None):
     if resuming:
-        return personalize_greeting(resume_introduction(lesson,progress),name)
+        return personalize_greeting("Привет! "+resume_introduction(lesson,progress),name)
     # Fresh desktop runs currently open one lesson per call. Keep one greeting
     # at that boundary, while authored lesson openings focus on the topic.
     # A legacy fallback may already have its own greeting; leave it unchanged.
@@ -95,34 +95,11 @@ def introduction(routes,plan,lesson,*,resuming=False,progress=None,name=None):
 
 def resume_introduction(lesson,progress):
     """Use actual saved route progress, not an invented previous conversation."""
-    title=lesson["title"]
     if not progress:
-        return "Привет! Продолжим урок «"+title+"»."
-    done=progress["lesson_completed_steps"]
-    total=progress["lesson_total_steps"]
-    step=progress["step"]
-    kind=step["kind"]
-    activity={"model":"послушаем и повторим следующий пример",
-              "respond":"потренируем ответ в разговоре",
-              "personal":"потренируем ответ о себе",
-              "recall":"попробуем самостоятельно сказать фразу",
-              "number":"потренируем числа",
-              "study":"разберём следующий пример",
-              "listen_choice":"потренируем аудирование",
-              "read_choice":"потренируем чтение",
-              "write":"потренируем письменный ответ",
-              "dictation":"потренируем запись на слух",
-              "conversation":"потренируем небольшой диалог"}.get(kind,"продолжим упражнение")
-    if lesson["id"]=="greetings":
-        activity={"greetings.02":"познакомимся с ещё одним приветствием",
-                  "greetings.03":"поздороваемся в коротком диалоге",
-                  "greetings.04":"разберём, как попрощаться",
-                  "greetings.05":"потренируем прощание",
-                  "greetings.06":"поздороваемся без образца"}.get(step["id"],activity)
-    # No answer keys, unfinished examples, or claims of mastery.
+        return "Продолжим урок «"+lesson["title"]+"»."
     if progress.get("revisiting_deferred"):
-        return f"Привет! В уроке «{title}» остались отложенные задания. Сейчас {activity}."
-    return f"Привет! Мы остановились на уроке «{title}». Уже пройдено {done} из {total} заданий. Сейчас {activity}."
+        return "Вернёмся к отложенному заданию."
+    return "Продолжим с того места, где остановились."
 
 
 def success_feedback(plan,step,answer,*,assisted=False,written=False):
@@ -160,35 +137,10 @@ def success_feedback(plan,step,answer,*,assisted=False,written=False):
 
 
 def transition_feedback(plan,step,feedback,next_action):
-    """Replace generic acknowledgement at a real within-lesson mode boundary.
+    """The next authored prompt owns the transition, not the acknowledgement.
 
-    No additional speech call, answer key, new task, or proficiency claim.
-    Preserve specific correction, acoustic advice, and authored role replies.
+    Keep correctness feedback, without announcing a second instruction.
     """
-    if step["kind"] not in ("model","study") or step.get("reply"):
-        return feedback
-    if next_action["action"]!="guided_step" or next_action.get("revisiting_deferred"):
-        return feedback
-    if next_action["lesson"]["id"]!=plan.steps[step["id"]][0]["id"]:
-        return feedback
-    activity={
-        "recall":"Теперь попробуй без образца.",
-        "number":"Теперь попробуй назвать число без образца.",
-        "respond":"Теперь попробуем в разговоре.",
-        "personal":"Теперь попробуй ответить о себе.",
-        "conversation":"Теперь попробуем короткий диалог.",
-        "listen_choice":"Теперь попробуй понять на слух.",
-        "dictation":"Теперь запишем услышанное.",
-        "read_choice":"Теперь попробуй прочитать самостоятельно.",
-        "write":"Теперь попробуй написать ответ.",
-    }.get(next_action["step"]["kind"])
-    if activity is None:
-        return feedback
-    if step["kind"]=="study" and feedback=="Хорошо, попробуем дальше.":
-        return activity
-    if step["kind"]=="model" and feedback in ("Да, это нужная фраза.","Верно!","Да, теперь получилась нужная фраза."):
-        acknowledgement="Да, теперь верно!" if feedback.startswith("Да, теперь") else "Верно!"
-        return acknowledgement+" "+activity
     return feedback
 
 

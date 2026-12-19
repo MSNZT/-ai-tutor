@@ -2,12 +2,12 @@ import {ApiClient} from './shared/api';import {defaultPreferences} from './share
 export class AppModel{
   token=$state('');dashboard=$state.raw<Dashboard|null>(null);server=$state.raw<SessionStatus|null>(null);page=$state<Page>('home');
   prefs=$state<Preferences>({...defaultPreferences});review=$state.raw<Review|null>(null);lastSession=$state.raw<Outcome|null>(null);
-  toast=$state('');recovering=$state(false);busy=$state(false);private toastTimer:ReturnType<typeof setTimeout>|undefined;private revision=0;
-  api=new ApiClient(()=>this.token,()=>{++this.revision;this.token='';sessionStorage.removeItem('tutorToken');this.dashboard=null;this.server=null});
+  profileChosen=$state(false);toast=$state('');recovering=$state(false);busy=$state(false);private toastTimer:ReturnType<typeof setTimeout>|undefined;private revision=0;
+  api=new ApiClient(()=>this.token,()=>{++this.revision;this.token='';sessionStorage.removeItem('tutorToken');this.dashboard=null;this.server=null;this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')});
   session=new SessionController({api:this.api,preferences:()=>({...this.prefs}),error:m=>this.error(m),ended:o=>{this.lastSession=o;this.server=null;this.page='home';void this.refresh()}});
   constructor(){
     const initial=location.hash.slice(1);if(initial){sessionStorage.setItem('tutorToken',initial);history.replaceState(null,'',location.pathname)}
-    this.token=sessionStorage.getItem('tutorToken')||'';try{const saved=JSON.parse(localStorage.getItem('tutorPreferences')||'{}');for(const key of Object.keys(defaultPreferences) as (keyof Preferences)[]){if(typeof saved[key]===typeof defaultPreferences[key])Object.assign(this.prefs,{[key]:saved[key]})}}catch{}
+    this.token=sessionStorage.getItem('tutorToken')||'';this.profileChosen=localStorage.getItem('tutorProfileChosen')==='yes';try{const saved=JSON.parse(localStorage.getItem('tutorPreferences')||'{}');for(const key of Object.keys(defaultPreferences) as (keyof Preferences)[]){if(typeof saved[key]===typeof defaultPreferences[key])Object.assign(this.prefs,{[key]:saved[key]})}}catch{}
   }
   error(m:string){this.toast=m;clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>this.toast='',5500)}
   save(){localStorage.setItem('tutorPreferences',JSON.stringify(this.prefs))}
@@ -19,7 +19,7 @@ export class AppModel{
     if(!this.dashboard?.profile){this.navigate('profiles');return}if(this.server.requires_transcript_consent&&!this.prefs.share_transcript){this.navigate('settings');this.error('Разреши передачу текста урока для настроенного на Mac облачного репетитора.');return}
     try{await this.session.start(mode,this.dashboard.profile,this.dashboard.level,replay);this.lastSession=null}catch(e){this.error(message(e));await this.refresh()}}
   async memoryAction(action:'memory_delete',profile_id:string,fields:{fact_id:string}){if(this.busy)return false;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,...fields}});return true}catch(e){this.error(message(e));return false}finally{this.busy=false}}
-  async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null}catch(e){this.error(message(e))}finally{this.busy=false}}
+  async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null;if(action==='create'||action==='select'){this.profileChosen=true;localStorage.setItem('tutorProfileChosen','yes');this.page='home'}else if(action==='logout'||!this.dashboard.profile){this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')}}catch(e){this.error(message(e))}finally{this.busy=false}}
   async reviewAction(action:string,card_id?:string,rating?:string){if(this.busy||!this.dashboard?.profile)return;this.busy=true;try{this.review=await this.api.json<Review>('/api/vocabulary',{method:'POST',body:{action,profile_id:this.dashboard.profile,card_id,rating}});this.page='review'}catch(e){this.error(message(e))}finally{this.busy=false}}
   async exportWords(){if(!this.dashboard?.profile)return;try{const data=await this.api.json<{tsv:string}>('/api/vocabulary',{method:'POST',body:{action:'export',profile_id:this.dashboard.profile}});const url=URL.createObjectURL(new Blob([data.tsv],{type:'text/tab-separated-values;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ai-tutor-anki.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){this.error(message(e))}}
 }

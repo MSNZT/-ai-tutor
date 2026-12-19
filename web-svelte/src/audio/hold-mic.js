@@ -26,7 +26,7 @@ export function bindHoldMic(button,ops){
     for(const name of ["pointercancel","lostpointercapture"])listen(name,e=>{
       if(active?.kind==="pointer"&&active.id===e.pointerId)finish(true)
     });
-    listen("contextmenu",e=>e.preventDefault());
+    for(const name of ["contextmenu","selectstart","dragstart"])listen(name,e=>e.preventDefault());
     listen("keydown",e=>{
       if(!ops.manual()||![" ","Enter"].includes(e.key)||button.disabled)return;
       e.preventDefault();

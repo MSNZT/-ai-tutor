@@ -29,8 +29,8 @@ def initialize(session):
         if "preferred_name" not in {r[1] for r in db.execute("PRAGMA table_info(ui_profiles)")}:
             db.execute("ALTER TABLE ui_profiles ADD COLUMN preferred_name TEXT")
         if not db.execute("SELECT 1 FROM ui_profile_state WHERE singleton=1").fetchone():
-            db.execute("INSERT OR IGNORE INTO ui_profiles(id,name,language) VALUES (?,?,?)",(DEFAULT_PROFILE,"Личный профиль","en"))
-            db.execute("INSERT INTO ui_profile_state VALUES (1,?)",(DEFAULT_PROFILE,))
+            # Fresh databases have no implicit learner. Preserve any legacy rows.
+            db.execute("INSERT INTO ui_profile_state VALUES (1,NULL)")
 
 def list_profiles(session):
     initialize(session)
@@ -67,7 +67,7 @@ def explicit_address_request(text):
     """High-precision explicit preference. Never infer identity from drills."""
     value=text.strip()
     match=re.fullmatch(
-        r"(?:пожалуйста[, ]+)?(?:можешь |хочу,? чтобы ты )?(?:(?:обращайся|обращаться) ко мне по имени[,.: ]+(?:меня зовут )?|(?:зови|называй|звать|называть) меня +|запомни[, ]+что меня зовут +)([A-Za-zА-Яа-яЁё]+(?:[-' ][A-Za-zА-Яа-яЁё]+){0,2})[.!]?",
+        r"(?:пожалуйста[, ]+)?(?:можешь |хочу,? чтобы ты )?(?:(?:обращайся|обращаться) ко мне(?: по имени)?[,.: ]+(?:меня зовут )?|(?:зови|называй|звать|называть) меня +|запомни[, ]+что меня зовут +)([A-Za-zА-Яа-яЁё]+(?:[-' ][A-Za-zА-Яа-яЁё]+){0,2})[.!]?",
         value,re.I)
     if not match:
         return None

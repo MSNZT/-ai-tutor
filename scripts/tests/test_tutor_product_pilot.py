@@ -112,6 +112,7 @@ class TutorPilotTests(unittest.TestCase):
     def test_profile_preference_local_and_cleared(self):
         with tempfile.TemporaryDirectory() as tmp:
             session=SimpleNamespace(practice=Store(Path(tmp)/"test.sqlite"))
+            mutate(session,"create",name="Learner",level="A0")
             original,_=list_profiles(session)
             self.assertIsNone(preferred_name(session,original))
             self.assertEqual(explicit_address_request("Обращайся ко мне по имени, меня зовут Аркадий."),"Аркадий")

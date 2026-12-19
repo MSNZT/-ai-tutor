@@ -9,10 +9,29 @@ from ui_catalog import public_dashboard,change_profile,DEFAULT_PROFILE
 from session_lock import session_lock
 from course_session import CourseSession
 
+def create_legacy_profile(db):
+    public_dashboard(db,ROOT)
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO ui_profiles(id,name,language,study_level) VALUES (?,?,?,?)",(DEFAULT_PROFILE,"Legacy learner","en","A0"))
+        conn.execute("UPDATE ui_profile_state SET active=? WHERE singleton=1",(DEFAULT_PROFILE,))
+
 class UIContractTests(unittest.TestCase):
+    def test_fresh_database_requires_profile_choice(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            data=public_dashboard(db,ROOT)
+            self.assertIsNone(data["profile"])
+            self.assertEqual(data["profiles"],[])
+            self.assertEqual(data["current"],{})
+            created=change_profile(db,ROOT,"create",name="Learner",level="A1")
+            self.assertEqual(created["level"],"A1")
+            self.assertEqual(len(created["profiles"]),1)
+            self.assertEqual(public_dashboard(db,ROOT)["profile"],created["profile"])
+
     def test_dashboard_actual_route_and_progress(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
             self.assertEqual(a["totals"]["lessons"],88)
             self.assertEqual(a["totals"]["steps"],576)
@@ -34,6 +53,7 @@ class UIContractTests(unittest.TestCase):
     def test_learning_progress_distinguishes_assistance_and_verified_recall(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
             p=session.guided_planner(DEFAULT_PROFILE)
@@ -67,6 +87,7 @@ class UIContractTests(unittest.TestCase):
     def test_profile_create_switch_rename_logout_and_delete(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
             self.assertEqual(a["profile"],DEFAULT_PROFILE)
             session=CourseSession(db,ROOT,allow_draft=True)
@@ -95,6 +116,7 @@ class UIContractTests(unittest.TestCase):
     def test_select_a1_does_not_award_level_or_erase_a0(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
             self.assertEqual(a["available_levels"],["A0","A1","A2","B1","B2","C1"])
             self.assertEqual(a["level"],"A0")
@@ -119,6 +141,7 @@ class UIContractTests(unittest.TestCase):
     def test_level_selection_and_profile_actions_are_independent(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
             with self.assertRaises(ValueError):
                 public_dashboard(db,ROOT,level="C2")
@@ -174,6 +197,7 @@ class UIContractTests(unittest.TestCase):
     def test_select_c1_draft_does_not_award_or_complete_other_levels(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
             before=public_dashboard(db,ROOT)
             c=public_dashboard(db,ROOT,level="C1")
             self.assertEqual(c["phase"],"c1.phase.01")

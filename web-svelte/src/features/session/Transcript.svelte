@@ -1,1 +1,9 @@
-<script lang="ts">let {turns,historyOpen=$bindable(false)}:{turns:{role:string;text:string}[];historyOpen?:boolean}=$props();</script><section class="card transcript-card"><h2>Последние реплики</h2>{#if turns.length>2}<details class="transcript-history" bind:open={historyOpen}><summary>Предыдущие реплики</summary>{#each turns.slice(-20,-2) as t}<div class:you={t.role==='Ты'} class="bubble"><small>{t.role}</small><div>{t.text}</div></div>{/each}</details>{/if}{#each turns.slice(-2) as t}<div class:you={t.role==='Ты'} class="bubble"><small>{t.role}</small><div>{t.text}</div></div>{/each}</section>
+<script lang="ts">
+import {onMount} from "svelte";
+let end:HTMLDivElement;
+onMount(()=>end.scrollIntoView({block:"end"}));
+let {turns}:{turns:{role:string;text:string}[]}=$props();
+</script>
+{#if !turns.length}<p>Реплик пока нет.</p>{/if}
+{#each turns as t}<div class:you={t.role!=='Репетитор'} class="bubble"><small>{t.role}</small><div>{t.text}</div></div>{/each}
+<div bind:this={end}></div>

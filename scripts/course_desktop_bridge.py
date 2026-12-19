@@ -129,7 +129,7 @@ def main():
             from course.ui_profiles import active_profile,mutate,list_profiles,DEFAULT_PROFILE
             if beta_dir is not None:
                 current,rows=list_profiles(session)
-                if current==DEFAULT_PROFILE and len(rows)==1:
+                if (current is None and not rows) or (current==DEFAULT_PROFILE and len(rows)==1):
                     mutate(session,"create",name="Synthetic Voice Beta")
                 profile=active_profile(session)
                 if not any(r["id"]==profile and r["name"]=="Synthetic Voice Beta" for r in list_profiles(session)[1]):
@@ -212,7 +212,7 @@ def main():
                               cloud_allowed=bool(key),wait_before_retry=wait_for_model_retry,**provider_options)
             port.start()
             name="desktop-llm-pedagogy-"+datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8]+".jsonl"
-            path=beta_dir/f"metrics-{args.beta_session:03d}.jsonl" if beta_dir is not None else ROOT/"data"/name
+            path=beta_dir/f"metrics-{args.beta_session:03d}.jsonl" if beta_dir is not None else ROOT/"reports"/"live"/name
             Report=BetaReport
             if beta_dir is not None:
                 class TracedBetaReport(BetaReport):

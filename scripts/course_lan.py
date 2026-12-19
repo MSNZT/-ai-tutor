@@ -378,6 +378,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(401,{"error":"Нужен код подключения."})
             w=self.server.worker
             if method=="GET":
+                if path=="/api/placement":
+                    from course.ui_placement import public_questions
+                    return self.reply(200,{"questions":public_questions()})
                 if path=="/api/dashboard":
                     db=ROOT/"data"/DB_NAME
                     db.parent.mkdir(parents=True,exist_ok=True)
@@ -389,6 +392,11 @@ class Handler(BaseHTTPRequestHandler):
                 if path.startswith("/api/audio/"):
                     return self.reply(200,w.audio(path.rsplit("/",1)[1],generation=int(params["generation"][0])),"audio/wav")
             if method=="POST":
+                if path=="/api/placement":
+                    from course.ui_placement import recommend
+                    msg=strict_json(self.body(4096))
+                    if not isinstance(msg,dict) or set(msg)!={"answers"}:raise ValueError("Некорректная проверка уровня.")
+                    return self.reply(200,recommend(msg["answers"]))
                 if path=="/api/voice":
                     w.upload(int(params["id"][0]),self.body(MAX_PCM),generation=int(params["generation"][0]));return self.reply(200,{"ok":True})
                 if path=="/api/vocabulary":

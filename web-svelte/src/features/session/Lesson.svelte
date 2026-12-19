@@ -1,11 +1,30 @@
-<script lang="ts">import type {SessionController} from './controller.svelte.js';import Progress from '../../shared/Progress.svelte';import Reply from './Reply.svelte';import Transcript from './Transcript.svelte';let {session,showText}:{session:SessionController;showText:boolean}=$props();let historyOpen=$state(false);
-const phases:Record<string,string>={idle:'Подготовка',loading:'Загрузка голосовых моделей',speaking:'Репетитор говорит',listening:'Микрофон слушает',recognizing:'Распознаю речь',thinking:'Репетитор думает',confirming:'Проверка расшифровки',paused:'Пауза',finished:'Занятие завершено'};
-const requestStates:Record<string,string>={answer:'Твой ответ',guided_answer:'Твой ответ',confirm:'Проверь распознавание',teaching:'Готов продолжить?',guided_recovery:'Выбери, как продолжить',provider_error:'Не удалось получить ответ модели',free_topic:'Выбери тему',free_followup:'Разговор после урока',retry:'Повтори попытку'};
-let status=$derived(session.controlPending?'Выполняю команду…':session.recording?'Запись идёт':session.request?.kind==='remote_capture'?'Твой ход':requestStates[session.request?.kind||'']||phases[session.phase]||'Подготовка');
+<script lang="ts">
+import type {SessionController} from './controller.svelte.js';
+import Reply from './Reply.svelte';
+import Transcript from './Transcript.svelte';
+let {session,historyOpen,showText,closeHistory}:{session:SessionController;historyOpen:boolean;showText:boolean;closeHistory:()=>void}=$props();
+const normalize=(value:string)=>value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
+const includes=(a:string,b:string)=>!!normalize(b)&&(' '+normalize(a)+' ').includes(' '+normalize(b)+' ');
+let prompt=$derived(session.prompt||(!session.currentTutor?session.lessonLines.join('\n'):''));
+let cue=$derived(session.stimulus);
+let spoken=$derived(session.notice||session.currentTutor||session.feedback);
+let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoken:'');
 
 </script>
-<h1>{session.lessonTitle||'Учебная сессия'}</h1>{#if session.replaying}<p class="notice">Повторение · основной прогресс не меняется</p>{/if}{#if session.progress}<div class="lesson-progress"><small>{session.progress.title&&session.progress.title!==session.lessonTitle?'Основной урок: '+session.progress.title+' · ':''}{session.progress.label}</small><Progress done={session.progress.done} total={session.progress.total} label={session.progress.label}/></div>{/if}<div class="session-status" role="status"><span class={'state-dot '+(session.recording?'recording':session.request?.kind==='remote_capture'?'ready':'')}></span><span>{status}</span></div>
-{#if session.prompt||session.lessonLines.length}<section class="card lesson-board"><div class="eyebrow">{session.prompt?'ТЕКУЩЕЕ ЗАДАНИЕ':'ЦЕЛЬ УРОКА'}</div>{#each session.lessonLines as line}<p class={session.prompt&&session.lessonLines.length===1?'lesson-goal':'board'}>{line}</p>{/each}{#if session.prompt}<h2 class="board">{session.prompt}</h2>{/if}{#if session.stimulus}<div class="cue">{session.stimulus}</div>{/if}</section>{/if}
-{#if session.feedback}<div class="feedback">{session.feedback}</div>{/if}{#if session.notice}<p class="notice">{session.notice}</p>{/if}
+{#if historyOpen}
+<section class="lesson-history"><div class="history-heading"><h1>Разговор</h1><button onclick={closeHistory}>К заданию</button></div><Transcript turns={session.turns}/></section>
+{:else}
+<div class="lesson-stage">
+{#if session.replaying}<small>Повторение · прогресс не меняется</small>{/if}
+{#if prompt||cue||extra}
+<section class="lesson-content">
+{#if prompt}<p class="lesson-instruction">{prompt}</p>{/if}
+{#if cue&&!includes(prompt,cue)}<p class="lesson-cue">{cue}</p>{/if}
+{#if !showText&&extra&&(session.notice||!prompt)}<p class="lesson-utterance">{extra}</p>{/if}
+{#if session.currentLearner&&showText}<p class="learner-utterance">{session.currentLearner}</p>{/if}
+{#if showText&&extra}<p class="lesson-utterance">{extra}</p>{/if}
+</section>
+{:else}<p class="lesson-utterance">Готовимся к занятию…</p>{/if}
 {#if session.request&&!['remote_playback','start'].includes(session.request.kind)}{#key session.generation+':'+session.request.id}<Reply {session} request={session.request} draft={session.draft} questions={session.questions}/>{/key}{/if}
-{#if showText&&session.turns.length}<Transcript turns={session.turns} bind:historyOpen/>{/if}
+</div>
+{/if}
