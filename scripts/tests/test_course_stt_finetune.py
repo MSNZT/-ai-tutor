@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from course_stt_finetune import (REVISION, answer_tokens, index_tables, native_lora_class,
-                                 pcm_wave, sha, usable_en, validate_prepared)
+                                 pcm_wave, sha, usable_en, validate_prepared, update_lora)
 
 
 class FinetuneContractTests(unittest.TestCase):
@@ -113,8 +113,17 @@ class FinetuneContractTests(unittest.TestCase):
         loss, grad = nn.value_and_grad(adapter, lambda m: mx.sum(m(x)))(adapter)
         self.assertTrue(bool(mx.all(mx.isfinite(grad["lora_b"])).item()))
         self.assertTrue(bool(mx.any(grad["lora_b"] != 0).item()))
-        optim.SGD(learning_rate=0.01).update(adapter, grad)
-        mx.eval(adapter.parameters())
+        class Wrapper:
+            # Как Model из MLX Audio: делегирует методы, но не __getitem__.
+            def __getattr__(self, name):
+                return getattr(adapter, name)
+
+        wrapped = Wrapper()
+        optimizer = optim.Adam(learning_rate=0.01)
+        with self.assertRaisesRegex(RuntimeError, "Градиенты не совпадают"):
+            update_lora(wrapped, optimizer, {"lora_a": grad["lora_a"]})
+        update_lora(wrapped, optimizer, grad)
+        mx.eval(adapter.parameters(), optimizer.state)
         self.assertTrue(bool(mx.any(adapter.lora_b != 0).item()))
         adapter._enabled = False
         self.assertTrue(bool(mx.all(adapter(x) == original).item()))

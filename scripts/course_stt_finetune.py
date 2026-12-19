@@ -433,6 +433,25 @@ def usage(mx):
                 rss_peak_bytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 
+def update_lora(model, optimizer, grad):
+    """Оптимизатор получает дерево массивов, а не внешнюю обёртку Qwen."""
+    from mlx.utils import tree_flatten
+
+    trainable = model.trainable_parameters()
+    params = dict(tree_flatten(trainable))
+    grads = dict(tree_flatten(grad))
+    if (not params or set(grads) != set(params)
+            or any(k.rsplit(".", 1)[-1] not in {"lora_a", "lora_b"} for k in params)
+            or any(grads[k].shape != params[k].shape for k in params)):
+        raise RuntimeError("Градиенты не совпадают с параметрами LoRA")
+    updated = optimizer.apply_gradients(grad, trainable)
+    if set(dict(tree_flatten(updated))) != set(params):
+        raise RuntimeError("Оптимизатор вернул неожиданное дерево LoRA")
+    # MLX Audio Model делегирует update внутреннему nn.Module, но не
+    # поддерживает __getitem__. Не вызываем optimizer.update(model, grad).
+    model.update(updated)
+
+
 def train(output):
     import mlx.core as mx
     import mlx.nn as nn
@@ -465,8 +484,8 @@ def train(output):
         for _, g in tree_flatten(grad):
             if not bool(mx.all(mx.isfinite(g)).item()):
                 raise RuntimeError("Не конечный градиент")
-        optimizer.update(model, grad)
-        mx.eval(model.parameters(), optimizer.state)
+        update_lora(model, optimizer, grad)
+        mx.eval(model.trainable_parameters(), optimizer.state)
         losses.append(value)
         print(f"LoRA smoke: {i+1}/{STEPS}, loss={value:.4f}, peak={mx.get_peak_memory()/1024**3:.2f} GiB", flush=True)
     final = dict(tree_flatten(model.trainable_parameters()))
