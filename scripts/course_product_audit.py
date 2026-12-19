@@ -111,6 +111,15 @@ def task_lists(value):
         for item in value:
             yield from task_lists(item)
 
+def bank_level(task,value,entry):
+    declared=task.get("level") or value.get("level") or entry.get("level")
+    if declared:return declared
+    # Delayed banks contain all levels. Their IDs and outcome IDs carry the level.
+    for field in ("outcome_id","sense_id","id"):
+        match=re.search(r"(?:^|\.)en\.(a0|a1|a2|b1|b2|c1)\.",task.get(field) or "")
+        if match:return match[1].upper()
+    return None
+
 def public_banks(root,manifest):
     artifacts=[]; tasks=[]
     for kind in BANKS:
@@ -124,12 +133,17 @@ def public_banks(root,manifest):
             artifacts.append({"kind":kind,"path":path,"task_count":len(matches)})
             for t in matches:
                 tasks.append({"bank":kind,"path":path,"id":t["id"],
-                              "level":t.get("level",value.get("level",e.get("level"))),
+                              "level":bank_level(t,value,e),
                               "modality":t.get("modality"),"format":t.get("format",t.get("kind")),
-                              "availability":t.get("availability"),"evidence":t.get("evidence_candidate")})
+                              "availability":t.get("availability"),"evidence":t.get("evidence_candidate"),
+                              "domain":t.get("domain"),"outcome_id":t.get("outcome_id"),"sense_id":t.get("sense_id")})
+    ids=Counter(t["id"] for t in tasks)
     return {"artifacts":artifacts,"tasks":tasks,
             "by_bank":dict(Counter(t["bank"] for t in tasks)),
-            "modalities":dict(Counter(t["modality"] or "not_declared" for t in tasks))}
+            "modalities":dict(Counter(t["modality"] or "not_declared" for t in tasks)),
+            "by_level":dict(Counter(t["level"] or "not_declared" for t in tasks)),
+            "availability":dict(Counter(t["availability"] or "not_declared" for t in tasks)),
+            "duplicate_task_ids":[id for id,count in ids.items() if count>1]}
 
 def supplemental(root):
     base=root/"authoring"/"lessons"

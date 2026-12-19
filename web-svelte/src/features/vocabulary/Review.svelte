@@ -2,7 +2,8 @@
 import type {AppModel} from '../../app.svelte.js';
 let {app}:{app:AppModel}=$props();
 let card=$derived(app.review?.card);
-let nextDue=$derived(app.review?.next_due_at?new Date(app.review.next_due_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'');
+function formatDue(value:string|undefined|null){if(!value)return '';const date=new Date(value);return date.toDateString()===new Date().toDateString()?date.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):date.toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+let nextDue=$derived(formatDue(app.review?.next_due_at));
 </script>
 <div class="review-layout">
 <div class="review-toolbar"><button class="text-button" onclick={()=>app.navigate('words')}>‹ Словарь</button>{#if app.review?.due!==undefined}<small>К повторению: {app.review.due}</small>{/if}</div>

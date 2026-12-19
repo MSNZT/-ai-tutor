@@ -643,7 +643,9 @@ class GuidedDesktopLesson:
                 if sample.get("input_mode")=="question":
                     self.support_question(lesson,step,sample["text"],dialogue_cue=cue,dialogue_turn=index+1,reviewed_help=True)
                     continue
-                if explicit_language_question(sample["text"]):
+                # At higher levels this may itself be the practiced speech act
+                # (e.g. a2_repair_words.03). Use explicit question mode there.
+                if h.level=="A0" and explicit_language_question(sample["text"]):
                     self.support_question(lesson,step,sample["text"],dialogue_cue=cue,dialogue_turn=index+1,
                                           reviewed_help=sample.get("transcript_reviewed") is True)
                     continue
@@ -758,7 +760,7 @@ class GuidedDesktopLesson:
                                       dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
                                       reviewed_help=True)
                 continue
-            if (explicit_language_question(sample["text"]) and not self.planner.plan.matches(step,sample["text"])
+            if (h.level=="A0" and explicit_language_question(sample["text"]) and not self.planner.plan.matches(step,sample["text"])
                     and not role_language_intent(step,sample["text"])):
                 self.support_question(lesson,step,sample["text"],
                     dialogue_cue=step["cue"] if step["kind"] in ("model","respond","personal") else "",
