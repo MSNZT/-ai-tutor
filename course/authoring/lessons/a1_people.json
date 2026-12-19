@@ -1,0 +1,1020 @@
+{
+  "schema_version": 3,
+  "route_id": "a1.people.v1",
+  "level": "A1",
+  "phase": "a1.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a1_routine",
+      "title": "Мой обычный день",
+      "intro": "Привет! Тема — Мой обычный день.",
+      "goal": "Рассказать о двух ежедневных действиях и различать формы Present Simple",
+      "outcomes": [
+        "en.a1.grammar.01.o01",
+        "en.a1.lexis.02.o03",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_routine.01",
+          "kind": "study",
+          "instruction": "Представь обычное утро. Get up — вставать, have breakfast — завтракать, go to work — идти на работу. В Present Simple с I говорим I get up, а с she — she gets up. Посмотри, как эти формы работают в небольшом рассказе.",
+          "cue": "",
+          "stimulus": "I get up at seven. I have breakfast.\nI go to work at eight.\nMia gets up at six. She goes to work at seven.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_routine.02",
+          "kind": "read_choice",
+          "instruction": "Миа рассказывает о своём утре от первого лица. Выбери подходящую фразу.",
+          "cue": "",
+          "stimulus": "Mia: «Я завтракаю в семь».",
+          "options": [
+            "I have breakfast at seven.",
+            "I has breakfast at seven.",
+            "I am have breakfast at seven."
+          ],
+          "accept": [
+            "I have breakfast at seven."
+          ],
+          "hint": "С I обычный глагол не требует am и окончания -s."
+        },
+        {
+          "id": "a1_routine.03",
+          "kind": "conversation",
+          "instruction": "Расскажи о своём обычном утре по-английски. Сначала спрошу, что ты обычно делаешь утром, затем — во сколько встаёшь. Можно придумать расписание.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "What do you do in the morning?",
+            "What time do you get up?"
+          ],
+          "closing": "",
+          "hint": "Вопрос What time…? означает «Во сколько…?». Можно отвечать коротко.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Твой обычный день: утренние дела и время подъёма. Можно придумать расписание."
+        }
+      ]
+    },
+    {
+      "id": "a1_third_person",
+      "title": "Как рассказать о другом человеке",
+      "intro": "Привет! Тема — Как рассказать о другом человеке.",
+      "goal": "Описать привычку другого человека с правильной формой глагола",
+      "outcomes": [
+        "en.a1.grammar.01.o02",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_third_person.01",
+          "kind": "study",
+          "instruction": "Посмотри на четыре пары. Work превращается в works, watch — в watches, study — в studies, have — в has. Если перед y стоит гласная, y не меняется: play — plays.",
+          "cue": "",
+          "stimulus": "I work. → She works.\nI watch TV. → He watches TV.\nI study English. → She studies English.\nI have a dog. → He has a dog.\nI play football. → She plays football.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_third_person.02",
+          "kind": "read_choice",
+          "instruction": "Выбери правильную форму для рассказа о Томе.",
+          "cue": "",
+          "stimulus": "Tom ___ English every day.",
+          "options": [
+            "study",
+            "studys",
+            "studies"
+          ],
+          "accept": [
+            "studies"
+          ],
+          "hint": "После согласной и y в третьем лице меняем y на -ies."
+        },
+        {
+          "id": "a1_third_person.03",
+          "kind": "read_choice",
+          "instruction": "Теперь выбери форму, когда говорим о привычке Анны.",
+          "cue": "",
+          "stimulus": "Anna ___ TV in the evening.",
+          "options": [
+            "watches",
+            "watch",
+            "watchs"
+          ],
+          "accept": [
+            "watches"
+          ],
+          "hint": "После ch в конце глагола добавляем -es."
+        },
+        {
+          "id": "a1_third_person.04",
+          "kind": "conversation",
+          "instruction": "Представь знакомого по имени Sam. Расскажи по-английски, что он обычно делает днём и вечером. В каждом ответе построй утвердительное предложение с he или Sam и обычным глаголом в Present Simple.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "What does Sam do every day?",
+            "What does he do in the evening?"
+          ],
+          "closing": "",
+          "hint": "В обоих вопросах речь о Сэме. Необязательно использовать только примеры с доски.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Персонаж: Sam. Придумай два регулярных занятия: днём и вечером."
+        }
+      ]
+    },
+    {
+      "id": "a1_questions",
+      "title": "Вопросы и отрицания в Present Simple",
+      "intro": "Привет! Тема — Вопросы и отрицания в Present Simple.",
+      "goal": "Строить общие вопросы и отрицания без двойного окончания",
+      "outcomes": [
+        "en.a1.grammar.01.o03",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_questions.01",
+          "kind": "study",
+          "instruction": "В вопросе ставим do или does перед подлежащим. В отрицании — do not или does not перед обычным глаголом. Окончание третьего лица уже выражено в does, поэтому не говорим Does she works. Посмотри на пары.",
+          "cue": "",
+          "stimulus": "You work. → Do you work? → You don't work.\nShe works. → Does she work? → She doesn't work.\nYes, she does. / No, she doesn't.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_questions.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос о привычке сестры.",
+          "cue": "",
+          "stimulus": "«Твоя сестра работает дома?»",
+          "options": [
+            "Does your sister works at home?",
+            "Does your sister work at home?",
+            "Is your sister work at home?"
+          ],
+          "accept": [
+            "Does your sister work at home?"
+          ],
+          "hint": "После does используется work, не works."
+        },
+        {
+          "id": "a1_questions.03",
+          "kind": "read_choice",
+          "instruction": "Выбери предложение со значением «Он не пьёт кофе».",
+          "cue": "",
+          "stimulus": "He + not + drink coffee",
+          "options": [
+            "He doesn't drink coffee.",
+            "He don't drink coffee.",
+            "He doesn't drinks coffee."
+          ],
+          "accept": [
+            "He doesn't drink coffee."
+          ],
+          "hint": "С he нужна форма doesn't, после неё — drink."
+        },
+        {
+          "id": "a1_questions.04",
+          "kind": "conversation",
+          "instruction": "Сначала ответь по-английски, работаешь ли ты дома. Используй короткий ответ с do или don't либо полное предложение. Затем сам спроси меня, работает ли моя сестра дома. В вопросе потренируем does.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Do you work at home?",
+            "Now ask me about my sister."
+          ],
+          "closing": "Yes, she does.",
+          "hint": "Во втором вопросе someone in your family означает «кто-нибудь из твоей семьи».",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "1. Работаешь ли ты дома?\n2. Спроси собеседника, работает ли его сестра дома."
+        }
+      ]
+    },
+    {
+      "id": "a1_wh_questions",
+      "title": "Вопросы с What, Where и Who",
+      "intro": "Привет! Тема — Вопросы с What, Where и Who.",
+      "goal": "Различать WH-вопрос с do/does и вопрос к подлежащему",
+      "outcomes": [
+        "en.a1.grammar.01.o04",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_wh_questions.01",
+          "kind": "study",
+          "instruction": "Сравни Where does Mia work? — где работает Миа? И Who works here? — кто здесь работает? В первом случае подлежащее Mia уже есть, во втором Who само обозначает того, кто выполняет действие.",
+          "cue": "",
+          "stimulus": "Where does Mia work?\nWhat do you study?\nWhen do you get up?\nWho works here?\nWho do you know?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_wh_questions.02",
+          "kind": "read_choice",
+          "instruction": "Нужно узнать, кто живёт в этом доме. Выбери обычный нейтральный вопрос без особого смыслового ударения.",
+          "cue": "",
+          "stimulus": "«Кто здесь живёт?»",
+          "options": [
+            "Who do you live here?",
+            "Who does live here?",
+            "Who lives here?"
+          ],
+          "accept": [
+            "Who lives here?"
+          ],
+          "hint": "Who — подлежащее. В нейтральном вопросе do/does не требуется."
+        },
+        {
+          "id": "a1_wh_questions.03",
+          "kind": "read_choice",
+          "instruction": "Теперь нужно узнать место работы Бена. Выбери вопрос.",
+          "cue": "",
+          "stimulus": "«Где работает Бен?»",
+          "options": [
+            "Where does Ben work?",
+            "Where Ben works?",
+            "Where does Ben works?"
+          ],
+          "accept": [
+            "Where does Ben work?"
+          ],
+          "hint": "Ben — подлежащее, поэтому ставим does перед ним."
+        },
+        {
+          "id": "a1_wh_questions.04",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски, где живёшь, используя реальные или вымышленные сведения. Затем твоя очередь: спроси, где я работаю. Для второго вопроса используй Where и do.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Where do you live?",
+            "Now it's your turn to ask a question."
+          ],
+          "closing": "I work in an office.",
+          "hint": "Where — где, What — что.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Расскажи о месте жительства. Затем узнай, где работает собеседник."
+        }
+      ]
+    },
+    {
+      "id": "a1_frequency",
+      "title": "Как часто это происходит",
+      "intro": "Привет! Тема — Как часто это происходит.",
+      "goal": "Использовать наречия частотности в обычном порядке слов",
+      "outcomes": [
+        "en.a1.grammar.01.o05",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_frequency.01",
+          "kind": "study",
+          "instruction": "Always — всегда, usually — обычно, often — часто, sometimes — иногда, never — никогда. С обычным глаголом говорим I often read, а с to be — I am often tired. Это основной нейтральный порядок.",
+          "cue": "",
+          "stimulus": "I always have breakfast.\nShe usually gets up at seven.\nI often read.\nSometimes I walk to work.\nHe is never late.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_frequency.02",
+          "kind": "read_choice",
+          "instruction": "Выбери обычный нейтральный порядок слов.",
+          "cue": "",
+          "stimulus": "«Она часто читает».",
+          "options": [
+            "She reads often books.",
+            "She often reads books.",
+            "She is often reads books."
+          ],
+          "accept": [
+            "She often reads books."
+          ],
+          "hint": "Often обычно перед смысловым глаголом."
+        },
+        {
+          "id": "a1_frequency.03",
+          "kind": "read_choice",
+          "instruction": "Теперь предложение с to be. Выбери естественный нейтральный порядок.",
+          "cue": "",
+          "stimulus": "«Он никогда не опаздывает».",
+          "options": [
+            "He never late.",
+            "He never is late.",
+            "He is never late."
+          ],
+          "accept": [
+            "He is never late."
+          ],
+          "hint": "В нейтральном порядке never после is."
+        },
+        {
+          "id": "a1_frequency.04",
+          "kind": "conversation",
+          "instruction": "Поговорим о том, как часто ты делаешь разные вещи. Ответь по-английски, используя подходящее наречие частотности.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "How often do you read?",
+            "Are you usually tired in the evening?"
+          ],
+          "closing": "",
+          "hint": "How often — «как часто»; можно назвать частоту своими словами.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Как часто читаешь? Как обычно чувствуешь себя вечером?"
+        }
+      ]
+    },
+    {
+      "id": "a1_family_home",
+      "title": "Семья, внешность и дом",
+      "intro": "Привет! Тема — Семья, внешность и дом.",
+      "goal": "Описать человека и наличие предметов или членов семьи",
+      "outcomes": [
+        "en.a1.lexis.01.o01",
+        "en.a1.grammar.02.o01",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_family_home.01",
+          "kind": "study",
+          "instruction": "Sister — сестра, brother — брат, tall — высокий, friendly — дружелюбный. Kitchen — кухня, bedroom — спальня. Обрати внимание: She is tall описывает внешность, а She has a sister сообщает о наличии сестры. Have got — ещё один распространённый вариант.",
+          "cue": "",
+          "stimulus": "My sister is tall and friendly.\nI have a brother. / I've got a brother.\nShe has a small kitchen. / She's got a small kitchen.\nDo you have a garden? / Have you got a garden?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_family_home.02",
+          "kind": "read_choice",
+          "instruction": "Выбери грамматически правильное описание.",
+          "cue": "",
+          "stimulus": "«У неё есть небольшая спальня».",
+          "options": [
+            "She is a small bedroom.",
+            "She's got a small bedroom.",
+            "She have got a small bedroom."
+          ],
+          "accept": [
+            "She's got a small bedroom."
+          ],
+          "hint": "She's got означает She has got."
+        },
+        {
+          "id": "a1_family_home.03",
+          "kind": "read_choice",
+          "instruction": "Выбери корректный вопрос о наличии.",
+          "cue": "",
+          "stimulus": "«У тебя есть сад?»",
+          "options": [
+            "Do you have got a garden?",
+            "Are you have a garden?",
+            "Have you got a garden?"
+          ],
+          "accept": [
+            "Have you got a garden?"
+          ],
+          "hint": "В Have you got не нужен do."
+        },
+        {
+          "id": "a1_family_home.04",
+          "kind": "conversation",
+          "instruction": "Расскажи немного о семье и доме по-английски. Можешь использовать вымышленные сведения.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Have you got any brothers or sisters?",
+            "What is your home like?"
+          ],
+          "closing": "",
+          "hint": "What is your home like? означает «Какой у тебя дом?».",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Семья и дом. Можно использовать вымышленные сведения."
+        }
+      ]
+    },
+    {
+      "id": "a1_ownership",
+      "title": "Чьи это вещи?",
+      "intro": "Привет! Тема — Чьи это вещи?.",
+      "goal": "Указать владельца с my/your/his/her/our/their и possessive 's",
+      "outcomes": [
+        "en.a1.grammar.02.o02",
+        "en.a1.lexis.01.o01",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_ownership.01",
+          "kind": "study",
+          "instruction": "My bag — моя сумка, our room — наша комната, their house — их дом. Если называем владельца по имени, используем Mia's bag. Для двух родителей: my parents' room. Не путай апостроф принадлежности с сокращением is.",
+          "cue": "",
+          "stimulus": "This is my bag.\nThis is Mia's bag.\nThis is our room.\nThis is my parents' room.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_ownership.02",
+          "kind": "read_choice",
+          "instruction": "Выбери сочетание со значением «комната моих родителей».",
+          "cue": "",
+          "stimulus": "Два родителя: my parents.",
+          "options": [
+            "my parent's room",
+            "my parents room",
+            "my parents' room"
+          ],
+          "accept": [
+            "my parents' room"
+          ],
+          "hint": "У parents уже есть окончание множественного числа -s, поэтому апостроф после него."
+        },
+        {
+          "id": "a1_ownership.03",
+          "kind": "read_choice",
+          "instruction": "Бен и Миа живут в одном доме. Выбери подходящее сочетание.",
+          "cue": "",
+          "stimulus": "«Их дом»",
+          "options": [
+            "our house",
+            "their house",
+            "his house"
+          ],
+          "accept": [
+            "their house"
+          ],
+          "hint": "Their обозначает принадлежность нескольким людям."
+        },
+        {
+          "id": "a1_ownership.04",
+          "kind": "conversation",
+          "instruction": "Представь, что описываешь вещи в общей квартире. Ответь по-английски, кому принадлежит каждый предмет.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Whose bag is this?",
+            "Whose room is that?"
+          ],
+          "closing": "",
+          "hint": "Whose означает «чей».",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Общая квартира. Выбери владельца сумки и комнаты сам."
+        }
+      ]
+    },
+    {
+      "id": "a1_object_pronouns",
+      "title": "Кого и кому? Объектные местоимения",
+      "intro": "Привет! Тема — Кого и кому? Объектные местоимения.",
+      "goal": "Различать личные местоимения в роли подлежащего и объекта",
+      "outcomes": [
+        "en.a1.grammar.02.o03",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_object_pronouns.01",
+          "kind": "study",
+          "instruction": "В I know Ben слово I — подлежащее, Ben — объект. Если заменить Ben местоимением, получится I know him. После предлога with тоже используем объектную форму: with her, with us.",
+          "cue": "",
+          "stimulus": "I → me\nhe → him\nshe → her\nwe → us\nthey → them\nyou → you, it → it\nShe knows me. Come with us.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_object_pronouns.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу со значением «Я знаю её».",
+          "cue": "",
+          "stimulus": "Mia — человек, о котором говорим.",
+          "options": [
+            "I know she.",
+            "I know her.",
+            "Me know her."
+          ],
+          "accept": [
+            "I know her."
+          ],
+          "hint": "После know здесь требуется объектное местоимение her."
+        },
+        {
+          "id": "a1_object_pronouns.03",
+          "kind": "read_choice",
+          "instruction": "Выбери подходящую форму после предлога with.",
+          "cue": "",
+          "stimulus": "«Пойдём с ними».",
+          "options": [
+            "with they",
+            "with their",
+            "with them"
+          ],
+          "accept": [
+            "with them"
+          ],
+          "hint": "После with нужна объектная форма them."
+        },
+        {
+          "id": "a1_object_pronouns.04",
+          "kind": "conversation",
+          "instruction": "Представь знакомых Sam и Mia. Ответь по-английски целыми предложениями, заменяя их имена объектными местоимениями him и her. Можно ответить утвердительно или отрицательно.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Do you know Sam?",
+            "Do you often talk to Mia?"
+          ],
+          "closing": "",
+          "hint": "Можно ответить полным предложением или коротко; при замене имени используй объектное местоимение.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Знакомые: Sam и Mia. Вместо имени используй объектное местоимение."
+        }
+      ]
+    },
+    {
+      "id": "a1_possessive_pronouns",
+      "title": "Моё, твоё, наше: mine и yours",
+      "intro": "Привет! Тема — Моё, твоё, наше: mine и yours.",
+      "goal": "Выбирать притяжательный определитель или самостоятельное местоимение",
+      "outcomes": [
+        "en.a1.grammar.02.o04",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_possessive_pronouns.01",
+          "kind": "study",
+          "instruction": "My book — моя книга. Если собеседник уже знает, что речь о книге, можно сказать It's mine. После mine не ставим book. Сравни her bag и hers.",
+          "cue": "",
+          "stimulus": "my book → mine\nyour book → yours\nhis book → his\nher book → hers\nour book → ours\ntheir book → theirs\nThis is my coat. It's mine.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_possessive_pronouns.02",
+          "kind": "read_choice",
+          "instruction": "Выбери короткий ответ, если эта ручка принадлежит тебе.",
+          "cue": "",
+          "stimulus": "«Она моя».",
+          "options": [
+            "It's my.",
+            "It's mine.",
+            "It's mine pen."
+          ],
+          "accept": [
+            "It's mine."
+          ],
+          "hint": "Mine заменяет всю группу my pen."
+        },
+        {
+          "id": "a1_possessive_pronouns.03",
+          "kind": "read_choice",
+          "instruction": "Куртка принадлежит Миа. Выбери самостоятельное притяжательное местоимение.",
+          "cue": "",
+          "stimulus": "This is Mia's coat. It's ___.",
+          "options": [
+            "her",
+            "hers",
+            "she"
+          ],
+          "accept": [
+            "hers"
+          ],
+          "hint": "После hers существительное не нужно."
+        },
+        {
+          "id": "a1_possessive_pronouns.04",
+          "kind": "conversation",
+          "instruction": "Представь, что мы собираем вещи после занятия. Первая сумка твоя, вторая книга — Миа. Ответь по-английски, используя самостоятельные притяжательные местоимения mine и hers, чтобы не повторять названия вещей.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Is this your bag?",
+            "Is this your book, too?"
+          ],
+          "closing": "",
+          "hint": "Too означает «тоже»; не нужно повторять название вещи.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Сумка принадлежит тебе. Книга принадлежит Миа."
+        }
+      ]
+    },
+    {
+      "id": "a1_work_study",
+      "title": "Работа и учёба",
+      "intro": "Привет! Тема — Работа и учёба.",
+      "goal": "Назвать профессию, место работы или учебный предмет",
+      "outcomes": [
+        "en.a1.lexis.02.o01",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_work_study.01",
+          "kind": "study",
+          "instruction": "Engineer — инженер, nurse — медсестра или медбрат, manager — руководитель. Office — офис, library — библиотека, class — занятие, homework — домашнее задание, history — история. Посмотри, как эти слова входят в короткие фразы.",
+          "cue": "",
+          "stimulus": "I'm an engineer.\nMy sister is a nurse.\nI work in an office.\nI study history.\nI do my homework in the evening.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_work_study.02",
+          "kind": "read_choice",
+          "instruction": "Выбери английскую фразу «Я учусь в библиотеке».",
+          "cue": "",
+          "stimulus": "study — учиться; library — библиотека.",
+          "options": [
+            "I study in a library.",
+            "I work as a nurse.",
+            "I have a history exam."
+          ],
+          "accept": [
+            "I study in a library."
+          ],
+          "hint": "Нужно назвать действие study и место library."
+        },
+        {
+          "id": "a1_work_study.03",
+          "kind": "read_choice",
+          "instruction": "Как сказать о профессии инженера? Выбери предложение.",
+          "cue": "",
+          "stimulus": "«Она инженер».",
+          "options": [
+            "She works an engineer.",
+            "She is engineer.",
+            "She is an engineer."
+          ],
+          "accept": [
+            "She is an engineer."
+          ],
+          "hint": "Перед engineer здесь an."
+        },
+        {
+          "id": "a1_work_study.04",
+          "kind": "conversation",
+          "instruction": "Расскажи о работе или учёбе по-английски. Если сейчас не работаешь или не учишься, так и скажи; можно взять вымышленную роль.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "What do you do?",
+            "Where do you work or study?"
+          ],
+          "closing": "",
+          "hint": "What do you do? в таком контексте спрашивает о роде занятий.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Твоё занятие и место работы или учёбы. Реальные или вымышленные сведения."
+        }
+      ]
+    },
+    {
+      "id": "a1_continuous",
+      "title": "Что происходит прямо сейчас?",
+      "intro": "Привет! Тема — Что происходит прямо сейчас?.",
+      "goal": "Отличать привычку от текущего действия и строить am/is/are + -ing",
+      "outcomes": [
+        "en.a1.grammar.06.o01",
+        "en.a1.lexis.02.o03",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_continuous.01",
+          "kind": "study",
+          "instruction": "Сравни I read every evening — я читаю каждый вечер, и I'm reading now — я читаю сейчас. В Present Continuous после to be используется форма на -ing. У work — working, у make — making, у sit — sitting. Глаголы состояния, например know, обычно не употребляются так.",
+          "cue": "",
+          "stimulus": "I usually work at home.\nI'm working now.\nShe cooks every day.\nShe's cooking now.\nI know the answer.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_continuous.02",
+          "kind": "read_choice",
+          "instruction": "Выбери подходящий вариант для действия прямо сейчас.",
+          "cue": "",
+          "stimulus": "Look! Anna ___ dinner.",
+          "options": [
+            "cooks",
+            "is cooking",
+            "is cook"
+          ],
+          "accept": [
+            "is cooking"
+          ],
+          "hint": "Look указывает на действие сейчас. Нужны is и cooking."
+        },
+        {
+          "id": "a1_continuous.03",
+          "kind": "read_choice",
+          "instruction": "Теперь речь о привычке, а не о текущем действии. Выбери подходящую форму глагола.",
+          "cue": "",
+          "stimulus": "Sam ___ at seven every day.",
+          "options": [
+            "is getting up",
+            "get up",
+            "gets up"
+          ],
+          "accept": [
+            "gets up"
+          ],
+          "hint": "Every day обозначает регулярность; с Sam нужен gets."
+        },
+        {
+          "id": "a1_continuous.04",
+          "kind": "conversation",
+          "instruction": "Сравним обычный день и действие сейчас. Представь, что обычно читаешь вечером, а сейчас готовишь ужин. Ответь по-английски двумя полными предложениями: первое в Present Simple, второе в Present Continuous.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "What do you usually do in the evening?",
+            "What are you doing now?"
+          ],
+          "closing": "",
+          "hint": "В первом вопросе usually, во втором — now.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Обычное вечернее занятие: чтение.\nТекущее действие: приготовление ужина."
+        }
+      ]
+    },
+    {
+      "id": "a1_stress",
+      "title": "Ударение и ритм английской речи",
+      "intro": "Привет! Тема — Ударение и ритм английской речи.",
+      "goal": "Потренировать ударение и ритм на знакомых словах и фразах",
+      "outcomes": [
+        "en.a1.phonology.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_stress.01",
+          "kind": "model",
+          "instruction": "В слове breakfast ударение на первом слоге. Послушай и произнеси слово целиком.",
+          "cue": "Breakfast.",
+          "accept": [
+            "breakfast"
+          ]
+        },
+        {
+          "id": "a1_stress.02",
+          "kind": "model",
+          "instruction": "В слове engineer ударение падает на последний слог. Послушай и повтори название профессии.",
+          "cue": "Engineer.",
+          "accept": [
+            "engineer"
+          ]
+        },
+        {
+          "id": "a1_stress.03",
+          "kind": "model",
+          "instruction": "В фразе I have breakfast at seven важные слова breakfast и seven обычно выделяются сильнее. Послушай и произнеси всю фразу в удобном темпе.",
+          "cue": "I have breakfast at seven.",
+          "accept": [
+            "i have breakfast at seven"
+          ]
+        },
+        {
+          "id": "a1_stress.04",
+          "kind": "recall",
+          "instruction": "Теперь произнеси по-английски знакомую фразу «Я завтракаю в семь». Постарайся сохранить естественный ритм.",
+          "cue": "",
+          "accept": [
+            "i have breakfast at seven"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_contractions",
+      "title": "Сокращения в разговорной речи",
+      "intro": "Привет! Тема — Сокращения в разговорной речи.",
+      "goal": "Распознавать сокращения и использовать их в разговоре",
+      "outcomes": [
+        "en.a1.phonology.01.o02",
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_contractions.01",
+          "kind": "study",
+          "instruction": "Обрати внимание на продолжение фразы. She's tired означает She is tired, а She's got a bike — She has got a bike. Сокращения естественны в разговоре, но полные формы тоже правильные.",
+          "cue": "",
+          "stimulus": "I'm tired. = I am tired.\nShe's tired. = She is tired.\nShe's got a bike. = She has got a bike.\nHe doesn't work. = He does not work.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_contractions.02",
+          "kind": "read_choice",
+          "instruction": "Выбери полную форму сокращения в этой фразе.",
+          "cue": "",
+          "stimulus": "She's got a bike.",
+          "options": [
+            "She is got a bike.",
+            "She has got a bike.",
+            "She does got a bike."
+          ],
+          "accept": [
+            "She has got a bike."
+          ],
+          "hint": "Перед got здесь she has."
+        },
+        {
+          "id": "a1_contractions.03",
+          "kind": "model",
+          "instruction": "Послушай естественное сокращение doesn't в целой фразе и повтори её.",
+          "cue": "He doesn't work on Sundays.",
+          "accept": [
+            "he doesn't work on sundays"
+          ]
+        },
+        {
+          "id": "a1_contractions.04",
+          "kind": "recall",
+          "instruction": "Произнеси по-английски «Он не работает по воскресеньям», используя сокращение doesn't.",
+          "cue": "",
+          "accept": [
+            "he doesn't work on sundays"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_read_description",
+      "title": "Читаем описание человека и дома",
+      "intro": "Привет! Тема — Читаем описание человека и дома.",
+      "goal": "Понять основную мысль и детали короткого описания",
+      "outcomes": [
+        "en.a1.reading.01.o03",
+        "en.a1.lexis.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_read_description.01",
+          "kind": "study",
+          "instruction": "Прочитай короткое описание и найди имя человека, место и одну характеристику. Quiet означает тихий, friendly — дружелюбный. Смотри на смысл текста целиком.",
+          "cue": "",
+          "stimulus": "Mia lives in a small house. She has a garden. Her neighbour is friendly. The street is quiet.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_read_description.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай новый текст и выбери, какой факт в нём действительно указан. Flat означает квартиру, next door — по соседству.",
+          "cue": "",
+          "stimulus": "Ben lives in a flat. His bedroom is small, but the kitchen is big. His sister lives next door.",
+          "options": [
+            "Ben has a big bedroom.",
+            "Ben's kitchen is big.",
+            "Ben lives in a house."
+          ],
+          "accept": [
+            "Ben's kitchen is big."
+          ],
+          "hint": "Найди предложение про kitchen."
+        },
+        {
+          "id": "a1_read_description.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай описание и выбери основную мысль.",
+          "cue": "",
+          "stimulus": "Anna is a nurse. She lives with her husband. Their house has a small garden. They often sit there in the evening.",
+          "options": [
+            "Anna's work and home.",
+            "A shopping list.",
+            "A holiday plan."
+          ],
+          "accept": [
+            "Anna's work and home."
+          ],
+          "hint": "Текст описывает человека и его дом."
+        }
+      ]
+    },
+    {
+      "id": "a1_write_description",
+      "title": "Пишем короткое описание",
+      "intro": "Привет! Тема — Пишем короткое описание.",
+      "goal": "Составить короткие письменные предложения о человеке и доме",
+      "outcomes": [
+        "en.a1.writing.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_write_description.01",
+          "kind": "study",
+          "instruction": "Посмотри на три коротких предложения. Сначала имя и занятие, затем место и деталь. Не обязательно строить длинный текст: главное, чтобы читатель понял факты.",
+          "cue": "",
+          "stimulus": "Mia is a nurse.\nShe lives in a small house.\nHer kitchen is big.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_write_description.02",
+          "kind": "write",
+          "instruction": "Собери английское предложение из слов на экране. Начни с Ben, используй все слова и поставь точку.",
+          "cue": "",
+          "stimulus": "Ben / lives / in / a / flat",
+          "accept": [
+            "Ben lives in a flat."
+          ],
+          "hint": "Подлежащее Ben, затем lives, затем место."
+        },
+        {
+          "id": "a1_write_description.03",
+          "kind": "write",
+          "instruction": "Теперь собери второе предложение описания. Начни с His и поставь точку.",
+          "cue": "",
+          "stimulus": "His / bedroom / is / small",
+          "accept": [
+            "His bedroom is small."
+          ],
+          "hint": "После His bedroom ставим is и характеристику."
+        }
+      ]
+    },
+    {
+      "id": "a1_describe_people",
+      "title": "Разговор о себе и близких",
+      "intro": "Привет! Тема — Разговор о себе и близких.",
+      "goal": "Рассказать о себе, семье, доме и привычках",
+      "outcomes": [
+        "en.a1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_describe_people.01",
+          "kind": "study",
+          "instruction": "Перед разговором посмотри на опорные темы. Не нужно читать их как готовый ответ. Выбери реальные или вымышленные сведения и расскажи своими словами.",
+          "cue": "",
+          "stimulus": "WHO I AM\nMY FAMILY OR HOME\nMY USUAL MORNING\nMY EVENING",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_describe_people.02",
+          "kind": "conversation",
+          "instruction": "Представь, что познакомился с участником разговорного клуба. Ответь по-английски на три вопроса. В каждом ответе попробуй добавить одну деталь.",
+          "target": "en.a1.speaking.01.o01",
+          "task_id": "task.en.a1.speaking.01.o01.case.1",
+          "cues": [
+            "Can you tell me a little about yourself?",
+            "Who do you live with?",
+            "What do you usually do in the evening?"
+          ],
+          "closing": "",
+          "hint": "Можно говорить простыми короткими предложениями. Не нужно раскрывать личные данные.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Разговорный клуб. Три темы: о себе, с кем живёшь, обычный вечер."
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "I don't understand — готовая фраза «Я не понимаю». Don't обозначает отрицание обычного глагола с I. Для просьбы добавь Please repeat."
+      "text": "Бывает, что слышишь слова, но не понимаешь их смысла. Можно сказать I don't understand — «Я не понимаю». Это отрицание в Present Simple. С местоимением I перед обычным глаголом ставим do not, или don't в сокращённой форме. Сам глагол understand остаётся в начальной форме."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: I am not understand.",
+      "prompt": "Исправь грамматическую ошибку в предложении I am not understand.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: I not understand. I don't understands.",
+      "prompt": "Исправь оба предложения: I not understand. I don't understands.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Ты не понял объяснение. Скажи об этом и попроси повторить.",
+      "prompt": "Представь, что не понял объяснение. Напиши по-английски две реплики: сообщи об этом и попроси повторить сказанное.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "На уроке ты не понял последнее предложение. Вежливо сообщи об этом и попроси повторить.",
+      "prompt": "На уроке ты не понял последнее предложение. Вежливо сообщи об этом по-английски и попроси повторить.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Сообщи, что ты не понимаешь.",
+      "prompt": "Напиши по-английски, что ты не понимаешь.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

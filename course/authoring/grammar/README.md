@@ -1,3 +1,3 @@
-# Grammar authoring source
+# Авторские грамматические материалы
 
-Draft original micro-lessons and three distinct written tasks (controlled, transfer, retention) for every current grammar outcome A0–C1. References are illustrative, not exhaustive accepted answers. These sources contain answers; do not send them to a learner or teacher during assessment. Compile into public material and separate scorer data before runtime. No independent review, oral evidence, delayed scheduling, recognition bank or calibrated assessment is claimed. Some current outcomes combine several subskills and need additional variants. These source records are not a release artifact.
+Здесь редактируются исходные JSON грамматических целей и материалов. Сгенерированные представления и хеши обновляются компилятором курса. Проверка: `python3 course/compile_grammar.py --check` из корня проекта, затем `python3 course/validate.py`. Не менять ID и критерии без миграции. Содержание и методика — [стандарт курса](../../STANDARD.md).

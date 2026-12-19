@@ -1,0 +1,2256 @@
+{
+  "version": 2,
+  "language": "en",
+  "status": "authored_a0_extension_requires_qa",
+  "goals": [
+    {
+      "id": "en.pilot.goal.phone-number",
+      "session_id": "en.pilot.13",
+      "module_id": "en.a0.details",
+      "prerequisites": [
+        "en.pilot.goal.digits-6-10",
+        "en.pilot.goal.repeat-request"
+      ],
+      "outcome": "Обменяться номером телефона",
+      "introduced_chunks": [
+        "What’s your phone number?",
+        "My phone number is …"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "My phone number is two, four, nine, zero.",
+        "My phone number is six, one, eight, three.",
+        "My phone number is five, eight, zero, two."
+      ],
+      "independent_contexts": [
+        "Назови вымышленный номер 7192.",
+        "Узнай номер телефона собеседника."
+      ],
+      "delayed_probe": "Назови вымышленный номер 8046.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.family-intro",
+      "session_id": "en.pilot.14",
+      "module_id": "en.a0.people",
+      "prerequisites": [
+        "en.pilot.goal.name-answer",
+        "en.pilot.goal.occupation"
+      ],
+      "outcome": "Представить близкого человека",
+      "introduced_chunks": [
+        "This is my …",
+        "mother",
+        "father",
+        "friend"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "This is my mother.",
+        "This is my father.",
+        "This is my friend."
+      ],
+      "independent_contexts": [
+        "Представь маму.",
+        "Представь друга или подругу."
+      ],
+      "delayed_probe": "Представь папу.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.family-have",
+      "session_id": "en.pilot.14",
+      "module_id": "en.a0.people",
+      "prerequisites": [
+        "en.pilot.goal.family-intro",
+        "en.pilot.goal.digits-0-5"
+      ],
+      "outcome": "Рассказать о братьях и сёстрах",
+      "introduced_chunks": [
+        "I have …",
+        "brother",
+        "sister",
+        "Do you have a brother?",
+        "Yes, I do.",
+        "No, I don’t."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "I have a sister.",
+        "I have two brothers.",
+        "Do you have a brother?"
+      ],
+      "independent_contexts": [
+        "Скажи, что у тебя есть сестра.",
+        "Спроси собеседника, есть ли у него брат."
+      ],
+      "delayed_probe": "Скажи, что у тебя два брата.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.people-be",
+      "session_id": "en.pilot.14",
+      "module_id": "en.a0.people",
+      "prerequisites": [
+        "en.pilot.goal.family-intro",
+        "en.pilot.goal.occupation"
+      ],
+      "outcome": "Коротко описать другого человека",
+      "introduced_chunks": [
+        "He’s …",
+        "She’s …",
+        "His name is …",
+        "Her name is …"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "He’s a student.",
+        "Her name is Alex.",
+        "His name is Sam."
+      ],
+      "independent_contexts": [
+        "Скажи, что он студент.",
+        "Скажи, что её зовут Алекс."
+      ],
+      "delayed_probe": "Скажи, что его зовут Сэм.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.object-name",
+      "session_id": "en.pilot.15",
+      "module_id": "en.a0.objects",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Назвать предметы вокруг",
+      "introduced_chunks": [
+        "book",
+        "phone",
+        "bag",
+        "pen",
+        "This is …",
+        "What’s this?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "This is a book. A phone.",
+        "This is a bag. A pen.",
+        "What’s this?"
+      ],
+      "independent_contexts": [
+        "Представь, что показываешь книгу. Назови предмет.",
+        "Представь, что показываешь сумку и ручку. Назови оба предмета."
+      ],
+      "delayed_probe": "Назови телефон.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.object-distance",
+      "session_id": "en.pilot.15",
+      "module_id": "en.a0.objects",
+      "prerequisites": [
+        "en.pilot.goal.object-name"
+      ],
+      "outcome": "Различить this и that",
+      "introduced_chunks": [
+        "this",
+        "that",
+        "What’s that?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "This is a pen.",
+        "That is a bag.",
+        "What’s that?"
+      ],
+      "independent_contexts": [
+        "Ручка у тебя в руках. Назови её с this.",
+        "Сумка стоит далеко. Назови её с that."
+      ],
+      "delayed_probe": "Спроси, что за предмет вдали.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.object-plural",
+      "session_id": "en.pilot.15",
+      "module_id": "en.a0.objects",
+      "prerequisites": [
+        "en.pilot.goal.object-name",
+        "en.pilot.goal.digits-0-5"
+      ],
+      "outcome": "Назвать несколько предметов",
+      "introduced_chunks": [
+        "one book",
+        "two books",
+        "three pens",
+        "two bags"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Two books. Three pens.",
+        "Two bags. One phone.",
+        "Three books."
+      ],
+      "independent_contexts": [
+        "Назови две книги и три ручки.",
+        "Назови две сумки и один телефон."
+      ],
+      "delayed_probe": "Назови три книги.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.object-colour",
+      "session_id": "en.pilot.16",
+      "module_id": "en.a0.objects",
+      "prerequisites": [
+        "en.pilot.goal.object-name"
+      ],
+      "outcome": "Описать цвет предмета",
+      "introduced_chunks": [
+        "red",
+        "blue",
+        "black",
+        "white",
+        "What colour?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "A red bag. A blue pen.",
+        "A black phone. A white book.",
+        "A blue bag."
+      ],
+      "independent_contexts": [
+        "Назови красную сумку и синюю ручку.",
+        "Назови чёрный телефон и белую книгу."
+      ],
+      "delayed_probe": "Назови синюю сумку.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.object-size",
+      "session_id": "en.pilot.16",
+      "module_id": "en.a0.objects",
+      "prerequisites": [
+        "en.pilot.goal.object-colour"
+      ],
+      "outcome": "Описать размер и выбрать предмет",
+      "introduced_chunks": [
+        "big",
+        "small",
+        "Big or small?",
+        "a small red bag"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "A big black bag.",
+        "A small red bag.",
+        "A small blue pen."
+      ],
+      "independent_contexts": [
+        "Назови большую чёрную сумку.",
+        "Назови маленькую красную сумку."
+      ],
+      "delayed_probe": "Назови маленькую синюю ручку.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.drink-names",
+      "session_id": "en.pilot.17",
+      "module_id": "en.a0.needs",
+      "prerequisites": [
+        "en.pilot.goal.object-name"
+      ],
+      "outcome": "Распознавать и называть напитки и еду",
+      "introduced_chunks": [
+        "water",
+        "tea",
+        "coffee",
+        "milk",
+        "bread",
+        "food"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Water, tea, coffee.",
+        "Milk, bread, food.",
+        "Tea, milk, bread."
+      ],
+      "independent_contexts": [
+        "Назови воду, чай и кофе.",
+        "Назови молоко, хлеб и еду."
+      ],
+      "delayed_probe": "Назови чай, молоко и хлеб.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.likes",
+      "session_id": "en.pilot.17",
+      "module_id": "en.a0.needs",
+      "prerequisites": [
+        "en.pilot.goal.drink-names"
+      ],
+      "outcome": "Говорить, что нравится и не нравится",
+      "introduced_chunks": [
+        "I like …",
+        "I don’t like …",
+        "Do you like …?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "I like tea.",
+        "I don’t like coffee.",
+        "Do you like milk?"
+      ],
+      "independent_contexts": [
+        "Скажи, что любишь чай.",
+        "Скажи, что не любишь кофе."
+      ],
+      "delayed_probe": "Спроси, нравится ли собеседнику молоко.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.want",
+      "session_id": "en.pilot.18",
+      "module_id": "en.a0.needs",
+      "prerequisites": [
+        "en.pilot.goal.drink-names"
+      ],
+      "outcome": "Сказать, чего хочется",
+      "introduced_chunks": [
+        "I want …",
+        "What do you want?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "I want water.",
+        "I want tea.",
+        "What do you want?"
+      ],
+      "independent_contexts": [
+        "Скажи, что хочешь чаю.",
+        "Скажи, что хочешь воды."
+      ],
+      "delayed_probe": "Спроси собеседника, чего он хочет.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.need",
+      "session_id": "en.pilot.18",
+      "module_id": "en.a0.needs",
+      "prerequisites": [
+        "en.pilot.goal.want"
+      ],
+      "outcome": "Сообщить о потребности",
+      "introduced_chunks": [
+        "I need …",
+        "I’m thirsty.",
+        "I’m hungry.",
+        "What do you need?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "I need a phone. I’m thirsty.",
+        "I need water. I’m hungry.",
+        "What do you need?"
+      ],
+      "independent_contexts": [
+        "Скажи, что тебе нужен телефон.",
+        "Скажи, что хочешь пить и тебе нужна вода."
+      ],
+      "delayed_probe": "Спроси, что нужно собеседнику.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.drink-offer",
+      "session_id": "en.pilot.18",
+      "module_id": "en.a0.needs",
+      "prerequisites": [
+        "en.pilot.goal.likes",
+        "en.pilot.goal.want"
+      ],
+      "outcome": "Понять предложение напитка и ответить",
+      "introduced_chunks": [
+        "Would you like …?",
+        "Yes, please.",
+        "No, thanks."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Would you like tea?",
+        "Would you like coffee?",
+        "Would you like water?"
+      ],
+      "independent_contexts": [
+        "Тебе предлагают чай. Вежливо согласись.",
+        "Тебе предлагают кофе. Вежливо откажись."
+      ],
+      "delayed_probe": "Сам предложи воду.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.request-drink",
+      "session_id": "en.pilot.19",
+      "module_id": "en.a0.requests",
+      "prerequisites": [
+        "en.pilot.goal.drink-offer",
+        "en.pilot.goal.thanks"
+      ],
+      "outcome": "Вежливо попросить напиток или еду",
+      "introduced_chunks": [
+        "Can I have …, please?",
+        "some water",
+        "Here you are.",
+        "Of course."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Can I have some water, please?",
+        "Can I have some tea, please?",
+        "Here you are."
+      ],
+      "independent_contexts": [
+        "В гостях попроси воды.",
+        "Попроси чаю."
+      ],
+      "delayed_probe": "Попроси кофе.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.request-help",
+      "session_id": "en.pilot.19",
+      "module_id": "en.a0.requests",
+      "prerequisites": [
+        "en.pilot.goal.request-drink",
+        "en.pilot.goal.repeat-request",
+        "en.pilot.goal.need"
+      ],
+      "outcome": "Попросить помощь",
+      "introduced_chunks": [
+        "Can you help me, please?",
+        "I need help.",
+        "Sorry, I can’t."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Can you help me, please?",
+        "I need help.",
+        "Sorry, I can’t."
+      ],
+      "independent_contexts": [
+        "Тебе нужна помощь. Вежливо попроси.",
+        "Сообщи, что тебе нужна помощь."
+      ],
+      "delayed_probe": "Вежливо попроси помочь ещё раз в новой ситуации.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.request-response",
+      "session_id": "en.pilot.19",
+      "module_id": "en.a0.requests",
+      "prerequisites": [
+        "en.pilot.goal.request-help"
+      ],
+      "outcome": "Понять просьбу и отреагировать",
+      "introduced_chunks": [
+        "Of course.",
+        "Here you are.",
+        "Sorry, I can’t."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Of course.",
+        "Here you are.",
+        "Sorry, I can’t."
+      ],
+      "independent_contexts": [
+        "Тебя просят помочь. Согласись.",
+        "У тебя попросили воду. Представь, что передаёшь её."
+      ],
+      "delayed_probe": "Тебя просят помочь, но ты не можешь.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.clock",
+      "session_id": "en.pilot.20",
+      "module_id": "en.a0.time",
+      "prerequisites": [
+        "en.pilot.goal.compound-numbers"
+      ],
+      "outcome": "Спросить и назвать время",
+      "introduced_chunks": [
+        "What time is it?",
+        "o’clock",
+        "half past …",
+        "It’s …"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "It’s three o’clock.",
+        "It’s half past six.",
+        "It’s nine thirty."
+      ],
+      "independent_contexts": [
+        "Назови время 3:00.",
+        "Назови время 6:30."
+      ],
+      "delayed_probe": "Спроси, который час.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.days",
+      "session_id": "en.pilot.20",
+      "module_id": "en.a0.time",
+      "prerequisites": [
+        "en.pilot.goal.clock"
+      ],
+      "outcome": "Понимать дни недели",
+      "introduced_chunks": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+        "today",
+        "tomorrow",
+        "What day is it?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "Monday, Wednesday, Friday, Sunday.",
+        "Tuesday, Thursday, Saturday.",
+        "Today is Monday. Tomorrow is Tuesday."
+      ],
+      "independent_contexts": [
+        "Назови понедельник, среду, пятницу и воскресенье.",
+        "Назови вторник, четверг и субботу."
+      ],
+      "delayed_probe": "Скажи, что сегодня понедельник, а завтра вторник.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.appointment",
+      "session_id": "en.pilot.20",
+      "module_id": "en.a0.time",
+      "prerequisites": [
+        "en.pilot.goal.days",
+        "en.pilot.goal.clock"
+      ],
+      "outcome": "Понять и подтвердить день и время встречи",
+      "introduced_chunks": [
+        "on Monday",
+        "at three",
+        "What time?",
+        "What day?"
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "See you on Monday at three.",
+        "See you on Friday at six.",
+        "See you on Sunday at nine."
+      ],
+      "independent_contexts": [
+        "Предложи встретиться в понедельник в три.",
+        "Подтверди пятницу в шесть."
+      ],
+      "delayed_probe": "Предложи воскресенье в девять.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.price",
+      "session_id": "en.pilot.21",
+      "module_id": "en.a0.time",
+      "prerequisites": [
+        "en.pilot.goal.compound-numbers",
+        "en.pilot.goal.request-drink"
+      ],
+      "outcome": "Спросить и понять цену",
+      "introduced_chunks": [
+        "How much is it?",
+        "euro",
+        "dollar",
+        "pound",
+        "It’s five euros."
+      ],
+      "rubric": "Раздельно подтвердить понимание на слух и самостоятельную устную реплику.",
+      "audio_stimuli_seed": [
+        "It’s five euros.",
+        "It’s ten dollars.",
+        "It’s three pounds."
+      ],
+      "independent_contexts": [
+        "Спроси цену напитка.",
+        "Назови цену — десять долларов."
+      ],
+      "delayed_probe": "Назови цену — три фунта.",
+      "repair_policy": "Объяснить только затруднение, предложить короткий пример и новую попытку без видимой подсказки; не обнулять подтверждённые результаты.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "en.pilot.13",
+      "modules": [
+        "en.a0.details"
+      ],
+      "goals": [
+        "en.pilot.goal.phone-number"
+      ]
+    },
+    {
+      "id": "en.pilot.14",
+      "modules": [
+        "en.a0.people"
+      ],
+      "goals": [
+        "en.pilot.goal.family-intro",
+        "en.pilot.goal.family-have",
+        "en.pilot.goal.people-be"
+      ]
+    },
+    {
+      "id": "en.pilot.15",
+      "modules": [
+        "en.a0.objects"
+      ],
+      "goals": [
+        "en.pilot.goal.object-name",
+        "en.pilot.goal.object-distance",
+        "en.pilot.goal.object-plural"
+      ]
+    },
+    {
+      "id": "en.pilot.16",
+      "modules": [
+        "en.a0.objects"
+      ],
+      "goals": [
+        "en.pilot.goal.object-colour",
+        "en.pilot.goal.object-size"
+      ]
+    },
+    {
+      "id": "en.pilot.17",
+      "modules": [
+        "en.a0.needs"
+      ],
+      "goals": [
+        "en.pilot.goal.drink-names",
+        "en.pilot.goal.likes"
+      ]
+    },
+    {
+      "id": "en.pilot.18",
+      "modules": [
+        "en.a0.needs"
+      ],
+      "goals": [
+        "en.pilot.goal.want",
+        "en.pilot.goal.need",
+        "en.pilot.goal.drink-offer"
+      ]
+    },
+    {
+      "id": "en.pilot.19",
+      "modules": [
+        "en.a0.requests"
+      ],
+      "goals": [
+        "en.pilot.goal.request-drink",
+        "en.pilot.goal.request-help",
+        "en.pilot.goal.request-response"
+      ]
+    },
+    {
+      "id": "en.pilot.20",
+      "modules": [
+        "en.a0.time"
+      ],
+      "goals": [
+        "en.pilot.goal.clock",
+        "en.pilot.goal.days",
+        "en.pilot.goal.appointment"
+      ]
+    },
+    {
+      "id": "en.pilot.21",
+      "modules": [
+        "en.a0.time"
+      ],
+      "goals": [
+        "en.pilot.goal.price"
+      ]
+    }
+  ],
+  "material": {
+    "en.pilot.goal.phone-number": {
+      "model": "What’s your phone number? — Какой у тебя номер телефона? My phone number is … — Мой номер … . Номер произносим по цифрам. Используем вымышленные номера: two, four, nine, zero; six, one, eight, three.",
+      "board": "What’s your phone number? — Какой у тебя номер телефона? / My phone number is … — Мой номер телефона …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My phone number is two, four, nine, zero.",
+          "answer": "Understands and communicates: 2490. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My phone number is six, one, eight, three.",
+          "answer": "Understands and communicates: 6183. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My phone number is five, eight, zero, two.",
+          "answer": "Understands and communicates: 5802. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови вымышленный номер 7192.",
+          "audio": "What’s your phone number?",
+          "answer": "Communicates 7192 in English."
+        },
+        {
+          "scene": "Узнай номер телефона собеседника.",
+          "audio": "Hi!",
+          "answer": "Asks for the phone number in English."
+        },
+        {
+          "scene": "Назови вымышленный номер 8046.",
+          "audio": "What’s your phone number?",
+          "answer": "Communicates 8046 in English."
+        }
+      ]
+    },
+    "en.pilot.goal.family-intro": {
+      "model": "This is my mother — Это моя мама. This is my father — Это мой папа. This is my friend — Это мой друг или подруга. Можно использовать вымышленных персонажей.",
+      "board": "This is my … — Это мой / моя … / mother — мама / father — папа / friend — друг / подруга",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is my mother.",
+          "answer": "Understands and communicates: mother. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is my father.",
+          "answer": "Understands and communicates: father. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is my friend.",
+          "answer": "Understands and communicates: friend. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Представь маму.",
+          "audio": "",
+          "answer": "Introduces a mother in English."
+        },
+        {
+          "scene": "Представь друга или подругу.",
+          "audio": "",
+          "answer": "Introduces a friend in English."
+        },
+        {
+          "scene": "Представь папу.",
+          "audio": "",
+          "answer": "Introduces a father in English."
+        }
+      ]
+    },
+    "en.pilot.goal.family-have": {
+      "model": "I have a brother — У меня есть брат. I have a sister — У меня есть сестра. I have two brothers — У меня два брата. Do you have a brother? — У тебя есть брат? Yes, I do. No, I don’t. — Да. Нет.",
+      "board": "I have … — У меня есть … / brother — брат / sister — сестра / Do you have a brother? — У тебя есть брат? / Yes, I do. — Да. / No, I don’t. — Нет.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have a sister.",
+          "answer": "Understands and communicates: one sister. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have two brothers.",
+          "answer": "Understands and communicates: two brothers. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Do you have a brother?",
+          "answer": "Understands and communicates: question about having a brother. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что у тебя есть сестра.",
+          "audio": "",
+          "answer": "Communicates having a sister."
+        },
+        {
+          "scene": "Спроси собеседника, есть ли у него брат.",
+          "audio": "",
+          "answer": "Asks if the interlocutor has a brother."
+        },
+        {
+          "scene": "Скажи, что у тебя два брата.",
+          "audio": "",
+          "answer": "Communicates having two brothers."
+        }
+      ]
+    },
+    "en.pilot.goal.people-be": {
+      "model": "He is a student — Он студент. She is a student — Она студентка. His name is Sam — Его зовут Сэм. Her name is Alex — Её зовут Алекс. He’s и she’s — сокращения от he is и she is.",
+      "board": "He’s … — Он … / She’s … — Она … / His name is … — Его зовут … / Her name is … — Её зовут …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "He’s a student.",
+          "answer": "Understands and communicates: male student. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Her name is Alex.",
+          "answer": "Understands and communicates: female named Alex. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "His name is Sam.",
+          "answer": "Understands and communicates: male named Sam. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что он студент.",
+          "audio": "",
+          "answer": "Describes him as a student."
+        },
+        {
+          "scene": "Скажи, что её зовут Алекс.",
+          "audio": "",
+          "answer": "Communicates her name is Alex."
+        },
+        {
+          "scene": "Скажи, что его зовут Сэм.",
+          "audio": "",
+          "answer": "Communicates his name is Sam."
+        }
+      ]
+    },
+    "en.pilot.goal.object-name": {
+      "model": "A book — книга. A phone — телефон. A bag — сумка. A pen — ручка. This is a book — Это книга. What’s this? — Что это?",
+      "board": "book — книга / phone — телефон / bag — сумка / pen — ручка / This is … — Это … / What’s this? — Что это?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is a book. A phone.",
+          "answer": "Understands and communicates: book and phone in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is a bag. A pen.",
+          "answer": "Understands and communicates: bag and pen in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What’s this?",
+          "answer": "Understands and communicates: question what an object is. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Представь, что показываешь книгу. Назови предмет.",
+          "audio": "What’s this?",
+          "answer": "Names a book in English."
+        },
+        {
+          "scene": "Представь, что показываешь сумку и ручку. Назови оба предмета.",
+          "audio": "What’s this?",
+          "answer": "Names both a bag and a pen."
+        },
+        {
+          "scene": "Назови телефон.",
+          "audio": "What’s this?",
+          "answer": "Names a phone in English."
+        }
+      ]
+    },
+    "en.pilot.goal.object-distance": {
+      "model": "This — этот предмет рядом. That — тот предмет дальше. This is a pen — это ручка рядом. That is a bag — вон та сумка. What’s that? — Что это там?",
+      "board": "this — это / этот (рядом) / that — то / тот (дальше) / What’s that? — Что это там?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is a pen.",
+          "answer": "Understands and communicates: pen nearby. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "That is a bag.",
+          "answer": "Understands and communicates: bag farther away. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What’s that?",
+          "answer": "Understands and communicates: question about a more distant object. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Ручка у тебя в руках. Назови её с this.",
+          "audio": "",
+          "answer": "Uses this for a nearby pen."
+        },
+        {
+          "scene": "Сумка стоит далеко. Назови её с that.",
+          "audio": "",
+          "answer": "Uses that for a distant bag."
+        },
+        {
+          "scene": "Спроси, что за предмет вдали.",
+          "audio": "",
+          "answer": "Asks what the distant object is."
+        }
+      ]
+    },
+    "en.pilot.goal.object-plural": {
+      "model": "Один предмет: one book. Два: two books. Three pens — три ручки. Two bags — две сумки. Множественное число часто образуется с -s; послушай books, pens, bags.",
+      "board": "one book — одна книга / two books — две книги / three pens — три ручки / two bags — две сумки",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Two books. Three pens.",
+          "answer": "Understands and communicates: 2 books and 3 pens. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Two bags. One phone.",
+          "answer": "Understands and communicates: 2 bags and 1 phone. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Three books.",
+          "answer": "Understands and communicates: 3 books. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови две книги и три ручки.",
+          "audio": "",
+          "answer": "Names 2 books and 3 pens."
+        },
+        {
+          "scene": "Назови две сумки и один телефон.",
+          "audio": "",
+          "answer": "Names 2 bags and 1 phone."
+        },
+        {
+          "scene": "Назови три книги.",
+          "audio": "",
+          "answer": "Names 3 books."
+        }
+      ]
+    },
+    "en.pilot.goal.object-colour": {
+      "model": "Red — красный, blue — синий, black — чёрный, white — белый. Цвет ставим перед предметом: a red bag, a blue pen, a black phone, a white book. What colour? — Какого цвета?",
+      "board": "red — красный / blue — синий / black — чёрный / white — белый / What colour? — Какого цвета?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A red bag. A blue pen.",
+          "answer": "Understands and communicates: red bag and blue pen. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A black phone. A white book.",
+          "answer": "Understands and communicates: black phone and white book. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A blue bag.",
+          "answer": "Understands and communicates: blue bag. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови красную сумку и синюю ручку.",
+          "audio": "",
+          "answer": "Names both objects with correct colours."
+        },
+        {
+          "scene": "Назови чёрный телефон и белую книгу.",
+          "audio": "",
+          "answer": "Names both objects with correct colours."
+        },
+        {
+          "scene": "Назови синюю сумку.",
+          "audio": "",
+          "answer": "Names a blue bag."
+        }
+      ]
+    },
+    "en.pilot.goal.object-size": {
+      "model": "Big — большой. Small — маленький. A big bag — большая сумка. A small red bag — маленькая красная сумка. Размер ставится перед цветом. Big or small? — Большой или маленький?",
+      "board": "big — большой / small — маленький / Big or small? — Большой или маленький? / a small red bag — маленькая красная сумка",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A big black bag.",
+          "answer": "Understands and communicates: big black bag. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A small red bag.",
+          "answer": "Understands and communicates: small red bag. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A small blue pen.",
+          "answer": "Understands and communicates: small blue pen. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови большую чёрную сумку.",
+          "audio": "",
+          "answer": "Communicates size, colour and bag."
+        },
+        {
+          "scene": "Назови маленькую красную сумку.",
+          "audio": "",
+          "answer": "Communicates size, colour and bag."
+        },
+        {
+          "scene": "Назови маленькую синюю ручку.",
+          "audio": "",
+          "answer": "Communicates size, colour and pen."
+        }
+      ]
+    },
+    "en.pilot.goal.drink-names": {
+      "model": "Water — вода, tea — чай, coffee — кофе, milk — молоко. Bread — хлеб, food — еда. Послушай water, tea, coffee, milk, bread, food.",
+      "board": "water — вода / tea — чай / coffee — кофе / milk — молоко / bread — хлеб / food — еда",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Water, tea, coffee.",
+          "answer": "Understands and communicates: water, tea, coffee in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Milk, bread, food.",
+          "answer": "Understands and communicates: milk, bread, food in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Tea, milk, bread.",
+          "answer": "Understands and communicates: tea, milk, bread in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови воду, чай и кофе.",
+          "audio": "",
+          "answer": "Names all three requested items in English."
+        },
+        {
+          "scene": "Назови молоко, хлеб и еду.",
+          "audio": "",
+          "answer": "Names all three requested items in English."
+        },
+        {
+          "scene": "Назови чай, молоко и хлеб.",
+          "audio": "",
+          "answer": "Names all three requested items in English."
+        }
+      ]
+    },
+    "en.pilot.goal.likes": {
+      "model": "I like tea — Мне нравится чай. I don’t like coffee — Мне не нравится кофе. Do you like tea? — Тебе нравится чай? Yes, I do; No, I don’t — Да; нет.",
+      "board": "I like … — Мне нравится … / I don’t like … — Мне не нравится … / Do you like …? — Тебе нравится …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I like tea.",
+          "answer": "Understands and communicates: likes tea. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I don’t like coffee.",
+          "answer": "Understands and communicates: does not like coffee. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Do you like milk?",
+          "answer": "Understands and communicates: question about liking milk. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что любишь чай.",
+          "audio": "",
+          "answer": "Communicates liking tea."
+        },
+        {
+          "scene": "Скажи, что не любишь кофе.",
+          "audio": "",
+          "answer": "Communicates not liking coffee."
+        },
+        {
+          "scene": "Спроси, нравится ли собеседнику молоко.",
+          "audio": "",
+          "answer": "Asks if the other person likes milk."
+        }
+      ]
+    },
+    "en.pilot.goal.want": {
+      "model": "I want water — Я хочу воды. I want tea — Я хочу чаю. I want bread — Я хочу хлеба. What do you want? — Чего ты хочешь?",
+      "board": "I want … — Я хочу … / What do you want? — Чего ты хочешь?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I want water.",
+          "answer": "Understands and communicates: wants water. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I want tea.",
+          "answer": "Understands and communicates: wants tea. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What do you want?",
+          "answer": "Understands and communicates: question what someone wants. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что хочешь чаю.",
+          "audio": "What do you want?",
+          "answer": "Communicates wanting tea."
+        },
+        {
+          "scene": "Скажи, что хочешь воды.",
+          "audio": "What do you want?",
+          "answer": "Communicates wanting water."
+        },
+        {
+          "scene": "Спроси собеседника, чего он хочет.",
+          "audio": "",
+          "answer": "Asks what the person wants."
+        }
+      ]
+    },
+    "en.pilot.goal.need": {
+      "model": "I need water — Мне нужна вода. I need a phone — Мне нужен телефон. I’m thirsty — Я хочу пить. I’m hungry — Я голоден. What do you need? — Что тебе нужно?",
+      "board": "I need … — Мне нужно … / I’m thirsty. — Я хочу пить. / I’m hungry. — Я голоден / голодна. / What do you need? — Что тебе нужно?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I need a phone. I’m thirsty.",
+          "answer": "Understands and communicates: needs phone and is thirsty. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I need water. I’m hungry.",
+          "answer": "Understands and communicates: needs water and is hungry. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What do you need?",
+          "answer": "Understands and communicates: question what someone needs. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что тебе нужен телефон.",
+          "audio": "What do you need?",
+          "answer": "Communicates needing a phone."
+        },
+        {
+          "scene": "Скажи, что хочешь пить и тебе нужна вода.",
+          "audio": "",
+          "answer": "Communicates thirst and need for water."
+        },
+        {
+          "scene": "Спроси, что нужно собеседнику.",
+          "audio": "",
+          "answer": "Asks what the person needs."
+        }
+      ]
+    },
+    "en.pilot.goal.drink-offer": {
+      "model": "Would you like tea? — Хочешь чаю? Это готовая вежливая фраза. Можно ответить Yes, please — Да, пожалуйста. Или No, thanks — Нет, спасибо.",
+      "board": "Would you like …? — Хочешь …? (вежливо) / Yes, please. — Да, пожалуйста. / No, thanks. — Нет, спасибо.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Would you like tea?",
+          "answer": "Understands and communicates: offer of tea. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Would you like coffee?",
+          "answer": "Understands and communicates: offer of coffee. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Would you like water?",
+          "answer": "Understands and communicates: offer of water. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Тебе предлагают чай. Вежливо согласись.",
+          "audio": "Would you like tea?",
+          "answer": "Politely accepts tea."
+        },
+        {
+          "scene": "Тебе предлагают кофе. Вежливо откажись.",
+          "audio": "Would you like coffee?",
+          "answer": "Politely declines coffee."
+        },
+        {
+          "scene": "Сам предложи воду.",
+          "audio": "",
+          "answer": "Offers water politely."
+        }
+      ]
+    },
+    "en.pilot.goal.request-drink": {
+      "model": "Can I have some water, please? — Можно мне воды, пожалуйста? Can I have some tea, please? — Можно мне чаю? Here you are — Вот, пожалуйста. Of course — Конечно.",
+      "board": "Can I have …, please? — Можно мне …, пожалуйста? / some water — немного воды / Here you are. — Вот, пожалуйста. / Of course. — Конечно.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I have some water, please?",
+          "answer": "Understands and communicates: request for water. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I have some tea, please?",
+          "answer": "Understands and communicates: request for tea. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Here you are.",
+          "answer": "Understands and communicates: giving someone what they requested. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "В гостях попроси воды.",
+          "audio": "",
+          "answer": "Politely requests water."
+        },
+        {
+          "scene": "Попроси чаю.",
+          "audio": "",
+          "answer": "Politely requests tea."
+        },
+        {
+          "scene": "Попроси кофе.",
+          "audio": "",
+          "answer": "Politely requests coffee."
+        }
+      ]
+    },
+    "en.pilot.goal.request-help": {
+      "model": "Can you help me, please? — Можешь мне помочь, пожалуйста? I need help — Мне нужна помощь. Of course — Конечно. Sorry, I can’t — Извини, не могу.",
+      "board": "Can you help me, please? — Можешь мне помочь, пожалуйста? / I need help. — Мне нужна помощь. / Sorry, I can’t. — Извини, не могу.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can you help me, please?",
+          "answer": "Understands and communicates: request for help. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I need help.",
+          "answer": "Understands and communicates: needs help. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Sorry, I can’t.",
+          "answer": "Understands and communicates: polite refusal or inability. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Тебе нужна помощь. Вежливо попроси.",
+          "audio": "",
+          "answer": "Asks for help in English."
+        },
+        {
+          "scene": "Сообщи, что тебе нужна помощь.",
+          "audio": "",
+          "answer": "Communicates needing help."
+        },
+        {
+          "scene": "Вежливо попроси помочь ещё раз в новой ситуации.",
+          "audio": "",
+          "answer": "Politely asks for help."
+        }
+      ]
+    },
+    "en.pilot.goal.request-response": {
+      "model": "Если тебя попросили помочь, можно сказать Of course — Конечно. Если дают предмет: Here you are — Вот, пожалуйста. Если не можешь: Sorry, I can’t — Извини, не могу.",
+      "board": "Of course. — Конечно. / Here you are. — Вот, пожалуйста. / Sorry, I can’t. — Извини, не могу.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Of course.",
+          "answer": "Understands and communicates: agreement. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Here you are.",
+          "answer": "Understands and communicates: handing over requested item. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Sorry, I can’t.",
+          "answer": "Understands and communicates: polite refusal. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Тебя просят помочь. Согласись.",
+          "audio": "Can you help me, please?",
+          "answer": "Agrees to help."
+        },
+        {
+          "scene": "У тебя попросили воду. Представь, что передаёшь её.",
+          "audio": "Can I have some water, please?",
+          "answer": "Appropriately hands over the water verbally."
+        },
+        {
+          "scene": "Тебя просят помочь, но ты не можешь.",
+          "audio": "Can you help me, please?",
+          "answer": "Politely refuses or says cannot help."
+        }
+      ]
+    },
+    "en.pilot.goal.clock": {
+      "model": "What time is it? — Который час? It’s three o’clock — Три часа. It’s half past six — Половина седьмого, 6:30. It’s nine thirty — 9:30.",
+      "board": "What time is it? — Который час? / o’clock — ровно (часов) / half past … — половина следующего часа / It’s … — Сейчас …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s three o’clock.",
+          "answer": "Understands and communicates: 3:00. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s half past six.",
+          "answer": "Understands and communicates: 6:30. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s nine thirty.",
+          "answer": "Understands and communicates: 9:30. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови время 3:00.",
+          "audio": "What time is it?",
+          "answer": "Communicates 3:00."
+        },
+        {
+          "scene": "Назови время 6:30.",
+          "audio": "What time is it?",
+          "answer": "Communicates 6:30."
+        },
+        {
+          "scene": "Спроси, который час.",
+          "audio": "",
+          "answer": "Asks what time it is."
+        }
+      ]
+    },
+    "en.pilot.goal.days": {
+      "model": "Monday — понедельник, Tuesday — вторник, Wednesday — среда, Thursday — четверг, Friday — пятница, Saturday — суббота, Sunday — воскресенье. Today — сегодня. Tomorrow — завтра. What day is it? — Какой сегодня день?",
+      "board": "Monday — понедельник / Tuesday — вторник / Wednesday — среда / Thursday — четверг / Friday — пятница / Saturday — суббота / Sunday — воскресенье / today — сегодня / tomorrow — завтра / What day is it? — Какой сегодня день?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Monday, Wednesday, Friday, Sunday.",
+          "answer": "Understands and communicates: all four days in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Tuesday, Thursday, Saturday.",
+          "answer": "Understands and communicates: all three days in order. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Today is Monday. Tomorrow is Tuesday.",
+          "answer": "Understands and communicates: today Monday and tomorrow Tuesday. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови понедельник, среду, пятницу и воскресенье.",
+          "audio": "",
+          "answer": "All four days in English in order."
+        },
+        {
+          "scene": "Назови вторник, четверг и субботу.",
+          "audio": "",
+          "answer": "All three days in English in order."
+        },
+        {
+          "scene": "Скажи, что сегодня понедельник, а завтра вторник.",
+          "audio": "",
+          "answer": "Communicates today Monday and tomorrow Tuesday."
+        }
+      ]
+    },
+    "en.pilot.goal.appointment": {
+      "model": "On Monday — в понедельник. At three — в три часа. See you on Monday at three — Увидимся в понедельник в три. What time? — Во сколько? What day? — В какой день?",
+      "board": "on Monday — в понедельник / at three — в три / What time? — Во сколько? / What day? — В какой день?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "See you on Monday at three.",
+          "answer": "Understands and communicates: Monday at 3. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "See you on Friday at six.",
+          "answer": "Understands and communicates: Friday at 6. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "See you on Sunday at nine.",
+          "answer": "Understands and communicates: Sunday at 9. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Предложи встретиться в понедельник в три.",
+          "audio": "",
+          "answer": "Communicates Monday at 3."
+        },
+        {
+          "scene": "Подтверди пятницу в шесть.",
+          "audio": "See you on Friday at six.",
+          "answer": "Confirms Friday at 6."
+        },
+        {
+          "scene": "Предложи воскресенье в девять.",
+          "audio": "",
+          "answer": "Communicates Sunday at 9."
+        }
+      ]
+    },
+    "en.pilot.goal.price": {
+      "model": "How much is it? — Сколько это стоит? It’s five euros — Пять евро. Ten dollars — Десять долларов. Three pounds — Три фунта. Euro, dollar, pound — названия валют.",
+      "board": "How much is it? — Сколько это стоит? / euro — евро / dollar — доллар / pound — фунт / It’s five euros. — Это стоит пять евро.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s five euros.",
+          "answer": "Understands and communicates: 5 euros. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s ten dollars.",
+          "answer": "Understands and communicates: 10 dollars. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "It’s three pounds.",
+          "answer": "Understands and communicates: 3 pounds. Accept equivalent wording; do not infer meaning from merely echoing the audio."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси цену напитка.",
+          "audio": "",
+          "answer": "Asks the price."
+        },
+        {
+          "scene": "Назови цену — десять долларов.",
+          "audio": "",
+          "answer": "Communicates ten dollars."
+        },
+        {
+          "scene": "Назови цену — три фунта.",
+          "audio": "",
+          "answer": "Communicates three pounds."
+        }
+      ]
+    }
+  },
+  "vocabulary": {
+    "phone-number": [
+      [
+        "What’s your phone number?",
+        "Какой у тебя номер телефона?"
+      ],
+      [
+        "My phone number is …",
+        "Мой номер телефона …"
+      ]
+    ],
+    "family-intro": [
+      [
+        "This is my …",
+        "Это мой / моя …"
+      ],
+      [
+        "mother",
+        "мама"
+      ],
+      [
+        "father",
+        "папа"
+      ],
+      [
+        "friend",
+        "друг / подруга"
+      ]
+    ],
+    "family-have": [
+      [
+        "I have …",
+        "У меня есть …"
+      ],
+      [
+        "brother",
+        "брат"
+      ],
+      [
+        "sister",
+        "сестра"
+      ],
+      [
+        "Do you have a brother?",
+        "У тебя есть брат?"
+      ],
+      [
+        "Yes, I do.",
+        "Да."
+      ],
+      [
+        "No, I don’t.",
+        "Нет."
+      ]
+    ],
+    "people-be": [
+      [
+        "He’s …",
+        "Он …"
+      ],
+      [
+        "She’s …",
+        "Она …"
+      ],
+      [
+        "His name is …",
+        "Его зовут …"
+      ],
+      [
+        "Her name is …",
+        "Её зовут …"
+      ]
+    ],
+    "object-name": [
+      [
+        "book",
+        "книга"
+      ],
+      [
+        "phone",
+        "телефон"
+      ],
+      [
+        "bag",
+        "сумка"
+      ],
+      [
+        "pen",
+        "ручка"
+      ],
+      [
+        "This is …",
+        "Это …"
+      ],
+      [
+        "What’s this?",
+        "Что это?"
+      ]
+    ],
+    "object-distance": [
+      [
+        "this",
+        "это / этот (рядом)"
+      ],
+      [
+        "that",
+        "то / тот (дальше)"
+      ],
+      [
+        "What’s that?",
+        "Что это там?"
+      ]
+    ],
+    "object-plural": [
+      [
+        "one book",
+        "одна книга"
+      ],
+      [
+        "two books",
+        "две книги"
+      ],
+      [
+        "three pens",
+        "три ручки"
+      ],
+      [
+        "two bags",
+        "две сумки"
+      ]
+    ],
+    "object-colour": [
+      [
+        "red",
+        "красный"
+      ],
+      [
+        "blue",
+        "синий"
+      ],
+      [
+        "black",
+        "чёрный"
+      ],
+      [
+        "white",
+        "белый"
+      ],
+      [
+        "What colour?",
+        "Какого цвета?"
+      ]
+    ],
+    "object-size": [
+      [
+        "big",
+        "большой"
+      ],
+      [
+        "small",
+        "маленький"
+      ],
+      [
+        "Big or small?",
+        "Большой или маленький?"
+      ],
+      [
+        "a small red bag",
+        "маленькая красная сумка"
+      ]
+    ],
+    "drink-names": [
+      [
+        "water",
+        "вода"
+      ],
+      [
+        "tea",
+        "чай"
+      ],
+      [
+        "coffee",
+        "кофе"
+      ],
+      [
+        "milk",
+        "молоко"
+      ],
+      [
+        "bread",
+        "хлеб"
+      ],
+      [
+        "food",
+        "еда"
+      ]
+    ],
+    "likes": [
+      [
+        "I like …",
+        "Мне нравится …"
+      ],
+      [
+        "I don’t like …",
+        "Мне не нравится …"
+      ],
+      [
+        "Do you like …?",
+        "Тебе нравится …?"
+      ]
+    ],
+    "want": [
+      [
+        "I want …",
+        "Я хочу …"
+      ],
+      [
+        "What do you want?",
+        "Чего ты хочешь?"
+      ]
+    ],
+    "need": [
+      [
+        "I need …",
+        "Мне нужно …"
+      ],
+      [
+        "I’m thirsty.",
+        "Я хочу пить."
+      ],
+      [
+        "I’m hungry.",
+        "Я голоден / голодна."
+      ],
+      [
+        "What do you need?",
+        "Что тебе нужно?"
+      ]
+    ],
+    "drink-offer": [
+      [
+        "Would you like …?",
+        "Хочешь …? (вежливо)"
+      ],
+      [
+        "Yes, please.",
+        "Да, пожалуйста."
+      ],
+      [
+        "No, thanks.",
+        "Нет, спасибо."
+      ]
+    ],
+    "request-drink": [
+      [
+        "Can I have …, please?",
+        "Можно мне …, пожалуйста?"
+      ],
+      [
+        "some water",
+        "немного воды"
+      ],
+      [
+        "Here you are.",
+        "Вот, пожалуйста."
+      ],
+      [
+        "Of course.",
+        "Конечно."
+      ]
+    ],
+    "request-help": [
+      [
+        "Can you help me, please?",
+        "Можешь мне помочь, пожалуйста?"
+      ],
+      [
+        "I need help.",
+        "Мне нужна помощь."
+      ],
+      [
+        "Sorry, I can’t.",
+        "Извини, не могу."
+      ]
+    ],
+    "request-response": [
+      [
+        "Of course.",
+        "Конечно."
+      ],
+      [
+        "Here you are.",
+        "Вот, пожалуйста."
+      ],
+      [
+        "Sorry, I can’t.",
+        "Извини, не могу."
+      ]
+    ],
+    "clock": [
+      [
+        "What time is it?",
+        "Который час?"
+      ],
+      [
+        "o’clock",
+        "ровно (часов)"
+      ],
+      [
+        "half past …",
+        "половина следующего часа"
+      ],
+      [
+        "It’s …",
+        "Сейчас …"
+      ]
+    ],
+    "days": [
+      [
+        "Monday",
+        "понедельник"
+      ],
+      [
+        "Tuesday",
+        "вторник"
+      ],
+      [
+        "Wednesday",
+        "среда"
+      ],
+      [
+        "Thursday",
+        "четверг"
+      ],
+      [
+        "Friday",
+        "пятница"
+      ],
+      [
+        "Saturday",
+        "суббота"
+      ],
+      [
+        "Sunday",
+        "воскресенье"
+      ],
+      [
+        "today",
+        "сегодня"
+      ],
+      [
+        "tomorrow",
+        "завтра"
+      ],
+      [
+        "What day is it?",
+        "Какой сегодня день?"
+      ]
+    ],
+    "appointment": [
+      [
+        "on Monday",
+        "в понедельник"
+      ],
+      [
+        "at three",
+        "в три"
+      ],
+      [
+        "What time?",
+        "Во сколько?"
+      ],
+      [
+        "What day?",
+        "В какой день?"
+      ]
+    ],
+    "price": [
+      [
+        "How much is it?",
+        "Сколько это стоит?"
+      ],
+      [
+        "euro",
+        "евро"
+      ],
+      [
+        "dollar",
+        "доллар"
+      ],
+      [
+        "pound",
+        "фунт"
+      ],
+      [
+        "It’s five euros.",
+        "Это стоит пять евро."
+      ]
+    ]
+  },
+  "marathons": [
+    {
+      "id": "en.pilot.marathon.03",
+      "level_ceiling": "A0",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.drink-offer",
+        "en.pilot.goal.request-drink",
+        "en.pilot.goal.thanks",
+        "en.pilot.goal.request-help",
+        "en.pilot.goal.farewell"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.drink-offer",
+        "en.pilot.goal.request-drink",
+        "en.pilot.goal.thanks",
+        "en.pilot.goal.request-help",
+        "en.pilot.goal.farewell"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "scenario": "В гостях: поздороваться, ответить на предложение чая, попросить знакомый напиток, поблагодарить, попросить помощь и попрощаться.",
+      "language_policy": "supported immersion; familiar goals only; Russian rescue allowed",
+      "duration_minutes": [
+        3,
+        7
+      ],
+      "feedback": "Сохранить затруднения, не прерывать ради мелких ошибок.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.04",
+      "level_ceiling": "A0",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.appointment",
+        "en.pilot.goal.price",
+        "en.pilot.goal.clock",
+        "en.pilot.goal.farewell"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.appointment",
+        "en.pilot.goal.price",
+        "en.pilot.goal.clock",
+        "en.pilot.goal.farewell"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "scenario": "Договориться о встрече и назвать цену: подтвердить понедельник в три, назвать вымышленную цену и время, попрощаться.",
+      "language_policy": "supported immersion; familiar goals only; Russian rescue allowed",
+      "duration_minutes": [
+        3,
+        7
+      ],
+      "feedback": "Сохранить затруднения, не прерывать ради мелких ошибок.",
+      "completion": "Communicative evidence, not duration."
+    }
+  ],
+  "marathon_plans": {
+    "en.pilot.marathon.03": [
+      [
+        "greet",
+        "Hello!",
+        "Appropriate greeting.",
+        ""
+      ],
+      [
+        "drink-offer",
+        "Would you like tea?",
+        "Accepts or declines appropriately.",
+        ""
+      ],
+      [
+        "request-drink",
+        "",
+        "Politely requests a drink or food from familiar vocabulary.",
+        "Here you are."
+      ],
+      [
+        "thanks",
+        "",
+        "Expresses gratitude.",
+        ""
+      ],
+      [
+        "request-help",
+        "",
+        "Requests help in English.",
+        "Of course."
+      ],
+      [
+        "farewell",
+        "Bye!",
+        "Appropriate farewell.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.04": [
+      [
+        "greet",
+        "Hi!",
+        "Appropriate greeting.",
+        ""
+      ],
+      [
+        "appointment",
+        "See you on Monday at three.",
+        "Confirms Monday at 3 or asks to clarify.",
+        ""
+      ],
+      [
+        "price",
+        "How much is it?",
+        "Names a price using a familiar number and currency.",
+        ""
+      ],
+      [
+        "clock",
+        "What time is it?",
+        "Communicates a plausible time in familiar form.",
+        ""
+      ],
+      [
+        "farewell",
+        "Bye!",
+        "Appropriate farewell.",
+        ""
+      ]
+    ]
+  }
+}

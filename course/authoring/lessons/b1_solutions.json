@@ -1,0 +1,1166 @@
+{
+  "schema_version": 3,
+  "route_id": "b1.solutions.v1",
+  "level": "B1",
+  "phase": "b1.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b1_second_conditional",
+      "title": "Second Conditional: воображаемая ситуация",
+      "intro": "Поговорим о том, что мы сделали бы при других обстоятельствах. Разберём форму и сразу используем её в обсуждении вариантов.",
+      "goal": "Second Conditional: if + Past Simple, would + начальная форма глагола. Он описывает воображаемую или менее вероятную ситуацию в настоящем или будущем.",
+      "outcomes": [
+        "en.b1.grammar.02.o01",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Second Conditional — условные предложения второго типа. If I had more time, I would take another course — если бы у меня было больше времени, я бы записался на ещё один курс. В части с if обычно Past Simple, в результате — would и начальная форма глагола. Это не рассказ о прошлом. Для реальной возможности используем First Conditional: If I have time, I'll call you. В совете If I were you, I'd… форма were особенно привычна.",
+          "cue": "",
+          "stimulus": "If I had more time, I'd take another course.\nIf I have time, I'll call you.\nIf I were you, I'd ask for help.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_second_conditional.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу для воображаемой ситуации.",
+          "cue": "",
+          "stimulus": "You can't afford the course right now. Imagine you had enough money.",
+          "options": [
+            "If I had enough money, I'd take the course.",
+            "If I will have money, I took the course.",
+            "If I had enough money yesterday, I will take it."
+          ],
+          "accept": [
+            "If I had enough money, I'd take the course."
+          ],
+          "hint": "Had здесь обозначает воображаемое условие, would take — его результат.",
+          "id": "b1_second_conditional.02"
+        },
+        {
+          "kind": "study",
+          "instruction": "Когда предлагаешь план, назови сам вариант, объясни, зачем он нужен, и приведи пример. Например: I'd choose a smaller class because I'd have more chances to speak. For example, everyone could take part in a discussion.",
+          "cue": "",
+          "stimulus": "Proposal → reason → example\nI'd choose… because… For example…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_second_conditional.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски идеальный формат учебного курса. Объясни причины и приведи пример.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "If you could design your own course, what would it be like?",
+            "Why would you choose that format?",
+            "Can you give me a concrete example?",
+            "Small groups might cost more. How could we deal with that?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Представь, что можешь выбрать формат курса. Собеседник предпочитает большие группы из-за цены.",
+          "id": "b1_second_conditional.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_third_conditional",
+      "title": "Third Conditional: если бы прошлое сложилось иначе",
+      "intro": "Научимся обсуждать прошедшее событие и воображать другой результат, не выдавая его за реальный факт.",
+      "goal": "Third Conditional: if + Past Perfect, would have + past participle. Это нереализованное условие и возможный другой результат в прошлом.",
+      "outcomes": [
+        "en.b1.grammar.02.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Third Conditional — условные предложения третьего типа. If we'd left earlier, we'd have caught the train — если бы мы вышли раньше, то успели бы на поезд. В реальности мы вышли поздно и не успели. После if — had и третья форма глагола, в результате — would have и третья форма. Could have показывает возможность, might have — менее определённый результат. Не путай с Second Conditional, где речь о воображаемом настоящем или будущем.",
+          "cue": "",
+          "stimulus": "If we had left earlier, we would have caught the train.\nIf I'd checked the address, I wouldn't have got lost.\nIf we'd called ahead, they might have waited.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_third_conditional.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу о прошлом, которое уже не изменить.",
+          "cue": "",
+          "stimulus": "Yesterday you missed the appointment because you wrote down the wrong time.",
+          "options": [
+            "If I'd checked the time, I might have arrived on time.",
+            "If I check the time, I'll arrive tomorrow.",
+            "If I had time now, I'd go."
+          ],
+          "accept": [
+            "If I'd checked the time, I might have arrived on time."
+          ],
+          "hint": "Had checked и might have arrived описывают нереализованное прошлое.",
+          "id": "b1_third_conditional.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Разбери по-английски неудачный план с коллегой и предложи, как избежать повторения ошибки.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What went wrong with our report?",
+            "What might have happened if we'd checked the date earlier?",
+            "What should we do next time?",
+            "Can you explain why that's worth doing?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вы опоздали с отправкой отчёта, поскольку не проверили срок и слишком поздно начали работу.",
+          "id": "b1_third_conditional.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_deduction_now",
+      "title": "Modals of deduction: предположения о настоящем",
+      "intro": "Потренируемся делать выводы на основе признаков и отличать уверенное предположение от установленного факта.",
+      "goal": "Must, may, might, could и can't + начальная форма выражают выводы разной степени уверенности; must здесь не обязанность.",
+      "outcomes": [
+        "en.b1.grammar.04.o01",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Modals of deduction — модальные глаголы для предположений. The office is dark. They might be out — возможно, их нет. The lights are on and I can hear voices. Someone must be inside — судя по признакам, там кто-то есть. That can't be Anna; she's abroad — вряд ли это Анна, если известно, что она за границей. Must выражает сильный вывод, а не приказ. May, might и could допускают возможность; это не точные проценты уверенности.",
+          "cue": "",
+          "stimulus": "Someone must be inside.\nThey might be in a meeting.\nThat can't be Anna.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_deduction_now.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери осторожное предположение: причина пока неизвестна.",
+          "cue": "",
+          "stimulus": "The printer isn't working. You haven't checked the connection yet.",
+          "options": [
+            "It might be disconnected.",
+            "It must be broken beyond repair.",
+            "It can't have a problem."
+          ],
+          "accept": [
+            "It might be disconnected."
+          ],
+          "hint": "Might be выражает возможность, а не подтверждённую причину.",
+          "id": "b1_deduction_now.02"
+        },
+        {
+          "kind": "study",
+          "instruction": "При непредвиденной проблеме сначала сообщи известные факты, затем обозначь неизвестное и спроси о вариантах. Например: My ticket isn't showing in the app. It might be a technical problem. Could you check my booking?",
+          "cue": "",
+          "stimulus": "Known fact → possible cause → request\nCould you check…?\nWhat are my options?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_deduction_now.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски проблему сотруднику коворкинга. Не утверждай причину, пока её не проверили.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "Hello. What seems to be the problem?",
+            "Do you have any idea why it isn't working?",
+            "I can check the booking or issue a temporary pass. Which would you prefer?",
+            "Your booking is correct. I'll give you a temporary pass. Is that all right?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Твой пропуск не открывает дверь. Ты забронировал место на сегодня. Сотрудник может проверить систему или дать временный пропуск.",
+          "id": "b1_deduction_now.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_deduction_past",
+      "title": "Modal perfect: предположение о прошлом",
+      "intro": "Научимся объяснять, что могло произойти раньше, если мы не видели самого события.",
+      "goal": "Might/may/could have + past participle — возможное прошлое; must have — сильный вывод, can't have — сильное отрицательное предположение.",
+      "outcomes": [
+        "en.b1.grammar.04.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Modal perfect — модальный глагол с have и третьей формой глагола. He might have missed the bus — возможно, он пропустил автобус. She must have left early — судя по признакам, она ушла рано. He can't have received the message if it wasn't sent — он не мог получить сообщение, если его не отправили. Это вывод о прошлом, а не подтверждённый факт. Could have может также означать упущенную возможность; смысл зависит от контекста.",
+          "cue": "",
+          "stimulus": "He might have missed the bus.\nShe must have left early.\nHe can't have received the message.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_deduction_past.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери возможное объяснение прошлого события, если доказательств нет.",
+          "cue": "",
+          "stimulus": "The parcel hasn't arrived. You don't know what happened.",
+          "options": [
+            "It might have been sent to the wrong address.",
+            "It must arrive yesterday.",
+            "It has definitely been stolen."
+          ],
+          "accept": [
+            "It might have been sent to the wrong address."
+          ],
+          "hint": "Might have been sent — возможное, а не установленное событие.",
+          "id": "b1_deduction_past.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски со службой поддержки о пропавшем заказе. Отделяй известное от предположений.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "What does the tracking information say?",
+            "Could anything have happened during delivery?",
+            "Is the address on your order correct?",
+            "We'll contact the driver and reply tomorrow. Does that work?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Отслеживание показывает доставку вчера, но ты не получил заказ. Адрес указан правильно. Сотрудник может запросить сведения у курьера.",
+          "id": "b1_deduction_past.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_gerund_infinitive_meaning",
+      "title": "Gerund и infinitive: меняется смысл",
+      "intro": "Разберём глаголы, после которых выбор формы с -ing или to меняет смысл: stop, remember и try.",
+      "goal": "Stop doing — прекратить действие; stop to do — остановиться, чтобы сделать другое. Remember doing — помнить прошлое; remember to do — не забыть сделать. Try doing — попробовать способ; try to do — попытаться.",
+      "outcomes": [
+        "en.b1.grammar.04.o03",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Gerund — форма глагола на -ing, infinitive — начальная форма, здесь с to. I stopped checking my phone — перестал проверять телефон. I stopped to check my phone — остановился, чтобы проверить телефон. Remember locking the door — помнить, как запер дверь; remember to lock the door — не забыть запереть. Try restarting the computer — попробуй перезапустить как возможный способ; try to restart — попытайся перезапустить, даже если трудно.",
+          "cue": "",
+          "stimulus": "stop doing / stop to do\nremember doing / remember to do\ntry doing / try to do",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_gerund_infinitive_meaning.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу: человек прекратил привычку, а не остановился ради звонка.",
+          "cue": "",
+          "stimulus": "He no longer calls clients after eight in the evening.",
+          "options": [
+            "He stopped calling clients after eight.",
+            "He stopped to call clients after eight.",
+            "He remembered to call clients after eight."
+          ],
+          "accept": [
+            "He stopped calling clients after eight."
+          ],
+          "hint": "Stop + -ing означает прекратить действие.",
+          "id": "b1_gerund_infinitive_meaning.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери совет попробовать новый способ.",
+          "cue": "",
+          "stimulus": "The app still doesn't work. Suggest restarting it as a possible solution.",
+          "options": [
+            "Try restarting the app.",
+            "Remember restarting the app.",
+            "Stop to restart the app every day."
+          ],
+          "accept": [
+            "Try restarting the app."
+          ],
+          "hint": "Try + -ing — испытать способ.",
+          "id": "b1_gerund_infinitive_meaning.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски проблему с приложением. Расскажи, что уже пробовал и что нужно сделать дальше.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.2",
+          "cues": [
+            "What were you doing when the app stopped working?",
+            "Have you tried restarting the app?",
+            "Do you remember saving your file?",
+            "Let's check the settings next. What should we remember to do first?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Приложение зависает. Ты сохранил файл, перезапустил приложение, но проблема осталась.",
+          "id": "b1_gerund_infinitive_meaning.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_reflexive_reciprocal",
+      "title": "Reflexive и reciprocal pronouns",
+      "intro": "Сравним действие на себя и действие по отношению друг к другу. Эти формы часто нужны в разговорах о работе и сотрудничестве.",
+      "goal": "Myself, yourself, ourselves, themselves обозначают действие на себя или подчёркивают самостоятельность; each other / one another — взаимное действие.",
+      "outcomes": [
+        "en.b1.grammar.05.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Reflexive pronouns — возвратные местоимения: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. I taught myself — я научился сам, буквально обучил себя. We helped ourselves — мы помогли себе. Reciprocal pronouns обозначают взаимность: We helped each other — мы помогали друг другу. One another тоже допустимо. By myself означает самостоятельно или в одиночку, в зависимости от контекста.",
+          "cue": "",
+          "stimulus": "I taught myself to cook.\nWe introduced ourselves.\nWe helped each other.\nI did it by myself.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reflexive_reciprocal.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери форму для взаимной помощи.",
+          "cue": "",
+          "stimulus": "Mia helped Leo and Leo helped Mia.",
+          "options": [
+            "They helped each other.",
+            "They helped themselves.",
+            "They helped myself."
+          ],
+          "accept": [
+            "They helped each other."
+          ],
+          "hint": "Each other обозначает взаимное действие.",
+          "id": "b1_reflexive_reciprocal.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски работу над групповым проектом: что можно сделать самостоятельно, а в чём помогать друг другу.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Which part could you do by yourself?",
+            "How could we help each other?",
+            "What would be a useful final check?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Два участника готовят доклад. Один лучше работает с текстом, другой — с презентациями.",
+          "id": "b1_reflexive_reciprocal.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_both_either_neither",
+      "title": "Both, either, neither: выбор между двумя вариантами",
+      "intro": "Научимся точно говорить, подходят оба варианта, один из двух или ни один.",
+      "goal": "Both — оба, either — любой из двух, neither — ни один. Both options; either option; neither option; either of the two options.",
+      "outcomes": [
+        "en.b1.grammar.05.o03",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Both означает оба: Both trains are direct. Either означает любой из двух: Either train is fine. Neither — ни один: Neither train arrives before noon. После either или neither без of обычно существительное в единственном числе. Можно сказать both of the trains, either of the trains, neither of the trains. Either…or… предлагает альтернативы; neither…nor… отрицает обе.",
+          "cue": "",
+          "stimulus": "Both options are affordable.\nEither option works for me.\nNeither option is suitable.\nWe can go either by bus or by train.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_both_either_neither.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, если ни один вариант не подходит.",
+          "cue": "",
+          "stimulus": "The first train arrives at 13:00, the second at 14:00. You must be there by noon.",
+          "options": [
+            "Neither train gets me there on time.",
+            "Both trains get me there on time.",
+            "Either train is fine."
+          ],
+          "accept": [
+            "Neither train gets me there on time."
+          ],
+          "hint": "Neither — ни один из двух.",
+          "id": "b1_both_either_neither.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Сравни по-английски два предложения транспорта. Выбери подходящий вариант или попроси альтернативу.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.2",
+          "cues": [
+            "We have two buses. One arrives at half past twelve and the other at one. Are either of those suitable?",
+            "There's also a train arriving at a quarter past eleven. Would that work?",
+            "It's €18. Shall I book it for you?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужно прибыть до 12:00. Первый автобус прибывает в 12:30, второй в 13:00. Сотрудник позже предложит поезд в 11:15.",
+          "id": "b1_both_either_neither.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_so_such",
+      "title": "So и such: причина и результат",
+      "intro": "Потренируемся описывать, насколько сильной была причина и к чему она привела.",
+      "goal": "So + adjective/adverb; such + (a/an) + adjective + noun. So…that / such…that выражают результат.",
+      "outcomes": [
+        "en.b1.grammar.06.o01",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "So усиливает прилагательное или наречие: The train was so crowded that we couldn't get on — поезд был настолько переполнен, что мы не смогли сесть. Such усиливает сочетание с существительным: It was such a crowded train that we couldn't get on. С множественным и неисчисляемым существительным a/an не нужен: such bad weather, such long queues. С many и much употребляем so: so many people.",
+          "cue": "",
+          "stimulus": "It was so noisy that we couldn't hear.\nIt was such a noisy room that we couldn't hear.\nThere were so many people.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_so_such.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери правильную форму перед сочетанием с существительным.",
+          "cue": "",
+          "stimulus": "It was ___ long meeting that we missed lunch.",
+          "options": [
+            "such a",
+            "so a",
+            "such"
+          ],
+          "accept": [
+            "such a"
+          ],
+          "hint": "Such a + adjective + singular countable noun.",
+          "id": "b1_so_such.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, почему прежний формат встречи не сработал, и предложи улучшение.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Why didn't the last meeting go well?",
+            "Was there any other difficulty?",
+            "What would you change next time?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Встреча длилась три часа, в помещении было шумно, участники устали. Предложи другой формат.",
+          "id": "b1_so_such.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_purpose",
+      "title": "Infinitive of purpose: to и in order to",
+      "intro": "Научимся объяснять, зачем предпринимаем действие, и отличать цель от результата.",
+      "goal": "To + infinitive и in order to + infinitive обозначают цель; in order not to — отрицательную цель. Because объясняет причину.",
+      "outcomes": [
+        "en.b1.grammar.06.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Infinitive of purpose — инфинитив цели. We left early to avoid the traffic — мы вышли раньше, чтобы избежать пробок. In order to подчёркивает цель, часто в более формальном тексте: We changed the schedule in order to reduce delays. Отрицательная цель: in order not to miss the train. Если у действий разные исполнители, часто удобнее so that: I sent the file so that you could read it.",
+          "cue": "",
+          "stimulus": "We left early to avoid the traffic.\nWe changed the schedule in order to reduce delays.\nI set an alarm in order not to miss the train.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_purpose.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери продолжение, которое обозначает цель.",
+          "cue": "",
+          "stimulus": "We booked a room near the station…",
+          "options": [
+            "to save time in the morning.",
+            "because we saved time tomorrow.",
+            "that we were saving time yesterday."
+          ],
+          "accept": [
+            "to save time in the morning."
+          ],
+          "hint": "To save time отвечает на вопрос «зачем?».",
+          "id": "b1_purpose.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски план поездки на конференцию. Объясни цель каждого важного решения.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Would you travel the night before or in the morning?",
+            "How would you keep the cost down?",
+            "Why would you stay near the venue?",
+            "What if we can't find an affordable room there?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Конференция начинается в 9:00. Можно приехать вечером накануне или утром. Бюджет ограничен.",
+          "id": "b1_purpose.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_travel_budget",
+      "title": "Финансы и поездки: обсуждаем реальные ограничения",
+      "intro": "Поговорим о бюджете, отмене рейса, альтернативном маршруте и непредвиденных расходах.",
+      "goal": "Stick to a budget, book in advance, affordable, unexpected expense, cancellation, alternative route и compensation помогают обсуждать поездку.",
+      "outcomes": [
+        "en.b1.lexis.01.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Stick to a budget — придерживаться бюджета; book in advance — бронировать заранее; affordable — доступный по цене. Unexpected expense — непредвиденный расход. Delay — задержка, cancellation — отмена. Alternative route — другой маршрут, compensation — компенсация. Не обещай её без проверки условий: Could you tell me whether I'm entitled to compensation?",
+          "cue": "",
+          "stimulus": "stick to a budget / book in advance / affordable\nunexpected expense / delay / cancellation / alternative route / compensation",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_travel_budget.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение для расхода, которого не было в плане.",
+          "cue": "",
+          "stimulus": "We had to pay for an extra night at a hotel.",
+          "options": [
+            "an unexpected expense",
+            "a reliable source",
+            "a travel restriction"
+          ],
+          "accept": [
+            "an unexpected expense"
+          ],
+          "hint": "Unexpected expense — непредвиденный расход.",
+          "id": "b1_travel_budget.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски варианты после отмены рейса. Уточни стоимость и время, затем согласуй решение.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.2",
+          "cues": [
+            "I'm afraid your flight has been cancelled. What's your main concern?",
+            "There's a €45 train arriving at noon, or an €80 flight arriving at four. Which would you prefer?",
+            "We can arrange the train, but the original refund hasn't been confirmed.",
+            "We'll email you an update. Shall we arrange the train?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Рейс отменён. Нужно быть в городе завтра до 14:00. Доступен поезд за €45 с прибытием в 12:00 или самолёт за €80 с прибытием в 16:00. Возврат денег за старый билет ещё не подтверждён.",
+          "id": "b1_travel_budget.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_news_money",
+      "title": "Новости и деньги: уточняем смысл сообщения",
+      "intro": "Научимся обсуждать новости о поездках и расходах, отличая заголовок от проверенной информации.",
+      "goal": "Reliable source, headline, news report, current affairs, exchange rate, savings и income помогают уточнять содержание и влияние новости.",
+      "outcomes": [
+        "en.b1.lexis.01.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Headline — заголовок новости, news report — новостной репортаж, reliable source — надёжный источник, current affairs — текущие общественные и политические события. Exchange rate — обменный курс, income — доход, savings — сбережения. В разговоре о новостях различай факт и сообщение: The report says prices may rise — в репортаже говорится, что цены могут вырасти; это не означает, что рост уже произошёл.",
+          "cue": "",
+          "stimulus": "headline / news report / reliable source / current affairs\nexchange rate / income / savings",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_news_money.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери осторожное описание новости, которая ещё не подтверждена.",
+          "cue": "",
+          "stimulus": "A headline says fares may rise next month.",
+          "options": [
+            "The report says fares may rise next month.",
+            "Fares have definitely doubled.",
+            "The exchange rate has definitely changed."
+          ],
+          "accept": [
+            "The report says fares may rise next month."
+          ],
+          "hint": "May rise — возможность, а не уже установленный факт.",
+          "id": "b1_news_money.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски, как новость о возможном повышении цен может повлиять на план поездки.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Have you seen the headline about ticket prices?",
+            "What would you do before changing our plan?",
+            "If prices rise, how could we stay within our budget?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленная новость: заголовок сообщает, что билеты могут подорожать в следующем месяце. Официальное расписание цен ещё не опубликовано.",
+          "id": "b1_news_money.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_phrasal_syntax",
+      "title": "Phrasal verbs: значение и место дополнения",
+      "intro": "Разберём фразовые глаголы, нужные для решения проблем и рабочих договорённостей. Важно понимать не только перевод, но и порядок слов.",
+      "goal": "Put off, turn down, work out и carry out допускают отделяемое дополнение; deal with, look into и come up with сохраняют части вместе.",
+      "outcomes": [
+        "en.b1.lexis.02.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Phrasal verbs — сочетания глагола с частицей, иногда с предлогом. Put off — отложить: put off the meeting или put the meeting off, но put it off. Turn down — отклонить: turn it down. Work out — найти решение, carry out — выполнить: carry it out. Deal with — справляться с, look into — разобраться в проблеме, come up with — придумать: deal with it, look into it, come up with an idea. Учи значение и порядок слов вместе.",
+          "cue": "",
+          "stimulus": "put off the meeting / put it off\nturn down the offer / turn it down\nwork out a solution / carry out a check\ndeal with it / look into it / come up with an idea",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_phrasal_syntax.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественную форму с местоимением.",
+          "cue": "",
+          "stimulus": "We need to postpone the meeting.",
+          "options": [
+            "We need to put it off.",
+            "We need to put off it.",
+            "We need to deal it with."
+          ],
+          "accept": [
+            "We need to put it off."
+          ],
+          "hint": "С отделяемым put off местоимение it ставится между частями.",
+          "id": "b1_phrasal_syntax.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение для проверки жалобы.",
+          "cue": "",
+          "stimulus": "The customer has reported a problem, and you want to investigate it.",
+          "options": [
+            "We'll look into it.",
+            "We'll look it into.",
+            "We'll turn it down."
+          ],
+          "accept": [
+            "We'll look into it."
+          ],
+          "hint": "Look into — изучить; it следует после into.",
+          "id": "b1_phrasal_syntax.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски с коллегой задержку проекта. Предложи разобраться в причине и согласовать следующий шаг.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "The materials haven't arrived. How should we deal with this?",
+            "Should we put off the meeting?",
+            "What if the supplier can't deliver this week?",
+            "Who should carry out the checks?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Поставка задержалась, встречу можно перенести. Пока не ясно, почему произошла задержка.",
+          "id": "b1_phrasal_syntax.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_phrasal_context",
+      "title": "Phrasal verbs: контекст меняет смысл",
+      "intro": "Продолжим работу с фразовыми глаголами. Разберём выражения, которые легко перепутать в бытовой и рабочей речи.",
+      "goal": "Turn down an offer — отказаться; catch up with — догнать; catch up — пообщаться; fall behind — отстать; look forward to + -ing — ждать с нетерпением.",
+      "outcomes": [
+        "en.b1.lexis.02.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Turn down может означать уменьшить громкость или отказаться от предложения. Catch up with the class — догнать группу, Let's catch up — давай пообщаемся и узнаем новости. Fall behind — отставать, give up — бросить попытки, carry on — продолжать. Look forward to hearing from you — с нетерпением жду ответа: to здесь предлог, поэтому после него hearing, а не hear. Set up — организовать, например set up a study group.",
+          "cue": "",
+          "stimulus": "turn down an offer / catch up with the class / catch up\nfall behind / give up / carry on / set up a group\nlook forward to hearing from you",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_phrasal_context.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу о том, что нужно наверстать учебный материал.",
+          "cue": "",
+          "stimulus": "You missed several lessons and want to reach the same point as the rest of the group.",
+          "options": [
+            "I need to catch up with the class.",
+            "I need to turn down the class.",
+            "I need to give up the class."
+          ],
+          "accept": [
+            "I need to catch up with the class."
+          ],
+          "hint": "Catch up with — догнать по уровню или объёму работы.",
+          "id": "b1_phrasal_context.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски о плане наверстать материал после пропуска занятий.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "How are you getting on with the course?",
+            "What would help you catch up?",
+            "I'm only free at the weekend. Is that enough?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты пропустил неделю занятий. Друг предлагает помочь, но свободен только в выходные.",
+          "id": "b1_phrasal_context.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_listen_details",
+      "title": "Аудирование: важные детали разговора",
+      "intro": "Потренируемся выделять существенные детали в сообщении: срок, ограничение, изменение плана и то, что нужно сделать.",
+      "goal": "Сначала пойми цель сообщения, затем отмечай новые условия, сроки и действия. Поправки часто начинаются со слов actually, instead или the only issue is.",
+      "outcomes": [
+        "en.b1.listening.01.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В рабочем разговоре или подкасте не все детали одинаково важны. Сначала определи, о чём говорят. Затем выдели ограничения: actually часто вводит поправку, instead — альтернативу, unless — исключение. Если услышал две даты, проверь, какая осталась актуальной. Например: The room was booked for Tuesday, but we've moved the meeting to Thursday.",
+          "cue": "",
+          "stimulus": "original plan → change → reason → required action\nactually / instead / unless",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_listen_details.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори короткий пример изменения плана.",
+          "cue": "The meeting was booked for Tuesday, but we've moved it to Thursday.",
+          "accept": [
+            "the meeting was booked for tuesday but we've moved it to thursday"
+          ],
+          "id": "b1_listen_details.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомый пример и выбери актуальный день встречи.",
+          "cue": "The meeting was booked for Tuesday, but we've moved it to Thursday.",
+          "stimulus": "",
+          "options": [
+            "Thursday",
+            "Tuesday",
+            "Friday"
+          ],
+          "accept": [
+            "Thursday"
+          ],
+          "hint": "Moved it to Thursday — новая дата.",
+          "id": "b1_listen_details.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи по-английски услышанное изменение и уточни недостающие детали.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "When is the meeting now?",
+            "Do we know what time it starts?",
+            "It's at ten in the main office. Can you let the team know?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Известно, что встреча перенесена со вторника на четверг. Время и место не были названы.",
+          "id": "b1_listen_details.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_work_email",
+      "title": "Чтение рабочего письма: цель и действия",
+      "intro": "Разберём письмо с изменением требований. Найдём, чего хочет отправитель, какой срок действует и чего пока не хватает.",
+      "goal": "В рабочем письме выделяй purpose, deadline, action required и constraints. Не принимай старое условие за новое.",
+      "outcomes": [
+        "en.b1.reading.01.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В рабочем письме найди цель обращения, срок и действие. Please confirm… означает просьбу подтвердить, no later than — не позднее, unless — если только не. Обрати внимание на изменения: instead of Friday, by Thursday. Если отправитель просит сообщить о проблеме, это отдельное действие, а не необязательный комментарий.",
+          "cue": "",
+          "stimulus": "Purpose / deadline / action required / constraints\nPlease confirm…\nNo later than…\nLet me know if…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_work_email.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай письмо и выбери, какой срок действует для слайдов.",
+          "cue": "",
+          "stimulus": "Hi Alex,\nThe client has asked us to move the presentation from Friday to Thursday afternoon. Please send your final slides by Wednesday at 5 pm so we can review them together. The client also wants a short summary of the costs, but we don't have the latest figures yet. If you think the deadline will be difficult, let me know by Tuesday morning. Thanks, Sam",
+          "options": [
+            "Wednesday at 5 pm",
+            "Thursday afternoon",
+            "Friday morning"
+          ],
+          "accept": [
+            "Wednesday at 5 pm"
+          ],
+          "hint": "Slides by Wednesday at 5 pm; сама презентация в четверг.",
+          "id": "b1_work_email.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери, чего ещё не хватает для выполнения задачи.",
+          "cue": "",
+          "stimulus": "Hi Alex,\nThe client has asked us to move the presentation from Friday to Thursday afternoon. Please send your final slides by Wednesday at 5 pm so we can review them together. The client also wants a short summary of the costs, but we don't have the latest figures yet. If you think the deadline will be difficult, let me know by Tuesday morning. Thanks, Sam",
+          "options": [
+            "The latest cost figures",
+            "The presentation date",
+            "The name of the sender"
+          ],
+          "accept": [
+            "The latest cost figures"
+          ],
+          "hint": "Письмо прямо говорит, что последних данных о стоимости ещё нет.",
+          "id": "b1_work_email.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски письмо с коллегой. Передай новые условия и выясни, как получить недостающие данные.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "What's changed in the client's plan?",
+            "When do we need to send our slides?",
+            "Can we finish the cost summary now?",
+            "I'll ask them today. What will you do meanwhile?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Презентация в четверг, слайды нужны до среды 17:00, данные о стоимости отсутствуют. Коллега может запросить их у финансовой команды.",
+          "id": "b1_work_email.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_polite_disagreement",
+      "title": "Polite disagreement: несогласие без конфликта",
+      "intro": "Научимся вежливо возражать, не скрывая собственное мнение. Это полезно в совместной работе и бытовых договорённостях.",
+      "goal": "I see your point, but…; I'm not sure that…; I'd prefer… because…; How about…? — признание позиции, причина и альтернатива.",
+      "outcomes": [
+        "en.b1.pragmatics.01.o02",
+        "en.b1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Polite disagreement — вежливое несогласие. Можно признать аргумент собеседника: I see your point, but… Затем объяснить свою причину: I'm not sure that's realistic because… И предложить альтернативу: How about starting with a smaller project? Не обязательно говорить I agree, если не согласен. В дружеской речи That's a good idea, but… часто звучит естественнее длинной формулы.",
+          "cue": "",
+          "stimulus": "I see your point, but…\nI'm not sure that's realistic because…\nI'd prefer…\nHow about…?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_polite_disagreement.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, который вежливо возражает и объясняет причину.",
+          "cue": "",
+          "stimulus": "Let's have a meeting every evening this week.",
+          "options": [
+            "I see your point, but some of us have evening classes. How about two meetings instead?",
+            "That's a terrible idea.",
+            "Yes, of course, although I won't come."
+          ],
+          "accept": [
+            "I see your point, but some of us have evening classes. How about two meetings instead?"
+          ],
+          "hint": "Признаёт позицию, объясняет ограничение и предлагает вариант.",
+          "id": "b1_polite_disagreement.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски план работы с коллегой. Вежливо не согласись там, где есть причина, и предложи компромисс.",
+          "target": "en.b1.pragmatics.01.o02",
+          "task_id": "task.en.b1.pragmatics.01.o02.case.2",
+          "cues": [
+            "I think we should meet every evening until the project is finished.",
+            "How will we make sure everyone stays informed?",
+            "I'd still prefer to talk in person sometimes.",
+            "That sounds reasonable. Shall we choose two days?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Коллега хочет три ежедневные встречи, но ты можешь выделить только два вечера. Нужно сохранить связь команды.",
+          "id": "b1_polite_disagreement.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_clarify_repair",
+      "title": "Clarification and repair: уточнить сказанное",
+      "intro": "Потренируемся исправлять недопонимание в разговоре. Не нужно повторять всё предложение, если можно выделить важную деталь.",
+      "goal": "Clarification — уточнение; repair — исправление сбоя в общении. I meant…, not…; Let me put it another way; Do you mean…? Акустическое качество требует отдельной проверки.",
+      "outcomes": [
+        "en.b1.phonology.02.o02",
+        "en.b1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Clarification — уточнение смысла, repair — исправление недопонимания. Если собеседник услышал не то число, выдели контраст: I meant thirteen, not thirty. Можно перефразировать место: It's the entrance next to the pharmacy. Если сам не расслышал, спроси Did you say thirteen or thirty? Не нужно говорить громче каждое слово: выдели важную деталь и сделай паузу. По тексту нельзя надёжно оценить, насколько разборчиво прозвучал ответ.",
+          "cue": "",
+          "stimulus": "I meant thirteen, not thirty.\nDid you say thirteen or thirty?\nLet me put it another way.\nIt's the entrance next to the pharmacy.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_clarify_repair.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори уточнение, выделяя два числа.",
+          "cue": "I meant thirteen, not thirty.",
+          "accept": [
+            "i meant thirteen not thirty"
+          ],
+          "id": "b1_clarify_repair.02"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси по-английски знакомое уточнение: «Я имел в виду тринадцать, а не тридцать».",
+          "cue": "",
+          "accept": [
+            "i meant thirteen not thirty"
+          ],
+          "id": "b1_clarify_repair.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски время и место встречи, когда собеседник неправильно понял твои слова.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.1",
+          "cues": [
+            "So we've got thirty minutes before the meeting, right?",
+            "And we're meeting at the main entrance?",
+            "Oh, the entrance beside the pharmacy. Is that right?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "До встречи осталось 13 минут, а не 30. Встреча у бокового входа рядом с аптекой, а не у главного входа.",
+          "id": "b1_clarify_repair.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_work_letter",
+      "title": "Письмо: запрос и предложение решения",
+      "intro": "Научимся писать связное письмо с учётом адресата. Сначала обозначим цель, затем обстоятельства, просьбу и следующий шаг.",
+      "goal": "Рабочее письмо: greeting → purpose → relevant details → request/proposal → closing. Тон зависит от адресата, не от количества формальных слов.",
+      "outcomes": [
+        "en.b1.writing.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В письме коллеге можно начать Hi Sam, а незнакомому адресату — Hello или Dear… при известном имени. Сначала объясни цель: I'm writing about Thursday's meeting. Затем сообщи важные факты, предложи решение и попроси подтвердить: Could we move it to Friday? Please let me know if that works for you. В формальном письме избегай слишком разговорных сокращений вроде gonna; обычные contractions допустимы в большинстве рабочих писем.",
+          "cue": "",
+          "stimulus": "Hi Sam,\nI'm writing about Thursday's meeting. I'm afraid I won't be available at two because I have another appointment. Could we move it to Friday morning instead? Please let me know if that works for you.\nBest,\nAlex",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_work_letter.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери начало письма незнакомому администратору, которое сразу сообщает цель.",
+          "cue": "",
+          "stimulus": "You need to change a workshop booking.",
+          "options": [
+            "Hello, I'm writing to ask whether I can change my workshop booking.",
+            "Hey, gonna change it.",
+            "Dear Sir or Madam, how's everything going?"
+          ],
+          "accept": [
+            "Hello, I'm writing to ask whether I can change my workshop booking."
+          ],
+          "hint": "Ясная цель, вежливый тон и подходящий адресат.",
+          "id": "b1_work_letter.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери завершение, которое запрашивает подтверждение, а не предполагает согласие.",
+          "cue": "",
+          "stimulus": "You have asked to move a meeting to Friday.",
+          "options": [
+            "Please let me know if Friday works for you.",
+            "Thanks for confirming Friday, although you haven't replied.",
+            "See you yesterday."
+          ],
+          "accept": [
+            "Please let me know if Friday works for you."
+          ],
+          "hint": "Просьба о подтверждении не выдаёт предложение за договорённость.",
+          "id": "b1_work_letter.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_solution_dialogue",
+      "title": "Итоговый разговор: найти решение при изменении условий",
+      "intro": "Объединим условия, предположения, вопросы и вежливое несогласие в одной более длинной ситуации. План будет меняться по ходу разговора.",
+      "goal": "Объясняй проблему, выясняй альтернативы, сравнивай ограничения, уточняй неизвестное и подтверждай итоговую договорённость.",
+      "outcomes": [
+        "en.b1.speaking.01.o02",
+        "en.b1.speaking.02.o02",
+        "en.b1.pragmatics.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В сложной ситуации сначала обозначь проблему и ограничения. Спроси What alternatives are available? Сравни варианты по важным критериям. Если условия меняются, не повторяй прежний выбор автоматически: объясни, что изменилось, и предложи новый вариант. Заверши подтверждением: So we've agreed to…",
+          "cue": "",
+          "stimulus": "Problem → constraints → alternatives → comparison → revised plan → confirmation",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_solution_dialogue.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, который учитывает новое ограничение.",
+          "cue": "",
+          "stimulus": "The delivery could arrive on Friday, but the office will be closed.",
+          "options": [
+            "Could we arrange delivery for Monday instead?",
+            "Friday is fine, even though no one will be there.",
+            "The office was open last Monday."
+          ],
+          "accept": [
+            "Could we arrange delivery for Monday instead?"
+          ],
+          "hint": "Нужен вариант, при котором кто-то сможет принять доставку.",
+          "id": "b1_solution_dialogue.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Договорись по-английски о доставке оборудования для мероприятия. Сравни варианты, отреагируй на новое ограничение и подтверди итог.",
+          "target": "en.b1.speaking.01.o02",
+          "task_id": "task.en.b1.speaking.01.o02.case.2",
+          "cues": [
+            "I'm sorry, the original delivery has been delayed. When do you need the equipment?",
+            "Express delivery on Monday costs €45. Standard delivery on Tuesday costs €15. Which option would you choose?",
+            "You could collect it on Monday for free, but our office closes at three.",
+            "Actually, the equipment won't be ready until half past two.",
+            "Yes, we can have it ready at half past two. Do you need anything else?",
+            "I'll send those details by email. Shall we confirm collection at a quarter to three?"
+          ],
+          "closing": "Great. I'll email the confirmation.",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 6,
+          "max_turns": 6,
+          "role_context": "Мероприятие во вторник в 10:00. Оборудование нужно до понедельника 17:00. Бюджет на доставку €30. Сотрудник предлагает варианты по ходу разговора.",
+          "id": "b1_solution_dialogue.03"
+        }
+      ]
+    }
+  ]
+}

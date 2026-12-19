@@ -4,6 +4,11 @@ import json
 import unicodedata
 from collections import defaultdict
 
+if __package__:
+    from .lexical_schema import reveals_production_answer
+else:
+    from lexical_schema import reveals_production_answer
+
 def norm(value):
     return " ".join(unicodedata.normalize("NFKC",value).casefold().split())
 
@@ -74,7 +79,11 @@ def load_review_banks(root,m,read):
 
 def check_authoring_sources(root,m,read):
     """Build-time consistency check; deployed packages need no authoring directory."""
-    tasks,_=load_review_banks(root,m,read)
+    tasks,keys=load_review_banks(root,m,read)
+    references={key["task_id"]:key["reference"] for key in keys}
+    for task in tasks:
+        if task["phase"]=="production" and reveals_production_answer(task["prompt"],references[task["id"]]):
+            raise ValueError(f"Review prompt reveals the answer: {task['id']}")
     for entry in m["lexical_review_banks"]:
         level=entry["level"]
         source=json.loads(read(root,f"authoring/lexis/review_{level.lower()}.json").read_bytes())

@@ -1,0 +1,444 @@
+{
+  "schema_version": 3,
+  "route_id": "c1.integration.v1",
+  "level": "C1",
+  "phase": "c1.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "c1_integration_precision_choice",
+      "title": "Точный выбор конструкции без подсказки",
+      "intro": "Сегодня соберём изученную грамматику в единую систему. Будем выбирать форму по смыслу, а не искать в задании название правила.",
+      "goal": "Точный выбор конструкции без подсказки",
+      "outcomes": [
+        "en.c1.grammar.06.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "На C1 важен не максимальный набор сложных конструкций, а точность выбора. Сначала реши, что нужно выразить: нереализованное прошлое условие, нынешний результат, предположение или ограничение вывода. Mixed conditional подходит для связи разных времён; passive voice — когда важнее объект или результат; cleft sentence — для смыслового выделения; hedging — для ограничения уверенности. Например, If we had collected the missing records, we could compare the results now связывает прошлую возможность с сегодняшним результатом. Where the records exist, the results can be compared ограничивает область вывода и не утверждает обратного.",
+          "cue": "",
+          "stimulus": "A research team failed to retain some records last year. This now prevents a full comparison. The available records still suggest a possible improvement; causation is not established.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_precision_choice.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки.",
+          "cue": "",
+          "stimulus": "A research team failed to retain some records last year. This now prevents a full comparison. The available records still suggest a possible improvement; causation is not established.\nWhich statement preserves both the counterfactual time relation and the uncertainty?",
+          "options": [
+            "If we retain the records last year, we will establish causation now.",
+            "Had the missing records been retained, a fuller comparison would be possible now; the available evidence does not establish causation.",
+            "The records prove that the change caused the improvement."
+          ],
+          "accept": [
+            "Had the missing records been retained, a fuller comparison would be possible now; the available evidence does not establish causation."
+          ],
+          "hint": "Проверь смысл, ограничения и отношение между фактами.",
+          "id": "c1_integration_precision_choice.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Brief the director on the current limitation and its origin. Choose your own grammatical structure.",
+            "A colleague says the improvement has been proved. Correct that claim without dismissing the evidence.",
+            "Emphasise which information is missing, then propose a feasible next step."
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A research team failed to retain some records last year. This now prevents a full comparison. The available records still suggest a possible improvement; causation is not established.",
+          "id": "c1_integration_precision_choice.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_self_edit",
+      "title": "Самостоятельная грамматическая редактура",
+      "intro": "Возьмём связный английский текст без списка ошибок и отредактируем его так, чтобы смысл и стиль остались прежними.",
+      "goal": "Самостоятельная грамматическая редактура",
+      "outcomes": [
+        "en.c1.grammar.06.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Self-editing — самостоятельная редактура. Сначала прочитай текст как адресат: понятен ли ход мысли? Затем проверь время и согласование, субъект причастного оборота, референцию, параллелизм и форму после глагола. Например, Having reviewed the figures, the board requested a second analysis — комиссия изучила данные. Having reviewed the figures, a second analysis was requested оставляет неясным исполнителя. Не превращай грамматическую правку в переписывание фактов; несколько вариантов могут быть одинаково удачными.",
+          "cue": "",
+          "stimulus": "Having examined the pilot figures, a further test was recommended by the panel. The objectives are to reduce waiting times, improving access and protect privacy. The pilot involved existing members; it did not establish the effect on newcomers.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_self_edit.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки.",
+          "cue": "",
+          "stimulus": "Having examined the pilot figures, a further test was recommended by the panel. The objectives are to reduce waiting times, improving access and protect privacy. The pilot involved existing members; it did not establish the effect on newcomers.\nWhich edit preserves the meaning and removes both structural problems?",
+          "options": [
+            "Having examined the pilot figures, the panel recommended a further test. The objectives are to reduce waiting times, improve access and protect privacy. The effect on newcomers remains unknown.",
+            "Having examined the pilot figures, a further test was recommended. The objectives are reducing waiting times and privacy.",
+            "The panel proved that the pilot improved access for newcomers."
+          ],
+          "accept": [
+            "Having examined the pilot figures, the panel recommended a further test. The objectives are to reduce waiting times, improve access and protect privacy. The effect on newcomers remains unknown."
+          ],
+          "hint": "Проверь смысл, ограничения и отношение между фактами.",
+          "id": "c1_integration_self_edit.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Read the original. Identify the two structural problems, without changing any facts.",
+            "Offer your own edited version of the first two sentences.",
+            "Explain why the final sentence should remain cautious."
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Having examined the pilot figures, a further test was recommended by the panel. The objectives are to reduce waiting times, improving access and protect privacy. The pilot involved existing members; it did not establish the effect on newcomers.",
+          "id": "c1_integration_self_edit.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_extended_listening",
+      "title": "Длинная естественная речь: структура и аргумент",
+      "intro": "Подготовимся понимать длинное выступление даже тогда, когда говорящий делает отступления, уточняет себя и возвращается к прежней мысли.",
+      "goal": "Длинная естественная речь: структура и аргумент",
+      "outcomes": [
+        "en.c1.listening.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В длинном устном тексте не нужно запоминать каждое слово. Выделяй тему, тезис, основания, оговорку и итог. Signposting — речевые ориентиры: that brings me to…, having said that…, the point is… Самоисправление I should qualify that может менять силу предыдущего вывода. Сейчас разберём письменную модель; естественный темп и непрерывное аудирование проверяются только на отдельной записи, без видимого текста.",
+          "cue": "",
+          "stimulus": "The speaker initially describes shorter processing times as encouraging. She then explains that only completed applications were measured. She moves on to staff interviews, which report extra questions from applicants who did not finish. Finally, she argues for measuring the complete application journey rather than celebrating a single figure.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_extended_listening.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется.",
+          "cue": "",
+          "stimulus": "Что меняется между началом и итогом выступления? The initial finding is not withdrawn; its scope is narrowed, and the speaker recommends a broader measurement.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Выдели основные мысли и важные детали; не пытайся угадывать звук по тексту.",
+          "id": "c1_integration_extended_listening.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Explain the speaker's initial position in one sentence.",
+            "Which later qualification changes how we interpret the improvement?",
+            "Give the overall conclusion without overstating it."
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The speaker initially describes shorter processing times as encouraging. She then explains that only completed applications were measured. She moves on to staff interviews, which report extra questions from applicants who did not finish. Finally, she argues for measuring the complete application journey rather than celebrating a single figure.",
+          "id": "c1_integration_extended_listening.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_accent_tempo",
+      "title": "Разные темпы, акценты и восстановление смысла",
+      "intro": "Научимся справляться с незнакомым звучанием английского и вежливо уточнять именно тот фрагмент, который оказался непонятен.",
+      "goal": "Разные темпы, акценты и восстановление смысла",
+      "outcomes": [
+        "en.c1.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Accent — особенности произношения; tempo — скорость речи. Connected speech включает редукции, связывание звуков и выпадение некоторых согласных. Они различаются по говорящим и ситуации, а не по жёстким национальным шаблонам. В незнакомом акценте сначала используй контекст и ударные слова; если важное число, имя или условие неясно, уточни его. Could you repeat the last figure? / Did you say fifteen or fifty? Не требуется подражать акценту. Здесь репетиция уточнения, а не акустическая проверка разных голосов.",
+          "cue": "",
+          "stimulus": "During a call, you understand that the revised cost is due on Friday but cannot distinguish fifteen from fifty in the figure you heard. A second unfamiliar speaker says the schedule is provisional.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_accent_tempo.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется.",
+          "cue": "",
+          "stimulus": "Подходящий способ уточнения: Did you say fifteen or fifty? Could you confirm the figure in writing? Уточнить нужно само число, а не делать вид, что всё понятно.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Выдели основные мысли и важные детали; не пытайся угадывать звук по тексту.",
+          "id": "c1_integration_accent_tempo.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Ask for clarification about the unclear number, without blaming the speaker.",
+            "Ask whether the schedule is confirmed or provisional.",
+            "How would you respond if the colleague repeats the sentence but you still miss the number?"
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "During a call, you understand that the revised cost is due on Friday but cannot distinguish fifteen from fifty in the figure you heard. A second unfamiliar speaker says the schedule is provisional.",
+          "id": "c1_integration_accent_tempo.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_spontaneous_fluency",
+      "title": "Понятная спонтанная речь без заученного текста",
+      "intro": "Потренируем связную речь с естественными паузами и переформулированием. Важно, чтобы собеседнику было легко следить за мыслью.",
+      "goal": "Понятная спонтанная речь без заученного текста",
+      "outcomes": [
+        "en.c1.phonology.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Fluency — способность развивать высказывание без чрезмерных остановок, intelligibility — понятность речи. Это не скорость любой ценой. Деление на thought groups, выделение ключевых слов и короткая пауза перед новой мыслью помогают слушателю. Если не вспоминается слово, circumlocution — описание понятия другими словами — лучше прекращения разговора. Let me rephrase that… позволяет исправить мысль. Транскрипция отражает слова, но не измеряет темп, паузы или произношение; здесь только репетиция.",
+          "cue": "",
+          "stimulus": "Your team is considering replacing an in-person advice desk with a digital service. Costs may fall, but people without reliable internet could be excluded. There are no trial results yet.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_spontaneous_fluency.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется.",
+          "cue": "",
+          "stimulus": "Возможный план высказывания: вопрос → преимущество → риск → условная рекомендация → способ проверки. Не заучивай конкретную фразу: организуй собственную речь.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Выдели основные мысли и важные детали; не пытайся угадывать звук по тексту.",
+          "id": "c1_integration_spontaneous_fluency.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Speak in your own words: explain the trade-off and give a provisional recommendation. Take a natural pause when needed.",
+            "You have forgotten the word 'accessibility'. Explain the idea without it.",
+            "I didn't quite follow your recommendation. Rephrase the central point in one or two sentences."
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Your team is considering replacing an in-person advice desk with a digital service. Costs may fall, but people without reliable internet could be excluded. There are no trial results yet.",
+          "id": "c1_integration_spontaneous_fluency.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_source_synthesis",
+      "title": "Синтез новых материалов с ограничениями",
+      "intro": "Сопоставим несколько новых источников, которые по-разному описывают одно изменение, и выведем из них осторожный общий вывод.",
+      "goal": "Синтез новых материалов с ограничениями",
+      "outcomes": [
+        "en.c1.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Source synthesis — объединение сведений вокруг конкретного вопроса. Сначала установи, что измеряет каждый источник и какие группы представлены. Затем выдели совместимые результаты и расхождения. Whereas и by contrast помогают сопоставлять; taken together — объединять без ложного усреднения; cannot establish — обозначать границы. Например, рост зарегистрированных заявок может сочетаться с жалобами на качество поддержки. Это не доказывает ни общего улучшения, ни общего ухудшения. Сейчас работаем с письменными материалами; синтез аудио и текста — отдельная будущая проверка.",
+          "cue": "",
+          "stimulus": "A: After changes to the museum's ticketing system, recorded bookings increased by 18% over six weeks. No distinction was made between attendance and reservations.\nB: Interviews with 12 visitors who needed assistance identified problems with account creation; only assisted visitors were interviewed.\nC: Staffing records show fewer counter transactions but do not record time spent helping visitors online.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_source_synthesis.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки.",
+          "cue": "",
+          "stimulus": "A: After changes to the museum's ticketing system, recorded bookings increased by 18% over six weeks. No distinction was made between attendance and reservations.\nB: Interviews with 12 visitors who needed assistance identified problems with account creation; only assisted visitors were interviewed.\nC: Staffing records show fewer counter transactions but do not record time spent helping visitors online.\nWhich conclusion is supported by all three sources without conflating their metrics?",
+          "options": [
+            "Attendance increased by 18% and assistance costs fell.",
+            "The interviews establish that account creation is difficult for every visitor.",
+            "Bookings increased, but attendance, total support workload and the extent of access barriers remain unclear."
+          ],
+          "accept": [
+            "Bookings increased, but attendance, total support workload and the extent of access barriers remain unclear."
+          ],
+          "hint": "Проверь смысл, ограничения и отношение между фактами.",
+          "id": "c1_integration_source_synthesis.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Give a concise synthesis for the museum board. What do the three sources actually tell us?",
+            "Do the interviews contradict the booking increase? Explain.",
+            "Which measurements would help assess whether the change is beneficial overall?",
+            "Give a conditional recommendation, preserving the uncertainty."
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "A: After changes to the museum's ticketing system, recorded bookings increased by 18% over six weeks. No distinction was made between attendance and reservations.\nB: Interviews with 12 visitors who needed assistance identified problems with account creation; only assisted visitors were interviewed.\nC: Staffing records show fewer counter transactions but do not record time spent helping visitors online.",
+          "id": "c1_integration_source_synthesis.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_defend_recommendation",
+      "title": "Устная защита рекомендации",
+      "intro": "Теперь представь, что тебе нужно обосновать решение перед комиссией и ответить на вопросы, которые заранее не были предусмотрены.",
+      "goal": "Устная защита рекомендации",
+      "outcomes": [
+        "en.c1.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При защите позиции отделяй утверждение от основания и его ограничений. Начни с ясного решения и критерия, а не с перечня всех данных. На вопрос ответь по существу, затем уточни, насколько результат переносим на другие условия. В спорном случае назови сведения, которые могли бы изменить позицию: My recommendation would change if… Не защищай тезис любой ценой. Это короткая учебная репетиция; длительное самостоятельное выступление и акустика не оцениваются.",
+          "cue": "",
+          "stimulus": "A council tested a new appointment system with 120 volunteers. 84 completed the booking without assistance; 36 needed help or did not complete it. The study lasted three weeks and did not compare the previous system. The council wants to remove the current phone line.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_defend_recommendation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки.",
+          "cue": "",
+          "stimulus": "A council tested a new appointment system with 120 volunteers. 84 completed the booking without assistance; 36 needed help or did not complete it. The study lasted three weeks and did not compare the previous system. The council wants to remove the current phone line.\nWhat is the most defensible recommendation?",
+          "options": [
+            "Remove the phone line immediately: a majority completed the booking alone.",
+            "Conduct a comparative trial while retaining a phone alternative; measure access, assistance and successful completion across groups.",
+            "Cancel the new system: the trial establishes that it is worse."
+          ],
+          "accept": [
+            "Conduct a comparative trial while retaining a phone alternative; measure access, assistance and successful completion across groups."
+          ],
+          "hint": "Проверь смысл, ограничения и отношение между фактами.",
+          "id": "c1_integration_defend_recommendation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Представь обоснованную рекомендацию по-английски и ответь на вопросы комиссии. Не заучивай готовый текст.",
+          "target": "en.c1.integration.01.o02",
+          "task_id": "task.en.c1.integration.01.o02.case.1",
+          "cues": [
+            "Present your recommendation to the council. Use the figures, state the limitation and explain your decision.",
+            "The majority managed without help. Why keep the existing phone line?",
+            "Suppose the digital system costs less to operate. Would that change your recommendation?",
+            "What specific evidence could make you support replacing the phone line?"
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "A council tested a new appointment system with 120 volunteers. 84 completed the booking without assistance; 36 needed help or did not complete it. The study lasted three weeks and did not compare the previous system. The council wants to remove the current phone line.",
+          "id": "c1_integration_defend_recommendation.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_integration_written_synthesis",
+      "title": "Развёрнутый письменный синтез для адресата",
+      "intro": "В последнем уроке соберём точную лексику, грамматику, работу с источниками и аргументацию в цельный письменный материал.",
+      "goal": "Развёрнутый письменный синтез для адресата",
+      "outcomes": [
+        "en.c1.integration.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В развёрнутом synthesis report важны задача адресата, сопоставимость данных, логика переходов, ясность и ограничения. План: purpose — finding — comparison — implications — recommendation. Сопоставляй данные без добавления причин: Although the survey indicates demand, attendance records do not establish uptake among the wider population. Проверяй coherence (логика целого текста), cohesion (связь предложений), register (уместность) и source fidelity (точность передачи источника). На учебном шаге составим план и обсудим решение; затем будет самостоятельный текст на других материалах.",
+          "cue": "",
+          "stimulus": "A: A survey of 160 existing course members found that 104 would consider flexible evening sessions. B: A six-week trial at two sites recorded 72 reservations and 49 actual attendances; some participants attended repeatedly. C: Staff interviews identified difficulties arranging cover during late sessions. No data were collected from non-members, and learning outcomes were not measured.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин или попросить разобрать ещё один пример.",
+          "id": "c1_integration_written_synthesis.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки.",
+          "cue": "",
+          "stimulus": "A: A survey of 160 existing course members found that 104 would consider flexible evening sessions. B: A six-week trial at two sites recorded 72 reservations and 49 actual attendances; some participants attended repeatedly. C: Staff interviews identified difficulties arranging cover during late sessions. No data were collected from non-members, and learning outcomes were not measured.\nWhich report opening is appropriate for the programme manager?",
+          "options": [
+            "This report considers whether to expand flexible evening sessions. Demand among existing members is encouraging, but attendance, staffing feasibility and outcomes require further examination.",
+            "Evening sessions have been proved effective and should become mandatory.",
+            "All survey respondents attended evening sessions, so no staffing review is needed."
+          ],
+          "accept": [
+            "This report considers whether to expand flexible evening sessions. Demand among existing members is encouraging, but attendance, staffing feasibility and outcomes require further examination."
+          ],
+          "hint": "Проверь смысл, ограничения и отношение между фактами.",
+          "id": "c1_integration_written_synthesis.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Give the report's purpose and the three main findings, without treating the figures as comparable groups.",
+            "What limitations belong in the interpretation section?",
+            "Outline a recommendation and explain which evidence should determine expansion.",
+            "How would you organise the final written report so that the manager can act on it?"
+          ],
+          "closing": "",
+          "hint": "Если мысль сложная, раздели её на несколько фраз. Сохраняй исходные факты и ограничения.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "A: A survey of 160 existing course members found that 104 would consider flexible evening sessions. B: A six-week trial at two sites recorded 72 reservations and 49 actual attendances; some participants attended repeatedly. C: Staff interviews identified difficulties arranging cover during late sessions. No data were collected from non-members, and learning outcomes were not measured.",
+          "id": "c1_integration_written_synthesis.03",
+          "review": true
+        }
+      ]
+    }
+  ]
+}

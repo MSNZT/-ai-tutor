@@ -56,7 +56,8 @@ def exposure_snapshot(plan,observations,alignment):
     by_target={}
     for row in observations:
         link=bindings.get(row["step_id"])
-        if not link or row["observation"]!="transcript_match" or row["source"]!="speech":
+        if not link or (row["source"],row["observation"]) not in (
+                ("speech","transcript_match"),("acknowledgement","acknowledged")):
             continue
         target=link["target"]
         record=by_target.setdefault(target,{"target":target,"exposure_steps":[],"last_exposure_at":None,

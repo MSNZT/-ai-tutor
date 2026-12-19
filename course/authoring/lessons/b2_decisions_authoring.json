@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative_audio_pending",
+  "route_id": "b2.decisions.v1",
+  "phase": "b2.phase.01",
+  "skills": [
+    {
+      "id": "skill.b2.decisions.grammar.01.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.01.o01",
+      "label": "Различить будущий результат и длительность до будущего момента",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.01.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.01.o02",
+      "label": "Связать длительный процесс с моментом в прошлом",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.01.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.01.o03",
+      "label": "Выбрать время и аспект по хронологии и фокусу",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.02.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.02.o01",
+      "label": "Различить прошлый и смешанный контрфакт",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.02.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.02.o02",
+      "label": "Выразить желание, сожаление или недовольство с wish / if only",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.02.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.02.o03",
+      "label": "Различить вывод, возможность, критику и нереализованную возможность о прошлом",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.grammar.02.o04",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.02.o04",
+      "label": "Различить ненужное совершённое действие и отсутствие необходимости",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.lexis.01.o01",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.01.o01",
+      "label": "Обсудить связь, доказательства, новости и экономические ограничения",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.listening.01.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.listening.01.o01",
+      "label": "Различить позиции, основания и условия согласия в обсуждении",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.reading.01.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.reading.01.o01",
+      "label": "Выделить структуру аргумента, данные и ограничения статьи",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.speaking.01.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.speaking.01.o01",
+      "label": "Развить позицию, ответить на возражение и уточнить условия пересмотра",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.decisions.speaking.02.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.speaking.02.o01",
+      "label": "Уточнить обязательные условия, сравнить предложения и зафиксировать итог",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "b2_discussion_foundations.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.speaking.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_discussion_foundations.02",
+      "mode": "written_reception",
+      "variants": {
+        "They can save time, but that doesn't mean they're suitable for every decision.": [
+          "skill.b2.decisions.speaking.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_future_result.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_future_result.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.speaking.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_future_result.03",
+      "mode": "written_reception",
+      "variants": {
+        "We'll have reviewed the report by noon on Friday.": [
+          "skill.b2.decisions.grammar.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_future_duration.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_future_duration.02",
+      "mode": "written_reception",
+      "variants": {
+        "By July, they'll have been running the trial for six months.": [
+          "skill.b2.decisions.grammar.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_past_duration.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_past_duration.02",
+      "mode": "written_reception",
+      "variants": {
+        "She had been testing the software all day.": [
+          "skill.b2.decisions.grammar.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_tense_aspect.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_tense_aspect.02",
+      "mode": "written_reception",
+      "variants": {
+        "They had been testing before the May launch, and they've received feedback since then.": [
+          "skill.b2.decisions.grammar.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_mixed_conditionals.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_mixed_conditionals.02",
+      "mode": "written_reception",
+      "variants": {
+        "If we'd ordered the replacement in time, we'd have the equipment now.": [
+          "skill.b2.decisions.grammar.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_wish_if_only.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_wish_if_only.02",
+      "mode": "written_reception",
+      "variants": {
+        "I wish I'd checked the conditions before accepting.": [
+          "skill.b2.decisions.grammar.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_modal_perfect.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_modal_perfect.02",
+      "mode": "written_reception",
+      "variants": {
+        "The report might have been delayed by the network.": [
+          "skill.b2.decisions.grammar.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_unnecessary_action.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.02.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_unnecessary_action.02",
+      "mode": "written_reception",
+      "variants": {
+        "We needn't have paid for express delivery.": [
+          "skill.b2.decisions.grammar.02.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_science_evidence.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.lexis.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_science_evidence.02",
+      "mode": "written_reception",
+      "variants": {
+        "The survey found a correlation, but the small sample and design limit conclusions about causation.": [
+          "skill.b2.decisions.lexis.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_economy_media.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.lexis.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_economy_media.02",
+      "mode": "written_reception",
+      "variants": {
+        "Inflation slowed, but prices continued to rise.": [
+          "skill.b2.decisions.lexis.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_negotiation_constraints.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.speaking.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_negotiation_constraints.02",
+      "mode": "written_reception",
+      "variants": {
+        "Could you reduce the scope to bring the price within €2,000 while keeping 15 June as the deadline?": [
+          "skill.b2.decisions.speaking.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_listening_positions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.listening.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_listening_positions.02",
+      "mode": "written_reception",
+      "variants": {
+        "B conditionally supports a limited pilot, not a city-wide expansion.": [
+          "skill.b2.decisions.speaking.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_article_structure.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.reading.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_article_structure.02",
+      "mode": "written_reception",
+      "variants": {
+        "The debate shifted from whether longer hours are popular to what services libraries should provide.": [
+          "skill.b2.decisions.reading.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_article_structure.03",
+      "mode": "written_reception",
+      "variants": {
+        "The review could not distinguish new users from shifted visits, and staffing arrangements had not been evaluated.": [
+          "skill.b2.decisions.reading.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_decision_review.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.decisions.grammar.01.o03",
+          "skill.b2.decisions.grammar.02.o01",
+          "skill.b2.decisions.grammar.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_decision_review.02",
+      "mode": "written_reception",
+      "variants": {
+        "The team expects to finish the checks by Friday within the agreed budget limit; the release date remains open.": [
+          "skill.b2.decisions.grammar.01.o03",
+          "skill.b2.decisions.grammar.02.o03"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "b2_discussion_foundations.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Формулирует ясную позицию с причиной.",
+        "retry_ru": "Скажи, какой формат предпочитаешь и почему.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Учитывает интересы новичков и уточняет или защищает позицию.",
+        "retry_ru": "Отреагируй на пример с новыми сотрудниками.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Называет конкретное свидетельство или условие пересмотра.",
+        "retry_ru": "Назови, что могло бы изменить твою позицию.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает реалистичный следующий шаг без выдуманной договорённости.",
+        "retry_ru": "Предложи следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_future_result.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Учитывает черновик и сообщает необходимость проверенного результата к пятнице.",
+        "retry_ru": "Объясни, что именно должно быть готово к пятнице.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уточняет, когда и кем будут проверены данные.",
+        "retry_ru": "Спроси о проверке цифр.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает прогноз и гарантию, предлагает план на случай задержки.",
+        "retry_ru": "Предложи запасной вариант.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Подводит условный итог без ложной гарантии.",
+        "retry_ru": "Сформулируй, что известно и что зависит от проверки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_future_duration.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Верно связывает шесть месяцев процесса с будущим июлем.",
+        "retry_ru": "Скажи, сколько продлится работа к июлю.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Не выводит доказательство из длительности, объясняет почему.",
+        "retry_ru": "Раздели длительность и результат.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает конкретные промежуточные показатели без выдуманных результатов.",
+        "retry_ru": "Назови, о чём можно отчитаться.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует условную позицию с основанием.",
+        "retry_ru": "Объясни, при каких условиях стоит продлить исследование.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_past_duration.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Описывает длительный процесс до конкретного события в прошлом.",
+        "retry_ru": "Опиши, чем команда занималась до сбоя.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Называет конкретный завершённый результат отдельно от процесса.",
+        "retry_ru": "Назови готовую часть.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Оценивает правдоподобную связь, не объявляя её доказанной.",
+        "retry_ru": "Отдели гипотезу от установленной причины.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает меру с понятным основанием.",
+        "retry_ru": "Предложи изменение и объясни его.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_tense_aspect.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Называет завершённое прошлое событие в мае.",
+        "retry_ru": "Назови момент выхода.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Описывает предшествовавший длительный процесс.",
+        "retry_ru": "Опиши подготовку до выпуска.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сообщает связанный с настоящим результат или продолжающийся процесс.",
+        "retry_ru": "Расскажи, что изменилось после выхода.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Называет будущий результат к моменту обзора, не утверждая его как факт.",
+        "retry_ru": "Назови ожидаемый результат.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_mixed_conditionals.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Описывает нереальное прошлое с уместной степенью уверенности.",
+        "retry_ru": "Скажи, какой прошлый результат был возможен.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Связывает прошлое условие с нынешним результатом.",
+        "retry_ru": "Объясни, что сейчас было бы иначе.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Признаёт ограниченность контрфакта и уточняет аргумент.",
+        "retry_ru": "Отреагируй на возражение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает выполнимое действие в реальной ситуации.",
+        "retry_ru": "Назови следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_wish_if_only.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выражает конкретное сожаление о прошлом.",
+        "retry_ru": "Скажи, о чём жалеешь после выбора.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выражает желание о настоящем обстоятельстве.",
+        "retry_ru": "Скажи, чего сейчас не хватает.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Выражает желаемое изменение либо вежливое предложение.",
+        "retry_ru": "Назови конкретное изменение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Выражает реальную надежду или прогноз без гарантии.",
+        "retry_ru": "Расскажи, на что надеешься.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_modal_perfect.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Предлагает возможную причину без утверждения её как факта.",
+        "retry_ru": "Предложи гипотезу с might have или could have.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Отделяет недоказанную гипотезу от вывода.",
+        "retry_ru": "Скажи, достаточно ли у нас доказательств.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Даёт уместную ретроспективную оценку действия.",
+        "retry_ru": "Назови разумное действие, которое стоило выполнить.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает конкретный способ проверить гипотезы.",
+        "retry_ru": "Предложи проверку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_unnecessary_action.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Подтверждает совершённую оплату и объясняет отсутствие необходимости.",
+        "retry_ru": "Скажи, что доплата уже была, но не требовалась.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Отличает будущее отсутствие необходимости от прошлого факта.",
+        "retry_ru": "Скажи, какой вариант выберешь теперь и почему.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уточняет важность отслеживания или запрашивает условия.",
+        "retry_ru": "Обсуди, обязательно ли отслеживание.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Подводит условный итог, не придумывая цену.",
+        "retry_ru": "Подведи итог без выдуманной цены отслеживания.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_science_evidence.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт наблюдаемую связь без причинного утверждения.",
+        "retry_ru": "Назови наблюдаемую связь.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает causation и correlation, называет ограничение.",
+        "retry_ru": "Объясни, чего не доказывают данные.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет пользу рецензирования и отсутствие гарантии.",
+        "retry_ru": "Объясни роль экспертной проверки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает осмысленную проверку без обещания результата.",
+        "retry_ru": "Предложи способ изучить вопрос дальше.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_economy_media.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Объясняет, что рост замедлился, но цены выросли.",
+        "retry_ru": "Сравни снижение инфляции и снижение цен.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет практическое значение для покупательной способности или бюджета.",
+        "retry_ru": "Назови последствие для домохозяйств.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не выводит неизвестный показатель из данных об инфляции.",
+        "retry_ru": "Объясни, какие данные отсутствуют.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает точный нейтральный заголовок.",
+        "retry_ru": "Предложи заголовок без искажения данных.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_negotiation_constraints.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Явно сообщает обязательные бюджет, срок и проверку.",
+        "retry_ru": "Назови три обязательных условия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Оценивает предложение, уточняет обязательную проверку и остальные расходы.",
+        "retry_ru": "Уточни, остаётся ли проверка и есть ли доплаты.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Учитывает, что вторая правка превысит бюджет, предлагает ограничение или уточнение.",
+        "retry_ru": "Предложи решение по правкам в пределах бюджета.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Подводит точный итог: €1,950, срок, проверка, одна правка, согласование допработ.",
+        "retry_ru": "Подтверди согласованные условия.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_listening_positions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Верно передаёт цель расширить доступ.",
+        "retry_ru": "Назови цель первого участника.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Отделяет затраты и качество от предложения пилота.",
+        "retry_ru": "Сравни позицию B и предложение C.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не превращает условное согласие с пилотом в полное согласие.",
+        "retry_ru": "Уточни границу согласия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает относящиеся к цели и затратам критерии.",
+        "retry_ru": "Предложи показатели для решения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_article_structure.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Называет потребность работающих днём или других групп.",
+        "retry_ru": "Объясни исходную проблему.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет ограничение о новых и прежних посетителях.",
+        "retry_ru": "Уточни, что цифры не показали.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Передаёт изменение услуг и потребность в подготовленных сотрудниках.",
+        "retry_ru": "Назови проблему, которую заметили сотрудники.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Передаёт сравнительный пилот, данные о непользователях или затраты на новых пользователей и осторожный вывод.",
+        "retry_ru": "Назови следующий этап и степень уверенности автора.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_decision_review.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Учитывает бюджет €1,500 и выбирает допустимый вариант или запрашивает изменение.",
+        "retry_ru": "Предложи вариант в пределах бюджета.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уточняет срок обязательной проверки и ожидаемый результат.",
+        "retry_ru": "Уточни, к какому моменту проверка будет завершена.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Отделяет ожидание от гарантии и предлагает запасной план.",
+        "retry_ru": "Предложи действие на случай задержки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Фиксирует цену, резервный план, условие проверки и открытый срок запуска.",
+        "retry_ru": "Подведи итог, не выдумывая дату запуска.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_decision_review.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Объясняет бюджетное ограничение, не утверждая, что пакет плохой.",
+        "retry_ru": "Объясни причину выбора.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выражает прошлый контрфакт с возможным результатом.",
+        "retry_ru": "Опиши возможное альтернативное прошлое решение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не объявляет ожидаемый результат завершённым.",
+        "retry_ru": "Отдели ожидание от подтверждения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Называет конкретные условия пересмотра.",
+        "retry_ru": "Скажи, при каких условиях изменишь рекомендацию.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "b2_discussion_foundations": "Сегодня начнём с дискуссии: научимся высказывать позицию, учитывать возражение и уточнять, что могло бы изменить наше мнение.",
+      "b2_future_result": "Поговорим о сроках работы. Разберём, как обозначить результат, который должен быть готов к определённому моменту в будущем.",
+      "b2_future_duration": "В том же разговоре о проекте отличим ожидаемый результат от длительности работы к будущему сроку.",
+      "b2_past_duration": "Разберём причины прошлой ситуации: важно различать то, что происходило в течение некоторого времени, и то, что уже завершилось.",
+      "b2_tense_aspect": "Соберём разные времена в одну связную историю: подготовка, запуск, текущая обратная связь и следующий этап.",
+      "b2_mixed_conditionals": "Посмотрим на прошлые решения с двух сторон: что могло произойти тогда и что было бы иначе сейчас.",
+      "b2_wish_if_only": "Научимся говорить о сожалениях и желаниях, а также отличать их от реальной надежды на будущее.",
+      "b2_modal_perfect": "Обсудим неизвестные причины события и подберём модальную конструкцию в зависимости от уверенности и намерения.",
+      "b2_unnecessary_action": "Разберём небольшое, но важное различие: действие действительно совершили напрасно или просто не было необходимости его совершать.",
+      "b2_science_evidence": "На примере вымышленного исследования потренируемся обсуждать связь между явлениями, ограничения данных и причинность.",
+      "b2_economy_media": "Продолжим тему доказательств на примере экономической новости: проверим, не меняет ли заголовок смысл показателя.",
+      "b2_negotiation_constraints": "Представим переговоры с подрядчиком. Будем уточнять цену, объём, срок и то, какие условия нельзя нарушать.",
+      "b2_listening_positions": "Разберём реплики трёх участников обсуждения и научимся отделять их позиции от общего решения. Это подготовка к отдельной аудиопрактике.",
+      "b2_article_structure": "Прочитаем статью о работе библиотек и проследим, как автор переходит от исходных данных к осторожному выводу.",
+      "b2_decision_review": "В завершение фазы обсудим проект с ограниченным бюджетом и неопределённым сроком. Объединим точные формулировки и переговоры."
+    },
+    "summaries": {
+      "b2_discussion_foundations": "Position, evidence, counterargument, qualification: тезис, основание, возражение и условия, при которых позиция меняется.",
+      "b2_future_result": "Future Perfect: will have + past participle; завершённый результат к будущему моменту.",
+      "b2_future_duration": "Future Perfect Continuous: will have been + -ing; длительность процесса до будущей точки; контраст с результатом.",
+      "b2_past_duration": "Past Perfect Continuous: had been + -ing; длительный предшествующий процесс и его следствие.",
+      "b2_tense_aspect": "Tense and aspect: время события и взгляд на него как на процесс, результат или факт.",
+      "b2_mixed_conditionals": "Third conditional: if + past perfect → would have + participle. Mixed conditional: связь контрфакта с другой временной точкой.",
+      "b2_wish_if_only": "Wish / if only + past form для настоящего, past perfect для прошлого, would для желаемого изменения.",
+      "b2_modal_perfect": "Modal + have + past participle: must have, might/could have, can't have, should have; вывод и оценка по контексту.",
+      "b2_unnecessary_action": "Needn't have done — ненужное, но совершённое действие; didn't need to do — необходимости не было, факт действия зависит от контекста.",
+      "b2_science_evidence": "Correlation, causation, sample size, peer review: статистическая связь, причинность, размер выборки, экспертное рецензирование.",
+      "b2_economy_media": "Inflation, economic downturn, public spending, consumer confidence, media coverage, misleading: экономические показатели и точность интерпретации.",
+      "b2_negotiation_constraints": "Negotiation: non-negotiable requirements, trade-offs, conditional offers, clarification and confirmation.",
+      "b2_listening_positions": "Speaker → position → reason → condition; согласие с целью не равно согласию с методом.",
+      "b2_article_structure": "Argument map: research question, evidence, limitations, alternative explanations, cautious conclusion.",
+      "b2_decision_review": "Различать подтверждённое и предполагаемое; объяснять варианты по времени, бюджету и рискам; сохранять открытые вопросы."
+    },
+    "steps": {
+      "b2_discussion_foundations.01": {
+        "instruction": "На B2 полезно не просто сказать I agree или I disagree, а показать, с какой частью идеи ты согласен и почему. I can see the benefits, but I'm not convinced it would work for everyone. Это признание плюсов без согласия с выводом. Если собеседник приводит контрпример, можно уточнить границы своего тезиса: That might be true for small teams, but larger ones may face different problems. В конце подведи итог или назови то, что ещё нужно выяснить."
+      },
+      "b2_discussion_foundations.02": {
+        "instruction": "Выбери реплику, которая признаёт пользу идеи, но оспаривает вывод."
+      },
+      "b2_discussion_foundations.03": {
+        "instruction": "Выскажи по-английски позицию, отреагируй на возражение и уточни, какие данные могли бы изменить твоё мнение."
+      },
+      "b2_future_result.01": {
+        "instruction": "Future Perfect описывает результат, который ожидается к определённому моменту в будущем. By Friday, we'll have finished the first draft — к пятнице первый вариант будет готов. Форма: will have и третья форма глагола. Сравни: We'll finish it on Friday — мы закончим в пятницу; We'll have finished it by Friday — к пятнице уже закончим. By обозначает крайний момент, а не обязательно день действия. Слово by само по себе не требует Future Perfect: We can finish by Friday тоже естественно, если важна возможность."
+      },
+      "b2_future_result.02": {
+        "instruction": "В переговорах полезно отделять прогноз от обещания. We expect to have finished by Friday сообщает ожидание, а We guarantee delivery by Friday — явную гарантию. Не выдавай прогноз за согласованное условие. Если срок важен, уточни, что именно будет готово и включена ли проверка."
+      },
+      "b2_future_result.03": {
+        "instruction": "Выбери фразу, подчёркивающую, что проверка уже завершится к моменту встречи."
+      },
+      "b2_future_result.04": {
+        "instruction": "Уточни по-английски ожидаемый результат и сроки, не превращая предположение в гарантию."
+      },
+      "b2_future_duration.01": {
+        "instruction": "Future Perfect Continuous показывает, сколько времени будет продолжаться действие к будущему моменту. By July, I'll have been working here for two years — к июлю я буду работать здесь уже два года. Форма: will have been и глагол с -ing. Сравни: By July, I'll have written six reports — к июлю будет шесть готовых отчётов. I'll have been writing reports for six months — к июлю я буду заниматься отчётами уже полгода. С глаголами состояния обычно используем простую форму: By then, I'll have known her for ten years."
+      },
+      "b2_future_duration.02": {
+        "instruction": "Выбери формулировку, которая выделяет продолжительность испытаний, а не их результат."
+      },
+      "b2_future_duration.03": {
+        "instruction": "Объясни по-английски, чего можно ожидать к июлю и почему время работы не равно качеству результата."
+      },
+      "b2_past_duration.01": {
+        "instruction": "Past Perfect Continuous связывает длительный процесс с моментом в прошлом. The team had been working for hours when the system failed — команда работала уже несколько часов, когда система вышла из строя. Форма: had been и глагол с -ing. Сравни Past Perfect: They had completed the backup before the failure — резервная копия была готова. Past Continuous показывает процесс в момент события: They were working when the system failed. Past Perfect Continuous добавляет взгляд назад на его длительность или недавнюю причину. Он не означает, что действие обязательно прекратилось."
+      },
+      "b2_past_duration.02": {
+        "instruction": "Выбери фразу, которая объясняет усталость длительной работой до прошлого момента."
+      },
+      "b2_past_duration.03": {
+        "instruction": "Ответь по-английски. Расскажи о предшествующем процессе и оцени возможные причины, не выдавая предположение за установленный факт."
+      },
+      "b2_tense_aspect.01": {
+        "instruction": "В английском tense помогает расположить ситуацию во времени, а aspect — выбрать, как на неё смотреть: как на факт, процесс или связь с другой точкой отсчёта. В истории We launched in May — завершённый факт; we'd been testing for months — процесс до запуска; we've received feedback since then — результат, связанный с настоящим; by next month we'll have revised the design — ожидаемый результат к будущему сроку. Не переключай времена механически: сначала найди точку отсчёта."
+      },
+      "b2_tense_aspect.02": {
+        "instruction": "Выбери предложение, которое сохраняет указанную хронологию."
+      },
+      "b2_tense_aspect.03": {
+        "instruction": "Расскажи по-английски о ходе проекта и ответь на вопрос о будущем результате."
+      },
+      "b2_mixed_conditionals.01": {
+        "instruction": "Third conditional описывает нереальное прошлое: If we'd tested the update earlier, we might have avoided the delay — если бы проверили раньше, возможно, избежали бы задержки. Условие: if + Past Perfect; результат: would, could или might have + третья форма глагола. Mixed conditional связывает разные времена. If we'd tested earlier, we'd be ready now — прошлое условие, результат сейчас. Другой вариант: If I were more experienced, I would have spotted the issue yesterday — постоянное качество влияет на прошлый результат. Не все контрфакты требуют одинаковой степени уверенности: might выражает возможность."
+      },
+      "b2_mixed_conditionals.02": {
+        "instruction": "Выбери предложение, в котором прошлое решение влияет на нынешнее состояние."
+      },
+      "b2_mixed_conditionals.03": {
+        "instruction": "Объясни по-английски контрфакты о прошлом и настоящем, затем предложи решение."
+      },
+      "b2_wish_if_only.01": {
+        "instruction": "Wish и if only выражают желание, чтобы действительность была другой. I wish we had more time — жаль, что времени мало сейчас; прошедшая форма здесь не обозначает прошлое. I wish we'd started earlier — жаль, что не начали раньше; Past Perfect относится к прошлому. I wish they'd reply sooner — хочется, чтобы они отвечали быстрее; would часто относится к желаемому изменению поведения или ситуации, иногда передаёт раздражение. If only обычно усиливает эмоцию. Для реальной надежды на будущее естественно hope: I hope they'll reply tomorrow."
+      },
+      "b2_wish_if_only.02": {
+        "instruction": "Выбери фразу, которая выражает сожаление о уже принятом решении."
+      },
+      "b2_wish_if_only.03": {
+        "instruction": "Ответь по-английски. Вырази сожаление о прошлом, желание изменить настоящее и реальную надежду на будущее."
+      },
+      "b2_modal_perfect.01": {
+        "instruction": "Modal perfect — модальный глагол, have и третья форма. Must have означает сильный вывод о прошлом, а не доказанный факт: They must have missed the message. Might have или may have обозначают возможность. Can't have выражает вывод о невозможности: She can't have signed it yesterday; she was away. Should have часто выражает оценку прошлого поступка или сожаление: We should have checked the figures. Could have может обозначать и возможное прошлое событие, и неиспользованную возможность: We could have asked for help, but we didn't. Смотри на контекст, а не только на форму."
+      },
+      "b2_modal_perfect.02": {
+        "instruction": "Выбери фразу, которая сохраняет неопределённость причины."
+      },
+      "b2_modal_perfect.03": {
+        "instruction": "Ответь по-английски. Сформулируй предположения о прошлом, оцени действия и предложи проверку."
+      },
+      "b2_unnecessary_action.01": {
+        "instruction": "Needn't have + третья форма обычно означает, что действие произошло, но оказалось ненужным. You needn't have printed the report — ты его распечатал, хотя не нужно было. Didn't need to + инфинитив говорит только об отсутствии необходимости: I didn't need to print it. Часто из контекста понятно, что человек не стал печатать, но сама форма не гарантирует этого: I didn't need to print it, but I did anyway. В разговоре о затратах это различие помогает понять, что действительно было сделано."
+      },
+      "b2_unnecessary_action.02": {
+        "instruction": "Выбери фразу, которая ясно сообщает: деньги действительно потратили, хотя это было необязательно."
+      },
+      "b2_unnecessary_action.03": {
+        "instruction": "Ответь по-английски. Уточни, какие расходы уже понесли, какие можно избежать и что входит в новый заказ."
+      },
+      "b2_science_evidence.01": {
+        "instruction": "Correlation — статистическая связь между величинами; causation — причинно-следственная связь. The study found a correlation, but it did not establish causation — исследование обнаружило связь, но не доказало причину. Sample size — размер выборки, число наблюдений или участников в данном исследовании. Peer review — экспертное рецензирование научной работы; оно важно, но не гарантирует правильность каждого вывода. Эти выражения помогают аккуратно обсуждать исследования."
+      },
+      "b2_science_evidence.02": {
+        "instruction": "Выбери корректный вывод из описанного вымышленного исследования."
+      },
+      "b2_science_evidence.03": {
+        "instruction": "Ответь по-английски. Обсуди результаты и предложи следующий исследовательский шаг."
+      },
+      "b2_economy_media.01": {
+        "instruction": "Inflation — инфляция, рост общего уровня цен; если инфляция снизилась, это не обязательно означает, что цены упали. Economic downturn — экономический спад, а recession — рецессия; их не всегда употребляют как точные синонимы. Public spending — государственные расходы, consumer confidence — потребительская уверенность. Media coverage — освещение в СМИ. A misleading headline может ввести в заблуждение, даже если отдельная цифра верна. Сравни The rate of inflation fell и Prices fell: это разные утверждения."
+      },
+      "b2_economy_media.02": {
+        "instruction": "Выбери точное описание вымышленных данных."
+      },
+      "b2_economy_media.03": {
+        "instruction": "Объясни по-английски, что показывают цифры, и предложи более точный заголовок."
+      },
+      "b2_negotiation_constraints.01": {
+        "instruction": "Начинай переговоры с обязательных условий и того, чем можно поступиться. Our budget is fixed, but we're flexible on the delivery format. Затем уточни скрытые расходы: Does the quote include revisions? Условное предложение можно оформить так: We could accept a smaller scope, provided the deadline stays the same. Provided означает «при условии, что». Если предложение не подходит, объясни ограничение, а не соглашайся автоматически. В конце отдели согласованные условия от ожидающих подтверждения."
+      },
+      "b2_negotiation_constraints.02": {
+        "instruction": "Выбери ответ, который сохраняет оба обязательных ограничения."
+      },
+      "b2_negotiation_constraints.03": {
+        "instruction": "Проведи переговоры по-английски, выясни условия и зафиксируй только то, что подтверждено."
+      },
+      "b2_listening_positions.01": {
+        "instruction": "Когда слышишь дискуссию нескольких людей, делай короткие заметки по каждому участнику: кто говорит, какую позицию занимает, на что опирается и при каком условии согласится. Например: Ana wants longer opening hours because residents work late. Ben is concerned about staffing costs. Chris suggests a limited pilot. Если Бен готов поддержать пилот при фиксированном бюджете, это не означает, что он одобрил расширение во всех филиалах. Сначала разберём учебную стенограмму; отдельная аудиозапись с различимыми голосами нужна для проверки на слух."
+      },
+      "b2_listening_positions.02": {
+        "instruction": "По учебным репликам выбери границу согласия. Это чтение и подготовка к аудированию, а не проверка восприятия на слух."
+      },
+      "b2_listening_positions.03": {
+        "instruction": "Перескажи позиции по-английски и обсуди компромисс. Это разговор по разобранному тексту, не самостоятельное аудирование."
+      },
+      "b2_article_structure.01": {
+        "instruction": "При чтении статьи B2 сначала найди вопрос, вокруг которого построен текст. Затем по абзацам отдели наблюдения от их интерпретации. Слова yet, however, therefore и until часто помогают понять роль абзаца, но важен и сам смысл. Автор может считать первые данные обнадёживающими и одновременно не рекомендовать немедленное расширение проекта. Сохраняй эту степень уверенности в пересказе."
+      },
+      "b2_article_structure.02": {
+        "instruction": "Прочитай статью и выбери, как изменился основной вопрос обсуждения."
+      },
+      "b2_article_structure.03": {
+        "instruction": "Вернись к статье и выбери пару ограничений первого исследования."
+      },
+      "b2_article_structure.04": {
+        "instruction": "Объясни тезис, ограничения и следующий шаг по-английски, используя факты статьи."
+      },
+      "b2_decision_review.01": {
+        "instruction": "В сложном обсуждении выбирай формы по смыслу. Had been testing показывает предшествующий процесс; will have completed — ожидаемый результат к сроку; if we'd started sooner, we'd be ready now — нереальное прошлое и настоящее; might have contributed — гипотеза о причине. В переговорах эти формы полезны, когда помогают различать установленное, возможное и условно согласованное. Не нужно вставлять их все в каждую реплику."
+      },
+      "b2_decision_review.02": {
+        "instruction": "Выбери точный итог по известным условиям."
+      },
+      "b2_decision_review.03": {
+        "instruction": "Согласуй по-английски реалистичный план, отреагируй на новый риск и зафиксируй открытый вопрос."
+      },
+      "b2_decision_review.04": {
+        "instruction": "Объясни по-английски позицию, сформулируй контрфакт и ответь на возражение."
+      }
+    }
+  },
+  "fixtures": {
+    "b2_discussion_foundations.03": [
+      "I'd favour a hybrid default because it gives people flexibility while preserving some face-to-face contact.",
+      "That's a fair point. I'd make office-based mentoring available, especially during the first month.",
+      "If we found that remote staff were consistently missing important information, I'd reconsider the balance.",
+      "I'd run a short trial and compare onboarding outcomes, workload and staff feedback before making it permanent."
+    ],
+    "b2_future_result.04": [
+      "Thursday works for the draft, provided we can complete the final review by noon on Friday.",
+      "When will you have checked the figures, and who will be responsible for that?",
+      "Could we flag any unverified figures and prepare a version without them if the checks aren't complete?",
+      "We'll send a draft on Thursday. We expect a checked version on Friday morning, with a fallback if the figures aren't verified."
+    ],
+    "b2_future_duration.03": [
+      "By July, they'll have been running the trial for six months.",
+      "No. They may have collected useful data, but that doesn't mean they'll have proved the hypothesis.",
+      "They could report how many participants they've recruited and what measurements they've completed.",
+      "I'd extend it if more data could resolve the uncertainty and the additional cost was reasonable."
+    ],
+    "b2_past_duration.03": [
+      "They had been preparing the release for several weeks before the incident.",
+      "They had completed the initial tests, but not the final review.",
+      "They could have contributed, but we'd need to examine the records before drawing that conclusion.",
+      "I'd allow more time for review and rotate responsibilities so people don't have to work late."
+    ],
+    "b2_tense_aspect.03": [
+      "We released the new version in May.",
+      "We had been collecting feedback and testing the interface for months.",
+      "We've received a lot of useful feedback, and we've been fixing the most urgent issues.",
+      "We expect to have resolved the major usability issues by the next review."
+    ],
+    "b2_mixed_conditionals.03": [
+      "If we'd booked earlier, we might have avoided the scheduling conflict.",
+      "If we'd arranged a backup, we'd be able to run the session today.",
+      "True. It wouldn't have guaranteed availability, but it would have given us more time to find alternatives.",
+      "Let's check whether a different room is available and inform participants if we need to reschedule."
+    ],
+    "b2_wish_if_only.03": [
+      "I wish I'd compared the course schedules before signing up.",
+      "I wish I had more opportunities to practise speaking.",
+      "I wish they'd offer more flexible practice sessions.",
+      "I hope they'll let me switch groups, although I know they may not have space."
+    ],
+    "b2_modal_perfect.03": [
+      "It might have been delayed because the network was unstable.",
+      "No. They may have sent it successfully; we haven't checked the delivery logs.",
+      "We should have confirmed receipt before the deadline.",
+      "We could compare the submission timestamp with the delivery logs and ask the sender for confirmation."
+    ],
+    "b2_unnecessary_action.03": [
+      "We needn't have paid for express delivery; standard delivery would have arrived on time.",
+      "I wouldn't pay extra if standard delivery meets the deadline.",
+      "Tracking would be useful, but it's not essential. How much would it cost to add it?",
+      "Let's choose standard delivery if the arrival date is confirmed, and check the tracking cost before placing the order."
+    ],
+    "b2_science_evidence.03": [
+      "It found a correlation between time outdoors and self-reported sleep quality.",
+      "No. The small sample and observational design don't establish causation.",
+      "Peer review could identify methodological problems, but it wouldn't automatically establish a causal link.",
+      "A larger, more representative study with a comparison group could help assess whether the association is robust."
+    ],
+    "b2_economy_media.03": [
+      "No. Inflation slowed, but prices still rose by three percent.",
+      "Households may still face higher costs, especially if their incomes haven't kept pace.",
+      "Not from these figures alone. We'd need separate data on consumer confidence.",
+      "Inflation slows to three percent as prices continue to rise."
+    ],
+    "b2_negotiation_constraints.03": [
+      "Our limit is €2,000, delivery must be by 15 June, and we need quality checks included.",
+      "That could work. Does the €1,950 still include quality checks, and are there any extra fees?",
+      "Could we keep one revision included and agree that no additional work goes ahead without approval?",
+      "Great. We've agreed €1,950, delivery by 15 June, quality checks and one revision, with approval required for extra work."
+    ],
+    "b2_listening_positions.03": [
+      "A wants to make the library more accessible to people who work during the day.",
+      "B is concerned about staffing costs, whereas C proposes a limited pilot to test demand.",
+      "No. B supports a two-branch pilot only if the budget is capped and the results are reviewed.",
+      "I'd measure additional users, staffing costs and the quality of help provided."
+    ],
+    "b2_article_structure.04": [
+      "Many residents couldn't visit during the day or lacked a quiet place to study.",
+      "The figures didn't show whether the visitors were new users or people who simply changed their visiting time.",
+      "Evening users often needed help with online applications, so trained staff were necessary.",
+      "The next trial should compare staffing models and examine costs per additional user. The first review is encouraging, but not conclusive."
+    ],
+    "b2_decision_review.03": [
+      "The limited version is within our budget. Could you confirm that it covers the essential features?",
+      "Will you have completed the checks by Monday morning? We can't proceed without them.",
+      "Let's prepare a non-live demonstration as a backup if the checks aren't complete.",
+      "We've agreed on the €1,400 limited package and a backup demonstration. We'll use the live version only if checks are complete; the release date is still open."
+    ],
+    "b2_decision_review.04": [
+      "It exceeded our budget, although it might have been useful in a later phase.",
+      "If we'd had a larger budget, we could have considered the full package.",
+      "No. The provider expects the checks to be complete by Sunday, but that hasn't been confirmed.",
+      "I'd reconsider if the limited package failed the checks or if the budget and schedule changed."
+    ]
+  },
+  "audio_drafts": [
+    {
+      "id": "b2.multi.01.access",
+      "outcome": "en.b2.listening.01.o01",
+      "status": "awaiting_distinct_reviewed_voices",
+      "instruction": "Послушай новое обсуждение. Назови позицию каждого участника, затем скажи, о чём договорились и что осталось открытым.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "I'd like the community centre to open on Sundays. Families who work during the week have very few opportunities to attend."
+        },
+        {
+          "speaker": "B",
+          "text": "I agree that access matters, but we can't afford a permanent increase in staffing before we know the demand."
+        },
+        {
+          "speaker": "C",
+          "text": "What if we ran two Sunday sessions a month for a trial period? We could track first-time visitors and staffing costs separately."
+        },
+        {
+          "speaker": "B",
+          "text": "I'd support a three-month trial if there's a fixed budget. I wouldn't commit to permanent opening yet."
+        },
+        {
+          "speaker": "A",
+          "text": "That seems reasonable. Let's propose the trial and review the results before deciding on a permanent change."
+        }
+      ],
+      "criteria": [
+        "A supports Sunday access for working families.",
+        "B supports access but is concerned about permanent staffing costs.",
+        "C proposes two sessions per month and separate measures.",
+        "They support proposing a three-month trial with a fixed budget; permanent opening is not agreed."
+      ]
+    },
+    {
+      "id": "b2.multi.01.transport",
+      "outcome": "en.b2.listening.01.o01",
+      "status": "awaiting_distinct_reviewed_voices",
+      "instruction": "Послушай новую дискуссию. Объясни конфликт интересов и условия, при которых возможен компромисс.",
+      "segments": [
+        {
+          "speaker": "A",
+          "text": "I'd prefer to replace the evening shuttle with a cheaper on-demand service. The current buses often run half empty."
+        },
+        {
+          "speaker": "B",
+          "text": "That might save money, but not everyone can book a ride using a smartphone. People need a reliable alternative."
+        },
+        {
+          "speaker": "C",
+          "text": "Could we test an on-demand service in one area, while retaining a telephone booking option and the existing route elsewhere?"
+        },
+        {
+          "speaker": "A",
+          "text": "I'm open to that, provided we set a clear cost limit."
+        },
+        {
+          "speaker": "B",
+          "text": "And I'd want to check waiting times and whether passengers can actually get a ride before we consider any expansion."
+        }
+      ],
+      "criteria": [
+        "A wants lower costs due to underused evening buses.",
+        "B raises smartphone access and reliability.",
+        "C proposes a limited area, phone booking and keeping other routes.",
+        "A requires a cost limit; B requires waiting-time and access evidence; expansion remains open."
+      ]
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "b2_project_timeline",
+      "title": "Сроки и риски проекта",
+      "intro": "Обсудим вымышленный проект, его предысторию, текущие риски и будущие сроки. Можно выбрать тему проекта.",
+      "lessons": [
+        "b2_future_result",
+        "b2_future_duration",
+        "b2_past_duration",
+        "b2_tense_aspect"
+      ],
+      "opening": "What are the main risks facing your project at the moment?",
+      "role": "Коллега по вымышленному проекту. Планируется обзор в конце месяца, итог ещё не подтверждён. Реагируй на выбранную учеником тему, уточняй ход событий, не придумывай завершённые действия и не заставляй использовать определённые времена.",
+      "words": "by the time, will have completed, had been working, expected outcome, contingency"
+    },
+    {
+      "id": "b2_counterfactual_decisions",
+      "title": "Что можно было сделать иначе",
+      "intro": "Выбери реальное или вымышленное решение, которое можно обсудить без личных подробностей. Поговорим о последствиях, сожалениях и альтернативах.",
+      "lessons": [
+        "b2_mixed_conditionals",
+        "b2_wish_if_only",
+        "b2_modal_perfect",
+        "b2_unnecessary_action"
+      ],
+      "opening": "Can you think of a decision that turned out differently from what you expected?",
+      "role": "Доброжелательный знакомый. Не навязывай выводы о прошлом; различай гипотезу, сожаление и установленное событие. Предлагай альтернативы, если это уместно.",
+      "words": "if we'd, wish, might have, should have, needn't have"
+    },
+    {
+      "id": "b2_evidence_debate",
+      "title": "Данные и убедительность новостей",
+      "intro": "Обсудим вымышленное исследование или заголовок: какие выводы допустимы и что ещё нужно проверить.",
+      "lessons": [
+        "b2_science_evidence",
+        "b2_economy_media",
+        "b2_article_structure"
+      ],
+      "opening": "A small survey suggests that a new study method improves results. What would you want to know before trusting the claim?",
+      "role": "Собеседник. Опрос вымышленный, 40 участников, без случайного распределения; других данных нет. Отвечай только известными фактами, обсуждай возможные проверки и альтернативные объяснения.",
+      "words": "correlation, causation, sample size, misleading, evidence, limitations"
+    },
+    {
+      "id": "b2_contract_negotiation",
+      "title": "Переговоры о цене и условиях",
+      "intro": "Представь, что нужно заказать услугу с ограниченным бюджетом. Уточняй детали и выбирай компромисс.",
+      "lessons": [
+        "b2_negotiation_constraints",
+        "b2_decision_review"
+      ],
+      "opening": "We can offer the standard package for €1,250 or the extended package for €1,650. What are your priorities?",
+      "role": "Вымышленный подрядчик. Стандартный пакет включает основную работу и одну проверку, расширенный — дополнительный отчёт и две проверки. Срок стандартного 10 рабочих дней, расширенного 12. Уточняй бюджет и обязательные условия, не выдавай несогласованное за соглашение; никаких реальных заказов.",
+      "words": "quote, scope, provided, deadline, fixed budget, confirm in writing"
+    }
+  ],
+  "route_sha256": "9c74991656f0e5416e925593e35593349fe960b71096e5aaebfa4f68ce4ad406",
+  "limitations": [
+    "Written transcript analysis prepares multi-speaker listening; it must not count as direct listening application.",
+    "Two unseen multi-speaker audio drafts need distinct reviewed voices and a runtime that keeps scripts and criteria private.",
+    "Adaptive roleplay is ungraded and lexical introductions are not a complete B2 bank."
+  ]
+}

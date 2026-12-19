@@ -2,6 +2,7 @@ import math
 from dataclasses import dataclass
 from time import perf_counter
 from ..config import STT_MODEL
+from .transcript_quality import valid_transcript
 
 SAMPLE_RATE = 16000
 MAX_NO_SPEECH_PROB = 0.65
@@ -16,6 +17,8 @@ class Transcription:
     language: str
     audio_duration: float
     processing_time: float
+    auto_acceptable: bool = False
+    diagnostics: dict | None = None
 
     @property
     def rtf(self):
@@ -38,7 +41,7 @@ class SpeechToText:
     def _accept_segment(self, segment):
         text = segment["text"].strip()
 
-        if not text:
+        if not valid_transcript(text):
             return False
 
         no_speech = float(
@@ -98,18 +101,20 @@ class SpeechToText:
         )
 
         accepted = []
+        confident = True
 
         for segment in result["segments"]:
             if self._accept_segment(segment):
-                accepted.append(
-                    segment["text"]
+                accepted.append(segment["text"])
+                confident = confident and (
+                    float(segment["no_speech_prob"]) <= .20
+                    and float(segment["avg_logprob"]) >= -.55
+                    and float(segment["compression_ratio"]) <= 2.0
                 )
-
-            elif self.debug:
-                print(
-                    "Сомнительный сегмент отброшен: "
-                    f"{segment['text'].strip()}"
-                )
+            else:
+                confident = False
+                if self.debug:
+                    print("Сомнительный сегмент отброшен.")
 
         elapsed = perf_counter() - start
 
@@ -118,6 +123,11 @@ class SpeechToText:
             language=result["language"],
             audio_duration=len(audio) / SAMPLE_RATE,
             processing_time=elapsed,
+            auto_acceptable=bool(accepted) and confident,
+            diagnostics={'segments':len(result['segments']),'accepted':len(accepted),
+                         'max_no_speech':max((float(s['no_speech_prob']) for s in result['segments']),default=None),
+                         'min_logprob':min((float(s['avg_logprob']) for s in result['segments']),default=None),
+                         'max_compression':max((float(s['compression_ratio']) for s in result['segments']),default=None)},
         )
 
     def recognize(self, audio, target):
@@ -128,6 +138,9 @@ class SpeechToText:
             if result.language not in {"ru", target}:
                 self.language = "ru"
                 result = self.transcribe(audio)
+                result.auto_acceptable = False
+                if result.diagnostics is not None:
+                    result.diagnostics['language_fallback']=True
             return result if result.text and result.language in {"ru", target} else None
         finally:
             self.language = previous

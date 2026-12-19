@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "Who спрашивает, кто это; where — где или откуда. С be используем who/where + be + подлежащее; from добавляет значение происхождения."
+      "text": "Вопросительное слово who помогает узнать, кто перед нами, а where — где находится человек или предмет. В таких вопросах с to be обычно сначала идёт вопросительное слово, затем форма глагола и подлежащее. Чтобы спросить о происхождении, добавляем from: Where are you from?"
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси, где Том.",
+      "prompt": "Напиши по-английски вопрос «Где Том?»",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Узнай, кто этот человек и откуда он.",
+      "prompt": "Напиши два вопроса о мужчине: «Кто он?» и «Откуда он?»",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси, где твой телефон.",
+      "prompt": "Представь, что ищешь свой телефон. Спроси собеседника по-английски, где твой собственный телефон.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "Отрицание be строится добавлением not после am/is/are. I'm not, isn't и aren't — сокращённые формы. Don't здесь не требуется."
+      "text": "Чтобы построить отрицание с глаголом to be, после am, is или are ставим частицу not. Например, I'm not busy — «Я не занят». Isn't и aren't — сокращённые формы is not и are not. В таких отрицаниях don't не нужен."
     },
     {
       "type": "form",
@@ -41,9 +41,9 @@
     {
       "id": "task.en.a0.grammar.02.o03.controlled",
       "phase": "controlled",
-      "format": "free_response",
+      "format": "transformation",
       "modality": "text",
-      "prompt": "Сделай отрицание: We are late.",
+      "prompt": "Перепиши We are late в отрицательной форме.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Сообщи, что ты не готов.",
+      "prompt": "Напиши по-английски, что ты не готов.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Друг думает, что ты занят и находишься в офисе. Скажи, что это не так, двумя фразами.",
+      "prompt": "Друг думает, что ты занят и находишься в офисе. Напиши две английские фразы, исправляя оба предположения.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что он не дома.",
+      "prompt": "Напиши по-английски, что он не дома.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

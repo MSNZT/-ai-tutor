@@ -1,0 +1,1233 @@
+{
+  "schema_version": 3,
+  "route_id": "a2.problems.v1",
+  "level": "A2",
+  "phase": "a2.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a2_health_tech",
+      "title": "Здоровье, учёба и техника",
+      "intro": "Сегодня поговорим о распространённых проблемах со здоровьем, в учёбе и с техникой. Научимся кратко объяснять, что произошло.",
+      "goal": "Теперь ты можешь назвать проблему со здоровьем, в учёбе или с устройством.",
+      "outcomes": [
+        "en.a2.lexis.01.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "A sore throat — боль в горле, an appointment — запись на приём, an assignment — учебное задание, a deadline — срок сдачи, a charger — зарядное устройство, a screen — экран. It doesn't work — это не работает; I've lost my charger — я потерял зарядное устройство. An assignment is due on Friday — задание нужно сдать к пятнице.",
+          "cue": "",
+          "stimulus": "I've got a sore throat.\nI have an assignment due on Friday.\nMy laptop screen doesn't work.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_health_tech.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Что нужно человеку, который написал сообщение?",
+          "cue": "",
+          "stimulus": "My laptop battery is almost empty, and I've left my charger at home.",
+          "options": [
+            "Зарядное устройство.",
+            "Новый экран.",
+            "Запись к врачу."
+          ],
+          "accept": [
+            "Зарядное устройство."
+          ],
+          "hint": "Charger — зарядное устройство; battery — батарея.",
+          "id": "a2_health_tech.02"
+        },
+        {
+          "id": "a2_health_tech.03",
+          "kind": "conversation",
+          "instruction": "Объясни по-английски преподавателю, почему пока не можешь сдать задание, и предложи решение.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Why haven't you uploaded your assignment yet?",
+            "When is the deadline?",
+            "Is there another way you can send it?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Задание готово, но ноутбук не включается. Срок сегодня в 18:00. Копию можно отправить с телефона."
+        }
+      ]
+    },
+    {
+      "id": "a2_home_issue",
+      "title": "Бытовые проблемы и просьбы",
+      "intro": "Представь, что в квартире перестало работать отопление. Разберём, как описать неисправность и попросить помощи.",
+      "goal": "Чтобы попросить о ремонте, сначала назови неисправность, затем скажи, какая помощь нужна.",
+      "outcomes": [
+        "en.a2.lexis.02.o01",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "The heating isn't working — отопление не работает. A tap is leaking — кран протекает. The door won't close — дверь не закрывается. Could you send someone to fix it? — не могли бы вы прислать кого-нибудь починить это?",
+          "cue": "",
+          "stimulus": "The heating isn't working.\nThe kitchen tap is leaking.\nCould you send someone to fix it?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_home_issue.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери проблему, о которой сообщает жилец.",
+          "cue": "",
+          "stimulus": "The bathroom tap is leaking, and there's water on the floor.",
+          "options": [
+            "Не закрывается дверь.",
+            "Протекает кран.",
+            "Не включается отопление."
+          ],
+          "accept": [
+            "Протекает кран."
+          ],
+          "hint": "Leaking — протекает.",
+          "id": "a2_home_issue.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, что сломалось, когда это началось и когда ты можешь принять мастера.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Hello, what's the problem?",
+            "When did you notice it?",
+            "When would someone be able to visit?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты арендатор. На кухне протекает кран с утра. Ты дома после 18:00. Нужно попросить ремонт.",
+          "id": "a2_home_issue.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_obligation",
+      "title": "Must, have to, mustn't и don't have to",
+      "intro": "Разберём, как сказать, что нужно сделать, что запрещено и что делать необязательно.",
+      "goal": "Must и have to выражают необходимость, mustn't — запрет, don't have to — отсутствие обязанности.",
+      "outcomes": [
+        "en.a2.grammar.03.o01",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Must и have to выражают необходимость: You must wear a helmet — нужно надеть шлем. You have to show your ID — нужно предъявить удостоверение. Mustn't означает запрет: You mustn't touch this button. Don't have to означает, что действие необязательно, но разрешено: You don't have to print the ticket. Не путай запрет с отсутствием обязанности.",
+          "cue": "",
+          "stimulus": "You must wear a helmet.\nYou mustn't touch this button.\nYou don't have to print the ticket.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_obligation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу для правила: бумажная копия не нужна, но разрешена.",
+          "cue": "",
+          "stimulus": "You can show your ticket on your phone.",
+          "options": [
+            "You mustn't print your ticket.",
+            "You don't have to print your ticket.",
+            "You have to print your ticket."
+          ],
+          "accept": [
+            "You don't have to print your ticket."
+          ],
+          "hint": "Don't have to — необязательно, а mustn't — запрещено.",
+          "id": "a2_obligation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни другу по-английски правила мастерской: что нужно сделать, что запрещено и что делать необязательно.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What do I need to wear?",
+            "Can I bring food?",
+            "Do I need to bring my own tools?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты объясняешь правила мастерской другу: закрытая обувь обязательна, еда запрещена, инструменты выдаются.",
+          "id": "a2_obligation.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_advice",
+      "title": "Should и could: совет и вариант",
+      "intro": "Иногда собеседнику нужен не приказ, а совет или возможный вариант. Разберём, как выразить их по-английски.",
+      "goal": "Should — рекомендация, could — возможный вариант.",
+      "outcomes": [
+        "en.a2.grammar.03.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "You should save a copy — тебе стоит сохранить копию. You shouldn't share your password — не стоит сообщать пароль. You could ask your teacher — можно попросить преподавателя. Should выражает рекомендацию, could предлагает один из возможных вариантов. После обоих модальных глаголов используем начальную форму без to.",
+          "cue": "",
+          "stimulus": "You should save a copy.\nYou shouldn't share your password.\nYou could ask your teacher for help.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_advice.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Друг потерял учебный файл. Выбери мягкое предложение одного из вариантов.",
+          "cue": "",
+          "stimulus": "I can't find my assignment.",
+          "options": [
+            "You could check your email.",
+            "You mustn't check your email.",
+            "You don't have to check your email."
+          ],
+          "accept": [
+            "You could check your email."
+          ],
+          "hint": "Could здесь предлагает возможное решение.",
+          "id": "a2_advice.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Дай другу по-английски советы: что проверить, какой есть другой вариант и как избежать проблемы в будущем.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "I've lost my assignment. What should I do?",
+            "I can't find it in my email. Any other ideas?",
+            "How can I avoid this next time?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг потерял учебный файл. Он может проверить почту, попросить копию у одногруппника и сделать резервную копию на будущее.",
+          "id": "a2_advice.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_verb_patterns",
+      "title": "Gerund и infinitive после глаголов",
+      "intro": "Поговорим о том, почему после enjoy говорят doing, а после decide — to do.",
+      "goal": "Запоминай enjoy doing, avoid doing, finish doing и decide to do, want to do, hope to do.",
+      "outcomes": [
+        "en.a2.grammar.04.o01",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Герундий — форма глагола с окончанием ing, которая может выступать как дополнение: I enjoy reading. После enjoy, avoid и finish часто используется именно она. Инфинитив с to употребляется, например, после want, hope, decide и plan: I decided to call. Запоминай сочетание вместе с первым глаголом; одного универсального правила для всех глаголов нет.",
+          "cue": "",
+          "stimulus": "I enjoy learning English.\nAvoid touching the screen.\nI decided to call reception.\nWe hope to finish soon.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_verb_patterns.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери правильную форму после decided.",
+          "cue": "",
+          "stimulus": "I decided ___ a new charger.",
+          "options": [
+            "buying",
+            "to buy",
+            "buy"
+          ],
+          "accept": [
+            "to buy"
+          ],
+          "hint": "После decide — инфинитив с to.",
+          "id": "a2_verb_patterns.02"
+        },
+        {
+          "id": "a2_verb_patterns.03",
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски с другом учебные планы, используя глаголы с ing и to.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Where do you enjoy studying?",
+            "What have you decided to do today?",
+            "What do you hope to do after you finish?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Любишь учиться в библиотеке. Решил закончить задание сегодня и хочешь попросить друга проверить его."
+        }
+      ]
+    },
+    {
+      "id": "a2_indefinite",
+      "title": "Someone, anything, nothing и everyone",
+      "intro": "Научимся говорить о человеке или вещи, если не знаем или не уточняем, кто это или что это.",
+      "goal": "Неопределённые местоимения позволяют не уточнять конкретного человека или предмет.",
+      "outcomes": [
+        "en.a2.grammar.05.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Это indefinite pronouns, неопределённые местоимения. Someone — кто-то, something — что-то. В обычных вопросах и отрицаниях часто употребляют anyone и anything: Did anyone call? I didn't hear anything. No one и nothing уже содержат отрицание: Nothing works. Everyone — все; в Present Simple после него глагол согласуется как с he или she: Everyone needs help. В предложении, где ожидают согласия, возможно something: Would you like something to drink?",
+          "cue": "",
+          "stimulus": "Someone left a bag.\nDid anyone call?\nI didn't find anything.\nNothing works.\nEveryone needs a ticket.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_indefinite.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественный ответ, если в сумке ничего нет.",
+          "cue": "",
+          "stimulus": "Did you find anything in the bag?",
+          "options": [
+            "No, I didn't find nothing.",
+            "No, I didn't find anything.",
+            "No, I found everyone."
+          ],
+          "accept": [
+            "No, I didn't find anything."
+          ],
+          "hint": "В стандартном английском здесь одно отрицание: didn't find anything или found nothing.",
+          "id": "a2_indefinite.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о найденной сумке, объясни, что внутри не оказалось документов, и предложи способ найти владельца.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What's happened?",
+            "Did you find anything with a name on it?",
+            "What can we do next?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "В учебной комнате кто-то оставил сумку. Внутри нет документов. Нужно выяснить владельца.",
+          "id": "a2_indefinite.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_object_reflexive",
+      "title": "Object и reflexive pronouns",
+      "intro": "Разберём разницу между me, him, her и myself, himself, herself: кого касается действие.",
+      "goal": "Object pronouns обозначают объект действия, reflexive pronouns могут указывать на самого исполнителя.",
+      "outcomes": [
+        "en.a2.grammar.05.o03",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Объектные местоимения, object pronouns, стоят после глагола или предлога: She called me. Возвратные, reflexive pronouns, нужны, когда действие направлено на самого исполнителя: I hurt myself. By myself означает самостоятельно, без помощи. Не заменяй обычное me на myself без причины. В I repaired it myself возвратное местоимение подчёркивает, что я сам это сделал; это не прямое дополнение.",
+          "cue": "",
+          "stimulus": "She called me.\nI hurt myself.\nHe introduced himself.\nI fixed it by myself.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_object_reflexive.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Кто починил компьютер без чужой помощи?",
+          "cue": "",
+          "stimulus": "I repaired the computer myself.",
+          "options": [
+            "Говорящий самостоятельно.",
+            "Друг говорящего.",
+            "Компьютер починился сам."
+          ],
+          "accept": [
+            "Говорящий самостоятельно."
+          ],
+          "hint": "Myself здесь подчёркивает, что говорящий сделал это сам.",
+          "id": "a2_object_reflexive.02"
+        },
+        {
+          "id": "a2_object_reflexive.03",
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, кто помог тебе с компьютером и что ты сделал самостоятельно.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Who helped you find the instructions?",
+            "Did anyone fix the computer for you?",
+            "How did you thank your friend?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг помог найти инструкцию. Ты самостоятельно исправил настройку и отправил другу благодарственное сообщение."
+        }
+      ]
+    },
+    {
+      "id": "a2_indirect_object",
+      "title": "Два дополнения: give me и give it to me",
+      "intro": "Научимся объяснять, кто должен получить вещь, сообщение или информацию.",
+      "goal": "Косвенное дополнение называет получателя: send me the file или send it to me.",
+      "outcomes": [
+        "en.a2.grammar.05.o04",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В английском можно сказать Send me the file или Send the file to me. Me здесь косвенное дополнение, indirect object: получатель. The file — прямое дополнение, direct object: то, что отправляют. С give, show, send часто возможны обе конструкции. Когда предмет выражен местоимением it, естественно Send it to me. С buy часто употребляется for: Buy a ticket for me.",
+          "cue": "",
+          "stimulus": "Show me the receipt.\nShow the receipt to me.\nSend it to me.\nBuy a ticket for her.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_indirect_object.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественную просьбу переслать уже упомянутый файл.",
+          "cue": "",
+          "stimulus": "Could you ___?",
+          "options": [
+            "send it to me",
+            "send to me it",
+            "send me to it"
+          ],
+          "accept": [
+            "send it to me"
+          ],
+          "hint": "Send it to me: предмет it перед to и получателем.",
+          "id": "a2_indirect_object.02"
+        },
+        {
+          "id": "a2_indirect_object.03",
+          "kind": "conversation",
+          "instruction": "Попроси по-английски прислать чек, уточни способ отправки и попроси копию для друга.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What can I do for you?",
+            "I can email the receipt. Is that OK?",
+            "Does anyone else need a copy?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужен электронный чек. Хочешь получить его по почте. Другу нужна копия."
+        }
+      ]
+    },
+    {
+      "id": "a2_manner",
+      "title": "Adverbs of manner: как выполняется действие",
+      "intro": "Когда объясняем инструкции, важно указать не только что делать, но и как. Разберём наречия образа действия.",
+      "goal": "Наречия образа действия описывают, как выполняется действие; well и fast — частые исключения.",
+      "outcomes": [
+        "en.a2.grammar.05.o05",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Adverbs of manner — наречия образа действия. Speak slowly — говори медленно. Close the door carefully — закрой дверь осторожно. Многие образуются добавлением ly: careful — carefully. Есть исключения: good — well, fast — fast, hard — hard. Hardly означает едва, а не усердно.",
+          "cue": "",
+          "stimulus": "Speak slowly.\nRead the instructions carefully.\nShe speaks English well.\nThe train moves fast.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_manner.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери наречие для просьбы говорить медленнее.",
+          "cue": "",
+          "stimulus": "Could you speak more ___?",
+          "options": [
+            "slow",
+            "slowly",
+            "slowness"
+          ],
+          "accept": [
+            "slowly"
+          ],
+          "hint": "Slowly описывает, как человек говорит.",
+          "id": "a2_manner.02"
+        },
+        {
+          "id": "a2_manner.03",
+          "kind": "conversation",
+          "instruction": "Попроси по-английски говорить медленнее и объясни, как выполнить действия.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Let me explain how to open the locker.",
+            "How should I open the parcel box?",
+            "How should I close the locker door?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Сотрудник говорит быстро. Затем нужно осторожно открыть коробку и плотно закрыть дверцу ячейки."
+        }
+      ]
+    },
+    {
+      "id": "a2_relative",
+      "title": "Defining relative clauses: уточняем предмет",
+      "intro": "Иногда нужное слово забывается. Научимся описывать предмет или человека через его назначение.",
+      "goal": "Defining relative clauses помогают уточнить, какой именно человек или предмет нужен.",
+      "outcomes": [
+        "en.a2.grammar.06.o01",
+        "en.a2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Defining relative clause — определительное придаточное, которое уточняет, о ком или о чём речь. A person who repairs computers — человек, который чинит компьютеры. A device that connects to the internet — устройство, которое подключается к интернету. Для предметов можно использовать that или which, для людей who или that. В таких уточняющих придаточных запятые не нужны.",
+          "cue": "",
+          "stimulus": "A person who repairs computers.\nA cable that connects two devices.\nThe shop which sells phone cases.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_relative.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери подходящее слово для уточнения человека.",
+          "cue": "",
+          "stimulus": "I need someone ___ can repair my laptop.",
+          "options": [
+            "where",
+            "who",
+            "when"
+          ],
+          "accept": [
+            "who"
+          ],
+          "hint": "Who связывает описание с человеком.",
+          "id": "a2_relative.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Опиши по-английски нужный предмет и человека, не называя забытые слова. Затем спроси значение незнакомого слова.",
+          "target": "en.a2.speaking.02.o03",
+          "task_id": "task.en.a2.speaking.02.o03.case.1",
+          "cues": [
+            "What are you looking for?",
+            "Who do you need to speak to?",
+            "We only repair faulty devices."
+          ],
+          "closing": "Faulty means something doesn't work properly.",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты забыл английские слова charger и technician. Опиши их назначение сотруднику магазина, затем уточни значение faulty.",
+          "id": "a2_relative.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_phrasal_words",
+      "title": "Фразовые глаголы в бытовых ситуациях",
+      "intro": "Разберём частотные фразовые глаголы, которые помогают объяснять, как решить проблему с техникой или вещами.",
+      "goal": "Запоминай фразовые глаголы в ситуациях: turn off, pick up, look for, run out of.",
+      "outcomes": [
+        "en.a2.lexis.02.o03",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Turn on и turn off — включить и выключить. Plug in — подключить к розетке. Pick up — забрать или поднять. Find out — выяснить. Look for — искать. Run out of — исчерпать запас. Смысл сочетания не всегда можно вывести из отдельных слов; учи глагол вместе с частицей.",
+          "cue": "",
+          "stimulus": "Turn off the light.\nPlug in the charger.\nI'm looking for my receipt.\nWe've run out of paper.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_phrasal_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Что предлагает сделать сотрудник?",
+          "cue": "",
+          "stimulus": "Please pick up your repaired laptop after four.",
+          "options": [
+            "Забрать ноутбук после четырёх.",
+            "Починить ноутбук после четырёх.",
+            "Отнести ноутбук в ремонт после четырёх."
+          ],
+          "accept": [
+            "Забрать ноутбук после четырёх."
+          ],
+          "hint": "Pick up в этой ситуации означает забрать.",
+          "id": "a2_phrasal_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, почему не работает ноутбук, что попробуешь сделать и когда сможешь забрать его.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What is wrong with your laptop?",
+            "Is the charger connected?",
+            "If it still doesn't start, we can check it today. When could you collect it?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Компьютер не включается. Ты звонишь в поддержку. Зарядное устройство не подключено; ноутбук можно забрать из ремонта завтра.",
+          "id": "a2_phrasal_words.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_separable",
+      "title": "Separable phrasal verbs: место дополнения",
+      "intro": "Теперь разберём порядок слов с фразовыми глаголами, которые можно разделить дополнением.",
+      "goal": "Turn it off, pick it up, plug it in; look for it — неразделяемое сочетание.",
+      "outcomes": [
+        "en.a2.grammar.06.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Separable phrasal verbs — разделяемые фразовые глаголы. Можно сказать Turn off the light или Turn the light off. Но если дополнение — личное местоимение it, ставим его между глаголом и частицей: Turn it off. Не все фразовые глаголы разделяются: look for your keys и look for them.",
+          "cue": "",
+          "stimulus": "Turn off the computer.\nTurn the computer off.\nTurn it off.\nLook for them.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_separable.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Замени the laptop на it в просьбе Turn off the laptop.",
+          "cue": "",
+          "stimulus": "Turn ___ off.",
+          "options": [
+            "it",
+            "off it",
+            "the it"
+          ],
+          "accept": [
+            "it"
+          ],
+          "hint": "У разделяемого фразового глагола местоимение стоит перед частицей.",
+          "id": "a2_separable.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Дай три коротких совета по-английски. Вместо названий предметов попробуй употребить it или them.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What should I do with the computer?",
+            "And what about this cable?",
+            "I've lost my keys. What should I do?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Помогаешь другу с устройством. Он спрашивает про компьютер, кабель и ключи. Выключи компьютер, подключи кабель и предложи поискать ключи.",
+          "id": "a2_separable.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_return_goods",
+      "title": "Возврат и обмен покупки",
+      "intro": "Представь, что купленная вещь оказалась неисправной. Научимся объяснять, что произошло, и обсуждать возврат или обмен.",
+      "goal": "Refund — возврат денег, exchange — обмен. Объясни причину и уточни условия.",
+      "outcomes": [
+        "en.a2.lexis.02.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "A receipt — чек, a refund — возврат денег, an exchange — обмен, faulty — неисправный. I'd like to return this — я хотел бы вернуть это. Could I get a refund? — можно получить деньги обратно? I'd prefer an exchange — я предпочёл бы обмен. Условия возврата уточняй у продавца.",
+          "cue": "",
+          "stimulus": "I'd like to return this charger.\nIt's faulty.\nI have the receipt.\nCould I get a refund?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_return_goods.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Что хочет покупатель?",
+          "cue": "",
+          "stimulus": "I'd rather exchange this jacket for a larger one.",
+          "options": [
+            "Вернуть деньги.",
+            "Обменять на куртку большего размера.",
+            "Отремонтировать куртку."
+          ],
+          "accept": [
+            "Обменять на куртку большего размера."
+          ],
+          "hint": "Exchange for a larger one — обмен на больший размер.",
+          "id": "a2_return_goods.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни продавцу по-английски, почему хочешь вернуть покупку, сообщи о чеке и договорись об обмене или возврате.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Hello, how can I help you?",
+            "Do you have the receipt?",
+            "Would you prefer a refund or an exchange?"
+          ],
+          "closing": "I can check whether we have a replacement in stock.",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вчера купил зарядное устройство, оно не работает. Чек есть. Хочешь обмен, но возврат денег тоже подходит.",
+          "id": "a2_return_goods.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_politeness",
+      "title": "Уместная вежливость: просьба и ответ",
+      "intro": "Одна и та же просьба может звучать по-разному в зависимости от собеседника. Разберём, как говорить с другом и с сотрудником службы поддержки.",
+      "goal": "Подбирай степень вежливости под ситуацию, не превращая просьбу в приказ.",
+      "outcomes": [
+        "en.a2.pragmatics.01.o02",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Can you send me the file? — обычная просьба знакомому. Could you send me the file, please? — вежливая просьба, подходящая и в более формальной ситуации. Would you mind sending me the file? — ещё один вежливый вариант, после mind используем форму с ing. Sorry to bother you помогает начать обращение, но извиняться в каждой реплике не нужно.",
+          "cue": "",
+          "stimulus": "Can you help me?\nCould you check this, please?\nWould you mind sending me the file?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_politeness.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери уместную первую просьбу незнакомому сотруднику.",
+          "cue": "",
+          "stimulus": "You need help with a broken ticket machine.",
+          "options": [
+            "Fix it now!",
+            "Could you help me with this machine, please?",
+            "You shouldn't help me."
+          ],
+          "accept": [
+            "Could you help me with this machine, please?"
+          ],
+          "hint": "Could you… please? — естественная вежливая просьба.",
+          "id": "a2_politeness.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Вежливо обратись по-английски к сотруднику, объясни, куда едешь, и уточни другой способ покупки билета.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Hello, can I help you?",
+            "Where are you going?",
+            "You can buy a ticket online."
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Автомат выдачи билетов не работает. Вежливо обратись к сотруднику, объясни, что нужно доехать до центра, и уточни другой способ покупки.",
+          "id": "a2_politeness.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_speech_acts",
+      "title": "Просьба, совет, запрет и отсутствие обязанности",
+      "intro": "Соединим модальные глаголы с реальными намерениями собеседника. Важно понимать не только слова, но и зачем их произнесли.",
+      "goal": "Просьба, совет, запрет и отсутствие обязанности — разные коммуникативные намерения.",
+      "outcomes": [
+        "en.a2.pragmatics.01.o01",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Could you open the window? — просьба. You should open the window — совет. You mustn't open the window — запрет. You don't have to open the window — отсутствие обязанности. Контекст тоже важен: Could you close the door? обычно просьба, а не вопрос о физической способности.",
+          "cue": "",
+          "stimulus": "Could you open the window?\nYou should open the window.\nYou mustn't open the window.\nYou don't have to open the window.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_speech_acts.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Какое намерение выражено в сообщении?",
+          "cue": "",
+          "stimulus": "You don't have to stay until six.",
+          "options": [
+            "Тебе запрещено оставаться до шести.",
+            "Тебе обязательно остаться до шести.",
+            "Оставаться до шести необязательно."
+          ],
+          "accept": [
+            "Оставаться до шести необязательно."
+          ],
+          "hint": "Don't have to снимает обязанность, но не запрещает действие.",
+          "id": "a2_speech_acts.02"
+        },
+        {
+          "id": "a2_speech_acts.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски на просьбу, запрет и информацию о том, что действие необязательно.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Could you show me your ticket, please?",
+            "You mustn't bring food into the room.",
+            "You don't have to print the ticket next time."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами, опираясь на условия ситуации.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты пришёл на учебный семинар. Сотрудник объясняет правила; ответь естественно, показывая, что понял."
+        }
+      ]
+    },
+    {
+      "id": "a2_read_rules",
+      "title": "Чтение правил и инструкций",
+      "intro": "Потренируемся быстро находить в инструкции нужные действия, условия и ограничения.",
+      "goal": "В инструкции ищи последовательность действий и условия, а не перевод каждого слова.",
+      "outcomes": [
+        "en.a2.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Сначала найди цель инструкции, затем слова first, then, before, after и if. Imperative, повелительная форма, часто используется без подлежащего: Press the button. Не додумывай действия, которых в инструкции нет.",
+          "cue": "",
+          "stimulus": "First, switch off the device.\nThen, unplug it.\nWait for the light to go out.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_read_rules.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай инструкцию и выбери, что нужно сделать перед получением карты.",
+          "cue": "",
+          "stimulus": "LIBRARY CARD\nFill in the online form before you visit. Bring a photo ID to the front desk. You can collect your card after the staff check your details.",
+          "options": [
+            "Позвонить в библиотеку.",
+            "Заполнить онлайн-форму и показать удостоверение.",
+            "Распечатать фотографию."
+          ],
+          "accept": [
+            "Заполнить онлайн-форму и показать удостоверение."
+          ],
+          "hint": "Before you visit и bring a photo ID задают два необходимых действия.",
+          "id": "a2_read_rules.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Прочитай новое объявление. Что нужно сделать после получения кода?",
+          "cue": "",
+          "stimulus": "PARCEL LOCKER\nEnter the code from your text message. When the door opens, take your parcel and close the door firmly.",
+          "options": [
+            "Ввести код, забрать посылку и закрыть дверцу.",
+            "Позвонить сотруднику и ждать.",
+            "Оставить дверцу открытой."
+          ],
+          "accept": [
+            "Ввести код, забрать посылку и закрыть дверцу."
+          ],
+          "hint": "Enter the code, take your parcel, close the door.",
+          "id": "a2_read_rules.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_read_optional",
+      "title": "Чтение: обязательно или необязательно",
+      "intro": "Теперь потренируемся отделять обязательные действия от дополнительных возможностей.",
+      "goal": "Умение отличать требования от разрешений помогает действовать по инструкции.",
+      "outcomes": [
+        "en.a2.reading.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Required и must указывают на требование. Optional означает по желанию. You may или you can часто обозначают возможность, а not allowed — запрет. Проверяй, к какому действию относится каждое слово.",
+          "cue": "",
+          "stimulus": "A helmet is required.\nGloves are optional.\nFood is not allowed in the lab.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_read_optional.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай правила и выбери верное утверждение.",
+          "cue": "",
+          "stimulus": "WORKSHOP\nWear closed shoes. You may bring your own tools, but this is not required. Do not bring food into the room.",
+          "options": [
+            "Свои инструменты обязательны.",
+            "Еда разрешена, если есть инструменты.",
+            "Закрытая обувь обязательна, свои инструменты необязательны."
+          ],
+          "accept": [
+            "Закрытая обувь обязательна, свои инструменты необязательны."
+          ],
+          "hint": "Wear closed shoes — требование; not required — не требуется.",
+          "id": "a2_read_optional.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Прочитай новые правила. Что можно сделать, но необязательно?",
+          "cue": "",
+          "stimulus": "COURSE REGISTRATION\nComplete the registration form by Friday. You may attach a photo, but you do not have to. Do not include your bank details.",
+          "options": [
+            "Добавить фотографию.",
+            "Заполнить форму к пятнице.",
+            "Указать банковские данные."
+          ],
+          "accept": [
+            "Добавить фотографию."
+          ],
+          "hint": "May attach a photo, but do not have to — фотография по желанию.",
+          "id": "a2_read_optional.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_listen_action",
+      "title": "Аудирование: что делать дальше",
+      "intro": "Послушаем, как в сообщении звучит конкретное следующее действие. Важнее понять, что делать, чем запомнить каждое слово.",
+      "goal": "При прослушивании обращай внимание на действие, время и предмет, который нужен.",
+      "outcomes": [
+        "en.a2.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Call back — перезвонить, bring — принести, instead of — вместо, before — до, after — после. Если сообщение меняет план, обращай внимание на действующее указание, а не на отменённое.",
+          "cue": "",
+          "stimulus": "Please call us back before five.\nBring your receipt instead of the box.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_listen_action.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу целиком.",
+          "cue": "Please call us back before five.",
+          "accept": [
+            "please call us back before five"
+          ],
+          "id": "a2_listen_action.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу и выбери, что нужно сделать.",
+          "cue": "Please call us back before five.",
+          "stimulus": "",
+          "options": [
+            "Перезвонить до пяти.",
+            "Прийти после пяти.",
+            "Отправить письмо."
+          ],
+          "accept": [
+            "Перезвонить до пяти."
+          ],
+          "hint": "Обрати внимание на глагол действия и важные детали.",
+          "id": "a2_listen_action.03"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу целиком.",
+          "cue": "Bring your receipt instead of the box.",
+          "accept": [
+            "bring your receipt instead of the box"
+          ],
+          "id": "a2_listen_action.04"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу и выбери, что нужно сделать.",
+          "cue": "Bring your receipt instead of the box.",
+          "stimulus": "",
+          "options": [
+            "Принести коробку.",
+            "Принести чек.",
+            "Принести оба предмета."
+          ],
+          "accept": [
+            "Принести чек."
+          ],
+          "hint": "Обрати внимание на глагол действия и важные детали.",
+          "id": "a2_listen_action.05"
+        }
+      ]
+    },
+    {
+      "id": "a2_relay",
+      "title": "Передаём инструкцию своими словами",
+      "intro": "Представь, что ты прочитал инструкцию, а друг её не видел. Научимся кратко передавать главное.",
+      "goal": "Хороший пересказ сохраняет обязательные условия, порядок и необязательные действия.",
+      "outcomes": [
+        "en.a2.pragmatics.02.o01",
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Можно начать с You need to… — тебе нужно… или First… then… — сначала… затем… Если действие необязательно, скажи You don't have to… Не меняй порядок и не превращай возможность в обязанность.",
+          "cue": "",
+          "stimulus": "First, turn it off. Then, unplug it.\nYou don't have to remove the battery.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_relay.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери пересказ, который сохраняет смысл инструкции.",
+          "cue": "",
+          "stimulus": "Bring your ID. A printed ticket is optional.",
+          "options": [
+            "You need to bring your ID, but you don't have to print the ticket.",
+            "You must print the ticket.",
+            "You don't have to bring your ID."
+          ],
+          "accept": [
+            "You need to bring your ID, but you don't have to print the ticket."
+          ],
+          "hint": "ID требуется, распечатка необязательна.",
+          "id": "a2_relay.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Передай другу по-английски порядок действий из инструкции. Не забудь, что батарею вынимать необязательно.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What's the first thing I need to do?",
+            "And after that?",
+            "Do I have to remove the battery?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг не видел инструкцию: выключить устройство, отключить кабель, подождать две минуты. Батарею вынимать необязательно.",
+          "id": "a2_relay.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_repair_words",
+      "title": "Как переспросить и объяснить забытое слово",
+      "intro": "Даже если не знаешь слово, разговор можно продолжать. Научимся уточнять значение и описывать предмет другими словами.",
+      "goal": "Если слово незнакомо, переспроси; если забыл слово, объясни его назначение или признаки.",
+      "outcomes": [
+        "en.a2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "What does receipt mean? — что означает receipt? Could you say that again? — не могли бы вы повторить? Do you mean…? — вы имеете в виду…? Если забыл название вещи, опиши её: It's a thing you use to charge your phone. Это paraphrasing, перефразирование.",
+          "cue": "",
+          "stimulus": "What does faulty mean?\nCould you say that again, please?\nDo you mean the receipt?\nIt's a thing you use to charge your phone.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_repair_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери реплику, которая уточняет значение слова, а не просто прерывает разговор.",
+          "cue": "",
+          "stimulus": "The assistant says: This item is faulty.",
+          "options": [
+            "What does faulty mean?",
+            "I don't have to be faulty.",
+            "I am faulty."
+          ],
+          "accept": [
+            "What does faulty mean?"
+          ],
+          "hint": "What does X mean? — прямой вопрос о значении слова.",
+          "id": "a2_repair_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Спроси по-английски, что означает receipt. Затем опиши назначение нужного предмета, не используя его название.",
+          "target": "en.a2.speaking.02.o03",
+          "task_id": "task.en.a2.speaking.02.o03.case.1",
+          "cues": [
+            "Could I see your receipt?",
+            "It's the piece of paper you get when you buy something. What else do you need?",
+            "Do you mean a charging cable?"
+          ],
+          "closing": "",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "В магазине не знаешь слово receipt. Затем объясни без названия, что нужен предмет, которым подключают телефон к зарядному устройству.",
+          "id": "a2_repair_words.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_problem_speak",
+      "title": "Объясняем проблему и предлагаем решение",
+      "intro": "Теперь объединим всё, что изучили, в разговоре о проблеме. Сначала назовём её, затем сообщим детали и предложим решение.",
+      "goal": "Для решения проблемы назови факт, добавь важное ограничение, попроси подходящее действие.",
+      "outcomes": [
+        "en.a2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Начни с короткого описания: My laptop won't turn on. Затем добавь важную деталь: It stopped working yesterday. Предложи действие: Could you check it? или We could try a different charger. Если предложение не подходит, объясни ограничение и попроси другой вариант.",
+          "cue": "",
+          "stimulus": "My laptop won't turn on.\nIt stopped working yesterday.\nCould you check it?\nI need it for class tomorrow.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_problem_speak.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери реплику, которая одновременно объясняет проблему и предлагает действие.",
+          "cue": "",
+          "stimulus": "Your colleague can't open the shared file.",
+          "options": [
+            "It's a file.",
+            "The link doesn't work. Could you send me a new one?",
+            "I don't need any files."
+          ],
+          "accept": [
+            "The link doesn't work. Could you send me a new one?"
+          ],
+          "hint": "Здесь есть и проблема, и конкретная просьба.",
+          "id": "a2_problem_speak.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с сотрудником ремонта: объясни проблему, ответь на уточнение, сообщи срок и предложи решение.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Hi, what's wrong with your laptop?",
+            "Have you tried a different charger?",
+            "We're very busy today. When do you need it?"
+          ],
+          "closing": "I'll check what we can do today.",
+          "hint": "Посмотри на условия ситуации и используй подходящие выражения.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ноутбук не включается со вчерашнего вечера. Другой зарядки нет. Завтра утром занятие; попроси проверить устройство сегодня или предложить альтернативу.",
+          "id": "a2_problem_speak.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_problem_message",
+      "title": "Письменное сообщение о проблеме",
+      "intro": "Научимся составлять короткое сообщение в службу поддержки или преподавателю. В нём должны быть причина обращения, конкретная просьба и важная деталь.",
+      "goal": "Сообщение о проблеме должно содержать конкретный факт, просьбу и существенную деталь.",
+      "outcomes": [
+        "en.a2.writing.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Начни с Hello или Dear и имени, если оно известно. Кратко объясни проблему: I'm writing because my account isn't working. Затем просьба: Could you help me reset my password? Укажи важную деталь: I need access before Friday. Заверши Thank you или Kind regards, в зависимости от ситуации.",
+          "cue": "",
+          "stimulus": "Hello,\nMy account isn't working. Could you help me reset my password? I need access before Friday.\nThank you.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если что-то непонятно, можешь спросить.",
+          "id": "a2_problem_message.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери ответ. Какое сообщение лучше объясняет проблему и просьбу?",
+          "cue": "",
+          "stimulus": "You cannot upload your assignment before the deadline.",
+          "options": [
+            "Hello, the upload page isn't working. Could I send my assignment by email instead? It's due today. Thank you.",
+            "Hello, I have a question. Thanks.",
+            "Send it to me now."
+          ],
+          "accept": [
+            "Hello, the upload page isn't working. Could I send my assignment by email instead? It's due today. Thank you."
+          ],
+          "hint": "Первое сообщение содержит проблему, просьбу и срок.",
+          "id": "a2_problem_message.02"
+        }
+      ]
+    }
+  ]
+}

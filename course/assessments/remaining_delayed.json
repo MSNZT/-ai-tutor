@@ -9,7 +9,7 @@
       "outcome_id": "en.a0.listening.01.o01",
       "modality": "hear",
       "stimulus": "",
-      "prompt": "Запиши услышанное имя латинскими буквами.",
+      "prompt": "Послушай запись и запиши услышанное имя латинскими буквами.",
       "requirements": [
         "reviewed_audio",
         "playback_log",
@@ -43,7 +43,7 @@
       "outcome_id": "en.a0.listening.02.o01",
       "modality": "hear",
       "stimulus": "",
-      "prompt": "Определи функцию реплики: приветствие или прощание?",
+      "prompt": "Послушай реплику. Напиши по-русски, человек здоровается или прощается.",
       "requirements": [
         "reviewed_audio",
         "playback_log",
@@ -77,7 +77,7 @@
       "outcome_id": "en.a0.listening.02.o03",
       "modality": "hear_action",
       "stimulus": "",
-      "prompt": "Выбери действие: A — открыть книгу; B — закрыть книгу; C — поднять ручку.",
+      "prompt": "Послушай инструкцию и выбери действие: A — открыть книгу; B — закрыть книгу; C — поднять ручку.",
       "requirements": [
         "reviewed_audio",
         "playback_log",
@@ -110,7 +110,7 @@
       "outcome_id": "en.a0.speaking.01.o02",
       "modality": "hear_say",
       "stimulus": "",
-      "prompt": "Ответь устно на услышанный вопрос о себе.",
+      "prompt": "Послушай вопрос о тебе и ответь на него устно по-английски.",
       "requirements": [
         "reviewed_audio",
         "playback_log",
@@ -162,7 +162,7 @@
       "outcome_id": "en.a0.speaking.02.o02",
       "modality": "dialogue",
       "stimulus": "Тебе сказали незнакомое слово при регистрации.",
-      "prompt": "Сообщи о непонимании и попроси объяснить.",
+      "prompt": "Сообщи, что не понимаешь, или попроси объяснить незнакомое слово.",
       "requirements": [
         "speech_recording",
         "turn_history",
@@ -179,7 +179,7 @@
       "outcome_id": "en.a0.speaking.02.o03",
       "modality": "dialogue",
       "stimulus": "Ты встретил нового одноклассника.",
-      "prompt": "Поддержи три коротких обмена и попрощайся.",
+      "prompt": "Ответь по-английски на три коротких вопроса собеседника. Когда разговор закончится, попрощайся.",
       "requirements": [
         "speech_recording",
         "turn_history",
@@ -229,7 +229,7 @@
       "outcome_id": "en.a0.phonology.02.o01",
       "modality": "hear",
       "stimulus": "",
-      "prompt": "Выбери по порядку: thin/then; west/vest; sit/seat.",
+      "prompt": "Послушай три слова по очереди. Для каждого выбери услышанный вариант из соответствующей пары: teethe/teeth; west/vest; sit/seat.",
       "requirements": [
         "reviewed_audio",
         "playback_log",
@@ -245,8 +245,8 @@
       "domain": "phonology",
       "outcome_id": "en.a0.phonology.02.o02",
       "modality": "say",
-      "stimulus": "thin — then; west — vest; sit — seat",
-      "prompt": "Произнеси пары слов.",
+      "stimulus": "teethe — teeth; west — vest; sit — seat",
+      "prompt": "Произнеси оба слова каждой пары по порядку, оставляя короткую естественную паузу между словами.",
       "requirements": [
         "speech_recording",
         "acoustic_or_human_review"
@@ -278,7 +278,7 @@
       "outcome_id": "en.a0.phonology.03.o02",
       "modality": "say",
       "stimulus": "Hi, Emma! Come in, please.",
-      "prompt": "Произнеси обращение и приглашение с понятным членением.",
+      "prompt": "Произнеси обе английские фразы. Постарайся, чтобы обращение было понятно, а между фразами слышалась естественная граница.",
       "requirements": [
         "speech_recording",
         "acoustic_or_human_review"
@@ -324,7 +324,7 @@
       "outcome_id": "en.a0.pragmatics.02.o01",
       "modality": "dialogue",
       "stimulus": "Ты записываешь имя и страну нового ученика.",
-      "prompt": "Уточни данные и подтверди их.",
+      "prompt": "Уточни у нового ученика его имя и страну, затем подтверди услышанные сведения по-английски.",
       "requirements": [
         "speech_recording",
         "turn_history",
@@ -373,7 +373,7 @@
       "outcome_id": "en.a0.integration.01.o02",
       "modality": "hear",
       "stimulus": "",
-      "prompt": "Заполни поля: first name, country, age.",
+      "prompt": "Прослушай сообщение и заполни три поля по услышанным сведениям: first name, country, age.",
       "requirements": [
         "reviewed_audio",
         "playback_log",

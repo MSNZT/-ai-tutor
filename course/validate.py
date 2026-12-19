@@ -17,8 +17,9 @@ if __package__:
     from .grammar_diagnostic_schema import load_delayed
     from .remaining_diagnostic_schema import load_remaining
     from .lexical_review import load_review_banks
-    from .trajectory import load_trajectory
+    from .trajectory import dependency_chronology,load_trajectory
     from .release_evidence import subject_hash,check_evidence
+    from .bridge_acceptance import inventory as bridge_pilot_inventory
 else:
     from material_schema import check_material
     from recognition import check_recognition
@@ -31,8 +32,9 @@ else:
     from grammar_diagnostic_schema import load_delayed
     from remaining_diagnostic_schema import load_remaining
     from lexical_review import load_review_banks
-    from trajectory import load_trajectory
+    from trajectory import dependency_chronology,load_trajectory
     from release_evidence import subject_hash,check_evidence
+    from bridge_acceptance import inventory as bridge_pilot_inventory
 
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1")
 DOMAINS = ("grammar", "lexis", "listening", "reading", "speaking", "writing", "phonology", "pragmatics", "integration")
@@ -288,6 +290,11 @@ def validate(root, release=False):
                     errors.append(f"broken {kind} reference: {oid}/{iid}")
     try:
         trajectory=load_trajectory(root,m,atomic["outcomes"],read)
+        chronology=dependency_chronology(root,trajectory,{e["outcome_id"]:e for e in policy["entries"]},read)
+        if chronology["hard_order_violations"]:
+            errors.append("hard prerequisite appears after its learner outcome")
+        if release and chronology["unreviewed_reverse_recommendations"]:
+            errors.append("unreviewed reverse curriculum recommendations")
         if release:
             # Atoms without sampled form items MUST have their own
             # checkpoint; check_checkpoints above validates the exact
@@ -299,13 +306,19 @@ def validate(root, release=False):
             if set(registered)!=expected or len(registered)!=len(expected):
                 errors.append("release requires guided routes for all trajectory phases")
             for r in registry["routes"]:
-                for k in ("path","extension"):
-                    if k in r:
-                        if Path(r[k]).name!=r[k]:
-                            raise ValueError("invalid guided route path")
-                        read(root,"authoring/lessons/"+r[k])
+                names=[r[k] for k in ("path","extension","supplement") if k in r]
+                names.extend(r.get("addenda",[]))
+                names.extend(r.get("late_addenda",[]))
+                for name in names:
+                    if not isinstance(name,str) or Path(name).name!=name:
+                        raise ValueError("invalid guided route path")
+                    read(root,"authoring/lessons/"+name)
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
         errors.append(f"invalid trajectory: {e}")
+    try:
+        bridge_pilot_inventory(root)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
+        errors.append(f"invalid A0 bridge pilot: {e}")
     if set(m["release_gates"]) != set(LEVELS):
         errors.append("invalid release level set")
     review_subject=None

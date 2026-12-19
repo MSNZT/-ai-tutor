@@ -128,6 +128,32 @@ def additive_compatibility(old_root,new_root,*,from_version,to_version,changed_o
             "new_senses":len(new_senses),"new_initial_tasks":len(new_tasks),
             "unchanged_evidence_files":len(old_files-allowed)}
 
+def additive_supplement_compatibility(old_root,new_root,*,versions,manifest_pair,
+                                     changed_outcomes,level,supplement_sha,batch_id,pack_count):
+    """Verify one explicit version pair with only an appended lexical library."""
+    old_root,new_root=Path(old_root),Path(new_root)
+    if (sha(old_root/"manifest.json"),sha(new_root/"manifest.json"))!=manifest_pair:
+        raise ValueError(f"Unsupported {level} lexical expansion pair")
+    report=additive_compatibility(old_root,new_root,from_version=versions[0],
+                                  to_version=versions[1],changed_outcomes=changed_outcomes)
+    old_lessons,new_lessons=(root/"authoring/lessons" for root in (old_root,new_root))
+    level_name=level.lower()
+    supplement=level_name+"_lexical_supplement.json"
+    old_files={path.name for path in old_lessons.glob("*.json")}
+    if old_files!={path.name for path in new_lessons.glob("*.json")} or any(
+            sha(old_lessons/name)!=sha(new_lessons/name) for name in old_files-{supplement}):
+        raise ValueError("Unexpected guided authoring changes")
+    if sha(new_lessons/supplement)!=supplement_sha:
+        raise ValueError(f"Unrecognized {level} lexical pack sidecar")
+    before,after=(load(folder,supplement) for folder in (old_lessons,new_lessons))
+    same_except(before,after,{"packs"})
+    added=subset(before["packs"],after["packs"],"id")
+    prefix=f"{level_name}.extra.batch_{batch_id}_"
+    if len(added)!=pack_count or any(not pack["id"].startswith(prefix) for pack in added):
+        raise ValueError(f"Unexpected {level} lexical packs")
+    return report
+
+
 def compatibility(old_root,new_root):
     return additive_compatibility(old_root,new_root,from_version=FROM_VERSION,to_version=TO_VERSION,changed_outcomes=CHANGED_OUTCOMES)
 

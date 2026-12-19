@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from copy import deepcopy
+from functools import cached_property
 import hashlib
 import json
 import sqlite3
@@ -26,6 +27,12 @@ REVIEW_DAYS=(1,3,7,14,30)
 LEVEL_ORDER=("A0","A1","A2","B1","B2","C1")
 MIN_DELAY=timedelta(days=1)
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
+SUPERSEDED_PRACTICE_SCHEMA="""CREATE TABLE IF NOT EXISTS superseded_lexical_attempts (
+ attempt_id TEXT PRIMARY KEY REFERENCES practice_attempts(id)
+)"""
+SUPERSEDED_RECALL_SCHEMA="""CREATE TABLE IF NOT EXISTS superseded_lexical_recall (
+ task_id TEXT NOT NULL, binding_hash TEXT NOT NULL, PRIMARY KEY(task_id,binding_hash)
+)"""
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS taught (
@@ -41,6 +48,11 @@ CREATE TABLE IF NOT EXISTS practice_attempts (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_practice ON practice_attempts(profile) WHERE completed_at IS NULL;
 CREATE INDEX IF NOT EXISTS practice_history ON practice_attempts(profile,target,task,presented_at);
+"""+SUPERSEDED_PRACTICE_SCHEMA+";\n"+SUPERSEDED_RECALL_SCHEMA+""";
+CREATE TRIGGER IF NOT EXISTS delete_superseded_lexical_attempt
+ AFTER DELETE ON practice_attempts BEGIN
+ DELETE FROM superseded_lexical_attempts WHERE attempt_id=OLD.id;
+ END;
 """
 
 def utc(value):
@@ -114,6 +126,14 @@ class PracticeCourse:
             raise ValueError("Unknown phase for selected level")
         return frozenset(matches[0]["outcomes"])
 
+    @cached_property
+    def guided_skills(self):
+        if __package__:
+            from .guided_skills import GuidedSkills
+        else:
+            from guided_skills import GuidedSkills
+        return GuidedSkills(self)
+
     def lesson(self,target):
         t=self.targets[target]
         lesson=self.package.material(t["material_id"])
@@ -182,7 +202,9 @@ class PracticeStore:
     def _history(self,db,profile):
         taught={r["target"]:r["taught_at"] for r in db.execute("SELECT target,taught_at FROM taught WHERE profile=?",(profile,))}
         attempts={}
-        for row in db.execute("SELECT * FROM practice_attempts WHERE profile=? ORDER BY presented_at,rowid",(profile,)):
+        for row in db.execute("""SELECT p.* FROM practice_attempts p WHERE p.profile=?
+                              AND NOT EXISTS (SELECT 1 FROM superseded_lexical_attempts s WHERE s.attempt_id=p.id)
+                              ORDER BY p.presented_at,p.rowid""",(profile,)):
             attempts.setdefault(row["target"],[]).append(dict(row))
         return taught,attempts
 
@@ -393,12 +415,19 @@ class PracticeStore:
 
     def history(self,profile,target=None):
         check_profile(profile)
+        query="""SELECT p.*,s.attempt_id IS NOT NULL AS superseded
+                 FROM practice_attempts p LEFT JOIN superseded_lexical_attempts s ON s.attempt_id=p.id
+                 WHERE p.profile=?"""
+        args=(profile,)
+        if target is not None:
+            query+=" AND p.target=?"
+            args+=(target,)
         with self._connection() as db:
-            if target is None:
-                rows=db.execute("SELECT * FROM practice_attempts WHERE profile=? ORDER BY presented_at,rowid",(profile,)).fetchall()
-            else:
-                rows=db.execute("SELECT * FROM practice_attempts WHERE profile=? AND target=? ORDER BY presented_at,rowid",(profile,target)).fetchall()
-        return [dict(r) for r in rows]
+            rows=[dict(row) for row in db.execute(query+" ORDER BY p.presented_at,p.rowid",args)]
+        for row in rows:
+            if row.pop("superseded"):
+                row["superseded"]=True
+        return rows
 
     def delete_profile(self,profile):
         check_profile(profile)

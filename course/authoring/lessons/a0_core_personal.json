@@ -1,0 +1,341 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.personal.v1",
+  "level": "A0",
+  "phase": "a0.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "core_contact",
+      "title": "Контактные данные",
+      "intro": "Представь, что заполняешь короткую анкету для занятия или гостиницы. Разберём три знакомых поля, чтобы не перепутать данные.",
+      "goal": "Понять, какие контактные данные спрашивают в анкете",
+      "outcomes": [
+        "en.a0.lexis.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "core_contact.01",
+          "kind": "model",
+          "instruction": "Phone number — номер телефона. Например, Phone number: 12345 — номер телефона: 12345. Послушай и повтори само слово или выражение.",
+          "cue": "Phone number",
+          "accept": [
+            "phone number"
+          ]
+        },
+        {
+          "id": "core_contact.02",
+          "kind": "model",
+          "instruction": "Address — адрес. Например, Address: 10 King Street — адрес: Кинг-стрит, дом 10. Послушай и повтори само слово или выражение.",
+          "cue": "Address",
+          "accept": [
+            "address"
+          ]
+        },
+        {
+          "id": "core_contact.03",
+          "kind": "model",
+          "instruction": "Email address — адрес электронной почты. Например, Email address: sam@example.com — адрес электронной почты: sam@example.com. Послушай и повтори само слово или выражение.",
+          "cue": "Email address",
+          "accept": [
+            "email address"
+          ]
+        },
+        {
+          "id": "core_contact.04",
+          "kind": "read_choice",
+          "instruction": "Что просят указать в этой строке?",
+          "cue": "",
+          "stimulus": "CONTACT\nPhone number: ___",
+          "options": [
+            "номер телефона",
+            "адрес",
+            "электронную почту"
+          ],
+          "accept": [
+            "номер телефона"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.05",
+          "kind": "read_choice",
+          "instruction": "Какие данные нужны в этой строке?",
+          "cue": "",
+          "stimulus": "Address: ___",
+          "options": [
+            "адрес",
+            "номер телефона",
+            "имя"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.06",
+          "kind": "read_choice",
+          "instruction": "Куда нужно вписать данные для письма? Что означает эта строка?",
+          "cue": "",
+          "stimulus": "Email address: ___",
+          "options": [
+            "электронная почта",
+            "номер телефона",
+            "почтовый адрес"
+          ],
+          "accept": [
+            "электронная почта"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.07",
+          "kind": "read_choice",
+          "instruction": "Ты хочешь оставить номер, чтобы тебе позвонили. Что означает выделенная строка?",
+          "cue": "",
+          "stimulus": "Name: Ben\nPhone number: 47281",
+          "options": [
+            "номер телефона",
+            "имя",
+            "город"
+          ],
+          "accept": [
+            "номер телефона"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.08",
+          "kind": "read_choice",
+          "instruction": "Это данные гостя. Что обозначает последняя строка?",
+          "cue": "",
+          "stimulus": "Name: Mia\nAddress: 4 Park Street",
+          "options": [
+            "адрес",
+            "возраст",
+            "страна"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.09",
+          "kind": "read_choice",
+          "instruction": "В анкете просят данные для связи. Что означает поле?",
+          "cue": "",
+          "stimulus": "Email address: anna@example.com",
+          "options": [
+            "электронная почта",
+            "имя",
+            "страна"
+          ],
+          "accept": [
+            "электронная почта"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_contact.audio_model_phone_number",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Your phone number, please. — «Ваш номер телефона, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Your phone number, please.",
+          "accept": [
+            "your phone number please"
+          ]
+        },
+        {
+          "id": "core_contact.audio_model_address",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Your address, please. — «Ваш адрес, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Your address, please.",
+          "accept": [
+            "your address please"
+          ]
+        },
+        {
+          "id": "core_contact.audio_model_email_address",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Your email address, please. — «Ваш адрес электронной почты, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Your email address, please.",
+          "accept": [
+            "your email address please"
+          ]
+        },
+        {
+          "id": "core_contact.hear_word_phone_number",
+          "kind": "listen_choice",
+          "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
+          "cue": "Phone number",
+          "stimulus": "",
+          "options": [
+            "адрес",
+            "номер телефона",
+            "электронную почту"
+          ],
+          "accept": [
+            "номер телефона"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.hear_word_address",
+          "kind": "listen_choice",
+          "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
+          "cue": "Address",
+          "stimulus": "",
+          "options": [
+            "номер телефона",
+            "адрес",
+            "имя"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.hear_word_email_address",
+          "kind": "listen_choice",
+          "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
+          "cue": "Email address",
+          "stimulus": "",
+          "options": [
+            "почтовый адрес",
+            "электронную почту",
+            "номер телефона"
+          ],
+          "accept": [
+            "электронную почту"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.hear_phrase_phone_number",
+          "kind": "listen_choice",
+          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
+          "cue": "Your phone number, please.",
+          "stimulus": "",
+          "options": [
+            "номер телефона",
+            "электронную почту",
+            "адрес"
+          ],
+          "accept": [
+            "номер телефона"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.hear_phrase_address",
+          "kind": "listen_choice",
+          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
+          "cue": "Your address, please.",
+          "stimulus": "",
+          "options": [
+            "адрес",
+            "имя",
+            "номер телефона"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.hear_phrase_email_address",
+          "kind": "listen_choice",
+          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
+          "cue": "Your email address, please.",
+          "stimulus": "",
+          "options": [
+            "электронную почту",
+            "номер телефона",
+            "почтовый адрес"
+          ],
+          "accept": [
+            "электронную почту"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        }
+      ]
+    },
+    {
+      "id": "core_when",
+      "title": "Сегодня или завтра",
+      "intro": "Договоримся о простой встрече. Для этого нужны два частых слова: today и tomorrow.",
+      "goal": "Различать сегодня и завтра и кратко отвечать о времени встречи",
+      "outcomes": [
+        "en.a0.listening.01.o02",
+        "en.a0.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "core_when.01",
+          "kind": "model",
+          "instruction": "Today. — «Сегодня». Послушай и повтори.",
+          "cue": "Today.",
+          "accept": [
+            "today"
+          ]
+        },
+        {
+          "id": "core_when.02",
+          "kind": "model",
+          "instruction": "Tomorrow. — «Завтра». Послушай и повтори.",
+          "cue": "Tomorrow.",
+          "accept": [
+            "tomorrow"
+          ]
+        },
+        {
+          "id": "core_when.03",
+          "kind": "recall",
+          "instruction": "Ты можешь прийти на занятие сегодня. Назови день одним словом по-английски.",
+          "cue": "",
+          "accept": [
+            "today"
+          ]
+        },
+        {
+          "id": "core_when.04",
+          "kind": "recall",
+          "instruction": "Сегодня ты занят, а прийти можешь завтра. Назови нужное слово.",
+          "cue": "",
+          "accept": [
+            "tomorrow"
+          ]
+        },
+        {
+          "id": "core_when.context_question",
+          "kind": "model",
+          "instruction": "Today or tomorrow? — «Сегодня или завтра?». Послушай и повтори вопрос. В ответ достаточно назвать подходящий день.",
+          "cue": "Today or tomorrow?",
+          "accept": [
+            "today or tomorrow"
+          ]
+        },
+        {
+          "id": "core_when.05",
+          "kind": "respond",
+          "instruction": "Друг предлагает выбрать день встречи. Ты можешь сегодня. Ответь по-английски.",
+          "cue": "Today or tomorrow?",
+          "accept": [
+            "today"
+          ]
+        },
+        {
+          "id": "core_when.06",
+          "kind": "respond",
+          "instruction": "Собеседник предлагает два дня. Сегодня не получается, ты можешь завтра. Ответь коротко.",
+          "cue": "Today or tomorrow?",
+          "accept": [
+            "tomorrow"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "recognize_actions",
+      "title": "Что делает человек?",
+      "intro": "Привет! Сегодня потренируем узнавание знакомых действий.",
+      "goal": "Потренируем узнавание знакомых действий",
+      "outcomes": [
+        "en.a0.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "id": "recognize_actions.01",
+          "kind": "study",
+          "instruction": "Эти глаголы мы уже встречали. Сейчас различаем их по смыслу, не нужно строить новые предложения.",
+          "cue": "",
+          "stimulus": "read — читать\nwork — работать\nopen — открывать\nclose — закрывать\n",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри примеры и при необходимости задай вопрос."
+        },
+        {
+          "id": "recognize_actions.02",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери, что говорит человек.",
+          "cue": "I read.",
+          "stimulus": "",
+          "options": [
+            "Я работаю",
+            "Я читаю",
+            "Я открываю"
+          ],
+          "accept": [
+            "Я читаю"
+          ],
+          "hint": "Вспомни знакомый глагол."
+        },
+        {
+          "id": "recognize_actions.03",
+          "kind": "read_choice",
+          "instruction": "Какое действие описано?",
+          "cue": "",
+          "stimulus": "I work.",
+          "options": [
+            "работать",
+            "читать",
+            "закрывать"
+          ],
+          "accept": [
+            "работать"
+          ],
+          "hint": "Найди глагол."
+        },
+        {
+          "id": "recognize_actions.04",
+          "kind": "listen_choice",
+          "instruction": "Какое действие попросили выполнить?",
+          "cue": "Open the door.",
+          "stimulus": "",
+          "options": [
+            "Закрыть",
+            "Открыть",
+            "Читать"
+          ],
+          "accept": [
+            "Открыть"
+          ],
+          "hint": "Прислушайся к первому слову."
+        },
+        {
+          "id": "recognize_actions.05",
+          "kind": "read_choice",
+          "instruction": "Что нужно сделать?",
+          "cue": "",
+          "stimulus": "Close the book.",
+          "options": [
+            "Открыть",
+            "Работать",
+            "Закрыть"
+          ],
+          "accept": [
+            "Закрыть"
+          ],
+          "hint": "Вспомни значение действия."
+        }
+      ]
+    }
+  ]
+}

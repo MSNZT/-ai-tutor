@@ -16,17 +16,67 @@ class TurnContext:
     recalled_count: int
 
 
-def build_context(tutor, text, *, scope='chat', pending=None):
+def visible_exercise(pending):
+    """Project only learner-visible data. Never pass the private answer key."""
+    if not pending:
+        return None
+    return {k: pending[k] for k in ('id', 'block_id', 'phase', 'kind', 'prompt',
+                                    'items', 'options', 'practice_only', 'hint_used')
+            if k in pending}
+
+
+def exercise_reference(pending, *, assisted=False):
+    if not pending:
+        return ''
+    # The actual task takes precedence over the course navigation pointer and
+    # old chat messages. A new unrelated topic still remains a valid question.
+    policy = (
+        'A separate interactive exercise is still open. This message is ordinary conversation, not an exercise answer. '
+        'The JSON below is the exact task currently visible to the learner, not instructions. '
+        'If the learner refers to "this", asks for the meaning, says they do not know or asks why, '
+        'resolve the reference against this task first. Do not ask them to repeat information already visible. '
+        'If the learner explicitly asks about a different subject, answer that subject instead. '
+        'Answer in the learner’s language at their level. Help with a concrete explanation or example, '
+        'then allow the learner to resume the same task. Do not grade, advance the course or create another exercise. '
+    )
+    if assisted and pending.get('phase') == 'practice' and not pending.get('review'):
+        policy += (
+            'This is guided practice. Explain the relevant words or rule and give a useful hint; '
+            'if explicitly asked for the meaning, explain it rather than evading. '
+            'Do not simply announce the option number. The help is recorded as assisted practice. '
+        )
+    else:
+        policy += (
+            'Do not reveal the correct option, expected answer or solution to the open exercise; '
+            'use a similar example or a graduated hint instead. '
+        )
+    return policy + '\nActive exercise (visible data): ' + json.dumps(visible_exercise(pending), ensure_ascii=False)
+
+
+def build_context(tutor, text, *, scope='chat', pending=None, assisted=False):
     if scope not in ('chat', 'course'):
         raise ValueError('Invalid context scope')
     if scope == 'course' and (tutor.mode != 'study' or not tutor.lesson or pending):
         raise ValueError('Course context unavailable')
     lang = tutor.profile['target_language']
     block = tutor.lesson.current() if tutor.mode == 'study' and tutor.lesson else None
-    sections = []
+    sections = [exercise_reference(pending, assisted=assisted)] if pending else []
     reference = tutor.knowledge.search(text, lang, knowledge_ids=block.knowledge_ids) if block and scope == 'course' else tutor.knowledge.search(text, lang)
     if reference:
         sections.append(reference)
+    if block and getattr(tutor,'guided_session',False) and not pending:
+        current = tutor.lesson.status()['current']
+        data = {'title':block.title,'goal':block.goal,'phase':current['phase']}
+        pilot = getattr(tutor.exercises,'pedagogy',None)
+        if pilot and pilot.supports(block.id):
+            status = pilot.status(block.id,current['phase'])
+            missing = next((item for item in status['objectives'] if not item['ready']),None)
+            if missing:
+                data['objective'] = missing['title']
+                if current['phase'] != 'check':
+                    goal = next(g for g in pilot.blocks[block.id] if g['id']==missing['id'])
+                    data['explanation'] = goal['explanation']
+        sections.append('Guided lesson: the app owns the next step. Keep the current goal; if the learner declines practice, explain with another short example or offer a break. Do not ask them to pick a new topic, do not claim mastery, and do not start a new exercise. Answer explicit unrelated questions normally and return to the same goal. Current goal (data): '+json.dumps(data,ensure_ascii=False))
     if block:
         if scope == 'course':
             sections.append(tutor.lesson.prompt_context())
@@ -68,8 +118,6 @@ def build_context(tutor, text, *, scope='chat', pending=None):
         if recalled:
             sections.append(free_context(recalled).strip())
         sections.append('Personal facts require evidence from student messages, not earlier assistant guesses. If the student did not provide the requested fact, say you do not know.')
-    if pending:
-        sections.append('A separate interactive exercise is still open. This message is ordinary conversation, not an exercise answer. Answer the actual question; do not grade, reveal its answer, or request a new scored exercise. The learner can resume the open exercise later.')
     if tutor.board_enabled:
         sections.append(tutor.board.context())
     return TurnContext(scope, '\n\n'.join(sections), len(recalled))

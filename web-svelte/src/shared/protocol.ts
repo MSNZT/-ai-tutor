@@ -1,0 +1,15 @@
+export type Page='home'|'course'|'talk'|'words'|'review'|'progress'|'profiles'|'settings'|'more';
+export type ReplyMode='voice'|'text';
+export interface Request {event?:'request'; id:number;kind:string;actions:string[];text?:string;audio?:string;max_seconds?:number;auto_send?:boolean;silence_ms?:number}
+export interface SessionStatus {running:boolean;generation:number;seq:number;requires_transcript_consent?:boolean}
+export interface TutorEvent {event:string;seq:number;id?:number|string;kind?:string;actions?:string[];phase?:string;title?:string;lines?:string[];prompt?:string;stimulus?:string;options?:string[];oral?:boolean;has_audio?:boolean;text?:string;input_mode?:string;reason?:string;code?:number;next_phase_title?:string;next_lesson_title?:string;lesson_completed?:number;lesson_total?:number;lesson_title?:string;completed?:number;total?:number}
+export interface Lesson {id:string;title:string;goal:string;completed_steps:number;steps:number;status:string}
+export interface Profile {id:string;name:string;study_level:string;preferred_name?:string|null}
+export interface VocabularyItem {expression:string;translation:string}
+export interface MemoryFact {id:string;text:string;share_cloud:boolean}
+export interface Dashboard {memory?:MemoryFact[];profile:string|null;level:string;profiles:Profile[];available_levels:string[];current?:{lesson?:Lesson;topics?:{title:string}[]};phases:{id:string;title:string;lessons:Lesson[]}[];totals:{completed_lessons:number;lessons:number;completed_steps:number;steps:number};vocabulary:VocabularyItem[];learning?:{introduced_skills:number;modes:{title:string;verified:number;unverified:number;needs_review:number;recovery_due:number}[]}}
+export interface Review {due?:number;message:string;card?:{id:string;prompt:string;answer?:string;revealed:boolean}}
+export interface Preferences {share_transcript:boolean;manual_send:boolean;confirm:boolean;silence_ms:number;show_text:boolean;tts_voice:string;speech_speed:number;switch_pause:number}
+export interface Progress {done:number;total:number;label:string;title:string}
+export interface Outcome {title:string;detail:string;profile:string|null;level:string}
+export const defaultPreferences:Preferences={share_transcript:false,manual_send:true,confirm:false,silence_ms:2500,show_text:true,tts_voice:'M1',speech_speed:.95,switch_pause:50};

@@ -1,0 +1,925 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "core_people",
+      "title": "Люди рядом с нами",
+      "intro": "На семейной фотографии можно назвать не только маму и папу. Сегодня разберём, как говорить о брате, друге и семье в целом.",
+      "goal": "Называть близких людей и понимать простые подписи о семье",
+      "outcomes": [
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "core_people.01",
+          "kind": "model",
+          "instruction": "Brother — брат. Например, This is my brother — это мой брат. Послушай и повтори само слово или выражение.",
+          "cue": "Brother",
+          "accept": [
+            "brother"
+          ]
+        },
+        {
+          "id": "core_people.02",
+          "kind": "model",
+          "instruction": "Friend — друг или подруга. Например, This is my friend — это мой друг или подруга. Послушай и повтори само слово или выражение.",
+          "cue": "Friend",
+          "accept": [
+            "friend"
+          ]
+        },
+        {
+          "id": "core_people.03",
+          "kind": "model",
+          "instruction": "Family — семья. Например, My family — моя семья. Послушай и повтори само слово или выражение.",
+          "cue": "Family",
+          "accept": [
+            "family"
+          ]
+        },
+        {
+          "id": "core_people.04",
+          "kind": "recall",
+          "instruction": "Ты подписываешь семейную фотографию. Как по-английски назвать брата одним словом?",
+          "cue": "",
+          "accept": [
+            "brother"
+          ]
+        },
+        {
+          "id": "core_people.05",
+          "kind": "recall",
+          "instruction": "Ты представляешь знакомого: это твой друг. Назови слово «друг».",
+          "cue": "",
+          "accept": [
+            "friend"
+          ]
+        },
+        {
+          "id": "core_people.06",
+          "kind": "recall",
+          "instruction": "Как назвать по-английски всю семью одним словом?",
+          "cue": "",
+          "accept": [
+            "family"
+          ]
+        },
+        {
+          "id": "core_people.context_question",
+          "kind": "model",
+          "instruction": "Who is this? — «Кто это?». Это короткий вопрос собеседника. Послушай и повтори.",
+          "cue": "Who is this?",
+          "accept": [
+            "who is this"
+          ]
+        },
+        {
+          "id": "core_people.context_brother",
+          "kind": "model",
+          "instruction": "This is my brother. — «это мой брат». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "This is my brother.",
+          "accept": [
+            "this is my brother"
+          ]
+        },
+        {
+          "id": "core_people.context_friend",
+          "kind": "model",
+          "instruction": "This is my friend. — «это мой друг». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "This is my friend.",
+          "accept": [
+            "this is my friend"
+          ]
+        },
+        {
+          "id": "core_people.context_family",
+          "kind": "model",
+          "instruction": "This is my family. — «это моя семья». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "This is my family.",
+          "accept": [
+            "this is my family"
+          ]
+        },
+        {
+          "id": "core_people.07",
+          "kind": "respond",
+          "instruction": "На семейной фотографии ты показываешь брата. Ответь собеседнику.",
+          "cue": "Who is this?",
+          "accept": [
+            "this is my brother"
+          ]
+        },
+        {
+          "id": "core_people.08",
+          "kind": "respond",
+          "instruction": "Покажи знакомого на фотографии: это твой друг. Ответь по-английски.",
+          "cue": "Who is this?",
+          "accept": [
+            "this is my friend"
+          ]
+        },
+        {
+          "id": "core_people.09",
+          "kind": "respond",
+          "instruction": "Собеседник видит фотографию всей семьи. Представь своих родных одной короткой фразой.",
+          "cue": "Who is this?",
+          "accept": [
+            "this is my family"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core_room",
+      "title": "В комнате",
+      "intro": "Представь, что ты в комнате, где нужно найти место для книги и сесть. Разберём три полезных названия предметов.",
+      "goal": "Называть обычные предметы комнаты и понимать просьбы о них",
+      "outcomes": [
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "core_room.01",
+          "kind": "model",
+          "instruction": "Table — стол. Например, This is a table — это стол. Послушай и повтори само слово или выражение.",
+          "cue": "Table",
+          "accept": [
+            "table"
+          ]
+        },
+        {
+          "id": "core_room.02",
+          "kind": "model",
+          "instruction": "Chair — стул. Например, This is a chair — это стул. Послушай и повтори само слово или выражение.",
+          "cue": "Chair",
+          "accept": [
+            "chair"
+          ]
+        },
+        {
+          "id": "core_room.03",
+          "kind": "model",
+          "instruction": "Window — окно. Например, Open the window — открой окно. Послушай и повтори само слово или выражение.",
+          "cue": "Window",
+          "accept": [
+            "window"
+          ]
+        },
+        {
+          "id": "core_room.04",
+          "kind": "recall",
+          "instruction": "Книгу положили на стол. Назови сам предмет одним английским словом.",
+          "cue": "",
+          "accept": [
+            "table"
+          ]
+        },
+        {
+          "id": "core_room.05",
+          "kind": "recall",
+          "instruction": "Тебе предлагают сесть на стул. Как называется этот предмет по-английски?",
+          "cue": "",
+          "accept": [
+            "chair"
+          ]
+        },
+        {
+          "id": "core_room.06",
+          "kind": "recall",
+          "instruction": "В комнате стало душно. Как называется окно по-английски?",
+          "cue": "",
+          "accept": [
+            "window"
+          ]
+        },
+        {
+          "id": "core_room.context_question",
+          "kind": "model",
+          "instruction": "What is this? — «Что это?». Это короткий вопрос собеседника. Послушай и повтори.",
+          "cue": "What is this?",
+          "accept": [
+            "what is this"
+          ]
+        },
+        {
+          "id": "core_room.context_table",
+          "kind": "model",
+          "instruction": "It's a table. — «это стол». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "It's a table.",
+          "accept": [
+            "it's a table"
+          ]
+        },
+        {
+          "id": "core_room.context_chair",
+          "kind": "model",
+          "instruction": "It's a chair. — «это стул». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "It's a chair.",
+          "accept": [
+            "it's a chair"
+          ]
+        },
+        {
+          "id": "core_room.context_window",
+          "kind": "model",
+          "instruction": "It's a window. — «это окно». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "It's a window.",
+          "accept": [
+            "it's a window"
+          ]
+        },
+        {
+          "id": "core_room.07",
+          "kind": "respond",
+          "instruction": "Собеседник указывает на стол. Назови предмет полной короткой фразой.",
+          "cue": "What is this?",
+          "accept": [
+            "it's a table"
+          ]
+        },
+        {
+          "id": "core_room.08",
+          "kind": "respond",
+          "instruction": "Собеседник указывает на стул. Ответь, что это за предмет.",
+          "cue": "What is this?",
+          "accept": [
+            "it's a chair"
+          ]
+        },
+        {
+          "id": "core_room.09",
+          "kind": "respond",
+          "instruction": "Собеседник показывает на окно. Ответь по-английски.",
+          "cue": "What is this?",
+          "accept": [
+            "it's a window"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core_colours",
+      "title": "Чёрный и белый",
+      "intro": "Мы уже знаем несколько цветов. Добавим ещё два, чтобы различать обычные вещи.",
+      "goal": "Назвать два распространённых цвета и различить предметы по цвету",
+      "outcomes": [
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "core_colours.01",
+          "kind": "model",
+          "instruction": "Black — чёрный. Например, A black pen — чёрная ручка. Послушай и повтори само слово или выражение.",
+          "cue": "Black",
+          "accept": [
+            "black"
+          ]
+        },
+        {
+          "id": "core_colours.02",
+          "kind": "model",
+          "instruction": "White — белый. Например, A white cup — белая чашка. Послушай и повтори само слово или выражение.",
+          "cue": "White",
+          "accept": [
+            "white"
+          ]
+        },
+        {
+          "id": "core_colours.03",
+          "kind": "recall",
+          "instruction": "На столе лежит чёрная ручка. Назови её цвет по-английски.",
+          "cue": "",
+          "accept": [
+            "black"
+          ]
+        },
+        {
+          "id": "core_colours.04",
+          "kind": "recall",
+          "instruction": "Тебе показывают белую чашку. Назови цвет.",
+          "cue": "",
+          "accept": [
+            "white"
+          ]
+        },
+        {
+          "id": "core_colours.context_question",
+          "kind": "model",
+          "instruction": "What colour is it? — «Какого это цвета?». Это короткий вопрос собеседника. Послушай и повтори.",
+          "cue": "What colour is it?",
+          "accept": [
+            "what colour is it"
+          ]
+        },
+        {
+          "id": "core_colours.context_black",
+          "kind": "model",
+          "instruction": "It's black. — «это чёрное». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "It's black.",
+          "accept": [
+            "it's black"
+          ]
+        },
+        {
+          "id": "core_colours.context_white",
+          "kind": "model",
+          "instruction": "It's white. — «это белое». Так можно ответить в разговоре. Послушай и повтори.",
+          "cue": "It's white.",
+          "accept": [
+            "it's white"
+          ]
+        },
+        {
+          "id": "core_colours.05",
+          "kind": "respond",
+          "instruction": "Собеседник спрашивает о цвете чёрной сумки. Ответь ему короткой фразой.",
+          "cue": "What colour is it?",
+          "accept": [
+            "it's black"
+          ]
+        },
+        {
+          "id": "core_colours.06",
+          "kind": "respond",
+          "instruction": "Собеседник спрашивает о цвете белой чашки. Ответь по-английски.",
+          "cue": "What colour is it?",
+          "accept": [
+            "it's white"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core_actions",
+      "title": "Что нужно сделать",
+      "intro": "В разговоре и на занятии часто встречаются короткие глаголы. Будем узнавать их в понятных ситуациях.",
+      "goal": "Понимать частые действия в простых сообщениях и инструкциях",
+      "outcomes": [
+        "en.a0.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "id": "core_actions.01",
+          "kind": "model",
+          "instruction": "Go — идти, ехать. Например, Go home — иди домой. Послушай и повтори само слово или выражение.",
+          "cue": "Go",
+          "accept": [
+            "go"
+          ]
+        },
+        {
+          "id": "core_actions.02",
+          "kind": "model",
+          "instruction": "Eat — есть. Например, I eat an apple — я ем яблоко. Послушай и повтори само слово или выражение.",
+          "cue": "Eat",
+          "accept": [
+            "eat"
+          ]
+        },
+        {
+          "id": "core_actions.03",
+          "kind": "model",
+          "instruction": "Write — писать. Например, Write your name — напиши своё имя. Послушай и повтори само слово или выражение.",
+          "cue": "Write",
+          "accept": [
+            "write"
+          ]
+        },
+        {
+          "id": "core_actions.04",
+          "kind": "model",
+          "instruction": "Listen — слушать. Например, Listen, please — послушай, пожалуйста. Послушай и повтори само слово или выражение.",
+          "cue": "Listen",
+          "accept": [
+            "listen"
+          ]
+        },
+        {
+          "id": "core_actions.05",
+          "kind": "model",
+          "instruction": "Speak — говорить. Например, I speak English — я говорю по-английски. Послушай и повтори само слово или выражение.",
+          "cue": "Speak",
+          "accept": [
+            "speak"
+          ]
+        },
+        {
+          "id": "core_actions.06",
+          "kind": "model",
+          "instruction": "Help — помогать, помощь. Например, Help me, please — помоги мне, пожалуйста. Послушай и повтори само слово или выражение.",
+          "cue": "Help",
+          "accept": [
+            "help"
+          ]
+        },
+        {
+          "id": "core_actions.07",
+          "kind": "read_choice",
+          "instruction": "Что предлагают сделать?",
+          "cue": "",
+          "stimulus": "Go home.",
+          "options": [
+            "идти домой",
+            "читать дома",
+            "остаться дома"
+          ],
+          "accept": [
+            "идти домой"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.08",
+          "kind": "read_choice",
+          "instruction": "Какое действие описано?",
+          "cue": "",
+          "stimulus": "I eat an apple.",
+          "options": [
+            "ем",
+            "пью",
+            "читаю"
+          ],
+          "accept": [
+            "ем"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.09",
+          "kind": "read_choice",
+          "instruction": "Что просят сделать в анкете?",
+          "cue": "",
+          "stimulus": "Write your name.",
+          "options": [
+            "написать имя",
+            "назвать город",
+            "прочитать книгу"
+          ],
+          "accept": [
+            "написать имя"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.10",
+          "kind": "read_choice",
+          "instruction": "Что нужно сделать?",
+          "cue": "",
+          "stimulus": "Listen, please.",
+          "options": [
+            "послушать",
+            "написать",
+            "уйти"
+          ],
+          "accept": [
+            "послушать"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.11",
+          "kind": "read_choice",
+          "instruction": "Что сообщает человек?",
+          "cue": "",
+          "stimulus": "I speak English.",
+          "options": [
+            "говорю по-английски",
+            "читаю книгу",
+            "слушаю музыку"
+          ],
+          "accept": [
+            "говорю по-английски"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.12",
+          "kind": "read_choice",
+          "instruction": "Что означает просьба?",
+          "cue": "",
+          "stimulus": "Help me, please.",
+          "options": [
+            "помоги мне",
+            "послушай меня",
+            "напиши имя"
+          ],
+          "accept": [
+            "помоги мне"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.13",
+          "kind": "read_choice",
+          "instruction": "Что сообщает человек о себе?",
+          "cue": "",
+          "stimulus": "I go to school.",
+          "options": [
+            "хожу в школу",
+            "работаю в школе",
+            "пишу в школе"
+          ],
+          "accept": [
+            "хожу в школу"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.14",
+          "kind": "read_choice",
+          "instruction": "Что просят сделать?",
+          "cue": "",
+          "stimulus": "Eat, please.",
+          "options": [
+            "поесть",
+            "послушать",
+            "написать"
+          ],
+          "accept": [
+            "поесть"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.15",
+          "kind": "read_choice",
+          "instruction": "Что нужно сделать на занятии?",
+          "cue": "",
+          "stimulus": "Write the number.",
+          "options": [
+            "написать число",
+            "сказать привет",
+            "послушать число"
+          ],
+          "accept": [
+            "написать число"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.16",
+          "kind": "read_choice",
+          "instruction": "Что просят сделать перед ответом?",
+          "cue": "",
+          "stimulus": "Listen to me.",
+          "options": [
+            "послушать меня",
+            "помочь мне",
+            "подойти ко мне"
+          ],
+          "accept": [
+            "послушать меня"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.17",
+          "kind": "read_choice",
+          "instruction": "Что просит человек?",
+          "cue": "",
+          "stimulus": "Speak, please.",
+          "options": [
+            "говорить",
+            "писать",
+            "есть"
+          ],
+          "accept": [
+            "говорить"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.18",
+          "kind": "read_choice",
+          "instruction": "Что сообщает человек?",
+          "cue": "",
+          "stimulus": "I help my friend.",
+          "options": [
+            "помогаю другу",
+            "слушаю друга",
+            "ищу друга"
+          ],
+          "accept": [
+            "помогаю другу"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
+          "id": "core_actions.audio_model_go",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Go home. — «Иди домой.». Послушай и повтори короткий пример.",
+          "cue": "Go home.",
+          "accept": [
+            "go home"
+          ]
+        },
+        {
+          "id": "core_actions.audio_model_eat",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Eat, please. — «Поешь, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Eat, please.",
+          "accept": [
+            "eat please"
+          ]
+        },
+        {
+          "id": "core_actions.audio_model_write",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Write your name. — «Напиши своё имя.». Послушай и повтори короткий пример.",
+          "cue": "Write your name.",
+          "accept": [
+            "write your name"
+          ]
+        },
+        {
+          "id": "core_actions.audio_model_listen",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Listen, please. — «Послушай, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Listen, please.",
+          "accept": [
+            "listen please"
+          ]
+        },
+        {
+          "id": "core_actions.audio_model_speak",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Speak, please. — «Говори, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Speak, please.",
+          "accept": [
+            "speak please"
+          ]
+        },
+        {
+          "id": "core_actions.audio_model_help",
+          "kind": "model",
+          "instruction": "В этой ситуации можно услышать Help me, please. — «Помоги мне, пожалуйста.». Послушай и повтори короткий пример.",
+          "cue": "Help me, please.",
+          "accept": [
+            "help me please"
+          ]
+        },
+        {
+          "id": "core_actions.hear_word_go",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Go",
+          "stimulus": "",
+          "options": [
+            "писать",
+            "идти",
+            "слушать"
+          ],
+          "accept": [
+            "идти"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_word_eat",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Eat",
+          "stimulus": "",
+          "options": [
+            "пить",
+            "есть",
+            "читать"
+          ],
+          "accept": [
+            "есть"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_word_write",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Write",
+          "stimulus": "",
+          "options": [
+            "говорить",
+            "писать",
+            "слушать"
+          ],
+          "accept": [
+            "писать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_word_listen",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Listen",
+          "stimulus": "",
+          "options": [
+            "писать",
+            "слушать",
+            "есть"
+          ],
+          "accept": [
+            "слушать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_word_speak",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Speak",
+          "stimulus": "",
+          "options": [
+            "слушать",
+            "говорить",
+            "писать"
+          ],
+          "accept": [
+            "говорить"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_word_help",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое английское слово и выбери действие.",
+          "cue": "Help",
+          "stimulus": "",
+          "options": [
+            "слушать",
+            "помогать",
+            "писать"
+          ],
+          "accept": [
+            "помогать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_go",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Go home.",
+          "stimulus": "",
+          "options": [
+            "идти",
+            "слушать",
+            "писать"
+          ],
+          "accept": [
+            "идти"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_eat",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Eat, please.",
+          "stimulus": "",
+          "options": [
+            "есть",
+            "читать",
+            "пить"
+          ],
+          "accept": [
+            "есть"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_write",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Write your name.",
+          "stimulus": "",
+          "options": [
+            "писать",
+            "слушать",
+            "говорить"
+          ],
+          "accept": [
+            "писать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_listen",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Listen, please.",
+          "stimulus": "",
+          "options": [
+            "слушать",
+            "есть",
+            "писать"
+          ],
+          "accept": [
+            "слушать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_speak",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Speak, please.",
+          "stimulus": "",
+          "options": [
+            "говорить",
+            "писать",
+            "слушать"
+          ],
+          "accept": [
+            "говорить"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_actions.hear_phrase_help",
+          "kind": "listen_choice",
+          "instruction": "Собеседник просит выполнить действие. Послушай и выбери, какое.",
+          "cue": "Help me, please.",
+          "stimulus": "",
+          "options": [
+            "помогать",
+            "писать",
+            "слушать"
+          ],
+          "accept": [
+            "помогать"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        }
+      ]
+    },
+    {
+      "id": "core_order",
+      "title": "Ещё один заказ",
+      "intro": "Ты уже знаешь, как попросить воду или чай. Теперь попробуем заказать кофе или хлеб.",
+      "goal": "Выбрать знакомый напиток или еду и вежливо попросить их",
+      "outcomes": [
+        "en.a0.pragmatics.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "core_order.01",
+          "kind": "model",
+          "instruction": "Coffee, please. — «Кофе, пожалуйста». Послушай и повтори.",
+          "cue": "Coffee, please.",
+          "accept": [
+            "coffee please"
+          ]
+        },
+        {
+          "id": "core_order.02",
+          "kind": "model",
+          "instruction": "Bread, please. — «Хлеб, пожалуйста». Послушай и повтори.",
+          "cue": "Bread, please.",
+          "accept": [
+            "bread please"
+          ]
+        },
+        {
+          "id": "core_order.03",
+          "kind": "recall",
+          "instruction": "В кафе ты хочешь кофе. Попроси его вежливо.",
+          "cue": "",
+          "accept": [
+            "coffee please"
+          ]
+        },
+        {
+          "id": "core_order.04",
+          "kind": "recall",
+          "instruction": "За столом тебе нужен хлеб. Попроси его по-английски.",
+          "cue": "",
+          "accept": [
+            "bread please"
+          ]
+        },
+        {
+          "id": "core_order.05",
+          "kind": "respond",
+          "instruction": "Ты в кафе и хочешь заказать кофе. Ответь на вопрос сотрудника.",
+          "cue": "What would you like?",
+          "accept": [
+            "coffee please"
+          ]
+        },
+        {
+          "id": "core_order.06",
+          "kind": "respond",
+          "instruction": "Ты выбираешь еду к заказу. Хочешь хлеб. Ответь на вопрос сотрудника.",
+          "cue": "What would you like?",
+          "accept": [
+            "bread please"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "read_familiar",
+      "title": "Читаем знакомые слова",
+      "intro": "Привет! Сегодня научимся понимать написанные названия предметов и цветов. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Научимся понимать написанные названия предметов и цветов",
+      "outcomes": [
+        "en.a0.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "read_familiar.01",
+          "kind": "study",
+          "instruction": "В коротких списках и подписях можно понять смысл без перевода каждого элемента. Эти слова мы уже слышали и произносили.",
+          "cue": "",
+          "stimulus": "pen — ручка\nbook — книга\ncup — чашка\nred — красный\nblue — синий",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "read_familiar.02",
+          "kind": "read_choice",
+          "instruction": "Выбери значение написанного слова.",
+          "cue": "",
+          "stimulus": "cup",
+          "options": [
+            "книга",
+            "чашка",
+            "ручка"
+          ],
+          "accept": [
+            "чашка"
+          ],
+          "hint": "Вспомни предметы на столе."
+        },
+        {
+          "id": "read_familiar.03",
+          "kind": "read_choice",
+          "instruction": "Какой предмет указан в списке?",
+          "cue": "",
+          "stimulus": "pen",
+          "options": [
+            "ручка",
+            "дверь",
+            "чашка"
+          ],
+          "accept": [
+            "ручка"
+          ],
+          "hint": "Вспомни слово для ручки."
+        },
+        {
+          "id": "read_familiar.04",
+          "kind": "read_choice",
+          "instruction": "Что нужно взять?",
+          "cue": "",
+          "stimulus": "a red pen",
+          "options": [
+            "синюю ручку",
+            "красную ручку",
+            "красную книгу"
+          ],
+          "accept": [
+            "красную ручку"
+          ],
+          "hint": "Сначала определи цвет, затем предмет."
+        },
+        {
+          "id": "read_familiar.05",
+          "kind": "read_choice",
+          "instruction": "Выбери значение подписи.",
+          "cue": "",
+          "stimulus": "a blue pen",
+          "options": [
+            "синяя ручка",
+            "красная ручка",
+            "синяя книга"
+          ],
+          "accept": [
+            "синяя ручка"
+          ],
+          "hint": "Прочитай цвет и предмет."
+        }
+      ]
+    },
+    {
+      "id": "hear_th",
+      "title": "Два звука TH",
+      "intro": "Привет! Сегодня потренируем различение звонкого и глухого th. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем различение звонкого и глухого th",
+      "outcomes": [
+        "en.a0.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "hear_th.01",
+          "kind": "study",
+          "instruction": "У обоих звуков кончик языка близко к передним зубам. В первом случае выдыхай воздух без голоса, во втором добавь голос. В русской речи нет точного эквивалента.",
+          "cue": "",
+          "stimulus": "think — думать: /θ/\nthis — это: /ð/\nГлухой /θ/ · звонкий /ð/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "hear_th.02",
+          "kind": "model",
+          "instruction": "Послушай think и попробуй повторить с глухим звуком.",
+          "cue": "Think.",
+          "accept": [
+            "think"
+          ]
+        },
+        {
+          "id": "hear_th.03",
+          "kind": "model",
+          "instruction": "Послушай this. Здесь звук звонкий.",
+          "cue": "This.",
+          "accept": [
+            "this"
+          ]
+        },
+        {
+          "id": "hear_th.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай слово. Какое знакомое написание соответствует услышанному?",
+          "cue": "This.",
+          "stimulus": "",
+          "options": [
+            "think",
+            "this"
+          ],
+          "accept": [
+            "this"
+          ],
+          "hint": "Сравни начало и звучание слова."
+        },
+        {
+          "id": "hear_th.05",
+          "kind": "listen_choice",
+          "instruction": "Какое слово прозвучало?",
+          "cue": "Think.",
+          "stimulus": "",
+          "options": [
+            "this",
+            "think"
+          ],
+          "accept": [
+            "think"
+          ],
+          "hint": "Прислушайся к первому звуку."
+        }
+      ]
+    },
+    {
+      "id": "hear_w_v",
+      "title": "W и V на слух",
+      "intro": "Привет! Сегодня потренируем различение w и v. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем различение w и v",
+      "outcomes": [
+        "en.a0.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "hear_w_v.01",
+          "kind": "study",
+          "instruction": "Для w округли губы, зубы не касаются губы. Для v верхние зубы слегка касаются нижней губы, слышна вибрация.",
+          "cue": "",
+          "stimulus": "west — запад, /w/\nvest — жилет, /v/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "hear_w_v.02",
+          "kind": "model",
+          "instruction": "Послушай west. Попробуй округлить губы в начале.",
+          "cue": "West.",
+          "accept": [
+            "west"
+          ]
+        },
+        {
+          "id": "hear_w_v.03",
+          "kind": "model",
+          "instruction": "Послушай vest. Верхние зубы у нижней губы.",
+          "cue": "Vest.",
+          "accept": [
+            "vest"
+          ]
+        },
+        {
+          "id": "hear_w_v.04",
+          "kind": "listen_choice",
+          "instruction": "Какое слово услышал?",
+          "cue": "Vest.",
+          "stimulus": "",
+          "options": [
+            "west",
+            "vest"
+          ],
+          "accept": [
+            "vest"
+          ],
+          "hint": "Сравни начальный звук."
+        },
+        {
+          "id": "hear_w_v.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай второй образец.",
+          "cue": "West.",
+          "stimulus": "",
+          "options": [
+            "vest",
+            "west"
+          ],
+          "accept": [
+            "west"
+          ],
+          "hint": "Округлённые губы соответствуют w."
+        }
+      ]
+    },
+    {
+      "id": "hear_vowels",
+      "title": "Короткий и долгий гласный",
+      "intro": "Привет! Сегодня потренируем различение гласных в ship и sheep. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем различение гласных в ship и sheep",
+      "outcomes": [
+        "en.a0.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "hear_vowels.01",
+          "kind": "study",
+          "instruction": "Разница между этими гласными не сводится к длине: у первого язык немного ниже и расслабленнее, второй обычно более напряжённый и долгий.",
+          "cue": "",
+          "stimulus": "ship — корабль, /ʃɪp/\nsheep — овца, /ʃiːp/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "hear_vowels.02",
+          "kind": "model",
+          "instruction": "Послушай ship, повтори.",
+          "cue": "Ship.",
+          "accept": [
+            "ship"
+          ]
+        },
+        {
+          "id": "hear_vowels.03",
+          "kind": "model",
+          "instruction": "Послушай sheep, повтори.",
+          "cue": "Sheep.",
+          "accept": [
+            "sheep"
+          ]
+        },
+        {
+          "id": "hear_vowels.04",
+          "kind": "listen_choice",
+          "instruction": "Что ты услышал?",
+          "cue": "Sheep.",
+          "stimulus": "",
+          "options": [
+            "ship",
+            "sheep"
+          ],
+          "accept": [
+            "sheep"
+          ],
+          "hint": "Сравни качество и длительность гласного."
+        },
+        {
+          "id": "hear_vowels.05",
+          "kind": "listen_choice",
+          "instruction": "Какое слово сейчас?",
+          "cue": "Ship.",
+          "stimulus": "",
+          "options": [
+            "sheep",
+            "ship"
+          ],
+          "accept": [
+            "ship"
+          ],
+          "hint": "Вспомни более короткий расслабленный гласный."
+        }
+      ]
+    },
+    {
+      "id": "say_contrasts",
+      "title": "Произносим знакомые контрасты",
+      "intro": "Привет! Сегодня потренируем произношение трёх пар звуков. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем произношение трёх пар звуков",
+      "outcomes": [
+        "en.a0.phonology.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "say_contrasts.01",
+          "kind": "study",
+          "instruction": "Сейчас повторяем контрасты. Слушай образец, произноси без спешки. Совпадение расшифровки с ожидаемым словом не является акустической оценкой.",
+          "cue": "",
+          "stimulus": "think / this — без голоса / с голосом\nwest / vest — губы / зубы у губы\nship / sheep — два качества гласного",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "say_contrasts.02",
+          "kind": "model",
+          "instruction": "Послушай два слова, произнеси их раздельно.",
+          "cue": "Think, this.",
+          "accept": [
+            "think this"
+          ]
+        },
+        {
+          "id": "say_contrasts.03",
+          "kind": "model",
+          "instruction": "Повтори пару west и vest, меняя начальный звук.",
+          "cue": "West, vest.",
+          "accept": [
+            "west vest"
+          ]
+        },
+        {
+          "id": "say_contrasts.04",
+          "kind": "model",
+          "instruction": "Повтори пару ship и sheep.",
+          "cue": "Ship, sheep.",
+          "accept": [
+            "ship sheep"
+          ]
+        },
+        {
+          "id": "say_contrasts.05",
+          "kind": "model",
+          "instruction": "Теперь поменяем порядок. Послушай и повтори.",
+          "cue": "Vest, west.",
+          "accept": [
+            "vest west"
+          ]
+        },
+        {
+          "id": "say_contrasts.06",
+          "kind": "recall",
+          "instruction": "Произнеси сначала жилет, затем запад. Следи за положением губ.",
+          "cue": "",
+          "accept": [
+            "vest west"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "word_stress",
+      "title": "Ударение в слове",
+      "intro": "Привет! Сегодня потренируем ударение в знакомых английских словах. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем ударение в знакомых английских словах",
+      "outcomes": [
+        "en.a0.phonology.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "word_stress.01",
+          "kind": "study",
+          "instruction": "Ударный слог выделяется голосом, обычно звучит отчётливее и дольше. В этих знакомых словах ударение разное. Заглавные буквы на доске только показывают ударение, так писать слова не нужно.",
+          "cue": "",
+          "stimulus": "TEA-cher — teacher (учитель)\naf-ter-NOON — afternoon (день после полудня)",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "word_stress.02",
+          "kind": "model",
+          "instruction": "Послушай teacher, выдели первый слог.",
+          "cue": "Teacher.",
+          "accept": [
+            "teacher"
+          ]
+        },
+        {
+          "id": "word_stress.03",
+          "kind": "model",
+          "instruction": "Послушай afternoon, выдели последний слог.",
+          "cue": "Afternoon.",
+          "accept": [
+            "afternoon"
+          ]
+        },
+        {
+          "id": "word_stress.04",
+          "kind": "recall",
+          "instruction": "Скажи «учитель», выделяя первый слог.",
+          "cue": "",
+          "accept": [
+            "teacher"
+          ]
+        },
+        {
+          "id": "word_stress.05",
+          "kind": "recall",
+          "instruction": "Скажи английское слово для второй половины дня, выделяя последний слог.",
+          "cue": "",
+          "accept": [
+            "afternoon"
+          ]
+        }
+      ]
+    }
+  ]
+}

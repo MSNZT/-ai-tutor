@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "Формы be зависят от подлежащего: I am, he/she/it is, you/we/they are. В речи I'm, she's, they're естественны."
+      "text": "Глагол to be означает «быть». В настоящем времени он имеет три формы: am, is и are. Выбор зависит от подлежащего: I am, he, she, it — is, you, we, they — are. В разговоре часто используют сокращения: I'm, she's, they're."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "cloze",
       "modality": "text",
-      "prompt": "Вставь am/is/are: I ___ ready. He ___ here. They ___ late.",
+      "prompt": "Вставь am, is или are в каждый пропуск: I ___ ready. He ___ here. They ___ late.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что мы дома.",
+      "prompt": "Напиши по-английски, что мы дома.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "cloze",
       "modality": "text",
-      "prompt": "Вставь форму be: You ___ tired. It ___ cold.",
+      "prompt": "Вставь подходящие формы глагола to be: You ___ tired. It ___ cold.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

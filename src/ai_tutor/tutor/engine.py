@@ -263,7 +263,8 @@ class Tutor:
         routing_s = perf_counter() - route_start if plan else 0.0
         if plan and plan.action=='conversation_practice' and practice:
             return practice_output(practice.start(text),'conversation_practice',1)
-        context = build_context(self, text, scope=plan.scope if plan else scope, pending=pending)
+        assisted = bool(pending and plan and plan.action == 'exercise_help')
+        context = build_context(self, text, scope=plan.scope if plan else scope, pending=pending, assisted=assisted)
         reference = context.reference
         self.last_metrics = {}
         self.last_board_events = []
@@ -479,6 +480,9 @@ class Tutor:
             print()
             if not response:
                 raise RuntimeError("Empty LLM response")
+
+            if assisted:
+                self.exercises.mark_assisted(pending['id'])
 
             # A completed text response is committed before final audio synthesis/drain.
             # A Ctrl+C during an unfinished LLM response does not create a completed turn.

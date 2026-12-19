@@ -336,6 +336,150 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.028",
+      "expression": "literacy",
+      "meaning_ru": "грамотность, способность читать и писать",
+      "pos": "noun",
+      "example": "The programme aims to improve literacy.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.029",
+      "expression": "achievement",
+      "meaning_ru": "достижение, результат деятельности",
+      "pos": "noun",
+      "example": "Completing the project was a major achievement.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.030",
+      "expression": "educational background",
+      "meaning_ru": "образовательный опыт, полученное образование",
+      "pos": "collocation",
+      "example": "Applicants have different educational backgrounds.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.031",
+      "expression": "dropout rate",
+      "meaning_ru": "доля прекративших обучение",
+      "pos": "collocation",
+      "example": "The college reduced its dropout rate.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.032",
+      "expression": "energy efficiency",
+      "meaning_ru": "энергоэффективность",
+      "pos": "collocation",
+      "example": "Better insulation improves energy efficiency.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.033",
+      "expression": "water consumption",
+      "meaning_ru": "потребление воды",
+      "pos": "collocation",
+      "example": "The hotel reduced water consumption.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.034",
+      "expression": "waste disposal",
+      "meaning_ru": "утилизация отходов",
+      "pos": "collocation",
+      "example": "Safe waste disposal is essential.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.035",
+      "expression": "renewable resources",
+      "meaning_ru": "возобновляемые ресурсы",
+      "pos": "collocation",
+      "example": "The region relies on renewable resources.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.036",
+      "expression": "law",
+      "meaning_ru": "закон",
+      "pos": "noun",
+      "example": "The new law protects consumers.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.037",
+      "expression": "policy",
+      "meaning_ru": "политика, правила, курс действий",
+      "pos": "noun",
+      "example": "The school changed its admissions policy.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.038",
+      "expression": "population",
+      "meaning_ru": "население",
+      "pos": "noun",
+      "example": "The population is growing.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b2.lexis.01.o02.039",
+      "expression": "region",
+      "meaning_ru": "регион, область",
+      "pos": "noun",
+      "example": "This region depends on tourism.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -822,6 +966,222 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (равенство возможностей). The aim is to ensure ___ for all applicants.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.028.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The programme aims to improve literacy.» объясни по-русски значение выражения «literacy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.028.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (грамотность, способность читать и писать). Adult ___ classes are available locally.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.029.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.029",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Completing the project was a major achievement.» объясни по-русски значение выражения «achievement».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.029.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.029",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (достижение, результат деятельности). Her academic ___ was recognised.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.030.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.030",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Applicants have different educational backgrounds.» объясни по-русски значение выражения «educational background».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.030.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.030",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (образовательный опыт, полученное образование). The role is open to people from any ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.031.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.031",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The college reduced its dropout rate.» объясни по-русски значение выражения «dropout rate».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.031.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.031",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (доля прекративших обучение). The programme has a high ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.032.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.032",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Better insulation improves energy efficiency.» объясни по-русски значение выражения «energy efficiency».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.032.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.032",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (энергоэффективность). The new system is designed to improve ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.033.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.033",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The hotel reduced water consumption.» объясни по-русски значение выражения «water consumption».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.033.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.033",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (потребление воды). The campaign aims to cut household ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.034.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.034",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Safe waste disposal is essential.» объясни по-русски значение выражения «waste disposal».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.034.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.034",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (утилизация отходов). The city needs a better ___ system.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.035.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.035",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The region relies on renewable resources.» объясни по-русски значение выражения «renewable resources».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.035.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.035",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (возобновляемые ресурсы). Solar energy is one of several ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.036.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.036",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The new law protects consumers.» объясни по-русски значение выражения «law».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.036.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.036",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (закон). The government introduced a ___ on data protection.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.037.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.037",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The school changed its admissions policy.» объясни по-русски значение выражения «policy».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.037.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.037",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (политика, правила, курс действий). We need a clear privacy ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.038.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.038",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «The population is growing.» объясни по-русски значение выражения «population».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.038.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.038",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (население). The survey covered a small part of the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.039.recognition",
+      "sense_id": "sense.en.b2.lexis.01.o02.039",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This region depends on tourism.» объясни по-русски значение выражения «region».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b2.lexis.01.o02.039.production",
+      "sense_id": "sense.en.b2.lexis.01.o02.039",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (регион, область). The policy affects the whole ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

@@ -1,0 +1,825 @@
+{
+  "schema_version": 1,
+  "status": "published_except_existing_targets",
+  "scope": "A1–B1 high-utility lexical production and retrieval; do not treat as new canonical senses yet",
+  "source": "Original teaching examples and contrast notes; candidate selection from canonical-bank audit, not a copied reference list.",
+  "notes": [
+    "Exact-form misses are candidates, not proof that the learner has never seen the word. Several are already used in grammar or fixed phrases.",
+    "Same spelling can have different senses: clean adjective and verb are deliberately separate.",
+    "Integrate with existing objective/material, contextual pack, recognition/production/delayed review, lexical progression and source hashes; preserve old IDs and check placement.",
+    "No external EFLLex rows embedded; examples and practice are original.",
+    "EC-33: 25 A1 candidates registered; worried, comfortable, learn reuse existing later targets and await early exposure alignment. A2/B1 candidates not yet registered.",
+    "EC-34: remaining 27 A2/B1 candidates registered; useful already has a canonical A2 target. A2 wish narrowed to the well-wishing construction, distinct from later counterfactual grammar. Four existing senses await deliberate cross-context alignment, not duplicate canonical entries."
+  ],
+  "packs": [
+    {
+      "id": "daily_states",
+      "level": "A1",
+      "outcome": "en.a1.lexis.02.o03",
+      "title": "Самочувствие и состояние",
+      "scene": "A friend calls after a long day. You want to know whether they need food, rest or help.",
+      "question": "How do you usually feel after a busy day? What helps?",
+      "items": [
+        {
+          "expression": "tired",
+          "pos": "adjective",
+          "meaning_ru": "уставший",
+          "example": "I'm tired after work, so I'm going to bed early.",
+          "recall": "I worked for twelve hours. Now I feel ___.",
+          "answer": "tired",
+          "usage": "tired after work; tired of something — другое значение, не смешивать.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.026"
+        },
+        {
+          "expression": "hungry",
+          "pos": "adjective",
+          "meaning_ru": "голодный",
+          "example": "Are you hungry? There's some soup in the kitchen.",
+          "recall": "I haven't eaten since breakfast. I'm ___.",
+          "answer": "hungry",
+          "usage": "be/feel hungry, not have hungry.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.027"
+        },
+        {
+          "expression": "thirsty",
+          "pos": "adjective",
+          "meaning_ru": "испытывающий жажду",
+          "example": "I'm thirsty. Could I have a glass of water?",
+          "recall": "After the long walk, she was very ___.",
+          "answer": "thirsty",
+          "usage": "be/feel thirsty.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.028"
+        },
+        {
+          "expression": "busy",
+          "pos": "adjective",
+          "meaning_ru": "занятый",
+          "example": "I'm busy right now. Can we talk this evening?",
+          "recall": "I have three meetings this afternoon, so I'm ___.",
+          "answer": "busy",
+          "usage": "busy with a task; busy doing something.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.029"
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "level": "A1",
+      "outcome": "en.a1.lexis.02.o03",
+      "title": "Эмоции в обычной жизни",
+      "scene": "Two friends are talking about good news, a disappointment and a problem.",
+      "question": "Tell me about a time you felt happy or worried.",
+      "items": [
+        {
+          "expression": "happy",
+          "pos": "adjective",
+          "meaning_ru": "счастливый, довольный",
+          "example": "I'm happy to see you again.",
+          "recall": "She got the job and was really ___.",
+          "answer": "happy",
+          "usage": "happy about news; happy to do something.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.030"
+        },
+        {
+          "expression": "sad",
+          "pos": "adjective",
+          "meaning_ru": "грустный",
+          "example": "He was sad when his friend moved away.",
+          "recall": "I miss my old friends and feel ___.",
+          "answer": "sad",
+          "usage": "sad about something.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.031"
+        },
+        {
+          "expression": "angry",
+          "pos": "adjective",
+          "meaning_ru": "сердитый",
+          "example": "She was angry with me because I forgot to call.",
+          "recall": "He was very ___ when he found out someone had broken his bike.",
+          "answer": "angry",
+          "usage": "angry with a person; angry about a situation.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.032"
+        },
+        {
+          "expression": "worried",
+          "pos": "adjective",
+          "meaning_ru": "обеспокоенный",
+          "example": "I'm worried about tomorrow's interview.",
+          "recall": "My brother hasn't come home yet. I'm getting ___.",
+          "answer": "worried",
+          "usage": "worried about a problem; worrying describes what causes the feeling.",
+          "learning_target": "productive_target",
+          "status": "existing_later_target_reuse_not_new"
+        }
+      ]
+    },
+    {
+      "id": "home_and_objects",
+      "level": "A1",
+      "outcome": "en.a1.lexis.01.o01",
+      "title": "Дом и вещи",
+      "scene": "A new flatmate is showing you the kitchen and the spare room.",
+      "question": "Describe your home. What would you like to change?",
+      "items": [
+        {
+          "expression": "clean",
+          "pos": "adjective",
+          "meaning_ru": "чистый",
+          "example": "The kitchen is clean, but the windows need washing.",
+          "recall": "I washed the cups, so they're ___ now.",
+          "answer": "clean",
+          "usage": "a clean room; to clean is a separate verb sense.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.046"
+        },
+        {
+          "expression": "dirty",
+          "pos": "adjective",
+          "meaning_ru": "грязный",
+          "example": "Put the dirty clothes in this basket.",
+          "recall": "My shoes are ___ after walking in the rain.",
+          "answer": "dirty",
+          "usage": "dirty clothes, get dirty.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.047"
+        },
+        {
+          "expression": "empty",
+          "pos": "adjective",
+          "meaning_ru": "пустой",
+          "example": "The cupboard is empty. We need some plates.",
+          "recall": "There's nothing in the bottle; it's ___.",
+          "answer": "empty",
+          "usage": "empty room/bottle, in contrast with full.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.048"
+        },
+        {
+          "expression": "full",
+          "pos": "adjective",
+          "meaning_ru": "полный, заполненный",
+          "example": "The fridge is full of food.",
+          "recall": "There is no space left in my suitcase. It's ___.",
+          "answer": "full",
+          "usage": "full of something; full also means сытый in another context.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.049"
+        }
+      ]
+    },
+    {
+      "id": "everyday_description",
+      "level": "A1",
+      "outcome": "en.a1.lexis.01.o01",
+      "title": "Обычные описания",
+      "scene": "You are helping a friend choose furniture for a small flat.",
+      "question": "Compare two things in your room.",
+      "items": [
+        {
+          "expression": "new",
+          "pos": "adjective",
+          "meaning_ru": "новый",
+          "example": "We bought a new table yesterday.",
+          "recall": "My old phone broke, so I need a ___ one.",
+          "answer": "new",
+          "usage": "a new phone, new to me; not the same as young.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.050"
+        },
+        {
+          "expression": "long",
+          "pos": "adjective",
+          "meaning_ru": "длинный, продолжительный",
+          "example": "It's a long way to the station.",
+          "recall": "The sofa is two metres ___.",
+          "answer": "long",
+          "usage": "long distance/time; avoid treating tall as a synonym.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.051"
+        },
+        {
+          "expression": "soft",
+          "pos": "adjective",
+          "meaning_ru": "мягкий",
+          "example": "This pillow is very soft.",
+          "recall": "I prefer a ___ blanket to a rough one.",
+          "answer": "soft",
+          "usage": "soft material; contrast hard.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.01.o01.052"
+        },
+        {
+          "expression": "comfortable",
+          "pos": "adjective",
+          "meaning_ru": "удобный, комфортный",
+          "example": "These chairs are comfortable.",
+          "recall": "I can sit here for hours; this chair is very ___.",
+          "answer": "comfortable",
+          "usage": "comfortable chair; feel comfortable in a situation.",
+          "learning_target": "productive_target",
+          "status": "existing_later_target_reuse_not_new"
+        }
+      ]
+    },
+    {
+      "id": "ordinary_activities",
+      "level": "A1",
+      "outcome": "en.a1.lexis.02.o03",
+      "title": "Повседневные действия",
+      "scene": "A friend has moved into a new neighbourhood and is explaining their daily routine.",
+      "question": "Tell me where you live and how you usually get to work or study.",
+      "items": [
+        {
+          "expression": "live",
+          "pos": "verb",
+          "meaning_ru": "жить, проживать",
+          "example": "I live near the station with my sister.",
+          "recall": "Where do you ___ now?",
+          "answer": "live",
+          "usage": "live in a city; live with someone. Pronunciation /lɪv/ for the verb.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.033"
+        },
+        {
+          "expression": "move",
+          "pos": "verb",
+          "meaning_ru": "переезжать, перемещаться",
+          "example": "We're going to move to a smaller flat.",
+          "recall": "They plan to ___ to another city next year.",
+          "answer": "move",
+          "usage": "move to a place; move house (BrE).",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.034"
+        },
+        {
+          "expression": "clean",
+          "pos": "verb",
+          "meaning_ru": "чистить, убирать",
+          "example": "I clean the kitchen on Saturday mornings.",
+          "recall": "Please ___ the table after dinner.",
+          "answer": "clean",
+          "usage": "clean the kitchen/table; clean as adjective is a different sense.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.035"
+        },
+        {
+          "expression": "drive",
+          "pos": "verb",
+          "meaning_ru": "вести автомобиль, ехать за рулём",
+          "example": "I drive to work when it rains.",
+          "recall": "Can you ___ me to the station in your car?",
+          "answer": "drive",
+          "usage": "drive–drove–driven; drive to work, drive someone home.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o03.036"
+        }
+      ]
+    },
+    {
+      "id": "understanding_and_choices",
+      "level": "A1",
+      "outcome": "en.a1.lexis.02.o01",
+      "title": "Учёба и выбор",
+      "scene": "A learner is telling a teacher which tasks are clear and which need another example.",
+      "question": "What is difficult for you when you learn something new?",
+      "items": [
+        {
+          "expression": "try",
+          "pos": "verb",
+          "meaning_ru": "пробовать, пытаться",
+          "example": "I'll try to answer the question.",
+          "recall": "Don't worry about mistakes. Just ___ to say it in English.",
+          "answer": "try",
+          "usage": "try to do — пытаться; try doing is a later contrast.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o01.024"
+        },
+        {
+          "expression": "understand",
+          "pos": "verb",
+          "meaning_ru": "понимать",
+          "example": "I understand the question, but I don't know the answer.",
+          "recall": "Can you explain it again? I don't ___ the rule.",
+          "answer": "understand",
+          "usage": "understand–understood–understood; no am understanding for an ordinary state.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o01.025"
+        },
+        {
+          "expression": "mean",
+          "pos": "verb",
+          "meaning_ru": "означать",
+          "example": "What does this word mean?",
+          "recall": "What does 'receipt' ___?",
+          "answer": "mean",
+          "usage": "mean–meant–meant; What do you mean?",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.02.o01.026"
+        },
+        {
+          "expression": "learn",
+          "pos": "verb",
+          "meaning_ru": "учиться, узнавать",
+          "example": "I want to learn English.",
+          "recall": "She is trying to ___ how to swim.",
+          "answer": "learn",
+          "usage": "learn to do; learn about; distinguish teach.",
+          "learning_target": "productive_target",
+          "status": "existing_later_target_reuse_not_new"
+        }
+      ]
+    },
+    {
+      "id": "essential_irregulars",
+      "level": "A1",
+      "outcome": "en.a1.lexis.03.o02",
+      "title": "Важные неправильные глаголы в истории",
+      "scene": "You are telling a friend what went wrong when you prepared for a trip.",
+      "question": "Tell me about something you forgot or a plan that began late.",
+      "items": [
+        {
+          "expression": "forget",
+          "pos": "verb",
+          "meaning_ru": "забывать",
+          "example": "I often forget my keys.",
+          "recall": "I ___ my wallet at home yesterday.",
+          "answer": "forgot",
+          "usage": "forget–forgot–forgotten; forget to do means fail to do it.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.03.o02.032"
+        },
+        {
+          "expression": "keep",
+          "pos": "verb",
+          "meaning_ru": "хранить, оставлять у себя",
+          "example": "I keep the receipts in this folder.",
+          "recall": "She ___ the old ticket as a souvenir last summer.",
+          "answer": "kept",
+          "usage": "keep–kept–kept; keep a receipt, keep something safe.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.03.o02.033"
+        },
+        {
+          "expression": "begin",
+          "pos": "verb",
+          "meaning_ru": "начинать, начинаться",
+          "example": "The class begins at nine.",
+          "recall": "The concert ___ at eight yesterday.",
+          "answer": "began",
+          "usage": "begin–began–begun; begin/start often interchangeable.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.03.o02.034"
+        },
+        {
+          "expression": "become",
+          "pos": "verb",
+          "meaning_ru": "становиться",
+          "example": "It's becoming colder.",
+          "recall": "He ___ a teacher five years ago.",
+          "answer": "became",
+          "usage": "become–became–become; become + noun/adjective.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a1.lexis.03.o02.035"
+        }
+      ]
+    },
+    {
+      "id": "money_choices",
+      "level": "A2",
+      "outcome": "en.a2.lexis.01.o03",
+      "title": "Деньги и решения",
+      "scene": "Two friends are planning a weekend away without spending too much.",
+      "question": "How do you decide what is worth buying?",
+      "items": [
+        {
+          "expression": "pay",
+          "pos": "verb",
+          "meaning_ru": "платить",
+          "example": "I'll pay for the tickets.",
+          "recall": "Can I ___ for the meal by card?",
+          "answer": "pay",
+          "usage": "pay–paid–paid; pay for something, pay someone.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.047"
+        },
+        {
+          "expression": "sell",
+          "pos": "verb",
+          "meaning_ru": "продавать",
+          "example": "They sell second-hand furniture here.",
+          "recall": "I want to ___ my old bike online.",
+          "answer": "sell",
+          "usage": "sell–sold–sold; sell something to someone.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.048"
+        },
+        {
+          "expression": "decide",
+          "pos": "verb",
+          "meaning_ru": "решать, принимать решение",
+          "example": "We decided to stay at home.",
+          "recall": "We can't ___ which hotel to book.",
+          "answer": "decide",
+          "usage": "decide to do; decide on a place.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.049"
+        },
+        {
+          "expression": "prefer",
+          "pos": "verb",
+          "meaning_ru": "предпочитать",
+          "example": "I prefer travelling by train to flying.",
+          "recall": "Both hotels are nice, but I ___ the cheaper one.",
+          "answer": "prefer",
+          "usage": "prefer A to B; prefer doing A to doing B.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.050"
+        }
+      ]
+    },
+    {
+      "id": "requests_and_agreements",
+      "level": "A2",
+      "outcome": "en.a2.lexis.02.o02",
+      "title": "Договориться и отказаться",
+      "scene": "You want to change a booking; the company suggests a different date.",
+      "question": "How would you negotiate if the new date didn't suit you?",
+      "items": [
+        {
+          "expression": "agree",
+          "pos": "verb",
+          "meaning_ru": "соглашаться, договариваться",
+          "example": "I agree with you about the price.",
+          "recall": "Can we ___ on a different time?",
+          "answer": "agree",
+          "usage": "agree with someone; agree on a plan; agree to do.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o02.024"
+        },
+        {
+          "expression": "refuse",
+          "pos": "verb",
+          "meaning_ru": "отказываться",
+          "example": "They refused to change the booking.",
+          "recall": "She may ___ to pay for a service she didn't receive.",
+          "answer": "refuse",
+          "usage": "refuse to do; stronger than a polite decline.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o02.025"
+        },
+        {
+          "expression": "offer",
+          "pos": "verb",
+          "meaning_ru": "предлагать что-либо или помощь",
+          "example": "They offered to move our booking.",
+          "recall": "Could you ___ us another date?",
+          "answer": "offer",
+          "usage": "offer something to someone; offer to help.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o02.026"
+        },
+        {
+          "expression": "suggest",
+          "pos": "verb",
+          "meaning_ru": "предлагать идею",
+          "example": "I suggest meeting on Friday instead.",
+          "recall": "What do you ___ we do if the train is cancelled?",
+          "answer": "suggest",
+          "usage": "suggest doing; suggest that someone do/does; avoid suggest someone to do.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o02.027"
+        }
+      ]
+    },
+    {
+      "id": "explain_a_problem",
+      "level": "A2",
+      "outcome": "en.a2.lexis.02.o01",
+      "title": "Объяснить, что произошло",
+      "scene": "You contact a support service about a parcel that has not arrived.",
+      "question": "Describe a problem and explain what you have already tried.",
+      "items": [
+        {
+          "expression": "happen",
+          "pos": "verb",
+          "meaning_ru": "происходить, случаться",
+          "example": "What happened to your order?",
+          "recall": "Please tell me what might ___ if I miss the delivery.",
+          "answer": "happen",
+          "usage": "happen to someone/something; What happened?",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o01.041"
+        },
+        {
+          "expression": "explain",
+          "pos": "verb",
+          "meaning_ru": "объяснять",
+          "example": "Could you explain the problem to me?",
+          "recall": "Please ___ why the order is late.",
+          "answer": "explain",
+          "usage": "explain something to someone, not explain me something.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o01.042"
+        },
+        {
+          "expression": "receive",
+          "pos": "verb",
+          "meaning_ru": "получать",
+          "example": "I received an email yesterday.",
+          "recall": "Did you ___ the confirmation message?",
+          "answer": "receive",
+          "usage": "receive a message/package; neutral alternative to get.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o01.043"
+        },
+        {
+          "expression": "follow",
+          "pos": "verb",
+          "meaning_ru": "следовать, выполнять указания",
+          "example": "Follow the instructions on the screen.",
+          "recall": "Please ___ these steps to reset your password.",
+          "answer": "follow",
+          "usage": "follow instructions, follow someone; figurative sense follow an explanation later.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.02.o01.044"
+        }
+      ]
+    },
+    {
+      "id": "emotion_and_preferences",
+      "level": "A2",
+      "outcome": "en.a2.lexis.01.o03",
+      "title": "Мнения и ожидания",
+      "scene": "Friends are discussing a trip they may not be able to take.",
+      "question": "Describe a plan you would like to change and explain why.",
+      "items": [
+        {
+          "expression": "believe",
+          "pos": "verb",
+          "meaning_ru": "верить, считать правдой",
+          "example": "I believe she's telling the truth.",
+          "recall": "I don't ___ the story because the details keep changing.",
+          "answer": "believe",
+          "usage": "believe someone; believe that…; believe in has different uses.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.051"
+        },
+        {
+          "expression": "wish",
+          "pos": "verb",
+          "meaning_ru": "желать кому-либо чего-либо",
+          "example": "I wish you a great weekend.",
+          "recall": "I ___ you all the best in your new job.",
+          "answer": "wish",
+          "usage": "wish someone something — пожелание; wish + past для нереального желания будет отдельно изучаться в B2.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "scope_note": "A2 wish someone something, not the later B2 counterfactual grammar.",
+          "sense_id": "sense.en.a2.lexis.01.o03.052"
+        },
+        {
+          "expression": "worry",
+          "pos": "verb",
+          "meaning_ru": "беспокоиться",
+          "example": "Don't worry about the weather yet.",
+          "recall": "I tend to ___ about money before a trip.",
+          "answer": "worry",
+          "usage": "worry about; worried is the adjective.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.053"
+        },
+        {
+          "expression": "manage",
+          "pos": "verb",
+          "meaning_ru": "суметь, справиться",
+          "example": "We managed to find a room at the last minute.",
+          "recall": "I hope we can ___ to finish before six.",
+          "answer": "manage",
+          "usage": "manage to do; manage a team is a separate sense.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.054"
+        }
+      ]
+    },
+    {
+      "id": "clear_evaluations",
+      "level": "A2",
+      "outcome": "en.a2.lexis.01.o03",
+      "title": "Оценить варианты",
+      "scene": "You and a friend are choosing an activity for the weekend.",
+      "question": "Compare two plans and say which is more useful or easier for you.",
+      "items": [
+        {
+          "expression": "easy",
+          "pos": "adjective",
+          "meaning_ru": "лёгкий, несложный",
+          "example": "The instructions are easy to follow.",
+          "recall": "The first task isn't difficult; it's quite ___.",
+          "answer": "easy",
+          "usage": "easy to do, easier/easiest.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.055"
+        },
+        {
+          "expression": "difficult",
+          "pos": "adjective",
+          "meaning_ru": "трудный, сложный",
+          "example": "It was difficult to find a cheap hotel.",
+          "recall": "This question is ___ to answer without more information.",
+          "answer": "difficult",
+          "usage": "difficult to do; harder is a natural alternative to more difficult.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.056"
+        },
+        {
+          "expression": "important",
+          "pos": "adjective",
+          "meaning_ru": "важный",
+          "example": "It's important to check the address.",
+          "recall": "This is a very ___ decision for our family.",
+          "answer": "important",
+          "usage": "important to someone; important to do something.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.a2.lexis.01.o03.057"
+        },
+        {
+          "expression": "useful",
+          "pos": "adjective",
+          "meaning_ru": "полезный",
+          "example": "The map was useful when we got lost.",
+          "recall": "This app is ___ for learning new words.",
+          "answer": "useful",
+          "usage": "useful for doing, useful to someone.",
+          "learning_target": "productive_target",
+          "status": "existing_same_level_target_reuse_not_new"
+        }
+      ]
+    },
+    {
+      "id": "certainty_and_contrast",
+      "level": "B1",
+      "outcome": "en.b1.lexis.02.o03",
+      "title": "Уверенность и сходство",
+      "scene": "Two colleagues compare information from a timetable and a message.",
+      "question": "Explain which details are certain and which need checking.",
+      "items": [
+        {
+          "expression": "possible",
+          "pos": "adjective",
+          "meaning_ru": "возможный",
+          "example": "Is it possible to move the meeting?",
+          "recall": "Is a later appointment ___?",
+          "answer": "possible",
+          "usage": "possible to do; possible that; distinguish probable.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.02.o03.027"
+        },
+        {
+          "expression": "likely",
+          "pos": "adjective",
+          "meaning_ru": "вероятный, скорее всего",
+          "example": "The train is likely to be late.",
+          "recall": "Rain is ___ this afternoon, but it isn't certain.",
+          "answer": "likely",
+          "usage": "likely to do; it is likely that; not the same as possible.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.02.o03.028"
+        },
+        {
+          "expression": "similar",
+          "pos": "adjective",
+          "meaning_ru": "похожий",
+          "example": "The two plans are similar but not identical.",
+          "recall": "This jacket is ___ to the one I bought last year.",
+          "answer": "similar",
+          "usage": "similar to, not similar with.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.02.o03.029"
+        },
+        {
+          "expression": "different",
+          "pos": "adjective",
+          "meaning_ru": "отличающийся, другой",
+          "example": "Our needs are different from theirs.",
+          "recall": "The two prices are quite ___, even though the services look alike.",
+          "answer": "different",
+          "usage": "different from; different to (BrE) and different than (AmE) also occur.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.02.o03.030"
+        }
+      ]
+    },
+    {
+      "id": "natural_linking",
+      "level": "B1",
+      "outcome": "en.b1.lexis.03.o01",
+      "title": "Связки в разговоре",
+      "scene": "You catch up with a friend and explain a change of plans.",
+      "question": "Tell me about a change of plan. Include a relevant extra detail or example.",
+      "items": [
+        {
+          "expression": "by the way",
+          "pos": "phrase",
+          "meaning_ru": "кстати",
+          "example": "By the way, the cafe is closed on Mondays.",
+          "recall": "___, I spoke to Anna yesterday. She says hello.",
+          "answer": "by the way",
+          "usage": "introduces an additional or changed topic; not a formal argument connector.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.03.o01.024"
+        },
+        {
+          "expression": "at least",
+          "pos": "phrase",
+          "meaning_ru": "по крайней мере",
+          "example": "We missed the bus, but at least we arrived before lunch.",
+          "recall": "It was expensive, but ___ it worked.",
+          "answer": "at least",
+          "usage": "consolation/minimum depending on context.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.03.o01.025"
+        },
+        {
+          "expression": "for example",
+          "pos": "phrase",
+          "meaning_ru": "например",
+          "example": "There are cheaper ways to travel, for example by coach.",
+          "recall": "We can meet somewhere quiet, ___ at the library.",
+          "answer": "for example",
+          "usage": "introduces a concrete example; don't overuse.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.03.o01.026"
+        },
+        {
+          "expression": "in fact",
+          "pos": "phrase",
+          "meaning_ru": "на самом деле; более того по контексту",
+          "example": "I thought it was far away. In fact, it's only five minutes from here.",
+          "recall": "I expected it to be hard. ___, it was quite easy.",
+          "answer": "in fact",
+          "usage": "introduces correction or reinforcement; context determines translation.",
+          "learning_target": "productive_target",
+          "status": "published",
+          "sense_id": "sense.en.b1.lexis.03.o01.027"
+        }
+      ]
+    }
+  ]
+}

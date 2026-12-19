@@ -1,0 +1,258 @@
+import sys
+import unittest
+from pathlib import Path
+from copy import deepcopy
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from reader import CoursePackage
+from learning import PracticeCourse
+from lesson_planner import LessonPlan,route_registry
+from guided_presentation import load_presentation,check_coverage,introduction,success_feedback
+
+class PresentationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.course=PracticeCourse(CoursePackage(ROOT,allow_draft=True))
+        cls.plans=[LessonPlan(cls.course,*key) for key in route_registry(cls.course)]
+        cls.copy=load_presentation(ROOT)
+
+    def test_all_authored_introductions_are_distinct_and_override_legacy_text(self):
+        self.assertEqual(check_coverage(self.copy,self.plans),429)
+        for plan in self.plans:
+            for lesson in plan.lessons:
+                self.assertNotEqual(introduction(self.copy,plan,lesson),lesson["intro"])
+                self.assertIn("Продолжим",introduction(self.copy,plan,lesson,resuming=True))
+        copy=deepcopy(self.copy)
+        del copy[self.plans[0].route_id]["greetings"]
+        with self.assertRaisesRegex(ValueError,"cover every authored lesson"):
+            check_coverage(copy,self.plans)
+
+    def test_presentation_does_not_mutate_route_or_step_fingerprints(self):
+        plan=self.plans[0]
+        before=(plan.digest,plan.content_digest,{sid:plan.step_digest(sid) for sid in plan.steps})
+        copy=deepcopy(self.copy)
+        copy[plan.route_id]["greetings"]="Привет! Сегодня начнём с короткого знакомства."
+        self.assertIn("короткого знакомства",introduction(copy,plan,plan.lessons[0]))
+        self.assertEqual(before,(plan.digest,plan.content_digest,{sid:plan.step_digest(sid) for sid in plan.steps}))
+
+    def test_feedback_distinguishes_study_and_model_and_exact_form(self):
+        plan=self.plans[0]
+        step=plan.steps["greetings.01"][1]
+        self.assertEqual(success_feedback(plan,step,"Hello"),"Да, это нужная фраза.")
+        step=plan.steps["greetings.03"][1]
+        self.assertEqual(success_feedback(plan,step,"Hi"),"Верно! Можно также сказать: Hello.")
+        self.assertEqual(success_feedback(plan,dict(step,strict_form=True),"Hi"),"Верно!")
+        self.assertEqual(success_feedback(plan,step,"Hi",written=True),"Верно, письменный ответ подходит.")
+        self.assertEqual(success_feedback(plan,{"kind":"study"},"continue"),"Хорошо, попробуем дальше.")
+
+    def test_transition_replaces_generic_feedback_only_inside_same_lesson(self):
+        from guided_presentation import transition_feedback
+        plan=self.plans[0]
+        lesson,step=plan.steps["greetings.02"]
+        next_step=plan.steps["greetings.03"][1]
+        action={"action":"guided_step","lesson":lesson,"step":next_step}
+        generic="Да, это нужная фраза."
+        self.assertEqual(transition_feedback(plan,step,generic,action),"Верно! Теперь попробуем в разговоре.")
+        self.assertEqual(transition_feedback(plan,step,"Верно! Особая подсказка.",action),"Верно! Особая подсказка.")
+        self.assertEqual(transition_feedback(plan,dict(step,reply="Hi!"),generic,action),generic)
+        self.assertEqual(transition_feedback(plan,step,generic,dict(action,revisiting_deferred=True)),generic)
+        self.assertEqual(transition_feedback(plan,step,generic,{"action":"guided_route_complete"}),generic)
+        other,other_step=plan.steps["name.01"]
+        self.assertEqual(transition_feedback(plan,step,generic,dict(action,lesson=other,step=other_step)),generic)
+        lesson,study=plan.steps["hear_greetings.01"]
+        listening=plan.steps["hear_greetings.02"][1]
+        message=transition_feedback(plan,study,"Хорошо, попробуем дальше.",
+                                    {"action":"guided_step","lesson":lesson,"step":listening})
+        self.assertEqual(message,"Теперь попробуй понять на слух.")
+        self.assertNotIn(listening["cue"],message)
+
+    def test_no_unbounded_or_fabricated_alternatives(self):
+        plan=self.plans[0]
+        step=plan.steps["greetings.03"][1]
+        self.assertEqual(success_feedback(plan,step,"unmatched"),"Верно!")
+        self.assertEqual(success_feedback(plan,dict(step,reply="Hi"),"Hi"),"Верно!")
+        self.assertNotIn("Можно",success_feedback(plan,{"kind":"personal"},"I'm Alex"))
+        self.assertNotIn("Можно",success_feedback(plan,{"kind":"listen_choice"},"answer"))
+
+
+    def test_editorial_patches_are_presentation_only_and_complete(self):
+        from guided_presentation import load_step_presentation,check_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        self.assertEqual(check_step_presentation(patches,self.plans),1724)
+        for plan in self.plans:
+            for sid,(_,step) in plan.steps.items():
+                edited=presented_step(patches,step)
+                self.assertEqual({k:v for k,v in edited.items() if k not in ("instruction","hint","stimulus","cue_order","retry_explanation")},
+                                 {k:v for k,v in step.items() if k not in ("instruction","hint","stimulus","cue_order","retry_explanation")})
+                self.assertEqual(step["id"],edited["id"])
+        plan=self.plans[0]
+        self.assertIn("глагол",presented_step(patches,plan.steps["be.01"][1])["instruction"].casefold())
+        with self.assertRaisesRegex(ValueError,"Unknown"):
+            check_step_presentation({"nonexistent.01":{"instruction":"Test"}},self.plans)
+        with self.assertRaisesRegex(ValueError,"Only study"):
+            check_step_presentation({"hear_greetings.02":{"stimulus":"Good morning"}},self.plans)
+
+
+    def test_every_instruction_has_explicit_action_and_keeps_answer_contract(self):
+        from guided_presentation import load_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        checked=0
+        for plan in self.plans:
+            for _,step in plan.steps.values():
+                edited=presented_step(patches,step)
+                kind=step["kind"]
+                self.assertTrue(edited["instruction"].strip(),step["id"])
+                if kind=="model":
+                    self.assertRegex(edited["instruction"].casefold(),r"повтор|произнеси|скажи",step["id"])
+                if kind in ("recall","respond","personal","conversation","number"):
+                    self.assertIn("английск",edited["instruction"].casefold(),step["id"])
+                if kind in ("listen_choice","read_choice"):
+                    self.assertIn("выбер",edited["instruction"].casefold(),step["id"])
+                self.assertEqual(step.get("accept"),edited.get("accept"),step["id"])
+                self.assertEqual(step.get("cue"),edited.get("cue"),step["id"])
+                checked+=1
+        self.assertEqual(checked,1724)
+
+    def test_retry_uses_expected_answer_only_for_formative_speech(self):
+        from guided_presentation import retry_feedback,board_retry_feedback
+        plan=self.plans[0]
+        self.assertIn("How",retry_feedback(plan,plan.steps["greetings.03"][1],"How"))
+        self.assertIn("Hello",retry_feedback(plan,plan.steps["greetings.03"][1],"How"))
+        self.assertIn("My name is Sam",retry_feedback(plan,plan.steps["name.06"][1],"How"))
+        listen=plan.steps["hear_greetings.02"][1]
+        self.assertNotIn(listen["cue"],board_retry_feedback(listen))
+
+
+    def test_greeting_is_response_not_imitation_and_no_teacher_masculine_intro(self):
+        from guided_presentation import load_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        plan=self.plans[0]
+        for sid in ("greetings.03","name.01","meet.01"):
+            instruction=presented_step(patches,plan.steps[sid][1])["instruction"]
+            self.assertNotIn("повтор",instruction.casefold())
+            self.assertNotIn("Hi",instruction)
+        self.assertIn("повтори за мной",patches["greetings.01"]["instruction"].casefold())
+        self.assertEqual(len(patches),1724)
+        for lessons in self.copy.values():
+            for value in lessons.values():
+                self.assertNotRegex(value,r"\bРад\b")
+
+    def test_voice_gender_prompt_preserves_learner_and_example_gender(self):
+        from desktop_lesson import tutor_voice_style
+        self.assertIn("я сделала",tutor_voice_style("female"))
+        self.assertIn("я сделал",tutor_voice_style("male"))
+        self.assertIn("цитируемых примеров",tutor_voice_style("female"))
+
+
+    def test_intent_distinguishes_help_from_english_answers(self):
+        from desktop_lesson import speech_intent,help_kind
+        for text in ("я не помню как","не могу вспомнить","забыла","напомни","I forgot","I don't remember"):
+            self.assertEqual(speech_intent(text),"help",text)
+            self.assertEqual(help_kind(text),"memory",text)
+        for text in ("что мне делать","не понимаю","что сказать","What should I say?"):
+            self.assertEqual(help_kind(text),"instruction",text)
+        for text in ("How","Hello","What's your name?","I read"):
+            self.assertEqual(speech_intent(text),"answer",text)
+
+
+    def test_fresh_openings_keep_one_greeting_and_resume_stays_separate(self):
+        for plan in self.plans:
+            for lesson in plan.lessons:
+                fresh=introduction(self.copy,plan,lesson)
+                self.assertTrue(fresh.startswith("Привет!"),lesson["id"])
+                self.assertEqual(fresh.count("Привет!"),1,lesson["id"])
+                resumed=introduction(self.copy,plan,lesson,resuming=True)
+                self.assertTrue(resumed.startswith("Привет!"),lesson["id"])
+                self.assertEqual(resumed.count("Привет!"),1,lesson["id"])
+
+    def test_location_role_is_explicit_without_requiring_previous_answer(self):
+        from guided_presentation import load_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        plan=next(p for p in self.plans if "location.05" in p.steps)
+        expected={"location.04":"Where are you?","location.05":"Where are you from?"}
+        for sid,cue in expected.items():
+            step=plan.steps[sid][1]
+            edited=presented_step(patches,step)
+            self.assertIn("персонаж",edited["instruction"].casefold())
+            self.assertIn("Германии",edited["instruction"])
+            self.assertIn("Варшаве",edited["instruction"])
+            self.assertNotIn(cue,edited["instruction"])
+            self.assertEqual(edited["cue"],cue)
+            self.assertEqual(edited["accept"],step["accept"])
+
+
+    def test_every_lesson_has_a_specific_recap_and_grammar_is_named(self):
+        from guided_presentation import load_lesson_summaries,lesson_closing
+        summaries=load_lesson_summaries(ROOT)
+        self.assertEqual(check_coverage(summaries,self.plans),429)
+        terms={"be":"to be","actions":"Present Simple","people":"Present Simple",
+               "be_negative":"to be","one_object":"артикл","whose_objects":"притяжательн",
+               "several_objects":"множествен","follow_directions":"повелительн"}
+        for plan in self.plans:
+            for lesson in plan.lessons:
+                sid=lesson["id"]
+                recap=summaries[plan.route_id][sid]
+                message=lesson_closing(summaries,plan,lesson)
+                self.assertIn(recap,message)
+                self.assertNotIn("освоил",message.casefold())
+                if sid in terms:
+                    self.assertIn(terms[sid].casefold(),recap.casefold(),sid)
+                    self.assertIn(terms[sid].casefold(),introduction(self.copy,plan,lesson).casefold(),sid)
+        first=self.plans[0]
+        lesson,next_lesson=first.lessons[:2]
+        message=lesson_closing(summaries,first,lesson,next_lesson=next_lesson)
+        self.assertIn(next_lesson["title"],message)
+        self.assertIn(lesson["title"],lesson_closing({},first,lesson))
+
+    def test_summary_schema_rejects_missing_lesson_and_accepts_legacy(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from guided_presentation import PATH,load_lesson_summaries
+        source=json.loads((ROOT/PATH).read_text(encoding="utf-8"))
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            path=root/PATH
+            path.parent.mkdir(parents=True)
+            data=deepcopy(source)
+            del data["summaries"]["a0.foundation.v1"]["greetings"]
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"cover every presented lesson"):
+                load_presentation(root)
+            path.write_text(json.dumps({"schema_version":1,"routes":source["routes"]}),encoding="utf-8")
+            self.assertEqual(load_presentation(root),source["routes"])
+            self.assertEqual(load_lesson_summaries(root),{})
+
+    def test_code_reading_instructions_do_not_request_nonexistent_audio(self):
+        from guided_presentation import load_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        plan=next(p for p in self.plans if "codes.02" in p.steps)
+        for sid,kind in (("codes.02","read_choice"),("codes.03","write")):
+            step=plan.steps[sid][1]
+            self.assertEqual(step["kind"],kind)
+            self.assertFalse(step["cue"])
+            instruction=presented_step(patches,step)["instruction"].casefold()
+            self.assertNotIn("послушай",instruction)
+            self.assertIn("экран",instruction)
+
+    def test_followup_drill_plays_question_before_context_and_preserves_contract(self):
+        from guided_presentation import (load_step_presentation,check_step_presentation,
+                                         presented_step,spoken_prompt_parts)
+        patches=load_step_presentation(ROOT)
+        plan=next(p for p in self.plans if "name_questions.06" in p.steps)
+        original=plan.steps["name_questions.06"][1]
+        edited=presented_step(patches,original)
+        self.assertEqual(spoken_prompt_parts(edited),(original["cue"],edited["instruction"]))
+        self.assertIn("Это был вопрос",edited["instruction"])
+        self.assertIn("только короткий встречный вопрос",edited["instruction"])
+        self.assertEqual(edited["accept"],original["accept"])
+        self.assertEqual(edited["cue"],original["cue"])
+        model=plan.steps["name_questions.03"][1]
+        self.assertEqual(spoken_prompt_parts(model),(model["instruction"],model["cue"]))
+        bad=deepcopy(patches)
+        bad["name_questions.03"]["cue_order"]="before_instruction"
+        with self.assertRaisesRegex(ValueError,"only available"):
+            check_step_presentation(bad,self.plans)
+        bad=deepcopy(patches)
+        bad["hear_greetings.02"]["cue_order"]="before_instruction"
+        with self.assertRaisesRegex(ValueError,"only available"):
+            check_step_presentation(bad,self.plans)

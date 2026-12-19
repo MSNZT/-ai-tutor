@@ -10,6 +10,11 @@ import json
 import wave
 from copy import deepcopy
 if __package__:
+    from .tutor_scope import ROLE_BOUNDARY,input_issue,safe_reply
+else:
+    from tutor_scope import ROLE_BOUNDARY,input_issue,safe_reply
+
+if __package__:
     from .unified_diagnostics import validate_recording,digest
     from .learning import RATINGS
     from .multimodal_practice import TRANSCRIPT_DIMENSIONS
@@ -37,7 +42,7 @@ ROLE_SYSTEM="""Ты собеседник в конкретном учебном 
 или упрости свою реплику. Заверши разговор только после ответа ученика,
 если цель ситуации исчерпана. Верни JSON reply (произносимая реплика,
 без служебных пометок) и status continue/finish. При finish reply может
-быть пустой или коротким естественным завершением."""
+быть пустой или коротким естественным завершением."""+"\n"+ROLE_BOUNDARY
 
 def combine_recordings(recordings):
     """Concatenate actual mono PCM16 capture turns, with short neutral gaps."""
@@ -84,7 +89,7 @@ def role_reply(evaluate,task,role,turns,*,level="A0",min_learner_turns=1,max_lea
             result[k]=v
         return result
     obj=json.loads(raw,object_pairs_hook=unique)
-    if not isinstance(obj,dict) or set(obj)!={"reply","status"} or not isinstance(obj["reply"],str) or len(obj["reply"])>500 or obj["status"] not in ("continue","finish"):
+    if not isinstance(obj,dict) or set(obj)!={"reply","status"} or not safe_reply(obj["reply"],allow_empty=True) or obj["status"] not in ("continue","finish"):
         raise ValueError("Invalid role reply")
     if not obj["reply"].strip() and obj["status"]=="continue":
         raise ValueError("Empty ongoing role reply")

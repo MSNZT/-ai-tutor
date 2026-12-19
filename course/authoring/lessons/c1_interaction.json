@@ -1,0 +1,1165 @@
+{
+  "schema_version": 3,
+  "route_id": "c1.interaction.v1",
+  "level": "C1",
+  "phase": "c1.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "c1_interaction_01",
+      "title": "Идиомы и метафоры",
+      "intro": "Сегодня разберём, как понимать образную речь и сохранять её смысл в более нейтральной формулировке.",
+      "goal": "Идиомы и метафоры",
+      "outcomes": [
+        "en.c1.lexis.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Metaphor — перенос значения, idiom — устойчивое выражение. Gain traction значит получать поддержку, а не физически двигаться. В отчёте можно сказать attract increasing support.",
+          "cue": "",
+          "stimulus": "The initial proposal was a non-starter, but the revision has gained traction among small suppliers.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_01.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The initial proposal was a non-starter, but the revision has gained traction among small suppliers.\nWhat does the sentence imply?",
+          "options": [
+            "The original idea had little prospect of success; the revised version is attracting support.",
+            "The revision is legally binding.",
+            "The suppliers physically moved faster."
+          ],
+          "accept": [
+            "The original idea had little prospect of success; the revised version is attracting support."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_01.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Explain both expressions to a new colleague.",
+            "Restate the finding for a formal report without exaggerating.",
+            "What would you say if only two small suppliers had endorsed the revision?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The initial proposal was a non-starter, but the revision has gained traction among small suppliers.",
+          "id": "c1_interaction_01.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_02",
+      "title": "Ложные друзья переводчика",
+      "intro": "Посмотрим, почему похожие на русские слова иногда меняют смысл профессионального сообщения.",
+      "goal": "Ложные друзья переводчика",
+      "outcomes": [
+        "en.c1.lexis.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "False friends — слова, сходные по форме, но разные по значению. Actual — фактический, accurate — точный, relevant — относящийся к вопросу. Invaluable означает исключительно ценный.",
+          "cue": "",
+          "stimulus": "The actual cost is unknown, but we have an accurate estimate of staffing hours.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_02.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The actual cost is unknown, but we have an accurate estimate of staffing hours.\nWhich paraphrase preserves the distinction?",
+          "options": [
+            "The relevant cost is known.",
+            "The real cost is unknown, but the estimate of hours is precise.",
+            "Staffing hours are irrelevant."
+          ],
+          "accept": [
+            "The real cost is unknown, but the estimate of hours is precise."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_02.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Explain actual cost to a Russian colleague.",
+            "Correct: The report is actual for our decision.",
+            "A partner describes your feedback as invaluable. Is that praise or criticism?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The actual cost is unknown, but we have an accurate estimate of staffing hours.",
+          "id": "c1_interaction_02.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_03",
+      "title": "Регистр и региональные варианты",
+      "intro": "Сравним привычные варианты английского и выберем понятные выражения для международной команды.",
+      "goal": "Регистр и региональные варианты",
+      "outcomes": [
+        "en.c1.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Register — выбор выражений по ситуации и жанру. Annual leave часто употребляется в британском английском, vacation — в американском. Paid time off может быть более широкой категорией; в официальном документе проверяй определение.",
+          "cue": "",
+          "stimulus": "A UK colleague says: I'll be on annual leave next week. The international team needs to know only that the colleague will be unavailable.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_03.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "A UK colleague says: I'll be on annual leave next week. The international team needs to know only that the colleague will be unavailable.\nWhich message suits the team?",
+          "options": [
+            "I've been dismissed.",
+            "I'm taking unpaid leave.",
+            "I'll be unavailable next week on approved leave."
+          ],
+          "accept": [
+            "I'll be unavailable next week on approved leave."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_03.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Tell a close colleague the same news.",
+            "What would you check before using PTO in an employment policy?",
+            "Could a legal policy use these terms interchangeably without checking the definitions?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A UK colleague says: I'll be on annual leave next week. The international team needs to know only that the colleague will be unavailable.",
+          "id": "c1_interaction_03.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_04",
+      "title": "Сленг и уместность",
+      "intro": "Разберём неформальные реакции, которые могут передавать сомнение или раздражение без прямого возражения.",
+      "goal": "Сленг и уместность",
+      "outcomes": [
+        "en.c1.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Slang — неформальная лексика. That's a bit of a stretch выражает сомнение в слишком смелом выводе. No big deal может успокаивать, но иногда обесценивает серьёзную жалобу. Учитывай контекст, а не только перевод.",
+          "cue": "",
+          "stimulus": "A teammate says 'That's a bit of a stretch' after hearing that a one-day trial proves permanent success.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_04.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "A teammate says 'That's a bit of a stretch' after hearing that a one-day trial proves permanent success.\nWhat does the teammate most likely mean?",
+          "options": [
+            "The conclusion goes beyond the evidence.",
+            "The trial lasted too long.",
+            "The teammate agrees entirely."
+          ],
+          "accept": [
+            "The conclusion goes beyond the evidence."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_04.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Express the concern in a formal meeting.",
+            "Why might 'No big deal' be inappropriate in response to a serious complaint?",
+            "How could you acknowledge the customer instead?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A teammate says 'That's a bit of a stretch' after hearing that a one-day trial proves permanent success.",
+          "id": "c1_interaction_04.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_05",
+      "title": "Сложные фразовые конструкции",
+      "intro": "Потренируемся употреблять фразовые глаголы и ставить местоимения на правильное место.",
+      "goal": "Сложные фразовые конструкции",
+      "outcomes": [
+        "en.c1.grammar.05.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Phrasal verbs — глаголы с частицами. У separable phrasal verbs местоимение ставится между глаголом и частицей: put it off. Сочетания с предлогом устроены иначе: look into it, не look it into.",
+          "cue": "",
+          "stimulus": "The committee postponed the vote and is investigating a complaint.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_05.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The committee postponed the vote and is investigating a complaint.\nWhich sentence is grammatical and faithful?",
+          "options": [
+            "They put off it and looked the complaint into.",
+            "They put the vote off and are looking into the complaint.",
+            "They put the vote up to speed."
+          ],
+          "accept": [
+            "They put the vote off and are looking into the complaint."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_05.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Explain the delay using put off and a pronoun.",
+            "Bring a colleague up to speed using look into.",
+            "Now use a pronoun for the complaint in the last sentence."
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The committee postponed the vote and is investigating a complaint.",
+          "id": "c1_interaction_05.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_06",
+      "title": "Синтаксис и регистр",
+      "intro": "Скажем одну мысль двумя способами: в разговоре с коллегой и в официальном письме.",
+      "goal": "Синтаксис и регистр",
+      "outcomes": [
+        "en.c1.grammar.05.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Register-sensitive syntax — выбор синтаксиса по ситуации. В разговоре естественны сокращения и прямое называние участников; в официальном письме возможен пассив. Не скрывай ответственного, когда его имя важно.",
+          "cue": "",
+          "stimulus": "Approval depends on receiving a missing signed form.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_06.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "Approval depends on receiving a missing signed form.\nWhich message is clear and appropriately formal?",
+          "options": [
+            "Nope, can't do it.",
+            "The approval of receiving has been effectuated.",
+            "Approval is pending until we receive the signed form."
+          ],
+          "accept": [
+            "Approval is pending until we receive the signed form."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_06.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Explain the situation orally to a colleague.",
+            "Write a formal sentence naming the finance team as the approving body.",
+            "Which version would you send in a friendly team chat, and why?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Approval depends on receiving a missing signed form.",
+          "id": "c1_interaction_06.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_07",
+      "title": "Discourse markers и когезия",
+      "intro": "Научимся выбирать переходы, которые действительно показывают связь между мыслями.",
+      "goal": "Discourse markers и когезия",
+      "outcomes": [
+        "en.c1.grammar.05.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Discourse markers показывают связь мыслей: nevertheless — уступка, consequently — следствие, by contrast — сопоставление. Cohesion — языковая связность, coherence — логическая цельность. Не используй therefore без обоснованного следствия.",
+          "cue": "",
+          "stimulus": "The new process is cheaper to operate. Its reliability has not been tested.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_07.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The new process is cheaper to operate. Its reliability has not been tested.\nWhich connector best introduces the second statement?",
+          "options": [
+            "Nevertheless, its reliability has not been tested.",
+            "Consequently, its reliability has not been tested.",
+            "For instance, its reliability has not been tested."
+          ],
+          "accept": [
+            "Nevertheless, its reliability has not been tested."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_07.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Connect both findings and propose a next step.",
+            "Contrast the new process with a reliable but expensive alternative.",
+            "Would 'Consequently, its reliability has not been tested' establish the right logical relationship?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The new process is cheaper to operate. Its reliability has not been tested.",
+          "id": "c1_interaction_07.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_08",
+      "title": "Двусмысленность и параллелизм",
+      "intro": "Посмотрим, как неоднозначность и непараллельные конструкции могут мешать пониманию даже грамматически сложного текста.",
+      "goal": "Двусмысленность и параллелизм",
+      "outcomes": [
+        "en.c1.grammar.05.o04"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Ambiguity — неоднозначность; parallelism — одинаковое грамматическое строение однородных элементов. Например: to reduce costs, improve access and maintain quality. Если исходный смысл неизвестен, уточни его, а не угадывай.",
+          "cue": "",
+          "stimulus": "The policy aims to improve access, reducing costs and the protection of privacy.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_08.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The policy aims to improve access, reducing costs and the protection of privacy.\nWhich revision preserves the three aims?",
+          "options": [
+            "The policy improves access by reducing privacy.",
+            "The policy aims to improve access, reduce costs and protect privacy.",
+            "The policy aims to protect costs and privacy."
+          ],
+          "accept": [
+            "The policy aims to improve access, reduce costs and protect privacy."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_08.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Rewrite 'The manager spoke to the assistant with the complaint' if the assistant submitted it.",
+            "What would you ask if the author of the complaint were unclear?",
+            "Revise the original policy sentence and explain the shared pattern."
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The policy aims to improve access, reducing costs and the protection of privacy.",
+          "id": "c1_interaction_08.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_09",
+      "title": "Многостороннее обсуждение",
+      "intro": "Подготовимся следить за обсуждением, где разные участники согласны с целью, но не с предложенным решением.",
+      "goal": "Многостороннее обсуждение",
+      "outcomes": [
+        "en.c1.listening.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Отмечай, кто предложил вариант, кто согласился с условием, кто возразил и что действительно решено. Согласие с целью не означает согласия с методом. Здесь пока письменная подготовка; аудио требует реально разных голосов.",
+          "cue": "",
+          "stimulus": "Chair: Let's extend opening hours. Finance: Only if staffing costs stay unchanged. Access lead: Late hours help some people, but transport remains a barrier. Chair: Let's cost a pilot before deciding.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_09.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения.",
+          "cue": "",
+          "stimulus": "Chair: Let's extend opening hours. Finance: Only if staffing costs stay unchanged. Access lead: Late hours help some people, but transport remains a barrier. Chair: Let's cost a pilot before deciding.\nWhat has been agreed?\nThey will estimate the cost of a pilot before deciding.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Сопоставь смысл реплик и обрати внимание на ограничение этой тренировки.",
+          "id": "c1_interaction_09.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Summarise the three positions separately.",
+            "What is the next step, and what remains unresolved?",
+            "What question would you ask the access lead?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Chair: Let's extend opening hours. Finance: Only if staffing costs stay unchanged. Access lead: Late hours help some people, but transport remains a barrier. Chair: Let's cost a pilot before deciding.",
+          "id": "c1_interaction_09.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_10",
+      "title": "Импликатура и смена регистра",
+      "intro": "Разберём, как вежливый намёк отличается от прямого отказа, и как меняется тон разговора.",
+      "goal": "Импликатура и смена регистра",
+      "outcomes": [
+        "en.c1.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Implicature — дополнительный смысл, который выводится из ситуации. We may want to revisit that deadline может быть мягкой рекомендацией пересмотреть срок. Смена регистра не обязательно означает смену позиции. Письменная практика не заменяет проверку на слух.",
+          "cue": "",
+          "stimulus": "After a casual update, the manager says: 'That's ambitious. Given the outstanding checks, I would recommend reviewing the proposed date before we make a commitment.'",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_10.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения.",
+          "cue": "",
+          "stimulus": "After a casual update, the manager says: 'That's ambitious. Given the outstanding checks, I would recommend reviewing the proposed date before we make a commitment.'\nWhat is the most supported interpretation?\nThe manager recommends reconsidering the date.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Сопоставь смысл реплик и обрати внимание на ограничение этой тренировки.",
+          "id": "c1_interaction_10.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Check your interpretation without sounding defensive.",
+            "Relay the concern in a formal update.",
+            "Does the manager's wording prove that the date is impossible?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "After a casual update, the manager says: 'That's ambitious. Given the outstanding checks, I would recommend reviewing the proposed date before we make a commitment.'",
+          "id": "c1_interaction_10.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_11",
+      "title": "Эффект стилистического средства",
+      "intro": "Прочитаем небольшой публицистический фрагмент и разберём, как его форма помогает автору выразить позицию.",
+      "goal": "Эффект стилистического средства",
+      "outcomes": [
+        "en.c1.reading.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Antithesis — противопоставление, parallelism — повтор сходной структуры, rhetorical question — вопрос для воздействия на читателя. Назови средство, покажи фрагмент и объясни его эффект. Не выдавай предполагаемое намерение за доказанный факт.",
+          "cue": "",
+          "stimulus": "The city promised a service for everyone. For those with smartphones, the door opened; for those without them, it quietly closed. Is this really universal access?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_11.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The city promised a service for everyone. For those with smartphones, the door opened; for those without them, it quietly closed. Is this really universal access?\nWhat is the principal effect?",
+          "options": [
+            "The text proves the number of excluded users.",
+            "The contrasting experiences challenge the claim of universal access.",
+            "Smartphone ownership is presented as irrelevant."
+          ],
+          "accept": [
+            "The contrasting experiences challenge the claim of universal access."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_11.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Identify two stylistic features and their effect.",
+            "What evidence would establish the scale of exclusion?",
+            "What does the image of a closing door suggest in this context?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The city promised a service for everyone. For those with smartphones, the door opened; for those without them, it quietly closed. Is this really universal access?",
+          "id": "c1_interaction_11.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_12",
+      "title": "Уточнение и переформулирование",
+      "intro": "Потренируемся исправлять недопонимание прямо в разговоре, не начиная всю мысль сначала.",
+      "goal": "Уточнение и переформулирование",
+      "outcomes": [
+        "en.c1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Repair strategies — способы восстановления понимания: What I mean is…, Let me put that another way…, Do you mean X or Y? Уточняй конкретный фрагмент и возвращайся к исходному вопросу.",
+          "cue": "",
+          "stimulus": "You called a pilot promising. A colleague hears this as a recommendation for immediate rollout.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_12.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "You called a pilot promising. A colleague hears this as a recommendation for immediate rollout.\nWhich repair preserves your meaning?",
+          "options": [
+            "Forget everything I said.",
+            "Yes, immediate rollout is proven safe.",
+            "The findings justify further testing, not immediate rollout."
+          ],
+          "accept": [
+            "The findings justify further testing, not immediate rollout."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_12.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.01.o02",
+          "task_id": "task.en.c1.speaking.01.o02.case.1",
+          "cues": [
+            "So you're recommending full rollout today?",
+            "Could you put your point about the comparison another way?",
+            "So what exactly do you mean by promising?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "You called a pilot promising. A colleague hears this as a recommendation for immediate rollout.",
+          "id": "c1_interaction_12.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_13",
+      "title": "Управление многоходовой дискуссией",
+      "intro": "Попробуем направлять обсуждение к понятному решению и вовлекать участников, которые ещё не высказались.",
+      "goal": "Управление многоходовой дискуссией",
+      "outcomes": [
+        "en.c1.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Floor management — управление очередностью реплик; signposting — обозначение этапов; summarising — подведение итогов. Уточни вопрос, признай возражение, запроси мнение менее активного участника, зафиксируй решение или следующий шаг.",
+          "cue": "",
+          "stimulus": "Two colleagues debate the cost of an upgrade. Nobody addresses accessibility, an explicit requirement.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_13.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "Two colleagues debate the cost of an upgrade. Nobody addresses accessibility, an explicit requirement.\nWhich intervention moves the discussion forward?",
+          "options": [
+            "We've heard the cost concerns. Could we examine accessibility before deciding?",
+            "Let's ignore accessibility.",
+            "Everyone agrees the upgrade is perfect."
+          ],
+          "accept": [
+            "We've heard the cost concerns. Could we examine accessibility before deciding?"
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_13.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o03",
+          "task_id": "task.en.c1.speaking.02.o03.case.1",
+          "cues": [
+            "We should approve it now because it's cheaper.",
+            "Accessibility matters, but we have no figures. What next?",
+            "One participant hasn't spoken. Invite their view, then summarise the next step."
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Two colleagues debate the cost of an upgrade. Nobody addresses accessibility, an explicit requirement.",
+          "id": "c1_interaction_13.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_14",
+      "title": "Предложение и обзор для аудитории",
+      "intro": "Разберём, как подготовить предложение, которое поможет адресату принять решение.",
+      "goal": "Предложение и обзор для аудитории",
+      "outcomes": [
+        "en.c1.writing.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Proposal — документ, предлагающий действие. Укажи потребность, решение, ресурсы, ограничения и критерии успеха. Review — обоснованная оценка существующего решения. Для руководителя важны последствия и решение; для специалиста — реализация.",
+          "cue": "",
+          "stimulus": "A school wants a low-cost trial of evening study rooms. The board requires a staffing plan and a measure of demand.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_14.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "A school wants a low-cost trial of evening study rooms. The board requires a staffing plan and a measure of demand.\nWhich recommendation fits the audience?",
+          "options": [
+            "The rooms are amazing and everyone will love them.",
+            "Run a four-week trial subject to a staffing plan; track attendance and unmet demand.",
+            "Open all rooms permanently without evaluating demand."
+          ],
+          "accept": [
+            "Run a four-week trial subject to a staffing plan; track attendance and unmet demand."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_14.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "What problem and audience would you identify?",
+            "Recommend an action and explain what you would measure.",
+            "What limitation should the board see before approving expansion?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A school wants a low-cost trial of evening study rooms. The board requires a staffing plan and a measure of demand.",
+          "id": "c1_interaction_14.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_15",
+      "title": "Один материал для двух аудиторий",
+      "intro": "Потренируемся объяснять одни и те же факты специалисту и обычному пользователю.",
+      "goal": "Один материал для двух аудиторий",
+      "outcomes": [
+        "en.c1.writing.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Audience adaptation — изменение глубины, тона и формы без искажения фактов. Инженеру можно сообщить техническую причину, пользователю — последствия и действие. Не скрывай существенный риск и не усиливай уверенность.",
+          "cue": "",
+          "stimulus": "Engineers found intermittent authentication failures after a configuration change. Some users cannot sign in; no evidence of data loss has been found. A rollback is being tested.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_15.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "Engineers found intermittent authentication failures after a configuration change. Some users cannot sign in; no evidence of data loss has been found. A rollback is being tested.\nWhich user message is faithful?",
+          "options": [
+            "Your data is guaranteed safe and the issue has ended.",
+            "All accounts have been deleted.",
+            "Some users may be unable to sign in. We're testing a fix and have found no evidence of data loss so far."
+          ],
+          "accept": [
+            "Some users may be unable to sign in. We're testing a fix and have found no evidence of data loss so far."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_15.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Give engineers a concise update.",
+            "Adapt the same facts for an affected user.",
+            "Which uncertainty must both versions retain?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Engineers found intermittent authentication failures after a configuration change. Some users cannot sign in; no evidence of data loss has been found. A rollback is being tested.",
+          "id": "c1_interaction_15.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_16",
+      "title": "Редактирование сложного текста",
+      "intro": "Отредактируем текст в два прохода: сначала проверим смысл, затем улучшим язык.",
+      "goal": "Редактирование сложного текста",
+      "outcomes": [
+        "en.c1.writing.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Editing — содержательное и языковое редактирование; proofreading — финальная проверка опечаток. Сначала выдели утверждения и ограничения, затем устрани повторы и неясные отсылки. Не превращай осторожный вывод в категоричный.",
+          "cue": "",
+          "stimulus": "The service improved recorded completion rates, and this improvement was an improvement. But the trial did not measure long-term outcomes, which means this is unknown.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_16.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "The service improved recorded completion rates, and this improvement was an improvement. But the trial did not measure long-term outcomes, which means this is unknown.\nWhich edit is accurate and concise?",
+          "options": [
+            "Recorded completion rates improved, but long-term outcomes were not measured.",
+            "The trial establishes lasting improvement.",
+            "The service failed to improve any outcomes."
+          ],
+          "accept": [
+            "Recorded completion rates improved, but long-term outcomes were not measured."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_16.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Give a clearer version of the draft.",
+            "Why is replacing 'were not measured' with 'did not improve' wrong?",
+            "What should we preserve even if the client wants a more positive version?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "The service improved recorded completion rates, and this improvement was an improvement. But the trial did not measure long-term outcomes, which means this is unknown.",
+          "id": "c1_interaction_16.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_17",
+      "title": "Дипломатичное несогласие",
+      "intro": "Научимся оспаривать позицию, не обесценивая собеседника и не замалчивая важную проблему.",
+      "goal": "Дипломатичное несогласие",
+      "outcomes": [
+        "en.c1.pragmatics.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Diplomatic disagreement — несогласие с аргументом без ненужной конфронтации. Признай существенный довод: I can see why that matters. Затем конкретное возражение: My concern is that… Предложи способ разрешить разногласие.",
+          "cue": "",
+          "stimulus": "A colleague proposes eliminating all support channels because most requests arrive online. Some users cannot use the online channel.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_17.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "A colleague proposes eliminating all support channels because most requests arrive online. Some users cannot use the online channel.\nWhich reply is diplomatic and substantive?",
+          "options": [
+            "That's a ridiculous idea.",
+            "I see the case for reducing duplication; my concern is access for people who cannot use the online channel.",
+            "You're completely right; let's remove all support."
+          ],
+          "accept": [
+            "I see the case for reducing duplication; my concern is access for people who cannot use the online channel."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_17.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.pragmatics.01.o02",
+          "task_id": "task.en.c1.pragmatics.01.o02.case.1",
+          "cues": [
+            "Most requests are online, so let's close the other channels.",
+            "But keeping alternatives costs money. What would you propose?",
+            "What evidence would help us decide whether to retain alternatives?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A colleague proposes eliminating all support channels because most requests arrive online. Some users cannot use the online channel.",
+          "id": "c1_interaction_17.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_18",
+      "title": "Социальный и культурный контекст",
+      "intro": "Поговорим о степени прямоты, сроках и вежливости без предположений о человеке по его национальности.",
+      "goal": "Социальный и культурный контекст",
+      "outcomes": [
+        "en.c1.pragmatics.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Pragmatic appropriateness — уместность для отношений, цели и контекста. В срочной просьбе полезны ясный срок и причина. Не угадывай предпочтения по национальности: уточняй местные нормы и ориентируйся на реакцию собеседника.",
+          "cue": "",
+          "stimulus": "You need a colleague's figures by 3 p.m. for a regulatory submission. You do not know their usual communication preferences.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_18.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "You need a colleague's figures by 3 p.m. for a regulatory submission. You do not know their usual communication preferences.\nWhich message is both clear and considerate?",
+          "options": [
+            "Send it now or else.",
+            "Whenever you feel like it, no rush.",
+            "Could you send the figures by 3 p.m.? We need them for today's submission. Let me know if that is difficult."
+          ],
+          "accept": [
+            "Could you send the figures by 3 p.m.? We need them for today's submission. Let me know if that is difficult."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_18.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Make the request to a colleague you do not know well.",
+            "Follow up if they cannot meet the deadline.",
+            "How could you agree on a communication norm for future urgent requests?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "You need a colleague's figures by 3 p.m. for a regulatory submission. You do not know their usual communication preferences.",
+          "id": "c1_interaction_18.03",
+          "review": true
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_19",
+      "title": "Медиация конфликтующих позиций",
+      "intro": "Попробуем помочь сторонам услышать друг друга, отделяя заявленные решения от потребностей.",
+      "goal": "Медиация конфликтующих позиций",
+      "outcomes": [
+        "en.c1.pragmatics.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Mediation — передача и согласование смыслов. Отделяй position (заявленный вариант) от interest (потребность). Перефразируй позиции нейтрально, проверь понимание, выдели общую цель, предложи варианты. Не объявляй согласие до его подтверждения.",
+          "cue": "",
+          "stimulus": "Operations wants a fixed schedule for predictability. Staff representatives want flexibility for carers. Both want reliable service.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_19.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "Operations wants a fixed schedule for predictability. Staff representatives want flexibility for carers. Both want reliable service.\nWhat is the best neutral summary?",
+          "options": [
+            "Both want reliable service; operations prioritises predictable coverage, while staff seek flexibility for caring commitments.",
+            "Operations hates flexibility and staff hate reliability.",
+            "Everyone has agreed to a fixed schedule."
+          ],
+          "accept": [
+            "Both want reliable service; operations prioritises predictable coverage, while staff seek flexibility for caring commitments."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_19.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.pragmatics.02.o01",
+          "task_id": "task.en.c1.pragmatics.02.o01.case.1",
+          "cues": [
+            "Summarise our disagreement without taking sides.",
+            "Suggest a possible compromise without claiming we already accept it.",
+            "What would count as success for both parties in a trial?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Operations wants a fixed schedule for predictability. Staff representatives want flexibility for carers. Both want reliable service.",
+          "id": "c1_interaction_19.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_20",
+      "title": "Фасилитация разных точек зрения",
+      "intro": "Научимся вести обсуждение так, чтобы различия оставались видны, а решение не принадлежало только самому активному участнику.",
+      "goal": "Фасилитация разных точек зрения",
+      "outcomes": [
+        "en.c1.pragmatics.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Facilitation — помощь группе в организации обсуждения. Обозначь общий вопрос, дай участникам высказаться, собери варианты и критерии. Уточни, что согласовано и что нет; не подменяй фасилитацию собственным решением.",
+          "cue": "",
+          "stimulus": "A group discusses a community budget. One person dominates, another raises concerns about access, and a third has not spoken.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_20.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл.",
+          "cue": "",
+          "stimulus": "A group discusses a community budget. One person dominates, another raises concerns about access, and a third has not spoken.\nWhat is the most useful next intervention?",
+          "options": [
+            "We'll follow the loudest participant's plan.",
+            "Let's hear the remaining perspective, then compare options against the agreed criteria, including access.",
+            "We already have unanimous agreement."
+          ],
+          "accept": [
+            "Let's hear the remaining perspective, then compare options against the agreed criteria, including access."
+          ],
+          "hint": "Учитывай ситуацию и точный смысл, а не только отдельные слова.",
+          "id": "c1_interaction_20.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника.",
+          "target": "en.c1.pragmatics.02.o03",
+          "task_id": "task.en.c1.pragmatics.02.o03.case.1",
+          "cues": [
+            "Invite a quieter participant to speak without pressure.",
+            "Close the meeting if no option has been approved.",
+            "How would you respond to the transport access concern before comparing proposals?"
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A group discusses a community budget. One person dominates, another raises concerns about access, and a third has not spoken.",
+          "id": "c1_interaction_20.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_interaction_21",
+      "title": "Интонация в сложном взаимодействии",
+      "intro": "Разберём, как выделение слов и мелодика фразы меняют оттенок высказывания; звучание пока не оцениваем автоматически.",
+      "goal": "Интонация в сложном взаимодействии",
+      "outcomes": [
+        "en.c1.phonology.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Intonation — изменение высоты тона и мелодики фразы; prominence — выделение значимого слова. Сравни I didn't say we should CANCEL it и I didn't say WE should cancel it. Текстовая запись не доказывает, как прозвучала реплика. Это репетиция.",
+          "cue": "",
+          "stimulus": "A colleague thinks you proposed cancelling a trial; you meant postponing it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь попросить объяснить выражение или привести ещё один пример.",
+          "id": "c1_interaction_21.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения.",
+          "cue": "",
+          "stimulus": "A colleague thinks you proposed cancelling a trial; you meant postponing it.\nWhich wording makes the contrast explicit?\nI suggested postponing it, not cancelling it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Сопоставь смысл реплик и обрати внимание на ограничение этой тренировки.",
+          "id": "c1_interaction_21.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Say the contrast aloud, emphasising the relevant words.",
+            "Explain which words you intended to emphasise and why.",
+            "Now make the correction gently in a longer sentence."
+          ],
+          "closing": "",
+          "hint": "Не обязательно повторять примеры дословно. Сохрани смысл и выполни задачу.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "A colleague thinks you proposed cancelling a trial; you meant postponing it.",
+          "id": "c1_interaction_21.03",
+          "review": true
+        }
+      ]
+    }
+  ]
+}

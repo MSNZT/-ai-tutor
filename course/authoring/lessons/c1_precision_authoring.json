@@ -1,0 +1,1520 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "c1.precision.v1",
+  "phase": "c1.phase.01",
+  "skills": [
+    {
+      "id": "skill.c1.precision.fairness",
+      "kind": "pragmatic",
+      "outcome": "en.c1.speaking.01.o01",
+      "label": "Справедливость и критерии решения",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.abstract_terms",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.01.o01",
+      "label": "Абстрактные понятия и точная лексика",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.hedging",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.02.o01",
+      "label": "Hedging: степень уверенности",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.negative_inversion",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.01.o01",
+      "label": "Negative inversion: усиление и ограничение",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.conditional_inversion",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.01.o01",
+      "label": "Conditional inversion: условие без if",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.cleft_focus",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.01.o02",
+      "label": "Cleft sentences и fronting",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.ellipsis",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.01.o03",
+      "label": "Ellipsis и substitution: естественная краткость",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.nominalisation",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.01.o04",
+      "label": "Nominalisation: глагол и существительное",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.reporting_distance",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.02.o02",
+      "label": "Reporting: дистанция от чужой позиции",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.narrative_perspective",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.02.o03",
+      "label": "Временная и повествовательная перспектива",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.connotations",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.02.o01",
+      "label": "Коннотации, оттенки и многозначность",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.argument_architecture",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.01.o01",
+      "label": "Чтение длинного аргумента: устройство текста",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.genre_shift",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.01.o01",
+      "label": "Чтение разных жанров: повествование и аналитика",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.author_subtext",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.01.o02",
+      "label": "Неявная позиция автора",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.spoken_subtext",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.02.o01",
+      "label": "Аудирование: отношение и подтекст",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.pragmatic_subtext",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.01.o01",
+      "label": "Прагматика: понимать намёк и отвечать по делу",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.precision.prosodic_nuance",
+      "kind": "phonology",
+      "outcome": "en.c1.phonology.01.o01",
+      "label": "Prosody: смысловое выделение и нюанс",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "c1_precision_fairness.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.fairness"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_fairness.02",
+      "mode": "written_reception",
+      "variants": {
+        "What happens to small groups whose needs are not reflected in the demand figures?": [
+          "skill.c1.precision.fairness"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_abstract_terms.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.abstract_terms"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_abstract_terms.02",
+      "mode": "written_reception",
+      "variants": {
+        "Publishing criteria improves transparency, but accountability may still be limited.": [
+          "skill.c1.precision.abstract_terms"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_hedging.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.hedging"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_hedging.02",
+      "mode": "written_reception",
+      "variants": {
+        "Complaints fell, but the policy may have been only one contributing factor.": [
+          "skill.c1.precision.hedging"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_negative_inversion.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.negative_inversion"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_negative_inversion.02",
+      "mode": "written_reception",
+      "variants": {
+        "Only after the report arrived did we understand the issue.": [
+          "skill.c1.precision.negative_inversion"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_conditional_inversion.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.conditional_inversion"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_conditional_inversion.02",
+      "mode": "written_reception",
+      "variants": {
+        "Had we received the warning earlier, we could have responded.": [
+          "skill.c1.precision.conditional_inversion"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_cleft_focus.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.cleft_focus"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_cleft_focus.02",
+      "mode": "written_reception",
+      "variants": {
+        "It was unreliable delivery that caused the problem, not the cost.": [
+          "skill.c1.precision.cleft_focus"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_ellipsis.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.ellipsis"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_ellipsis.02",
+      "mode": "written_reception",
+      "variants": {
+        "I think so, but they may ask for changes.": [
+          "skill.c1.precision.ellipsis"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_nominalisation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.nominalisation"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_nominalisation.02",
+      "mode": "written_reception",
+      "variants": {
+        "The council's rejection of the application.": [
+          "skill.c1.precision.nominalisation"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_reporting_distance.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.reporting_distance"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_reporting_distance.02",
+      "mode": "written_reception",
+      "variants": {
+        "The supplier says the issue is resolved, while the audit reports three unresolved cases.": [
+          "skill.c1.precision.reporting_distance"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_narrative_perspective.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.narrative_perspective"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_narrative_perspective.02",
+      "mode": "written_reception",
+      "variants": {
+        "In March, they expected the centre would reopen in May.": [
+          "skill.c1.precision.narrative_perspective"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_connotations.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.connotations"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_connotations.02",
+      "mode": "written_reception",
+      "variants": {
+        "Assertive, because they communicate clearly without attacking others.": [
+          "skill.c1.precision.connotations"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_argument_architecture.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.argument_architecture"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_argument_architecture.02",
+      "mode": "written_reception",
+      "variants": {
+        "The author argues for measures that account for access and unsuccessful journeys, not just completed transactions.": [
+          "skill.c1.precision.argument_architecture"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_genre_shift.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.genre_shift"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_genre_shift.02",
+      "mode": "written_reception",
+      "variants": {
+        "The review interprets the contrast between recorded attendance and a visitor's unmet purpose, without denying the benefits of the gallery.": [
+          "skill.c1.precision.genre_shift"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_author_subtext.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.author_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_author_subtext.02",
+      "mode": "written_reception",
+      "variants": {
+        "The author probably questions whether formal publication amounts to meaningful transparency, given the prominence of successes and the restricted access to unresolved cases.": [
+          "skill.c1.precision.author_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_spoken_subtext.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.spoken_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_spoken_subtext.02",
+      "mode": "spoken_production",
+      "variants": {
+        "well that's excellent timing we've already sent the schedule to everyone and now the venue has changed i'd rather confirm the new address before sending another update": [
+          "skill.c1.precision.spoken_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_spoken_subtext.03",
+      "mode": "synthesized_listening",
+      "variants": {
+        "The speaker probably finds the timing inconvenient and wants to verify the address before sending another update.": [
+          "skill.c1.precision.spoken_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_pragmatic_subtext.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.pragmatic_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_pragmatic_subtext.02",
+      "mode": "written_reception",
+      "variants": {
+        "I'm sorry the report arrived after you needed it. Shall we check what must be corrected and agree an earlier deadline next time?": [
+          "skill.c1.precision.pragmatic_subtext"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_prosodic_nuance.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.precision.prosodic_nuance"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_prosodic_nuance.02",
+      "mode": "phonetic_rehearsal",
+      "variants": {
+        "i'd recommend a limited trial not a permanent rollout": [
+          "skill.c1.precision.prosodic_nuance"
+        ]
+      }
+    },
+    {
+      "step": "c1_precision_prosodic_nuance.03",
+      "mode": "phonetic_rehearsal",
+      "variants": {
+        "i'd recommend a limited trial not a permanent rollout": [
+          "skill.c1.precision.prosodic_nuance"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "c1_precision_fairness.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Определяет критерий справедливости и различает равное правило и реальный доступ.",
+        "retry_ru": "Уточни, что для тебя означает справедливость.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Разграничивает эффективность и доступ, признаёт аргумент другой стороны.",
+        "retry_ru": "Сопоставь эффективность и интересы малых групп.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает реалистичный альтернативный принцип.",
+        "retry_ru": "Предложи систему с понятными критериями.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Корректирует предложение после возражения, сохраняя исходный критерий.",
+        "retry_ru": "Уточни решение с учётом незаполненных помещений.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_abstract_terms.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает transparency и accountability.",
+        "retry_ru": "Назови, что публикация улучшает и чего не гарантирует.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Связывает autonomy и обоснование исключений.",
+        "retry_ru": "Объясни пользу самостоятельности и её границы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Называет конкретные конкурирующие цели.",
+        "retry_ru": "Укажи, какие две цели конфликтуют.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает меры, связанные с точными понятиями.",
+        "retry_ru": "Предложи конкретные меры, не обещая идеальный результат.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_hedging.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Отделяет установленное наблюдение от причинного вывода.",
+        "retry_ru": "Назови наблюдаемый факт.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует hedging и сохраняет альтернативные причины.",
+        "retry_ru": "Укажи степень уверенности и другие факторы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Осторожно описывает перспективу.",
+        "retry_ru": "Не обещай продолжения эффекта без данных.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует взвешенный вывод без отказа от известного факта.",
+        "retry_ru": "Сформулируй краткий вывод и необходимую проверку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_negative_inversion.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Уместно применяет инверсию после rarely.",
+        "retry_ru": "Подчеркни редкость согласия с rarely.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует only after с инверсией в главной части.",
+        "retry_ru": "Выдели момент после проверки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует отрицательную инверсию после at no point.",
+        "retry_ru": "Подчеркни, что этого не происходило.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Выбирает нейтральную альтернативу и объясняет регистр.",
+        "retry_ru": "Передай тот же смысл обычным порядком слов.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_conditional_inversion.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует had-инверсию для контрфактического прошлого.",
+        "retry_ru": "Вырази нереализованное условие в прошлом.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует were-инверсию для гипотетического будущего.",
+        "retry_ru": "Сформулируй гипотетическое условие.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует should-инверсию для формального условия.",
+        "retry_ru": "Дай формальную условную инструкцию.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Передаёт тот же смысл естественной нейтральной формой.",
+        "retry_ru": "Переформулируй инструкцию с if.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_cleft_focus.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует it-cleft для исправления конкретной причины.",
+        "retry_ru": "Выдели реальную причину через it was… that.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует what-cleft для выделения ключевой проблемы.",
+        "retry_ru": "Выдели отсутствие информации через what.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уместно применяет fronting либо эквивалентное фокусирование.",
+        "retry_ru": "Выдели именно недооценённый риск.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Передаёт смысл без избыточной стилистической сложности.",
+        "retry_ru": "Дай краткую нейтральную формулировку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_ellipsis.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует естественный эллипсис после can.",
+        "retry_ru": "Ответь без ненужного повторения attend.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует one для ясной замены существительного.",
+        "retry_ru": "Выбери вариант с подходящей заменой one.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует substitution so с сохранением неопределённости.",
+        "retry_ru": "Кратко вырази надежду с so.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Использует do so либо естественную контекстную замену.",
+        "retry_ru": "Подтверди действие без лишнего повторения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_nominalisation.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Номинализирует действие, сохраняя исполнителя и объект.",
+        "retry_ru": "Назови решение совета в именной конструкции.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Замечает исчезновение агента и восстанавливает его.",
+        "retry_ru": "Объясни, кто исчез из формулировки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Преобразует тяжёлую номинализацию в ясное действие.",
+        "retry_ru": "Переформулируй проще, сохрани понедельник.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Объясняет функцию в связности текста.",
+        "retry_ru": "Назови уместный случай употребления.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_reporting_distance.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт позицию с указанием статуса подтверждения.",
+        "retry_ru": "Отдели сообщение поставщика от своей оценки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Точно передаёт сведения аудита.",
+        "retry_ru": "Назови данные аудита, не выдумывая причину.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не подменяет сообщение признанием вины.",
+        "retry_ru": "Объясни, почему admits здесь не подходит.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует осторожный итог с источниковой точностью.",
+        "retry_ru": "Предложи нейтральный следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_narrative_perspective.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Употребляет Past Perfect с понятной точкой отсчёта.",
+        "retry_ru": "Опиши событие, предшествовавшее марту.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт future in the past как ожидание.",
+        "retry_ru": "Назови ожидание, не утверждая, что оно сбылось.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает ожидание и фактическое прошлое.",
+        "retry_ru": "Назови реальный месяц открытия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Связывает прошлое изменение с настоящим.",
+        "retry_ru": "Расскажи о нынешнем положении.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_connotations.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает коннотации persistent и stubborn.",
+        "retry_ru": "Уточни, когда оттенок становится отрицательным.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает уверенность и агрессивность по поведению.",
+        "retry_ru": "Назови более точное слово и условие.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Учитывает многозначность cheap.",
+        "retry_ru": "Различи цену и оценку качества.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Применяет точные положительные/нейтральные характеристики.",
+        "retry_ru": "Сформулируй отзыв без необоснованной негативной оценки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_argument_architecture.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выделяет границу показателя и две группы, описанные в тексте.",
+        "retry_ru": "Объясни, кто не попадает в показатель.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет альтернативные объяснения из источника.",
+        "retry_ru": "Назови причины, по которым причинность не установлена.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Отличает критику конкретного показателя от отказа от измерений.",
+        "retry_ru": "Разъясни, что автор критикует.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Передаёт предложение и его связь с целью общественной услуги.",
+        "retry_ru": "Назови оба элемента предложенного подхода.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_genre_shift.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выявляет контраст, не обобщая опыт всех посетителей.",
+        "retry_ru": "Сопоставь два описанных опыта.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Обосновывает интерпретацию конкретной деталью.",
+        "retry_ru": "Объясни роль счётчика посещений.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Точно передаёт позицию рецензии.",
+        "retry_ru": "Отдели критику показателя от отрицания технологии.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает две допустимые интерпретации с опорой на текст.",
+        "retry_ru": "Предложи альтернативное прочтение поступка.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_author_subtext.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Отличает явное утверждение от возможной критики.",
+        "retry_ru": "Назови, что автор сообщил прямо, и что можно вывести.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Приводит две связанные текстовые детали.",
+        "retry_ru": "Обоснуй прочтение контрастом в тексте.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Допускает альтернативу, не изобретая причину.",
+        "retry_ru": "Предложи осторожное альтернативное прочтение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует неявную позицию с hedging.",
+        "retry_ru": "Передай вероятную позицию автора.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_spoken_subtext.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Улавливает вероятный подтекст и просит конкретную информацию.",
+        "retry_ru": "Отреагируй на возможную неудобную задержку.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Точно сохраняет детали и предлагает действие.",
+        "retry_ru": "Назови, какую информацию нужно передать.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Понимает нежелание повторных изменений и предлагает проверку.",
+        "retry_ru": "Ответь на неявную просьбу избежать ещё одной преждевременной рассылки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_pragmatic_subtext.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Распознаёт вероятную критику задержки, признаёт проблему без угадывания эмоций.",
+        "retry_ru": "Ответь на смысл ситуации и признавай задержку.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Распознаёт косвенное пожелание и уточняет нужное действие.",
+        "retry_ru": "Уточни, нужна ли исправленная рассылка.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает конкретную профилактическую договорённость.",
+        "retry_ru": "Предложи понятный порядок на следующую неделю.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Понимает подразумеваемую потребность в своевременной информации.",
+        "retry_ru": "Предложи способ уменьшить необходимость напоминаний.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_precision_prosodic_nuance.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Исправляет действие; акустический фокус не оценивается.",
+        "retry_ru": "Уточни, что встречу перенесли.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Исправляет масштаб рекомендации по смыслу.",
+        "retry_ru": "Противопоставь пилот постоянному внедрению.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет осторожную позицию и условие.",
+        "retry_ru": "Передай степень уверенности и условие.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "c1_precision_fairness": "Начнём C1 с обсуждения вопроса, на который нет одного очевидного ответа. Будем уточнять понятия, рассматривать альтернативы и менять позицию при новых аргументах.",
+      "c1_precision_abstract_terms": "Продолжим тему общественных решений. Различим несколько понятий, которые часто смешивают, хотя они описывают разные стороны проблемы.",
+      "c1_precision_hedging": "Разберём, как выразить уверенность настолько сильно, насколько позволяют основания. Это особенно важно в научном, профессиональном и обычном разговоре.",
+      "c1_precision_negative_inversion": "Сегодня освоим отрицательную инверсию. Она позволяет выделить редкость, ограничение или момент, после которого стало возможно действие.",
+      "c1_precision_conditional_inversion": "Теперь разберём условную инверсию. Она встречается в формальных рекомендациях, инструкциях и рассуждениях о возможных ситуациях.",
+      "c1_precision_cleft_focus": "Потренируемся управлять информационным фокусом: выделять то, что действительно важно в ответе, а не добавлять больше слов.",
+      "c1_precision_ellipsis": "Посмотрим, почему естественный диалог не требует каждый раз повторять всю грамматическую конструкцию. Научимся сокращать ответ без потери смысла.",
+      "c1_precision_nominalisation": "Разберём, как преобразовывать действия в существительные и обратно, сохраняя смысл. Это пригодится в отчётах и при объяснении сложного текста.",
+      "c1_precision_reporting_distance": "Научимся передавать утверждения других людей, не принимая их автоматически за собственные выводы.",
+      "c1_precision_narrative_perspective": "Поработаем с историями и отчётами, в которых рассказчик перемещается между прошлым, настоящим и ожиданиями из прошлого.",
+      "c1_precision_connotations": "Посмотрим, как два слова с похожим словарным значением могут передавать разную оценку. Будем выбирать слово по контексту, а не по сложности.",
+      "c1_precision_argument_architecture": "Прочитаем развёрнутую аналитическую статью. Важно удержать не только факты, но и то, как автор переходит от наблюдений к критике и предложению.",
+      "c1_precision_genre_shift": "Перейдём от аналитической статьи к художественному эпизоду и короткой рецензии. Одинаковая тема раскрывается через разные задачи автора.",
+      "c1_precision_author_subtext": "Разберём, как автор может выразить оценку, не называя её прямо. Иногда порядок деталей и контраст говорят больше, чем явное утверждение.",
+      "c1_precision_spoken_subtext": "Послушаем реплику, в которой буквальные слова и ситуация могут не совпадать. Научимся замечать признаки отношения говорящего и сохранять осторожность.",
+      "c1_precision_pragmatic_subtext": "Разберём, как заметить косвенную просьбу или критику и ответить конструктивно, не превращая догадку о намерении в уверенность.",
+      "c1_precision_prosodic_nuance": "В конце фазы потренируемся менять смысловой акцент, сохраняя понятность. Для реальной проверки звучания потребуются отдельные проверенные аудиопары."
+    },
+    "summaries": {
+      "c1_precision_fairness": "На уровне C1 важна способность уточнить критерий, развить мысль, рассмотреть исключение и пересмотреть решение. Сложность языка сама по себе не делает аргумент сильным.",
+      "c1_precision_abstract_terms": "Различили accountability, transparency, autonomy, legitimacy и trade-off. Используй точное понятие вместо неопределённой оценки; это помогает сделать аргумент ясным.",
+      "c1_precision_hedging": "Hedging позволяет передать степень уверенности, не превращая предположение в факт. Установленные данные можно сообщать прямо; причины и прогнозы требуют соответствующих оснований.",
+      "c1_precision_negative_inversion": "Negative inversion ставит вспомогательный глагол перед подлежащим после определённых начальных выражений. Она выделяет смысл; обычный порядок остаётся естественным в большинстве разговоров.",
+      "c1_precision_conditional_inversion": "Had, were и should позволяют образовать conditional inversion без if. Выбирай такую форму ради точного стиля, а не для демонстрации сложности.",
+      "c1_precision_cleft_focus": "Cleft sentences и fronting позволяют управлять фокусом сообщения. Выделяй то, что собеседнику нужно понять или что необходимо противопоставить.",
+      "c1_precision_ellipsis": "Ellipsis и substitution делают речь компактнее, если опущенный смысл понятен из контекста. Краткость полезна до тех пор, пока она не создаёт двусмысленность.",
+      "c1_precision_nominalisation": "Nominalisation помогает связывать мысли и менять информационную структуру, но может скрывать исполнителя и усложнять текст. Проверяй, что исходный смысл сохранён.",
+      "c1_precision_reporting_distance": "Reporting помогает отделять чужое утверждение от собственной позиции. Значение reporting verb важно: не добавляй обвинение, признание или уверенность, которых источник не выражает.",
+      "c1_precision_narrative_perspective": "Временная перспектива помогает показать, что произошло раньше, чего ожидали тогда и что известно сейчас. Выбор времени должен сохранять последовательность событий.",
+      "c1_precision_connotations": "Коннотация — оттенок, который зависит от слова и ситуации. Похожие слова не всегда взаимозаменяемы; выбирай выражение, соответствующее наблюдаемому поведению и цели.",
+      "c1_precision_argument_architecture": "В длинной статье проследили развитие аргумента, контраргумент и предложение. Смысл текста не сводится к отдельному факту: важно понимать, почему автор приводит его и что из него следует.",
+      "c1_precision_genre_shift": "Сравнили повествование и рецензию: один текст показывает ситуацию через детали, другой объясняет её возможный смысл. Не приписывай автору категоричную позицию, которой в тексте нет.",
+      "c1_precision_author_subtext": "Неявную позицию выводим из контраста, порядка и выбора деталей. Объясняй, почему читаешь текст именно так, и отделяй интерпретацию от обвинения или доказанного факта.",
+      "c1_precision_spoken_subtext": "Подтекст в устной речи можно выводить из слов, контекста и продолжения реплики. Аудиопрактика тренирует эти признаки, но не доказывает распознавание тонких интонационных различий.",
+      "c1_precision_pragmatic_subtext": "Прагматика помогает услышать не только буквальные слова, но и возможную просьбу или критику. Проверяй смысл через контекст и отвечай на задачу, а не на предполагаемые чувства.",
+      "c1_precision_prosodic_nuance": "Просодия помогает выразить фокус и нюанс, но по транскрипту нельзя определить, насколько удачно выделены слова. Репетиция остаётся подготовкой к реальной акустической оценке."
+    },
+    "steps": {
+      "c1_precision_fairness.01": {
+        "instruction": "Fairness — справедливость, но разные критерии могут приводить к разным решениям. Equal treatment означает одинаковое отношение; equitable access — доступ с учётом разных потребностей. Сначала определи критерий: By fairness, I mean… Затем проверь его на противоположном случае: Would the same principle apply if…? Хорошая позиция не обязана быть категоричной: I would favour X, provided that Y."
+      },
+      "c1_precision_fairness.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_fairness.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_abstract_terms.01": {
+        "instruction": "Accountability — ответственность с возможностью потребовать объяснения действий; transparency — доступность сведений о том, как принимаются решения. Legitimacy — обоснованность или признанность полномочий, а autonomy — самостоятельность в принятии решений. Trade-off обозначает ситуацию, когда улучшение одного показателя требует уступки по другому. Не заменяй эти понятия общим словом fairness: сначала назови конкретное свойство решения."
+      },
+      "c1_precision_abstract_terms.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_abstract_terms.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_hedging.01": {
+        "instruction": "Hedging — языковое смягчение категоричности. It appears that… передаёт впечатление; the evidence suggests… опирается на данные, но не гарантирует вывод. May, might и could обозначают возможность; be likely to — вероятность. Сравни: The policy caused the change и The policy may have contributed to the change. Во второй фразе may have передаёт возможное влияние в прошлом, а contributed to не утверждает единственную причину. Не ослабляй установленный факт без основания."
+      },
+      "c1_precision_hedging.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_hedging.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_negative_inversion.01": {
+        "instruction": "Negative inversion — обратный порядок подлежащего и вспомогательного глагола после некоторых начальных отрицательных или ограничительных выражений. Rarely do we see such agreement. Never had I seen such a response. Если в обычном предложении нет вспомогательного глагола, нужен do, does или did: Only then did we understand. После Only after the review was complete инверсия относится к главной части: did we publish the results. Обычный порядок тоже правильный, а инверсия здесь служит стилистическому акценту."
+      },
+      "c1_precision_negative_inversion.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_negative_inversion.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_conditional_inversion.01": {
+        "instruction": "Conditional inversion — условная конструкция без if. Had we known… соответствует If we had known…; Were the proposal to fail… соответствует If the proposal were to fail…; Should you require assistance… означает If you should require assistance…. После had, were или should подлежащее стоит перед оставшейся частью конструкции. Не переносим правило на любое условие с обычным глаголом. Такие формы часто звучат формальнее обычных if-clauses."
+      },
+      "c1_precision_conditional_inversion.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_conditional_inversion.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_cleft_focus.01": {
+        "instruction": "Cleft sentence делит сообщение на части, чтобы выделить элемент: It was the delay that caused concern. What concerned us was the lack of information. В первой конструкции it + be выделяет конкретную часть, во второй what-clause задаёт тему. Fronting переносит элемент в начало: That particular risk we had overlooked. Это стилистически заметный порядок; не всякое вынесение требует инверсии. Выбирай конструкцию по смыслу: что известно собеседнику, а что нужно уточнить."
+      },
+      "c1_precision_cleft_focus.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_cleft_focus.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_ellipsis.01": {
+        "instruction": "Ellipsis — опущение восстановимых слов: I could attend, but she couldn't. После couldn't подразумевается attend. Substitution — замена повторяющейся части: I think so; I hope not; the cheaper one; do so. So может заменять содержание утверждения, one или ones — исчисляемое существительное. Не сокращай, если собеседник не сможет понять, к чему относится замена. В официальных инструкциях явное повторение иногда полезнее."
+      },
+      "c1_precision_ellipsis.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_ellipsis.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_nominalisation.01": {
+        "instruction": "Nominalisation — преобразование действия или свойства в именную конструкцию: The team assessed the risks → the team's assessment of the risks. Такой оборот может связать абзацы или сделать тему предложения компактнее. Но the cancellation of the event может скрыть того, кто отменил событие. Если исполнитель важен, сохрани его: the organiser's cancellation of the event. Обратное преобразование часто облегчает понимание: We implemented the change вместо the implementation of the change took place."
+      },
+      "c1_precision_nominalisation.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_nominalisation.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_reporting_distance.01": {
+        "instruction": "Reporting verbs различаются по силе и отношению к сообщению. Says и reports обычно нейтральнее; claims может подчёркивать, что утверждение не подтверждено говорящим, но не обязательно означает ложь. Alleges часто относится к неподтверждённому обвинению. Acknowledges или admits обозначают признание, причём admits может передавать нежелательность признанного факта. According to the report обозначает источник, а the report suggests отделяет интерпретацию от факта. Не используй оценочный глагол, если источник не даёт оснований."
+      },
+      "c1_precision_reporting_distance.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_reporting_distance.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_narrative_perspective.01": {
+        "instruction": "Narrative perspective — точка отсчёта рассказа. Past Simple обычно двигает события вперёд, Past Perfect показывает более раннее событие относительно прошлого момента, Past Continuous задаёт фон. Future in the past выражает ожидавшееся тогда будущее: They thought the service would reopen in May. Present Perfect может связывать изменение с настоящим: It has since reopened. Не меняй время только ради разнообразия: читателю должно быть понятно, когда информация была известна и что действительно произошло."
+      },
+      "c1_precision_narrative_perspective.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_narrative_perspective.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_connotations.01": {
+        "instruction": "Connotation — дополнительный оттенок слова. Persistent может положительно описывать настойчивость, а stubborn часто обозначает нежелание менять позицию. Assertive — уверенно выражающий свои потребности, aggressive — напористый вплоть до враждебности. Economical описывает разумную экономию, cheap в оценке качества может звучать отрицательно. Не приписывай отрицательный оттенок автоматически: cheap tickets — обычное описание низкой цены. Polysemy — многозначность; значение уточняется сочетанием и ситуацией."
+      },
+      "c1_precision_connotations.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_connotations.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_argument_architecture.01": {
+        "instruction": "При чтении сложного текста сначала найди вопрос и основной тезис, затем проследи функцию каждого абзаца. Descriptive claim описывает положение дел, normative claim — то, как, по мнению автора, следует действовать. Counterargument может быть признан, но ограничен: an argument against a particular measure is not necessarily an argument against measurement. Не подменяй аргумент собственным мнением. Приводи конкретные детали источника."
+      },
+      "c1_precision_argument_architecture.02": {
+        "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию."
+      },
+      "c1_precision_argument_architecture.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_genre_shift.01": {
+        "instruction": "Жанр влияет на то, какие свидетельства уместны. В художественном тексте рассказчик может сообщать события косвенно через детали, а интерпретация остаётся открытой. Рецензия оценивает художественное решение и аргументирует оценку. Аналитический текст требует отличать факты от причинных выводов. Не считай высказывание персонажа автоматически позицией автора. Сравни, какую функцию выполняет деталь в каждом жанре."
+      },
+      "c1_precision_genre_shift.02": {
+        "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию."
+      },
+      "c1_precision_genre_shift.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_author_subtext.01": {
+        "instruction": "Implicit stance — неявная позиция. Ищи контраст между заявленной ценностью и описанными последствиями, выбор деталей, understatement и ироническое преувеличение. Слова no rule had been broken могут быть буквальным оправданием или частью критики формального соблюдения правил. Сформулируй вероятное прочтение и назови текстовое основание; если есть другая правдоподобная интерпретация, не исключай её без доказательств."
+      },
+      "c1_precision_author_subtext.02": {
+        "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию."
+      },
+      "c1_precision_author_subtext.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_spoken_subtext.01": {
+        "instruction": "Implied meaning — подразумеваемый смысл. В устной речи его подсказывают ситуация, выбор слов, продолжение фразы и просодия. That's excellent timing после сообщения о задержке может быть иронией, особенно если говорящий объясняет неприятное последствие. Но сама фраза не доказывает эмоцию. Слушай, какая проблема названа и чего человек хочет дальше. Здесь синтезируем один голос: оцениваем смысловые признаки, а не точное распознавание интонационного контура."
+      },
+      "c1_precision_spoken_subtext.02": {
+        "instruction": "Послушай и повтори сообщение по-английски. Обрати внимание на обстоятельства и дальнейшее действие."
+      },
+      "c1_precision_spoken_subtext.03": {
+        "instruction": "Послушай сообщение ещё раз и выбери наиболее обоснованное прочтение."
+      },
+      "c1_precision_spoken_subtext.04": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_pragmatic_subtext.01": {
+        "instruction": "Pragmatics изучает смысл высказывания в ситуации. Implicature — смысл, который не сказан прямо, но может быть выведен из контекста. It would be helpful to have the figures before the meeting может быть вежливой просьбой, а не простым замечанием. В ответ полезно проверить действие: Would you like me to send them by nine? Если фраза кажется ироничной, назови проблему нейтрально и предложи решение. Не надо отвечать на возможную колкость колкостью."
+      },
+      "c1_precision_pragmatic_subtext.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл."
+      },
+      "c1_precision_pragmatic_subtext.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника."
+      },
+      "c1_precision_prosodic_nuance.01": {
+        "instruction": "Prosody — просодия: ритм, фразовое ударение, высота и длительность. We didn't CANCEL the meeting может противопоставлять отмену переносу; We didn't cancel the MEETING может уточнять, что отменили другое событие. Это возможные значения в заданном контексте, а не универсальные правила. В осторожной рекомендации сочетай смысловое выделение с языковыми маркерами: I'd recommend a limited TRIAL, not a permanent rollout. Заглавные буквы на доске лишь показывают намерение. Сейчас репетируем произношение, а не измеряем его."
+      },
+      "c1_precision_prosodic_nuance.02": {
+        "instruction": "Послушай и повтори по-английски. Попробуй выделить противопоставление limited trial и permanent rollout. Это репетиция, не проверка звучания."
+      },
+      "c1_precision_prosodic_nuance.03": {
+        "instruction": "Произнеси по-английски знакомую рекомендацию: «Я бы рекомендовал ограниченный пилот, а не постоянное внедрение». Выдели смысловой контраст."
+      },
+      "c1_precision_prosodic_nuance.04": {
+        "instruction": "Уточни смысл по-английски. Попробуй выделить контраст голосом, но сейчас оценивается только содержание."
+      }
+    }
+  },
+  "fixtures": {
+    "c1_precision_fairness.03": [
+      "I'd distinguish equal treatment from equitable access. A fair system should give groups a meaningful opportunity to use the space, not merely apply the same numerical rule to everyone.",
+      "It may be efficient in terms of total bookings, but demand alone could exclude small groups. Efficiency and equitable access are not necessarily the same objective.",
+      "I'd reserve some capacity for groups with limited alternatives and allocate the rest according to demand. The criteria should be published and reviewed.",
+      "Then I'd make unused reserved slots available shortly before the booking date. That would preserve access while limiting wasted capacity, provided the release mechanism is transparent."
+    ],
+    "c1_precision_abstract_terms.03": [
+      "It improves transparency, but it doesn't necessarily establish accountability. Applicants still need a way to ask why a decision was made.",
+      "Some professional autonomy is useful, but exceptions need justification so that discretion doesn't become arbitrary.",
+      "Providing detailed explanations takes resources, but withholding them may undermine trust. The trade-off is between administrative effort and meaningful accountability.",
+      "I'd publish the criteria, document exceptions and provide a proportionate appeals process. People should know both the rules and how to challenge a decision."
+    ],
+    "c1_precision_hedging.03": [
+      "Recorded complaints declined after the policy was introduced. That's an observed change, not proof of what caused it.",
+      "It may have contributed, but the revised opening hours and reporting form could also have affected the figures.",
+      "It seems plausible, but it's too early to establish whether the decline will persist.",
+      "The initial figures are encouraging, although the available evidence does not establish a causal link. A longer comparison would help clarify the effect."
+    ],
+    "c1_precision_negative_inversion.03": [
+      "Rarely do we see such broad agreement across the departments.",
+      "Only after the independent review did we realise how much the estimate had underestimated the costs.",
+      "At no point did we publish unverified results. We waited for the review to finish.",
+      "Not necessarily. I'd probably say we only realised the problem after the review. The inverted form suits a more emphatic briefing."
+    ],
+    "c1_precision_conditional_inversion.03": [
+      "Had we received the warning earlier, we could have postponed the launch.",
+      "Were the second pilot to fail, we'd reconsider the entire approach rather than simply repeat it.",
+      "Should you require assistance, please contact the support team before submitting the form.",
+      "If you need help, just contact the support team before you send the form."
+    ],
+    "c1_precision_cleft_focus.03": [
+      "No. It was unreliable delivery that led us to pause the project, not the budget.",
+      "What concerned us most was the lack of timely information about the delays.",
+      "That particular risk we had underestimated, although we'd planned for ordinary delays.",
+      "The real issue was unreliable delivery and poor communication, not the price."
+    ],
+    "c1_precision_ellipsis.03": [
+      "I can, but I may need to leave a little early.",
+      "The more flexible one, provided everyone can still attend.",
+      "I hope so, but we shouldn't assume it's settled.",
+      "Yes, I'll do so after checking the dates with Nina."
+    ],
+    "c1_precision_nominalisation.03": [
+      "The council's rejection of the application was based on missing documents.",
+      "Because it doesn't identify who cancelled it. If responsibility matters, I'd specify the organiser's cancellation of the meeting.",
+      "We started using the revised procedure on Monday.",
+      "When I need to refer to an action already discussed, such as the council's rejection, without restating the whole sentence."
+    ],
+    "c1_precision_reporting_distance.03": [
+      "The supplier claims that the issue has been resolved, but that statement has not been independently confirmed.",
+      "The audit reports three unresolved cases. It does not establish why they remain open.",
+      "No. The supplier didn't acknowledge wrongdoing; it simply said the problem had been fixed.",
+      "I'd report the discrepancy between the two sources and request clarification before drawing a conclusion."
+    ],
+    "c1_precision_narrative_perspective.03": [
+      "The centre had already closed in January, and the team had completed the review by March.",
+      "They expected the centre would reopen in May.",
+      "It reopened in July, two months later than expected.",
+      "It has since expanded its opening hours, so visitors now have more flexibility."
+    ],
+    "c1_precision_connotations.03": [
+      "I'd call them persistent if they're willing to consider evidence. Stubborn would imply an unwillingness to change their mind.",
+      "Not necessarily. Assertive is more accurate if they express their needs clearly and remain respectful.",
+      "I'd call it economical or good value. Cheap could simply mean low-cost, but it might also suggest poor quality in some contexts.",
+      "They're persistent and assertive, particularly when a problem needs resolving, while remaining open to other people's suggestions."
+    ],
+    "c1_precision_argument_architecture.03": [
+      "It only measures people who reach and complete the form. It leaves out residents who fail to locate the service or need someone else to complete it.",
+      "No. The form coincided with eligibility changes and publicity, so the additional enquiries don't establish causation.",
+      "No. The author explicitly values measurement but questions indicators that reward reporting activity rather than achieving the service's purpose.",
+      "Combine completion data with a diverse sample of successful and unsuccessful journeys, and check whether costs have shifted to residents. The purpose is to understand access, not simply record speed."
+    ],
+    "c1_precision_genre_shift.03": [
+      "Several visitors enjoy the digital gallery, while one visitor struggles to find a particular photograph. Both experiences are part of the same reform.",
+      "It records a successful visit even though the visitor's purpose hasn't been fulfilled. The detail exposes a gap between attendance and meaningful access.",
+      "No. It notes that the story doesn't mock enthusiastic visitors or reverse digitisation. It questions the definition of access.",
+      "It might be a practical gesture of help or a quiet challenge to the institution's assumption that digital access is sufficient. The text leaves room for both."
+    ],
+    "c1_precision_author_subtext.03": [
+      "No. It says that no rule was broken, but the details may imply criticism of how the information was presented.",
+      "The improvements are prominently displayed, while the unresolved cases are behind a separate registration form. That contrast suggests selective accessibility.",
+      "Possibly. Registration might have a practical reason, though the author doesn't provide one. We can't conclude that concealment was deliberate.",
+      "The author appears sceptical of transparency defined solely by formal publication, rather than by how easily people can find relevant information."
+    ],
+    "c1_precision_spoken_subtext.04": [
+      "It sounds as though the update has come at an inconvenient time. Which part of the schedule has changed?",
+      "Right, so we need to notify everyone about the new venue without suggesting that the time has changed.",
+      "That makes sense. Let's confirm the venue first and send a single clear correction once it's settled."
+    ],
+    "c1_precision_pragmatic_subtext.03": [
+      "I realise the report arrived too late to be useful for that message. I'm sorry about the delay.",
+      "Understood. Shall we compare the figures first to see whether a correction is actually necessary?",
+      "Let's agree on a deadline before the client message goes out, with a confirmation if the report is delayed.",
+      "I can send a short status message by noon so you know whether the report will be ready on time."
+    ],
+    "c1_precision_prosodic_nuance.04": [
+      "No, we didn't cancel the meeting. We've moved it to Thursday.",
+      "Not a permanent rollout. I'd recommend a limited trial first.",
+      "I'm not certain. I think it's worth trying, provided we review the results before making a permanent decision."
+    ]
+  },
+  "transfers": [
+    {
+      "id": "c1.transfer.01.subtext",
+      "kind": "listening",
+      "outcome": "en.c1.listening.02.o01",
+      "instruction": "Послушай новое сообщение. Выбери наиболее обоснованное прочтение отношения и подразумеваемого действия. Ориентируйся на контекст и слова, не угадывай эмоцию.",
+      "audio": "That's helpful, another amendment to the programme. The printers have already produced two hundred copies, and the speakers have received the original timings. I'd prefer to establish which changes are essential before asking for a reprint.",
+      "options": [
+        "The speaker is certainly pleased and asks for an immediate reprint.",
+        "The speaker probably finds the amendment inconvenient and wants to establish essential changes before reprinting.",
+        "The speaker confirms that nothing has been printed."
+      ],
+      "answer": "The speaker probably finds the amendment inconvenient and wants to establish essential changes before reprinting.",
+      "feedback": "Говорящий, вероятно, считает изменение неудобным: уже напечатаны двести экземпляров, а выступающие получили расписание. Он хочет уточнить необходимые изменения до перепечатки. Эмоция не установлена."
+    },
+    {
+      "id": "c1.transfer.01.qualified_brief",
+      "kind": "writing",
+      "outcome": "en.c1.grammar.02.o01",
+      "instruction": "Напиши по-английски краткую записку руководителю (100–130 слов, не более 1000 символов). Отдели факт от возможной причины и прогноза; предложи следующий шаг.",
+      "stimulus": "After a new help page was published, support requests fell from 90 to 65 in one month. During the same period, the service had fewer users and changed its contact form. No comparison with a control group exists.",
+      "criteria": [
+        {
+          "id": "fact",
+          "label": "Сохрани наблюдаемые данные.",
+          "rubric": "Указывает снижение обращений с 90 до 65 за месяц без подмены показателя."
+        },
+        {
+          "id": "uncertainty",
+          "label": "Вырази степень уверенности.",
+          "rubric": "Использует уместное смягчение причинного вывода, учитывает меньшее число пользователей и изменение формы."
+        },
+        {
+          "id": "forecast",
+          "label": "Ограничь прогноз.",
+          "rubric": "Не заявляет, что эффект сохранится или страница доказанно вызвала снижение."
+        },
+        {
+          "id": "next_step",
+          "label": "Предложи проверку.",
+          "rubric": "Предлагает сравнение с подходящими данными или оценку обращений относительно числа пользователей."
+        }
+      ],
+      "review_tip": "Проверь, что числовые факты остались фактами, а объяснение и прогноз обозначены как неопределённые."
+    },
+    {
+      "id": "c1.transfer.01.reporting",
+      "kind": "writing",
+      "outcome": "en.c1.grammar.02.o02",
+      "instruction": "Напиши по-английски нейтральное сообщение о двух источниках (80–110 слов, до 1000 символов). Не приписывай ни одной стороне недоказанные намерения.",
+      "stimulus": "A provider says its new booking system handles all requests within a day. An independent review lists eight unresolved cases older than two days; it did not investigate why they were delayed.",
+      "criteria": [
+        {
+          "id": "attribution",
+          "label": "Укажи источники.",
+          "rubric": "Точно передаёт заявление поставщика и отдельно вывод независимой проверки."
+        },
+        {
+          "id": "distance",
+          "label": "Сохрани дистанцию от утверждений.",
+          "rubric": "Не выдаёт заявление поставщика за подтверждённый факт и не обвиняет его во лжи."
+        },
+        {
+          "id": "limitation",
+          "label": "Укажи ограничение.",
+          "rubric": "Сохраняет восемь случаев старше двух дней и неизвестность причин задержки."
+        },
+        {
+          "id": "next_step",
+          "label": "Предложи уточнение.",
+          "rubric": "Запрашивает объяснение расхождения или дополнительную проверку."
+        }
+      ],
+      "review_tip": "Проверь reporting verbs и не добавляй оценки, которых нет в источниках."
+    },
+    {
+      "id": "c1.transfer.01.implicit_reply",
+      "kind": "writing",
+      "outcome": "en.c1.pragmatics.01.o01",
+      "instruction": "Объясни по-английски вероятный подтекст сообщения и напиши нейтральный ответ, решающий проблему (до 1000 символов).",
+      "stimulus": "A colleague was given three different sets of instructions for a delivery. Message: Wonderful, yet another update. I'll hold off contacting the courier until someone confirms which address we're using.",
+      "criteria": [
+        {
+          "id": "interpretation",
+          "label": "Объясни вероятный подтекст.",
+          "rubric": "Указывает возможное недовольство повторными изменениями и сомнение в актуальности адреса, не выдавая это за установленную эмоцию."
+        },
+        {
+          "id": "evidence",
+          "label": "Назови признаки.",
+          "rubric": "Опирается на yet another update и намерение подождать с обращением к курьеру."
+        },
+        {
+          "id": "response",
+          "label": "Ответь конструктивно.",
+          "rubric": "Предлагает подтвердить адрес или согласовать срок подтверждения до обращения к курьеру; не приписывает эмоцию и не обвиняет коллегу."
+        }
+      ],
+      "review_tip": "Отдели вероятную интерпретацию от фактов и ответь на практическую потребность коллеги."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "c1_fair_allocation",
+      "title": "Справедливое распределение ресурсов",
+      "intro": "Обсуди критерии справедливости, эффективность и исключения, не сводя вопрос к одному показателю.",
+      "lessons": [
+        "c1_precision_fairness",
+        "c1_precision_abstract_terms",
+        "c1_precision_hedging"
+      ],
+      "opening": "Our community centre allocates rooms according to predicted demand. Is that a fair way to distribute a limited resource?",
+      "role": "Участник вымышленного совета. Доступно ограниченное число помещений; прогноз спроса неточен для малых групп. Проси уточнить критерии, предлагай противоположный случай и принимай разные обоснованные решения. Не придумывай данные.",
+      "words": "equitable access, accountability, autonomy, trade-off, provided that"
+    },
+    {
+      "id": "c1_source_discrepancy",
+      "title": "Разногласия между источниками",
+      "intro": "Различи подтверждённые результаты, чужие заявления и альтернативные объяснения.",
+      "lessons": [
+        "c1_precision_reporting_distance",
+        "c1_precision_hedging",
+        "c1_precision_argument_architecture"
+      ],
+      "opening": "The supplier says every request is handled promptly, but our review found several unresolved cases. How should we communicate this?",
+      "role": "Коллега-редактор. Есть расхождение, но причин нет. Проси сохранить источник и степень уверенности, не подталкивай к обвинению. Обсуждай способы проверки.",
+      "words": "according to, claims, suggests, discrepancy, causal link, limitation"
+    },
+    {
+      "id": "c1_narrative_editing",
+      "title": "Редактура и информационный фокус",
+      "intro": "Обсуди текст, меняя фокус, временную перспективу и степень формальности без потери смысла.",
+      "lessons": [
+        "c1_precision_cleft_focus",
+        "c1_precision_nominalisation",
+        "c1_precision_narrative_perspective"
+      ],
+      "opening": "Our briefing says the implementation of the change commenced on Monday. How could we make that clearer and emphasise who was responsible?",
+      "role": "Коллега, готовящий вымышленный отчёт. Начало внедрения в понедельник; исполнитель — команда. Принимай разные ясные формулировки и спрашивай, что изменилось в фокусе или стиле.",
+      "words": "nominalisation, focus, prior to, since, what matters is, it was"
+    },
+    {
+      "id": "c1_indirect_meaning",
+      "title": "Намёк, ирония и конструктивный ответ",
+      "intro": "Разбери неоднозначную реплику и предложи решение, не угадывая чувства собеседника.",
+      "lessons": [
+        "c1_precision_author_subtext",
+        "c1_precision_spoken_subtext",
+        "c1_precision_pragmatic_subtext"
+      ],
+      "opening": "Well, that's another final version of the schedule. I think I'll wait before booking anything this time. How should we handle it?",
+      "role": "Коллега, получивший несколько версий расписания. Бронь ещё не сделана. Может объяснять опасение повторных изменений. Не утверждай эмоциональное состояние, дай ученику уточнять и согласовывать действие.",
+      "words": "implied meaning, tentative, confirm, understatement, clarify"
+    }
+  ],
+  "audio_drafts": [
+    {
+      "id": "c1.audio.01.focus",
+      "outcome": "en.c1.phonology.01.o01",
+      "status": "awaiting_reviewed_prosody",
+      "instruction": "Послушай два исполнения одинаковой фразы без транскрипта. Определи, какая версия противопоставляет действие, а какая — объект. Затем произнеси собственное уточнение.",
+      "variants": [
+        {
+          "text": "We didn't cancel the meeting.",
+          "focus": "cancel",
+          "meaning": "we rescheduled it"
+        },
+        {
+          "text": "We didn't cancel the meeting.",
+          "focus": "meeting",
+          "meaning": "we cancelled the workshop instead"
+        }
+      ],
+      "review": "Записать естественные различимые исполнения, проверить фокус независимо. Не оценивать акустику по транскрипту."
+    },
+    {
+      "id": "c1.audio.01.stance",
+      "outcome": "en.c1.listening.02.o01",
+      "status": "awaiting_reviewed_prosody",
+      "instruction": "В контексте решения о запуске послушай два исполнения I suppose that's possible. Назови вероятный смысл и основание; при неоднозначности допускай альтернативы.",
+      "variants": [
+        {
+          "text": "I suppose that's possible.",
+          "intent": "tentative agreement"
+        },
+        {
+          "text": "I suppose that's possible.",
+          "intent": "reluctant concession"
+        }
+      ],
+      "review": "Подтвердить естественность, слышимость различия и допустимые альтернативы; одна синтетическая реплика не доказывает распознавание интонации."
+    }
+  ],
+  "limitations": [
+    "All outcomes have formative exposure and application; phonology application is rehearsal, not acoustic evidence.",
+    "Single-voice listening evaluates contextual verbal cues, not fine prosodic discrimination.",
+    "Long reading text reused from the existing draft teaching case, not an independent diagnostic form.",
+    "Writing is limited to 1000 characters; full-length C1 independent evidence remains open."
+  ],
+  "route_sha256": "5870297bd4c11818998e090a7b59cadfbd546293d0b1b896f91e5ae4cb28908b"
+}

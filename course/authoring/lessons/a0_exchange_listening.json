@@ -1,0 +1,120 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "heard_registration",
+      "title": "Анкета на слух",
+      "intro": "Привет! Сегодня послушаем разговоры на стойке регистрации и запишем имя и страну.",
+      "goal": "Расслышать два знакомых вопроса и перенести ответы в анкету",
+      "outcomes": [
+        "en.a0.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "heard_registration.01",
+          "kind": "study",
+          "instruction": "На стойке регистрации два поля. Слушай ответы собеседника и записывай только данные для нужной строки.",
+          "cue": "",
+          "accept": [
+            "continue"
+          ],
+          "stimulus": "First name — имя\nCountry — страна",
+          "hint": "Посмотри, какое из двух полей нужно заполнить."
+        },
+        {
+          "id": "heard_registration.02",
+          "kind": "model",
+          "instruction": "В коротком представлении My name is Mia называет имя. Mia — «Миа». Послушай и повтори.",
+          "cue": "My name is Mia.",
+          "accept": [
+            "my name is mia"
+          ]
+        },
+        {
+          "id": "heard_registration.03",
+          "kind": "dictation",
+          "instruction": "Послушай короткий разговор. Заполни только поле First name.",
+          "cue": "Hello! What's your name? My name is Sam. Where are you from? I'm from Poland.",
+          "accept": [
+            "Sam",
+            "sam",
+            "SAM"
+          ],
+          "stimulus": "",
+          "hint": "Прислушайся к ответу на вопрос об имени.",
+          "cue_parts": [
+            "Hello!",
+            "What's your name?",
+            "My name is Sam.",
+            "Where are you from?",
+            "I'm from Poland."
+          ]
+        },
+        {
+          "id": "heard_registration.04",
+          "kind": "dictation",
+          "instruction": "Послушай короткий разговор. Заполни только поле Country.",
+          "cue": "Hello! What's your name? My name is Sam. Where are you from? I'm from Poland.",
+          "accept": [
+            "Poland",
+            "poland",
+            "POLAND"
+          ],
+          "stimulus": "",
+          "hint": "Прислушайся к ответу на вопрос о стране.",
+          "cue_parts": [
+            "Hello!",
+            "What's your name?",
+            "My name is Sam.",
+            "Where are you from?",
+            "I'm from Poland."
+          ]
+        },
+        {
+          "id": "heard_registration.05",
+          "kind": "dictation",
+          "instruction": "Послушай короткий разговор. Заполни только поле First name.",
+          "cue": "Hi! What's your name? My name is Mia. Where are you from? I'm from Germany.",
+          "accept": [
+            "Mia",
+            "mia",
+            "MIA"
+          ],
+          "stimulus": "",
+          "hint": "Прислушайся к ответу на вопрос об имени.",
+          "cue_parts": [
+            "Hi!",
+            "What's your name?",
+            "My name is Mia.",
+            "Where are you from?",
+            "I'm from Germany."
+          ]
+        },
+        {
+          "id": "heard_registration.06",
+          "kind": "dictation",
+          "instruction": "Послушай короткий разговор. Заполни только поле Country.",
+          "cue": "Hi! What's your name? My name is Mia. Where are you from? I'm from Germany.",
+          "accept": [
+            "Germany",
+            "germany",
+            "GERMANY"
+          ],
+          "stimulus": "",
+          "hint": "Прислушайся к ответу на вопрос о стране.",
+          "cue_parts": [
+            "Hi!",
+            "What's your name?",
+            "My name is Mia.",
+            "Where are you from?",
+            "I'm from Germany."
+          ]
+        }
+      ]
+    }
+  ]
+}

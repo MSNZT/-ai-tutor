@@ -180,6 +180,54 @@
       "learning_target": "receptive_first",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.015",
+      "expression": "yep",
+      "meaning_ru": "да, короткий неформальный ответ",
+      "pos": "interjection",
+      "example": "Yep, I can come.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.016",
+      "expression": "nope",
+      "meaning_ru": "нет, короткий неформальный ответ",
+      "pos": "interjection",
+      "example": "Nope, I don't know him.",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.017",
+      "expression": "huh",
+      "meaning_ru": "а? короткий неформальный переспрос при удивлении или если не расслышали",
+      "pos": "interjection",
+      "example": "Huh? Which bus did you say?",
+      "register": "informal",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a2.lexis.03.o03.018",
+      "expression": "uh",
+      "meaning_ru": "э-э, звук паузы, пока человек подбирает слова",
+      "pos": "interjection",
+      "example": "Uh, I think it's on the left.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "receptive_first",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -306,6 +354,42 @@
       "phase": "recognition",
       "modality": "text",
       "prompt": "В контексте «D'you want some tea?» объясни по-русски значение выражения «d'you».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.015.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Yep, I can come.» объясни по-русски значение выражения «yep».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.016.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Nope, I don't know him.» объясни по-русски значение выражения «nope».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.017.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.017",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Huh? Which bus did you say?» объясни по-русски значение выражения «huh».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a2.lexis.03.o03.018.recognition",
+      "sense_id": "sense.en.a2.lexis.03.o03.018",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Uh, I think it's on the left.» объясни по-русски значение выражения «uh».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },

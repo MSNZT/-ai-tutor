@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "request_again",
+      "title": "Попроси повторить",
+      "intro": "Привет! Сегодня потренируем просьбу повторить в двух ситуациях.",
+      "goal": "Потренируем просьбу повторить в двух ситуациях",
+      "outcomes": [
+        "en.a0.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "request_again.01",
+          "kind": "study",
+          "instruction": "Если не расслышал, можно вежливо попросить повторить. Не нужно угадывать слова или молчать.",
+          "cue": "",
+          "stimulus": "Please repeat. — Повтори, пожалуйста.\nSay that again, please. — Скажи ещё раз, пожалуйста.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри примеры и при необходимости задай вопрос."
+        },
+        {
+          "id": "request_again.02",
+          "kind": "respond",
+          "instruction": "Представь, что в кафе не расслышал вопрос. Попроси повторить по-английски.",
+          "cue": "How are you?",
+          "accept": [
+            "please repeat",
+            "say that again please"
+          ],
+          "reply": "How are you?"
+        },
+        {
+          "id": "request_again.03",
+          "kind": "respond",
+          "instruction": "На занятии не расслышал имя. Попроси повторить другой вопрос.",
+          "cue": "What's your name?",
+          "accept": [
+            "please repeat",
+            "say that again please"
+          ],
+          "reply": "What's your name?"
+        }
+      ]
+    },
+    {
+      "id": "report_confusion",
+      "title": "Скажи, что не понимаешь",
+      "intro": "Привет! Сегодня потренируем честную реакцию на непонятную речь.",
+      "goal": "Потренируем честную реакцию на непонятную речь",
+      "outcomes": [
+        "en.a0.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "report_confusion.01",
+          "kind": "study",
+          "instruction": "Если слышишь слова, но не понимаешь смысл, это другая ситуация, чем не расслышал. Можно сказать о непонимании.",
+          "cue": "",
+          "stimulus": "I don't understand. — Я не понимаю.\nSorry, I don't understand. — Извини, я не понимаю.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри примеры и при необходимости задай вопрос."
+        },
+        {
+          "id": "report_confusion.02",
+          "kind": "respond",
+          "instruction": "Представь, что слышал вопрос о месте, но не понял его. Сообщи об этом по-английски.",
+          "cue": "Where are you?",
+          "accept": [
+            "i don't understand",
+            "sorry i don't understand"
+          ],
+          "reply": "Are you here?"
+        },
+        {
+          "id": "report_confusion.03",
+          "kind": "respond",
+          "instruction": "Представь, что услышал вопрос о происхождении, но смысл пока неясен. Сообщи о непонимании.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i don't understand",
+            "sorry i don't understand"
+          ],
+          "reply": "Are you here?"
+        }
+      ]
+    }
+  ]
+}

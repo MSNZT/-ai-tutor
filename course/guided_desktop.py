@@ -4,53 +4,312 @@ Only the authored next step can be observed. No LLM-generated assignments,
 no translation before modeling, no advance from silence or STT uncertainty.
 """
 if __package__:
-    from .lesson_planner import LessonPlanner,input_mode
+    from .lesson_planner import input_mode,spoken_equivalent
+    from .short_transcript import spelling_task,short_model_phrase
+    from .guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent
     from .desktop_protocol import SessionControl
-    from .desktop_lesson import speech_intent
+    from .tutor_scope import input_issue,possible_dialogue_request
+    from .desktop_lesson import speech_intent,help_kind,russian_turn
+    from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 else:
-    from lesson_planner import LessonPlanner,input_mode
+    from lesson_planner import input_mode,spoken_equivalent
+    from short_transcript import spelling_task,short_model_phrase
+    from guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent
     from desktop_protocol import SessionControl
-    from desktop_lesson import speech_intent
+    from tutor_scope import input_issue,possible_dialogue_request
+    from desktop_lesson import speech_intent,help_kind,russian_turn
+    from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 
 class GuidedDesktopLesson:
+    replay=False
+
     def __init__(self,host):
         self.host=host
-        self.planner=host.session.guided_planner(host.profile,host.level,host.phase)
+        self.replay=bool(getattr(host,"replay_lesson",None))
+        if self.replay:
+            # Bridge uses a new disposable database and profile. Never
+            # reset or truncate the student's real learning state.
+            if __package__:
+                from .lesson_planner import LessonPlanner
+            else:
+                from lesson_planner import LessonPlanner
+            self.planner=LessonPlanner(host.session.practice,host.profile,level=host.level,phase=host.phase,
+                                       replay_lesson=host.replay_lesson)
+        else:
+            self.planner=host.session.guided_planner(host.profile,host.level,host.phase)
+        self.presentation=load_presentation(self.planner.store.course.package.root)
+        self.lesson_summaries=load_lesson_summaries(self.planner.store.course.package.root)
+        self.step_presentation=load_step_presentation(self.planner.store.course.package.root)
+        self.tutor_context=TutorContext()
+        self.phonetic_reminders=set()
+        self.acoustic_unavailable_notified=False
+        self.lexical_packs=None
+        self.lexical_catchup=None
+        self.lexical_recall=None
+        self.opening_review_offered=False
+        if not self.replay and host.level in ("A0","A1","A2","B1","B2","C1"):
+            if __package__:
+                from .guided_lexical_packs import GuidedLexicalPacks
+            else:
+                from guided_lexical_packs import GuidedLexicalPacks
+            self.lexical_packs=GuidedLexicalPacks(self.planner,after_lesson=host.level=="A0")
+
+    def begin_step(self,step_id):
+        """Resume the original task, never an old clarification or example."""
+        context=self.tutor_context
+        context.begin(step_id)
+        memory=self.planner.pedagogical_memory
+        saved=memory.load(step_id)
+        for key,value in saved.items():
+            setattr(context,key,max(getattr(context,key),value))
+        context.prior_learning={}
+        self.learning_loaded=False
+
+    def ensure_learning(self,step_id):
+        # Exact answers and navigation do not need a history query.
+        if not self.learning_loaded:
+            self.tutor_context.prior_learning=self.planner.pedagogical_memory.relevant_history(step_id)
+            self.learning_loaded=True
+
+    def remember_context(self):
+        context=self.tutor_context
+        self.planner.pedagogical_memory.save(
+            context.step_id,assisted=context.assisted,attempts=context.attempts,
+            help_turns=context.help_turns,failed_attempts=context.failed_attempts,
+            clarification_turns=context.clarification_turns,practice_count=context.practice_count)
+
+    def mark_assisted(self):
+        self.host.assisted=self.tutor_context.assisted=True
+        # Commit before playing any helpful content, including a replay.
+        self.remember_context()
+
     def say(self,text):
         self.host.speak(text)
-    def capture(self,step):
+        self.tutor_context.add("tutor",text)
+
+    def review_at_opening(self,lesson_id):
+        # Recovery first, then the vetted bank, then routine spaced practice.
+        # Both schedulers share one persistent opening slot.
+        self.opening_review_offered=False
+        adaptive=self.planner.adaptation.offer(lesson_id,urgent_only=True)
+        if adaptive is not None:
+            self.opening_review_offered=True
+            return self.adaptive_review(adaptive)
+        card=self.planner.review.offer(lesson_id)
+        if card is None:
+            adaptive=self.planner.adaptation.offer(lesson_id)
+            self.opening_review_offered=adaptive is not None
+            return True if adaptive is None else self.adaptive_review(adaptive)
+        self.opening_review_offered=True
+        h=self.host
+        h.current_task=card["task"]
+        h.emit("task",id=card["task"],prompt=card["instruction"],stimulus=card["prompt"],
+               options=card["options"],oral=False,has_audio=False)
+        self.say(card["instruction"])
+        while True:
+            h.status("thinking")
+            action,text=h.ask("guided_answer",("answer","skip"))
+            if action=="skip":
+                result=self.planner.review.resolve(card["lesson"],card["task"],skip=True)
+            else:
+                result=self.planner.review.resolve(card["lesson"],card["task"],answer=text)
+            if result=="invalid_input":
+                h.emit("notice",text="Введи выражение или пропусти повторение.")
+                continue
+            if result in ("recalled","needs_review"):
+                feedback=("Верно!" if result=="recalled" else
+                          "Вернёмся к этому выражению позже. А сейчас продолжим урок.")
+                h.feedback(feedback)
+            h.current_task=None
+            return result!="stale"
+    def adaptive_review(self,card):
+        h=self.host
+        adaptation=self.planner.adaptation
+        review_plan,lesson,authored=adaptation.exercise_context(card)
+        step=presented_step(self.step_presentation,authored)
+        speech=card["input"]=="speech"
+        h.current_task="task."+card["task"]
+        h.emit("task",id=card["task"],prompt=step["instruction"],stimulus=card["prompt"],
+               options=card["options"],oral=speech,has_audio=card["has_audio"])
+        self.say("Короткое повторение знакомого материала. Его можно пропустить.")
+        explanation=""
+        if speech:
+            h.status("thinking")
+            action,_=h.port.ask("retry",("retry","skip"))
+            if action=="skip":
+                result=adaptation.resolve(card,skip=True)
+            else:
+                self.prompt(step)
+                result="unavailable"
+                for _ in range(3):
+                    sample=self.capture(step)
+                    if (not sample or sample.get("confirmed") is not True
+                            or not isinstance(sample.get("text"),str) or not sample["text"].strip()):
+                        result=adaptation.resolve(card,unavailable=True)
+                        break
+                    text=self.review_mismatch(step,sample,plan=review_plan,review=True)
+                    if text is None:
+                        result=adaptation.resolve(card,unavailable=True)
+                        break
+                    issue=input_issue(text)
+                    if issue and not review_plan.matches(step,text):
+                        result=adaptation.resolve(card,unavailable=True)
+                        explanation=issue
+                        break
+                    if review_plan.matches(step,text):
+                        result=adaptation.resolve(card,answer=text,confirmed=True,
+                                                  transcript_reviewed=sample.get("transcript_reviewed"))
+                        break
+                    intent=speech_intent(text)
+                    role_answer=role_language_intent(step,text)
+                    if intent=="replay" and not role_answer:
+                        if not adaptation.mark_assisted(card):
+                            result="stale"
+                            break
+                        self.prompt(step)
+                        continue
+                    if intent in ("skip","continue"):
+                        result=adaptation.resolve(card,skip=True)
+                        break
+                    if (intent=="help" and not role_answer) or russian_turn(text):
+                        # Optional review is retrieval, not a blocking test.
+                        # Close it without a negative rating before explaining.
+                        result=adaptation.resolve(card,skip=True)
+                        if result=="skipped":
+                            evaluate=h.evaluate if callable(getattr(h.provider,"evaluate",None)) else None
+                            support=contextual_support(evaluate,lesson=lesson,step=step,question=text,
+                                                       context=TutorContext(),level=review_plan.level,
+                                                       dialogue_cue=step.get("cue",""))
+                            explanation=support["reply"]
+                            if support["next_action"]=="replay":
+                                explanation+=" "+step["cue"]
+                        break
+                    if flexible_response(step):
+                        # A natural alternative may fulfil the communicative
+                        # intent without demonstrating the exact scheduled skill.
+                        # Do not silently mark it wrong or award recall on LLM alone.
+                        decision=None
+                        if sample.get("transcript_reviewed") is True and callable(getattr(h.provider,"evaluate",None)):
+                            decision=decide(h.evaluate,lesson=lesson,step=step,text=text,history=[],
+                                            level=review_plan.level,context=TutorContext())
+                        if decision and decision["action"]=="correct":
+                            result=adaptation.resolve(card,answer=text,confirmed=True,transcript_reviewed=True)
+                            explanation=decision["reply"]
+                        else:
+                            result=adaptation.resolve(card,unavailable=True)
+                            if decision and decision["action"]=="accept":
+                                explanation="Так тоже можно сказать. Именно этот навык пока не удалось проверить."
+                            elif decision and decision["action"] in ("help","aside","clarify"):
+                                explanation=decision["reply"]
+                        break
+                    result=adaptation.resolve(card,answer=text,confirmed=True,
+                                              transcript_reviewed=sample.get("transcript_reviewed"))
+                    break
+                else:
+                    result=adaptation.resolve(card,unavailable=True)
+        else:
+            self.say(step["instruction"])
+            if card["has_audio"]:
+                self.play_hidden(step)
+            assisted=False
+            result="invalid_input"
+            for _ in range(5):
+                h.status("thinking")
+                actions=("answer","skip")+(("replay",) if card["has_audio"] else ())
+                action,text=h.ask("guided_answer",actions)
+                if action=="replay":
+                    if not adaptation.mark_assisted(card):
+                        result="stale"
+                        break
+                    assisted=True
+                    self.play_hidden(step)
+                    continue
+                result=adaptation.resolve(card,skip=True) if action=="skip" else adaptation.resolve(
+                    card,answer=text,confirmed=True,assisted=assisted)
+                if result!="invalid_input":
+                    break
+            if result=="invalid_input":
+                result=adaptation.resolve(card,unavailable=True)
+        feedback={"recalled":"Верно! Продолжаем урок.",
+                  "recalled_assisted":"Хорошо, с подсказкой или повтором получилось.",
+                  "needs_review":"Ещё потренируем это позже. Сейчас продолжим.",
+                  "unavailable":"Не удалось надёжно проверить ответ. Продолжаем без оценки."}
+        if explanation:
+            h.feedback(explanation)
+        if result in feedback and not (explanation and result in ("unavailable","needs_review")):
+            h.feedback(feedback[result])
+        h.current_task=None
+        return result!="stale"
+
+    def capture(self,step,*,interactive=False):
         io=self.host.io
         # Context selects an STT policy, never inserts the expected answer.
         short=(self.host.level=="A0" if step["kind"]=="conversation" else step["kind"]!="personal" and any(len(x.split())==1 for x in step["accept"]))
         if hasattr(io,"set_guided_capture"):
             io.set_guided_capture(short,active=True)
+        if hasattr(io,"set_guided_spelling"):
+            io.set_guided_spelling(spelling_task(step))
         try:
+            if interactive:
+                prefetch=getattr(io,"prefetch",None)
+                if prefetch is not None:
+                    if __package__:
+                        from .guided_presentation import upcoming_speech
+                    else:
+                        from guided_presentation import upcoming_speech
+                    prefetch(upcoming_speech(self.planner.plan,self.step_presentation,step["id"]))
+                return self.host.raw_capture(
+                    allow_text=self.planner.can_rehearse_in_writing(step) and not self.tutor_context.practice_model,
+                    allow_question=True)
             return self.host.raw_capture()
         finally:
+            if hasattr(io,"set_guided_spelling"):
+                io.set_guided_spelling(False)
             if hasattr(io,"set_guided_capture"):
                 io.set_guided_capture(False,active=False)
     def prompt(self,step):
-        self.say(step["instruction"])
-        if step["cue"]:
-            self.say(step["cue"])
+        for part in spoken_prompt_parts(step):
+            self.say(part)
 
-    def scaffold(self,step):
-        """Re-teach a known expression, then restore the original situation.
-
-        A personal slot is not a complete utterance; use a previously taught
-        full example, never invent a learner name or ask for an empty prefix.
-        """
-        if step["kind"]=="personal":
-            example=self.planner.plan.personal_example(step)
-            self.say("Вспомни пример: "+example+" Вместо имени в примере скажи своё имя.")
-        elif step["kind"]=="model":
-            self.say("Послушай и повтори за мной.")
+    def return_to_task(self,step):
+        """The board still shows the instruction; resume a conversation naturally."""
+        if step.get("cue_order")=="before_instruction":
+            self.prompt(step)
+        elif step["kind"] in ("respond","personal") and step["cue"]:
             self.say(step["cue"])
-            return
         else:
-            self.say("Вспомним знакомую фразу.")
-            self.say(step["accept"][0])
-        self.prompt(step)
+            self.prompt(step)
+
+    def teaching_move(self,step,decision):
+        """Apply one validated pedagogical action without changing task order."""
+        move=self.tutor_context.follow_up(decision)
+        self.remember_context()
+        if move=="resume":
+            # Bound clarification detours; return to the original task, not
+            # to a new topic, and never award a completion for the detour.
+            self.say("Вернёмся к заданию.")
+            self.return_to_task(step)
+            return
+        self.host.emit("notice",text=decision["reply"])
+        self.say(decision["reply"])
+        if move=="replay":
+            if step.get("cue_order")=="before_instruction":
+                self.return_to_task(step)
+            else:
+                self.say(step["cue"])
+        elif move=="practice":
+            self.say("Послушай и повтори за мной.")
+            self.say(self.tutor_context.practice_model)
+
+    def scaffold(self,step,heard=None,*,forgot=False):
+        """One concrete corrective turn; don't restart the whole task."""
+        correction=retry_feedback(self.planner.plan,step,heard,forgot=forgot)
+        self.host.emit("notice",text=correction)
+        self.say(correction)
+        # Re-establish the question only when it is different from the
+        # response just modeled. Never repeat Hello twice in the same turn.
+        if step["kind"] in ("respond","personal") and step["cue"] and not self.planner.plan.matches(step,step["cue"]):
+            self.return_to_task(step)
 
     def pending(self,text):
         self.host.emit("notice",text=text)
@@ -62,25 +321,174 @@ class GuidedDesktopLesson:
         # transcript, board, provider or local report.
         h=self.host
         h.port.checkpoint()
-        h.io.speak(step["cue"])
+        play=getattr(h.io,"speak_hidden",None) or h.io.speak
+        play(step["cue"])
         h.port.checkpoint()
+
+    def acoustic_feedback(self,step,sample):
+        # Only imitation of an explicit, authored target; not free replies,
+        # questions, recognition results or written rehearsal.
+        if step["kind"]!="model" or sample.get("transcript_reviewed") is not True:
+            return ""
+        check=getattr(self.host.io,"assess_guided_pronunciation",None)
+        if check is None:return ""
+        try:
+            result=check(step["cue"],sample)
+        except Exception:
+            if not self.acoustic_unavailable_notified:
+                self.host.emit("phoneme",text="Акустическая проверка недоступна.")
+                self.acoustic_unavailable_notified=True
+            return ""
+        if result is None or result.status=="unsupported":return ""
+        if result.status=="unavailable":
+            if not self.acoustic_unavailable_notified:
+                self.host.emit("phoneme",text=result.text)
+                self.acoustic_unavailable_notified=True
+            return ""
+        if result.status=="cue":
+            self.planner.phonetic_memory.record(step["id"],result)
+        self.host.emit("phoneme",text=result.text)
+        # One short advisory in the same response, no forced retry or grading.
+        return result.text if result.status=="cue" else ""
+
+    def emit_guided_progress(self,action,lesson):
+        """Show the active lesson, even if its final answer advanced next()."""
+        total=len(lesson["steps"])
+        same=action["action"]=="guided_step" and action["lesson"]["id"]==lesson["id"]
+        completed=action["lesson_completed_steps"] if same else total
+        self.host.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
+                       lesson_id=lesson["id"],lesson_title=lesson["title"],
+                       lesson_completed=completed,lesson_total=total,
+                       deferred=action.get("deferred_steps",0))
 
     def complete_step(self,step,feedback="Готово. Продолжаем."):
         h=self.host
+        original_feedback=feedback
+        feedback=self.tutor_context.compact_feedback(feedback)
         h.event("guided_step","completed",assisted=h.assisted)
         done=self.planner.next()
-        h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"],deferred=done.get("deferred_steps",0))
-        h.emit("feedback",text=feedback)
-        if step.get("reply"):
-            self.say(step["reply"])
+        if __package__:
+            from .guided_presentation import transition_feedback
+        else:
+            from guided_presentation import transition_feedback
+        feedback=transition_feedback(self.planner.plan,step,feedback,done)
+        lesson=self.planner.plan.steps[step["id"]][0]
+        self.emit_guided_progress(done,lesson)
+        # Completion is already committed; an authored reply remains queued
+        # if speech is interrupted here. Report correctness audibly.
+        h.feedback(feedback)
+        self.tutor_context.remember_feedback(original_feedback)
+        self.tutor_context.add("tutor",feedback)
+        self.tutor_context.finish(step)
+        self.deliver_reply()
+        return True
+
+    def deliver_reply(self):
+        reply=self.planner.pending_reply()
+        if reply:
+            self.say(reply["text"])
+            self.planner.acknowledge_reply(reply["step_id"])
+
+    def written_rehearsal(self,step):
+        step=presented_step(self.step_presentation,step)
+        h=self.host
+        h.current_task="task.guided."+step["id"]
+        h.emit("task",id=h.current_task,prompt=step["instruction"],
+               stimulus=step["cue"] if step["kind"] in ("personal","respond") else "",
+               options=[],oral=False,has_audio=False)
+        for _ in range(2):
+            h.status("thinking")
+            action,text=h.ask("guided_answer",("answer","skip"))
+            if action=="skip":
+                return False
+            if self.planner.observe_written_rehearsal(step["id"],text,assisted=h.assisted):
+                return self.complete_step(step,success_feedback(self.planner.plan,step,text,assisted=h.assisted,written=True))
+            h.emit("notice",text="Попробуй написать знакомую реплику по-английски.")
+        return False
+
+    def scope_notice(self,text):
+        """Do not add rejected input or refusal to teaching history."""
+        self.host.emit("notice",text=text)
+        self.host.speak(text)
+
+    def support_question(self,lesson,step,text,*,dialogue_cue="",dialogue_turn=None,reviewed_help=False):
+        """A separate help turn never counts as a submitted exercise answer."""
+        h=self.host
+        issue=input_issue(text)
+        if issue:
+            self.scope_notice(issue)
+            return False
+        if __package__:
+            from .profile_memory import memory_turn,selected_facts
+        else:
+            from profile_memory import memory_turn,selected_facts
+        personal_reply=memory_turn(h,text,reviewed=reviewed_help,personal_aside=True)
+        if personal_reply is not None:
+            # Do not insert private text or its acknowledgement into grading
+            # history; this is a local profile transaction.
+            self.scope_notice(personal_reply)
+            return True
+        self.tutor_context.help_turns+=1
+        # A separate typed help request must work even when the LLM is down.
+        # The authored scaffold is allowed for formative speech only, never
+        # hidden listening/dictation or an open conversation's rubric.
+        if (plain_help(text)=="memory" and self.tutor_context.help_turns<=1 and input_mode(step)=="speech"
+                and step["kind"]!="conversation"):
+            self.mark_assisted()
+            if reviewed_help:
+                self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+            self.tutor_context.add("learner",text)
+            self.scaffold(step,forgot=True)
+            return True
+        if step["kind"]=="conversation" and dialogue_turn is not None:
+            self.tutor_context.prior_learning=self.planner.pedagogical_memory.dialogue_history(step["id"],dialogue_turn)
+        elif step["kind"] not in ("listen_choice","dictation"):
+            self.ensure_learning(step["id"])
+        evaluate=h.evaluate if callable(getattr(h.provider,"evaluate",None)) else None
+        facts=selected_facts(getattr(h,"session",None),getattr(h,"profile",None),text,getattr(h.provider,"reviewer",None)) \
+            if step["kind"] not in ("listen_choice","dictation") and not self.replay else ()
+        result=contextual_support(evaluate,lesson=lesson,step=step,question=text,
+                                  context=self.tutor_context,level=h.level,dialogue_cue=dialogue_cue,personal_facts=facts)
+        if result.get("model_hint") and input_mode(step)=="speech" and step["kind"]!="conversation":
+            self.mark_assisted()
+            if reviewed_help:
+                self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+            self.tutor_context.add("learner",text)
+            self.scaffold(step,forgot=True)
+            return True
+        if any(result.get(flag) for flag in ("scope_redirect","scope_defer","support_unavailable","local_instruction","model_hint")):
+            self.tutor_context.help_turns-=1
+            self.scope_notice(result["reply"])
+            return False
+        self.mark_assisted()
+        if reviewed_help:
+            self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+        if facts:
+            # Keep personalized examples and their echoes outside durable
+            # teaching history, which later grading requests may read.
+            self.scope_notice(result["reply"])
+        else:
+            self.tutor_context.add("learner",text)
+            h.emit("notice",text=result["reply"])
+            self.say(result["reply"])
+        if result["next_action"]=="replay":
+            if step["kind"] in ("listen_choice","dictation"):
+                self.play_hidden(step)
+            elif dialogue_cue:
+                self.say(dialogue_cue)
         return True
 
     def board_step(self,lesson,step):
+        if __package__:
+            from .guided_option_order import displayed_options
+        else:
+            from guided_option_order import displayed_options
         h=self.host
+        self.begin_step(step["id"])
         kind=step["kind"]
         mode=input_mode(step)
         h.current_task="task.guided."+step["id"]
-        h.assisted=False
+        h.assisted=self.tutor_context.assisted
         h.event("guided_step","presented")
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":kind,
@@ -88,39 +496,85 @@ class GuidedDesktopLesson:
         h.emit("lesson",title=lesson["title"],lines=[step["stimulus"]] if kind=="study" else [],details=[])
         if kind!="study":
             h.emit("task",id=h.current_task,prompt=step["instruction"],
-                   stimulus=step["stimulus"],options=step.get("options",[]),
+                   stimulus=step["stimulus"],options=displayed_options(self.planner.plan.level,step["id"],step.get("options",[])),
                    oral=False,has_audio=bool(step["cue"]))
         self.say(step["instruction"])
         if step["cue"]:
             self.play_hidden(step)
-        actions=(("continue","question") if kind=="study" else ("answer","question","skip")) + (("replay",) if step["cue"] else ())
+        actions=(("continue","question","question_text") if kind=="study" else ("answer","question","question_text","skip")) + (("replay",) if step["cue"] else ())
+        mistakes=0
         for _ in range(10):
             # Do not let hands-free timeouts replace a written response.
             h.status("thinking")
             action,value=h.ask("teaching" if kind=="study" else "guided_answer",actions)
-            if action=="question":
-                h.assisted=True
-                h.question()
+            if action in ("question","question_text"):
+                if action=="question_text":
+                    # Explicit typed help is not an exercise response and
+                    # never enters speech recognition or answer scoring.
+                    if not isinstance(value,str) or not value.strip() or len(value)>1000:
+                        h.emit("notice",text="Напиши вопрос длиной до 1000 символов.")
+                        continue
+                    self.support_question(lesson,step,value.strip(),reviewed_help=True)
+                else:
+                    sample=h.raw_capture()
+                    if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
+                        h.emit("notice",text="Не удалось получить подтверждённый вопрос.")
+                        continue
+                    self.support_question(lesson,step,sample["text"],
+                                          reviewed_help=sample.get("transcript_reviewed") is not False)
                 continue
             if action=="replay":
+                self.mark_assisted()
                 self.play_hidden(step)
                 continue
             if action=="skip":
                 return self.pending("Этот шаг сохранён. Продолжим с него в следующий раз.")
             answer="continue" if action=="continue" else value
+            if action=="answer" and (not isinstance(answer,str) or not answer.strip() or len(answer)>1000
+                    or (step.get("options") and answer not in step["options"])):
+                h.emit("notice",text="Выбери один из вариантов." if step.get("options") else "Введи ответ в поле.")
+                continue
             if action in ("answer","continue") and self.planner.observe(step["id"],transcript=answer,confirmed=True,source=mode,assisted=h.assisted):
-                return self.complete_step(step)
-            h.assisted=True
-            h.emit("notice",text=step["hint"])
-            self.say(step["hint"])
+                if kind not in ("listen_choice","dictation","study"):
+                    self.tutor_context.add("learner",answer)
+                return self.complete_step(step,success_feedback(self.planner.plan,step,answer,assisted=h.assisted))
+            issue=input_issue(answer) if action=="answer" else None
+            if issue:
+                self.scope_notice(issue)
+                continue
+            self.mark_assisted()
+            if action=="answer":
+                self.planner.adaptation.note(step["id"],"board_mismatch",confirmed=True,response=answer)
+            mistakes+=1
+            correction=board_retry_feedback(step,attempts=mistakes)
+            h.emit("notice",text=correction)
+            self.say(correction)
+            if kind in ("listen_choice","dictation"):
+                self.play_hidden(step)
         return self.pending("Сделаем паузу. Этот шаг сохранён.")
 
-    def review_mismatch(self,step,sample):
+    def review_mismatch(self,step,sample,*,plan=None,review=False):
         """Review the actual ASR output, never suggest an expected transcript."""
-        if sample.get("transcript_reviewed") is not False or self.planner.plan.matches(step,sample["text"]):
+        plan=self.planner.plan if plan is None else plan
+        if sample.get("transcript_reviewed") is not False or plan.matches(step,sample["text"]) or (not review and practice_matches(self.tutor_context.practice_model,sample["text"])):
+            return sample["text"]
+        # A clearly recognized Russian request for help may get low-risk
+        # assistance without another tap. It is not a reviewed transcript,
+        # a verified difficulty signal, or a valid answer.
+        if equivalent_model(step,sample["text"]) and not form_focused(step):
+            return sample["text"]
+        if russian_turn(sample["text"]):
+            # Questions/control in Russian are non-grading turns. Do not
+            # force confirmation simply because the student used Russian.
+            return sample["text"]
+        if (not review and step["kind"]=="model" and not spelling_task(step)
+                and short_model_phrase(step["cue"]) and short_model_phrase(sample["text"])
+                and speech_intent(sample["text"])=="answer"):
+            # A short unmatched imitation is handled as ungraded STT
+            # uncertainty below, not as a verified wrong answer.
             return sample["text"]
         h=self.host
-        h.emit("notice",text="Проверь, правильно ли я расслышал твою реплику. Исправь только расшифровку, если нужно.")
+        h.emit("notice",text="Проверь расшифровку. Если в ней есть ошибка, исправь только текст записи.")
         h.status("confirming")
         action,text=h.port.ask("confirm",("confirm","discard"),text=sample["text"])
         if action=="confirm" and text.strip():
@@ -130,29 +584,41 @@ class GuidedDesktopLesson:
 
     def conversation_step(self,lesson,step):
         if __package__:
-            from .guided_conversation import public_turns
+            from .guided_conversation import public_turns,conversation_stimulus
             from .voice_practice import role_reply
         else:
-            from guided_conversation import public_turns
+            from guided_conversation import public_turns,conversation_stimulus
             from voice_practice import role_reply
         h=self.host
+        self.begin_step(step["id"])
         h.current_task="task.guided."+step["id"]
-        h.assisted=False
+        h.assisted=self.tutor_context.assisted
         h.event("guided_step","presented")
         task=h.store.course.public_task(step["target"],step["task_id"])
-        task={**task,"guided_goal":step["instruction"]}
-        stimulus=task.get("stimulus","")
+        stimulus=conversation_stimulus(step,task)
+        task={**task,"guided_goal":step["instruction"],"stimulus":stimulus}
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":"conversation","stimulus":stimulus}
         h.emit("lesson",title=lesson["title"],lines=[],details=[])
         h.emit("task",id=h.current_task,prompt=step["instruction"],stimulus=stimulus,options=[],oral=True,has_audio=False)
-        self.say(step["instruction"])
-        turns=[]
-        reviews=[]
         fixed=step["cues"]
+        resumable=bool(fixed and step["id"] in self.planner.conversation_bindings)
+        saved=self.planner.dialogue_draft(step["id"]) if resumable else {"turns":[],"reviews":[],"assisted":False}
+        turns=saved["turns"]
+        reviews=saved["reviews"]
+        h.assisted=saved["assisted"] or self.tutor_context.assisted
+        if h.assisted:
+            self.mark_assisted()
+        if turns:
+            if len(reviews)==step["max_turns"]:
+                self.say("Ответы сохранены. Продолжим проверку диалога.")
+            else:
+                self.say("Предыдущие реплики сохранены. Продолжим разговор.")
+        else:
+            self.say(step["instruction"])
         role=None if fixed else h.store.role_for_task(step["task_id"])
         # Teacher supplies the context, never a new random assignment.
-        for index in range(step["max_turns"]):
+        for index in range(len(reviews),step["max_turns"]):
             if fixed:
                 cue=fixed[index]
             else:
@@ -170,31 +636,46 @@ class GuidedDesktopLesson:
             self.say(cue)
             for _ in range(5):
                 h.port.checkpoint()
-                sample=self.capture(step)
+                sample=self.capture(step,interactive=True)
                 if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
-                    h.emit("notice",text="Не получил подтверждённую реплику. Попробуй ещё раз.")
+                    h.emit("notice",text="Не удалось распознать ответ. Попробуй ещё раз.")
+                    continue
+                if sample.get("input_mode")=="question":
+                    self.support_question(lesson,step,sample["text"],dialogue_cue=cue,dialogue_turn=index+1,reviewed_help=True)
                     continue
                 # Open responses have no exact matcher; review any automatic
                 # transcript before submitting it to the rubric judge.
                 text=self.review_mismatch(step,sample)
                 if text is None:
                     continue
-                if len(text)>1000:
-                    h.emit("notice",text="Реплика слишком длинная для одного хода. Раздели её на части.")
+                issue=input_issue(text)
+                if issue:
+                    self.scope_notice(issue)
                     continue
                 intent=speech_intent(text)
                 russian=any("а"<=c.lower()<="я" or c.lower()=="ё" for c in text)
                 if intent=="skip":
-                    return self.pending("Диалог сохранён как незавершённый. В следующий раз начнём его сначала.")
+                    return self.pending("Диалог пока не завершён. Подтверждённые реплики сохранены." if resumable else
+                                        "Диалог пока не завершён. В следующий раз начнём его сначала.")
                 if intent=="replay":
+                    self.mark_assisted()
                     self.say(cue)
                     continue
-                if intent=="help" and (russian or h.level=="A0"):
-                    h.assisted=True
-                    h.help(text)
-                    self.say(step["hint"])
-                    self.say(cue)
+                # In an explicit repair scenario, the learner's English
+                # expression of non-understanding is an in-role answer.
+                binding=self.planner.conversation_bindings.get(step["id"])
+                expected_repair=bool(binding and any(c.turn==index+1 and c.check=="confusion_statement"
+                                                    for c in binding.components))
+                role_answer=expected_repair and not russian and spoken_equivalent(text) in (
+                    "i don't understand","i do not understand","sorry i don't understand",
+                    "sorry i do not understand")
+                if not role_answer and (russian or (intent=="help" and h.level=="A0") or possible_dialogue_request(text)):
+                    self.support_question(lesson,step,text,dialogue_cue=cue,dialogue_turn=index+1)
                     continue
+                if resumable:
+                    self.planner.save_dialogue_turn(step["id"],index,cue=cue,text=text,confirmed=True,
+                                                    assisted=h.assisted,transcript_reviewed=sample.get("transcript_reviewed"))
+                self.tutor_context.add("learner",text)
                 reviews.append(sample.get("transcript_reviewed"))
                 turns.extend(({"role":"interlocutor","text":cue},
                               {"role":"learner","text":text,"confirmed":True}))
@@ -204,26 +685,35 @@ class GuidedDesktopLesson:
         try:
             reviewed=True if reviews and all(v is True for v in reviews) else False if any(v is False for v in reviews) else None
             result=self.planner.observe_conversation(step["id"],turns=turns,evaluate=h.evaluate,
-                                                     assisted=h.assisted,transcript_reviewed=reviewed)
+                                                     assisted=h.assisted,transcript_reviewed=reviewed,
+                                                     queue_reply=True)
         except (ValueError,KeyError):
             return self.pending("Не удалось проверить результат диалога. Шаг не засчитан.")
         feedback=result["feedback_ru"]
         if result["accepted"]:
-            if step["closing"]:
-                self.say(step["closing"])
-            return self.complete_step(step,feedback)
+            return self.complete_step(step,"Верно! "+feedback if feedback else "Верно! Ты справился с диалогом.")
+        # A targeted remedial instruction is real assistance. A pause or
+        # retry after unavailable grading, on the other hand, is not.
+        if result.get("resume_turn") is not None:
+            self.mark_assisted()
         h.emit("feedback",text=feedback)
         self.say(feedback)
+        if result.get("resume_turn") is not None:
+            return self.pending("Вернёмся к вопросу "+str(result["resume_turn"])+". Остальные подтверждённые реплики до него сохранены.")
+        if resumable and result.get("evaluation_status") in ("unavailable","invalid_output"):
+            return self.pending("Ответы сохранены. Проверим их в следующий раз, повторять разговор не нужно.")
         return self.pending("Цель диалога пока не подтверждена. Вернёмся к этой ситуации позже.")
 
     def step(self,lesson,step):
+        step=presented_step(self.step_presentation,step)
         if step["kind"]=="conversation":
             return self.conversation_step(lesson,step)
         if input_mode(step)!="speech":
             return self.board_step(lesson,step)
         h=self.host
+        self.begin_step(step["id"])
         h.current_task="task.guided."+step["id"]
-        h.assisted=False
+        h.assisted=self.tutor_context.assisted
         h.event("guided_step","presented")
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":step["kind"],
@@ -233,79 +723,383 @@ class GuidedDesktopLesson:
         h.emit("lesson",title=lesson["title"],lines=[step["cue"]] if step["kind"]=="model" else [],details=[])
         h.emit("task",id=h.current_task,prompt=step["instruction"],
                stimulus=step["cue"] if step["kind"] in ("respond","personal") else "",options=[],oral=True,has_audio=False)
+        if not h.assisted:
+            reminder=self.planner.phonetic_memory.reminder(step["id"],already_reminded=self.phonetic_reminders)
+            if reminder:
+                phone,advice=reminder
+                self.mark_assisted()
+                self.phonetic_reminders.add(phone)
+                self.say("Перед повторением — короткая подсказка по звуку. "+advice)
         self.prompt(step)
+        # Historical counters guide explanation; retry budgets are per visit.
         unsuccessful=0
         empty=0
         questions=0
-        for _ in range(10):
+        spelling_misses=0
+        short_model_misses=0
+        # Reach the explicit recovery UI before the beta harness capture cap,
+        # even when help, scope redirects and missing ASR alternate.
+        for _ in range(6 if step["kind"]=="model" else 10):
             h.port.checkpoint()
-            sample=self.capture(step)
+            sample=self.capture(step,interactive=True)
             if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
                 empty+=1
                 if empty>=3:
-                    return self.pending("Не удалось получить подтверждённый ответ. Этот шаг сохранён. Начни занятие снова, когда будешь готов.")
-                h.emit("notice",text="Не получил подтверждённую реплику. Я слушаю ещё раз.")
+                    return self.pending("Не удалось распознать ответ. Можно попробовать ещё раз или сохранить задание на потом.")
+                h.emit("notice",text="Не удалось распознать ответ. Попробуй ещё раз.")
                 continue
             empty=0
+            if sample.get("input_mode")=="question":
+                self.support_question(lesson,step,sample["text"],
+                                      dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
+                                      reviewed_help=True)
+                continue
+            if sample.get("input_mode")=="written":
+                text=sample["text"]
+                issue=input_issue(text)
+                if issue and not self.planner.plan.matches(step,text):
+                    self.scope_notice(issue)
+                    continue
+                if plain_help(text) and not self.planner.plan.matches(step,text):
+                    self.support_question(lesson,step,text,
+                                          dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
+                                          reviewed_help=True)
+                    continue
+                if self.planner.observe_written_rehearsal(step["id"],text,assisted=self.tutor_context.assisted):
+                    self.tutor_context.add("learner",text)
+                    return self.complete_step(step,success_feedback(self.planner.plan,step,text,assisted=self.tutor_context.assisted,written=True))
+                # Unmatched text can be a question, a request for help, a
+                # valid alternative or an error. Interpret it semantically,
+                # just as speech, without manufacturing oral evidence.
+                self.ensure_learning(step["id"])
+                decision=decide(h.evaluate,lesson=lesson,step=step,text=text,
+                                history=self.tutor_context.turns,level=h.level,
+                                context=self.tutor_context,response_mode="written") if callable(getattr(h.provider,"evaluate",None)) else None
+                if decision and (decision.get("scope_redirect") or decision.get("scope_defer")):
+                    self.scope_notice(decision["reply"])
+                    continue
+                if decision and decision["action"] in ("help","correct","clarify","aside"):
+                    self.tutor_context.add("learner",text)
+                    if decision["action"] in ("help","correct"):
+                        self.mark_assisted()
+                        if decision["action"]=="help":
+                            self.tutor_context.help_turns+=1
+                            self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+                    h.emit("notice",text=decision["reply"])
+                    self.say(decision["reply"])
+                    if decision["next_action"]=="replay" and step["cue"]:
+                        self.say(step["cue"])
+                    continue
+                # The written fallback currently commits only a known form.
+                # A plausible alternative is not an error and must not
+                # become speech credit through a provider verdict.
+                h.emit("notice",text="Этот вариант пока не подтверждён. Попробуй знакомую формулировку, ответь голосом или объясни своими словами, что вызывает трудность.")
+                continue
             text=self.review_mismatch(step,sample)
             if text is None:
                 continue
+            issue=input_issue(text)
+            if issue and not self.planner.plan.matches(step,text):
+                self.scope_notice(issue)
+                continue
+            # For RU/EN study, Russian off-task speech is a tutor turn,
+            # not a candidate English answer. Exact answers and explicit
+            # navigation retain precedence. This also handles questions
+            # during the optional practice model rather than discarding it.
+            if (russian_turn(text) and not self.planner.plan.matches(step,text)
+                    and speech_intent(text) not in ("skip","replay","continue")
+                    and not plain_help(text)):
+                self.support_question(lesson,step,text,
+                    dialogue_cue=step["cue"] if step["kind"] in ("model","respond","personal") else "",
+                    reviewed_help=sample.get("transcript_reviewed") is not False)
+                continue
+            self.tutor_context.attempts+=1
+            route=route_turn(self.planner.plan,step,text,self.tutor_context)
+            if route in ("local_help","semantic","practice_semantic"):
+                self.ensure_learning(step["id"])
+                if route=="local_help":
+                    route=route_turn(self.planner.plan,step,text,self.tutor_context)
+            h.event("tutor_route","recorded",route=route)
+            if self.tutor_context.practice_model:
+                self.mark_assisted()
+                if route=="skip":
+                    self.tutor_context.practice_model=""
+                    return self.pending("Шаг сохранён.")
+                if route=="replay":
+                    self.say(self.tutor_context.practice_model)
+                    continue
+                if route=="practice_match":
+                    self.tutor_context.add("learner",text)
+                    self.say("Хорошо, теперь попробуем в разговоре." if step["kind"]=="respond" else "Хорошо, теперь попробуй самостоятельно.")
+                elif route=="practice_semantic":
+                    decision=decide(h.evaluate,lesson=lesson,step=step,text=text,history=self.tutor_context.turns,
+                                    level=h.level,context=self.tutor_context) if callable(getattr(h.provider,"evaluate",None)) else None
+                    if decision and (decision.get("scope_redirect") or decision.get("scope_defer")):
+                        self.tutor_context.attempts-=1
+                        self.scope_notice(decision["reply"])
+                        continue
+                    self.tutor_context.add("learner",text)
+                    h.event("tutor_decision","recorded",decision=decision["action"] if decision else "unavailable")
+                    if decision:
+                        h.emit("notice",text=decision["reply"])
+                        self.say(decision["reply"])
+                    else:
+                        self.say("Вернёмся к исходному заданию.")
+                self.tutor_context.practice_model=""
+                self.return_to_task(step)
+                continue
             # Exact taught answers take precedence over command words.
             # E.g. Yes and Okay are legitimate course responses.
-            if self.planner.plan.matches(step,text) and self.planner.observe(step["id"],transcript=text,confirmed=True,assisted=h.assisted,
-                                                                        transcript_reviewed=sample.get("transcript_reviewed")):
-                h.event("guided_step","completed",assisted=h.assisted)
-                done=self.planner.next()
-                h.emit("guided_progress",completed=done["completed_steps"],total=done["total_steps"],deferred=done.get("deferred_steps",0))
-                h.emit("feedback",text="Фраза распознана. Продолжаем.")
-                if step.get("reply"):
-                    self.say(step["reply"])
-                return True
+            if route=="exact" and self.planner.observe(step["id"],transcript=text,confirmed=True,assisted=h.assisted,
+                                                                        transcript_reviewed=sample.get("transcript_reviewed"),
+                                                                        queue_reply=True):
+                self.tutor_context.add("learner",text)
+                feedback=success_feedback(self.planner.plan,step,text,assisted=h.assisted)
+                acoustic=self.acoustic_feedback(step,sample)
+                return self.complete_step(step,feedback+(" "+acoustic if acoustic else ""))
+            # Legitimate contractions are not wrong answers. In a model
+            # imitation they count as provisional practice, not exact-form
+            # or acoustic evidence. Explicit form drills still teach the form.
+            if route in ("equivalent","form_focus"):
+                self.tutor_context.add("learner",text)
+                if route=="equivalent" and self.planner.observe_flexible(step["id"],transcript=text,confirmed=True,
+                        assisted=h.assisted,transcript_reviewed=sample.get("transcript_reviewed"),decision="form_equivalent"):
+                    return self.complete_step(step,"Верно! Это другой вариант той же фразы.")
+                if route=="form_focus":
+                    self.mark_assisted()
+                    self.say("Так тоже правильно. Сейчас потренируем именно эту форму: "+step["cue"]+" Повтори за мной.")
+                    continue
             intent=speech_intent(text)
-            if intent=="skip":
+            if route=="skip":
                 return self.pending("Остановимся на этом шаге. В следующий раз продолжим с него.")
-            if intent=="replay":
+            if route=="replay":
+                self.mark_assisted()
+                self.tutor_context.clarifying_question=""
                 self.prompt(step)
                 continue
-            if intent=="help" or "?" in text and any("а"<=c.lower()<="я" for c in text):
+            # Explicit navigation precedes the Russian clarification path.
+            if route=="continue" and not self.tutor_context.clarifying_question and step["kind"]=="model" and text.strip().casefold().rstrip(".!") in ("дальше","продолжим","продолжай"):
+                self.planner.acknowledge_model(step["id"])
+                return self.complete_step(step,"Хорошо, идём дальше.")
+            if route=="continue":
+                self.tutor_context.clarifying_question=""
+                self.say("Сначала выполни это задание или попроси меня помочь.")
+                self.prompt(step)
+                continue
+            if route=="local_help":
+                request_kind=plain_help(text)
+                self.tutor_context.add("learner",text)
+                self.tutor_context.help_turns+=1
                 questions+=1
+                self.mark_assisted()
+                if sample.get("transcript_reviewed") is not False:
+                    self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+                if request_kind=="instruction" and step["kind"]!="model":
+                    # Clarify what to do, not what the correct answer is.
+                    # Keep the authored role and repeat the original prompt
+                    # in its approved cue order. Memory requests still get
+                    # an example; a second difficulty can use semantic help.
+                    guidance={
+                        "respond":"Я говорю за собеседника, а ты отвечаешь ему по-английски.",
+                        "personal":"Ответь по-английски о себе или о выбранном персонаже.",
+                        "recall":"Нужно вспомнить фразу и сказать её по-английски без образца.",
+                        "number":"Назови нужное число по-английски.",
+                    }.get(step["kind"],"Сейчас нужно ответить по-английски.")
+                    h.emit("notice",text=guidance)
+                    self.say(guidance)
+                    self.prompt(step)
+                else:
+                    self.scaffold(step,forgot=request_kind=="memory")
+                continue
+            # Spelling is a closed form task. A transcript mismatch may
+            # be an ASR failure; do not treat it as a language deficit.
+            if spelling_task(step) and intent!="help" and not russian_turn(text) and not self.tutor_context.clarifying_question:
+                import re
+                words=re.findall(r"[A-Za-z]+",text)
+                if (re.fullmatch(r"[A-Za-z][A-Za-z ,.-]{0,40}[.!]?",text.strip())
+                        and 1<=len(words)<=12 and all(len(w)<=4 for w in words)
+                        and (len(words)==1 or all(len(w)==1 for w in words))):
+                    spelling_misses+=1
+                    self.mark_assisted()
+                    if spelling_misses>=4:
+                        return self.pending("Не удалось надёжно распознать буквы. Сохраним этот шаг и вернёмся к нему позже.")
+                    if spelling_misses==1:
+                        self.say("Не удалось уверенно разобрать все буквы. Произнеси каждую отдельно, с короткой паузой между ними.")
+                    else:
+                        letters=step["accept"][0].upper().split()
+                        self.say("Послушай буквы по отдельности.")
+                        for letter in letters:
+                            self.say(letter+".")
+                        self.say("Теперь произнеси их по порядку, делая паузу после каждой буквы.")
+                    continue
+            # A short imitation mismatch is not acoustic evidence. Keep
+            # questions, navigation and help above; never turn a transcript
+            # into an alleged mispronounced sound. Word pairs are included.
+            if (step["kind"]=="model" and route=="semantic" and intent=="answer"
+                    and not russian_turn(text) and not self.tutor_context.clarifying_question
+                    and short_model_phrase(step["cue"]) and short_model_phrase(text)):
+                short_model_misses+=1
+                h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
+                if short_model_misses>=3:
+                    return self.pending("Не удалось уверенно проверить повторение. Можно ещё раз послушать пример или продолжить без проверки произношения.")
+                self.mark_assisted()
+                self.say("Распознавание не совпало с образцом. Это ещё не означает ошибку произношения. Послушай пример и повтори.")
+                self.say(step["cue"])
+                continue
+            # One semantic tutor decision for nonmatching answers and
+            # questions. Never let it modify task order or the raw transcript.
+            was_clarifying=bool(self.tutor_context.clarifying_question)
+            decision=decide(h.evaluate,lesson=lesson,step=step,text=text,
+                            history=self.tutor_context.turns,level=h.level,context=self.tutor_context,
+                            examples=practice_examples(self.planner.plan,step)) if callable(getattr(h.provider,"evaluate",None)) else None
+            if decision and (decision.get("scope_redirect") or decision.get("scope_defer")):
+                self.tutor_context.attempts-=1
+                self.scope_notice(decision["reply"])
+                continue
+            self.tutor_context.add("learner",text)
+            h.event("tutor_decision","recorded",decision=decision["action"] if decision else "unavailable")
+            if was_clarifying:
+                self.mark_assisted()
+                if decision:
+                    self.teaching_move(step,decision)
+                else:
+                    self.tutor_context.clarifying_question=""
+                    self.say("Вернёмся к заданию.")
+                    self.return_to_task(step)
+                continue
+            if decision and decision["action"]=="accept":
+                if self.planner.observe_flexible(step["id"],transcript=text,confirmed=True,
+                        assisted=h.assisted,transcript_reviewed=sample.get("transcript_reviewed"),
+                        decision="provider_alternative",reviewer=h.provider.reviewer,verdict=decision):
+                    return self.complete_step(step,decision["reply"])
+                # Unreviewed input cannot authorize a semantic completion.
+                self.mark_assisted()
+                self.say("Ответ может подходить. Давай попробуем ещё раз, чтобы уточнить.")
+                continue
+            if intent=="help" or russian_turn(text) or decision and decision["action"] in ("help","clarify","aside"):
+                request_kind=help_kind(text)
+                if decision is None and request_kind not in ("memory","instruction"):
+                    # Technical failure is not actual teaching assistance.
+                    # Do not expose a cue/answer or persist a false difficulty.
+                    self.scope_notice("Не удалось получить пояснение. Попробуй переформулировать вопрос или ответить на задание.")
+                    # Re-establish the original interlocutor's question, not
+                    # the answer; the technical retry isn't remedial teaching.
+                    if step["kind"] in ("respond","personal") and step["cue"]:
+                        self.say(step["cue"])
+                    continue
+                questions+=1
+                self.tutor_context.help_turns+=1
+                self.mark_assisted()
                 if questions>=6:
                     self.say("Давай сохраним этот шаг и вернёмся к нему позже.")
                     return self.pending("Шаг сохранён.")
-                h.assisted=True
-                lowered=text.casefold()
-                instruction_question=any(marker in lowered for marker in (
-                    "что мне","что нужно","что делать","не знаю","не понял","не понима","повтори",
-                    "i don't know","i do not know","i don't understand"))
-                if instruction_question:
-                    if step["kind"]=="model":
-                        self.say("Просто повтори фразу за мной. Ничего придумывать или переводить не нужно.")
-                        self.say(step["cue"])
-                    else:
-                        self.scaffold(step)
+                if intent=="help" and sample.get("transcript_reviewed") is not False:
+                    self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+                if decision and decision["action"] in ("help","clarify","aside"):
+                    self.teaching_move(step,decision)
+                elif request_kind in ("memory","instruction"):
+                    self.scaffold(step,forgot=request_kind=="memory")
                 else:
-                    # An actual grammar/meaning question deserves an answer,
-                    # not an unsolicited reveal of the target response.
-                    h.help(text)
-                    self.prompt(step)
+                    self.say("Не удалось получить пояснение. Попробуй переформулировать вопрос, или вернёмся к заданию.")
+                    self.return_to_task(step)
                 continue
-            if intent=="continue":
-                self.say("Сначала попробуй ответить на этот вопрос или повторить фразу.")
-                self.prompt(step)
+            if decision and decision["action"]=="correct":
+                unsuccessful+=1
+                self.tutor_context.failed_attempts+=1
+                self.planner.adaptation.note(step["id"],"verified_mismatch",confirmed=True,
+                                             response=text,transcript_reviewed=sample.get("transcript_reviewed"))
+                self.mark_assisted()
+                self.teaching_move(step,decision)
+                if unsuccessful>=3 and not self.tutor_context.practice_model:
+                    return self.pending("Шаг сохранён.")
                 continue
-            unsuccessful+=1
-            h.emit("notice",text="Распознал другую фразу. Возможно, я неверно расслышал тебя; это не оценка произношения.")
-            if unsuccessful>=2:
-                self.say("Не будем повторять бесконечно. Вернёмся к этой фразе позже.")
-                return self.pending("Шаг сохранён.")
-            h.assisted=True
-            self.scaffold(step)
+            # A missing/invalid semantic decision is not evidence that the
+            # learner is wrong. In particular, do not persist a mismatch.
+            self.scope_notice("Не получается уверенно оценить этот ответ. Давай попробуем ещё раз.")
         return self.pending("Сделаем паузу. В следующий раз продолжим с этого шага.")
+
+    def conversation_after_lesson(self,lesson):
+        if not getattr(self.host,"free_followup",False):return
+        if __package__:
+            from .free_talk_desktop import FreeTalkDesktop
+        else:
+            from free_talk_desktop import FreeTalkDesktop
+        FreeTalkDesktop(self.host).offer_after_lesson(lesson["id"])
+
+    def lexical_after_lesson(self,lesson):
+        if self.host.level!="A0" or self.lexical_packs is None:
+            return
+        if __package__:
+            from .guided_lexical_desktop import run_pack
+        else:
+            from guided_lexical_desktop import run_pack
+        run_pack(self,self.lexical_packs,lesson,closing=True)
+
+    def lexical_catchup_at_opening(self,lesson):
+        if self.planner.plan.level not in ("A0","A1","A2","B1","B2","C1"):
+            return
+        if __package__:
+            from .guided_lexical_catchup import LexicalCatchup
+            from .guided_contextual_recall import ContextualRecall
+            from .guided_lexical_desktop import run_pack,run_contextual_recall
+        else:
+            from guided_lexical_catchup import LexicalCatchup
+            from guided_contextual_recall import ContextualRecall
+            from guided_lexical_desktop import run_pack,run_contextual_recall
+        if self.lexical_catchup is None:
+            self.lexical_catchup=LexicalCatchup(self.planner)
+        if self.lexical_recall is None:
+            self.lexical_recall=ContextualRecall(self.lexical_catchup)
+        lesson_id=lesson["id"] if lesson else None
+        # A single shared extra slot. Prefer recall every third opening,
+        # otherwise introduction; either may fill an unused slot.
+        index=(next(i for i,row in enumerate(self.planner.plan.lessons)
+                    if row["id"]==lesson_id) if lesson else
+               self.planner.store._now().date().toordinal())
+        prefer_recall=index%3==0
+        card=self.lexical_recall.offer(lesson_id) if prefer_recall else None
+        chosen=None if card else self.lexical_catchup.claim(lesson_id)
+        if not card and not chosen and not prefer_recall:
+            card=self.lexical_recall.offer(lesson_id)
+        if not card and not chosen:
+            return
+        try:
+            if card:
+                run_contextual_recall(self,self.lexical_recall,lesson_id,card)
+            else:
+                manager,pack=chosen
+                run_pack(self,manager,{"id":pack["lesson"]},library=True,catchup=True)
+        finally:
+            self.host.current_task=None
+            if lesson:
+                self.host.emit("lesson",title=lesson["title"],lines=[lesson["goal"]],details=[])
+            else:
+                self.host.emit("lesson",title="Повторение",lines=[],details=[])
+
+    def phase_transfer(self,planner):
+        if planner.plan.level not in ("A1","A2","B1","B2","C1"):
+            return False
+        if __package__:
+            from .guided_speaking_desktop import run_phase_practice
+        else:
+            from guided_speaking_desktop import run_phase_practice
+        while True:
+            try:
+                return run_phase_practice(self,planner)
+            except SessionControl as exc:
+                if exc.reason!="paused":
+                    raise
+                self.host.port.wait_resume()
+            finally:
+                self.host.current_task=None
 
     def run(self):
         h=self.host
         intro_for=None
+        opening_done_for=None
+        current_step_id=None
         final_status="interrupted"
+        previous_transfer_checked=False
         h.status("idle")
         try:
             while True:
@@ -313,44 +1107,101 @@ class GuidedDesktopLesson:
                     h.ask("start",("start",))
                     break
                 except SessionControl as exc:
-                    if exc.reason=="finished":
-                        return
+                    if exc.reason!="paused":
+                        raise
                     h.port.wait_resume()
             while True:
                 try:
                     h.port.checkpoint()
+                    self.deliver_reply()
                     action=self.planner.next()
+                    # Resume an interrupted optional transfer from a completed phase.
+                    if not previous_transfer_checked and h.level in ("A1","A2","B1","B2","C1") and self.planner.plan.previous:
+                        # Do not interrupt an already started lesson or dialogue.
+                        previous=self.planner.plan.previous if (
+                            action["action"]=="guided_route_complete" or
+                            (not action["lesson_completed_steps"] and not action["deferred_steps"])
+                        ) else None
+                        # At most one earlier optional block per launch; an
+                        # older postponed phase is still reachable later.
+                        while previous is not None and previous.level==h.level:
+                            if self.phase_transfer(h.session.guided_planner(h.profile,h.level,previous.phase)):
+                                break
+                            previous=previous.previous
+                        previous_transfer_checked=True
                     if action["action"]=="guided_route_complete":
+                        current_step_id=None
                         h.current_task=None
+                        if self.replay:
+                            self.say("Повторение урока закончено. Основной прогресс не изменился.")
+                            h.emit("summary",reason="guided_replay_complete")
+                            final_status="completed"
+                            return
                         if intro_for is not None:
                             previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
-                            self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+".")
+                            self.conversation_after_lesson(previous)
+                            self.lexical_after_lesson(previous)
+                            self.say(lesson_closing(self.lesson_summaries,self.planner.plan,previous))
+                        elif not action.get("next_phase_title"):
+                            h.emit("lesson",title="Повторение",lines=[],details=[])
+                            if not self.review_at_opening(None):
+                                continue
+                            self.lexical_catchup_at_opening(None)
+                        self.phase_transfer(self.planner)
                         if action.get("next_phase_title"):
                             self.say("Этот этап закончен. В следующий раз — "+action["next_phase_title"]+".")
                         else:
                             self.say("Ты прошёл подготовленный учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
-                        h.emit("summary",reason="guided_route_complete")
+                        h.emit("summary",reason="guided_route_complete",next_phase_title=action.get("next_phase_title"))
                         final_status="completed"
                         return
                     lesson,step=action["lesson"],action["step"]
-                    h.emit("guided_progress",completed=action["completed_steps"],total=action["total_steps"],
-                           lesson_completed=action["lesson_completed_steps"],lesson_total=action["lesson_total_steps"],
-                           deferred=action.get("deferred_steps",0))
+                    current_step_id=step["id"]
                     if intro_for is not None and intro_for!=lesson["id"]:
                         h.current_task=None
                         previous=next(l for l in self.planner.plan.lessons if l["id"]==intro_for)
-                        self.say("На сегодня закончим. Мы потренировали: "+previous["goal"]+". В следующий раз — "+lesson["title"]+".")
-                        h.emit("summary",reason="guided_lesson_complete")
+                        self.conversation_after_lesson(previous)
+                        self.lexical_after_lesson(previous)
+                        self.say(lesson_closing(self.lesson_summaries,self.planner.plan,previous,next_lesson=lesson))
+                        h.emit("summary",reason="guided_lesson_complete",next_lesson_title=lesson["title"])
                         final_status="completed"
                         return
+                    self.emit_guided_progress(action,lesson)
                     if intro_for is None:
                         h.current_task=None
                         h.emit("lesson",title=lesson["title"],lines=[lesson["goal"]],details=[])
-                        if action["lesson_completed_steps"]:
-                            self.say("Привет! Рад снова видеть тебя. Продолжим: "+lesson["goal"]+".")
+                        if __package__:
+                            from .ui_profiles import preferred_name
                         else:
-                            self.say(lesson["intro"])
+                            from ui_profiles import preferred_name
+                        name=preferred_name(h.session,h.profile)
+                        self.say(introduction(self.presentation,self.planner.plan,lesson,
+                            resuming=bool(action["lesson_completed_steps"]),progress=action,name=name))
                         intro_for=lesson["id"]
+                    if (not self.replay and opening_done_for!=lesson["id"] and not action["lesson_completed_steps"]
+                            and not action["deferred_steps"]):
+                        if self.lexical_packs is not None and h.level!="A0":
+                            if __package__:
+                                from .guided_lexical_desktop import run_pack
+                            else:
+                                from guided_lexical_desktop import run_pack
+                            run_pack(self,self.lexical_packs,lesson)
+                        if not self.review_at_opening(lesson["id"]):
+                            continue
+                        # A0 starts with the necessary review and main lesson.
+                        # A closing pack or a review takes priority over catch-up.
+                        if h.level!="A0" or (not self.opening_review_offered
+                                and not (self.lexical_packs is not None
+                                         and lesson["id"] in self.lexical_packs.packs)):
+                            self.lexical_catchup_at_opening(lesson)
+                        opening_done_for=lesson["id"]
+                    if not self.replay and self.planner.reduction.reduce(step["id"]):
+                        h.current_task="task.guided."+step["id"]
+                        h.event("guided_step","skipped")
+                        self.emit_guided_progress(self.planner.next(),lesson)
+                        h.emit("notice",text="Знакомый повтор пропущен: ты уже самостоятельно справился с этим материалом.")
+                        h.current_task=None
+                        continue
                     if action.get("revisiting_deferred"):
                         self.say("Вернёмся к заданию, которое отложили.")
                     if not self.step(lesson,step):
@@ -358,23 +1209,54 @@ class GuidedDesktopLesson:
                         # Teaching steps and the final recovery queue remain
                         # required before opening the next lesson.
                         pending=self.planner.next()
-                        if pending["action"]=="guided_step" and pending["step"]["id"]==step["id"] and pending.get("can_defer"):
+                        same=pending["action"]=="guided_step" and pending["step"]["id"]==step["id"]
+                        if same and step["kind"]=="model":
+                            h.emit("notice",text="Если услышал или прочитал пример, можешь продолжить без повтора.")
                             h.status("thinking")
-                            choice,_=h.ask("guided_recovery",("defer","stop"))
+                            choice,_=h.ask("guided_recovery",("retry","accept_model","stop"))
+                            if choice=="retry":
+                                continue
+                            if choice=="accept_model":
+                                self.planner.acknowledge_model(step["id"])
+                                self.complete_step(step,"Продолжаем без проверки произношения этой фразы.")
+                                continue
+                        elif same:
+                            recovery=["retry"]
+                            if self.planner.can_rehearse_in_writing(step):
+                                recovery.append("written_rehearsal")
+                            if pending.get("can_defer"):
+                                recovery.append("defer")
+                            while True:
+                                h.status("thinking")
+                                choice,_=h.ask("guided_recovery",(*recovery,"stop"))
+                                if choice!="written_rehearsal":
+                                    break
+                                if self.written_rehearsal(step):
+                                    choice="completed"
+                                    break
+                                # Cancelling or failing the written alternative is
+                                # not a request to end the whole session.
+                                h.emit("notice",text="Можно ещё раз ответить голосом, попробовать текст или закончить занятие.")
+                            if choice in ("retry","completed"):
+                                continue
                             if choice=="defer" and self.planner.defer(step["id"]):
                                 self.say("Отложим это задание до конца текущего урока. Пока продолжим.")
-                                h.emit("guided_progress",completed=pending["completed_steps"],total=pending["total_steps"],
-                                       deferred=len(self.planner.deferred()))
+                                self.emit_guided_progress(self.planner.next(),lesson)
                                 continue
                         h.emit("summary",reason="guided_step_pending")
                         final_status="pending"
                         return
                 except SessionControl as exc:
-                    if exc.reason=="finished":
-                        return
+                    if exc.reason!="paused":
+                        raise
                     h.port.wait_resume()
                     h.status("thinking")
-        except SessionControl:
+        except SessionControl as exc:
+            if exc.reason in ("provider_failed","context_unavailable"):
+                if current_step_id is not None:
+                    self.planner.remember_provider_failure(current_step_id)
+                final_status=exc.reason
+                h.emit("summary",reason=exc.reason)
             return
         except Exception:
             final_status="error"

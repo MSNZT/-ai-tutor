@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "forms": [
+    {
+      "id": "a0.bridge.initial",
+      "keys": [
+        {
+          "id": "a0.bridge.initial.price",
+          "correct": "7 фунтов",
+          "cue": "Seven pounds."
+        },
+        {
+          "id": "a0.bridge.initial.weekday",
+          "correct": "суббота",
+          "cue": "Saturday."
+        },
+        {
+          "id": "a0.bridge.initial.date",
+          "correct": "9 мая",
+          "cue": "May ninth."
+        },
+        {
+          "id": "a0.bridge.initial.menu",
+          "correct": "6 фунтов",
+          "cue": ""
+        },
+        {
+          "id": "a0.bridge.initial.order",
+          "components": [
+            {
+              "id": "request",
+              "criterion": "Ученик самостоятельно и понятно просит один из двух напитков. Короткая вежливая формула достаточна; точная модель не обязательна."
+            },
+            {
+              "id": "price_question",
+              "criterion": "Самостоятельно задаёт понятный вопрос о цене выбранного напитка."
+            },
+            {
+              "id": "price_understood",
+              "criterion": "После ответа сотрудника верно сообщает фактически названную цену; сумма должна соответствовать выбранному напитку."
+            },
+            {
+              "id": "thanks",
+              "criterion": "Уместно благодарит или вежливо завершает обмен."
+            }
+          ],
+          "context": "Начни What would you like? Дождись выбора. Не подсказывай вопрос о цене. Если ученик спрашивает цену, ответь Four pounds. для воды или Seven pounds. для чая. Не показывай цены ученику. После того как ученик сообщает услышанную цену, скажи Here you are. Дай возможность поблагодарить. Не требуй конкретной фразы; допускай естественный короткий ответ."
+        },
+        {
+          "id": "a0.bridge.initial.interaction",
+          "components": [
+            {
+              "id": "first_answer",
+              "criterion": "Осмысленно отвечает, читает ли он. Короткий ответ допустим."
+            },
+            {
+              "id": "second_answer",
+              "criterion": "Осмысленно сообщает своё отношение к книгам."
+            },
+            {
+              "id": "reciprocal_question",
+              "criterion": "Спрашивает собеседника о его отношении к книгам. Допустимо And you? после своего ответа. Не засчитывать вопрос о себе или иной теме."
+            }
+          ],
+          "context": "Спроси Do you read? После ответа спроси Do you like books? Дай ученику самостоятельно задать встречный вопрос. Если он спрашивает о предпочтении, ответь Yes, I do. Не напоминай готовый вопрос."
+        }
+      ]
+    },
+    {
+      "id": "a0.bridge.delayed",
+      "keys": [
+        {
+          "id": "a0.bridge.delayed.price",
+          "correct": "8 фунтов",
+          "cue": "Eight pounds."
+        },
+        {
+          "id": "a0.bridge.delayed.weekday",
+          "correct": "четверг",
+          "cue": "Thursday."
+        },
+        {
+          "id": "a0.bridge.delayed.date",
+          "correct": "6 июня",
+          "cue": "June sixth."
+        },
+        {
+          "id": "a0.bridge.delayed.menu",
+          "correct": "8 фунтов",
+          "cue": ""
+        },
+        {
+          "id": "a0.bridge.delayed.order",
+          "components": [
+            {
+              "id": "request",
+              "criterion": "Самостоятельная понятная просьба о выбранном напитке, уместная в ситуации."
+            },
+            {
+              "id": "price_question",
+              "criterion": "Самостоятельный понятный вопрос о цене выбранного напитка."
+            },
+            {
+              "id": "price_understood",
+              "criterion": "Верно сообщает цену, которую реально назвал продавец, с учётом выбранного напитка."
+            },
+            {
+              "id": "thanks",
+              "criterion": "Уместно благодарит или вежливо завершает обмен."
+            }
+          ],
+          "context": "Начни What would you like? Дождись выбора и вопроса о цене. Ответь Six pounds. для воды или Eight pounds. для чая. Не показывай скрытые цены. После ответа ученика о цене скажи Here you are. Дай возможность завершить разговор; не подсказывай реплики."
+        },
+        {
+          "id": "a0.bridge.delayed.interaction",
+          "components": [
+            {
+              "id": "first_answer",
+              "criterion": "Осмысленно сообщает, пьёт ли воду. Краткий ответ допустим."
+            },
+            {
+              "id": "second_answer",
+              "criterion": "Осмысленно сообщает своё отношение к чаю."
+            },
+            {
+              "id": "reciprocal_question",
+              "criterion": "Самостоятельно задаёт встречный вопрос о предпочтении чая; короткая формула допустима, вопрос о себе не подходит."
+            }
+          ],
+          "context": "Спроси Do you drink water? После ответа спроси Do you like tea? После встречного вопроса ответь No, I don't. Не требуй точного совпадения с заученной моделью."
+        }
+      ]
+    }
+  ]
+}

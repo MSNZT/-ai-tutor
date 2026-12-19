@@ -7,23 +7,23 @@
       "outcome_id": "en.a0.grammar.01.o01",
       "level": "A0",
       "title": "Построить простое утвердительное предложение с явно выраженным подлежащим",
-      "rule": "В обычном английском утверждении сначала подлежащее, затем глагол, затем дополнение, если оно нужно. Даже если по-русски субъект подразумевается, английский обычно требует его.",
+      "rule": "Разберём порядок слов в простом утвердительном предложении. Обычно сначала ставим подлежащее — о ком или о чём говорим, затем глагол, а после него дополнение, если оно нужно. Например, I like music. По-русски можно сказать «Люблю музыку» без «я», а в обычном английском утверждении I нужно.",
       "example": "I like music. — Я люблю музыку.",
-      "pitfall": "Like music. без I не обычное утверждение; это может читаться как приказ.",
+      "pitfall": "Like music без I не выражает обычное утверждение «Я люблю музыку». Для этой мысли нужно I like music.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Собери: tea / I / like.",
+          "prompt": "Собери утвердительное предложение из слов tea / I / like. Используй все три слова.",
           "reference": "I like tea."
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь порядок: football play we.",
+          "prompt": "Исправь порядок слов в предложении football play we.",
           "reference": "We play football."
         },
         {
           "phase": "transfer",
-          "prompt": "Скажи по-английски, что ты работаешь.",
+          "prompt": "Напиши по-английски, что ты работаешь.",
           "reference": "I work."
         },
         {
@@ -33,7 +33,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что ты живёшь здесь.",
+          "prompt": "Напиши по-английски полным предложением: «Я живу здесь».",
           "reference": "I live here."
         }
       ],
@@ -55,33 +55,33 @@
       "outcome_id": "en.a0.grammar.01.o02",
       "level": "A0",
       "title": "Выбрать личное местоимение для человека или предмета, включая it и you",
-      "rule": "I — говорящий; you — один или несколько собеседников; he/she — человек; it — предмет или ситуация; we — мы; they — они. I всегда с большой буквы.",
+      "rule": "Личные местоимения помогают говорить о людях и предметах, не повторяя их названия. I — «я», you — «ты» или «вы», he — «он», she — «она», it обычно обозначает один предмет, we — «мы», they — «они». Местоимение I всегда пишется с заглавной буквы.",
       "example": "It is a phone. They are friends.",
       "pitfall": "Не заменяй неодушевлённый предмет на he только потому, что по-русски он мужского рода.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Замени a bag местоимением: A bag is here.",
+          "prompt": "Замени подлежащее A bag личным местоимением и перепиши всё предложение: A bag is here.",
           "reference": "It is here."
         },
         {
           "phase": "contrast",
-          "prompt": "Замени подлежащее: The cups are clean.",
+          "prompt": "Замени подлежащее The cups личным местоимением и перепиши всё предложение: The cups are clean.",
           "reference": "They are clean."
         },
         {
           "phase": "transfer",
-          "prompt": "Представь себя и друга как «мы».",
+          "prompt": "Напиши английское личное местоимение для себя и друга: «мы».",
           "reference": "We"
         },
         {
           "phase": "application",
-          "prompt": "Ты обращаешься сразу к двум друзьям. Каким одним местоимением заменишь их имена в обращении?",
+          "prompt": "Ты говоришь сразу с двумя друзьями. Какое английское личное местоимение используешь, обращаясь к ним?",
           "reference": "you"
         },
         {
           "phase": "retention",
-          "prompt": "Замени Tom and Mia одним местоимением.",
+          "prompt": "Замени Tom and Mia одним английским личным местоимением.",
           "reference": "They"
         }
       ],
@@ -103,13 +103,13 @@
       "outcome_id": "en.a0.grammar.02.o01",
       "level": "A0",
       "title": "Выбрать am/is/are по подлежащему",
-      "rule": "Формы be зависят от подлежащего: I am, he/she/it is, you/we/they are. В речи I'm, she's, they're естественны.",
+      "rule": "Глагол to be означает «быть». В настоящем времени он имеет три формы: am, is и are. Выбор зависит от подлежащего: I am, he, she, it — is, you, we, they — are. В разговоре часто используют сокращения: I'm, she's, they're.",
       "example": "She is happy. We're ready.",
       "pitfall": "I is и they is неверны.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Вставь am/is/are: I ___ ready. He ___ here. They ___ late.",
+          "prompt": "Вставь am, is или are в каждый пропуск: I ___ ready. He ___ here. They ___ late.",
           "reference": "am; is; are"
         },
         {
@@ -119,7 +119,7 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Скажи, что мы дома.",
+          "prompt": "Напиши по-английски, что мы дома.",
           "reference": "We are at home."
         },
         {
@@ -129,7 +129,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Вставь форму be: You ___ tired. It ___ cold.",
+          "prompt": "Вставь подходящие формы глагола to be: You ___ tired. It ___ cold.",
           "reference": "are; is"
         }
       ],
@@ -151,7 +151,7 @@
       "outcome_id": "en.a0.grammar.02.o02",
       "level": "A0",
       "title": "Описать личность, состояние или местоположение с be",
-      "rule": "Be связывает человека или предмет с профессией, состоянием или местом. Перед одной профессией обычно a/an; перед прилагательным артикль не нужен.",
+      "rule": "С помощью глагола to be можно сказать, кто человек, как он себя чувствует или где находится. Перед исчисляемым названием профессии в единственном числе обычно нужен a или an: She's a doctor. Если после to be стоит только прилагательное, артикль не нужен: She's tired.",
       "example": "I'm a student. I'm tired. I'm at home.",
       "pitfall": "I student и I am a tired неверны.",
       "tasks": [
@@ -162,22 +162,22 @@
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь: She a teacher. He is a hungry.",
+          "prompt": "Исправь грамматические ошибки в обоих предложениях: She a teacher. He is a hungry.",
           "reference": "She is a teacher. He is hungry."
         },
         {
           "phase": "transfer",
-          "prompt": "Сообщи, что ты устал и находишься дома.",
+          "prompt": "Напиши по-английски, что ты устал и сейчас дома.",
           "reference": "I'm tired and I'm at home."
         },
         {
           "phase": "application",
-          "prompt": "Представь себя: ты студент, тебе холодно, ты в кафе. Напиши три короткие фразы.",
+          "prompt": "Представь, что ты студент, тебе холодно и ты находишься в кафе. Напиши об этом три коротких английских предложения.",
           "reference": "I'm a student. I'm cold. I'm in a café."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что он учитель.",
+          "prompt": "Напиши по-английски, что он учитель.",
           "reference": "He is a teacher."
         }
       ],
@@ -199,13 +199,13 @@
       "outcome_id": "en.a0.grammar.02.o03",
       "level": "A0",
       "title": "Построить отрицание с be",
-      "rule": "Отрицание be строится добавлением not после am/is/are. I'm not, isn't и aren't — сокращённые формы. Don't здесь не требуется.",
+      "rule": "Чтобы построить отрицание с глаголом to be, после am, is или are ставим частицу not. Например, I'm not busy — «Я не занят». Isn't и aren't — сокращённые формы is not и are not. В таких отрицаниях don't не нужен.",
       "example": "I'm not busy. She isn't here.",
       "pitfall": "She doesn't be here неверно в этом значении.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Сделай отрицание: We are late.",
+          "prompt": "Перепиши We are late в отрицательной форме.",
           "reference": "We aren't late."
         },
         {
@@ -215,17 +215,17 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Сообщи, что ты не готов.",
+          "prompt": "Напиши по-английски, что ты не готов.",
           "reference": "I'm not ready."
         },
         {
           "phase": "application",
-          "prompt": "Друг думает, что ты занят и находишься в офисе. Скажи, что это не так, двумя фразами.",
+          "prompt": "Друг думает, что ты занят и находишься в офисе. Напиши две английские фразы, исправляя оба предположения.",
           "reference": "I'm not busy. I'm not at the office."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что он не дома.",
+          "prompt": "Напиши по-английски, что он не дома.",
           "reference": "He isn't at home."
         }
       ],
@@ -247,13 +247,13 @@
       "outcome_id": "en.a0.grammar.02.o04",
       "level": "A0",
       "title": "Задать общий вопрос с be и дать короткий ответ",
-      "rule": "В общем вопросе am/is/are ставится перед подлежащим. Короткий ответ повторяет подходящую форму be, отрицание может сокращаться.",
+      "rule": "Общий вопрос — это вопрос, на который можно ответить «да» или «нет». С глаголом to be ставим am, is или are перед подлежащим. В коротком ответе сохраняем подходящую форму to be, например Yes, I am или No, I'm not.",
       "example": "Are you ready? Yes, I am. Is she here? No, she isn't.",
       "pitfall": "Yes, I'm не является полным коротким ответом.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Сделай вопрос из He is tired и ответь утвердительно.",
+          "prompt": "Перепиши He is tired в форме общего вопроса, затем напиши короткий утвердительный ответ.",
           "reference": "Is he tired? Yes, he is."
         },
         {
@@ -263,12 +263,12 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Уточни, дома ли твои друзья, и ответь отрицательно за них.",
+          "prompt": "Напиши вопрос о том, дома ли твои друзья. Затем напиши от лица собеседника короткий отрицательный ответ.",
           "reference": "Are they at home? No, they aren't."
         },
         {
           "phase": "application",
-          "prompt": "В кафе спроси, свободен ли стол. Напиши отрицательный короткий ответ сотрудника.",
+          "prompt": "Представь разговор в кафе. Спроси, свободен ли стол, затем напиши короткий отрицательный ответ сотрудника.",
           "reference": "Is the table free? No, it isn't."
         },
         {
@@ -295,7 +295,7 @@
       "outcome_id": "en.a0.grammar.03.o01",
       "level": "A0",
       "title": "Задать вопрос об имени с what",
-      "rule": "What спрашивает о вещи или информации. What's — сокращение what is. Вопрос об имени: What's your name? Ответ My name is... или I'm...",
+      "rule": "What — вопросительное слово, которое обычно означает «что». Чтобы спросить имя, используем вопрос What's your name? Здесь what's — сокращение от what is. Ответить можно My name is... или I'm..., добавив имя.",
       "example": "What's her name? — Как её зовут?",
       "pitfall": "What your name? пропускает is.",
       "tasks": [
@@ -311,7 +311,7 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Узнай имя женщины у собеседника.",
+          "prompt": "Напиши вопрос собеседнику: «Как её зовут?»",
           "reference": "What's her name?"
         },
         {
@@ -321,7 +321,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Спроси имя мужчины.",
+          "prompt": "Напиши по-английски вопрос «Как его зовут?»",
           "reference": "What's his name?"
         }
       ],
@@ -343,13 +343,13 @@
       "outcome_id": "en.a0.grammar.03.o02",
       "level": "A0",
       "title": "Уточнить личность с who и место с where",
-      "rule": "Who спрашивает, кто это; where — где или откуда. С be используем who/where + be + подлежащее; from добавляет значение происхождения.",
+      "rule": "Вопросительное слово who помогает узнать, кто перед нами, а where — где находится человек или предмет. В таких вопросах с to be обычно сначала идёт вопросительное слово, затем форма глагола и подлежащее. Чтобы спросить о происхождении, добавляем from: Where are you from?",
       "example": "Who is that? Where are you from?",
       "pitfall": "Where you from? встречается в редуцированной речи, но полная учебная форма Where are you from?",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Спроси, где Том.",
+          "prompt": "Напиши по-английски вопрос «Где Том?»",
           "reference": "Where is Tom?"
         },
         {
@@ -359,7 +359,7 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Узнай, кто этот человек и откуда он.",
+          "prompt": "Напиши два вопроса о мужчине: «Кто он?» и «Откуда он?»",
           "reference": "Who is he? Where is he from?"
         },
         {
@@ -369,7 +369,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Спроси, где твой телефон.",
+          "prompt": "Представь, что ищешь свой телефон. Спроси собеседника по-английски, где твой собственный телефон.",
           "reference": "Where is my phone?"
         }
       ],
@@ -391,13 +391,13 @@
       "outcome_id": "en.a0.grammar.03.o03",
       "level": "A0",
       "title": "Спросить возраст с how old",
-      "rule": "How old + be + подлежащее спрашивает возраст. В ответе be + число, years old можно опустить.",
+      "rule": "How old — выражение, с которым спрашивают о возрасте. После него ставим форму глагола to be и подлежащее: How old are you? При ответе используем to be и число. Years old можно опустить: I'm twenty.",
       "example": "How old are you? I'm twenty.",
       "pitfall": "I have twenty years — не обычная форма возраста.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Спроси возраст Анны.",
+          "prompt": "Напиши по-английски вопрос о возрасте Анны.",
           "reference": "How old is Anna?"
         },
         {
@@ -407,17 +407,17 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Спроси возраст собеседника и ответь за себя: 19.",
+          "prompt": "Напиши мини-диалог: сначала спроси собеседника о возрасте, затем от его лица ответь, что ему 19 лет.",
           "reference": "How old are you? I'm nineteen."
         },
         {
           "phase": "application",
-          "prompt": "Спроси возраст двух детей, а затем сообщи, что им по пять лет.",
+          "prompt": "Напиши вопрос о возрасте двух детей. Затем от лица собеседника сообщи, что обоим по пять лет.",
           "reference": "How old are they? They're five (years old)."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что ему 30 лет.",
+          "prompt": "Напиши, что ему 30 лет.",
           "reference": "He's thirty."
         }
       ],
@@ -439,33 +439,33 @@
       "outcome_id": "en.a0.grammar.04.o01",
       "level": "A0",
       "title": "Выбрать a/an перед знакомым существительным по начальному звуку",
-      "rule": "A/an ставится перед одним неопределённым исчисляемым предметом. Выбор зависит от первого звука: a перед согласным, an перед гласным.",
+      "rule": "Неопределённый артикль a или an ставим, например, когда называем один исчисляемый предмет и не уточняем, какой именно. Выбор зависит от первого звука следующего слова: a перед согласным, an перед гласным. Поэтому говорим an hour, где h не звучит, но a university, где первым слышится согласный звук /j/.",
       "example": "a book; an apple; an hour; a university.",
       "pitfall": "Не выбирай an только по первой букве.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Вставь артикли: ___ orange, ___ pen, ___ hour.",
+          "prompt": "Вставь a или an перед каждым словом: ___ orange, ___ pen, ___ hour.",
           "reference": "an; a; an"
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь: an new phone; a old bag.",
+          "prompt": "Исправь артикли в двух сочетаниях: an new phone; a old bag.",
           "reference": "a new phone; an old bag"
         },
         {
           "phase": "transfer",
-          "prompt": "Назови один зонт и одну сумку.",
+          "prompt": "Напиши по-английски названия одного зонта и одной сумки с a/an.",
           "reference": "an umbrella; a bag"
         },
         {
           "phase": "application",
-          "prompt": "В магазине назови одну зелёную сумку, один апельсин и одну старую книгу.",
+          "prompt": "Напиши по-английски три группы слов с a/an: одна зелёная сумка, один апельсин, одна старая книга.",
           "reference": "a green bag; an orange; an old book"
         },
         {
           "phase": "retention",
-          "prompt": "Выбери: ___ egg, ___ university.",
+          "prompt": "Вставь нужный неопределённый артикль перед каждым словом: ___ egg, ___ university.",
           "reference": "an; a"
         }
       ],
@@ -487,23 +487,23 @@
       "outcome_id": "en.a0.grammar.04.o02",
       "level": "A0",
       "title": "Образовать регулярное множественное число",
-      "rule": "Для обычного множественного числа добавляем -s; после s, sh, ch, x часто -es; consonant+y меняется на -ies. Некоторые формы нерегулярны и учатся отдельно.",
+      "rule": "Множественное число существительных помогает назвать несколько предметов. Обычно добавляем окончание s. После s, sh, ch и x часто нужно es. Если слово заканчивается согласной буквой и y, меняем y на ies. У некоторых существительных особые формы, которые запоминают отдельно.",
       "example": "book → books; box → boxes; city → cities.",
       "pitfall": "Не добавляй a перед множественным числом.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Сделай множественное число: cup, bus, baby.",
+          "prompt": "Напиши множественное число каждого существительного: cup, bus, baby.",
           "reference": "cups; buses; babies"
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь: two boxs; three toyies; four bus.",
+          "prompt": "Исправь формы множественного числа: two boxs; three toyies; four bus.",
           "reference": "two boxes; three toys; four buses"
         },
         {
           "phase": "transfer",
-          "prompt": "Назови два стула и три коробки.",
+          "prompt": "Напиши по-английски: два стула и три коробки.",
           "reference": "two chairs; three boxes"
         },
         {
@@ -513,7 +513,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Образуй plural: class, pen, story.",
+          "prompt": "Напиши эти существительные во множественном числе: class, pen, story.",
           "reference": "classes; pens; stories"
         }
       ],
@@ -535,23 +535,23 @@
       "outcome_id": "en.a0.grammar.04.o03",
       "level": "A0",
       "title": "Выбрать this/that/these/those по числу и расстоянию",
-      "rule": "This/these указывают на близкое, that/those — на далёкое; this/that для одного, these/those для нескольких. Be согласуется с числом.",
+      "rule": "Указательные слова помогают показать, о каком предмете говорим. Для одного близкого предмета используем this, для одного далёкого — that. Для нескольких близких — these, для нескольких далёких — those. Если строим целое предложение с to be, с this и that употребляем is, с these и those — are.",
       "example": "This is my cup. Those are my shoes.",
       "pitfall": "These is неверно.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Выбери: близко несколько книг — this или these?",
+          "prompt": "Выбери указательное слово для нескольких книг рядом: this или these?",
           "reference": "these"
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь: These is a bag; those is cars.",
-          "reference": "This is a bag; those are cars. (Или: These are bags; those are cars.)"
+          "prompt": "Исправь две фразы. В первой речь об одной сумке рядом, во второй — о нескольких машинах далеко: These is a bag; those is cars.",
+          "reference": "This is a bag; those are cars."
         },
         {
           "phase": "transfer",
-          "prompt": "Покажи один далёкий дом и несколько близких ключей.",
+          "prompt": "Напиши два английских предложения, указывая на один далёкий дом и несколько близких ключей.",
           "reference": "That is a house. These are keys."
         },
         {
@@ -561,7 +561,7 @@
         },
         {
           "phase": "retention",
-          "prompt": "Назови несколько далёких машин.",
+          "prompt": "Напиши фразу, указывая на несколько далёких машин.",
           "reference": "Those are cars."
         }
       ],
@@ -583,13 +583,13 @@
       "outcome_id": "en.a0.grammar.04.o04",
       "level": "A0",
       "title": "Выбрать my/your/his/her по владельцу",
-      "rule": "My/your/his/her стоят перед существительным и обозначают владельца, а не род предмета. His — его, her — её.",
+      "rule": "Притяжательные определители my, your, his и her показывают, кому принадлежит предмет. Ставим их перед существительным. His означает «его», her — «её»; выбор зависит от владельца, а не от рода русского названия предмета.",
       "example": "His bag is blue. Her phone is new.",
       "pitfall": "Не используй her для мужчины из-за женского рода слова «сумка».",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Замени имя: Anna's book → ___ book.",
+          "prompt": "Замени имя владельца притяжательным определителем: Anna's book → ___ book.",
           "reference": "her"
         },
         {
@@ -599,17 +599,17 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Скажи собеседнику, что его ключ здесь, а твой дома.",
+          "prompt": "Обратись к собеседнику двумя английскими предложениями: его ключ здесь, а твой дома.",
           "reference": "Your key is here. My key is at home."
         },
         {
           "phase": "application",
-          "prompt": "У Анны красная сумка, у Бена чёрный телефон. Назови их вещи, используя притяжательные слова.",
+          "prompt": "У Анны красная сумка, у Бена чёрный телефон. Напиши по-английски две фразы с притяжательными определителями, указав цвет каждой вещи.",
           "reference": "Her bag is red. His phone is black."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что это его машина.",
+          "prompt": "Напиши, что это его машина.",
           "reference": "This is his car."
         }
       ],
@@ -631,7 +631,7 @@
       "outcome_id": "en.a0.grammar.05.o01",
       "level": "A0",
       "title": "Сообщить о наличии или предпочтении готовой конструкцией I have/I like",
-      "rule": "I have сообщает о наличии, I like — о предпочтении. Оба уже содержат глагол; am перед ними не нужен.",
+      "rule": "В Present Simple глагол have помогает сообщить, что у тебя что-то есть, а like — что тебе что-то нравится. В этих предложениях уже есть основной глагол, поэтому am перед have или like не нужен.",
       "example": "I have a dog. I like coffee.",
       "pitfall": "I am like coffee неверно.",
       "tasks": [
@@ -647,17 +647,17 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Сообщи, что у тебя есть велосипед и ты любишь музыку.",
+          "prompt": "Напиши по-английски, что у тебя есть велосипед и тебе нравится музыка.",
           "reference": "I have a bike and I like music."
         },
         {
           "phase": "application",
-          "prompt": "Расскажи о себе двумя фразами: у тебя есть ноутбук и тебе нравятся фильмы.",
+          "prompt": "Расскажи о себе двумя английскими фразами: у тебя есть ноутбук и тебе нравятся фильмы.",
           "reference": "I have a laptop. I like films."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что любишь чай.",
+          "prompt": "Напиши, что любишь чай.",
           "reference": "I like tea."
         }
       ],
@@ -679,13 +679,13 @@
       "outcome_id": "en.a0.grammar.05.o02",
       "level": "A0",
       "title": "Выразить желание или потребность I want/I need",
-      "rule": "I want + предмет или to + глагол выражает желание; I need + предмет/to + глагол — потребность. Вежливый запрос можно позднее заменить I'd like.",
+      "rule": "Глагол want выражает желание, а need — необходимость. Если говорим о предмете, после глагола ставим его название: I want tea. Если речь о действии, используем to и начальную форму глагола: I need to rest. В просьбах I want иногда звучит слишком прямо; позднее познакомимся с более мягким I'd like.",
       "example": "I want water. I need to rest.",
       "pitfall": "I want go → I want to go.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Переведи «Мне нужно поспать», используя need + to + глагол.",
+          "prompt": "Переведи «Мне нужно поспать», используя need, to и глагол.",
           "reference": "I need to sleep."
         },
         {
@@ -695,17 +695,17 @@
         },
         {
           "phase": "transfer",
-          "prompt": "Скажи, что хочешь чай и тебе нужно идти.",
+          "prompt": "Напиши две английские фразы: ты хочешь чай и тебе нужно идти.",
           "reference": "I want tea. I need to go."
         },
         {
           "phase": "application",
-          "prompt": "Ты в дороге: хочешь отдохнуть и тебе нужен билет. Скажи это двумя фразами.",
+          "prompt": "Представь, что ты в дороге. Напиши по-английски две фразы: хочешь отдохнуть и тебе нужен билет.",
           "reference": "I want to rest. I need a ticket."
         },
         {
           "phase": "retention",
-          "prompt": "Скажи, что хочешь учиться.",
+          "prompt": "Напиши, что хочешь учиться.",
           "reference": "I want to study."
         }
       ],
@@ -727,33 +727,33 @@
       "outcome_id": "en.a0.grammar.05.o03",
       "level": "A0",
       "title": "Сообщить о непонимании I don't understand",
-      "rule": "I don't understand — готовая фраза «Я не понимаю». Don't обозначает отрицание обычного глагола с I. Для просьбы добавь Please repeat.",
+      "rule": "Бывает, что слышишь слова, но не понимаешь их смысла. Можно сказать I don't understand — «Я не понимаю». Это отрицание в Present Simple. С местоимением I перед обычным глаголом ставим do not, или don't в сокращённой форме. Сам глагол understand остаётся в начальной форме.",
       "example": "Sorry, I don't understand. Please repeat.",
       "pitfall": "I am not understand неверно.",
       "tasks": [
         {
           "phase": "controlled",
-          "prompt": "Исправь: I am not understand.",
+          "prompt": "Исправь грамматическую ошибку в предложении I am not understand.",
           "reference": "I don't understand."
         },
         {
           "phase": "contrast",
-          "prompt": "Исправь: I not understand. I don't understands.",
+          "prompt": "Исправь оба предложения: I not understand. I don't understands.",
           "reference": "I don't understand. I don't understand."
         },
         {
           "phase": "transfer",
-          "prompt": "Ты не понял объяснение. Скажи об этом и попроси повторить.",
+          "prompt": "Представь, что не понял объяснение. Напиши по-английски две реплики: сообщи об этом и попроси повторить сказанное.",
           "reference": "Sorry, I don't understand. Please repeat."
         },
         {
           "phase": "application",
-          "prompt": "На уроке ты не понял последнее предложение. Вежливо сообщи об этом и попроси повторить.",
+          "prompt": "На уроке ты не понял последнее предложение. Вежливо сообщи об этом по-английски и попроси повторить.",
           "reference": "Sorry, I don't understand. Please repeat. / Could you say that again?"
         },
         {
           "phase": "retention",
-          "prompt": "Сообщи, что ты не понимаешь.",
+          "prompt": "Напиши по-английски, что ты не понимаешь.",
           "reference": "I don't understand."
         }
       ],

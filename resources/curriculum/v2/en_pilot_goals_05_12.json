@@ -1,0 +1,712 @@
+{
+  "version": 2,
+  "language": "en",
+  "status": "design_not_runtime",
+  "goals": [
+    {
+      "id": "en.pilot.goal.digits-0-5",
+      "session_id": "en.pilot.05",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Понять и назвать числа 0–5",
+      "introduced_chunks": [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five"
+      ],
+      "rubric": "Аудирование: Распознаёт отдельные цифры и короткие последовательности. Говорение: Называет заданные цифры в правильном порядке.",
+      "audio_stimuli_seed": [
+        "two",
+        "five",
+        "zero, three, one"
+      ],
+      "independent_contexts": [
+        "Устный код из знакомых цифр",
+        "Выбор вымышленного номера и его произнесение"
+      ],
+      "delayed_probe": "Другой трёхзначный код на следующем занятии",
+      "repair_policy": "Вводить по 2–3 цифры; при путанице three/free сначала проверять аудио, а не угадывать произношение.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт отдельные цифры и короткие последовательности",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Называет заданные цифры в правильном порядке",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.digits-6-10",
+      "session_id": "en.pilot.05",
+      "prerequisites": [
+        "en.pilot.goal.digits-0-5"
+      ],
+      "outcome": "Понять и назвать числа 6–10",
+      "introduced_chunks": [
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ],
+      "rubric": "Аудирование: Различает новые числа в короткой последовательности. Говорение: Называет числа 6–10 отдельно и в смешанной последовательности.",
+      "audio_stimuli_seed": [
+        "six",
+        "eight",
+        "seven, two, nine"
+      ],
+      "independent_contexts": [
+        "Номер стола или билета",
+        "Короткий вымышленный код"
+      ],
+      "delayed_probe": "В другой ситуации услышать и назвать новый набор чисел",
+      "repair_policy": "Не объявлять все цифры закреплёнными по одному правильному ответу.",
+      "evidence": {
+        "listening": {
+          "rubric": "Различает новые числа в короткой последовательности",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Называет числа 6–10 отдельно и в смешанной последовательности",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.teens",
+      "session_id": "en.pilot.06",
+      "prerequisites": [
+        "en.pilot.goal.digits-6-10"
+      ],
+      "outcome": "Понять и назвать числа 11–19",
+      "introduced_chunks": [
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "rubric": "Аудирование: Различает числа 11–19 в речи. Говорение: Называет нужное число без письменной формы слова.",
+      "audio_stimuli_seed": [
+        "eleven",
+        "fifteen",
+        "nineteen"
+      ],
+      "independent_contexts": [
+        "Два вымышленных номера с числами 11–19",
+        "Выбор и произнесение числа в новом контексте"
+      ],
+      "delayed_probe": "Смешать знакомые числа 1–19 после перерыва",
+      "repair_policy": "Разбить группу на несколько циклов; не считать единичный успех доказательством знания всех чисел.",
+      "evidence": {
+        "listening": {
+          "rubric": "Различает числа 11–19 в речи",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Называет нужное число без письменной формы слова",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.tens",
+      "session_id": "en.pilot.06",
+      "prerequisites": [
+        "en.pilot.goal.teens"
+      ],
+      "outcome": "Понять и назвать десятки до 100",
+      "introduced_chunks": [
+        "twenty",
+        "thirty",
+        "forty",
+        "fifty",
+        "sixty",
+        "seventy",
+        "eighty",
+        "ninety",
+        "one hundred"
+      ],
+      "rubric": "Аудирование: Различает десятки и похожие teen-формы. Говорение: Называет знакомые десятки по числовому обозначению.",
+      "audio_stimuli_seed": [
+        "thirty",
+        "thirteen",
+        "eighty",
+        "eighteen"
+      ],
+      "independent_contexts": [
+        "Выбрать услышанный номер из нескольких",
+        "Назвать новое сочетание известных десятков"
+      ],
+      "delayed_probe": "Проверить несколько teen/tens пар на новой записи",
+      "repair_policy": "Не использовать искусственное растягивание для имитации естественного ударения; проверить TTS.",
+      "evidence": {
+        "listening": {
+          "rubric": "Различает десятки и похожие teen-формы",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Называет знакомые десятки по числовому обозначению",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.compound-numbers",
+      "session_id": "en.pilot.06",
+      "prerequisites": [
+        "en.pilot.goal.tens"
+      ],
+      "outcome": "Комбинировать десятки и единицы",
+      "introduced_chunks": [
+        "twenty-one",
+        "thirty-five",
+        "ninety-nine"
+      ],
+      "rubric": "Аудирование: Распознаёт составное число из освоенных компонентов. Говорение: Самостоятельно формирует новое составное число.",
+      "audio_stimuli_seed": [
+        "twenty-one",
+        "forty-six",
+        "ninety-nine"
+      ],
+      "independent_contexts": [
+        "Устно передать вымышленный номер",
+        "Понять и подтвердить число другого собеседника"
+      ],
+      "delayed_probe": "Новое сочетание известных компонентов после перерыва",
+      "repair_policy": "Не требовать незнакомые десятки или единицы; разделить на части и затем проверить без опоры.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт составное число из освоенных компонентов",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Самостоятельно формирует новое составное число",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.age",
+      "session_id": "en.pilot.06",
+      "prerequisites": [
+        "en.pilot.goal.name-answer",
+        "en.pilot.goal.compound-numbers"
+      ],
+      "outcome": "Понять вопрос о возрасте и сообщить возраст",
+      "introduced_chunks": [
+        "How old are you?",
+        "I’m …"
+      ],
+      "rubric": "Аудирование: Распознаёт вопрос и названный возраст. Говорение: Уместно отвечает и задаёт вопрос о возрасте; вымышленные данные допустимы.",
+      "audio_stimuli_seed": [
+        "How old are you?",
+        "I’m twenty.",
+        "I’m nineteen."
+      ],
+      "independent_contexts": [
+        "Короткое знакомство с новой ролью",
+        "Обмен вымышленными возрастами"
+      ],
+      "delayed_probe": "В новом диалоге понять вопрос и ответить без подсказки",
+      "repair_policy": "Не требовать years old; не оценивать личные данные или акцент.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт вопрос и названный возраст",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Уместно отвечает и задаёт вопрос о возрасте; вымышленные данные допустимы",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.spell-request",
+      "session_id": "en.pilot.07",
+      "prerequisites": [
+        "en.pilot.goal.name-answer"
+      ],
+      "outcome": "Попросить продиктовать имя по буквам",
+      "introduced_chunks": [
+        "How do you spell it?"
+      ],
+      "rubric": "Аудирование: Понимает просьбу назвать имя по буквам. Говорение: Самостоятельно просит продиктовать имя.",
+      "audio_stimuli_seed": [
+        "How do you spell it?"
+      ],
+      "independent_contexts": [
+        "Уточнить имя нового собеседника",
+        "В вымышленной регистрации попросить назвать имя по буквам"
+      ],
+      "delayed_probe": "Уточнить незнакомое короткое имя",
+      "repair_policy": "Не требовать объяснения do до соответствующей грамматической темы.",
+      "evidence": {
+        "listening": {
+          "rubric": "Понимает просьбу назвать имя по буквам",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Самостоятельно просит продиктовать имя",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.alphabet-a-g",
+      "session_id": "en.pilot.07",
+      "prerequisites": [
+        "en.pilot.goal.spell-request"
+      ],
+      "outcome": "Различать и произносить буквы A–G",
+      "introduced_chunks": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "rubric": "Аудирование: Распознаёт буквы A–G по звуку. Говорение: Произносит заданные буквы или короткую последовательность.",
+      "audio_stimuli_seed": [
+        "A",
+        "E",
+        "B, A, D"
+      ],
+      "independent_contexts": [
+        "Устный буквенный код",
+        "Продиктовать вымышленное короткое имя из знакомых букв"
+      ],
+      "delayed_probe": "Новая последовательность из A–G",
+      "repair_policy": "Различать букву и её звук в слове; при низкой уверенности STT подтвердить вручную.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт буквы A–G по звуку",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Произносит заданные буквы или короткую последовательность",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.alphabet-h-p",
+      "session_id": "en.pilot.07",
+      "prerequisites": [
+        "en.pilot.goal.alphabet-a-g"
+      ],
+      "outcome": "Различать и произносить буквы H–P",
+      "introduced_chunks": [
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "rubric": "Аудирование: Распознаёт буквы H–P, включая смешанные с предыдущими. Говорение: Произносит знакомые буквы в новом порядке.",
+      "audio_stimuli_seed": [
+        "H",
+        "I",
+        "J",
+        "M, A, P"
+      ],
+      "independent_contexts": [
+        "Передать короткий код",
+        "Уточнить написание знакомого имени"
+      ],
+      "delayed_probe": "Новая последовательность из A–P",
+      "repair_policy": "Не считать весь алфавит освоенным по успешному написанию одного имени.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт буквы H–P, включая смешанные с предыдущими",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Произносит знакомые буквы в новом порядке",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.alphabet-q-z",
+      "session_id": "en.pilot.07",
+      "prerequisites": [
+        "en.pilot.goal.alphabet-h-p"
+      ],
+      "outcome": "Различать и произносить буквы Q–Z",
+      "introduced_chunks": [
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "rubric": "Аудирование: Распознаёт оставшиеся буквы и смешанные последовательности. Говорение: Произносит заданные буквы; zed и zee допустимы.",
+      "audio_stimuli_seed": [
+        "Q",
+        "U",
+        "W",
+        "Z"
+      ],
+      "independent_contexts": [
+        "Передать вымышленное имя",
+        "Подтвердить буквы в новом порядке"
+      ],
+      "delayed_probe": "Короткий новый буквенный код",
+      "repair_policy": "Учитывать варианты zed/zee и не смешивать название буквы с фонемой.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт оставшиеся буквы и смешанные последовательности",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Произносит заданные буквы; zed и zee допустимы",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.spelling",
+      "session_id": "en.pilot.07",
+      "prerequisites": [
+        "en.pilot.goal.alphabet-q-z"
+      ],
+      "outcome": "Продиктовать имя и понять имя по буквам",
+      "introduced_chunks": [
+        "How do you spell it?",
+        "буквенные последовательности A–Z"
+      ],
+      "rubric": "Аудирование: Восстанавливает короткое имя из услышанных букв. Говорение: Продиктовывает новое имя из знакомых букв по запросу.",
+      "audio_stimuli_seed": [
+        "S, A, M",
+        "A, L, E, X"
+      ],
+      "independent_contexts": [
+        "Регистрация с вымышленным именем",
+        "Обмен двумя короткими именами"
+      ],
+      "delayed_probe": "Новые имена после перерыва",
+      "repair_policy": "Подтвердить расшифровку при неоднозначности; письмо используется как поддержка, а не самостоятельный основной навык.",
+      "evidence": {
+        "listening": {
+          "rubric": "Восстанавливает короткое имя из услышанных букв",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Продиктовывает новое имя из знакомых букв по запросу",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.origin",
+      "session_id": "en.pilot.08",
+      "prerequisites": [
+        "en.pilot.goal.name-answer"
+      ],
+      "outcome": "Сказать, откуда приехал, и узнать происхождение собеседника",
+      "introduced_chunks": [
+        "I’m from …",
+        "Where are you from?",
+        "Russia",
+        "Spain",
+        "Germany"
+      ],
+      "rubric": "Аудирование: Распознаёт вопрос и знакомое название страны. Говорение: Уместно отвечает и задаёт вопрос; вымышленные страны допустимы.",
+      "audio_stimuli_seed": [
+        "Where are you from?",
+        "I’m from Spain."
+      ],
+      "independent_contexts": [
+        "Встреча нового человека",
+        "Знакомство в поездке"
+      ],
+      "delayed_probe": "Новый собеседник задаёт вопрос о происхождении",
+      "repair_policy": "Индивидуальные названия стран добавлять явно, не предполагать знание по профилю.",
+      "evidence": {
+        "listening": {
+          "rubric": "Распознаёт вопрос и знакомое название страны",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Уместно отвечает и задаёт вопрос; вымышленные страны допустимы",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.residence",
+      "session_id": "en.pilot.09",
+      "prerequisites": [
+        "en.pilot.goal.origin"
+      ],
+      "outcome": "Сказать, где живёт, и узнать место проживания",
+      "introduced_chunks": [
+        "I live in …",
+        "Where do you live?",
+        "city",
+        "here"
+      ],
+      "rubric": "Аудирование: Отличает вопрос о месте проживания от происхождения. Говорение: Уместно отвечает и задаёт вопрос о городе.",
+      "audio_stimuli_seed": [
+        "Where do you live?",
+        "I live in Berlin.",
+        "Where are you from?"
+      ],
+      "independent_contexts": [
+        "Новый собеседник спрашивает город",
+        "Разговор о городе и стране в разном порядке"
+      ],
+      "delayed_probe": "Смешать вопросы from/live in после перерыва",
+      "repair_policy": "Не требовать домашний адрес; достаточно вымышленного или выбранного города.",
+      "evidence": {
+        "listening": {
+          "rubric": "Отличает вопрос о месте проживания от происхождения",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Уместно отвечает и задаёт вопрос о городе",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.occupation",
+      "session_id": "en.pilot.10",
+      "prerequisites": [
+        "en.pilot.goal.origin"
+      ],
+      "outcome": "Сообщить, чем занимается",
+      "introduced_chunks": [
+        "I’m a student.",
+        "I work."
+      ],
+      "rubric": "Аудирование: Понимает простую информацию о занятии собеседника. Говорение: Сообщает вымышленное или реальное занятие понятной репликой.",
+      "audio_stimuli_seed": [
+        "I’m a student.",
+        "I work."
+      ],
+      "independent_contexts": [
+        "Познакомиться с коллегой",
+        "Представиться в учебной группе"
+      ],
+      "delayed_probe": "Новый собеседник спрашивает о занятии в знакомой форме",
+      "repair_policy": "Вводить профессии по необходимости; не требовать неизвестные названия.",
+      "evidence": {
+        "listening": {
+          "rubric": "Понимает простую информацию о занятии собеседника",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Сообщает вымышленное или реальное занятие понятной репликой",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.occupation-question",
+      "session_id": "en.pilot.10",
+      "prerequisites": [
+        "en.pilot.goal.occupation"
+      ],
+      "outcome": "Спросить, является ли собеседник студентом, и ответить",
+      "introduced_chunks": [
+        "Are you a student?",
+        "Yes, I am.",
+        "No, I’m not."
+      ],
+      "rubric": "Аудирование: Различает вопрос, утверждение и отрицательный ответ. Говорение: Задаёт вопрос и уместно отвечает; короткие yes/no допустимы по смыслу.",
+      "audio_stimuli_seed": [
+        "Are you a student?",
+        "Yes, I am.",
+        "No, I’m not."
+      ],
+      "independent_contexts": [
+        "Узнать статус нового персонажа",
+        "Ответить на вопрос собеседника"
+      ],
+      "delayed_probe": "Новый персонаж с другим статусом",
+      "repair_policy": "Не требовать полного ответа там, где короткий естественен; разбирать am только при реальной необходимости.",
+      "evidence": {
+        "listening": {
+          "rubric": "Различает вопрос, утверждение и отрицательный ответ",
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "rubric": "Задаёт вопрос и уместно отвечает; короткие yes/no допустимы по смыслу",
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "consolidation": [
+    {
+      "session_id": "en.pilot.11",
+      "kind": "cumulative_transfer",
+      "required_goal_ids": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.name-answer",
+        "en.pilot.goal.name-ask",
+        "en.pilot.goal.farewell",
+        "en.pilot.goal.origin",
+        "en.pilot.goal.residence",
+        "en.pilot.goal.age",
+        "en.pilot.goal.occupation-question"
+      ],
+      "optional_goal_ids": [
+        "en.pilot.goal.reciprocal",
+        "en.pilot.goal.repeat-request",
+        "en.pilot.goal.thanks",
+        "en.pilot.goal.spelling",
+        "en.pilot.goal.nice-to-meet",
+        "en.pilot.goal.occupation"
+      ],
+      "policy": "Only use eligible goals; if required goals missing, offer targeted repair or a shorter first marathon, not an unrestricted conversation. New role within learned topics; no new goal or vocabulary mastery manufactured."
+    },
+    {
+      "session_id": "en.pilot.12",
+      "kind": "delayed_retrieval",
+      "required_goal_ids": [],
+      "optional_goal_ids": [
+        "en.pilot.goal.greet",
+        "en.pilot.goal.name-answer",
+        "en.pilot.goal.farewell",
+        "en.pilot.goal.how-are-you",
+        "en.pilot.goal.reciprocal",
+        "en.pilot.goal.repeat-request",
+        "en.pilot.goal.not-understood",
+        "en.pilot.goal.thanks",
+        "en.pilot.goal.name-ask",
+        "en.pilot.goal.nice-to-meet",
+        "en.pilot.goal.close-variant",
+        "en.pilot.goal.digits-0-5",
+        "en.pilot.goal.digits-6-10",
+        "en.pilot.goal.teens",
+        "en.pilot.goal.tens",
+        "en.pilot.goal.compound-numbers",
+        "en.pilot.goal.age",
+        "en.pilot.goal.spell-request",
+        "en.pilot.goal.alphabet-a-g",
+        "en.pilot.goal.alphabet-h-p",
+        "en.pilot.goal.alphabet-q-z",
+        "en.pilot.goal.spelling",
+        "en.pilot.goal.origin",
+        "en.pilot.goal.residence",
+        "en.pilot.goal.occupation",
+        "en.pilot.goal.occupation-question"
+      ],
+      "policy": "Select due goals with actual elapsed time and a new context. Record each existing goal separately, not a new aggregate skill. No due goal means continue learning or use optional practice without claiming retention."
+    }
+  ],
+  "marathon": {
+    "id": "en.pilot.marathon.02",
+    "level_ceiling": "A0",
+    "mode_options": [
+      "speaking_marathon",
+      "listening_marathon",
+      "immersion_marathon"
+    ],
+    "required_for_speaking": [
+      "en.pilot.goal.greet",
+      "en.pilot.goal.name-answer",
+      "en.pilot.goal.name-ask",
+      "en.pilot.goal.farewell",
+      "en.pilot.goal.origin",
+      "en.pilot.goal.residence",
+      "en.pilot.goal.age",
+      "en.pilot.goal.occupation-question"
+    ],
+    "required_for_listening": [
+      "en.pilot.goal.greet",
+      "en.pilot.goal.name-answer",
+      "en.pilot.goal.name-ask",
+      "en.pilot.goal.farewell",
+      "en.pilot.goal.origin",
+      "en.pilot.goal.residence",
+      "en.pilot.goal.age",
+      "en.pilot.goal.occupation-question"
+    ],
+    "optional_if_independently_demonstrated": [
+      "en.pilot.goal.reciprocal",
+      "en.pilot.goal.repeat-request",
+      "en.pilot.goal.thanks",
+      "en.pilot.goal.spelling",
+      "en.pilot.goal.nice-to-meet",
+      "en.pilot.goal.occupation"
+    ],
+    "scenario": "Знакомство с новым собеседником: имя, страна, город, возраст и статус студента. Данные могут быть вымышленными. Только подтверждённые цели. Семья, работа в деталях, покупки и просьбы вне этого сценария не входят.",
+    "language_policy": "supported immersion; короткие целевые реплики, русский rescue; only independently demonstrated goals; no unseen grammar required",
+    "duration_minutes": [
+      3,
+      7
+    ],
+    "feedback": "Один-два существенных наблюдения и дальнейшая практика; не прерывать ради мелких ошибок; не назначать принудительные тесты.",
+    "completion": "Successful communication and recorded independent evidence, not time or turn count."
+  }
+}

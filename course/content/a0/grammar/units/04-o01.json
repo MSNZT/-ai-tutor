@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "A/an ставится перед одним неопределённым исчисляемым предметом. Выбор зависит от первого звука: a перед согласным, an перед гласным."
+      "text": "Неопределённый артикль a или an ставим, например, когда называем один исчисляемый предмет и не уточняем, какой именно. Выбор зависит от первого звука следующего слова: a перед согласным, an перед гласным. Поэтому говорим an hour, где h не звучит, но a university, где первым слышится согласный звук /j/."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "cloze",
       "modality": "text",
-      "prompt": "Вставь артикли: ___ orange, ___ pen, ___ hour.",
+      "prompt": "Вставь a или an перед каждым словом: ___ orange, ___ pen, ___ hour.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: an new phone; a old bag.",
+      "prompt": "Исправь артикли в двух сочетаниях: an new phone; a old bag.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Назови один зонт и одну сумку.",
+      "prompt": "Напиши по-английски названия одного зонта и одной сумки с a/an.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,16 +70,16 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "В магазине назови одну зелёную сумку, один апельсин и одну старую книгу.",
+      "prompt": "Напиши по-английски три группы слов с a/an: одна зелёная сумка, один апельсин, одна старая книга.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
     {
       "id": "task.en.a0.grammar.04.o01.retention",
       "phase": "retention",
-      "format": "selection_text",
+      "format": "cloze",
       "modality": "text",
-      "prompt": "Выбери: ___ egg, ___ university.",
+      "prompt": "Вставь нужный неопределённый артикль перед каждым словом: ___ egg, ___ university.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

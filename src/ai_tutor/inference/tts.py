@@ -13,8 +13,9 @@ from ..audio.processing import prepare_text, pcm16, save_wav
 
 
 ENGLISH_STYLE = (
-    "Speak at a slightly slower pace, "
-    "with clear and natural articulation."
+    "Speak in natural native English with a warm conversational tone, "
+    "clear consonants, natural rhythm and complete word endings. "
+    "Say the text once, without additions."
 )
 
 MIXED_STYLE = (
@@ -32,7 +33,7 @@ class TextToSpeech:
     ):
         from mlx_audio.tts.utils import load_model
         self.config = config
-        self.model_id = TTS_MODEL
+        self.model_id = getattr(config, 'tts_model', TTS_MODEL)
         self.steps = config.steps
         self.cfg_value = config.cfg
         self.voices_dir = config.voices
@@ -256,6 +257,8 @@ class TextToSpeech:
     def get_instruction(text, language):
         if language == "en":
             return ENGLISH_STYLE
+        if language == "ru":
+            return "Speak natural native Russian, warmly and clearly. Say the supplied text once."
 
         has_cyrillic = bool(
             re.search(r"[А-Яа-яЁё]", text)

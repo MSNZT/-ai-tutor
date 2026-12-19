@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "В обычном английском утверждении сначала подлежащее, затем глагол, затем дополнение, если оно нужно. Даже если по-русски субъект подразумевается, английский обычно требует его."
+      "text": "Разберём порядок слов в простом утвердительном предложении. Обычно сначала ставим подлежащее — о ком или о чём говорим, затем глагол, а после него дополнение, если оно нужно. Например, I like music. По-русски можно сказать «Люблю музыку» без «я», а в обычном английском утверждении I нужно."
     },
     {
       "type": "form",
@@ -34,7 +34,7 @@
     },
     {
       "type": "pitfall",
-      "text": "Like music. без I не обычное утверждение; это может читаться как приказ."
+      "text": "Like music без I не выражает обычное утверждение «Я люблю музыку». Для этой мысли нужно I like music."
     }
   ],
   "tasks": [
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "reorder_text",
       "modality": "text",
-      "prompt": "Собери: tea / I / like.",
+      "prompt": "Собери утвердительное предложение из слов tea / I / like. Используй все три слова.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь порядок: football play we.",
+      "prompt": "Исправь порядок слов в предложении football play we.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи по-английски, что ты работаешь.",
+      "prompt": "Напиши по-английски, что ты работаешь.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что ты живёшь здесь.",
+      "prompt": "Напиши по-английски полным предложением: «Я живу здесь».",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

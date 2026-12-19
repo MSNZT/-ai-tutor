@@ -5,7 +5,7 @@ from course.voice_endpoint import EndOfTurn
 
 MAX_SECONDS=60
 
-def record_beta(mic,*,wait_seconds=8,silence_ms=2500):
+def record_beta(mic,*,wait_seconds=8,silence_ms=2500,on_ready=None):
     import numpy as np
     import sounddevice as sd
     from ai_tutor.audio.vad import (SAMPLE_RATE,FRAME_SIZE,FRAME_MS,PRE_ROLL_MS,
@@ -24,6 +24,7 @@ def record_beta(mic,*,wait_seconds=8,silence_ms=2500):
     mic.vad.reset()
     with sd.InputStream(samplerate=SAMPLE_RATE,blocksize=FRAME_SIZE,channels=1,
                         dtype="float32",device=mic.device) as stream:
+        if on_ready is not None:on_ready()
         while True:
             if interrupted():
                 stream.abort()

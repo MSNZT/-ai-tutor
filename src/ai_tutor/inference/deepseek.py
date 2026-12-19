@@ -5,6 +5,10 @@ provider's invoice. Unknown usage retains its conservative preflight reserve.
 """
 import json
 import os
+import random
+import ssl
+from time import monotonic, sleep, time
+from email.utils import parsedate_to_datetime
 from decimal import Decimal, InvalidOperation
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
@@ -20,6 +24,26 @@ MAX_BODY = 2 * 1024 * 1024
 
 class CloudError(ValueError):
     """Safe user-facing error; does not contain request content or credentials."""
+
+
+class CloudTransportError(ProviderUnavailable):
+    """Sanitized, classified transport failure; never contains payload or key."""
+    def __init__(self, message, *, kind, phase, retryable=False, status=None, retry_after=None):
+        super().__init__(message)
+        self.kind, self.phase = kind, phase
+        self.retryable, self.status, self.retry_after = retryable, status, retry_after
+
+
+def retry_after_seconds(headers):
+    raw = headers.get('Retry-After') if headers else None
+    if not raw:
+        return None
+    try:
+        if raw.strip().isdigit():
+            return float(int(raw))
+        return max(0., parsedate_to_datetime(raw).timestamp() - time())
+    except (ValueError, TypeError, OverflowError):
+        return None
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -122,6 +146,10 @@ class DeepSeek:
         if self._budget <= 0:
             raise CloudError('DeepSeek session budget is too small')
         self._open = opener or build_opener(NoRedirect()).open
+        # Interactive V2 may opt in. Diagnostics and legacy streaming keep
+        # their one-attempt behavior; no retry after emitted text/audio.
+        self.structured_retries = 0
+        self.on_retry = None
         self.requests = self.prompt_tokens = self.cache_hits = self.completion_tokens = 0
         self._spent = self._unknown = self.unknown_requests = 0
         self.reset()
@@ -186,12 +214,21 @@ class DeepSeek:
                        headers={'Authorization': 'Bearer '+self._key, 'Content-Type': 'application/json',
                                 'Accept': 'text/event-stream' if stream else 'application/json'}, method='POST')
 
-    def _network_error(self, exc):
+    def _network_error(self, exc, phase='stream'):
         if isinstance(exc, HTTPError):
             code = exc.code
+            delay = retry_after_seconds(exc.headers)
             exc.close()
-            return ProviderUnavailable(f'DeepSeek HTTP {code}. Проверь ключ, баланс, лимиты или доступность сервиса.')
-        return ProviderUnavailable('DeepSeek: ошибка соединения или тайм-аут. Локальная модель автоматически не запускается.')
+            return CloudTransportError(
+                f'DeepSeek HTTP {code}. Проверь ключ, баланс, лимиты или доступность сервиса.',
+                kind='http_error', phase=phase, status=code, retry_after=delay,
+                retryable=code in (408, 429, 500, 502, 503, 504))
+        cause = exc.reason if isinstance(exc, URLError) else exc
+        kind = 'timeout' if isinstance(cause, TimeoutError) else (
+            'tls_error' if isinstance(cause, ssl.SSLError) else 'connection')
+        return CloudTransportError(
+            'DeepSeek: ошибка соединения или тайм-аут. Локальная модель автоматически не запускается.',
+            kind=kind, phase=phase, retryable=kind != 'tls_error')
 
     def stream(self, system, history, user, reference=''):
         self.reset()
@@ -253,6 +290,28 @@ class DeepSeek:
         return self._extract(system, user, schema)
 
     def _extract(self, system, user, schema=None):
+        # The structured result has not been emitted or committed by the
+        # caller. Every physical attempt reserves its own potential cost.
+        # Hard-cap the policy even if a caller sets a higher value.
+        for attempt in range(1 + int(self.structured_retries == 1)):
+            started = monotonic()
+            try:
+                return self._extract_once(system, user, schema)
+            except CloudTransportError as exc:
+                delay = max(random.uniform(.3, .7), exc.retry_after or 0.)
+                retry = (attempt == 0 and self.structured_retries == 1
+                         and exc.retryable and delay <= 3.)
+                print('DeepSeek transport: ' + json.dumps({
+                    'kind': exc.kind, 'phase': exc.phase, 'http_status': exc.status,
+                    'attempt': attempt + 1, 'elapsed_s': round(monotonic()-started, 3),
+                    'will_retry': retry}), flush=True)
+                if not retry:
+                    raise
+                if self.on_retry:
+                    self.on_retry()
+                sleep(delay)
+
+    def _extract_once(self, system, user, schema=None):
         self.reset()
         system += '\nReturn only a JSON object, without Markdown.'
         if schema is not None:
@@ -262,8 +321,10 @@ class DeepSeek:
         request = self._request(messages, limit, stream=False, structured=True)
         reserve = self._reserve(messages, limit)
         usage = None
+        phase = 'connect_or_headers'
         try:
             with self._open(request, timeout=30) as response:
+                phase = 'read_body'
                 raw = response.read(MAX_BODY+1)
             if len(raw)>MAX_BODY:
                 raise CloudError('DeepSeek response too large')
@@ -287,6 +348,6 @@ class DeepSeek:
                 validate_schema(value, schema)
             return raw
         except (OSError, URLError, HTTPException) as exc:
-            raise self._network_error(exc) from None
+            raise self._network_error(exc, phase) from None
         finally:
             self._account(usage, reserve)

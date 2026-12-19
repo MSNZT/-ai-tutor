@@ -1,0 +1,1173 @@
+{
+  "schema_version": 3,
+  "route_id": "a1.travel.v1",
+  "level": "A1",
+  "phase": "a1.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a1_travel_transport",
+      "title": "Транспорт и досуг",
+      "intro": "Представь, что приехал в незнакомый город и хочешь добраться до центра. Начнём со слов, которые помогают купить билет и найти нужный транспорт.",
+      "goal": "Bus, train и underground обозначают виды транспорта; ticket — билет, platform — платформа, stop — остановка. Для досуга пригодятся park, cinema и museum.",
+      "outcomes": [
+        "en.a1.lexis.02.o02",
+        "en.a1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_transport.01",
+          "kind": "study",
+          "instruction": "Bus — автобус, train — поезд, underground — метро. Bus stop — автобусная остановка, railway station — железнодорожный вокзал, platform — платформа. A single ticket — билет в одну сторону, a return ticket — туда и обратно. В американском английском часто говорят round-trip ticket.",
+          "cue": "",
+          "stimulus": "bus / train / underground\nbus stop / railway station / platform\nsingle ticket / return ticket\npark / cinema / museum",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_transport.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу для покупки билета туда и обратно.",
+          "cue": "",
+          "stimulus": "Один билет до центра и обратно.",
+          "options": [
+            "A single ticket to the centre, please.",
+            "A return ticket to the centre, please.",
+            "A bus stop, please."
+          ],
+          "accept": [
+            "A return ticket to the centre, please."
+          ],
+          "hint": "Return ticket — билет туда и обратно."
+        },
+        {
+          "id": "a1_travel_transport.03",
+          "kind": "conversation",
+          "instruction": "По-английски скажи кассиру, что тебе нужен билет в одну сторону до Central Station. Затем спроси, с какой платформы отправляется поезд.",
+          "target": "en.a1.speaking.02.o02",
+          "task_id": "task.en.a1.speaking.02.o02.case.1",
+          "cues": [
+            "Good morning. Where are you going?",
+            "Here's your ticket. Anything else?"
+          ],
+          "closing": "Platform four.",
+          "hint": "Which platform? — С какой платформы?",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Destination: Central Station\nTicket: one way\nPlatform: ask at the ticket office"
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_there",
+      "title": "Что есть рядом",
+      "intro": "Мы умеем описывать предмет с to be. Теперь научимся сообщать, что в определённом месте что-то есть. Для этого используют оборот there is или there are.",
+      "goal": "There is + единственное число или неисчисляемое существительное; there are + множественное число. В вопросе is/are ставим перед there.",
+      "outcomes": [
+        "en.a1.grammar.04.o01",
+        "en.a1.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_there.01",
+          "kind": "study",
+          "instruction": "There is a station near the hotel — рядом с отелем есть станция. There are two cafés — там есть два кафе. Здесь there — часть грамматического оборота, а не указание на «там». В вопросе меняем порядок слов: Is there a bank near here?",
+          "cue": "",
+          "stimulus": "There is a park.\nThere are two bus stops.\nThere isn't a bank.\nAre there any cafés near here?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_there.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу о двух автобусных остановках.",
+          "cue": "",
+          "stimulus": "___ two bus stops near the hotel.",
+          "options": [
+            "There is",
+            "There are",
+            "It are"
+          ],
+          "accept": [
+            "There are"
+          ],
+          "hint": "Two bus stops — множественное число."
+        },
+        {
+          "id": "a1_travel_there.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски вопрос, есть ли рядом банк. Используй there is в вопросительной форме.",
+          "cue": "",
+          "stimulus": "«Рядом есть банк?» (near here)",
+          "accept": [
+            "Is there a bank near here?"
+          ],
+          "hint": "Поставь is перед there."
+        },
+        {
+          "id": "a1_travel_there.04",
+          "kind": "conversation",
+          "instruction": "По-английски спроси прохожего, есть ли рядом музей. После ответа уточни, есть ли рядом кафе.",
+          "target": "en.a1.speaking.01.o03",
+          "task_id": "task.en.a1.speaking.01.o03.case.1",
+          "cues": [
+            "Hello! Can I help you?",
+            "Yes, there's a museum near here."
+          ],
+          "closing": "Yes, there's one next to the museum.",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Незнакомый район. Узнай, есть ли рядом музей и кафе."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_demonstratives",
+      "title": "This, that, these, those",
+      "intro": "Когда показываем на билет, автобус или вещи, важно различать расстояние и число. Разберём указательные слова this, that, these и those.",
+      "goal": "This/that — один предмет, these/those — несколько. This/these указывают на близкое, that/those — на более далёкое.",
+      "outcomes": [
+        "en.a1.grammar.04.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_demonstratives.01",
+          "kind": "study",
+          "instruction": "This ticket — этот билет рядом со мной. That bus — тот автобус вдалеке. These tickets — эти билеты рядом. Those buses — те автобусы вдалеке. Слова this и that употребляются с единственным числом, these и those — с множественным.",
+          "cue": "",
+          "stimulus": "this ticket / that bus\nthese tickets / those buses",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_demonstratives.02",
+          "kind": "read_choice",
+          "instruction": "Выбери указательное слово для нескольких билетов у тебя в руках.",
+          "cue": "",
+          "stimulus": "___ tickets are mine.",
+          "options": [
+            "This",
+            "These",
+            "Those"
+          ],
+          "accept": [
+            "These"
+          ],
+          "hint": "Билеты рядом и их несколько: these."
+        },
+        {
+          "id": "a1_travel_demonstratives.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Те автобусы синие». Автобусы находятся вдалеке.",
+          "cue": "",
+          "stimulus": "«Те автобусы синие».",
+          "accept": [
+            "Those buses are blue."
+          ],
+          "hint": "Для нескольких далёких предметов используй those."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_place",
+      "title": "Предлоги места и направления",
+      "intro": "Теперь представим, что нужно объяснить, где находится музей. Предлоги места и направления помогут описать расположение здания и путь к нему.",
+      "goal": "In, on, at, next to, opposite, between описывают место; to, from, across, along — направление или путь. At + время, on + день, in + месяц или часть дня.",
+      "outcomes": [
+        "en.a1.grammar.04.o03",
+        "en.a1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_place.01",
+          "kind": "study",
+          "instruction": "Next to — рядом с, opposite — напротив, between — между. Для движения используем to — к, from — от, along — вдоль, across — через. Для времени: at six — в шесть, on Monday — в понедельник, in May — в мае.",
+          "cue": "",
+          "stimulus": "The bank is opposite the station.\nThe café is between the bank and the park.\nWalk along King Street.\nGo across the road.\nat 6 pm / on Monday / in May",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_place.02",
+          "kind": "read_choice",
+          "instruction": "Выбери предлог со значением «напротив».",
+          "cue": "",
+          "stimulus": "The museum is ___ the station.",
+          "options": [
+            "opposite",
+            "between",
+            "along"
+          ],
+          "accept": [
+            "opposite"
+          ],
+          "hint": "Opposite означает «напротив»."
+        },
+        {
+          "id": "a1_travel_place.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Встретимся в понедельник в шесть». Используй at и on.",
+          "cue": "",
+          "stimulus": "«Встретимся в понедельник в шесть».",
+          "accept": [
+            "Let's meet on Monday at six.",
+            "Let's meet at six on Monday."
+          ],
+          "hint": "On используется с днём недели, at — с точным временем."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_directions",
+      "title": "Как объяснить дорогу",
+      "intro": "Когда объясняем дорогу, удобно давать короткие инструкции. Разберём повелительное наклонение: go straight, turn left и don't cross.",
+      "goal": "В повелительном наклонении начинаем с начальной формы глагола без to. Для отрицательной инструкции используем don't + глагол.",
+      "outcomes": [
+        "en.a1.grammar.04.o04",
+        "en.a1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_directions.01",
+          "kind": "study",
+          "instruction": "Go straight — иди прямо, turn left — поверни налево, turn right — поверни направо. Cross the road — перейди дорогу. Don't turn here — не поворачивай здесь. В английском повелительном наклонении подлежащее you обычно не произносится.",
+          "cue": "",
+          "stimulus": "Go straight.\nTurn left at the bank.\nCross the road.\nDon't turn right here.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_directions.02",
+          "kind": "read_choice",
+          "instruction": "Выбери инструкцию «Не поворачивай направо».",
+          "cue": "",
+          "stimulus": "На перекрёстке.",
+          "options": [
+            "Not turn right.",
+            "Don't turn right.",
+            "Doesn't turn right."
+          ],
+          "accept": [
+            "Don't turn right."
+          ],
+          "hint": "Отрицательный императив: don't + начальная форма."
+        },
+        {
+          "id": "a1_travel_directions.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски инструкцию «Поверни налево у банка».",
+          "cue": "",
+          "stimulus": "«Поверни налево у банка».",
+          "accept": [
+            "Turn left at the bank."
+          ],
+          "hint": "Начни с Turn left, затем назови ориентир."
+        },
+        {
+          "id": "a1_travel_directions.04",
+          "kind": "conversation",
+          "instruction": "По-английски спроси, как пройти к музею. После объяснения уточни, нужно ли повернуть налево у банка.",
+          "target": "en.a1.speaking.02.o02",
+          "task_id": "task.en.a1.speaking.02.o02.case.1",
+          "cues": [
+            "Hello. Can I help you?",
+            "Go straight and turn left at the bank."
+          ],
+          "closing": "Yes, that's right. The museum is on your right.",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Тебе нужно добраться до музея. Уточни направление и ориентир."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_compare",
+      "title": "Сравнение маршрутов и мест",
+      "intro": "Иногда нужно выбрать между двумя автобусами, кафе или парками. Разберём сравнительную и превосходную степени прилагательных, чтобы объяснить свой выбор.",
+      "goal": "К коротким прилагательным часто добавляем -er/-est, к длинным — more/most. Good → better → best, bad → worse → worst. После сравнительной степени часто стоит than.",
+      "outcomes": [
+        "en.a1.grammar.05.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_compare.01",
+          "kind": "study",
+          "instruction": "Fast — быстрый, faster — быстрее, the fastest — самый быстрый. Для длинного expensive говорим more expensive и the most expensive. Если слово заканчивается на согласную и y, как easy, получаем easier и the easiest. Good меняется на better и the best; bad — на worse и the worst.",
+          "cue": "",
+          "stimulus": "fast → faster → the fastest\nbig → bigger → the biggest\neasy → easier → the easiest\nexpensive → more expensive → the most expensive\ngood → better → the best\nbad → worse → the worst",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_compare.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму для сравнения двух поездов.",
+          "cue": "",
+          "stimulus": "This train is ___ than that one.",
+          "options": [
+            "fastest",
+            "faster",
+            "more fast"
+          ],
+          "accept": [
+            "faster"
+          ],
+          "hint": "При сравнении fast становится faster."
+        },
+        {
+          "id": "a1_travel_compare.03",
+          "kind": "read_choice",
+          "instruction": "Выбери форму со значением «самый дорогой».",
+          "cue": "",
+          "stimulus": "This is ___ ticket in the shop.",
+          "options": [
+            "the most expensive",
+            "more expensive",
+            "the expensivest"
+          ],
+          "accept": [
+            "the most expensive"
+          ],
+          "hint": "С expensive используем most для превосходной степени."
+        },
+        {
+          "id": "a1_travel_compare.04",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Этот автобус лучше, чем тот».",
+          "cue": "",
+          "stimulus": "«Этот автобус лучше, чем тот».",
+          "accept": [
+            "This bus is better than that one.",
+            "This bus is better than that bus."
+          ],
+          "hint": "У good сравнительная степень better, затем than."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_degree",
+      "title": "Как усилить описание",
+      "intro": "Мы уже умеем сравнивать места. Теперь добавим наречия степени very, really, quite и too, чтобы точнее описать впечатление.",
+      "goal": "Very и really усиливают признак. Quite обычно означает «довольно». Too — «слишком»: степень больше, чем нужно.",
+      "outcomes": [
+        "en.a1.grammar.05.o04"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_degree.01",
+          "kind": "study",
+          "instruction": "It's very cold — очень холодно. It's really nice — действительно приятно. The park is quite big — парк довольно большой. The ticket is too expensive — билет слишком дорогой, например для моего бюджета.",
+          "cue": "",
+          "stimulus": "very cold / really nice / quite big / too expensive",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_degree.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, если билет дороже твоего бюджета.",
+          "cue": "",
+          "stimulus": "Билет стоит £50, а у тебя £20.",
+          "options": [
+            "The ticket is quite cheap.",
+            "The ticket is too expensive.",
+            "The ticket is really cheap."
+          ],
+          "accept": [
+            "The ticket is too expensive."
+          ],
+          "hint": "Too expensive значит «слишком дорогой»."
+        },
+        {
+          "id": "a1_travel_degree.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Парк очень большой». Используй very.",
+          "cue": "",
+          "stimulus": "«Парк очень большой».",
+          "accept": [
+            "The park is very big."
+          ],
+          "hint": "Very ставим перед прилагательным."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_plans",
+      "title": "Планы с be going to",
+      "intro": "Давай запланируем выходные. Чтобы рассказать о намерении, используем конструкцию be going to. Разберём её утвердительную, вопросительную и отрицательную формы.",
+      "goal": "Be going to + начальная форма глагола выражает намерение или план. Am, is, are согласуются с подлежащим; в вопросе be стоит перед подлежащим.",
+      "outcomes": [
+        "en.a1.grammar.06.o04",
+        "en.a1.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_plans.01",
+          "kind": "study",
+          "instruction": "I am going to visit the museum — я собираюсь посетить музей. She is going to see a film — она собирается посмотреть фильм. We aren't going to stay at home — мы не собираемся оставаться дома. What are you going to do? — Что ты собираешься делать?",
+          "cue": "",
+          "stimulus": "I'm going to visit a museum.\nHe's going to play football.\nWe aren't going to stay at home.\nAre you going to go by bus?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_plans.02",
+          "kind": "read_choice",
+          "instruction": "Выбери правильную фразу о плане Анны.",
+          "cue": "",
+          "stimulus": "Anna ___ visit the park tomorrow.",
+          "options": [
+            "is going to",
+            "going to",
+            "are going to"
+          ],
+          "accept": [
+            "is going to"
+          ],
+          "hint": "С Anna нужна форма is."
+        },
+        {
+          "id": "a1_travel_plans.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски вопрос «Ты собираешься идти пешком?» с going to.",
+          "cue": "",
+          "stimulus": "«Ты собираешься идти пешком?»",
+          "accept": [
+            "Are you going to walk?"
+          ],
+          "hint": "Поставь are перед you; после going to — walk."
+        },
+        {
+          "id": "a1_travel_plans.04",
+          "kind": "conversation",
+          "instruction": "По-английски расскажи, что собираешься делать в субботу, используя going to. Затем спроси меня о планах на воскресенье с той же конструкцией.",
+          "target": "en.a1.speaking.02.o03",
+          "task_id": "task.en.a1.speaking.02.o03.case.1",
+          "cues": [
+            "What are you going to do on Saturday?",
+            "Sounds nice. Do you want to know my plans?"
+          ],
+          "closing": "I'm going to visit a friend.",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Твои планы на субботу. Узнай о планах собеседника на воскресенье."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_chunks",
+      "title": "Устойчивые сочетания в городе",
+      "intro": "В живой речи слова часто встречаются в устойчивых сочетаниях. Выучим несколько таких сочетаний, чтобы не переводить каждое слово отдельно.",
+      "goal": "Take a bus, catch a train, buy a ticket, make a plan, have a good time — естественные сочетания. Запоминай их целиком, вместе с контекстом.",
+      "outcomes": [
+        "en.a1.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_chunks.01",
+          "kind": "study",
+          "instruction": "Take a bus — поехать на автобусе, catch a train — успеть на поезд или сесть на него, buy a ticket — купить билет, make a plan — составить план, have a good time — хорошо провести время.",
+          "cue": "",
+          "stimulus": "take a bus / catch a train / buy a ticket\nmake a plan / have a good time",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_chunks.02",
+          "kind": "read_choice",
+          "instruction": "Выбери естественное сочетание для «купить билет».",
+          "cue": "",
+          "stimulus": "I need to ___ a ticket.",
+          "options": [
+            "do",
+            "buy",
+            "make"
+          ],
+          "accept": [
+            "buy"
+          ],
+          "hint": "Buy a ticket — купить билет."
+        },
+        {
+          "id": "a1_travel_chunks.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Я собираюсь поехать на автобусе». Используй take a bus.",
+          "cue": "",
+          "stimulus": "«Я собираюсь поехать на автобусе».",
+          "accept": [
+            "I'm going to take a bus.",
+            "I am going to take a bus."
+          ],
+          "hint": "Take a bus — поехать на автобусе."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_reactions",
+      "title": "Живые реакции в разговоре",
+      "intro": "Встреча становится более естественной, когда мы реагируем на слова собеседника. Разберём короткие реакции и знакомые сокращения.",
+      "goal": "Sounds good выражает согласие, No problem — спокойную реакцию, That's a pity — сожаление, I'm not sure — неуверенность. They're и we're — сокращённые формы to be.",
+      "outcomes": [
+        "en.a1.lexis.03.o03",
+        "en.a1.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_reactions.01",
+          "kind": "study",
+          "instruction": "Sounds good — звучит хорошо, подходит. No problem — без проблем. That's a pity — жаль. I'm not sure — я не уверен. See you then — до встречи в оговорённое время. Сокращения that's, I'm, we're естественны в разговоре.",
+          "cue": "",
+          "stimulus": "Sounds good! / No problem. / That's a pity.\nI'm not sure. / See you then!\nwe're = we are / they're = they are",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_reactions.02",
+          "kind": "read_choice",
+          "instruction": "Выбери реакцию на предложение, которое тебе подходит.",
+          "cue": "",
+          "stimulus": "Let's meet at six.",
+          "options": [
+            "Sounds good!",
+            "That's a pity.",
+            "I'm sorry to hear that."
+          ],
+          "accept": [
+            "Sounds good!"
+          ],
+          "hint": "Sounds good — естественное согласие."
+        },
+        {
+          "id": "a1_travel_reactions.03",
+          "kind": "conversation",
+          "instruction": "По-английски ответь на предложение встретиться в субботу. Сначала скажи, что предложение нравится, затем подтверди встречу у кинотеатра в шесть.",
+          "target": "en.a1.speaking.02.o03",
+          "task_id": "task.en.a1.speaking.02.o03.case.1",
+          "cues": [
+            "Let's go to the cinema on Saturday.",
+            "Great! Let's meet outside the cinema at six."
+          ],
+          "closing": "See you then!",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Совместный поход в кино в субботу. Подтверди договорённость."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_invite",
+      "title": "Приглашения и ответы",
+      "intro": "Иногда друзья предлагают встретиться, но время не подходит. Научимся приглашать, принимать приглашение и вежливо предлагать другой вариант.",
+      "goal": "Would you like to…? и Do you want to…? подходят для приглашения. I'd love to выражает согласие, Sorry, I can't — отказ; How about…? помогает предложить альтернативу.",
+      "outcomes": [
+        "en.a1.pragmatics.01.o02",
+        "en.a1.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_invite.01",
+          "kind": "study",
+          "instruction": "Would you like to go to the cinema? — Хочешь сходить в кино? I'd love to — с удовольствием. Sorry, I can't on Friday — извини, в пятницу не могу. How about Saturday? — Как насчёт субботы?",
+          "cue": "",
+          "stimulus": "Would you like to go to the park?\nI'd love to!\nSorry, I can't on Friday. How about Saturday?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_invite.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вежливый отказ с альтернативой.",
+          "cue": "",
+          "stimulus": "Друг приглашает в пятницу, но ты свободен в субботу.",
+          "options": [
+            "No.",
+            "Sorry, I can't on Friday. How about Saturday?",
+            "See you on Friday!"
+          ],
+          "accept": [
+            "Sorry, I can't on Friday. How about Saturday?"
+          ],
+          "hint": "Скажи, что не можешь, и предложи другое время."
+        },
+        {
+          "id": "a1_travel_invite.03",
+          "kind": "conversation",
+          "instruction": "По-английски договорись о встрече в парке в субботу. Сначала предложи два часа дня. Если это время не подходит, согласуй другое, затем подтверди место и время.",
+          "target": "en.a1.speaking.02.o03",
+          "task_id": "task.en.a1.speaking.02.o03.case.1",
+          "cues": [
+            "Would you like to go to the park on Saturday?",
+            "Sorry, I can only meet at three. Is that OK?",
+            "Great. Let's meet at the main entrance."
+          ],
+          "closing": "See you on Saturday!",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Суббота, парк. Сначала предложи 14:00. Ты также свободен в 15:00."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_clarify",
+      "title": "Как переспросить и уточнить",
+      "intro": "Не всегда получается расслышать время или понять, о каком месте речь. Потренируемся уточнять информацию, не угадывая ответ.",
+      "goal": "Sorry, could you repeat that? просит повторить. What time exactly? уточняет время, Which entrance? — какой вход. Do you mean…? помогает проверить понимание.",
+      "outcomes": [
+        "en.a1.pragmatics.01.o03",
+        "en.a1.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_clarify.01",
+          "kind": "study",
+          "instruction": "Sorry, could you repeat that? — Извини, можешь повторить? What time exactly? — Во сколько именно? Which entrance? — У какого входа? Do you mean the main entrance? — Ты имеешь в виду главный вход?",
+          "cue": "",
+          "stimulus": "Could you repeat that, please?\nWhat time exactly?\nWhich entrance?\nDo you mean the main entrance?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_clarify.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос, если собеседник назвал встречу у входа, но входов два.",
+          "cue": "",
+          "stimulus": "Let's meet at the entrance.",
+          "options": [
+            "Which entrance?",
+            "What colour?",
+            "How much is it?"
+          ],
+          "accept": [
+            "Which entrance?"
+          ],
+          "hint": "Which entrance? уточняет, какой именно вход."
+        },
+        {
+          "id": "a1_travel_clarify.03",
+          "kind": "conversation",
+          "instruction": "По-английски выясни день и точное время занятия. Собеседник сначала сообщит только часть информации.",
+          "target": "en.a1.speaking.01.o03",
+          "task_id": "task.en.a1.speaking.01.o03.case.1",
+          "cues": [
+            "The English class is next week.",
+            "It's on Thursday."
+          ],
+          "closing": "At half past six.",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Занятие английским на следующей неделе. Уточни день и время."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_schedule",
+      "title": "Чтение расписаний и сообщений",
+      "intro": "Перед поездкой полезно прочитать расписание и сообщение об изменениях. Научимся находить нужную строку, время и место.",
+      "goal": "Departure — отправление, arrival — прибытие, delayed — задерживается, cancelled — отменён. В расписании ищи нужный маршрут и только затем время.",
+      "outcomes": [
+        "en.a1.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_schedule.01",
+          "kind": "study",
+          "instruction": "Departure — отправление, arrival — прибытие, delayed — задерживается, cancelled — отменён. В расписании сначала найди название маршрута. Затем прочитай нужное время и платформу.",
+          "cue": "",
+          "stimulus": "TRAIN TO OXFORD\nDeparture 10:15 | Platform 2\nArrival 11:05\nNotice: The 12:00 train is cancelled.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_schedule.02",
+          "kind": "read_choice",
+          "instruction": "Выбери время отправления поезда в York.",
+          "cue": "",
+          "stimulus": "DESTINATION | DEPARTURE | PLATFORM\nYork | 09:40 | 3\nLeeds | 10:20 | 1",
+          "options": [
+            "10:20",
+            "09:40",
+            "09:20"
+          ],
+          "accept": [
+            "09:40"
+          ],
+          "hint": "Найди York и колонку Departure."
+        },
+        {
+          "id": "a1_travel_schedule.03",
+          "kind": "read_choice",
+          "instruction": "Выбери новое место встречи.",
+          "cue": "",
+          "stimulus": "Hi Mia! The café is closed. Let's meet at the library at four instead.",
+          "options": [
+            "В кафе",
+            "У вокзала",
+            "В библиотеке"
+          ],
+          "accept": [
+            "В библиотеке"
+          ],
+          "hint": "Instead показывает замену прежнего места."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_schedule_audio",
+      "title": "На слух: расписание",
+      "intro": "Попробуем понять короткие объявления на слух. Сначала познакомимся с формулировками, а затем прослушаем их в другом порядке без текста.",
+      "goal": "В объявлениях выделяй место назначения, время, платформу и изменение расписания. Это тренировка понимания знакомых фраз, а не независимый экзамен.",
+      "outcomes": [
+        "en.a1.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_schedule_audio.01",
+          "kind": "study",
+          "instruction": "The next train to… — следующий поезд до… Platform — платформа. Delayed — задерживается. Cancelled — отменён. Слушай именно ту деталь, которую нужно найти.",
+          "cue": "",
+          "stimulus": "the next train / platform / delayed / cancelled",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_schedule_audio.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "The next train to York leaves at ten fifteen.",
+          "accept": [
+            "the next train to york leaves at ten fifteen"
+          ]
+        },
+        {
+          "id": "a1_travel_schedule_audio.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "The train to Leeds leaves from platform three.",
+          "accept": [
+            "the train to leeds leaves from platform three"
+          ]
+        },
+        {
+          "id": "a1_travel_schedule_audio.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "The eleven o'clock bus is cancelled.",
+          "accept": [
+            "the eleven o'clock bus is cancelled"
+          ]
+        },
+        {
+          "id": "a1_travel_schedule_audio.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери номер платформы.",
+          "cue": "The train to Leeds leaves from platform three.",
+          "stimulus": "",
+          "options": [
+            "2",
+            "3",
+            "4"
+          ],
+          "accept": [
+            "3"
+          ],
+          "hint": "Слушай число после platform."
+        },
+        {
+          "id": "a1_travel_schedule_audio.06",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери что произошло с автобусом.",
+          "cue": "The eleven o'clock bus is cancelled.",
+          "stimulus": "",
+          "options": [
+            "Отправляется вовремя",
+            "Задерживается",
+            "Отменён"
+          ],
+          "accept": [
+            "Отменён"
+          ],
+          "hint": "Обрати внимание на cancelled."
+        },
+        {
+          "id": "a1_travel_schedule_audio.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери время отправления поезда в York.",
+          "cue": "The next train to York leaves at ten fifteen.",
+          "stimulus": "",
+          "options": [
+            "10:15",
+            "10:50",
+            "11:15"
+          ],
+          "accept": [
+            "10:15"
+          ],
+          "hint": "Слушай время после leaves at."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_meeting_audio",
+      "title": "На слух: дорога и встреча",
+      "intro": "Теперь послушаем инструкции и договорённости о встрече. В короткой речи важно понять направление, ориентир или изменённое время.",
+      "goal": "Turn left/right обозначает поворот. Opposite — напротив. Instead указывает на изменение прежней договорённости. Слушай именно нужную деталь.",
+      "outcomes": [
+        "en.a1.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_meeting_audio.01",
+          "kind": "study",
+          "instruction": "Turn right at the station — поверни направо у станции. Opposite the bank — напротив банка. Let's meet at half past five instead — давай лучше встретимся в половине шестого.",
+          "cue": "",
+          "stimulus": "turn left / turn right / opposite / instead",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_meeting_audio.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "Turn left at the station.",
+          "accept": [
+            "turn left at the station"
+          ]
+        },
+        {
+          "id": "a1_travel_meeting_audio.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "The café is opposite the bank.",
+          "accept": [
+            "the café is opposite the bank"
+          ]
+        },
+        {
+          "id": "a1_travel_meeting_audio.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "Let's meet at half past five instead.",
+          "accept": [
+            "let's meet at half past five instead"
+          ]
+        },
+        {
+          "id": "a1_travel_meeting_audio.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери место кафе.",
+          "cue": "The café is opposite the bank.",
+          "stimulus": "",
+          "options": [
+            "Напротив банка",
+            "За банком",
+            "В банке"
+          ],
+          "accept": [
+            "Напротив банка"
+          ],
+          "hint": "Opposite — напротив."
+        },
+        {
+          "id": "a1_travel_meeting_audio.06",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери новое время встречи.",
+          "cue": "Let's meet at half past five instead.",
+          "stimulus": "",
+          "options": [
+            "17:00",
+            "17:30",
+            "18:30"
+          ],
+          "accept": [
+            "17:30"
+          ],
+          "hint": "Half past five — половина шестого."
+        },
+        {
+          "id": "a1_travel_meeting_audio.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери направление поворота.",
+          "cue": "Turn left at the station.",
+          "stimulus": "",
+          "options": [
+            "Направо",
+            "Налево",
+            "Прямо"
+          ],
+          "accept": [
+            "Налево"
+          ],
+          "hint": "Left — налево."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_intonation",
+      "title": "Интонация вопроса и утверждения",
+      "intro": "Интонация помогает услышать, спрашивает человек или сообщает информацию. Послушаем типичные модели, не превращая их в жёсткое правило для всех разговоров.",
+      "goal": "В нейтральном общем вопросе интонация часто повышается, в нейтральном утверждении и специальном вопросе часто понижается. Интонация зависит от смысла; расшифровка речи не проверяет её точность.",
+      "outcomes": [
+        "en.a1.phonology.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_intonation.01",
+          "kind": "study",
+          "instruction": "В вопросе Are you ready? голос часто поднимается к концу. В утверждении I'm ready голос обычно опускается. В вопросе Where are you going? с вопросительным словом также часто слышна нисходящая интонация. Слушай мелодию всей фразы.",
+          "cue": "",
+          "stimulus": "Are you ready? ↗\nI'm ready. ↘\nWhere are you going? ↘",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_intonation.02",
+          "kind": "model",
+          "instruction": "Послушай общий вопрос и повтори его по-английски, стараясь мягко повысить голос к концу.",
+          "cue": "Are you ready?",
+          "accept": [
+            "are you ready"
+          ]
+        },
+        {
+          "id": "a1_travel_intonation.03",
+          "kind": "model",
+          "instruction": "Послушай утверждение и повтори по-английски с естественным понижением голоса.",
+          "cue": "I'm ready.",
+          "accept": [
+            "i'm ready"
+          ]
+        },
+        {
+          "id": "a1_travel_intonation.04",
+          "kind": "model",
+          "instruction": "Послушай специальный вопрос и повтори по-английски, не повышая голос специально.",
+          "cue": "Where are you going?",
+          "accept": [
+            "where are you going"
+          ]
+        },
+        {
+          "id": "a1_travel_intonation.05",
+          "kind": "recall",
+          "instruction": "Скажи по-английски «Ты готов?» как нейтральный общий вопрос. Попробуй передать его интонацию.",
+          "cue": "",
+          "accept": [
+            "are you ready"
+          ]
+        },
+        {
+          "id": "a1_travel_intonation.06",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски подтверждение с естественным понижением голоса.",
+          "cue": "You're ready.",
+          "accept": [
+            "you're ready"
+          ]
+        },
+        {
+          "id": "a1_travel_intonation.07",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски удивлённый вопрос с повышением голоса к концу.",
+          "cue": "You're ready?",
+          "accept": [
+            "you're ready"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_message",
+      "title": "Короткое сообщение о встрече",
+      "intro": "Теперь научимся писать короткие сообщения. Для друга и преподавателя выбираем немного разные формулировки, но всегда ясно называем причину обращения и нужную информацию.",
+      "goal": "В сообщении другу можно начать Hi и закончить See you. Преподавателю лучше написать вежливо, кратко указать причину и задать нужный вопрос. Проверяй день и время.",
+      "outcomes": [
+        "en.a1.writing.01.o01",
+        "en.a1.pragmatics.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_message.01",
+          "kind": "study",
+          "instruction": "Hi Ben! — дружеское начало. I can't come tomorrow — я не смогу прийти завтра. Can we meet on Friday instead? — можем встретиться в пятницу вместо этого? Для преподавателя подходит Hello Ms Green и Could you tell me what the homework is, please?",
+          "cue": "",
+          "stimulus": "Hi Ben! I can't come tomorrow. Can we meet on Friday instead?\nHello Ms Green. I'm sorry, I can't come to class on Wednesday. Could you tell me what the homework is, please?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_message.02",
+          "kind": "read_choice",
+          "instruction": "Выбери уместное сообщение преподавателю.",
+          "cue": "",
+          "stimulus": "Ты пропустишь занятие в среду и хочешь узнать домашнее задание.",
+          "options": [
+            "Hey! Homework??",
+            "Hello Ms Green. I'm sorry, I can't come on Wednesday. Could you tell me what the homework is, please?",
+            "Hi! See you on Wednesday."
+          ],
+          "accept": [
+            "Hello Ms Green. I'm sorry, I can't come on Wednesday. Could you tell me what the homework is, please?"
+          ],
+          "hint": "Укажи причину обращения и вежливую просьбу."
+        },
+        {
+          "id": "a1_travel_message.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски одно предложение другу: «Не смогу прийти завтра». Используй can't come.",
+          "cue": "",
+          "stimulus": "«Не смогу прийти завтра».",
+          "accept": [
+            "I can't come tomorrow.",
+            "I cannot come tomorrow."
+          ],
+          "hint": "Can't — сокращение от cannot."
+        },
+        {
+          "id": "a1_travel_message.04",
+          "kind": "write",
+          "instruction": "Напиши по-английски вежливую просьбу преподавателю: «Не могли бы вы сказать, какое домашнее задание?» Используй Could you tell me.",
+          "cue": "",
+          "stimulus": "«Не могли бы вы сказать, какое домашнее задание?»",
+          "accept": [
+            "Could you tell me what the homework is, please?",
+            "Could you tell me what the homework is?",
+            "Could you please tell me what the homework is?"
+          ],
+          "hint": "Внутри косвенного вопроса what the homework is — прямой порядок слов."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_relay",
+      "title": "Передать сообщение другому человеку",
+      "intro": "Представь, что однокурсник пропустил объявление. Нужно передать ему важные сведения, не добавляя своих догадок.",
+      "goal": "При передаче сообщения сохраняй день, время, место и просьбу. Отделяй то, что сказано в исходном сообщении, от своих предположений.",
+      "outcomes": [
+        "en.a1.pragmatics.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_relay.01",
+          "kind": "study",
+          "instruction": "Если изменилось место, полезно сказать The class is in Room 8 now. The time is the same — время не изменилось. Bring a notebook — принеси блокнот. Не придумывай причину переноса, если её не назвали.",
+          "cue": "",
+          "stimulus": "NOTICE: Tuesday's class is now in Room 8. It still starts at ten. Bring a notebook.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_relay.02",
+          "kind": "read_choice",
+          "instruction": "Выбери сообщение, которое точно передаёт объявление.",
+          "cue": "",
+          "stimulus": "NOTICE: Friday's lesson is in Room 3 at 9 am. Bring a pen.",
+          "options": [
+            "Friday, Room 3, at nine. Bring a pen.",
+            "Friday, Room 9, at three. Bring a pen.",
+            "Friday's lesson is cancelled."
+          ],
+          "accept": [
+            "Friday, Room 3, at nine. Bring a pen."
+          ],
+          "hint": "Сохрани день, кабинет, время и просьбу."
+        },
+        {
+          "id": "a1_travel_relay.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски короткое предложение с новой информацией: «Занятие теперь в кабинете 8».",
+          "cue": "",
+          "stimulus": "The class has moved to Room 8.",
+          "accept": [
+            "The class is in Room 8 now.",
+            "The class is now in Room 8."
+          ],
+          "hint": "Не добавляй причину переноса."
+        }
+      ]
+    },
+    {
+      "id": "a1_travel_ticket",
+      "title": "Поездка: от кассы до платформы",
+      "intro": "Соберём транспортные слова и вопросы в одну ситуацию. Теперь нужно не повторить образец, а выяснить конкретные детали поездки и выбрать подходящий билет.",
+      "goal": "В поездке сначала сообщи пункт назначения и тип билета, затем уточни платформу или остановку и время. Не бойся переспросить.",
+      "outcomes": [
+        "en.a1.speaking.02.o02",
+        "en.a1.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_travel_ticket.01",
+          "kind": "study",
+          "instruction": "Ты едешь в Central Station и вернёшься вечером. Нужен билет туда и обратно. В кассе можно уточнить цену и время последнего автобуса. Вопросы составь самостоятельно.",
+          "cue": "",
+          "stimulus": "Central Station\nReturn ticket: ask the price\nStop and last bus: ask at the ticket office",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_travel_ticket.02",
+          "kind": "conversation",
+          "instruction": "По-английски купи билет туда и обратно до Central Station. Уточни стоимость, номер остановки и время последнего автобуса, затем подтверди, что всё понял.",
+          "target": "en.a1.speaking.02.o02",
+          "task_id": "task.en.a1.speaking.02.o02.case.1",
+          "cues": [
+            "Hello. Where would you like to go?",
+            "Certainly. Anything else?",
+            "It's eight pounds. Do you have another question?",
+            "Stop number four. Anything else?",
+            "The last bus leaves at nine thirty."
+          ],
+          "closing": "You're welcome.",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 5,
+          "max_turns": 5,
+          "role_context": "Destination: Central Station\nTicket: return\nPrice, stop and last bus: ask at the ticket office"
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "routes": [
     {
       "route_id": "a0.foundation.v1",
       "level": "A0",
       "phase": "a0.phase.01",
       "path": "a0_foundation.json",
-      "requires": null
+      "requires": null,
+      "supplement": "a0_foundation_supplement.json"
     },
     {
       "route_id": "a0.personal.v1",
@@ -14,7 +15,181 @@
       "phase": "a0.phase.02",
       "path": "a0_personal.json",
       "requires": "a0.foundation.v1",
-      "extension": "a0_personal_recipes.json"
+      "extension": "a0_personal_recipes.json",
+      "supplement": "a0_personal_supplement.json",
+      "late_addenda": [
+        "a0_personal_bridge.json",
+        "a0_core_personal.json"
+      ]
+    },
+    {
+      "route_id": "a0.objects.v1",
+      "level": "A0",
+      "phase": "a0.phase.03",
+      "path": "a0_objects.json",
+      "requires": "a0.personal.v1",
+      "supplement": "a0_objects_supplement.json",
+      "addenda": [
+        "a0_objects_actions.json"
+      ],
+      "late_addenda": [
+        "a0_th_contrast.json",
+        "a0_objects_cafe.json",
+        "a0_core_objects.json"
+      ]
+    },
+    {
+      "route_id": "a0.exchange.v1",
+      "level": "A0",
+      "phase": "a0.phase.04",
+      "path": "a0_exchange.json",
+      "requires": "a0.objects.v1",
+      "extension": "a0_exchange_listening.json",
+      "supplement": "a0_exchange_repair.json",
+      "late_addenda": [
+        "a0_exchange_transfer.json",
+        "a0_core_exchange.json"
+      ]
+    },
+    {
+      "route_id": "a1.people.v1",
+      "level": "A1",
+      "phase": "a1.phase.01",
+      "path": "a1_people.json",
+      "requires": null
+    },
+    {
+      "route_id": "a1.shopping.v1",
+      "level": "A1",
+      "phase": "a1.phase.02",
+      "path": "a1_shopping.json",
+      "requires": "a1.people.v1"
+    },
+    {
+      "route_id": "a1.travel.v1",
+      "level": "A1",
+      "phase": "a1.phase.03",
+      "path": "a1_travel.json",
+      "requires": "a1.shopping.v1"
+    },
+    {
+      "route_id": "a1.events.v1",
+      "level": "A1",
+      "phase": "a1.phase.04",
+      "path": "a1_events.json",
+      "requires": "a1.travel.v1"
+    },
+    {
+      "route_id": "a2.stories.v1",
+      "level": "A2",
+      "phase": "a2.phase.01",
+      "path": "a2_stories.json",
+      "requires": null
+    },
+    {
+      "route_id": "a2.services.v1",
+      "level": "A2",
+      "phase": "a2.phase.02",
+      "path": "a2_services.json",
+      "requires": "a2.stories.v1"
+    },
+    {
+      "route_id": "a2.problems.v1",
+      "level": "A2",
+      "phase": "a2.phase.03",
+      "path": "a2_problems.json",
+      "requires": "a2.services.v1"
+    },
+    {
+      "route_id": "a2.natural.v1",
+      "level": "A2",
+      "phase": "a2.phase.04",
+      "path": "a2_natural.json",
+      "requires": "a2.problems.v1"
+    },
+    {
+      "route_id": "b1.experience.v1",
+      "level": "B1",
+      "phase": "b1.phase.01",
+      "path": "b1_experience.json",
+      "requires": null
+    },
+    {
+      "route_id": "b1.solutions.v1",
+      "level": "B1",
+      "phase": "b1.phase.02",
+      "path": "b1_solutions.json",
+      "requires": "b1.experience.v1"
+    },
+    {
+      "route_id": "b1.arguments.v1",
+      "level": "B1",
+      "phase": "b1.phase.03",
+      "path": "b1_arguments.json",
+      "requires": "b1.solutions.v1"
+    },
+    {
+      "route_id": "b1.integration.v1",
+      "level": "B1",
+      "phase": "b1.phase.04",
+      "path": "b1_integration.json",
+      "requires": "b1.arguments.v1"
+    },
+    {
+      "route_id": "b2.decisions.v1",
+      "level": "B2",
+      "phase": "b2.phase.01",
+      "path": "b2_decisions.json",
+      "requires": null
+    },
+    {
+      "route_id": "b2.sources.v1",
+      "level": "B2",
+      "phase": "b2.phase.02",
+      "path": "b2_sources.json",
+      "requires": "b2.decisions.v1"
+    },
+    {
+      "route_id": "b2.arguments.v1",
+      "level": "B2",
+      "phase": "b2.phase.03",
+      "path": "b2_arguments.json",
+      "requires": "b2.sources.v1"
+    },
+    {
+      "route_id": "b2.realworld.v1",
+      "level": "B2",
+      "phase": "b2.phase.04",
+      "path": "b2_realworld.json",
+      "requires": "b2.arguments.v1"
+    },
+    {
+      "route_id": "c1.precision.v1",
+      "level": "C1",
+      "phase": "c1.phase.01",
+      "path": "c1_precision.json",
+      "requires": null
+    },
+    {
+      "route_id": "c1.sources.v1",
+      "level": "C1",
+      "phase": "c1.phase.02",
+      "path": "c1_sources.json",
+      "requires": "c1.precision.v1"
+    },
+    {
+      "route_id": "c1.interaction.v1",
+      "level": "C1",
+      "phase": "c1.phase.03",
+      "path": "c1_interaction.json",
+      "requires": "c1.sources.v1"
+    },
+    {
+      "route_id": "c1.integration.v1",
+      "level": "C1",
+      "phase": "c1.phase.04",
+      "path": "c1_integration.json",
+      "requires": "c1.interaction.v1"
     }
   ]
 }

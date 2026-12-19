@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "This/these указывают на близкое, that/those — на далёкое; this/that для одного, these/those для нескольких. Be согласуется с числом."
+      "text": "Указательные слова помогают показать, о каком предмете говорим. Для одного близкого предмета используем this, для одного далёкого — that. Для нескольких близких — these, для нескольких далёких — those. Если строим целое предложение с to be, с this и that употребляем is, с these и those — are."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "selection_text",
       "modality": "text",
-      "prompt": "Выбери: близко несколько книг — this или these?",
+      "prompt": "Выбери указательное слово для нескольких книг рядом: this или these?",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: These is a bag; those is cars.",
+      "prompt": "Исправь две фразы. В первой речь об одной сумке рядом, во второй — о нескольких машинах далеко: These is a bag; those is cars.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Покажи один далёкий дом и несколько близких ключей.",
+      "prompt": "Напиши два английских предложения, указывая на один далёкий дом и несколько близких ключей.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Назови несколько далёких машин.",
+      "prompt": "Напиши фразу, указывая на несколько далёких машин.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

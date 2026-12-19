@@ -1,0 +1,910 @@
+{
+  "schema_version": 3,
+  "route_id": "b2.decisions.v1",
+  "level": "B2",
+  "phase": "b2.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b2_discussion_foundations",
+      "title": "B2: как развивать позицию в дискуссии",
+      "intro": "Начнём B2 с обсуждения идей, о которых можно спорить. Здесь важнее объяснить ход мысли и услышать возражение, чем вставить определённую грамматическую форму.",
+      "goal": "Position, evidence, counterargument, qualification: тезис, основание, возражение и условия, при которых позиция меняется.",
+      "outcomes": [
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "На B2 полезно не просто сказать I agree или I disagree, а показать, с какой частью идеи ты согласен и почему. I can see the benefits, but I'm not convinced it would work for everyone. Это признание плюсов без согласия с выводом. Если собеседник приводит контрпример, можно уточнить границы своего тезиса: That might be true for small teams, but larger ones may face different problems. В конце подведи итог или назови то, что ещё нужно выяснить.",
+          "cue": "",
+          "stimulus": "I can see the benefits, but…\nThat might be true for…, but…\nI'd reconsider if…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_discussion_foundations.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери реплику, которая признаёт пользу идеи, но оспаривает вывод.",
+          "cue": "",
+          "stimulus": "A: Remote meetings save time, so every meeting should be online.",
+          "options": [
+            "I completely agree that online meetings work in every situation.",
+            "They can save time, but that doesn't mean they're suitable for every decision.",
+            "Saving time is irrelevant to all meetings."
+          ],
+          "accept": [
+            "They can save time, but that doesn't mean they're suitable for every decision."
+          ],
+          "hint": "Можно признать первый аргумент, не принимая слишком общий вывод.",
+          "id": "b2_discussion_foundations.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Выскажи по-английски позицию, отреагируй на возражение и уточни, какие данные могли бы изменить твоё мнение.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "Should our team make remote work the default?",
+            "Some new staff say they learn faster in the office. How does that affect your argument?",
+            "What evidence would make you change your mind?",
+            "So what should the team actually do next?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Разговор с коллегой: команда обсуждает переход на гибридный формат. Свою позицию можно выбрать свободно.",
+          "id": "b2_discussion_foundations.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_future_result",
+      "title": "Future Perfect: результат к будущему сроку",
+      "intro": "Теперь обсудим проект, в котором важно не только время работы, но и то, что будет готово к определённому сроку.",
+      "goal": "Future Perfect: will have + past participle; завершённый результат к будущему моменту.",
+      "outcomes": [
+        "en.b2.grammar.01.o01",
+        "en.b2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Future Perfect описывает результат, который ожидается к определённому моменту в будущем. By Friday, we'll have finished the first draft — к пятнице первый вариант будет готов. Форма: will have и третья форма глагола. Сравни: We'll finish it on Friday — мы закончим в пятницу; We'll have finished it by Friday — к пятнице уже закончим. By обозначает крайний момент, а не обязательно день действия. Слово by само по себе не требует Future Perfect: We can finish by Friday тоже естественно, если важна возможность.",
+          "cue": "",
+          "stimulus": "By Friday, we'll have finished the first draft.\nWe'll finish it on Friday.\nWe can finish by Friday.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_future_result.01"
+        },
+        {
+          "kind": "study",
+          "instruction": "В переговорах полезно отделять прогноз от обещания. We expect to have finished by Friday сообщает ожидание, а We guarantee delivery by Friday — явную гарантию. Не выдавай прогноз за согласованное условие. Если срок важен, уточни, что именно будет готово и включена ли проверка.",
+          "cue": "",
+          "stimulus": "What will you have completed by Friday?\nDoes that include the final review?\nIs Friday a firm deadline?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_future_result.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, подчёркивающую, что проверка уже завершится к моменту встречи.",
+          "cue": "",
+          "stimulus": "The meeting starts at noon on Friday. The review should be complete before then.",
+          "options": [
+            "We'll be reviewing the report at noon on Friday.",
+            "We'll have reviewed the report by noon on Friday.",
+            "We reviewed the report last Friday."
+          ],
+          "accept": [
+            "We'll have reviewed the report by noon on Friday."
+          ],
+          "hint": "Нужен результат к будущему моменту, а не действие в этот момент.",
+          "id": "b2_future_result.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски ожидаемый результат и сроки, не превращая предположение в гарантию.",
+          "target": "en.b2.speaking.02.o01",
+          "task_id": "task.en.b2.speaking.02.o01.case.1",
+          "cues": [
+            "We should have a draft ready on Thursday. Does that work for you?",
+            "The content will be ready, but the figures still need checking.",
+            "We expect the figures to be checked by Friday morning, but it's not guaranteed.",
+            "What should we tell the organiser?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты согласуешь подготовку презентации. Встреча в пятницу в 12:00; нужна проверенная версия. Коллега предлагает промежуточный черновик в четверг.",
+          "id": "b2_future_result.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_future_duration",
+      "title": "Future Perfect Continuous: длительность к будущему моменту",
+      "intro": "Продолжим тему сроков, но теперь будем говорить о том, сколько времени к этому сроку уже длится работа.",
+      "goal": "Future Perfect Continuous: will have been + -ing; длительность процесса до будущей точки; контраст с результатом.",
+      "outcomes": [
+        "en.b2.grammar.01.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Future Perfect Continuous показывает, сколько времени будет продолжаться действие к будущему моменту. By July, I'll have been working here for two years — к июлю я буду работать здесь уже два года. Форма: will have been и глагол с -ing. Сравни: By July, I'll have written six reports — к июлю будет шесть готовых отчётов. I'll have been writing reports for six months — к июлю я буду заниматься отчётами уже полгода. С глаголами состояния обычно используем простую форму: By then, I'll have known her for ten years.",
+          "cue": "",
+          "stimulus": "By July, I'll have been working here for two years.\nBy July, I'll have written six reports.\nBy then, I'll have known her for ten years.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_future_duration.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери формулировку, которая выделяет продолжительность испытаний, а не их результат.",
+          "cue": "",
+          "stimulus": "The trial began in January and is expected to continue until at least July.",
+          "options": [
+            "By July, they'll have completed all the tests.",
+            "By July, they'll have been running the trial for six months.",
+            "In July, they started the trial."
+          ],
+          "accept": [
+            "By July, they'll have been running the trial for six months."
+          ],
+          "hint": "Длительность к будущей точке: will have been running.",
+          "id": "b2_future_duration.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, чего можно ожидать к июлю и почему время работы не равно качеству результата.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "By July, how long will the team have been running the trial?",
+            "Does that mean they will have proved the hypothesis?",
+            "What could the team reasonably report at the review?",
+            "Should they extend the trial if the findings are inconclusive?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты обсуждаешь вымышленный проект исследования. Испытания начались в январе, в июле будет промежуточный обзор; результаты ещё неизвестны.",
+          "id": "b2_future_duration.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_past_duration",
+      "title": "Past Perfect Continuous: процесс до события в прошлом",
+      "intro": "Вернёмся к прошлому: научимся объяснять, почему к определённому моменту уже возникла проблема.",
+      "goal": "Past Perfect Continuous: had been + -ing; длительный предшествующий процесс и его следствие.",
+      "outcomes": [
+        "en.b2.grammar.01.o02",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Past Perfect Continuous связывает длительный процесс с моментом в прошлом. The team had been working for hours when the system failed — команда работала уже несколько часов, когда система вышла из строя. Форма: had been и глагол с -ing. Сравни Past Perfect: They had completed the backup before the failure — резервная копия была готова. Past Continuous показывает процесс в момент события: They were working when the system failed. Past Perfect Continuous добавляет взгляд назад на его длительность или недавнюю причину. Он не означает, что действие обязательно прекратилось.",
+          "cue": "",
+          "stimulus": "They had been working for hours when the system failed.\nThey had completed the backup before the failure.\nThey were working when the system failed.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_past_duration.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, которая объясняет усталость длительной работой до прошлого момента.",
+          "cue": "",
+          "stimulus": "When I met Sara at 6 p.m., she looked exhausted. She had started testing the software at 9 a.m.",
+          "options": [
+            "She had been testing the software all day.",
+            "She was testing the software when I met her.",
+            "She had finished the software tests at 9 a.m."
+          ],
+          "accept": [
+            "She had been testing the software all day."
+          ],
+          "hint": "Past Perfect Continuous подчёркивает предшествующую длительность.",
+          "id": "b2_past_duration.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски. Расскажи о предшествующем процессе и оцени возможные причины, не выдавая предположение за установленный факт.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "What had the team been doing before the incident?",
+            "What had they actually completed by that point?",
+            "Could the long working hours have contributed to the problem?",
+            "How could the next release be organised differently?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "На вымышленной встрече обсуждают сбой после длительной подготовки. Можно придумать непротиворечивые детали; техническая причина неизвестна.",
+          "id": "b2_past_duration.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_tense_aspect",
+      "title": "Время и аспект: выбираем форму по смыслу",
+      "intro": "Соединим знакомые времена в одном разговоре о проекте: что произошло, что длилось, что уже завершилось и чего ожидаем.",
+      "goal": "Tense and aspect: время события и взгляд на него как на процесс, результат или факт.",
+      "outcomes": [
+        "en.b2.grammar.01.o03",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В английском tense помогает расположить ситуацию во времени, а aspect — выбрать, как на неё смотреть: как на факт, процесс или связь с другой точкой отсчёта. В истории We launched in May — завершённый факт; we'd been testing for months — процесс до запуска; we've received feedback since then — результат, связанный с настоящим; by next month we'll have revised the design — ожидаемый результат к будущему сроку. Не переключай времена механически: сначала найди точку отсчёта.",
+          "cue": "",
+          "stimulus": "We launched in May.\nWe'd been testing for months before launch.\nWe've received feedback since then.\nBy next month we'll have revised the design.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_tense_aspect.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери предложение, которое сохраняет указанную хронологию.",
+          "cue": "",
+          "stimulus": "The team started testing before May. The launch took place in May. Feedback is still arriving.",
+          "options": [
+            "They've been testing since May and are still planning the launch.",
+            "They had been testing before the May launch, and they've received feedback since then.",
+            "They launched in May and had collected all the feedback before testing began."
+          ],
+          "accept": [
+            "They had been testing before the May launch, and they've received feedback since then."
+          ],
+          "hint": "До запуска — past reference; since then до настоящего — present perfect.",
+          "id": "b2_tense_aspect.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о ходе проекта и ответь на вопрос о будущем результате.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "When did the new version come out?",
+            "How had the team been preparing for it?",
+            "What has happened since the release?",
+            "What do you expect to have achieved by the next review?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вы обсуждаете вымышленное обновление приложения, которое вышло в мае. Придумай детали, сохраняя временную последовательность.",
+          "id": "b2_tense_aspect.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_mixed_conditionals",
+      "title": "Third и mixed conditionals: прошлое и настоящее",
+      "intro": "Теперь разберём, как обсуждать решения, которых не приняли, и их возможное влияние на сегодняшний день.",
+      "goal": "Third conditional: if + past perfect → would have + participle. Mixed conditional: связь контрфакта с другой временной точкой.",
+      "outcomes": [
+        "en.b2.grammar.02.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Third conditional описывает нереальное прошлое: If we'd tested the update earlier, we might have avoided the delay — если бы проверили раньше, возможно, избежали бы задержки. Условие: if + Past Perfect; результат: would, could или might have + третья форма глагола. Mixed conditional связывает разные времена. If we'd tested earlier, we'd be ready now — прошлое условие, результат сейчас. Другой вариант: If I were more experienced, I would have spotted the issue yesterday — постоянное качество влияет на прошлый результат. Не все контрфакты требуют одинаковой степени уверенности: might выражает возможность.",
+          "cue": "",
+          "stimulus": "If we'd tested earlier, we might have avoided the delay.\nIf we'd tested earlier, we'd be ready now.\nIf I were more experienced, I would have spotted the issue yesterday.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_mixed_conditionals.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери предложение, в котором прошлое решение влияет на нынешнее состояние.",
+          "cue": "",
+          "stimulus": "We didn't order the replacement in time. We are still without the equipment today.",
+          "options": [
+            "If we'd ordered the replacement in time, we'd have the equipment now.",
+            "If we order a replacement today, we might have it by Friday.",
+            "If we'd ordered the replacement, we'd have received it last week."
+          ],
+          "accept": [
+            "If we'd ordered the replacement in time, we'd have the equipment now."
+          ],
+          "hint": "Третья фраза описывает возможный прошлый результат; вопрос о состоянии сейчас.",
+          "id": "b2_mixed_conditionals.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски контрфакты о прошлом и настоящем, затем предложи решение.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.2",
+          "cues": [
+            "What might have happened if we'd booked the equipment earlier?",
+            "How is that affecting us today?",
+            "But earlier booking wouldn't necessarily have solved every problem, would it?",
+            "What should we do about the session now?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Команда не зарезервировала оборудование заранее, теперь занятие приходится переносить. Обсуди причины и альтернативы; неизвестно, гарантировала ли бы ранняя бронь успех.",
+          "id": "b2_mixed_conditionals.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_wish_if_only",
+      "title": "Wish и if only: желания и сожаления",
+      "intro": "Поговорим о ситуациях, когда хочется, чтобы обстоятельства были другими, или чтобы человек изменил своё поведение.",
+      "goal": "Wish / if only + past form для настоящего, past perfect для прошлого, would для желаемого изменения.",
+      "outcomes": [
+        "en.b2.grammar.02.o02",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Wish и if only выражают желание, чтобы действительность была другой. I wish we had more time — жаль, что времени мало сейчас; прошедшая форма здесь не обозначает прошлое. I wish we'd started earlier — жаль, что не начали раньше; Past Perfect относится к прошлому. I wish they'd reply sooner — хочется, чтобы они отвечали быстрее; would часто относится к желаемому изменению поведения или ситуации, иногда передаёт раздражение. If only обычно усиливает эмоцию. Для реальной надежды на будущее естественно hope: I hope they'll reply tomorrow.",
+          "cue": "",
+          "stimulus": "I wish we had more time.\nIf only we'd started earlier.\nI wish they'd reply sooner.\nI hope they'll reply tomorrow.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_wish_if_only.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, которая выражает сожаление о уже принятом решении.",
+          "cue": "",
+          "stimulus": "I accepted the offer yesterday without checking the conditions.",
+          "options": [
+            "I hope the conditions are acceptable.",
+            "I wish I'd checked the conditions before accepting.",
+            "I wish they'd explain the conditions more clearly in future."
+          ],
+          "accept": [
+            "I wish I'd checked the conditions before accepting."
+          ],
+          "hint": "Сожаление о прошлом: wish + Past Perfect.",
+          "id": "b2_wish_if_only.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски. Вырази сожаление о прошлом, желание изменить настоящее и реальную надежду на будущее.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "Is there anything you regret about the course you chose?",
+            "What would you like to be different right now?",
+            "What could the organisers change?",
+            "What do you think will happen if you contact them?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Друг обсуждает неудачный выбор курса и хочет понять, что делать дальше. Можно говорить о вымышленной ситуации.",
+          "id": "b2_wish_if_only.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_modal_perfect",
+      "title": "Modal perfect: выводы, сожаления и критика",
+      "intro": "Разберём, как говорить о неизвестных причинах и оценивать прошлые поступки без необоснованной уверенности.",
+      "goal": "Modal + have + past participle: must have, might/could have, can't have, should have; вывод и оценка по контексту.",
+      "outcomes": [
+        "en.b2.grammar.02.o03",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Modal perfect — модальный глагол, have и третья форма. Must have означает сильный вывод о прошлом, а не доказанный факт: They must have missed the message. Might have или may have обозначают возможность. Can't have выражает вывод о невозможности: She can't have signed it yesterday; she was away. Should have часто выражает оценку прошлого поступка или сожаление: We should have checked the figures. Could have может обозначать и возможное прошлое событие, и неиспользованную возможность: We could have asked for help, but we didn't. Смотри на контекст, а не только на форму.",
+          "cue": "",
+          "stimulus": "They must have missed the message.\nThey might have received it late.\nWe should have checked the figures.\nWe could have asked for help, but we didn't.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_modal_perfect.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, которая сохраняет неопределённость причины.",
+          "cue": "",
+          "stimulus": "The report didn't arrive. The network was unstable, but nobody has checked the logs.",
+          "options": [
+            "The sender must have forgotten to send it.",
+            "The report might have been delayed by the network.",
+            "The report can't have been delayed by the network."
+          ],
+          "accept": [
+            "The report might have been delayed by the network."
+          ],
+          "hint": "Might have обозначает возможное объяснение, а не установленную причину.",
+          "id": "b2_modal_perfect.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски. Сформулируй предположения о прошлом, оцени действия и предложи проверку.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.2",
+          "cues": [
+            "Why do you think the report didn't reach us?",
+            "Can we conclude that the sender forgot to submit it?",
+            "What should we have done before the deadline?",
+            "What could we check now before drawing a conclusion?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "На встрече обсуждают пропавший отчёт. Известно только, что сеть работала нестабильно; журналы ещё не проверили. Не обвиняй конкретных людей без оснований.",
+          "id": "b2_modal_perfect.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_unnecessary_action",
+      "title": "Needn't have и didn't need to",
+      "intro": "Продолжим говорить о прошлом, но сосредоточимся на действиях, которые оказались необязательными.",
+      "goal": "Needn't have done — ненужное, но совершённое действие; didn't need to do — необходимости не было, факт действия зависит от контекста.",
+      "outcomes": [
+        "en.b2.grammar.02.o04",
+        "en.b2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Needn't have + третья форма обычно означает, что действие произошло, но оказалось ненужным. You needn't have printed the report — ты его распечатал, хотя не нужно было. Didn't need to + инфинитив говорит только об отсутствии необходимости: I didn't need to print it. Часто из контекста понятно, что человек не стал печатать, но сама форма не гарантирует этого: I didn't need to print it, but I did anyway. В разговоре о затратах это различие помогает понять, что действительно было сделано.",
+          "cue": "",
+          "stimulus": "You needn't have printed the report.\nI didn't need to print it, so I didn't.\nI didn't need to print it, but I did anyway.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_unnecessary_action.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, которая ясно сообщает: деньги действительно потратили, хотя это было необязательно.",
+          "cue": "",
+          "stimulus": "We paid for express delivery. Later we found out that standard delivery would have arrived in time.",
+          "options": [
+            "We needn't have paid for express delivery.",
+            "We didn't need to pay, so we didn't.",
+            "We had to pay for express delivery."
+          ],
+          "accept": [
+            "We needn't have paid for express delivery."
+          ],
+          "hint": "Needn't have прямо подразумевает совершённое, но ненужное действие.",
+          "id": "b2_unnecessary_action.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски. Уточни, какие расходы уже понесли, какие можно избежать и что входит в новый заказ.",
+          "target": "en.b2.speaking.02.o01",
+          "task_id": "task.en.b2.speaking.02.o01.case.1",
+          "cues": [
+            "We've already paid for express delivery on the first order. Was it necessary?",
+            "For the new order, standard delivery is available. Would you still pay extra?",
+            "Standard delivery doesn't include tracking. Is tracking essential?",
+            "What should we agree for this order?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты обсуждаешь вымышленный заказ с менеджером. Команда оплатила срочную доставку, хотя обычной было достаточно; новый заказ ещё не размещён.",
+          "id": "b2_unnecessary_action.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_science_evidence",
+      "title": "Научная лексика: связь, причина и надёжность",
+      "intro": "Перенесём модальность в обсуждение исследования. Научимся говорить о данных точно, не превращая связь в доказательство причины.",
+      "goal": "Correlation, causation, sample size, peer review: статистическая связь, причинность, размер выборки, экспертное рецензирование.",
+      "outcomes": [
+        "en.b2.lexis.01.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Correlation — статистическая связь между величинами; causation — причинно-следственная связь. The study found a correlation, but it did not establish causation — исследование обнаружило связь, но не доказало причину. Sample size — размер выборки, число наблюдений или участников в данном исследовании. Peer review — экспертное рецензирование научной работы; оно важно, но не гарантирует правильность каждого вывода. Эти выражения помогают аккуратно обсуждать исследования.",
+          "cue": "",
+          "stimulus": "The study found a correlation.\nThe data do not establish causation.\nThe sample size was small.\nThe paper underwent peer review.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_science_evidence.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери корректный вывод из описанного вымышленного исследования.",
+          "cue": "",
+          "stimulus": "A survey of 35 volunteers found that people who spent more time outdoors reported better sleep. No experiment was conducted.",
+          "options": [
+            "The survey proved that spending time outdoors improves sleep for everyone.",
+            "The survey found a correlation, but the small sample and design limit conclusions about causation.",
+            "Peer review means every conclusion must be correct."
+          ],
+          "accept": [
+            "The survey found a correlation, but the small sample and design limit conclusions about causation."
+          ],
+          "hint": "Связь в небольшой выборке не устанавливает причинность.",
+          "id": "b2_science_evidence.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски. Обсуди результаты и предложи следующий исследовательский шаг.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "What did the survey actually find?",
+            "Could we conclude that outdoor activities improve sleep?",
+            "Would peer review settle that question?",
+            "What study would help clarify the relationship?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Разговор о вымышленном опросе из 35 добровольцев. Обнаружена связь времени на улице и самооценки сна; причинность не установлена.",
+          "id": "b2_science_evidence.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_economy_media",
+      "title": "Экономика и новости: отделяем факт от интерпретации",
+      "intro": "Продолжим с экономической лексикой и формулировками, которые помогают проверять смысл новостного заголовка.",
+      "goal": "Inflation, economic downturn, public spending, consumer confidence, media coverage, misleading: экономические показатели и точность интерпретации.",
+      "outcomes": [
+        "en.b2.lexis.01.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Inflation — инфляция, рост общего уровня цен; если инфляция снизилась, это не обязательно означает, что цены упали. Economic downturn — экономический спад, а recession — рецессия; их не всегда употребляют как точные синонимы. Public spending — государственные расходы, consumer confidence — потребительская уверенность. Media coverage — освещение в СМИ. A misleading headline может ввести в заблуждение, даже если отдельная цифра верна. Сравни The rate of inflation fell и Prices fell: это разные утверждения.",
+          "cue": "",
+          "stimulus": "Inflation affects purchasing power.\nThe downturn affected employment.\nPublic spending increased.\nConsumer confidence fell.\nMedia coverage focused on the results.\nThe headline was misleading.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_economy_media.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери точное описание вымышленных данных.",
+          "cue": "",
+          "stimulus": "Last year prices rose by 6%. This year prices rose by 3%.",
+          "options": [
+            "Prices fell by 3% this year.",
+            "Inflation slowed, but prices continued to rise.",
+            "Prices stayed unchanged this year."
+          ],
+          "accept": [
+            "Inflation slowed, but prices continued to rise."
+          ],
+          "hint": "Рост цен замедлился, но не стал отрицательным.",
+          "id": "b2_economy_media.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, что показывают цифры, и предложи более точный заголовок.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.2",
+          "cues": [
+            "Does the headline accurately describe the figures?",
+            "Why could that distinction matter to households?",
+            "Could we infer that consumer confidence improved?",
+            "How would you rewrite the headline?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вымышленная новость: рост цен снизился с 6% до 3%; заголовок утверждает, что цены падают. Обсуди смысл, не делая выводов о реальной экономике.",
+          "id": "b2_economy_media.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_negotiation_constraints",
+      "title": "Переговоры: обязательные условия и гибкие параметры",
+      "intro": "Объединим изученные конструкции в переговорах о сроке, бюджете и качестве.",
+      "goal": "Negotiation: non-negotiable requirements, trade-offs, conditional offers, clarification and confirmation.",
+      "outcomes": [
+        "en.b2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Начинай переговоры с обязательных условий и того, чем можно поступиться. Our budget is fixed, but we're flexible on the delivery format. Затем уточни скрытые расходы: Does the quote include revisions? Условное предложение можно оформить так: We could accept a smaller scope, provided the deadline stays the same. Provided означает «при условии, что». Если предложение не подходит, объясни ограничение, а не соглашайся автоматически. В конце отдели согласованные условия от ожидающих подтверждения.",
+          "cue": "",
+          "stimulus": "Our budget is fixed, but we're flexible on the format.\nDoes the quote include revisions?\nWe could accept a smaller scope, provided the deadline stays the same.\nCould you confirm that in writing?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_negotiation_constraints.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, который сохраняет оба обязательных ограничения.",
+          "cue": "",
+          "stimulus": "Budget: €2,000 maximum. Deadline: 15 June. Offer: €2,300 by 15 June.",
+          "options": [
+            "We'll accept €2,300 and discuss the budget later.",
+            "Could you reduce the scope to bring the price within €2,000 while keeping 15 June as the deadline?",
+            "We can move the deadline to July without asking anyone."
+          ],
+          "accept": [
+            "Could you reduce the scope to bring the price within €2,000 while keeping 15 June as the deadline?"
+          ],
+          "hint": "И бюджет, и срок остаются обязательными.",
+          "id": "b2_negotiation_constraints.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Проведи переговоры по-английски, выясни условия и зафиксируй только то, что подтверждено.",
+          "target": "en.b2.speaking.02.o01",
+          "task_id": "task.en.b2.speaking.02.o01.case.2",
+          "cues": [
+            "Our initial quote is €2,300, with delivery on 15 June. What matters most to you?",
+            "We can remove the additional design mock-ups and lower the price to €1,950. Would that help?",
+            "The checks are included, but a second revision would cost €120.",
+            "Yes, one revision is included and we'll ask before any extra work. Delivery stays on 15 June."
+          ],
+          "closing": "That's correct. I'll put those terms in writing.",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты согласуешь вымышленный подряд: не более €2,000, крайний срок 15 июня, обязательна проверка качества. Предложение подрядчика сначала не подходит по цене.",
+          "id": "b2_negotiation_constraints.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_listening_positions",
+      "title": "Аудирование: позиции нескольких участников",
+      "intro": "Научимся следить за обсуждением, где люди согласны с целью, но предлагают разные способы её достижения.",
+      "goal": "Speaker → position → reason → condition; согласие с целью не равно согласию с методом.",
+      "outcomes": [
+        "en.b2.listening.01.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Когда слышишь дискуссию нескольких людей, делай короткие заметки по каждому участнику: кто говорит, какую позицию занимает, на что опирается и при каком условии согласится. Например: Ana wants longer opening hours because residents work late. Ben is concerned about staffing costs. Chris suggests a limited pilot. Если Бен готов поддержать пилот при фиксированном бюджете, это не означает, что он одобрил расширение во всех филиалах. Сначала разберём учебную стенограмму; отдельная аудиозапись с различимыми голосами нужна для проверки на слух.",
+          "cue": "",
+          "stimulus": "Ana — access for shift workers.\nBen — staffing costs and quality.\nChris — two-branch pilot.\nBen — support if the budget is capped.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_listening_positions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "По учебным репликам выбери границу согласия. Это чтение и подготовка к аудированию, а не проверка восприятия на слух.",
+          "cue": "",
+          "stimulus": "A: More residents could use the library if it stayed open later. B: I'm concerned about staffing costs. C: Let's pilot evening sessions at two branches. B: I'd support that if we cap the budget and review it in three months.",
+          "options": [
+            "All three agreed to extend hours at every branch immediately.",
+            "B conditionally supports a limited pilot, not a city-wide expansion.",
+            "C opposes evening sessions because demand is low."
+          ],
+          "accept": [
+            "B conditionally supports a limited pilot, not a city-wide expansion."
+          ],
+          "hint": "B поддерживает именно пилот при условиях бюджета и пересмотра.",
+          "id": "b2_listening_positions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи позиции по-английски и обсуди компромисс. Это разговор по разобранному тексту, не самостоятельное аудирование.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "What is A trying to achieve?",
+            "How is B's concern different from C's proposal?",
+            "Has B agreed to expand opening hours everywhere?",
+            "What should be measured during the pilot?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты обсудил учебные реплики о библиотеке. A хочет доступности, B ограничивает затраты, C предложил пилот двух филиалов; B согласен при бюджете и пересмотре через три месяца.",
+          "id": "b2_listening_positions.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_article_structure",
+      "title": "Чтение длинной статьи: тезис, аргументы, ограничения",
+      "intro": "Перейдём к более длинному тексту. Будем искать логику статьи, а не переводить каждое предложение.",
+      "goal": "Argument map: research question, evidence, limitations, alternative explanations, cautious conclusion.",
+      "outcomes": [
+        "en.b2.reading.01.o01",
+        "en.b2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При чтении статьи B2 сначала найди вопрос, вокруг которого построен текст. Затем по абзацам отдели наблюдения от их интерпретации. Слова yet, however, therefore и until часто помогают понять роль абзаца, но важен и сам смысл. Автор может считать первые данные обнадёживающими и одновременно не рекомендовать немедленное расширение проекта. Сохраняй эту степень уверенности в пересказе.",
+          "cue": "",
+          "stimulus": "Question → evidence → alternative explanations → limitations → next step.\nEncouraging evidence does not establish a definitive case.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_article_structure.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай статью и выбери, как изменился основной вопрос обсуждения.",
+          "cue": "",
+          "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
+          "options": [
+            "The debate shifted from whether longer hours are popular to what services libraries should provide.",
+            "The review established that every evening visitor was a new user.",
+            "The article concludes that public libraries should stop providing books."
+          ],
+          "accept": [
+            "The debate shifted from whether longer hours are popular to what services libraries should provide."
+          ],
+          "hint": "Третий абзац прямо формулирует изменение вопроса.",
+          "id": "b2_article_structure.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Вернись к статье и выбери пару ограничений первого исследования.",
+          "cue": "",
+          "stimulus": "A library after closing time\nWhen the city extended the opening hours of three public libraries, the policy was presented as a straightforward response to demand. Students needed somewhere quiet to work, shift workers found daytime opening hours inconvenient, and residents of small flats lacked space for private study. The first six-month review recorded more visits in the evening, especially near the railway station. Yet the figures did not reveal whether those visits represented new users or people who simply changed the time of their existing visits.\nStaff also reported a change in the nature of their work. Evening users were more likely to request help with online applications and less likely to borrow printed books. That meant the additional hours required not only lighting and security but trained staff who could assist with digital tasks. One branch introduced appointments for complex enquiries; another relied on volunteers. Neither arrangement was initially evaluated.\nThe debate has therefore shifted from whether longer hours are popular to what public libraries are expected to provide. Some councillors argue that the service should focus on books and reading. Others point out that access to digital services is now essential to everyday life. The two positions are not necessarily incompatible: a library can support both, provided that staffing and space are planned accordingly.\nA second trial will compare branches with different staffing models and gather information from people who currently do not use libraries. It will also examine costs per additional user rather than costs per visit. Until that work is completed, the first review offers grounds for cautious optimism, not a definitive case for expansion.",
+          "options": [
+            "The review could not distinguish new users from shifted visits, and staffing arrangements had not been evaluated.",
+            "There were no evening visits and no staffing costs.",
+            "The pilot compared all staffing models and measured costs per new user."
+          ],
+          "accept": [
+            "The review could not distinguish new users from shifted visits, and staffing arrangements had not been evaluated."
+          ],
+          "hint": "Ограничения описаны в первых двух абзацах; второй этап только запланирован.",
+          "id": "b2_article_structure.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни тезис, ограничения и следующий шаг по-английски, используя факты статьи.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "Why were the opening hours extended in the first place?",
+            "Why wasn't the rise in evening visits enough to justify expansion?",
+            "What other issue did staff raise?",
+            "What does the author recommend before further expansion?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Обсуждение прочитанной вымышленной статьи о продлении часов работы библиотек. Текст доступен для учебного разбора.",
+          "id": "b2_article_structure.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_decision_review",
+      "title": "Итог фазы: решения в условиях неопределённости",
+      "intro": "Объединим всё, что разобрали: сроки, контрфакты, выводы о прошлом, данные и условия соглашения.",
+      "goal": "Различать подтверждённое и предполагаемое; объяснять варианты по времени, бюджету и рискам; сохранять открытые вопросы.",
+      "outcomes": [
+        "en.b2.grammar.01.o03",
+        "en.b2.grammar.02.o01",
+        "en.b2.grammar.02.o03",
+        "en.b2.speaking.01.o01",
+        "en.b2.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В сложном обсуждении выбирай формы по смыслу. Had been testing показывает предшествующий процесс; will have completed — ожидаемый результат к сроку; if we'd started sooner, we'd be ready now — нереальное прошлое и настоящее; might have contributed — гипотеза о причине. В переговорах эти формы полезны, когда помогают различать установленное, возможное и условно согласованное. Не нужно вставлять их все в каждую реплику.",
+          "cue": "",
+          "stimulus": "Known fact: the review is incomplete.\nPossible cause: a delay might have affected the results.\nCounterfactual: if we'd started sooner, we'd be ready now.\nExpected result: we'll have completed the checks by Friday.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Если хочешь, уточни значение или попроси ещё один пример.",
+          "id": "b2_decision_review.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери точный итог по известным условиям.",
+          "cue": "",
+          "stimulus": "The team expects to finish the checks by Friday. The budget is capped. No final release date has been agreed.",
+          "options": [
+            "The checks are finished and Friday is the confirmed launch date.",
+            "The team expects to finish the checks by Friday within the agreed budget limit; the release date remains open.",
+            "The team cancelled all checks and agreed to exceed the budget."
+          ],
+          "accept": [
+            "The team expects to finish the checks by Friday within the agreed budget limit; the release date remains open."
+          ],
+          "hint": "Ожидание результата не равно завершению или подтверждённому запуску.",
+          "id": "b2_decision_review.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Согласуй по-английски реалистичный план, отреагируй на новый риск и зафиксируй открытый вопрос.",
+          "target": "en.b2.speaking.02.o01",
+          "task_id": "task.en.b2.speaking.02.o01.case.2",
+          "cues": [
+            "The full package costs €1,800, but the limited version costs €1,400. Which should we consider?",
+            "It covers the essential features, but we haven't completed all the checks yet.",
+            "We expect to finish on Sunday, although there may be a delay.",
+            "We can agree to €1,400 and the backup plan. We can't confirm a full release date yet."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вымышленный проект: бюджет €1,500, демонстрация нужна в понедельник, полный запуск не согласован. Поставщик предлагает ограниченный вариант за €1,400 и полный за €1,800. Проверка обязательна.",
+          "id": "b2_decision_review.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски позицию, сформулируй контрфакт и ответь на возражение.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.2",
+          "cues": [
+            "Why didn't you choose the full package?",
+            "If we'd had a larger budget, what could we have done differently?",
+            "Is the limited option definitely ready?",
+            "What would make you change your recommendation?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Можно попросить уточнение, не повторяя готовую фразу.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "После переговоров коллега спрашивает, почему не выбран полный пакет и что изменило бы решение.",
+          "id": "b2_decision_review.04"
+        }
+      ]
+    }
+  ]
+}

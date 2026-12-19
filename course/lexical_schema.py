@@ -1,6 +1,7 @@
 """Portable lexical teaching payloads and private scoring references."""
 import hashlib
 import json
+import re
 
 SENSE_FIELDS = {"id", "expression", "meaning_ru", "pos", "example", "register", "region",
                 "learning_target", "pronunciation_status", "provenance"}
@@ -10,6 +11,10 @@ PHASES = {"recognition": "recognition", "production": "controlled_production", "
 
 def nonempty(x):
     return isinstance(x, str) and bool(x.strip())
+
+def reveals_production_answer(prompt, reference):
+    return bool(re.search(r"(?<![A-Za-z])"+re.escape(reference)+r"(?![A-Za-z])",
+                          prompt,re.IGNORECASE))
 
 def check_lexical(payload, objectives):
     errors = []

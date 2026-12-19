@@ -24,7 +24,7 @@ def _board(lesson,kind,instruction,*,stimulus="",cue="",accept,hint,options=None
         fields["options"]=options
     _add(lesson,kind,**fields)
 
-def _numbers(course):
+def cardinal_senses(course):
     unit=course.lesson("en.a0.lexis.02.o01")
     senses=unit["senses"]
     special={"ноль":0,"десять":10,"двадцать":20,"сто":100}
@@ -41,7 +41,7 @@ def _numbers(course):
             raise ValueError("Unrecognized cardinal source")
         if n in result or not 0<=n<=100:
             raise ValueError("Duplicate or unsupported cardinal")
-        result[n]=sense["expression"]
+        result[n]=sense
     if set(result)!=set(range(101)):
         raise ValueError("Incomplete cardinal source")
     return result
@@ -52,7 +52,7 @@ def _numbers_lesson(course,recipe):
         from .lesson_planner import cardinal_words,normalize
     else:
         from lesson_planner import cardinal_words,normalize
-    words=_numbers(course)
+    words={n:sense["expression"] for n,sense in cardinal_senses(course).items()}
     lesson=_header(recipe)
     def word(n):
         if type(n) is not int or n not in words or normalize(words[n])!=cardinal_words(n):

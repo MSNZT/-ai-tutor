@@ -240,6 +240,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.020",
+      "expression": "capital",
+      "meaning_ru": "столица",
+      "pos": "noun",
+      "example": "Berlin is a capital.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.021",
+      "expression": "north",
+      "meaning_ru": "север",
+      "pos": "noun",
+      "example": "My town is in the north.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.022",
+      "expression": "south",
+      "meaning_ru": "юг",
+      "pos": "noun",
+      "example": "He lives in the south.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.02.o02.023",
+      "expression": "university",
+      "meaning_ru": "университет",
+      "pos": "noun",
+      "example": "This is a university.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -329,7 +377,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.005",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (имя (не фамилия)). What's your ___?",
+      "prompt": "Заполни пропуск по смыслу (имя (не фамилия)). I know your last name. What's your ___?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -347,7 +395,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.006",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (фамилия). Write your ___ here.",
+      "prompt": "Заполни пропуск по смыслу (фамилия). First name: Sam. Write your ___ here.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -401,7 +449,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.009",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (адрес проживания или почтовый адрес). Please write your ___.",
+      "prompt": "Заполни пропуск по смыслу (адрес проживания или почтовый адрес). Please write your home ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -419,7 +467,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.010",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (адрес электронной почты). Write your ___ here.",
+      "prompt": "Заполни пропуск по смыслу (адрес электронной почты). We need to email you. Write your ___ here.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -437,7 +485,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.011",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (улица). What is the name of your ___?",
+      "prompt": "Заполни пропуск по смыслу (улица). What is the name of the ___ where you live?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -455,7 +503,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.012",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (фамилия). Please write your ___ here.",
+      "prompt": "Заполни пропуск по смыслу (фамилия (одно слово, не last name)). Please write your ___ here.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -509,7 +557,7 @@
       "sense_id": "sense.en.a0.lexis.02.o02.015",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (из, родом из). She's ___ Poland.",
+      "prompt": "Заполни пропуск по смыслу (из, родом из). Her home country is Poland. She's ___ Poland.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -581,7 +629,79 @@
       "sense_id": "sense.en.a0.lexis.02.o02.019",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (гражданство, национальность (в анкетах)). What's your ___?",
+      "prompt": "Заполни пропуск по смыслу (гражданство (поле анкеты)). What's your ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.020.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.020",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Berlin is a capital.» объясни по-русски значение выражения «capital».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.020.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.020",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (столица). This city is the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.021.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.021",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «My town is in the north.» объясни по-русски значение выражения «north».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.021.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.021",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (север). We live in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.022.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.022",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «He lives in the south.» объясни по-русски значение выражения «south».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.022.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.022",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (юг). My home is in the ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.023.recognition",
+      "sense_id": "sense.en.a0.lexis.02.o02.023",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This is a university.» объясни по-русски значение выражения «university».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.02.o02.023.production",
+      "sense_id": "sense.en.a0.lexis.02.o02.023",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (университет). I am at a ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -590,7 +710,7 @@
       "sense_id": null,
       "phase": "transfer",
       "modality": "text",
-      "prompt": "Назови вымышленное имя, город и страну.",
+      "prompt": "Напиши по-английски три фразы о вымышленном человеке от его лица: имя, страна, город.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     }

@@ -21,11 +21,11 @@ else:
     from grammar_diagnostics import profile_ok
 
 class CourseSession:
-    def __init__(self,path,root=None,*,allow_draft=False,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
+    def __init__(self,path,root=None,*,allow_draft=False,capabilities=(),audio=None,synthesized_audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
         self.catalog=UnifiedDiagnostic(root,allow_draft=allow_draft)
         self.practice=MultimodalPracticeStore(path,PracticeCourse(self.catalog.package),
                                     clock=clock,retain_responses=retain_responses,
-                                    capabilities=capabilities,audio=audio,formative_voice=formative_voice,
+                                    capabilities=capabilities,audio=audio,synthesized_audio=synthesized_audio,formative_voice=formative_voice,
                                     capture_limit_seconds=capture_limit_seconds)
         self.diagnostics=UnifiedExposureStore(path,self.catalog,clock=clock,
                                               capabilities=capabilities,audio=audio)
@@ -45,31 +45,73 @@ class CourseSession:
         # the current phase. Keep it separate from independent evidence.
         result["guided"]={}
         result["guided_lexical_exposure"]=[]
+        result["guided_lexical_packs"]=[]
+        result["guided_skill_observations"]=[]
+        result["guided_conversation_observations"]=[]
+        result["guided_bank_reviews"]=[]
+        result["guided_transfer"]=[]
+        result["guided_adaptive_reviews"]=[]
+        result["guided_difficulties"]=[]
+        result["guided_reduced_steps"]=[]
         if (self.practice.course.package.root/"authoring"/"lessons"/"index.json").is_file():
             if __package__:
                 from .lesson_planner import route_registry
                 from .guided_alignment import load_alignment,exposure_snapshot
+                from .guided_vocabulary import load_vocabulary,vocabulary_snapshot
+                from .guided_lexical_packs import load_all_packs,GuidedLexicalPacks
             else:
                 from lesson_planner import route_registry
                 from guided_alignment import load_alignment,exposure_snapshot
+                from guided_vocabulary import load_vocabulary,vocabulary_snapshot
+                from guided_lexical_packs import load_all_packs,GuidedLexicalPacks
             registry=route_registry(self.practice.course)
             alignment=load_alignment(self.practice.course)
+            vocabulary={rid:links for level in ("A1","A2","B1","B2","C1")
+                        for rid,links in load_vocabulary(self.practice.course,level=level).items()}
+            packs={rid:items for level in ("A1","A2","B1","B2","C1")
+                   for rid,items in load_all_packs(self.practice.course,level=level).items()}
             for level,phases in self.practice.course.trajectory.items():
                 for phase in phases:
                     pid=phase["id"]
                     if (level,pid) not in registry:
                         break
                     planner=self.guided_planner(profile,level,pid)
-                    progress=planner.progress_snapshot()
+                    progress,observations,skills,components=planner.history_snapshot()
                     result["guided"][level]=progress
+                    result["guided_skill_observations"].extend(skills)
+                    result["guided_conversation_observations"].extend(components)
+                    result["guided_bank_reviews"].extend(planner.review.snapshot())
+                    if level in ("A1","A2","B1","B2","C1"):
+                        if __package__:
+                            from .guided_transfer import GuidedTransfer
+                        else:
+                            from guided_transfer import GuidedTransfer
+                        result["guided_transfer"].extend(GuidedTransfer(planner).snapshot())
+                    result["guided_adaptive_reviews"].extend(planner.adaptation.snapshot())
+                    result["guided_difficulties"].extend(planner.adaptation.difficulty_snapshot())
+                    result["guided_reduced_steps"].extend(planner.reduction.snapshot())
+                    lexical=GuidedLexicalPacks(planner,packs)
+                    result["guided_lexical_packs"].extend(lexical.snapshot())
                     result["guided_lexical_exposure"].extend(
-                        exposure_snapshot(planner.plan,planner.observations(),alignment))
-                    if progress["completed_steps"]!=progress["total_steps"]:
+                        exposure_snapshot(planner.plan,observations,alignment)+
+                        vocabulary_snapshot(planner.plan,observations,vocabulary)+lexical.exposures())
+                    if progress["completed_steps"]!=progress["total_steps"] or progress["pending_tutor_reply"]:
                         break
+        if __package__:
+            from .guided_lexical_catchup import lexical_coverage
+        else:
+            from guided_lexical_catchup import lexical_coverage
+        result["guided_lexical_coverage"]=lexical_coverage(self.practice.course,
+            (r["target"] for r in result["guided_lexical_exposure"]))
+        if __package__:
+            from .guided_contextual_recall import recall_snapshot
+        else:
+            from guided_contextual_recall import recall_snapshot
+        result["guided_contextual_recall"]=recall_snapshot(self.practice,profile)
         return result
     def abandon_practice(self,profile,attempt_id):
         return self.practice.abandon(profile,attempt_id)
-    def delete_profile(self,profile):
+    def delete_profile(self,profile,*,remove_ui_profile=False):
         """Delete both routes atomically; does not erase backups or external artifacts."""
         profile_ok(profile)
         with self.diagnostics._transaction() as db:
@@ -88,3 +130,27 @@ class CourseSession:
                 db.execute("DELETE FROM guided_deferred_steps WHERE profile=?",(profile,))
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_step_observations'").fetchone():
                 db.execute("DELETE FROM guided_step_observations WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_flexible_observations'").fetchone():
+                db.execute("DELETE FROM guided_flexible_observations WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_skill_observations'").fetchone():
+                db.execute("DELETE FROM guided_skill_observations WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_conversation_observations'").fetchone():
+                db.execute("DELETE FROM guided_conversation_observations WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_pending_reply'").fetchone():
+                db.execute("DELETE FROM guided_pending_reply WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_dialogue_drafts'").fetchone():
+                db.execute("DELETE FROM guided_dialogue_drafts WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_provider_resume'").fetchone():
+                db.execute("DELETE FROM guided_provider_resume WHERE profile=?",(profile,))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_bank_reviews'").fetchone():
+                db.execute("DELETE FROM guided_bank_reviews WHERE profile=?",(profile,))
+
+            for table in ("guided_contextual_recall","guided_lexical_catchup_offers","guided_lexical_pack_results","guided_transfer_results","guided_adaptive_reviews","guided_difficulties","guided_reduced_steps","guided_pedagogy_state","guided_review_assistance","guided_dialogue_learning","guided_acoustic_cues"):
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
+                    db.execute("DELETE FROM "+table+" WHERE profile=?",(profile,))
+            for table in ("ui_vocab_reviews","ui_vocab_pending","ui_pronunciation_practice","ui_pronunciation_pending","ui_pronunciation_settings","ui_profile_facts"):
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
+                    db.execute("DELETE FROM "+table+" WHERE profile=?",(profile,))
+            if remove_ui_profile:
+                db.execute("UPDATE ui_profile_state SET active=NULL WHERE active=?",(profile,))
+                db.execute("DELETE FROM ui_profiles WHERE id=?",(profile,))

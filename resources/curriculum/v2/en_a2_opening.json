@@ -1,0 +1,3037 @@
+{
+  "version": 2,
+  "language": "en",
+  "goals": [
+    {
+      "id": "en.pilot.goal.story-background",
+      "level": "A2",
+      "session_id": "en.pilot.46",
+      "module_id": "en.a2.stories",
+      "prerequisites": [
+        "en.pilot.goal.past-story"
+      ],
+      "outcome": "Описывать действие в процессе в прошлом",
+      "introduced_chunks": [
+        "was cooking",
+        "were waiting",
+        "was working"
+      ],
+      "independent_contexts": [
+        "Скажи, что в шесть готовил.",
+        "Скажи, что они ждали на станции в девять."
+      ],
+      "delayed_probe": "Скажи, что она работала в офисе.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.story-interruption",
+      "level": "A2",
+      "session_id": "en.pilot.46",
+      "module_id": "en.a2.stories",
+      "prerequisites": [
+        "en.pilot.goal.story-background",
+        "en.pilot.goal.past-irregular"
+      ],
+      "outcome": "Соединять фон и короткое событие",
+      "introduced_chunks": [
+        "when",
+        "while",
+        "arrive",
+        "arrived"
+      ],
+      "independent_contexts": [
+        "Скажи, что готовил, когда пришёл друг.",
+        "Скажи, что увидел друга, пока ждал."
+      ],
+      "delayed_probe": "Скажи, что она работала, когда ты пришёл.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.story-sequence",
+      "level": "A2",
+      "session_id": "en.pilot.47",
+      "module_id": "en.a2.stories",
+      "prerequisites": [
+        "en.pilot.goal.story-interruption",
+        "en.pilot.goal.past-story"
+      ],
+      "outcome": "Рассказать небольшую историю с неожиданным событием",
+      "introduced_chunks": [
+        "at first",
+        "suddenly",
+        "in the end",
+        "wait for …"
+      ],
+      "independent_contexts": [
+        "Расскажи: сначала ждал автобус, внезапно увидел друга, потом вы пошли в кафе.",
+        "Расскажи историю: готовил, пришёл друг, в итоге пообедали."
+      ],
+      "delayed_probe": "Расскажи, что сначала работал, затем пошёл домой.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-booking",
+      "level": "A2",
+      "session_id": "en.pilot.48",
+      "module_id": "en.a2.travel",
+      "prerequisites": [
+        "en.pilot.goal.transport-platform",
+        "en.pilot.goal.food-order"
+      ],
+      "outcome": "Сообщить о бронировании и уточнить детали",
+      "introduced_chunks": [
+        "booking",
+        "reservation",
+        "room",
+        "for two nights",
+        "Is breakfast included?"
+      ],
+      "independent_contexts": [
+        "Скажи, что у тебя бронь на две ночи.",
+        "Спроси, включён ли завтрак."
+      ],
+      "delayed_probe": "Скажи, что у тебя бронь на три ночи.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-checkin",
+      "level": "A2",
+      "session_id": "en.pilot.48",
+      "module_id": "en.a2.travel",
+      "prerequisites": [
+        "en.pilot.goal.travel-booking",
+        "en.pilot.goal.phone-number"
+      ],
+      "outcome": "Заселиться в отель и понять инструкции",
+      "introduced_chunks": [
+        "check in",
+        "passport",
+        "Could I check in, please?",
+        "first floor",
+        "second floor"
+      ],
+      "independent_contexts": [
+        "Вежливо попроси заселиться.",
+        "Уточни, на втором ли этаже номер."
+      ],
+      "delayed_probe": "Попроси показать паспорт в вымышленной ситуации.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-airport",
+      "level": "A2",
+      "session_id": "en.pilot.49",
+      "module_id": "en.a2.travel",
+      "prerequisites": [
+        "en.pilot.goal.travel-checkin",
+        "en.pilot.goal.transport-time"
+      ],
+      "outcome": "Понять информацию в аэропорту",
+      "introduced_chunks": [
+        "luggage",
+        "boarding pass",
+        "flight",
+        "gate",
+        "Where is gate …?"
+      ],
+      "independent_contexts": [
+        "Спроси, где выход пять.",
+        "Уточни время отправления рейса."
+      ],
+      "delayed_probe": "Спроси, где выход десять.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-lost",
+      "level": "A2",
+      "session_id": "en.pilot.50",
+      "module_id": "en.a2.travel-problem",
+      "prerequisites": [
+        "en.pilot.goal.travel-airport"
+      ],
+      "outcome": "Объяснить потерю вещи",
+      "introduced_chunks": [
+        "I’ve lost …",
+        "I can’t find …",
+        "Where did you last see it?"
+      ],
+      "independent_contexts": [
+        "Сообщи, что потерял посадочный талон.",
+        "Скажи, что не можешь найти сумку, последний раз видел её на станции."
+      ],
+      "delayed_probe": "Сообщи, что потерял телефон.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-delay",
+      "level": "A2",
+      "session_id": "en.pilot.50",
+      "module_id": "en.a2.travel-problem",
+      "prerequisites": [
+        "en.pilot.goal.travel-lost",
+        "en.pilot.goal.transport-time"
+      ],
+      "outcome": "Понять задержку и отмену рейса",
+      "introduced_chunks": [
+        "delayed",
+        "cancelled",
+        "refund",
+        "Is there another flight?"
+      ],
+      "independent_contexts": [
+        "Скажи, что рейс задержан и отправится в девять.",
+        "Спроси, есть ли другой поезд."
+      ],
+      "delayed_probe": "Спроси, можно ли получить возврат денег.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.travel-solution",
+      "level": "A2",
+      "session_id": "en.pilot.51",
+      "module_id": "en.a2.travel-problem",
+      "prerequisites": [
+        "en.pilot.goal.travel-delay"
+      ],
+      "outcome": "Договориться о решении проблемы",
+      "introduced_chunks": [
+        "broken",
+        "Could you help me?",
+        "Could I have another room?",
+        "replacement"
+      ],
+      "independent_contexts": [
+        "Объясни, что телефон сломан, попроси другой номер.",
+        "Уточни, можно ли получить замену."
+      ],
+      "delayed_probe": "Согласись на другой номер в девять.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.experience-ever",
+      "level": "A2",
+      "session_id": "en.pilot.52",
+      "module_id": "en.a2.experience",
+      "prerequisites": [
+        "en.pilot.goal.past-irregular",
+        "en.pilot.goal.travel-booking"
+      ],
+      "outcome": "Обменяться жизненным опытом",
+      "introduced_chunks": [
+        "Have you ever …?",
+        "I’ve been to …",
+        "I’ve never been there."
+      ],
+      "independent_contexts": [
+        "Скажи, что бывал в Испании, но не в Германии.",
+        "Спроси, бывал ли собеседник в Мадриде."
+      ],
+      "delayed_probe": "Скажи, что никогда не бывал в Берлине.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.experience-detail",
+      "level": "A2",
+      "session_id": "en.pilot.52",
+      "module_id": "en.a2.experience",
+      "prerequisites": [
+        "en.pilot.goal.experience-ever",
+        "en.pilot.goal.past-questions"
+      ],
+      "outcome": "Уточнить, когда произошло событие",
+      "introduced_chunks": [
+        "tried",
+        "last year",
+        "recently",
+        "When did you …?"
+      ],
+      "independent_contexts": [
+        "Скажи, что пробовал суши в прошлом году.",
+        "Спроси, когда собеседник был в Германии."
+      ],
+      "delayed_probe": "Спроси, пробовал ли он суши.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.experience-result",
+      "level": "A2",
+      "session_id": "en.pilot.53",
+      "module_id": "en.a2.experience",
+      "prerequisites": [
+        "en.pilot.goal.experience-detail"
+      ],
+      "outcome": "Сообщить о результате и незавершённом деле",
+      "introduced_chunks": [
+        "already",
+        "yet",
+        "just",
+        "I haven’t … yet"
+      ],
+      "independent_contexts": [
+        "Скажи, что купил билет, но ещё не забронировал номер.",
+        "Скажи, что только что приехал."
+      ],
+      "delayed_probe": "Спроси, купил ли собеседник уже билет.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.compare-options",
+      "level": "A2",
+      "session_id": "en.pilot.54",
+      "module_id": "en.a2.compare",
+      "prerequisites": [
+        "en.pilot.goal.shop-choice",
+        "en.pilot.goal.travel-booking"
+      ],
+      "outcome": "Сравнить два варианта",
+      "introduced_chunks": [
+        "comfortable",
+        "more comfortable",
+        "better",
+        "worse",
+        "faster",
+        "than"
+      ],
+      "independent_contexts": [
+        "Сравни: поезд дешевле, самолёт быстрее.",
+        "Скажи, что этот номер удобнее того."
+      ],
+      "delayed_probe": "Скажи, что гостиница лучше, но дороже.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.compare-best",
+      "level": "A2",
+      "session_id": "en.pilot.54",
+      "module_id": "en.a2.compare",
+      "prerequisites": [
+        "en.pilot.goal.compare-options"
+      ],
+      "outcome": "Выбрать лучший вариант",
+      "introduced_chunks": [
+        "the cheapest",
+        "the best",
+        "the most comfortable",
+        "option"
+      ],
+      "independent_contexts": [
+        "Скажи, что этот билет самый дешёвый.",
+        "Скажи, что тот номер самый удобный."
+      ],
+      "delayed_probe": "Спроси, какой вариант лучший.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.compare-enough",
+      "level": "A2",
+      "session_id": "en.pilot.55",
+      "module_id": "en.a2.compare",
+      "prerequisites": [
+        "en.pilot.goal.compare-best",
+        "en.pilot.goal.object-size"
+      ],
+      "outcome": "Объяснить, подходит ли вариант",
+      "introduced_chunks": [
+        "too …",
+        "… enough",
+        "as … as"
+      ],
+      "independent_contexts": [
+        "Скажи, что номер достаточно большой, но слишком дорогой.",
+        "Скажи, что сумка недостаточно большая."
+      ],
+      "delayed_probe": "Скажи, что поезда одинаково удобны.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.social-invite",
+      "level": "A2",
+      "session_id": "en.pilot.56",
+      "module_id": "en.a2.social",
+      "prerequisites": [
+        "en.pilot.goal.plans-invite",
+        "en.pilot.goal.leisure-questions"
+      ],
+      "outcome": "Пригласить присоединиться к компании",
+      "introduced_chunks": [
+        "join",
+        "invite",
+        "Would you like to join us?",
+        "I’d love to."
+      ],
+      "independent_contexts": [
+        "Пригласи собеседника присоединиться к вам в пятницу.",
+        "С удовольствием прими приглашение."
+      ],
+      "delayed_probe": "Пригласи присоединиться завтра.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.social-decline",
+      "level": "A2",
+      "session_id": "en.pilot.56",
+      "module_id": "en.a2.social",
+      "prerequisites": [
+        "en.pilot.goal.social-invite",
+        "en.pilot.goal.plans-change"
+      ],
+      "outcome": "Вежливо отказаться и предложить другой вариант",
+      "introduced_chunks": [
+        "I’m afraid I can’t.",
+        "unfortunately",
+        "Maybe another time?",
+        "Could we meet … instead?"
+      ],
+      "independent_contexts": [
+        "Вежливо откажись от встречи в пятницу.",
+        "Скажи, что занят, предложи другой раз."
+      ],
+      "delayed_probe": "Предложи воскресенье вместо первоначального дня.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.social-uncertainty",
+      "level": "A2",
+      "session_id": "en.pilot.57",
+      "module_id": "en.a2.social",
+      "prerequisites": [
+        "en.pilot.goal.social-decline"
+      ],
+      "outcome": "Обсудить неопределённость и подтвердить план",
+      "introduced_chunks": [
+        "might",
+        "I’m not sure yet.",
+        "I’ll let you know.",
+        "Are we still meeting …?"
+      ],
+      "independent_contexts": [
+        "Скажи, что, возможно, занят в пятницу и сообщишь позже.",
+        "Скажи, что пока не уверен."
+      ],
+      "delayed_probe": "Уточни, в силе ли встреча в шесть.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.health-duration",
+      "level": "A2",
+      "session_id": "en.pilot.58",
+      "module_id": "en.a2.health",
+      "prerequisites": [
+        "en.pilot.goal.health-questions",
+        "en.pilot.goal.experience-result"
+      ],
+      "outcome": "Описать длительность недомогания",
+      "introduced_chunks": [
+        "for two days",
+        "since Monday",
+        "I’ve had …"
+      ],
+      "independent_contexts": [
+        "Скажи, что голова болит два дня.",
+        "Скажи, что чувствуешь усталость с понедельника."
+      ],
+      "delayed_probe": "Скажи, что горло болит три дня.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.health-instructions",
+      "level": "A2",
+      "session_id": "en.pilot.58",
+      "module_id": "en.a2.health",
+      "prerequisites": [
+        "en.pilot.goal.health-duration",
+        "en.pilot.goal.health-appointment"
+      ],
+      "outcome": "Понять рекомендации и переспросить",
+      "introduced_chunks": [
+        "should",
+        "have to",
+        "come back",
+        "Do I have to …?"
+      ],
+      "independent_contexts": [
+        "Переспроси, нужно ли вернуться в пятницу.",
+        "Уточни, нужно ли вернуться в девять."
+      ],
+      "delayed_probe": "Скажи, что тебе рекомендовали отдохнуть, используя should.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-task",
+      "level": "A2",
+      "session_id": "en.pilot.59",
+      "module_id": "en.a2.work",
+      "prerequisites": [
+        "en.pilot.goal.work-schedule",
+        "en.pilot.goal.request-help"
+      ],
+      "outcome": "Понять и объяснить рабочую задачу",
+      "introduced_chunks": [
+        "task",
+        "report",
+        "deadline",
+        "finish … by …",
+        "send"
+      ],
+      "independent_contexts": [
+        "Объясни коллеге: проверь отчёт, затем отправь к пятнице.",
+        "Скажи, что нужно закончить задачу к понедельнику."
+      ],
+      "delayed_probe": "Назови срок: вторник в шесть.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-clarify",
+      "level": "A2",
+      "session_id": "en.pilot.59",
+      "module_id": "en.a2.work",
+      "prerequisites": [
+        "en.pilot.goal.work-task",
+        "en.pilot.goal.health-instructions"
+      ],
+      "outcome": "Уточнить требования и приоритеты",
+      "introduced_chunks": [
+        "must",
+        "need to",
+        "Which task should I do first?",
+        "Could you explain this?"
+      ],
+      "independent_contexts": [
+        "Уточни, какую задачу сделать первой.",
+        "Спроси, нужно ли отправить отчёт сегодня."
+      ],
+      "delayed_probe": "Попроси объяснить задачу.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-update",
+      "level": "A2",
+      "session_id": "en.pilot.60",
+      "module_id": "en.a2.work",
+      "prerequisites": [
+        "en.pilot.goal.work-clarify",
+        "en.pilot.goal.experience-result"
+      ],
+      "outcome": "Сообщить о ходе работы",
+      "introduced_chunks": [
+        "update",
+        "work on …",
+        "I need more time."
+      ],
+      "independent_contexts": [
+        "Скажи, что закончил отчёт, но ещё не отправил.",
+        "Сообщи, что работаешь над следующей задачей и нужно больше времени."
+      ],
+      "delayed_probe": "Скажи, что отчёт отправлен.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.decision-if",
+      "level": "A2",
+      "session_id": "en.pilot.61",
+      "module_id": "en.a2.decisions",
+      "prerequisites": [
+        "en.pilot.goal.social-uncertainty",
+        "en.pilot.goal.plans-going-to"
+      ],
+      "outcome": "Обсудить условие и последствия",
+      "introduced_chunks": [
+        "if",
+        "rain",
+        "late",
+        "stay at home",
+        "we’ll take …"
+      ],
+      "independent_contexts": [
+        "Скажи: если поезд опоздает, поедем автобусом.",
+        "Скажи: если будет дождь, останемся дома."
+      ],
+      "delayed_probe": "Скажи: если будешь свободен, присоединишься.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.decision-alternative",
+      "level": "A2",
+      "session_id": "en.pilot.61",
+      "module_id": "en.a2.decisions",
+      "prerequisites": [
+        "en.pilot.goal.decision-if",
+        "en.pilot.goal.compare-options"
+      ],
+      "outcome": "Выбрать запасной вариант",
+      "introduced_chunks": [
+        "We could …",
+        "otherwise",
+        "decide",
+        "possible"
+      ],
+      "independent_contexts": [
+        "Предложи автобус, если поезд слишком дорогой.",
+        "Предложи воскресенье как запасной день."
+      ],
+      "delayed_probe": "Предложи решить завтра.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.advice-options",
+      "level": "A2",
+      "session_id": "en.pilot.62",
+      "module_id": "en.a2.advice",
+      "prerequisites": [
+        "en.pilot.goal.decision-alternative"
+      ],
+      "outcome": "Попросить и дать бытовую рекомендацию",
+      "introduced_chunks": [
+        "What do you recommend?",
+        "You could …",
+        "You should …",
+        "Why don’t you …?"
+      ],
+      "independent_contexts": [
+        "Посоветуй поехать автобусом, потому что он дешевле.",
+        "Спроси, что собеседник рекомендует."
+      ],
+      "delayed_probe": "Предложи встретиться в воскресенье.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.advice-reason",
+      "level": "A2",
+      "session_id": "en.pilot.62",
+      "module_id": "en.a2.advice",
+      "prerequisites": [
+        "en.pilot.goal.advice-options"
+      ],
+      "outcome": "Объяснить причину и предложить другой способ",
+      "introduced_chunks": [
+        "try …ing",
+        "avoid",
+        "it depends on …",
+        "I suggest …ing"
+      ],
+      "independent_contexts": [
+        "Предложи поезд, потому что он удобнее.",
+        "Скажи, что выбор зависит от цены."
+      ],
+      "delayed_probe": "Предложи попробовать забронировать номер онлайн.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.opinion-prefer",
+      "level": "A2",
+      "session_id": "en.pilot.63",
+      "module_id": "en.a2.opinions",
+      "prerequisites": [
+        "en.pilot.goal.compare-enough",
+        "en.pilot.goal.advice-reason"
+      ],
+      "outcome": "Выразить предпочтение и причину",
+      "introduced_chunks": [
+        "I think …",
+        "I prefer …",
+        "in my opinion",
+        "reason"
+      ],
+      "independent_contexts": [
+        "Скажи, что предпочитаешь поезд, потому что он удобнее.",
+        "Выскажи мнение, что номер слишком дорогой."
+      ],
+      "delayed_probe": "Скажи, что автобус лучше, потому что дешевле.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.opinion-disagree",
+      "level": "A2",
+      "session_id": "en.pilot.63",
+      "module_id": "en.a2.opinions",
+      "prerequisites": [
+        "en.pilot.goal.opinion-prefer"
+      ],
+      "outcome": "Вежливо согласиться или возразить",
+      "introduced_chunks": [
+        "I agree.",
+        "I don’t quite agree.",
+        "although",
+        "on the other hand"
+      ],
+      "independent_contexts": [
+        "Вежливо возрази: поезд дешевле, но предпочитаешь самолёт.",
+        "Согласись, но отметь, что номер слишком дорогой."
+      ],
+      "delayed_probe": "Не совсем согласись и предложи автобус.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.spoken-reductions",
+      "level": "A2",
+      "session_id": "en.pilot.64",
+      "module_id": "en.a2.independent",
+      "prerequisites": [
+        "en.pilot.goal.plans-going-to",
+        "en.pilot.goal.want",
+        "en.pilot.goal.need",
+        "en.pilot.goal.decision-if"
+      ],
+      "outcome": "Понимать распространённые разговорные сокращения",
+      "introduced_chunks": [
+        "gonna",
+        "wanna",
+        "gotta"
+      ],
+      "independent_contexts": [
+        "Скажи нейтрально, что собираешься готовить, но сначала нужно в магазин.",
+        "Скажи, что хочешь домой и собираешься поехать автобусом."
+      ],
+      "delayed_probe": "Скажи, что тебе нужно идти и увидитесь завтра.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.independent-change",
+      "level": "A2",
+      "session_id": "en.pilot.65",
+      "module_id": "en.a2.independent",
+      "prerequisites": [
+        "en.pilot.goal.spoken-reductions",
+        "en.pilot.goal.story-sequence",
+        "en.pilot.goal.travel-solution",
+        "en.pilot.goal.experience-result",
+        "en.pilot.goal.social-uncertainty",
+        "en.pilot.goal.health-instructions",
+        "en.pilot.goal.work-update",
+        "en.pilot.goal.advice-reason",
+        "en.pilot.goal.opinion-disagree"
+      ],
+      "outcome": "Справиться с изменением ситуации в связном разговоре",
+      "introduced_chunks": [
+        "Did you say …?",
+        "We could … instead.",
+        "What time does it leave?"
+      ],
+      "independent_contexts": [
+        "Поезд отменили. Уточни время и предложи автобус.",
+        "Отчёт готов, но ещё не отправлен. Уточни срок и скажи, что отправишь завтра."
+      ],
+      "delayed_probe": "Встреча в пятницу отменяется. Предложи воскресенье в девять и попроси подтвердить.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "material": {
+    "en.pilot.goal.story-background": {
+      "model": "Past Continuous: was/were + глагол с -ing. I was cooking at six — В шесть я готовил. They were waiting at the station — Они ждали на станции. Это фон или действие в процессе в конкретный момент прошлого.",
+      "board": "was cooking — готовил (в процессе) / were waiting — ждали (в процессе) / was working — работал (в процессе)",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I was cooking at six.",
+          "answer": "Understands: cooking at 6. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "They were waiting at the station at nine.",
+          "answer": "Understands: waiting at station at 9. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "She was working in the office.",
+          "answer": "Understands: working in office. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что в шесть готовил.",
+          "audio": "",
+          "answer": "Uses past progressive for cooking at six."
+        },
+        {
+          "scene": "Скажи, что они ждали на станции в девять.",
+          "audio": "",
+          "answer": "Uses past progressive for waiting at nine."
+        },
+        {
+          "scene": "Скажи, что она работала в офисе.",
+          "audio": "",
+          "answer": "Uses past progressive for working."
+        }
+      ]
+    },
+    "en.pilot.goal.story-interruption": {
+      "model": "I was cooking when my friend arrived — Я готовил, когда пришёл друг. While I was waiting, I saw a friend — Пока я ждал, я увидел друга. When часто связывает событие с фоном, while — действия или фон во времени. Arrive — прибывать, приходить.",
+      "board": "when — когда / while — пока / arrive — прибывать / arrived — прибыл",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I was cooking when my friend arrived.",
+          "answer": "Understands: cooking when friend arrived. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "While I was waiting, I saw a friend.",
+          "answer": "Understands: waiting then saw friend. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "She was working when I arrived.",
+          "answer": "Understands: she working when speaker arrived. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что готовил, когда пришёл друг.",
+          "audio": "",
+          "answer": "Communicates ongoing cooking interrupted by arrival."
+        },
+        {
+          "scene": "Скажи, что увидел друга, пока ждал.",
+          "audio": "",
+          "answer": "Communicates waiting and seeing friend."
+        },
+        {
+          "scene": "Скажи, что она работала, когда ты пришёл.",
+          "audio": "",
+          "answer": "Communicates ongoing work and arrival."
+        }
+      ]
+    },
+    "en.pilot.goal.story-sequence": {
+      "model": "At first — сначала. Suddenly — внезапно. In the end — в конце концов. At first I was waiting for the bus. Suddenly I saw a friend. In the end we went to a café. Сочетай знакомые действия в прошлом с фоном и последовательностью.",
+      "board": "at first — сначала / suddenly — внезапно / in the end — в конце концов / wait for … — ждать …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "At first I was waiting for the bus. Suddenly I saw a friend. In the end we went to a café.",
+          "answer": "Understands: waiting bus saw friend went cafe. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I was cooking when my friend arrived. In the end we had lunch.",
+          "answer": "Understands: cooking friend arrived had lunch. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "At first I was working. Then I went home.",
+          "answer": "Understands: working then went home. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Расскажи: сначала ждал автобус, внезапно увидел друга, потом вы пошли в кафе.",
+          "audio": "",
+          "answer": "Narrates all three events with coherent time relations."
+        },
+        {
+          "scene": "Расскажи историю: готовил, пришёл друг, в итоге пообедали.",
+          "audio": "",
+          "answer": "Narrates cooking, arrival and lunch."
+        },
+        {
+          "scene": "Расскажи, что сначала работал, затем пошёл домой.",
+          "audio": "",
+          "answer": "Narrates work then home."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-booking": {
+      "model": "A booking или a reservation — бронирование. I have a booking for two nights — У меня бронь на две ночи. A room — номер или комната. Is breakfast included? — Завтрак включён? Included — включённый.",
+      "board": "booking — бронирование / reservation — бронирование / room — номер / комната / for two nights — на две ночи / Is breakfast included? — Завтрак включён?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have a booking for two nights.",
+          "answer": "Understands: booking two nights. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your room is ready. Breakfast is included.",
+          "answer": "Understands: room ready and breakfast included. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have a reservation for three nights.",
+          "answer": "Understands: reservation three nights. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что у тебя бронь на две ночи.",
+          "audio": "",
+          "answer": "Communicates booking for two nights."
+        },
+        {
+          "scene": "Спроси, включён ли завтрак.",
+          "audio": "",
+          "answer": "Asks if breakfast is included."
+        },
+        {
+          "scene": "Скажи, что у тебя бронь на три ночи.",
+          "audio": "",
+          "answer": "Communicates booking for three nights."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-checkin": {
+      "model": "Check in — зарегистрироваться при заселении. A passport — паспорт. Could I check in, please? — Можно заселиться? Could I see your passport, please? — Могу я посмотреть ваш паспорт? Your room is on the second floor — Ваш номер на втором этаже. First floor — первый этаж, second floor — второй этаж. Нумерация этажей в разных странах может различаться.",
+      "board": "check in — заселиться / зарегистрироваться / passport — паспорт / Could I check in, please? — Можно заселиться? / first floor — первый этаж / second floor — второй этаж",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Could I see your passport, please?",
+          "answer": "Understands: request to see passport. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your room is on the second floor.",
+          "answer": "Understands: room second floor. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your room is on the first floor.",
+          "answer": "Understands: room first floor. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Вежливо попроси заселиться.",
+          "audio": "",
+          "answer": "Politely asks to check in."
+        },
+        {
+          "scene": "Уточни, на втором ли этаже номер.",
+          "audio": "",
+          "answer": "Asks whether room is on second floor."
+        },
+        {
+          "scene": "Попроси показать паспорт в вымышленной ситуации.",
+          "audio": "",
+          "answer": "Politely requests passport in roleplay."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-airport": {
+      "model": "Luggage — багаж. A boarding pass — посадочный талон. A flight — рейс. A gate — выход на посадку. Where is gate five? — Где выход пять? Your flight leaves at seven — Ваш рейс отправляется в семь.",
+      "board": "luggage — багаж / boarding pass — посадочный талон / flight — рейс / gate — выход на посадку / Where is gate …? — Где выход …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your flight leaves at seven from gate five.",
+          "answer": "Understands: flight 7 gate 5. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Could I see your boarding pass, please?",
+          "answer": "Understands: request boarding pass. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your flight leaves at nine from gate ten.",
+          "answer": "Understands: flight 9 gate 10. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, где выход пять.",
+          "audio": "",
+          "answer": "Asks location of gate 5."
+        },
+        {
+          "scene": "Уточни время отправления рейса.",
+          "audio": "",
+          "answer": "Asks flight departure time."
+        },
+        {
+          "scene": "Спроси, где выход десять.",
+          "audio": "",
+          "answer": "Asks location of gate 10."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-lost": {
+      "model": "I’ve lost my bag — Я потерял сумку. I can’t find my passport — Не могу найти паспорт. Where did you last see it? — Где ты видел его в последний раз? Здесь Present Perfect сообщает о результате сейчас.",
+      "board": "I’ve lost … — Я потерял … / I can’t find … — Не могу найти … / Where did you last see it? — Где ты видел это в последний раз?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve lost my boarding pass.",
+          "answer": "Understands: lost boarding pass. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I can’t find my bag. I last saw it at the station.",
+          "answer": "Understands: cannot find bag, last seen at station. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve lost my phone.",
+          "answer": "Understands: lost phone. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Сообщи, что потерял посадочный талон.",
+          "audio": "",
+          "answer": "Reports lost boarding pass."
+        },
+        {
+          "scene": "Скажи, что не можешь найти сумку, последний раз видел её на станции.",
+          "audio": "",
+          "answer": "Reports missing bag and last location."
+        },
+        {
+          "scene": "Сообщи, что потерял телефон.",
+          "audio": "",
+          "answer": "Reports lost phone."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-delay": {
+      "model": "Delayed — задержан, cancelled — отменён. My flight is delayed — Мой рейс задержан. The train has been cancelled — Поезд отменён. Is there another flight? — Есть другой рейс? A refund — возврат денег.",
+      "board": "delayed — задержан / cancelled — отменён / refund — возврат денег / Is there another flight? — Есть другой рейс?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your flight is delayed. It leaves at nine.",
+          "answer": "Understands: flight delayed until nine. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train has been cancelled. There is another train at six.",
+          "answer": "Understands: train cancelled another at six. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your flight has been cancelled.",
+          "answer": "Understands: flight cancelled. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что рейс задержан и отправится в девять.",
+          "audio": "",
+          "answer": "Reports delay and new time."
+        },
+        {
+          "scene": "Спроси, есть ли другой поезд.",
+          "audio": "",
+          "answer": "Asks about another train."
+        },
+        {
+          "scene": "Спроси, можно ли получить возврат денег.",
+          "audio": "",
+          "answer": "Asks for a refund."
+        }
+      ]
+    },
+    "en.pilot.goal.travel-solution": {
+      "model": "Broken — сломанный. The phone in my room is broken — Телефон в номере сломан. Could you help me? — Не могли бы помочь? Could I have another room? — Можно другой номер? A replacement — замена. We can give you another room — Можем дать другой номер.",
+      "board": "broken — сломанный / Could you help me? — Не могли бы помочь? / Could I have another room? — Можно другой номер? / replacement — замена",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The phone is broken. We can give you another room.",
+          "answer": "Understands: broken phone another room offered. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen to the conversation. Tell me the problem and the solution. Можно по-русски.",
+          "audio": "I’m sorry, the phone in your room is broken. We can give you another room. It’s on the second floor. Breakfast is included.",
+          "answer": "Identifies broken phone, replacement room, second floor and breakfast included."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "You can have another room at nine.",
+          "answer": "Understands: another room at nine. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Объясни, что телефон сломан, попроси другой номер.",
+          "audio": "",
+          "answer": "Reports problem and requests another room."
+        },
+        {
+          "scene": "Уточни, можно ли получить замену.",
+          "audio": "",
+          "answer": "Requests replacement."
+        },
+        {
+          "scene": "Согласись на другой номер в девять.",
+          "audio": "",
+          "answer": "Accepts room at nine."
+        }
+      ]
+    },
+    "en.pilot.goal.experience-ever": {
+      "model": "Have you ever been to Spain? — Ты когда-нибудь был в Испании? I’ve been to Spain — Я был в Испании. I’ve never been there — Я никогда там не был. Have + третья форма глагола: опыт без указания конкретного времени.",
+      "board": "Have you ever …? — Ты когда-нибудь …? / I’ve been to … — Я был в … / I’ve never been there. — Я никогда там не был.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve been to Spain, but I’ve never been to Germany.",
+          "answer": "Understands: Spain visited Germany never. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Have you ever been to Madrid?",
+          "answer": "Understands: asks experience Madrid. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve never been to Berlin.",
+          "answer": "Understands: never Berlin. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что бывал в Испании, но не в Германии.",
+          "audio": "",
+          "answer": "Communicates both experiences."
+        },
+        {
+          "scene": "Спроси, бывал ли собеседник в Мадриде.",
+          "audio": "",
+          "answer": "Asks experience in Madrid."
+        },
+        {
+          "scene": "Скажи, что никогда не бывал в Берлине.",
+          "audio": "",
+          "answer": "Communicates never visiting Berlin."
+        }
+      ]
+    },
+    "en.pilot.goal.experience-detail": {
+      "model": "Have you ever tried sushi? — Ты пробовал суши? Yes, I have. I tried it last year — Да. Я попробовал их в прошлом году. Для конкретного завершённого времени — Past Simple. Last year — в прошлом году, recently — недавно.",
+      "board": "tried — пробовал / last year — в прошлом году / recently — недавно / When did you …? — Когда ты …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve tried sushi. I tried it last year.",
+          "answer": "Understands: tried sushi last year. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen. What has the person done, and when?",
+          "audio": "I’ve been to Germany. I went there last year. I had a booking for two nights. I’ve never been to Spain.",
+          "answer": "Identifies Germany last year, hotel two nights, no Spain visit. Accept Russian."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Have you ever tried sushi?",
+          "answer": "Understands: asks sushi experience. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что пробовал суши в прошлом году.",
+          "audio": "",
+          "answer": "Communicates experience with definite past time."
+        },
+        {
+          "scene": "Спроси, когда собеседник был в Германии.",
+          "audio": "",
+          "answer": "Asks when they visited Germany."
+        },
+        {
+          "scene": "Спроси, пробовал ли он суши.",
+          "audio": "",
+          "answer": "Asks whether ever tried sushi."
+        }
+      ]
+    },
+    "en.pilot.goal.experience-result": {
+      "model": "Already — уже, yet — ещё / уже в вопросе, just — только что. I’ve already bought a ticket. I haven’t bought a ticket yet. Have you booked a room yet? I’ve just arrived.",
+      "board": "already — уже / yet — ещё / уже / just — только что / I haven’t … yet — Я ещё не …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve already bought a ticket, but I haven’t booked a room yet.",
+          "answer": "Understands: ticket bought room not booked. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ve just arrived.",
+          "answer": "Understands: just arrived. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Have you bought a ticket yet?",
+          "answer": "Understands: asks if ticket bought yet. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что купил билет, но ещё не забронировал номер.",
+          "audio": "",
+          "answer": "Communicates completed and unfinished actions."
+        },
+        {
+          "scene": "Скажи, что только что приехал.",
+          "audio": "",
+          "answer": "Communicates just arriving."
+        },
+        {
+          "scene": "Спроси, купил ли собеседник уже билет.",
+          "audio": "",
+          "answer": "Asks about ticket status."
+        }
+      ]
+    },
+    "en.pilot.goal.compare-options": {
+      "model": "Comfortable — удобный. More comfortable — удобнее. Better — лучше, worse — хуже. The train is cheaper than the flight, but the flight is faster. Faster — быстрее. Than — чем.",
+      "board": "comfortable — удобный / more comfortable — удобнее / better — лучше / worse — хуже / faster — быстрее / than — чем",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train is cheaper than the flight, but the flight is faster.",
+          "answer": "Understands: train cheaper flight faster. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This room is more comfortable than that room.",
+          "answer": "Understands: this room more comfortable. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The hotel is better, but it’s more expensive.",
+          "answer": "Understands: hotel better more expensive. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Сравни: поезд дешевле, самолёт быстрее.",
+          "audio": "",
+          "answer": "Communicates both comparisons."
+        },
+        {
+          "scene": "Скажи, что этот номер удобнее того.",
+          "audio": "",
+          "answer": "Compares room comfort."
+        },
+        {
+          "scene": "Скажи, что гостиница лучше, но дороже.",
+          "audio": "",
+          "answer": "Communicates both comparisons."
+        }
+      ]
+    },
+    "en.pilot.goal.compare-best": {
+      "model": "The cheapest — самый дешёвый. The best — лучший. The most comfortable — самый удобный. This is the cheapest ticket. That room is the most comfortable. Which is the best option? Option — вариант.",
+      "board": "the cheapest — самый дешёвый / the best — лучший / the most comfortable — самый удобный / option — вариант",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This is the cheapest ticket.",
+          "answer": "Understands: cheapest ticket. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "That room is the most comfortable.",
+          "answer": "Understands: most comfortable room. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train is the best option.",
+          "answer": "Understands: train best option. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что этот билет самый дешёвый.",
+          "audio": "",
+          "answer": "Identifies cheapest ticket."
+        },
+        {
+          "scene": "Скажи, что тот номер самый удобный.",
+          "audio": "",
+          "answer": "Identifies most comfortable room."
+        },
+        {
+          "scene": "Спроси, какой вариант лучший.",
+          "audio": "",
+          "answer": "Asks for best option."
+        }
+      ]
+    },
+    "en.pilot.goal.compare-enough": {
+      "model": "Too expensive — слишком дорого. Big enough — достаточно большой. Not cheap enough — недостаточно дешёвый. As comfortable as — такой же удобный, как. This room is big enough, but it’s too expensive.",
+      "board": "too … — слишком … / … enough — достаточно … / as … as — такой же … как",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This room is big enough, but it’s too expensive.",
+          "answer": "Understands: room big enough too expensive. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The bag isn’t big enough.",
+          "answer": "Understands: bag not big enough. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This train is as comfortable as that train.",
+          "answer": "Understands: trains equally comfortable. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что номер достаточно большой, но слишком дорогой.",
+          "audio": "",
+          "answer": "Communicates size adequacy and excessive cost."
+        },
+        {
+          "scene": "Скажи, что сумка недостаточно большая.",
+          "audio": "",
+          "answer": "Communicates insufficient bag size."
+        },
+        {
+          "scene": "Скажи, что поезда одинаково удобны.",
+          "audio": "",
+          "answer": "Communicates equal comfort."
+        }
+      ]
+    },
+    "en.pilot.goal.social-invite": {
+      "model": "Would you like to join us? — Хочешь присоединиться к нам? We’re going to a café on Friday — Мы собираемся в кафе в пятницу. I’d love to — С удовольствием. Join — присоединиться, invite — приглашать.",
+      "board": "join — присоединиться / invite — приглашать / Would you like to join us? — Хочешь присоединиться к нам? / I’d love to. — С удовольствием.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We’re going to a café on Friday. Would you like to join us?",
+          "answer": "Understands: Friday café invitation. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’d love to join you.",
+          "answer": "Understands: accepts joining. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Would you like to join us tomorrow?",
+          "answer": "Understands: invitation tomorrow. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Пригласи собеседника присоединиться к вам в пятницу.",
+          "audio": "",
+          "answer": "Invites on Friday."
+        },
+        {
+          "scene": "С удовольствием прими приглашение.",
+          "audio": "",
+          "answer": "Accepts enthusiastically."
+        },
+        {
+          "scene": "Пригласи присоединиться завтра.",
+          "audio": "",
+          "answer": "Invites tomorrow."
+        }
+      ]
+    },
+    "en.pilot.goal.social-decline": {
+      "model": "I’m afraid I can’t — Боюсь, не смогу. Unfortunately, I’m busy — К сожалению, я занят. Maybe another time? — Может, в другой раз? Could we meet on Sunday instead? — Не могли бы встретиться в воскресенье?",
+      "board": "I’m afraid I can’t. — Боюсь, не смогу. / unfortunately — к сожалению / Maybe another time? — Может, в другой раз? / Could we meet … instead? — Не могли бы встретиться … вместо этого?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’d love to, but I’m afraid I can’t on Friday.",
+          "answer": "Understands: would like but cannot Friday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Unfortunately, I’m busy. Maybe another time?",
+          "answer": "Understands: busy suggests another time. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Could we meet on Sunday instead?",
+          "answer": "Understands: suggests Sunday instead. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Вежливо откажись от встречи в пятницу.",
+          "audio": "",
+          "answer": "Politely declines Friday."
+        },
+        {
+          "scene": "Скажи, что занят, предложи другой раз.",
+          "audio": "",
+          "answer": "Explains unavailability and suggests another time."
+        },
+        {
+          "scene": "Предложи воскресенье вместо первоначального дня.",
+          "audio": "",
+          "answer": "Proposes Sunday instead."
+        }
+      ]
+    },
+    "en.pilot.goal.social-uncertainty": {
+      "model": "I might be busy — Возможно, я буду занят. I’m not sure yet — Пока не уверен. I’ll let you know — Я дам знать. Are we still meeting at six? — Мы всё ещё встречаемся в шесть? Yes, see you then.",
+      "board": "might — возможно / I’m not sure yet. — Пока не уверен. / I’ll let you know. — Я дам знать. / Are we still meeting …? — Мы всё ещё встречаемся …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I might be busy on Friday. I’ll let you know.",
+          "answer": "Understands: might be busy Friday will inform. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’m not sure yet.",
+          "answer": "Understands: not certain yet. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Are we still meeting at six?",
+          "answer": "Understands: asks confirmation of six. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что, возможно, занят в пятницу и сообщишь позже.",
+          "audio": "",
+          "answer": "Communicates uncertainty and future update."
+        },
+        {
+          "scene": "Скажи, что пока не уверен.",
+          "audio": "",
+          "answer": "Communicates uncertainty."
+        },
+        {
+          "scene": "Уточни, в силе ли встреча в шесть.",
+          "audio": "",
+          "answer": "Asks to confirm meeting at six."
+        }
+      ]
+    },
+    "en.pilot.goal.health-duration": {
+      "model": "I’ve had a headache for two days — У меня болит голова два дня. I’ve felt tired since Monday — Я чувствую усталость с понедельника. For — длительность, since — начало периода. Это учебные вымышленные ситуации.",
+      "board": "for two days — два дня / since Monday — с понедельника / I’ve had … — У меня … (с некоторого времени)",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve had a headache for two days.",
+          "answer": "Understands: headache for two days. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve felt tired since Monday.",
+          "answer": "Understands: tired since Monday. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve had a sore throat for three days.",
+          "answer": "Understands: sore throat for three days. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что голова болит два дня.",
+          "audio": "",
+          "answer": "Communicates headache and duration."
+        },
+        {
+          "scene": "Скажи, что чувствуешь усталость с понедельника.",
+          "audio": "",
+          "answer": "Communicates tiredness and starting day."
+        },
+        {
+          "scene": "Скажи, что горло болит три дня.",
+          "audio": "",
+          "answer": "Communicates sore throat and duration."
+        }
+      ]
+    },
+    "en.pilot.goal.health-instructions": {
+      "model": "You should rest — Вам стоит отдохнуть. You have to come back on Friday — Вам нужно вернуться в пятницу. Do I have to come back? — Мне нужно вернуться? How often? — Как часто? В упражнении слушаем вымышленные инструкции, не даём медицинских рекомендаций.",
+      "board": "should — стоит / have to — нужно / необходимо / come back — вернуться / Do I have to …? — Мне нужно …?",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You should rest. You have to come back on Friday.",
+          "answer": "Understands: rest advised return Friday required. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You have to come back at nine.",
+          "answer": "Understands: return at 9 required. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You should rest today.",
+          "answer": "Understands: rest advised today. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Переспроси, нужно ли вернуться в пятницу.",
+          "audio": "",
+          "answer": "Asks whether return Friday is required."
+        },
+        {
+          "scene": "Уточни, нужно ли вернуться в девять.",
+          "audio": "",
+          "answer": "Asks if return at nine is required."
+        },
+        {
+          "scene": "Скажи, что тебе рекомендовали отдохнуть, используя should.",
+          "audio": "",
+          "answer": "Communicates advice to rest, not medical advice from tutor."
+        }
+      ]
+    },
+    "en.pilot.goal.work-task": {
+      "model": "A task — задача. A report — отчёт. A deadline — срок сдачи. I need to finish the report by Friday — Мне нужно закончить отчёт к пятнице. First check the report, then send it — Сначала проверь отчёт, потом отправь его.",
+      "board": "task — задача / report — отчёт / deadline — срок сдачи / finish … by … — закончить … к … / send — отправить",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "First check the report, then send it by Friday.",
+          "answer": "Understands: check then send report by Friday. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I need to finish the task by Monday.",
+          "answer": "Understands: finish task by Monday. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "The deadline is Tuesday at six.",
+          "answer": "Understands: deadline Tuesday 6. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Объясни коллеге: проверь отчёт, затем отправь к пятнице.",
+          "audio": "",
+          "answer": "Communicates both ordered actions and deadline."
+        },
+        {
+          "scene": "Скажи, что нужно закончить задачу к понедельнику.",
+          "audio": "",
+          "answer": "Communicates task and deadline."
+        },
+        {
+          "scene": "Назови срок: вторник в шесть.",
+          "audio": "",
+          "answer": "Communicates Tuesday at six deadline."
+        }
+      ]
+    },
+    "en.pilot.goal.work-clarify": {
+      "model": "Must — необходимо, need to — нужно. Which task should I do first? — Какую задачу сделать первой? Could you explain this? — Можете это объяснить? Do I need to send the report today? — Нужно отправить отчёт сегодня?",
+      "board": "must — необходимо / need to — нужно / Which task should I do first? — Какую задачу сделать первой? / Could you explain this? — Можете это объяснить?",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You must send the report today. You can finish the other task tomorrow.",
+          "answer": "Understands: report today other task tomorrow. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "First finish the report. Then check the other task.",
+          "answer": "Understands: report first then check other task. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You don’t need to send it today.",
+          "answer": "Understands: sending today not necessary. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Уточни, какую задачу сделать первой.",
+          "audio": "",
+          "answer": "Asks task priority."
+        },
+        {
+          "scene": "Спроси, нужно ли отправить отчёт сегодня.",
+          "audio": "",
+          "answer": "Asks if report must be sent today."
+        },
+        {
+          "scene": "Попроси объяснить задачу.",
+          "audio": "",
+          "answer": "Requests explanation politely."
+        }
+      ]
+    },
+    "en.pilot.goal.work-update": {
+      "model": "An update — обновление информации. I’ve finished the report — Я закончил отчёт. I haven’t sent it yet — Я ещё не отправил его. I’m working on the next task — Работаю над следующей задачей. I need more time — Мне нужно больше времени.",
+      "board": "update — обновление информации / work on … — работать над … / I need more time. — Мне нужно больше времени.",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve finished the report, but I haven’t sent it yet.",
+          "answer": "Understands: report finished not sent. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’m working on the next task. I need more time.",
+          "answer": "Understands: working on next task needs more time. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve sent the report.",
+          "answer": "Understands: report sent. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что закончил отчёт, но ещё не отправил.",
+          "audio": "",
+          "answer": "Communicates both status facts."
+        },
+        {
+          "scene": "Сообщи, что работаешь над следующей задачей и нужно больше времени.",
+          "audio": "",
+          "answer": "Communicates current work and need for time."
+        },
+        {
+          "scene": "Скажи, что отчёт отправлен.",
+          "audio": "",
+          "answer": "Communicates report sent."
+        }
+      ]
+    },
+    "en.pilot.goal.decision-if": {
+      "model": "If — если. If it rains, we’ll stay at home — Если пойдёт дождь, мы останемся дома. If the train is late, we’ll take a bus. В обычном First Conditional после if используем Present Simple, в результате часто will. Rain — идти о дожде, late — опаздывающий.",
+      "board": "if — если / rain — идти (о дожде) / late — опаздывающий / stay at home — остаться дома / we’ll take … — мы поедем / возьмём …",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "If it rains, we’ll stay at home.",
+          "answer": "Understands: rain condition stay home. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "If the train is late, we’ll take a bus.",
+          "answer": "Understands: late train take bus. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "If I’m free, I’ll join you.",
+          "answer": "Understands: free condition join. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи: если поезд опоздает, поедем автобусом.",
+          "audio": "",
+          "answer": "Communicates condition and bus alternative."
+        },
+        {
+          "scene": "Скажи: если будет дождь, останемся дома.",
+          "audio": "",
+          "answer": "Communicates rain condition and staying home."
+        },
+        {
+          "scene": "Скажи: если будешь свободен, присоединишься.",
+          "audio": "",
+          "answer": "Communicates availability condition and joining."
+        }
+      ]
+    },
+    "en.pilot.goal.decision-alternative": {
+      "model": "We could take a bus — Мы могли бы поехать автобусом. Otherwise — иначе. If the train is too expensive, we could take a bus. Let’s decide tomorrow — Давай решим завтра. Possible — возможный.",
+      "board": "We could … — Мы могли бы … / otherwise — иначе / decide — решать / possible — возможный",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "If the train is too expensive, we could take a bus.",
+          "answer": "Understands: expensive train bus option. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "We might meet on Friday. Otherwise, we could meet on Sunday.",
+          "answer": "Understands: Friday possible Sunday alternative. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "Let’s decide tomorrow.",
+          "answer": "Understands: decide tomorrow. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Предложи автобус, если поезд слишком дорогой.",
+          "audio": "",
+          "answer": "Communicates conditional alternative."
+        },
+        {
+          "scene": "Предложи воскресенье как запасной день.",
+          "audio": "",
+          "answer": "Suggests Sunday alternative."
+        },
+        {
+          "scene": "Предложи решить завтра.",
+          "audio": "",
+          "answer": "Suggests deciding tomorrow."
+        }
+      ]
+    },
+    "en.pilot.goal.advice-options": {
+      "model": "What do you recommend? — Что посоветуешь? You could take a bus — Можно поехать автобусом. You should leave at six — Стоит выехать в шесть. Why don’t you take the train? — Почему бы не поехать поездом? Используем советы о поездках и планах.",
+      "board": "What do you recommend? — Что посоветуешь? / You could … — Можно … / You should … — Стоит … / Why don’t you …? — Почему бы не …?",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You should leave at six because the train leaves at nine.",
+          "answer": "Understands: leave at six train nine. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "Why don’t you take the bus? It’s cheaper.",
+          "answer": "Understands: bus cheaper. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "You could meet on Sunday.",
+          "answer": "Understands: suggests Sunday meeting. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Посоветуй поехать автобусом, потому что он дешевле.",
+          "audio": "",
+          "answer": "Suggests bus with reason."
+        },
+        {
+          "scene": "Спроси, что собеседник рекомендует.",
+          "audio": "",
+          "answer": "Asks for recommendation."
+        },
+        {
+          "scene": "Предложи встретиться в воскресенье.",
+          "audio": "",
+          "answer": "Suggests Sunday."
+        }
+      ]
+    },
+    "en.pilot.goal.advice-reason": {
+      "model": "Try booking a room online — Попробуй забронировать номер онлайн. Avoid — избегать. It depends on the price — Это зависит от цены. I suggest taking the train because it’s more comfortable. После suggest часто используем -ing.",
+      "board": "try …ing — попробуй … / avoid — избегать / it depends on … — это зависит от … / I suggest …ing — я предлагаю …",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I suggest taking the train because it’s more comfortable.",
+          "answer": "Understands: train recommended for comfort. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "It depends on the price. The bus might be cheaper.",
+          "answer": "Understands: depends on price bus may be cheaper. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "Try booking a room online.",
+          "answer": "Understands: try booking online. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Предложи поезд, потому что он удобнее.",
+          "audio": "",
+          "answer": "Suggests train and reason."
+        },
+        {
+          "scene": "Скажи, что выбор зависит от цены.",
+          "audio": "",
+          "answer": "Communicates price dependency."
+        },
+        {
+          "scene": "Предложи попробовать забронировать номер онлайн.",
+          "audio": "",
+          "answer": "Suggests booking online."
+        }
+      ]
+    },
+    "en.pilot.goal.opinion-prefer": {
+      "model": "I think the train is better — Думаю, поезд лучше. I prefer the train because it’s more comfortable — Предпочитаю поезд, потому что он удобнее. In my opinion — По моему мнению. A reason — причина.",
+      "board": "I think … — Я думаю … / I prefer … — Я предпочитаю … / in my opinion — по моему мнению / reason — причина",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I prefer the train because it’s more comfortable.",
+          "answer": "Understands: prefers train comfort. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "In my opinion, this room is too expensive.",
+          "answer": "Understands: room too expensive. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I think the bus is better because it’s cheaper.",
+          "answer": "Understands: bus better cheaper. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что предпочитаешь поезд, потому что он удобнее.",
+          "audio": "",
+          "answer": "Expresses preference and reason."
+        },
+        {
+          "scene": "Выскажи мнение, что номер слишком дорогой.",
+          "audio": "",
+          "answer": "Expresses opinion about excessive price."
+        },
+        {
+          "scene": "Скажи, что автобус лучше, потому что дешевле.",
+          "audio": "",
+          "answer": "Expresses opinion and reason."
+        }
+      ]
+    },
+    "en.pilot.goal.opinion-disagree": {
+      "model": "I agree — Согласен. I don’t quite agree — Не совсем согласен. Although the train is cheaper, I prefer the flight — Хотя поезд дешевле, предпочитаю самолёт. On the other hand — С другой стороны. Можно не соглашаться, признавая аргумент собеседника.",
+      "board": "I agree. — Согласен. / I don’t quite agree. — Не совсем согласен. / although — хотя / on the other hand — с другой стороны",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "Although the train is cheaper, I prefer the flight.",
+          "answer": "Understands: train cheaper but prefers flight. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I agree. On the other hand, the room is too expensive.",
+          "answer": "Understands: agrees but room too expensive. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I don’t quite agree. I think the bus is better.",
+          "answer": "Understands: partial disagreement prefers bus. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Вежливо возрази: поезд дешевле, но предпочитаешь самолёт.",
+          "audio": "",
+          "answer": "Polite disagreement and contrast."
+        },
+        {
+          "scene": "Согласись, но отметь, что номер слишком дорогой.",
+          "audio": "",
+          "answer": "Acknowledges and raises price issue."
+        },
+        {
+          "scene": "Не совсем согласись и предложи автобус.",
+          "audio": "",
+          "answer": "Polite disagreement and bus alternative."
+        }
+      ]
+    },
+    "en.pilot.goal.spoken-reductions": {
+      "model": "В неформальной речи going to перед глаголом часто звучит как gonna, want to — wanna, have got to — gotta (часто I gotta). I’m gonna cook — I’m going to cook. I wanna go home — I want to go home. I gotta go — I have to go. Это разговорные варианты, не обязательные для твоей речи и не для формального письма. Gonna не заменяет going to перед местом: I’m going to Berlin.",
+      "board": "gonna — разговорное going to перед глаголом / wanna — разговорное want to / gotta — разговорное have got to",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’m gonna cook, but first I gotta go to the shop.",
+          "answer": "Understands: plans cooking must go shop first. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I wanna go home. I’m gonna take the bus.",
+          "answer": "Understands: wants home plans bus. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I gotta go. See you tomorrow.",
+          "answer": "Understands: has to leave sees tomorrow. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи нейтрально, что собираешься готовить, но сначала нужно в магазин.",
+          "audio": "",
+          "answer": "Communicates both meanings; standard forms fully accepted."
+        },
+        {
+          "scene": "Скажи, что хочешь домой и собираешься поехать автобусом.",
+          "audio": "",
+          "answer": "Communicates both meanings; no reduction required."
+        },
+        {
+          "scene": "Скажи, что тебе нужно идти и увидитесь завтра.",
+          "audio": "",
+          "answer": "Communicates need to leave and tomorrow farewell; no reduction required."
+        }
+      ]
+    },
+    "en.pilot.goal.independent-change": {
+      "model": "Когда ситуация меняется, сначала уточни факт, затем предложи решение и подтверди договорённость. For example: Did you say the train is cancelled? We could take a bus instead. What time does it leave? Используй уже знакомые выражения.",
+      "board": "Did you say …? — Вы сказали …? / We could … instead. — Вместо этого можно … / What time does it leave? — Во сколько отправляется?",
+      "listening": [
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "Sorry, the train has been cancelled. There’s a bus at six. It’s cheaper, but it takes more time.",
+          "answer": "Understands: train cancelled bus at six cheaper takes more time. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’ve finished the report, but I haven’t sent it yet. The deadline is tomorrow.",
+          "answer": "Understands: report finished not sent deadline tomorrow. Accept equivalent wording."
+        },
+        {
+          "scene": "Listen and tell me what you understood. Можно по-русски.",
+          "audio": "I’m afraid I can’t meet on Friday. Could we meet on Sunday at nine instead?",
+          "answer": "Understands: Friday unavailable Sunday nine proposed. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Поезд отменили. Уточни время и предложи автобус.",
+          "audio": "",
+          "answer": "Checks time and proposes bus."
+        },
+        {
+          "scene": "Отчёт готов, но ещё не отправлен. Уточни срок и скажи, что отправишь завтра.",
+          "audio": "",
+          "answer": "Checks deadline and communicates sending tomorrow."
+        },
+        {
+          "scene": "Встреча в пятницу отменяется. Предложи воскресенье в девять и попроси подтвердить.",
+          "audio": "",
+          "answer": "Proposes Sunday nine and seeks confirmation."
+        }
+      ]
+    }
+  },
+  "vocabulary": {
+    "story-background": [
+      [
+        "was cooking",
+        "готовил (в процессе)"
+      ],
+      [
+        "were waiting",
+        "ждали (в процессе)"
+      ],
+      [
+        "was working",
+        "работал (в процессе)"
+      ]
+    ],
+    "story-interruption": [
+      [
+        "when",
+        "когда"
+      ],
+      [
+        "while",
+        "пока"
+      ],
+      [
+        "arrive",
+        "прибывать"
+      ],
+      [
+        "arrived",
+        "прибыл"
+      ]
+    ],
+    "story-sequence": [
+      [
+        "at first",
+        "сначала"
+      ],
+      [
+        "suddenly",
+        "внезапно"
+      ],
+      [
+        "in the end",
+        "в конце концов"
+      ],
+      [
+        "wait for …",
+        "ждать …"
+      ]
+    ],
+    "travel-booking": [
+      [
+        "booking",
+        "бронирование"
+      ],
+      [
+        "reservation",
+        "бронирование"
+      ],
+      [
+        "room",
+        "номер / комната"
+      ],
+      [
+        "for two nights",
+        "на две ночи"
+      ],
+      [
+        "Is breakfast included?",
+        "Завтрак включён?"
+      ]
+    ],
+    "travel-checkin": [
+      [
+        "check in",
+        "заселиться / зарегистрироваться"
+      ],
+      [
+        "passport",
+        "паспорт"
+      ],
+      [
+        "Could I check in, please?",
+        "Можно заселиться?"
+      ],
+      [
+        "first floor",
+        "первый этаж"
+      ],
+      [
+        "second floor",
+        "второй этаж"
+      ]
+    ],
+    "travel-airport": [
+      [
+        "luggage",
+        "багаж"
+      ],
+      [
+        "boarding pass",
+        "посадочный талон"
+      ],
+      [
+        "flight",
+        "рейс"
+      ],
+      [
+        "gate",
+        "выход на посадку"
+      ],
+      [
+        "Where is gate …?",
+        "Где выход …?"
+      ]
+    ],
+    "travel-lost": [
+      [
+        "I’ve lost …",
+        "Я потерял …"
+      ],
+      [
+        "I can’t find …",
+        "Не могу найти …"
+      ],
+      [
+        "Where did you last see it?",
+        "Где ты видел это в последний раз?"
+      ]
+    ],
+    "travel-delay": [
+      [
+        "delayed",
+        "задержан"
+      ],
+      [
+        "cancelled",
+        "отменён"
+      ],
+      [
+        "refund",
+        "возврат денег"
+      ],
+      [
+        "Is there another flight?",
+        "Есть другой рейс?"
+      ]
+    ],
+    "travel-solution": [
+      [
+        "broken",
+        "сломанный"
+      ],
+      [
+        "Could you help me?",
+        "Не могли бы помочь?"
+      ],
+      [
+        "Could I have another room?",
+        "Можно другой номер?"
+      ],
+      [
+        "replacement",
+        "замена"
+      ]
+    ],
+    "experience-ever": [
+      [
+        "Have you ever …?",
+        "Ты когда-нибудь …?"
+      ],
+      [
+        "I’ve been to …",
+        "Я был в …"
+      ],
+      [
+        "I’ve never been there.",
+        "Я никогда там не был."
+      ]
+    ],
+    "experience-detail": [
+      [
+        "tried",
+        "пробовал"
+      ],
+      [
+        "last year",
+        "в прошлом году"
+      ],
+      [
+        "recently",
+        "недавно"
+      ],
+      [
+        "When did you …?",
+        "Когда ты …?"
+      ]
+    ],
+    "experience-result": [
+      [
+        "already",
+        "уже"
+      ],
+      [
+        "yet",
+        "ещё / уже"
+      ],
+      [
+        "just",
+        "только что"
+      ],
+      [
+        "I haven’t … yet",
+        "Я ещё не …"
+      ]
+    ],
+    "compare-options": [
+      [
+        "comfortable",
+        "удобный"
+      ],
+      [
+        "more comfortable",
+        "удобнее"
+      ],
+      [
+        "better",
+        "лучше"
+      ],
+      [
+        "worse",
+        "хуже"
+      ],
+      [
+        "faster",
+        "быстрее"
+      ],
+      [
+        "than",
+        "чем"
+      ]
+    ],
+    "compare-best": [
+      [
+        "the cheapest",
+        "самый дешёвый"
+      ],
+      [
+        "the best",
+        "лучший"
+      ],
+      [
+        "the most comfortable",
+        "самый удобный"
+      ],
+      [
+        "option",
+        "вариант"
+      ]
+    ],
+    "compare-enough": [
+      [
+        "too …",
+        "слишком …"
+      ],
+      [
+        "… enough",
+        "достаточно …"
+      ],
+      [
+        "as … as",
+        "такой же … как"
+      ]
+    ],
+    "social-invite": [
+      [
+        "join",
+        "присоединиться"
+      ],
+      [
+        "invite",
+        "приглашать"
+      ],
+      [
+        "Would you like to join us?",
+        "Хочешь присоединиться к нам?"
+      ],
+      [
+        "I’d love to.",
+        "С удовольствием."
+      ]
+    ],
+    "social-decline": [
+      [
+        "I’m afraid I can’t.",
+        "Боюсь, не смогу."
+      ],
+      [
+        "unfortunately",
+        "к сожалению"
+      ],
+      [
+        "Maybe another time?",
+        "Может, в другой раз?"
+      ],
+      [
+        "Could we meet … instead?",
+        "Не могли бы встретиться … вместо этого?"
+      ]
+    ],
+    "social-uncertainty": [
+      [
+        "might",
+        "возможно"
+      ],
+      [
+        "I’m not sure yet.",
+        "Пока не уверен."
+      ],
+      [
+        "I’ll let you know.",
+        "Я дам знать."
+      ],
+      [
+        "Are we still meeting …?",
+        "Мы всё ещё встречаемся …?"
+      ]
+    ],
+    "health-duration": [
+      [
+        "for two days",
+        "два дня"
+      ],
+      [
+        "since Monday",
+        "с понедельника"
+      ],
+      [
+        "I’ve had …",
+        "У меня … (с некоторого времени)"
+      ]
+    ],
+    "health-instructions": [
+      [
+        "should",
+        "стоит"
+      ],
+      [
+        "have to",
+        "нужно / необходимо"
+      ],
+      [
+        "come back",
+        "вернуться"
+      ],
+      [
+        "Do I have to …?",
+        "Мне нужно …?"
+      ]
+    ],
+    "work-task": [
+      [
+        "task",
+        "задача"
+      ],
+      [
+        "report",
+        "отчёт"
+      ],
+      [
+        "deadline",
+        "срок сдачи"
+      ],
+      [
+        "finish … by …",
+        "закончить … к …"
+      ],
+      [
+        "send",
+        "отправить"
+      ]
+    ],
+    "work-clarify": [
+      [
+        "must",
+        "необходимо"
+      ],
+      [
+        "need to",
+        "нужно"
+      ],
+      [
+        "Which task should I do first?",
+        "Какую задачу сделать первой?"
+      ],
+      [
+        "Could you explain this?",
+        "Можете это объяснить?"
+      ]
+    ],
+    "work-update": [
+      [
+        "update",
+        "обновление информации"
+      ],
+      [
+        "work on …",
+        "работать над …"
+      ],
+      [
+        "I need more time.",
+        "Мне нужно больше времени."
+      ]
+    ],
+    "decision-if": [
+      [
+        "if",
+        "если"
+      ],
+      [
+        "rain",
+        "идти (о дожде)"
+      ],
+      [
+        "late",
+        "опаздывающий"
+      ],
+      [
+        "stay at home",
+        "остаться дома"
+      ],
+      [
+        "we’ll take …",
+        "мы поедем / возьмём …"
+      ]
+    ],
+    "decision-alternative": [
+      [
+        "We could …",
+        "Мы могли бы …"
+      ],
+      [
+        "otherwise",
+        "иначе"
+      ],
+      [
+        "decide",
+        "решать"
+      ],
+      [
+        "possible",
+        "возможный"
+      ]
+    ],
+    "advice-options": [
+      [
+        "What do you recommend?",
+        "Что посоветуешь?"
+      ],
+      [
+        "You could …",
+        "Можно …"
+      ],
+      [
+        "You should …",
+        "Стоит …"
+      ],
+      [
+        "Why don’t you …?",
+        "Почему бы не …?"
+      ]
+    ],
+    "advice-reason": [
+      [
+        "try …ing",
+        "попробуй …"
+      ],
+      [
+        "avoid",
+        "избегать"
+      ],
+      [
+        "it depends on …",
+        "это зависит от …"
+      ],
+      [
+        "I suggest …ing",
+        "я предлагаю …"
+      ]
+    ],
+    "opinion-prefer": [
+      [
+        "I think …",
+        "Я думаю …"
+      ],
+      [
+        "I prefer …",
+        "Я предпочитаю …"
+      ],
+      [
+        "in my opinion",
+        "по моему мнению"
+      ],
+      [
+        "reason",
+        "причина"
+      ]
+    ],
+    "opinion-disagree": [
+      [
+        "I agree.",
+        "Согласен."
+      ],
+      [
+        "I don’t quite agree.",
+        "Не совсем согласен."
+      ],
+      [
+        "although",
+        "хотя"
+      ],
+      [
+        "on the other hand",
+        "с другой стороны"
+      ]
+    ],
+    "spoken-reductions": [
+      [
+        "gonna",
+        "разговорное going to перед глаголом"
+      ],
+      [
+        "wanna",
+        "разговорное want to"
+      ],
+      [
+        "gotta",
+        "разговорное have got to"
+      ]
+    ],
+    "independent-change": [
+      [
+        "Did you say …?",
+        "Вы сказали …?"
+      ],
+      [
+        "We could … instead.",
+        "Вместо этого можно …"
+      ],
+      [
+        "What time does it leave?",
+        "Во сколько отправляется?"
+      ]
+    ]
+  },
+  "marathons": [
+    {
+      "id": "en.pilot.marathon.10",
+      "level_ceiling": "A2",
+      "scenario": "Проблемы в поездке",
+      "language_policy": "English-first; Russian rescue on request; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.travel-lost",
+        "en.pilot.goal.travel-delay",
+        "en.pilot.goal.travel-solution",
+        "en.pilot.goal.travel-checkin",
+        "en.pilot.goal.travel-booking",
+        "en.pilot.goal.thanks"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.travel-lost",
+        "en.pilot.goal.travel-delay",
+        "en.pilot.goal.travel-solution",
+        "en.pilot.goal.travel-checkin",
+        "en.pilot.goal.travel-booking",
+        "en.pilot.goal.thanks"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        15
+      ],
+      "feedback": "Defer minor corrections; record observations.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.11",
+      "level_ceiling": "A2",
+      "scenario": "Жизненный опыт и выбор варианта",
+      "language_policy": "English-first; Russian rescue on request; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.experience-ever",
+        "en.pilot.goal.experience-detail",
+        "en.pilot.goal.experience-result",
+        "en.pilot.goal.compare-options",
+        "en.pilot.goal.compare-best",
+        "en.pilot.goal.compare-enough"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.experience-ever",
+        "en.pilot.goal.experience-detail",
+        "en.pilot.goal.experience-result",
+        "en.pilot.goal.compare-options",
+        "en.pilot.goal.compare-best",
+        "en.pilot.goal.compare-enough"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        15
+      ],
+      "feedback": "Defer minor corrections; record observations.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.12",
+      "level_ceiling": "A2",
+      "scenario": "Приглашение и согласование планов",
+      "language_policy": "English-first; Russian rescue on request; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.social-invite",
+        "en.pilot.goal.social-decline",
+        "en.pilot.goal.social-uncertainty",
+        "en.pilot.goal.plans-change",
+        "en.pilot.goal.farewell"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.social-invite",
+        "en.pilot.goal.social-decline",
+        "en.pilot.goal.social-uncertainty",
+        "en.pilot.goal.plans-change",
+        "en.pilot.goal.farewell"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        15
+      ],
+      "feedback": "Defer minor corrections; record observations.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.13",
+      "level_ceiling": "A2",
+      "scenario": "Рабочие задачи и изменения планов",
+      "language_policy": "English-first; Russian rescue on request; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.work-task",
+        "en.pilot.goal.work-clarify",
+        "en.pilot.goal.work-update",
+        "en.pilot.goal.decision-if",
+        "en.pilot.goal.decision-alternative"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.work-task",
+        "en.pilot.goal.work-clarify",
+        "en.pilot.goal.work-update",
+        "en.pilot.goal.decision-if",
+        "en.pilot.goal.decision-alternative"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        15
+      ],
+      "feedback": "Defer minor corrections; record observations.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.14",
+      "level_ceiling": "A2",
+      "scenario": "Выбор, советы и мнения",
+      "language_policy": "English-first; Russian rescue on request; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.advice-options",
+        "en.pilot.goal.advice-reason",
+        "en.pilot.goal.opinion-prefer",
+        "en.pilot.goal.opinion-disagree",
+        "en.pilot.goal.compare-options"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.advice-options",
+        "en.pilot.goal.advice-reason",
+        "en.pilot.goal.opinion-prefer",
+        "en.pilot.goal.opinion-disagree",
+        "en.pilot.goal.compare-options"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        15
+      ],
+      "feedback": "Defer minor corrections; record observations.",
+      "completion": "Communicative evidence, not duration."
+    }
+  ],
+  "marathon_plans": {
+    "en.pilot.marathon.10": [
+      [
+        "travel-lost",
+        "",
+        "Reports a familiar lost item.",
+        "Where did you last see it?"
+      ],
+      [
+        "travel-lost",
+        "Where did you last see it?",
+        "Communicates last known familiar location.",
+        ""
+      ],
+      [
+        "travel-delay",
+        "",
+        "Asks about another flight or train after delay or cancellation.",
+        "There is another train at six."
+      ],
+      [
+        "travel-solution",
+        "",
+        "Reports a familiar problem and requests a solution.",
+        "We can give you another room."
+      ],
+      [
+        "thanks",
+        "",
+        "Expresses thanks.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.11": [
+      [
+        "experience-ever",
+        "Have you ever been to Spain?",
+        "Communicates whether visited Spain.",
+        ""
+      ],
+      [
+        "experience-detail",
+        "",
+        "Asks when a familiar event happened or gives definite past detail.",
+        ""
+      ],
+      [
+        "experience-result",
+        "Have you bought a ticket yet?",
+        "Communicates ticket status.",
+        ""
+      ],
+      [
+        "compare-options",
+        "",
+        "Compares train and flight.",
+        ""
+      ],
+      [
+        "compare-best",
+        "",
+        "Chooses and justifies a familiar option.",
+        ""
+      ],
+      [
+        "compare-enough",
+        "",
+        "Explains suitability or excessive price.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.12": [
+      [
+        "social-invite",
+        "Would you like to join us on Friday?",
+        "Accepts or declines appropriately.",
+        ""
+      ],
+      [
+        "social-decline",
+        "",
+        "Politely declines and proposes another day.",
+        ""
+      ],
+      [
+        "social-uncertainty",
+        "Are we still meeting at six?",
+        "Confirms or communicates uncertainty.",
+        ""
+      ],
+      [
+        "farewell",
+        "Bye!",
+        "Suitable farewell.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.13": [
+      [
+        "work-task",
+        "",
+        "Explains a familiar task and deadline.",
+        ""
+      ],
+      [
+        "work-clarify",
+        "",
+        "Asks which task to do first.",
+        "First finish the report."
+      ],
+      [
+        "work-update",
+        "",
+        "Communicates current task status.",
+        ""
+      ],
+      [
+        "decision-alternative",
+        "",
+        "Suggests a familiar alternative.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.14": [
+      [
+        "advice-options",
+        "",
+        "Asks for a recommendation or offers one.",
+        "You could take the bus. It’s cheaper."
+      ],
+      [
+        "opinion-prefer",
+        "",
+        "Expresses a preference and reason.",
+        ""
+      ],
+      [
+        "opinion-disagree",
+        "",
+        "Politely responds to the alternative.",
+        ""
+      ],
+      [
+        "advice-reason",
+        "",
+        "Suggests a different familiar solution with reason.",
+        ""
+      ]
+    ]
+  },
+  "marathon_cues": {
+    "travel-lost": "Сообщи о потере.",
+    "travel-delay": "Уточни другой рейс или поезд.",
+    "travel-solution": "Попроси решить проблему.",
+    "thanks": "Поблагодари.",
+    "experience-detail": "Уточни, когда это произошло, или расскажи подробнее.",
+    "compare-options": "Compare the train and the flight.",
+    "compare-best": "Choose the best option.",
+    "compare-enough": "Explain if the option is good enough.",
+    "social-decline": "Suggest another day politely.",
+    "work-task": "Explain a task and its deadline.",
+    "work-clarify": "Ask which task to do first.",
+    "work-update": "Give an update on your work.",
+    "decision-alternative": "Suggest another option.",
+    "advice-options": "Ask for a recommendation.",
+    "opinion-prefer": "Say which option you prefer and why.",
+    "opinion-disagree": "Respond politely if you disagree.",
+    "advice-reason": "Suggest an alternative and explain why."
+  }
+}

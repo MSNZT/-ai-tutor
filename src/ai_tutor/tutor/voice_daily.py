@@ -186,11 +186,11 @@ class DailyVoiceLearning(VoiceLearning):
         except Exception:
             self.stop('error');raise
 
-    def submit(self,text=None, *, question=False,automatic=False):
+    def submit(self,text=None, *, question=False,automatic=False,visual=False):
         if self.day_mode and self.activity=='review' and automatic and self._route and self._route.action=='skip_reviews':
             if question or text is not None or not self.can_auto_send():raise ValueError('Нужно подтвердить расшифровку.')
             return self.skip_reviews()
-        if not self.day_mode or self.activity!='dialogue':return super().submit(text,question=question,automatic=automatic)
+        if not self.day_mode or self.activity!='dialogue':return super().submit(text,question=question,automatic=automatic,visual=visual)
         pending=self._pending()
         if self.draft is None:raise ValueError('Нет распознанного ответа.')
         if automatic and (question or text is not None or not self.can_auto_send()):raise ValueError('Нужно подтвердить расшифровку.')

@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "level": "A2",
+  "phases": {
+    "a2.phase.01": [
+      {
+        "id": "a2.transfer.01.interruption",
+        "kind": "listening",
+        "outcome": "en.a2.grammar.01.o01",
+        "instruction": "Послушай новую историю. Выбери, что происходило в тот момент, когда начался дождь.",
+        "audio": "Last Saturday, we were walking to the station when it started to rain. We stopped at a cafe and waited for the rain to stop.",
+        "options": [
+          "Шли к вокзалу.",
+          "Ждали в кафе.",
+          "Уже приехали домой."
+        ],
+        "answer": "Шли к вокзалу.",
+        "feedback": "We were walking to the station — действие в процессе. When it started to rain — событие на его фоне. После этого они остановились в кафе."
+      },
+      {
+        "id": "a2.transfer.01.story",
+        "kind": "writing",
+        "outcome": "en.a2.writing.01.o01",
+        "instruction": "Напиши по-английски короткий связный рассказ о поездке. Используй сведения на экране, но сам выбери формулировки и добавь впечатление. Ориентир — пять-шесть предложений.",
+        "stimulus": "В ПРОШЛУЮ СУББОТУ\n• ехал на поезде к другу;\n• в дороге получил сообщение: друг опаздывает;\n• решил подождать в кафе;\n• позже встретились и провели время вместе.\nКак ты себя чувствовал?",
+        "criteria": [
+          {
+            "id": "background",
+            "label": "Опиши поездку и событие на её фоне.",
+            "rubric": "Указывает поездку на поезде в прошлую субботу и полученное сообщение об опоздании друга. Использует понятную фоновую конструкцию Past Continuous с Past Simple для события или ясный эквивалент; для демонстрации формы нужен грамматически корректный Past Continuous."
+          },
+          {
+            "id": "sequence",
+            "label": "Свяжи решение подождать и встречу.",
+            "rubric": "Передаёт решение ждать в кафе и последующую встречу, соблюдая последовательность, используя хотя бы одну уместную временную связку."
+          },
+          {
+            "id": "feeling",
+            "label": "Добавь своё впечатление или эмоцию.",
+            "rubric": "Описывает понятную реакцию или эмоцию от поездки или встречи, допускаются разные впечатления."
+          },
+          {
+            "id": "coherence",
+            "label": "Проверь, читается ли текст как одна история.",
+            "rubric": "Связный короткий английский рассказ с понятными временными рамками и логикой. Допустимы небольшие ошибки, не мешающие пониманию; не требуется дословный образец."
+          }
+        ],
+        "review_tip": "В Past Continuous фон выражается was или were и формой с -ing. Past Simple подходит для отдельного события. Then, after that и finally помогают связать события, because и so — объяснить причины и результат."
+      },
+      {
+        "id": "a2.transfer.01.experience",
+        "kind": "writing",
+        "outcome": "en.a2.writing.01.o01",
+        "instruction": "Напиши по-английски сообщение знакомому о своём опыте и будущих планах. Представь, что уже был на музыкальном фестивале, расскажи, когда и что там делал, а затем предложи идею на следующий раз и объясни почему. Можно придумать детали.",
+        "stimulus": "Сообщение другу: опыт посещения фестиваля → конкретное прошлое событие → план на следующий раз и причина.",
+        "criteria": [
+          {
+            "id": "experience",
+            "label": "Сообщи об опыте.",
+            "rubric": "Понятно сообщает, что уже был на фестивале, используя корректный Present Perfect для опыта без законченной временной рамки."
+          },
+          {
+            "id": "past",
+            "label": "Расскажи конкретную деталь прошлого.",
+            "rubric": "Называет прошлое время (например, last summer, last year) и хотя бы одно осмысленное действие на фестивале в Past Simple."
+          },
+          {
+            "id": "plan",
+            "label": "Объясни будущий план и его причину.",
+            "rubric": "Предлагает осмысленный будущий план, связанный с фестивалем, используя подходящее выражение будущего и понятную причину."
+          },
+          {
+            "id": "coherence",
+            "label": "Соедини опыт, историю и план.",
+            "rubric": "Сообщение понятно, связно и адресовано знакомому. Допустимы краткие естественные формулировки и небольшие ошибки, не мешающие пониманию."
+          }
+        ],
+        "review_tip": "Present Perfect с have или has и третьей формой сообщает об опыте. Когда называешь конкретный законченный период, используй Past Simple. Для будущего выбирай going to, will или Present Continuous по смыслу."
+      },
+      {
+        "id": "a2.transfer.01.story_reading",
+        "kind": "reading",
+        "outcome": "en.a2.reading.01.o03",
+        "instruction": "Прочитай рассказ. Почему планы Розы изменились? Что она сделала вместо ожидания и как в итоге отнеслась к этому дню? Ответь по-английски своими словами (25–55 слов).",
+        "stimulus": "An unexpected afternoon",
+        "source_text": "On Sunday, Rosa planned to visit her sister in another town. She got to the station at eleven, but there were no trains until two because of work on the railway. At first, she was upset. She called her sister, who told her not to worry.\n\nRosa decided to walk around the town instead of waiting at the station. She found a small market and bought some fruit. Then she sat in a café and read a book. When she finally arrived at her sister's house, they made dinner together. Rosa said that her afternoon had been different from her plans, but she had enjoyed it.",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "cause",
+            "label": "Объясни, почему планы изменились.",
+            "rubric": "До двух не было поездов из-за работ на железной дороге."
+          },
+          {
+            "id": "events",
+            "label": "Назови, чем она занялась.",
+            "rubric": "Гуляла, посетила рынок или кафе; достаточно двух действий."
+          },
+          {
+            "id": "ending",
+            "label": "Передай её отношение к дню.",
+            "rubric": "День пошёл не по плану, но ей понравился."
+          }
+        ],
+        "review_tip": "Сначала найди причину изменения планов, затем действия и итог."
+      },
+      {
+        "id": "a2.transfer.01.garden_story",
+        "kind": "reading",
+        "outcome": "en.a2.reading.01.o03",
+        "instruction": "Прочитай рассказ. Почему растения сначала выглядели плохо? Как Оливер изменил уход за ними и что получилось к августу? Как он относится к дальнейшим попыткам? Ответь по-английски своими словами (25–55 слов).",
+        "stimulus": "The first tomatoes",
+        "source_text": "Last spring, Oliver decided to grow vegetables on his balcony. He had never done it before, so he bought a book and some seeds. At first, he watered the plants every morning, even when it was raining. The leaves started to turn yellow. His neighbour told him that the soil was too wet. Oliver changed his routine and checked the soil before adding water. By August, he had enough tomatoes to make dinner for two friends. He still made mistakes, but he wanted to try growing something different the following year.",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "cause",
+            "label": "Причина проблемы",
+            "rubric": "Слишком влажная почва из-за чрезмерного полива."
+          },
+          {
+            "id": "change",
+            "label": "Изменение ухода",
+            "rubric": "Проверял почву перед поливом."
+          },
+          {
+            "id": "result",
+            "label": "Результат",
+            "rubric": "Вырастил достаточно помидоров для ужина с двумя друзьями."
+          },
+          {
+            "id": "attitude",
+            "label": "Отношение",
+            "rubric": "Хочет попробовать выращивать что-то другое в следующем году, несмотря на ошибки."
+          }
+        ],
+        "review_tip": "Различай причину проблемы, совет соседа и результат."
+      }
+    ],
+    "a2.phase.02": [
+      {
+        "id": "a2.transfer.02.phone_purpose",
+        "kind": "listening",
+        "outcome": "en.a2.listening.01.o01",
+        "instruction": "Послушай голосовое сообщение. Выбери, зачем звонят и что нужно сделать.",
+        "audio": "Hello, this is Green Street Dental Clinic. I'm afraid Dr Brown won't be here on Tuesday, so we need to move your appointment. Could you call us back before five today to arrange another time?",
+        "options": [
+          "Подтвердить прежнюю запись во вторник.",
+          "Перенести запись; перезвонить до пяти сегодня.",
+          "Отменить лечение и прийти без записи."
+        ],
+        "answer": "Перенести запись; перезвонить до пяти сегодня.",
+        "feedback": "We need to move your appointment — запись нужно перенести. Call us back before five today — перезвонить до пяти сегодня."
+      },
+      {
+        "id": "a2.transfer.02.phone_details",
+        "kind": "listening",
+        "outcome": "en.a2.listening.02.o01",
+        "instruction": "Послушай сообщение о встрече. Выбери действующие день, время и место.",
+        "audio": "Hi, it's Emma from the walking club. Our Saturday walk will start at a quarter to eleven, not at ten. Please meet us outside the library, instead of at the bus station. Everything else is the same.",
+        "options": [
+          "Суббота, 10:45, у библиотеки.",
+          "Суббота, 10:00, у автовокзала.",
+          "Воскресенье, 11:15, у библиотеки."
+        ],
+        "answer": "Суббота, 10:45, у библиотеки.",
+        "feedback": "A quarter to eleven — без четверти одиннадцать, то есть 10:45. Outside the library instead of at the bus station — у библиотеки вместо автовокзала."
+      },
+      {
+        "id": "a2.transfer.02.service",
+        "kind": "listening",
+        "outcome": "en.a2.listening.01.o02",
+        "instruction": "Послушай ответ сотрудника проката. Выбери верное описание цены и условий.",
+        "audio": "You can rent a bicycle for twelve euros a day. A helmet is included in the price. You need to leave a twenty-euro deposit, but you'll get it back when you return the bike before six.",
+        "options": [
+          "Прокат 12 евро, шлем оплачивается отдельно, залог не возвращают.",
+          "Прокат 20 евро, шлем включён, вернуть велосипед можно в любое время.",
+          "Прокат 12 евро, шлем включён, залог 20 евро вернут при возврате до шести."
+        ],
+        "answer": "Прокат 12 евро, шлем включён, залог 20 евро вернут при возврате до шести.",
+        "feedback": "Twelve euros a day — 12 евро в день. A helmet is included — шлем включён. Залог в 20 евро вернут при возврате велосипеда до шести."
+      },
+      {
+        "id": "a2.transfer.02.booking_email",
+        "kind": "writing",
+        "outcome": "en.a2.writing.01.o02",
+        "instruction": "Напиши по-английски письмо в гостиницу. Запроси бронирование по сведениям на доске, уточни цену, заселение и отмену. Вежливо начни и закончи письмо. Сам выбери формулировки.",
+        "stimulus": "ПОЕЗДКА\nДва гостя, две отдельные кровати.\nС 12 по 14 июня, две ночи.\nБюджет до 85 евро за ночь.\nПрибытие около 21:00.\nУточнить цену, позднее заселение и возможность бесплатной отмены.",
+        "criteria": [
+          {
+            "id": "request",
+            "label": "Укажи даты, гостей и тип номера.",
+            "rubric": "Просит бронирование на 12–14 июня для двоих на две ночи, twin room или две отдельные кровати. Эквивалентные форматы даты допустимы."
+          },
+          {
+            "id": "price",
+            "label": "Уточни цену за ночь.",
+            "rubric": "Задаёт вопрос о цене за ночь. Может дополнительно указать бюджет 85 евро за ночь, но не предполагает неизвестную цену."
+          },
+          {
+            "id": "arrival",
+            "label": "Уточни возможность позднего заселения и бесплатной отмены.",
+            "rubric": "Спрашивает, можно ли заселиться около 21:00, и можно ли отменить бронь бесплатно. Не утверждает неизвестные условия."
+          },
+          {
+            "id": "tone",
+            "label": "Проверь вежливость и ясность письма.",
+            "rubric": "Понятный короткий запрос с приветствием, вежливыми вопросами и благодарностью или заключительной формулой. Небольшие ошибки допустимы."
+          }
+        ],
+        "review_tip": "В вежливых запросах подходят Could you tell me…? и Could you confirm…? В косвенном вопросе порядок слов прямой: what time we can check in. Укажи даты и существенные условия до завершения письма."
+      },
+      {
+        "id": "a2.transfer.02.recommendation",
+        "kind": "writing",
+        "outcome": "en.a2.pragmatics.02.o02",
+        "instruction": "Напиши по-английски сообщение другу. Сначала уточни недостающую деталь, затем предложи подходящий вариант поездки и объясни выбор. Предложи проверить наличие билетов.",
+        "stimulus": "Друг свободен после 12:00. Хочет добраться до музея не позднее 14:00, бюджет 10 евро на дорогу.\nАвтобус: 12:30, 45 минут, €4.\nПоезд: 12:15, 20 минут, €12.\nНеизвестно, откуда друг будет выезжать.",
+        "criteria": [
+          {
+            "id": "clarify",
+            "label": "Уточни, откуда друг выезжает или сможет ли он добраться до отправления.",
+            "rubric": "Задаёт релевантный вопрос о месте отправления, нахождении друга или возможности успеть к автобусу 12:30."
+          },
+          {
+            "id": "option",
+            "label": "Предложи подходящий автобус.",
+            "rubric": "Предлагает автобус в 12:30 за €4; правильно указывает прибытие 13:15 либо длительность 45 минут."
+          },
+          {
+            "id": "reason",
+            "label": "Объясни выбор с учётом времени и бюджета.",
+            "rubric": "Связывает предложение с бюджетом и сроком прибытия: поезд дороже €10, автобус успевает к 14:00. Принимаются естественные because/so/and и другие связные варианты."
+          },
+          {
+            "id": "uncertainty",
+            "label": "Предложи проверить наличие билетов.",
+            "rubric": "Явно предлагает проверить доступность билетов или сообщает, что доступность пока неизвестна; не выдумывает наличие билетов или место отправления."
+          }
+        ],
+        "review_tip": "Сначала спроси о недостающем условии. Затем предложи вариант с How about…? или We could… и объясни причину с because. Если ещё не знаешь наличие билетов, скажи We need to check."
+      },
+      {
+        "id": "a2.transfer.02.message_open",
+        "kind": "listening_open",
+        "outcome": "en.a2.listening.01.o01",
+        "instruction": "Зачем звонит человек? Что изменилось? Что нужно взять с собой и когда следует перезвонить? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Голосовое сообщение",
+        "audio": "Hi Maya, this is Ben from the language centre. I'm calling about your first class on Wednesday. We usually meet in room twelve, but the heating there isn't working, so please come to room eight on the ground floor instead. The class still starts at six in the evening. Bring a notebook and a pen; you don't need to buy the course book yet. If you can't come, please call us before noon on Tuesday. Our office is closed after that until Wednesday morning. See you soon!",
+        "criteria": [
+          {
+            "id": "purpose",
+            "label": "Объясни цель звонка.",
+            "rubric": "Информация о первом занятии в среду."
+          },
+          {
+            "id": "change",
+            "label": "Назови изменение и неизменившееся время.",
+            "rubric": "Кабинет 8 на первом/ground floor вместо 12; начало в 18:00."
+          },
+          {
+            "id": "materials",
+            "label": "Скажи, что взять.",
+            "rubric": "Блокнот и ручку; учебник пока не нужен."
+          },
+          {
+            "id": "callback",
+            "label": "Укажи условие и срок звонка.",
+            "rubric": "Если не сможет прийти, позвонить до полудня вторника."
+          }
+        ],
+        "review_tip": "Выдели отдельно место, время и условие."
+      }
+    ],
+    "a2.phase.03": [
+      {
+        "id": "a2.transfer.03.action",
+        "kind": "listening",
+        "outcome": "en.a2.listening.02.o02",
+        "instruction": "Послушай новое сообщение из ремонтной мастерской. Что нужно сделать?",
+        "audio": "Your phone is ready, but our shop closes early today. Please collect it before three and bring the repair number from your email.",
+        "options": [
+          "Забрать телефон до трёх и принести номер ремонта.",
+          "Позвонить после трёх.",
+          "Отправить телефон по почте."
+        ],
+        "answer": "Забрать телефон до трёх и принести номер ремонта.",
+        "feedback": "Collect it before three — забрать до трёх. Bring the repair number — принести номер ремонта."
+      },
+      {
+        "id": "a2.transfer.03.rules",
+        "kind": "listening",
+        "outcome": "en.a2.pragmatics.01.o01",
+        "instruction": "Послушай новые правила клуба. Что необязательно?",
+        "audio": "You must sign in at the front desk. You don't have to bring a towel because we provide them. Please don't leave your bag in the hallway.",
+        "options": [
+          "Отметиться у администратора.",
+          "Принести полотенце.",
+          "Не оставлять сумку в коридоре."
+        ],
+        "answer": "Принести полотенце.",
+        "feedback": "Don't have to bring a towel означает, что полотенце приносить необязательно."
+      },
+      {
+        "id": "a2.transfer.03.relay",
+        "kind": "listening",
+        "outcome": "en.a2.listening.02.o02",
+        "instruction": "Послушай новое голосовое сообщение. Как изменилось требуемое действие?",
+        "audio": "Hi, we can't open the document you sent. Please don't send another photo. Could you email the original file to our office before noon tomorrow?",
+        "options": [
+          "Прислать оригинальный файл по почте до полудня завтра.",
+          "Прислать ещё одну фотографию сегодня.",
+          "Прийти в офис завтра после обеда."
+        ],
+        "answer": "Прислать оригинальный файл по почте до полудня завтра.",
+        "feedback": "Email the original file — отправить исходный файл по электронной почте; before noon tomorrow — до полудня завтра."
+      },
+      {
+        "id": "a2.transfer.03.support",
+        "kind": "writing",
+        "outcome": "en.a2.writing.01.o03",
+        "instruction": "Напиши по-английски сообщение преподавателю. Объясни проблему, попроси подходящий вариант и укажи срок.",
+        "stimulus": "Задание готово. Сайт не принимает файл со вчерашнего вечера. Срок сдачи сегодня в 18:00. Ты можешь отправить файл по электронной почте.",
+        "criteria": [
+          {
+            "id": "problem",
+            "label": "Объясни проблему.",
+            "rubric": "Сообщает, что сайт не принимает готовый файл со вчерашнего вечера, либо передаёт эти факты естественным эквивалентом."
+          },
+          {
+            "id": "request",
+            "label": "Предложи альтернативу.",
+            "rubric": "Просит разрешения отправить файл по электронной почте или предлагает это как решение."
+          },
+          {
+            "id": "deadline",
+            "label": "Укажи срок.",
+            "rubric": "Ясно указывает срок сегодня в 18:00."
+          },
+          {
+            "id": "tone",
+            "label": "Соблюдай уместный тон.",
+            "rubric": "Сообщение вежливое и понятное преподавателю, допускаются разные приветствия и формулировки."
+          }
+        ],
+        "review_tip": "Начни с факта, затем Could I…? или Would it be possible to…? Укажи срок, чтобы объяснить срочность."
+      },
+      {
+        "id": "a2.transfer.03.return",
+        "kind": "writing",
+        "outcome": "en.a2.lexis.02.o02",
+        "instruction": "Напиши по-английски короткое сообщение в магазин: объясни проблему, скажи, что предпочитаешь, и уточни условия.",
+        "stimulus": "Два дня назад купил наушники. Один наушник не работает. Чек сохранился. Предпочитаешь обмен, если его нет — возврат денег.",
+        "criteria": [
+          {
+            "id": "fault",
+            "label": "Опиши покупку и неисправность.",
+            "rubric": "Указывает наушники, покупку два дня назад и неисправность одного наушника."
+          },
+          {
+            "id": "receipt",
+            "label": "Сообщи о чеке.",
+            "rubric": "Явно сообщает, что чек сохранился."
+          },
+          {
+            "id": "preference",
+            "label": "Объясни желаемое решение.",
+            "rubric": "Предпочитает обмен, а при отсутствии замены просит возврат денег."
+          },
+          {
+            "id": "request",
+            "label": "Уточни условия.",
+            "rubric": "Задаёт вежливый вопрос о возможности обмена или о порядке возврата, не утверждает неизвестные условия."
+          }
+        ],
+        "review_tip": "I'd prefer an exchange. If that's not possible, could I get a refund? — пример связки предпочтения и запасного варианта."
+      },
+      {
+        "id": "a2.transfer.03.rules_reading",
+        "kind": "reading",
+        "outcome": "en.a2.reading.02.o02",
+        "instruction": "Прочитай правила общей кухни. Объясни, что обязательно сделать до и после приготовления еды, чем можно пользоваться по желанию и что делать, если что-то сломалось. Ответь по-английски (25–55 слов).",
+        "stimulus": "Using the community kitchen",
+        "source_text": "The community kitchen is open to everyone who lives in the building. Please book a time before you use it. You can book online or write your name on the list next to the door.\n\nBring your own food. You must wash the dishes you use and clean the table before you leave. You can use the kitchen towels, but you don't have to. There are also paper towels in the cupboard.\n\nIf you break something, tell the building manager. Do not try to repair it yourself. The kitchen closes at nine in the evening, so please finish cooking by eight thirty.",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "before",
+            "label": "Назови обязательное действие до использования кухни.",
+            "rubric": "Заранее забронировать время любым указанным способом."
+          },
+          {
+            "id": "after",
+            "label": "Назови обязательные действия после еды.",
+            "rubric": "Вымыть использованную посуду и убрать стол."
+          },
+          {
+            "id": "optional",
+            "label": "Отличи необязательное действие.",
+            "rubric": "Кухонные полотенца можно использовать, но это не обязательно."
+          },
+          {
+            "id": "problem",
+            "label": "Объясни, кому сообщить о поломке.",
+            "rubric": "Сообщить управляющему, не чинить самостоятельно."
+          }
+        ],
+        "review_tip": "Обращай внимание на must, can и don't have to: они выражают разные степени обязательности."
+      },
+      {
+        "id": "a2.transfer.03.repair_open",
+        "kind": "listening_open",
+        "outcome": "en.a2.listening.02.o02",
+        "instruction": "Почему мастер не сможет прийти сегодня? Когда он придёт вместо этого? Что жильцу нужно сделать до визита? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Сообщение о ремонте",
+        "audio": "Hello, this is the repair company. We planned to send someone to look at your washing machine this afternoon, but our engineer is still working on another job. We can come tomorrow between ten and twelve. You don't need to wait at home all morning if you can leave a key with your neighbour. Please move the small table away from the washing machine before we arrive, so the engineer has enough space to work. If tomorrow isn't possible, send us a message before five today and we'll arrange another time.",
+        "criteria": [
+          {
+            "id": "reason",
+            "label": "Укажи причину переноса.",
+            "rubric": "Мастер ещё на другой работе."
+          },
+          {
+            "id": "appointment",
+            "label": "Назови новое время.",
+            "rubric": "Завтра с десяти до двенадцати."
+          },
+          {
+            "id": "preparation",
+            "label": "Передай необходимую подготовку.",
+            "rubric": "Отодвинуть маленький стол от стиральной машины."
+          },
+          {
+            "id": "alternative",
+            "label": "Укажи альтернативу, если время не подходит.",
+            "rubric": "Написать до пяти сегодня."
+          }
+        ],
+        "review_tip": "Различай обязательное действие и возможность оставить ключ соседу."
+      },
+      {
+        "id": "a2.transfer.03.return_policy",
+        "kind": "reading",
+        "outcome": "en.a2.reading.02.o02",
+        "instruction": "Прочитай правила возврата. В какой срок можно вернуть обычный товар? Чем отличается обмен размера от возврата из-за изменения решения? Что нужно сделать при получении повреждённого товара? Ответь по-английски своими словами (25–55 слов).",
+        "stimulus": "Online shop returns",
+        "source_text": "You can return most items within thirty days of delivery. Clothes must be clean and unused, and you must send them back with their original labels. If you ordered the wrong size, you can exchange the item for another size without paying for delivery. If you simply change your mind, you have to pay the return postage. For damaged items, contact our customer service team before sending anything back. Include a photo of the damage in your message. Once we receive an approved return, we usually send your money back within five working days.",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "deadline",
+            "label": "Срок",
+            "rubric": "30 дней с доставки."
+          },
+          {
+            "id": "exchange",
+            "label": "Обмен размера",
+            "rubric": "Бесплатная доставка при обмене."
+          },
+          {
+            "id": "change",
+            "label": "Передумал",
+            "rubric": "Покупатель платит за обратную отправку."
+          },
+          {
+            "id": "damage",
+            "label": "Повреждение",
+            "rubric": "Связаться с поддержкой до отправки и приложить фото."
+          }
+        ],
+        "review_tip": "Обрати внимание на разные условия после if."
+      }
+    ],
+    "a2.phase.04": [
+      {
+        "id": "a2.transfer.04.reduced",
+        "kind": "listening",
+        "outcome": "en.a2.phonology.02.o01",
+        "instruction": "Послушай новую разговорную реплику. Выбери её нейтральный смысл.",
+        "audio": "I'm gonna pick up my sister after class. D'you wanna come with us?",
+        "options": [
+          "Я собираюсь забрать сестру после занятия. Хочешь поехать с нами?",
+          "Я уже забрал сестру до занятия.",
+          "Я должен остаться на занятии с сестрой."
+        ],
+        "answer": "Я собираюсь забрать сестру после занятия. Хочешь поехать с нами?",
+        "feedback": "Gonna pick up — going to pick up, собираюсь забрать. Wanna come — want to come, хочешь поехать."
+      },
+      {
+        "id": "a2.transfer.04.informal",
+        "kind": "listening",
+        "outcome": "en.a2.lexis.03.o03",
+        "instruction": "Послушай новое сообщение друга и выбери, что он собирается делать.",
+        "audio": "Sorry, gotta run. I'm gonna catch the last bus. I'll call you tomorrow.",
+        "options": [
+          "Уйти на последний автобус и позвонить завтра.",
+          "Подождать первый автобус завтра.",
+          "Остаться и позвонить сейчас."
+        ],
+        "answer": "Уйти на последний автобус и позвонить завтра.",
+        "feedback": "Gotta run — пора уходить; gonna catch the last bus — собирается успеть на последний автобус."
+      },
+      {
+        "id": "a2.transfer.04.delivery",
+        "kind": "listening",
+        "outcome": "en.a2.integration.01.o01",
+        "instruction": "Послушай новое сообщение службы доставки. Выбери актуальные время и место, а также подходящий уточняющий вопрос.",
+        "audio": "Your delivery has been moved from Wednesday to Thursday afternoon, between two and four. Please meet our driver at the side entrance. We don't know if you'll be there.",
+        "options": [
+          "Четверг, 14–16, боковой вход. What should I do if I'm not there?",
+          "Среда, 14–16, главный вход. Where is the driver now?",
+          "Четверг, 12–14, боковой вход. Can I change the address?"
+        ],
+        "answer": "Четверг, 14–16, боковой вход. What should I do if I'm not there?",
+        "feedback": "Moved to Thursday — перенос на четверг. Between two and four — с двух до четырёх. Side entrance — боковой вход. Последний вопрос уточняет отсутствующую информацию."
+      },
+      {
+        "id": "a2.transfer.04.rules_reply",
+        "kind": "writing",
+        "outcome": "en.a2.integration.01.o02",
+        "instruction": "Прочитай правила и напиши по-английски короткое сообщение в офис. Соотнеси правило со своей ситуацией, попроси перенос и уточни, есть ли подходящее время.",
+        "stimulus": "COURSE OFFICE\nYou may change a workshop free of charge at least 48 hours before it starts. Later changes cost €8. Email your booking number and preferred day.\nСейчас понедельник утром. Семинар в четверг в 18:00. Номер R37. Ты не можешь прийти. Хочешь перенести на субботу после обеда.",
+        "criteria": [
+          {
+            "id": "situation",
+            "label": "Укажи свою ситуацию.",
+            "rubric": "Сообщает, что не может посетить семинар в четверг в 18:00, и указывает R37."
+          },
+          {
+            "id": "rule",
+            "label": "Учти срок бесплатного переноса.",
+            "rubric": "Просит бесплатный перенос или ясно ссылается на возможность бесплатного переноса при сроке не менее 48 часов; не утверждает, что должна быть доплата."
+          },
+          {
+            "id": "request",
+            "label": "Попроси подходящее время.",
+            "rubric": "Просит перенести занятие на субботу после обеда."
+          },
+          {
+            "id": "availability",
+            "label": "Уточни наличие места.",
+            "rubric": "Задаёт понятный вопрос, есть ли свободное время в субботу после обеда; не предполагает, что бронь уже изменена."
+          }
+        ],
+        "review_tip": "Could I change my booking…? — просьба о переносе. Is there a place available on…? — вопрос о доступности. Используй номер бронирования и срок из правил."
+      },
+      {
+        "id": "a2.transfer.04.email",
+        "kind": "writing",
+        "outcome": "en.a2.integration.01.o02",
+        "instruction": "Прочитай письмо и ответь по-английски. Предложи решение, которое соответствует правилам, и задай уточняющий вопрос.",
+        "stimulus": "Hi,\nYour library books are due on Friday. You can renew them online unless another reader has reserved them. The library is closed this weekend.\nThanks, Library team\nТы уезжаешь в четверг и возвращаешься во вторник. Хочешь продлить срок. Не знаешь, зарезервированы ли книги другими читателями.",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Объясни ситуацию.",
+            "rubric": "Сообщает об отъезде в четверг и возвращении во вторник, ясно объясняя, почему не сможет вернуть книги в пятницу."
+          },
+          {
+            "id": "solution",
+            "label": "Предложи продление.",
+            "rubric": "Просит продлить срок онлайн или спрашивает о возможности продления."
+          },
+          {
+            "id": "condition",
+            "label": "Уточни условие.",
+            "rubric": "Спрашивает, зарезервированы ли книги другим читателем, или уточняет, можно ли продлить их с учётом этого ограничения."
+          },
+          {
+            "id": "tone",
+            "label": "Ответь уместно и понятно.",
+            "rubric": "Пишет связное вежливое сообщение на английском, без утверждения неизвестного факта."
+          }
+        ],
+        "review_tip": "Use Could I renew…? для просьбы, и Are the books reserved? для уточнения. Не обещай действие, которое может быть недоступно."
+      },
+      {
+        "id": "a2.transfer.04.letter_reading",
+        "kind": "reading",
+        "outcome": "en.a2.reading.01.o01",
+        "instruction": "Прочитай письмо Мии. Объясни, почему она не поможет с покупками, когда сможет приехать, что предлагает принести и о чём спрашивает. Ответь по-английски (25–55 слов).",
+        "stimulus": "A message from a friend",
+        "source_text": "Hi Ben,\n\nThanks for inviting me to your birthday dinner! I'd love to come. I have to work on Saturday morning, so I won't be able to help you with the shopping. I finish at two and can be at your flat by four.\n\nI've got a chocolate cake at home. I can bring it if you haven't bought one yet. Just let me know. Also, my cousin is staying with me this weekend. Is it OK if she comes too? If there isn't enough room, she can visit another friend that evening.\n\nSee you soon,\nMia",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "work",
+            "label": "Объясни причину и время приезда.",
+            "rubric": "Работает утром в субботу; может приехать к четырём."
+          },
+          {
+            "id": "offer",
+            "label": "Передай предложение.",
+            "rubric": "Принести шоколадный торт, если Бен ещё не купил торт."
+          },
+          {
+            "id": "request",
+            "label": "Передай вопрос.",
+            "rubric": "Спрашивает, можно ли прийти с двоюродной сестрой."
+          }
+        ],
+        "review_tip": "Не путай время окончания работы с временем, когда Мия может приехать."
+      },
+      {
+        "id": "a2.transfer.04.parcel_open",
+        "kind": "listening_open",
+        "outcome": "en.a2.integration.01.o01",
+        "instruction": "Где и когда можно забрать посылку? Что нужно показать? Какой вопрос стоит задать, если получатель не может прийти лично? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Сообщение о посылке",
+        "audio": "Hello, this is a message from the delivery office. We tried to deliver your parcel this morning, but nobody was at home. You can collect it from the shop next to the post office on King Street. The shop is open until seven tonight and from nine to five tomorrow. Please bring a piece of identification and the number from your delivery message. We can keep the parcel until Friday. After that it will go back to the sender. If another person needs to collect it for you, please call us first, because there may be different rules.",
+        "criteria": [
+          {
+            "id": "collection",
+            "label": "Назови место и доступное время.",
+            "rubric": "Магазин рядом с почтой на King Street; сегодня до 19:00, завтра 9–17."
+          },
+          {
+            "id": "documents",
+            "label": "Укажи необходимые документы/данные.",
+            "rubric": "Удостоверение личности и номер из сообщения."
+          },
+          {
+            "id": "clarification",
+            "label": "Предложи уместный уточняющий вопрос.",
+            "rubric": "Может ли другой человек забрать посылку и что для этого нужно/какие правила."
+          }
+        ],
+        "review_tip": "Не угадывай правила для другого человека: их надо уточнить."
+      },
+      {
+        "id": "a2.transfer.04.course_email",
+        "kind": "reading",
+        "outcome": "en.a2.reading.01.o01",
+        "instruction": "Прочитай письмо. Что предлагает Элла? Какие условия курса важны (время, цена, оборудование)? Почему она пока не бронирует и что просит сделать Нину? Ответь по-английски своими словами (25–55 слов).",
+        "stimulus": "A weekend course",
+        "source_text": "Hi Nina,\nI found a photography course that we could do together next month. It takes place on three Sunday afternoons and costs £45 for all three classes. You don't need an expensive camera; a phone is fine. The first class is at the community centre, but the other two are outside if the weather is good. I'm free on the first two Sundays, though I may have to visit my parents on the last one. Could you check your calendar before I book anything? We need to register by Thursday.\nSee you soon,\nElla",
+        "word_range": [
+          25,
+          55
+        ],
+        "criteria": [
+          {
+            "id": "offer",
+            "label": "Предложение",
+            "rubric": "Вместе посетить фотокурс."
+          },
+          {
+            "id": "details",
+            "label": "Условия",
+            "rubric": "Три воскресных дня после полудня, £45 за все занятия, телефона достаточно."
+          },
+          {
+            "id": "uncertainty",
+            "label": "Причина неопределённости",
+            "rubric": "Возможно, Элла навестит родителей в последнее воскресенье."
+          },
+          {
+            "id": "request",
+            "label": "Просьба",
+            "rubric": "Проверить календарь до бронирования; регистрация до четверга."
+          }
+        ],
+        "review_tip": "Не путай цену всех занятий с ценой одного занятия."
+      }
+    ]
+  }
+}

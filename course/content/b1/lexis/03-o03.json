@@ -300,6 +300,102 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.025",
+      "expression": "mention",
+      "meaning_ru": "упомянуть",
+      "pos": "verb",
+      "example": "Please mention the date in your reply.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.026",
+      "expression": "recommend",
+      "meaning_ru": "рекомендовать",
+      "pos": "verb",
+      "example": "I recommend taking the earlier train.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.027",
+      "expression": "complain",
+      "meaning_ru": "жаловаться",
+      "pos": "verb",
+      "example": "Residents complain about the noise.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.028",
+      "expression": "contact",
+      "meaning_ru": "связаться с кем-либо",
+      "pos": "verb",
+      "example": "Please contact us if you need help.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.029",
+      "expression": "situation",
+      "meaning_ru": "ситуация",
+      "pos": "noun",
+      "example": "We need to understand the situation.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.030",
+      "expression": "consider",
+      "meaning_ru": "рассматривать, обдумывать",
+      "pos": "verb",
+      "example": "Please consider my suggestion.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.031",
+      "expression": "purpose",
+      "meaning_ru": "цель, назначение",
+      "pos": "noun",
+      "example": "What is the purpose of this meeting?",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.b1.lexis.03.o03.032",
+      "expression": "relevant",
+      "meaning_ru": "относящийся к делу, уместный",
+      "pos": "adjective",
+      "example": "Include the relevant information.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -732,6 +828,150 @@
       "phase": "production",
       "modality": "text",
       "prompt": "Заполни пропуск по смыслу (разобраться в вопросе). Our team will ___ and contact you.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.025.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.025",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please mention the date in your reply.» объясни по-русски значение выражения «mention».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.025.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.025",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (упомянуть). Don't forget to ___ the new address.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.026.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.026",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I recommend taking the earlier train.» объясни по-русски значение выражения «recommend».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.026.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.026",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (рекомендовать). Can you ___ a suitable course?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.027.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.027",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Residents complain about the noise.» объясни по-русски значение выражения «complain».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.027.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.027",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (жаловаться). Customers may ___ about the long wait.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.028.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.028",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please contact us if you need help.» объясни по-русски значение выражения «contact».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.028.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.028",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (связаться с кем-либо). You can ___ the office by email.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.029.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.029",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «We need to understand the situation.» объясни по-русски значение выражения «situation».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.029.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.029",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ситуация). How would you handle this ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.030.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.030",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please consider my suggestion.» объясни по-русски значение выражения «consider».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.030.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.030",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (рассматривать, обдумывать). We need to ___ all the options.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.031.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.031",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «What is the purpose of this meeting?» объясни по-русски значение выражения «purpose».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.031.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.031",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (цель, назначение). Explain the ___ of your message.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.032.recognition",
+      "sense_id": "sense.en.b1.lexis.03.o03.032",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Include the relevant information.» объясни по-русски значение выражения «relevant».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.b1.lexis.03.o03.032.production",
+      "sense_id": "sense.en.b1.lexis.03.o03.032",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (относящийся к делу, уместный). Please send any ___ documents.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

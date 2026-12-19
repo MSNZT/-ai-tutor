@@ -2,18 +2,16 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-VOICE="${AI_TUTOR_VOICE_ROOT:-$ROOT/../ai-tutor-voice}"
-if [[ ! -d "$VOICE" ]]; then
-  git fetch origin voice-first/phase-1
-  git worktree add --detach "$VOICE" FETCH_HEAD
-fi
+# Исторический Swift-клиент, не основной способ запуска.
+VOICE="${AI_TUTOR_VOICE_ROOT:-$ROOT}"
 VOICE="$(cd "$VOICE" && pwd)"
 if [[ ! -f "$VOICE/src/ai_tutor/inference/supertonic_tts.py" ]]; then
-  echo "Укажи рабочую голосовую ветку через AI_TUTOR_VOICE_ROOT." >&2
+  echo "Голосовой runtime не найден в src/ai_tutor." >&2
   exit 1
 fi
 if [[ ! -x "$VOICE/.venv/bin/python" ]]; then
-  (cd "$VOICE" && uv sync --locked)
+  echo "Сначала выполни bash scripts/setup.sh" >&2
+  exit 1
 fi
 mkdir -p "$VOICE/resources/models" "$VOICE/data/models"
 if [[ ! -f "$VOICE/resources/models/silero_vad.onnx" && -f "$ROOT/resources/models/silero_vad.onnx" ]]; then
@@ -25,11 +23,6 @@ fi
 if [[ ! -f "$VOICE/resources/models/silero_vad.onnx" ]]; then
   echo "Не найден silero_vad.onnx в $VOICE/resources/models. Используй файл из установленного голосового репетитора." >&2
   exit 1
-fi
-if [[ -z "${DEEPSEEK_API_KEY:-}" && -t 0 ]]; then
-  read -r -s -p 'DeepSeek API key (Enter — только Gemma): ' DEEPSEEK_API_KEY
-  printf '\n' >&2
-  export DEEPSEEK_API_KEY
 fi
 # Build a real app bundle so macOS can request microphone access.
 swift build --package-path "$ROOT/desktop" --product AITutorCourseBeta -c release

@@ -1,0 +1,453 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "thanks_and_sorry",
+      "title": "Вежливые реакции",
+      "goal": "Поблагодарим за помощь и извинимся в простой ситуации",
+      "intro": "Привет! Поблагодарим за помощь и извинимся в простой ситуации.",
+      "outcomes": [
+        "en.a0.lexis.01.o02",
+        "en.a0.lexis.04.o02"
+      ],
+      "steps": [
+        {
+          "id": "thanks_and_sorry.01",
+          "kind": "model",
+          "instruction": "Thank you — «спасибо». Послушай и повтори.",
+          "cue": "Thank you.",
+          "accept": [
+            "thank you"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.02",
+          "kind": "model",
+          "instruction": "Thanks — «спасибо в короткой разговорной форме». Послушай и повтори.",
+          "cue": "Thanks.",
+          "accept": [
+            "thanks"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.03",
+          "kind": "model",
+          "instruction": "Sorry — «извини или извините». Послушай и повтори.",
+          "cue": "Sorry.",
+          "accept": [
+            "sorry"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.04",
+          "kind": "model",
+          "instruction": "You're welcome — «пожалуйста в ответ на благодарность». Послушай и повтори.",
+          "cue": "You're welcome.",
+          "accept": [
+            "you're welcome"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.05",
+          "kind": "model",
+          "instruction": "Here you are — «вот, держи». Послушай и повтори.",
+          "cue": "Here you are.",
+          "accept": [
+            "here you are"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.06",
+          "kind": "recall",
+          "instruction": "Представь, ты передаёшь мне ручку. Сопроводи жест знакомой фразой.",
+          "cue": "",
+          "accept": [
+            "here you are"
+          ]
+        },
+        {
+          "id": "thanks_and_sorry.07",
+          "kind": "respond",
+          "instruction": "Тебе передали ручку. Поблагодари одним из знакомых способов.",
+          "cue": "Here you are.",
+          "accept": [
+            "thank you",
+            "thanks"
+          ],
+          "reply": "You're welcome."
+        },
+        {
+          "id": "thanks_and_sorry.08",
+          "kind": "recall",
+          "instruction": "Ты случайно задел чужую сумку. Скажи короткое извинение.",
+          "cue": "",
+          "accept": [
+            "sorry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair_repeat",
+      "title": "Попросить повторить",
+      "goal": "Научимся просить повторить реплику, когда её трудно расслышать",
+      "intro": "Привет! Научимся просить повторить реплику, когда её трудно расслышать.",
+      "outcomes": [
+        "en.a0.lexis.01.o03",
+        "en.a0.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "repair_repeat.01",
+          "kind": "model",
+          "instruction": "Repeat — «повторить». Послушай и повтори.",
+          "cue": "Repeat.",
+          "accept": [
+            "repeat"
+          ]
+        },
+        {
+          "id": "repair_repeat.02",
+          "kind": "model",
+          "instruction": "Please repeat — «Повтори, пожалуйста». Скажи это целиком.",
+          "cue": "Please repeat.",
+          "accept": [
+            "please repeat"
+          ]
+        },
+        {
+          "id": "repair_repeat.03",
+          "kind": "model",
+          "instruction": "Можно попросить и так: Say that again, please — «Скажи это ещё раз, пожалуйста». Повтори.",
+          "cue": "Say that again, please.",
+          "accept": [
+            "say that again please"
+          ]
+        },
+        {
+          "id": "repair_repeat.04",
+          "kind": "respond",
+          "instruction": "Представь, ты не расслышал мой вопрос. Попроси повторить его любым знакомым способом.",
+          "cue": "Where are you from?",
+          "accept": [
+            "please repeat",
+            "say that again please"
+          ],
+          "reply": "Where are you from?"
+        }
+      ]
+    },
+    {
+      "id": "repair_meaning",
+      "title": "Сообщить о непонимании",
+      "goal": "Научимся говорить, что реплика пока непонятна",
+      "intro": "Привет! Научимся говорить, что реплика пока непонятна.",
+      "outcomes": [
+        "en.a0.grammar.05.o03",
+        "en.a0.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "repair_meaning.01",
+          "kind": "model",
+          "instruction": "I don't understand значит «Я не понимаю». Здесь don't перед understand выражает отрицание. Повтори.",
+          "cue": "I don't understand.",
+          "accept": [
+            "i don't understand"
+          ]
+        },
+        {
+          "id": "repair_meaning.02",
+          "kind": "model",
+          "instruction": "Можно начать мягче: Sorry, I don't understand. Повтори.",
+          "cue": "Sorry, I don't understand.",
+          "accept": [
+            "sorry i don't understand"
+          ]
+        },
+        {
+          "id": "repair_meaning.03",
+          "kind": "model",
+          "instruction": "Если вопрос «Где ты?» непонятен, я могу спросить проще: Are you here? — «Ты здесь?»",
+          "cue": "Are you here?",
+          "accept": [
+            "are you here"
+          ]
+        },
+        {
+          "id": "repair_meaning.04",
+          "kind": "respond",
+          "instruction": "В учебной игре ты услышал реплику и не понял её смысл. Сообщи об этом вежливо.",
+          "cue": "Where are you?",
+          "accept": [
+            "i don't understand",
+            "sorry i don't understand"
+          ],
+          "reply": "Are you here?"
+        }
+      ]
+    },
+    {
+      "id": "short_forms",
+      "title": "Полные и короткие формы",
+      "goal": "Научимся сопоставлять знакомые полные формы с разговорными сокращениями",
+      "intro": "Привет! Научимся сопоставлять знакомые полные формы с разговорными сокращениями.",
+      "outcomes": [
+        "en.a0.lexis.04.o01"
+      ],
+      "steps": [
+        {
+          "id": "short_forms.01",
+          "kind": "model",
+          "instruction": "I am Sam и I'm Sam значат «Я Сэм». Сокращение I'm часто слышно в разговоре. Повтори.",
+          "cue": "I'm Sam.",
+          "accept": [
+            "i'm sam"
+          ]
+        },
+        {
+          "id": "short_forms.02",
+          "kind": "model",
+          "instruction": "You're here — короткая форма You are here. Значение: «Ты здесь». Повтори.",
+          "cue": "You're here.",
+          "accept": [
+            "you're here"
+          ]
+        },
+        {
+          "id": "short_forms.03",
+          "kind": "model",
+          "instruction": "В этом примере It's a pen значит то же, что It is a pen — «Это ручка». Повтори.",
+          "cue": "It's a pen.",
+          "accept": [
+            "it's a pen"
+          ]
+        },
+        {
+          "id": "short_forms.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай. Какая из фраз передаёт тот же смысл?",
+          "cue": "You're here.",
+          "accept": [
+            "You are here."
+          ],
+          "stimulus": "",
+          "options": [
+            "I am Sam.",
+            "You are here.",
+            "It is a pen."
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "short_forms.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай следующий вариант. Найди его полную форму.",
+          "cue": "It's a pen.",
+          "accept": [
+            "It is a pen."
+          ],
+          "stimulus": "",
+          "options": [
+            "I am Sam.",
+            "You are here.",
+            "It is a pen."
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        }
+      ]
+    },
+    {
+      "id": "meet_again",
+      "title": "Знакомство в новом месте",
+      "goal": "Поприветствуем нового одногруппника и ответим на вопрос о самочувствии",
+      "intro": "Привет! Поприветствуем нового одногруппника и ответим на вопрос о самочувствии.",
+      "outcomes": [
+        "en.a0.lexis.04.o02"
+      ],
+      "steps": [
+        {
+          "id": "meet_again.01",
+          "kind": "model",
+          "instruction": "How are you? — «как дела». Послушай и повтори.",
+          "cue": "How are you?",
+          "accept": [
+            "how are you"
+          ]
+        },
+        {
+          "id": "meet_again.02",
+          "kind": "model",
+          "instruction": "I'm fine — «у меня всё хорошо». Послушай и повтори.",
+          "cue": "I'm fine.",
+          "accept": [
+            "i'm fine"
+          ]
+        },
+        {
+          "id": "meet_again.03",
+          "kind": "model",
+          "instruction": "Have a nice day — «хорошего дня». Послушай и повтори.",
+          "cue": "Have a nice day.",
+          "accept": [
+            "have a nice day"
+          ]
+        },
+        {
+          "id": "meet_again.04",
+          "kind": "model",
+          "instruction": "Nice to meet you — «приятно познакомиться». Послушай и повтори.",
+          "cue": "Nice to meet you.",
+          "accept": [
+            "nice to meet you"
+          ]
+        },
+        {
+          "id": "meet_again.05",
+          "kind": "model",
+          "instruction": "На How are you? можно ответить I'm fine, thanks — «Хорошо, спасибо». Повтори.",
+          "cue": "I'm fine, thanks.",
+          "accept": [
+            "i'm fine thanks"
+          ]
+        },
+        {
+          "id": "meet_again.06",
+          "kind": "listen_choice",
+          "instruction": "Ты встретил одногруппника в начале занятия. Что он говорит?",
+          "cue": "Hi!",
+          "accept": [
+            "Приветствует"
+          ],
+          "stimulus": "",
+          "options": [
+            "Приветствует",
+            "Прощается",
+            "Благодарит"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "meet_again.07",
+          "kind": "listen_choice",
+          "instruction": "А что означает реплика, когда занятие заканчивается?",
+          "cue": "Have a nice day.",
+          "accept": [
+            "Желает хорошего дня"
+          ],
+          "stimulus": "",
+          "options": [
+            "Желает хорошего дня",
+            "Спрашивает имя",
+            "Просит повторить"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        }
+      ]
+    },
+    {
+      "id": "written_introduction",
+      "title": "Две фразы о себе",
+      "goal": "Напишем короткое знакомство на примере вымышленного человека",
+      "intro": "Привет! Напишем короткое знакомство на примере вымышленного человека.",
+      "outcomes": [
+        "en.a0.writing.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "written_introduction.01",
+          "kind": "study",
+          "instruction": "Пиши имя и страну двумя короткими предложениями. Начинай каждое с заглавной буквы и ставь точку.",
+          "cue": "",
+          "accept": [
+            "continue"
+          ],
+          "stimulus": "Имя: Sam → My name is Sam. / I'm Sam.\nСтрана: Germany → I am from Germany. / I'm from Germany.",
+          "hint": "Посмотри, как оформлены два предложения."
+        },
+        {
+          "id": "written_introduction.02",
+          "kind": "write",
+          "instruction": "Представь, тебя зовут Миа и ты из Польши. Напиши имя, затем страну. Допустимы полные и короткие формы.",
+          "cue": "",
+          "accept": [
+            "My name is Mia. I am from Poland.",
+            "My name is Mia. I'm from Poland.",
+            "I'm Mia. I am from Poland.",
+            "I'm Mia. I'm from Poland.",
+            "I am Mia. I am from Poland.",
+            "I am Mia. I'm from Poland."
+          ],
+          "stimulus": "Имя: Mia\nСтрана: Poland",
+          "hint": "Сначала имя, потом страна. Проверь заглавные буквы и точки."
+        }
+      ]
+    },
+    {
+      "id": "exchange_at_class",
+      "title": "Короткий разговор перед занятием",
+      "goal": "Обменяемся репликами с новым одногруппником",
+      "intro": "Привет! Обменяемся репликами с новым одногруппником.",
+      "outcomes": [
+        "en.a0.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "exchange_at_class.01",
+          "kind": "conversation",
+          "instruction": "Ты впервые пришёл в учебную группу. Ответь, как у тебя дела, а затем отреагируй на знакомство.",
+          "target": "en.a0.speaking.02.o03",
+          "task_id": "task.en.a0.speaking.02.o03.case.1",
+          "cues": [
+            "How are you?",
+            "Nice to meet you."
+          ],
+          "closing": "Have a nice day.",
+          "hint": "Подойдут короткие естественные ответы на оба хода.",
+          "min_turns": 2,
+          "max_turns": 2
+        }
+      ]
+    },
+    {
+      "id": "meet_at_library",
+      "title": "Первый разговор в читальном клубе",
+      "goal": "Попробуем познакомиться, узнать одну деталь и попрощаться",
+      "intro": "Привет! Попробуем познакомиться, узнать одну деталь и попрощаться.",
+      "outcomes": [
+        "en.a0.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "meet_at_library.01",
+          "kind": "model",
+          "instruction": "Собеседник сообщает, что он из Германии, и затем говорит «До встречи». Послушай оба хода и повтори.",
+          "cue": "I'm from Germany. See you later!",
+          "accept": [
+            "i'm from germany see you later"
+          ]
+        },
+        {
+          "id": "meet_at_library.02",
+          "kind": "conversation",
+          "instruction": "Ты пришёл на встречу читального клуба. Назови вымышленное имя, скажи, откуда ты, задай встречный вопрос о стране и попрощайся.",
+          "target": "en.a0.integration.01.o01",
+          "task_id": "task.en.a0.integration.01.o01.case.1",
+          "cues": [
+            "What is your name?",
+            "Where are you from?",
+            "I'm from Germany. See you later!"
+          ],
+          "closing": "",
+          "hint": "Можно отвечать коротко. Во втором ходе успей ответить сам и спросить собеседника.",
+          "min_turns": 3,
+          "max_turns": 3
+        }
+      ]
+    }
+  ]
+}

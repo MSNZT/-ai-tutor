@@ -1,0 +1,61 @@
+"use strict";
+export function createLessonDraft(){
+  let key=null,value="",scope=null,taskScope=null,taskValue="";
+  const requestKey=(generation,request)=>`${generation}:${request.id}`;
+  return {
+    /** @param {number} generation @param {{id:number,kind:string,text?:string}} request @param {string|null} task */
+    read(generation,request,task=null){
+      const next=requestKey(generation,request);
+      const nextScope=task&&["answer","guided_answer"].includes(request.kind)?JSON.stringify([generation,task]):null;
+      if(key!==next){
+        if(nextScope){
+          if(taskScope!==nextScope){taskScope=nextScope;taskValue=""}
+          value=taskValue
+        }else value=request.kind==="confirm"?(request.text||""):"";
+        key=next
+      }
+      scope=nextScope;
+      return value
+    },
+    write(generation,request,text){
+      if(key!==requestKey(generation,request))return;
+      value=text;if(scope&&scope===taskScope)taskValue=text
+    },
+    clear(){key=null;value="";scope=null;taskScope=null;taskValue=""}
+  }
+}
+export function lessonStartLabel(current,hasProfile){
+  if(!hasProfile)return "Выбрать профиль";
+  if(!current)return "Повторить материал";
+  return current.completed_steps>0?"Продолжить урок":"Начать урок"
+}
+export function lessonProgress(event){
+  const valid=(done,total)=>Number.isInteger(done)&&Number.isInteger(total)&&total>0&&done>=0&&done<=total;
+  if(valid(event.lesson_completed,event.lesson_total)){
+    return {done:event.lesson_completed,total:event.lesson_total,
+      label:"Шаги урока: "+event.lesson_completed+" из "+event.lesson_total,
+      title:typeof event.lesson_title==="string"?event.lesson_title:""}
+  }
+  if(valid(event.completed,event.total))return {done:event.completed,total:event.total,label:"Шаги этапа: "+event.completed+" из "+event.total,title:""};
+  return null
+}
+export function lessonSummary(reason,code=0,nextTitle=""){
+  if(reason==="connection_lost")return {title:"Связь с Mac потеряна",detail:"Подключись снова и проверь состояние занятия. Подтверждённые ранее результаты остаются в учебной базе."};
+  if(code!==0)return {title:"Занятие прервано",detail:"Проверь сообщение об ошибке. При следующем запуске урок продолжится с сохранённого шага."};
+  switch(reason){
+    case "guided_replay_complete":return {title:"Урок повторён",detail:"Основной учебный прогресс не изменился."};
+    case "guided_lesson_complete":return {title:"Урок завершён",detail:nextTitle?"Результаты сохранены. Следующий урок: "+nextTitle+".":"Результаты сохранены. Можно перейти к следующему уроку."};
+    case "guided_route_complete":return nextTitle?{title:"Этап завершён",detail:"Следующий этап: "+nextTitle+"."}:{title:"Учебный маршрут завершён",detail:"Пройден подготовленный материал. Это не подтверждение уровня владения языком."};
+    case "guided_step_pending":return {title:"Задание ещё не завершено",detail:"В следующий раз продолжишь с незавершённого шага."};
+    case "provider_failed":return {title:"Не удалось получить ответ модели",detail:"Следующее занятие начнётся с незавершённого шага."};
+    case "free_talk_complete":return {title:"Разговор завершён",detail:"Свободная практика не изменяет прохождение учебного маршрута."};
+    case "free_talk_unavailable":return {title:"Разговорная тема пока недоступна",detail:"Сначала пройди первые уроки выбранного уровня."};
+    default:return {title:"Занятие завершено",detail:"Можно вернуться к сохранённому учебному маршруту."}
+  }
+}
+/** @param {{kind:string,actions?:string[]}|null|undefined} request @param {string} preferred */
+export function replyOptions(request,preferred="voice"){
+  const voice=request?.kind==="remote_capture",actions=voice&&Array.isArray(request.actions)?request.actions:[];
+  const choice=actions.includes("answer_text");
+  return {voice,choice,question:actions.includes("question_text"),mode:choice&&preferred==="text"?"text":"voice"};
+}

@@ -1,0 +1,1081 @@
+{
+  "schema_version": 3,
+  "route_id": "c1.sources.v1",
+  "level": "C1",
+  "phase": "c1.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "c1_sources_presentation",
+      "title": "Структурированная презентация",
+      "intro": "Разберём тему «Структурированная презентация» и применим её в обсуждении.",
+      "goal": "Структурированная презентация",
+      "outcomes": [
+        "en.c1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В презентации сначала обозначь вопрос и главный вывод: The purpose of this briefing is… The key finding is… Затем назови показатель и группу, к которой он относится. После данных объясни ограничение, а рекомендацию сформулируй как действие с условием. Signposting — словесные ориентиры, помогающие слушателю следить за структурой: Turning to the limitations…, Before making a decision… В конце повтори, что именно предлагается решить.",
+          "cue": "",
+          "stimulus": "Purpose → finding → interpretation → limitation → recommendation → next measure.\nThe key finding is…\nTurning to the limitations…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_presentation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A trial involved 50 volunteers; 38 completed a task unaided, 12 needed help, and there is no comparison with the old process. Which opening gives a clear and defensible finding?",
+          "options": [
+            "The new process is definitely superior.",
+            "The trial shows that 38 of 50 volunteers completed the task unaided; comparative performance remains unknown.",
+            "The presentation will prove that everyone found it easy."
+          ],
+          "accept": [
+            "The trial shows that 38 of 50 volunteers completed the task unaided; comparative performance remains unknown."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_presentation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Представь результаты по-английски в кратком связном выступлении, затем ответь на вопросы. Это репетиция полной презентации: длительность и акустика пока отдельно не оцениваются.",
+          "target": "en.c1.speaking.02.o01",
+          "task_id": "task.en.c1.speaking.02.o01.case.1",
+          "cues": [
+            "Please give us a concise opening briefing, using the figures and a clear recommendation.",
+            "Which figure should management remember?",
+            "What would you measure in the next trial?",
+            "Could you close with one actionable sentence?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Представляешь руководству вымышленный пилот: 50 добровольцев, 38 справились без помощи, 12 нуждались в ней; старый процесс не сравнивали.",
+          "id": "c1_sources_presentation.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_audience_questions",
+      "title": "Вопросы аудитории и границы ответа",
+      "intro": "Разберём тему «Вопросы аудитории и границы ответа» и применим её в обсуждении.",
+      "goal": "Вопросы аудитории и границы ответа",
+      "outcomes": [
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Сначала проверь предпосылку вопроса: Are you asking whether…? Если она неверна, исправь её спокойно: That isn't quite what the study measured. Затем ответь на известную часть и обозначь неизвестную: We haven't established that yet. Если вопрос содержит два вопроса, раздели их. Bridging — переход к релевантной части ответа, а не способ уклониться от вопроса.",
+          "cue": "",
+          "stimulus": "Clarify the premise.\nAnswer the known part.\nState the limit.\nOffer a way to resolve it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_audience_questions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A prototype was tested by 40 volunteers without a control group. An audience member asks how much faster it is than the old version. Choose the most useful reply.",
+          "options": [
+            "It is probably twice as fast.",
+            "We cannot quantify a speed difference because the trial did not compare the two versions; a matched-task study would address that.",
+            "That question is irrelevant because users volunteered."
+          ],
+          "accept": [
+            "We cannot quantify a speed difference because the trial did not compare the two versions; a matched-task study would address that."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_audience_questions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Can you tell us exactly how much faster the prototype is?",
+            "So you're saying there's no improvement at all?",
+            "Would the result be different for people with little digital experience?",
+            "Should we delay the decision, then?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Комиссия обсуждает прототип, который испытали 40 добровольцев без контрольной группы; данные о старой версии отсутствуют.",
+          "id": "c1_sources_audience_questions.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_professional_terms",
+      "title": "Профессиональная и академическая лексика",
+      "intro": "Разберём тему «Профессиональная и академическая лексика» и применим её в обсуждении.",
+      "goal": "Профессиональная и академическая лексика",
+      "outcomes": [
+        "en.c1.lexis.01.o02",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Methodology — принципы и методы исследования; feasibility — практическая осуществимость; validity — обоснованность измерения или вывода, reliability — устойчивость результата при повторении. Generalisability обозначает возможность распространить результаты на другие группы или ситуации. A limitation — граница применимости, а confounding factor — фактор, который может искажать оценку связи. Не объявляй исследование бесполезным только из-за одного ограничения.",
+          "cue": "",
+          "stimulus": "methodology / feasibility / validity / reliability / generalisability / confounding factor",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_professional_terms.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A survey gives consistent answers when repeated, but asks only current users about access. Which distinction is most relevant?",
+          "options": [
+            "Reliable responses do not necessarily establish validity for assessing access among all potential users.",
+            "Reliability and validity are synonyms.",
+            "Consistent answers prove that non-users have no barriers."
+          ],
+          "accept": [
+            "Reliable responses do not necessarily establish validity for assessing access among all potential users."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_professional_terms.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "How would you assess the methodology?",
+            "Can we generalise the findings to people who never used the service?",
+            "Could a broader study be feasible?",
+            "What should the team check before drawing a conclusion?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Обсуждаешь опрос постоянных пользователей, который повторяется с похожим результатом, но не включает людей, не сумевших начать пользоваться услугой.",
+          "id": "c1_sources_professional_terms.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_critical_words",
+      "title": "Лексика критики и аргументации",
+      "intro": "Разберём тему «Лексика критики и аргументации» и применим её в обсуждении.",
+      "goal": "Лексика критики и аргументации",
+      "outcomes": [
+        "en.c1.lexis.01.o03",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "To substantiate a claim — подкрепить утверждение; to challenge an assumption — поставить под вопрос предпосылку; to refute an argument — опровергнуть его, а to qualify a claim — ограничить или уточнить его. Plausible означает правдоподобный, а compelling — убедительный; neither means proven. A caveat — существенная оговорка. A flawed argument имеет недостаток, но это не обязательно делает весь вывод ложным.",
+          "cue": "",
+          "stimulus": "substantiate a claim / challenge an assumption / refute / qualify / plausible / compelling / caveat",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_critical_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A small study supports a possibility but cannot establish a universal result. Which verb describes making the original claim more precise?",
+          "options": [
+            "Prove it beyond doubt.",
+            "Qualify the claim.",
+            "Discredit every researcher."
+          ],
+          "accept": [
+            "Qualify the claim."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_critical_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "Would you dismiss the study altogether?",
+            "What assumption would you challenge?",
+            "Has the criticism refuted the original finding?",
+            "What would substantiate the broader claim?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "В статье предлагается распространить вывод небольшого исследования на все организации. У тебя есть основания критиковать обобщение, но не отвергать исходный результат.",
+          "id": "c1_sources_critical_words.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_collocation",
+      "title": "Естественные коллокации в сложной речи",
+      "intro": "Разберём тему «Естественные коллокации в сложной речи» и применим её в обсуждении.",
+      "goal": "Естественные коллокации в сложной речи",
+      "outcomes": [
+        "en.c1.lexis.02.o04",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Collocation — устойчивое или типичное сочетание слов. Draw a distinction, lend support to a claim, reach a tentative conclusion, pose a challenge, address a shortcoming и strike a balance встречаются в конкретных контекстах. Не пытайся заменить каждое простое слово более редким синонимом: do research и conduct research естественны, make research обычно нет. Сохраняй смысл и регистр; допускай несколько обычных сочетаний.",
+          "cue": "",
+          "stimulus": "draw a distinction / lend support / reach a conclusion / pose a challenge / address a shortcoming / strike a balance",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_collocation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "The evidence supports one possible explanation but does not establish it. Choose the natural phrase.",
+          "options": [
+            "The evidence makes a support to the explanation.",
+            "The evidence lends support to the explanation.",
+            "The evidence commits a support for the explanation."
+          ],
+          "accept": [
+            "The evidence lends support to the explanation."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_collocation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "What distinction matters in this report?",
+            "What is the main difficulty?",
+            "Does the survey prove our explanation?",
+            "How would you describe the decision we face?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты готовишь обсуждение отчёта, в котором нужно различить показатели, назвать недостатки и сформулировать взвешенную рекомендацию.",
+          "id": "c1_sources_collocation.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_mixed_conditions",
+      "title": "Mixed conditionals и временная логика",
+      "intro": "Разберём тему «Mixed conditionals и временная логика» и применим её в обсуждении.",
+      "goal": "Mixed conditionals и временная логика",
+      "outcomes": [
+        "en.c1.grammar.03.o01",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Mixed conditionals соединяют условие и результат из разных временных периодов. If we had consulted users earlier, the service would be more accessible now — нереализованное прошлое условие и возможный нынешний результат. If the team were more experienced, it might have spotted the problem yesterday — устойчивое гипотетическое состояние и возможный прошлый результат. Не смешивай времена случайно: определи время каждого события. Might вместо would показывает менее уверенный результат.",
+          "cue": "",
+          "stimulus": "Past condition → present result: If we had…, we would/might be… now.\nPresent hypothetical state → past result: If we were…, we might have…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_mixed_conditions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "The team did not keep records last year and cannot explain the changes now. Choose the mixed conditional.",
+          "options": [
+            "If we had kept records last year, we could explain the changes now.",
+            "If we keep records last year, we explained the changes now.",
+            "If we would have kept records, we had explained them now."
+          ],
+          "accept": [
+            "If we had kept records last year, we could explain the changes now."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_mixed_conditions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "Why is the change difficult to explain today?",
+            "Why might the team have missed the warning yesterday?",
+            "Would keeping records have guaranteed an answer?",
+            "What can we actually do now?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Команда не сохранила записи в прошлом году; сейчас сложно объяснить изменение показателя. У команды пока мало опыта анализа.",
+          "id": "c1_sources_mixed_conditions.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_passive_agency",
+      "title": "Passive voice и обозначение исполнителя",
+      "intro": "Разберём тему «Passive voice и обозначение исполнителя» и применим её в обсуждении.",
+      "goal": "Passive voice и обозначение исполнителя",
+      "outcomes": [
+        "en.c1.grammar.03.o02",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Passive voice строится с be и past participle: The applications were reviewed by an independent panel. Пассив полезен, если объект действия важнее исполнителя, либо исполнитель неизвестен: The files were damaged. Если ответственность существенна, by-phrase или активный залог сохраняет её. It is believed that… или The change is believed to have… могут указывать на чужую оценку, но без источника не делают её доказанным фактом. Не используй пассив, чтобы скрыть ответственность.",
+          "cue": "",
+          "stimulus": "The panel rejected the application.\nThe application was rejected by the panel.\nThe files were damaged; the cause is unknown.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_passive_agency.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "An audit established that the contractor removed the files. Which passive formulation preserves accountability?",
+          "options": [
+            "The files were removed by the contractor, according to the audit.",
+            "The files seem to have disappeared somehow.",
+            "The files were removed, so nobody can be responsible."
+          ],
+          "accept": [
+            "The files were removed by the contractor, according to the audit."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_passive_agency.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "How would you report the removal if the records are the main topic?",
+            "What about the other damaged files?",
+            "Can we say the contractor deliberately damaged everything?",
+            "How would you make responsibility explicit in a recommendation?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "В отчёте аудита указано, что подрядчик удалил записи. Причина удаления неизвестна; другие файлы повреждены неизвестным образом.",
+          "id": "c1_sources_passive_agency.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_participle_relative",
+      "title": "Participle clauses и сложные relative clauses",
+      "intro": "Разберём тему «Participle clauses и сложные relative clauses» и применим её в обсуждении.",
+      "goal": "Participle clauses и сложные relative clauses",
+      "outcomes": [
+        "en.c1.grammar.03.o03",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Participle clauses могут передавать одновременность, причину или предшествование: Having reviewed the evidence, the panel revised its recommendation. Подразумеваемый субъект должен совпадать с субъектом главной части. Reduced relative clauses уточняют существительное: the applications submitted after Friday; participants who were excluded → participants excluded. Non-defining relative clauses добавляют информацию с запятыми, defining — определяют группу. Следи за областью уточнения, особенно рядом с несколькими существительными.",
+          "cue": "",
+          "stimulus": "Having reviewed the evidence, the panel revised its recommendation.\nApplications submitted after Friday require review.\nThe panel, which met on Monday, published its findings.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_participle_relative.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "Which sentence avoids a dangling participle?",
+          "options": [
+            "Having reviewed the evidence, the recommendation was revised.",
+            "Having reviewed the evidence, the panel revised its recommendation.",
+            "Having reviewed the evidence, the results were available to the public."
+          ],
+          "accept": [
+            "Having reviewed the evidence, the panel revised its recommendation."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_participle_relative.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "How would you combine the panel reviewed the evidence and the panel revised its recommendation?",
+            "Which applications require a separate check?",
+            "How would you add that the panel met on Monday, without defining which panel?",
+            "What's wrong with Having reviewed the evidence, the recommendation was revised?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Редактируешь отчёт комиссии: комиссия изучила материалы и изменила рекомендацию. Заявки после пятницы требуют отдельной проверки.",
+          "id": "c1_sources_participle_relative.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_restrictive_conditions",
+      "title": "Ограничительные условия: provided that, unless, only if",
+      "intro": "Разберём тему «Ограничительные условия: provided that, unless, only if» и применим её в обсуждении.",
+      "goal": "Ограничительные условия: provided that, unless, only if",
+      "outcomes": [
+        "en.c1.grammar.03.o04",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Provided that и on condition that задают условие: We can extend the trial provided that funding is available. Unless обычно означает if not: We won't extend unless funding is confirmed. Only if обозначает необходимое условие, но не гарантирует, что его выполнения достаточно. As long as может означать условие или длительность; контекст уточняет смысл. Не путай разрешение с обязательством: may proceed only if… не означает must proceed whenever….",
+          "cue": "",
+          "stimulus": "provided that / on condition that / unless / only if\nA necessary condition is not always sufficient.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_restrictive_conditions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A launch is permitted only if safety checks pass. What follows?",
+          "options": [
+            "Passing the checks automatically requires the launch.",
+            "Passing the checks is necessary, but other conditions may still matter.",
+            "A launch may proceed even if checks fail."
+          ],
+          "accept": [
+            "Passing the checks is necessary, but other conditions may still matter."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_restrictive_conditions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "Can the trial continue if funding is still uncertain?",
+            "If the funding is confirmed, can we ignore participant consent?",
+            "Do those two conditions mean we must extend?",
+            "How would you state the safeguard in writing?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Продление пилота возможно только при подтверждённом финансировании и согласии участников; соблюдение условий не обязывает продлевать.",
+          "id": "c1_sources_restrictive_conditions.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_concession_refutation",
+      "title": "Сложная уступка и опровержение",
+      "intro": "Разберём тему «Сложная уступка и опровержение» и применим её в обсуждении.",
+      "goal": "Сложная уступка и опровержение",
+      "outcomes": [
+        "en.c1.grammar.04.o01",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Concessive clauses выражают уступку: Much as I recognise the benefits, I would not recommend expansion yet. While и although могут признавать реальный аргумент, even if — допускать гипотетическое условие. Admittedly вводит признание, nevertheless — противопоставление; that is not to say that… ограничивает интерпретацию. Опровержение требует основания, а не просто however. Не подменяй позицию собеседника более слабой версией.",
+          "cue": "",
+          "stimulus": "Much as I recognise the benefits…\nAdmittedly…, nevertheless…\nThat is not to say that…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_concession_refutation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A system reduced some costs, but access for certain users remains untested. Which response fairly acknowledges the benefit and limits the conclusion?",
+          "options": [
+            "Although the cost reduction is real, it does not establish that access has improved for all users.",
+            "The cost reduction is irrelevant and must be false.",
+            "The system is cheaper, therefore every access problem has been solved."
+          ],
+          "accept": [
+            "Although the cost reduction is real, it does not establish that access has improved for all users."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_concession_refutation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "Surely the lower costs justify expansion?",
+            "Would you reject the technology despite the savings?",
+            "Are you saying the savings shouldn't count at all?",
+            "What evidence would change your position?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Система снизила часть расходов, но доступность для некоторых групп не проверена. Руководитель предлагает немедленное расширение.",
+          "id": "c1_sources_concession_refutation.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_causal_temporal",
+      "title": "Причина, время и причинная неопределённость",
+      "intro": "Разберём тему «Причина, время и причинная неопределённость» и применим её в обсуждении.",
+      "goal": "Причина, время и причинная неопределённость",
+      "outcomes": [
+        "en.c1.grammar.04.o02",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Given that и because of вводят основание или причину; following, subsequent to и once обозначают временную связь. Insofar as ограничивает область утверждения, а in that может пояснять, в каком отношении что-то верно. In the wake of означает после события и не само по себе доказывает причинность. Сравни: Complaints increased following the change и Complaints increased because of the change. Выбирай формулировку по имеющимся основаниям.",
+          "cue": "",
+          "stimulus": "following the change ≠ because of the change\nGiven that the sample was small…\nInsofar as the data cover current users…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_causal_temporal.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "Enquiries increased after a rule change and a publicity campaign. Which statement avoids claiming causation without evidence?",
+          "options": [
+            "Enquiries increased following both changes; their separate effects remain unclear.",
+            "The rule change necessarily caused every enquiry.",
+            "The publicity campaign had no effect."
+          ],
+          "accept": [
+            "Enquiries increased following both changes; their separate effects remain unclear."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_causal_temporal.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "When did the number of enquiries increase?",
+            "Why can't we isolate the effect of the rule change?",
+            "Can we describe the results as useful at all?",
+            "How would you improve the next evaluation?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Выросло число обращений после изменения правил и рекламной кампании. Данных для разделения влияния нет.",
+          "id": "c1_sources_causal_temporal.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_reference",
+      "title": "Информационная структура и референция",
+      "intro": "Разберём тему «Информационная структура и референция» и применим её в обсуждении.",
+      "goal": "Информационная структура и референция",
+      "outcomes": [
+        "en.c1.grammar.04.o03",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Reference — отсылка к уже названному объекту или мысли. The former и the latter обычно указывают на первый и второй из двух элементов; this finding, this limitation и the resulting delay могут связывать целые утверждения. Если рядом несколько возможных объектов, повтори конкретное существительное. Theme и focus помогают двигаться от известного к новому: начни с понятной темы, затем добавь важную информацию. Связность не требует избегать любого повторения.",
+          "cue": "",
+          "stimulus": "The survey measures preference; the trial measures completion.\nThe former…, the latter…\nThis limitation affects the interpretation of…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_reference.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "The report compares two services and then mentions three separate limitations. Which transition is clearest when referring to missing timing data?",
+          "options": [
+            "This shows it is better than that.",
+            "The absence of comparative timing data limits the conclusion about speed.",
+            "The latter of all these things makes it important."
+          ],
+          "accept": [
+            "The absence of comparative timing data limits the conclusion about speed."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_reference.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "How would you introduce the two sources?",
+            "What does the former tell us?",
+            "Which limitation affects a claim about speed?",
+            "How would you connect these points to a recommendation?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты объясняешь два источника: опрос о предпочтениях и испытание успешности. У второго нет сравнения времени; у первого нет данных о непользователях.",
+          "id": "c1_sources_reference.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_compare_arguments",
+      "title": "Сравнение аргументов и исследовательских ограничений",
+      "intro": "Разберём тему «Сравнение аргументов и исследовательских ограничений» и применим её в обсуждении.",
+      "goal": "Сравнение аргументов и исследовательских ограничений",
+      "outcomes": [
+        "en.c1.reading.02.o01",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Сравнивай question, design, population, outcome и time horizon. Контролируемый эксперимент может лучше отвечать на вопрос об эффекте, а интервью раскрывают опыт и возможные механизмы. Selection bias ограничивает перенос выводов, особенно если группы набраны разными способами. Различие методов не делает один источник автоматически бесполезным. Вывод должен соответствовать вопросу и измеренному показателю.",
+          "cue": "",
+          "stimulus": "Question / design / population / outcome / horizon.\nExperimental result vs reported experience.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_compare_arguments.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "Source A: A randomised four-week trial of 100 volunteers found that reminder messages increased the proportion of completed weekly tasks. Participants were aware that their activity was monitored. The study did not assess learning after the final week.\nSource B: Interviews with 18 learners who stopped using a different service describe reminders as intrusive when they already had established routines. The researchers did not compare completion rates or interview learners who continued.\nNeither source measured knowledge retention three months later.",
+          "options": [
+            "The interviews prove that reminders reduce completion in all learners.",
+            "The trial provides evidence on short-term completion; interviews identify possible burdens among people who withdrew. Neither establishes long-term learning retention.",
+            "The trial proves that reminders cannot annoy anyone."
+          ],
+          "accept": [
+            "The trial provides evidence on short-term completion; interviews identify possible burdens among people who withdrew. Neither establishes long-term learning retention."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_compare_arguments.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "Which question does the trial answer most directly?",
+            "What can the interviews contribute?",
+            "Are the two findings necessarily incompatible?",
+            "What should a follow-up study include?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Обсуждаешь два источника: контролируемое испытание на 100 добровольцах и интервью 18 выбывших из другой программы. Трёхмесячного измерения знаний нет.",
+          "id": "c1_sources_compare_arguments.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_contradictory_sources",
+      "title": "Синтез противоречивых источников",
+      "intro": "Разберём тему «Синтез противоречивых источников» и применим её в обсуждении.",
+      "goal": "Синтез противоречивых источников",
+      "outcomes": [
+        "en.c1.reading.02.o02",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Synthesis — не три пересказа подряд, а объединение сведений вокруг общего вопроса. Сначала выясни, совпадают ли population, denominator, period и metric. Затем объясни, какие результаты совместимы и что действительно противоречит друг другу. Do not equate visits with sales, preference with success, or a percentage change with a number of people. В заключении назови вопрос, который остаётся открытым.",
+          "cue": "",
+          "stimulus": "Compare units, groups, time periods and measures.\nThe findings are compatible if…\nThe evidence does not establish…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_contradictory_sources.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A: A city centre report shows a 15% increase in weekend pedestrian counts on four monitored streets after a traffic restriction.\nB: Interviews with some shopkeepers report lower weekday sales, particularly for businesses dependent on quick car access.\nC: A transport survey reports more bus journeys and fewer car journeys, with total weekday visits unchanged. The sources cover different periods and populations.",
+          "options": [
+            "The sources prove that all shops gained revenue.",
+            "The sources suggest changed weekend footfall and travel patterns, while some businesses report weekday losses. They cannot establish a single net economic effect.",
+            "The transport survey invalidates all shopkeepers' experiences."
+          ],
+          "accept": [
+            "The sources suggest changed weekend footfall and travel patterns, while some businesses report weekday losses. They cannot establish a single net economic effect."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_contradictory_sources.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "What common question do these sources address?",
+            "Does increased weekend footfall contradict lower weekday sales?",
+            "What does the transport survey add?",
+            "What evidence would you need before expanding the restriction?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Город обсуждает расширение ограничения движения. Три источника: посещаемость выходных, интервью о продажах будней и транспортный опрос. Периоды и группы разные.",
+          "id": "c1_sources_contradictory_sources.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_talk_questions",
+      "title": "Доклад и вопросы аудитории",
+      "intro": "Разберём тему «Доклад и вопросы аудитории» и применим её в обсуждении.",
+      "goal": "Доклад и вопросы аудитории",
+      "outcomes": [
+        "en.c1.listening.01.o02",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При слушании доклада запиши тезис и его основания. В вопросах аудитории отличай утверждение от гипотезы: Could the change be due to…? не означает, что причина установлена. Ответ докладчика может уточнить выборку, изменить степень уверенности или обозначить неизвестное. Используй три поля: initial claim, question, clarification. Сейчас разберём структуру письменной реплики и обсудим её устно. Настоящее многоголосое аудио требует отдельных проверенных голосов; этот урок не засчитывает его как аудирование.",
+          "cue": "",
+          "stimulus": "Initial claim: task completion increased in a short pilot.\nQuestion: Were new users included?\nClarification: Only existing users took part.\nQuestion: Did the change improve long-term retention?\nClarification: Retention was not measured.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_talk_questions.01"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.2",
+          "cues": [
+            "The pilot showed higher completion among existing users. What did that establish?",
+            "A member of the audience asks whether new users were included. They were not. How does that change the claim?",
+            "Another question concerns retention. We didn't measure it. What should the summary say?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты слушатель на вымышленном докладе. Пилот показал рост выполнения заданий у существующих пользователей; новых не включали, удержание знания не измеряли.",
+          "id": "c1_sources_talk_questions.02"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_implicit_link",
+      "title": "Аудирование: неявная связь между наблюдениями",
+      "intro": "Разберём тему «Аудирование: неявная связь между наблюдениями» и применим её в обсуждении.",
+      "goal": "Аудирование: неявная связь между наблюдениями",
+      "outcomes": [
+        "en.c1.listening.02.o03",
+        "en.c1.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В устной речи говорящий может сопоставить два факта и оставить вывод слушателю. Маркеры meanwhile, notably, at the same time и yet помогают заметить связь или контраст. Если после новой формы выросло число звонков, это может указывать на трудности, но возможны и другие причины. Сформулируй inference — обоснованный вывод, затем его ограничение. Отделяй what was said от what is suggested.",
+          "cue": "",
+          "stimulus": "Observed change → possible relation → missing evidence.\nThe juxtaposition may suggest…\nIt does not establish a causal link.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_implicit_link.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори сообщение по-английски. Выдели два наблюдения и ограничение.",
+          "cue": "Completion rose among people who reached the new form. Meanwhile, calls about signing in increased. We haven't established why. The next review should include people who never managed to open the form.",
+          "accept": [
+            "completion rose among people who reached the new form meanwhile calls about signing in increased we haven't established why the next review should include people who never managed to open the form"
+          ],
+          "id": "c1_sources_implicit_link.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай сообщение ещё раз и выбери наиболее обоснованную неявную связь.",
+          "cue": "Completion rose among people who reached the new form. Meanwhile, calls about signing in increased. We haven't established why. The next review should include people who never managed to open the form.",
+          "stimulus": "",
+          "options": [
+            "The new form certainly caused all additional calls.",
+            "The form may be easier for people who reach it, while barriers before that stage remain possible.",
+            "The report establishes that everyone can access the form."
+          ],
+          "accept": [
+            "The form may be easier for people who reach it, while barriers before that stage remain possible."
+          ],
+          "hint": "Сопоставь тех, кто дошёл до формы, и тех, кто звонил о входе.",
+          "id": "c1_sources_implicit_link.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o02",
+          "task_id": "task.en.c1.speaking.02.o02.case.1",
+          "cues": [
+            "What did the two observations concern?",
+            "What connection might the speaker be suggesting?",
+            "What can't we conclude yet?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Коллега сообщает о новом онлайн-заявлении: доля завершённых выросла среди начавших; одновременно увеличилось число звонков о входе. Причина не установлена.",
+          "id": "c1_sources_implicit_link.04"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_report",
+      "title": "Развёрнутый отчёт и ясная рекомендация",
+      "intro": "Разберём тему «Развёрнутый отчёт и ясная рекомендация» и применим её в обсуждении.",
+      "goal": "Развёрнутый отчёт и ясная рекомендация",
+      "outcomes": [
+        "en.c1.writing.01.o01",
+        "en.c1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Отчёт для принятия решения обычно начинается с цели и краткого вывода, затем содержит findings, interpretation, limitations и recommendation. Используй заголовки, если они помогают адресату быстро найти информацию. Укажи знаменатель, возможность пересечения групп и отсутствие сравнения. Не подменяй результаты рекомендацией: The findings indicate…; On the basis of these limited data, I recommend…. Заключение должно обозначать решение и критерии следующего этапа.",
+          "cue": "",
+          "stimulus": "Purpose / findings / interpretation / limitations / recommendation.\nDistinguish overlapping counts from mutually exclusive groups.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_report.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A pilot involved 60 volunteers: 45 preferred summaries, 20 missed detailed explanations, and groups may overlap. No exam outcomes were compared. Which report statement is accurate?",
+          "options": [
+            "Sixty-five different participants gave positive feedback.",
+            "The pilot found a preference for summaries among 45 volunteers, while 20 missed detail; the groups may overlap and learning outcomes were not compared.",
+            "The summaries are proved to improve exam outcomes."
+          ],
+          "accept": [
+            "The pilot found a preference for summaries among 45 volunteers, while 20 missed detail; the groups may overlap and learning outcomes were not compared."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_report.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o01",
+          "task_id": "task.en.c1.speaking.02.o01.case.1",
+          "cues": [
+            "What is the purpose of the report?",
+            "How would you report the findings without miscounting?",
+            "What is the most important limitation?",
+            "What recommendation belongs in the report?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Университет обсуждает замену записей лекций интерактивными конспектами: 60 участников, 45 предпочли конспекты для повторения, 20 не хватало деталей; группы пересекаются; экзамены не сравнивали.",
+          "id": "c1_sources_report.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_essay_transitions",
+      "title": "Эссе: логические переходы и стиль",
+      "intro": "Разберём тему «Эссе: логические переходы и стиль» и применим её в обсуждении.",
+      "goal": "Эссе: логические переходы и стиль",
+      "outcomes": [
+        "en.c1.writing.01.o03",
+        "en.c1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Claim — тезис; warrant — основание, объясняющее, почему причина поддерживает тезис. Развивай каждый аргумент через пример и ограничение. A stronger objection is… помогает честно представить возражение, nevertheless или even so — показать, почему позиция сохраняется, а on those grounds — обозначить основание вывода. Переход должен отражать логику. Укажи, при каком условии позиция изменилась бы. Гипотетический пример не выдавай за статистику.",
+          "cue": "",
+          "stimulus": "Claim → warrant → example → limitation → strong counterargument → response → conclusion.\nAdmittedly…; Even so…; On those grounds…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_essay_transitions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A paragraph argues for publishing performance indicators but recognises privacy concerns. Which transition introduces a genuine counterargument?",
+          "options": [
+            "Furthermore, transparency is transparent.",
+            "A more substantial objection concerns the risk of identifying individuals in small groups.",
+            "Therefore, privacy concerns cannot possibly exist."
+          ],
+          "accept": [
+            "A more substantial objection concerns the risk of identifying individuals in small groups."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_essay_transitions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o01",
+          "task_id": "task.en.c1.speaking.02.o01.case.1",
+          "cues": [
+            "What principle would guide your argument?",
+            "Can you give a hypothetical example that supports the principle?",
+            "What is the strongest objection?",
+            "How would you conclude, and what would change your view?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Готовишь эссе о публикации внутренних показателей общественных организаций. Есть принципы прозрачности, конфиденциальности и риска искажения стимулов; эмпирических данных нет.",
+          "id": "c1_sources_essay_transitions.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_sources_mediation_sources",
+      "title": "Медиация: синтез для конкретного адресата",
+      "intro": "Разберём тему «Медиация: синтез для конкретного адресата» и применим её в обсуждении.",
+      "goal": "Медиация: синтез для конкретного адресата",
+      "outcomes": [
+        "en.c1.pragmatics.02.o02",
+        "en.c1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Mediation — передача и преобразование информации для адресата без потери существенного смысла. Сначала определи его вопрос, затем сгруппируй сведения по теме. Controlled findings могут поддерживать вывод об эффекте в исследовании; self-reports описывают опыт; operational counts фиксируют наблюдаемую деятельность. Не усредняй разные показатели и не объявляй согласие источников, если они отвечают на разные вопросы. Отдельно назови следующий шаг.",
+          "cue": "",
+          "stimulus": "Controlled findings / self-reports / operational counts.\nFor the decision at hand…\nThe available evidence supports…, but does not establish…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить понятие, правило или попросить дополнительный пример.",
+          "id": "c1_sources_mediation_sources.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию.",
+          "cue": "",
+          "stimulus": "A controlled 12-week trial found more completed tasks. Interviews with people who withdrew mention reminder fatigue. No measure of learning retention after the trial exists. Choose the most useful synthesis for management.",
+          "options": [
+            "All sources agree that reminders improve learning permanently.",
+            "The trial supports improved completion during the study, while interviews identify possible burden among those who withdrew; retention remains unknown.",
+            "The interviews refute every result of the trial."
+          ],
+          "accept": [
+            "The trial supports improved completion during the study, while interviews identify possible burden among those who withdrew; retention remains unknown."
+          ],
+          "hint": "Учитывай смысл, контекст, область утверждения и данные.",
+          "id": "c1_sources_mediation_sources.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.c1.speaking.02.o01",
+          "task_id": "task.en.c1.speaking.02.o01.case.1",
+          "cues": [
+            "What does management need to know first?",
+            "How should we treat the interviews?",
+            "Are you recommending expansion or cancellation?",
+            "What is the unresolved question?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять примеры дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Руководитель должен решить, расширять ли систему напоминаний. Испытание 12 недель показало рост выполнения, интервью выбывших — усталость от напоминаний, удержание знания после испытания не оценивали.",
+          "id": "c1_sources_mediation_sources.03"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+import sys
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from ui_catalog import public_dashboard,change_profile,DEFAULT_PROFILE
+from session_lock import session_lock
+from course_session import CourseSession
+
+class UIContractTests(unittest.TestCase):
+    def test_dashboard_actual_route_and_progress(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            a=public_dashboard(db,ROOT)
+            self.assertEqual(a["totals"]["lessons"],88)
+            self.assertEqual(a["totals"]["steps"],576)
+            self.assertEqual(a["totals"]["completed_steps"],0)
+            self.assertEqual(a["current"]["lesson"]["id"],"greetings")
+            self.assertEqual(a["vocabulary"],[])
+            self.assertEqual(a["current"]["topics"],[])
+            self.assertEqual(a["learning"]["introduced_skills"],0)
+            self.assertTrue(all(not any(m[k] for k in ("verified","unverified","needs_review","recovery_due")) for m in a["learning"]["modes"]))
+            session=CourseSession(db,ROOT,allow_draft=True)
+            p=session.guided_planner(DEFAULT_PROFILE)
+            self.assertTrue(p.observe("greetings.01",transcript="Hello",confirmed=True))
+            b=public_dashboard(db,ROOT)
+            self.assertEqual(b["totals"]["completed_steps"],1)
+            self.assertGreater(b["learning"]["introduced_skills"],0)
+            self.assertTrue(all(m["verified"]==0 for m in b["learning"]["modes"]))
+            self.assertEqual(b["mastery_status"],"not_validated")
+            self.assertFalse(any("criterion" in str(lesson) for phase in b["phases"] for lesson in phase["lessons"]))
+    def test_learning_progress_distinguishes_assistance_and_verified_recall(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            public_dashboard(db,ROOT)
+            session=CourseSession(db,ROOT,allow_draft=True)
+            p=session.guided_planner(DEFAULT_PROFILE)
+            for sid,answer in (("greetings.01","Hello"),("greetings.02","Hi")):
+                self.assertTrue(p.observe(sid,transcript=answer,confirmed=True))
+            self.assertTrue(p.adaptation.note("greetings.03","help_requested",confirmed=True))
+            self.assertTrue(p.observe("greetings.03",transcript="Hi",confirmed=True,
+                                      assisted=True,transcript_reviewed=True))
+            get_modes=lambda: {m["id"]:m for m in public_dashboard(db,ROOT)["learning"]["modes"]}
+            speech=get_modes()["spoken_production"]
+            self.assertGreater(speech["needs_review"],0)
+            self.assertEqual(speech["verified"],0)
+            for sid,answer in (("greetings.04","Bye"),("greetings.05","Bye"),("greetings.06","Hi")):
+                self.assertTrue(p.observe(sid,transcript=answer,confirmed=True,
+                                          transcript_reviewed=True))
+            speech=get_modes()["spoken_production"]
+            self.assertGreater(speech["verified"],0)
+            self.assertEqual(speech["needs_review"],0)
+            self.assertTrue(all(m["verified"]==0 for key,m in get_modes().items() if key!="spoken_production"))
+            other=change_profile(db,ROOT,"create",name="Другой")["learning"]
+            self.assertEqual(other["introduced_skills"],0)
+            self.assertTrue(all(m["verified"]==m["needs_review"]==0 for m in other["modes"]))
+
+    def test_one_worker_per_database(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            with session_lock(db):
+                with self.assertRaises(RuntimeError):
+                    with session_lock(db):self.fail("Concurrent session admitted")
+            with session_lock(db):pass
+    def test_profile_create_switch_rename_logout_and_delete(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            a=public_dashboard(db,ROOT)
+            self.assertEqual(a["profile"],DEFAULT_PROFILE)
+            session=CourseSession(db,ROOT,allow_draft=True)
+            p=session.guided_planner(DEFAULT_PROFILE)
+            self.assertTrue(p.observe("greetings.01",transcript="hello",confirmed=True))
+            b=change_profile(db,ROOT,"create",name="Другой")
+            pid=b["profile"]
+            self.assertNotEqual(pid,DEFAULT_PROFILE)
+            self.assertEqual(b["totals"]["completed_steps"],0)
+            b=change_profile(db,ROOT,"rename",profile_id=pid,name="Второй")
+            self.assertEqual(next(p["name"] for p in b["profiles"] if p["id"]==pid),"Второй")
+            b=change_profile(db,ROOT,"logout")
+            self.assertIsNone(b["profile"])
+            self.assertEqual(b["totals"]["completed_steps"],0)
+            self.assertEqual(len(b["profiles"]),2)
+            b=change_profile(db,ROOT,"select",profile_id=DEFAULT_PROFILE)
+            self.assertEqual(b["totals"]["completed_steps"],1)
+            b=change_profile(db,ROOT,"delete",profile_id=pid)
+            self.assertEqual(len(b["profiles"]),1)
+            self.assertEqual(b["totals"]["completed_steps"],1)
+            b=change_profile(db,ROOT,"delete",profile_id=DEFAULT_PROFILE)
+            self.assertEqual(b["profiles"],[])
+            self.assertIsNone(b["profile"])
+            self.assertEqual(session.guided_planner(DEFAULT_PROFILE).completed(),set())
+
+    def test_select_a1_does_not_award_level_or_erase_a0(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            a=public_dashboard(db,ROOT)
+            self.assertEqual(a["available_levels"],["A0","A1","A2","B1","B2","C1"])
+            self.assertEqual(a["level"],"A0")
+            session=CourseSession(db,ROOT,allow_draft=True)
+            a0=session.guided_planner(DEFAULT_PROFILE)
+            self.assertTrue(a0.observe("greetings.01",transcript="hello",confirmed=True))
+            before=public_dashboard(db,ROOT)
+            self.assertTrue(before["vocabulary"])
+            b=public_dashboard(db,ROOT,level="A1")
+            self.assertEqual(b["level"],"A1")
+            self.assertEqual(b["phase"],"a1.phase.01")
+            self.assertEqual(b["totals"]["lessons"],66)
+            self.assertEqual(b["totals"]["steps"],259)
+            self.assertEqual(b["totals"]["completed_steps"],0)
+            self.assertEqual(b["current"]["lesson"]["id"],"a1_routine")
+            self.assertEqual(b["current"]["topics"],[])
+            self.assertEqual(b["diagnostic_pairs"],66)
+            self.assertEqual(b["mastery_status"],"not_validated")
+            self.assertEqual(b["vocabulary"],before["vocabulary"])
+            self.assertEqual(public_dashboard(db,ROOT)["totals"]["completed_steps"],1)
+
+    def test_level_selection_and_profile_actions_are_independent(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            a=public_dashboard(db,ROOT)
+            with self.assertRaises(ValueError):
+                public_dashboard(db,ROOT,level="C2")
+            with self.assertRaises(ValueError):
+                change_profile(db,ROOT,"create",name="Invalid",level="C2")
+            self.assertEqual(public_dashboard(db,ROOT)["profiles"],a["profiles"])
+            b=change_profile(db,ROOT,"create",name="A1 learner",level="A1")
+            self.assertEqual(b["level"],"A1")
+            self.assertNotEqual(b["profile"],DEFAULT_PROFILE)
+            self.assertEqual(b["current"]["lesson"]["id"],"a1_routine")
+            c=change_profile(db,ROOT,"logout",level="A1")
+            self.assertIsNone(c["profile"])
+            self.assertEqual(c["level"],"A1")
+            self.assertEqual(c["current"],{})
+            self.assertEqual(c["vocabulary"],[])
+            self.assertTrue(all(l["status"]=="locked" for p in c["phases"] for l in p["lessons"]))
+            d1=change_profile(db,ROOT,"select",profile_id=DEFAULT_PROFILE,level="A1")
+            self.assertEqual(d1["profile"],DEFAULT_PROFILE)
+            self.assertEqual(d1["phase"],"a0.phase.01")
+            self.assertEqual(public_dashboard(db,ROOT)["level"],"A0")
+            b2=change_profile(db,ROOT,"select",profile_id=b["profile"])
+            self.assertEqual(b2["level"],"A1")
+            c2=change_profile(db,ROOT,"set_level",profile_id=b["profile"],level="A2")
+            self.assertEqual(c2["phase"],"a2.phase.01")
+            self.assertEqual(public_dashboard(db,ROOT)["level"],"A2")
+            self.assertEqual(public_dashboard(db,ROOT,level="C1")["level"],"C1")
+            self.assertEqual(public_dashboard(db,ROOT)["level"],"A2")
+            with self.assertRaises(ValueError):
+                change_profile(db,ROOT,"set_level",profile_id=DEFAULT_PROFILE,level="B2")
+            with self.assertRaises(ValueError):
+                change_profile(db,ROOT,"set_level",profile_id=b["profile"],level="C2")
+            self.assertEqual(public_dashboard(db,ROOT)["level"],"A2")
+            self.assertEqual(change_profile(db,ROOT,"select",profile_id=DEFAULT_PROFILE)["level"],"A0")
+
+    def test_existing_profile_schema_migrates_without_reset(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            with sqlite3.connect(db) as conn:
+                conn.executescript("""CREATE TABLE ui_profiles(id TEXT PRIMARY KEY,name TEXT NOT NULL,language TEXT NOT NULL CHECK(language='en'));
+                    CREATE TABLE ui_profile_state(singleton INTEGER PRIMARY KEY CHECK(singleton=1),active TEXT REFERENCES ui_profiles(id));
+                    INSERT INTO ui_profiles VALUES ('legacy','Legacy learner','en');
+                    INSERT INTO ui_profile_state VALUES (1,'legacy');""")
+            session=CourseSession(db,ROOT,allow_draft=True)
+            self.assertTrue(session.guided_planner("legacy").observe("greetings.01",transcript="hello",confirmed=True))
+            a=public_dashboard(db,ROOT)
+            self.assertEqual(a["profile"],"legacy")
+            self.assertEqual(a["profiles"][0]["study_level"],"A0")
+            self.assertEqual(a["totals"]["completed_steps"],1)
+            change_profile(db,ROOT,"set_level",profile_id="legacy",level="A1")
+            self.assertEqual(public_dashboard(db,ROOT)["level"],"A1")
+            self.assertEqual(public_dashboard(db,ROOT,level="A0")["totals"]["completed_steps"],1)
+
+    def test_select_c1_draft_does_not_award_or_complete_other_levels(self):
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            before=public_dashboard(db,ROOT)
+            c=public_dashboard(db,ROOT,level="C1")
+            self.assertEqual(c["phase"],"c1.phase.01")
+            self.assertEqual(c["totals"]["lessons"],65)
+            self.assertEqual(c["totals"]["steps"],197)
+            self.assertEqual(c["totals"]["completed_steps"],0)
+            self.assertEqual(c["mastery_status"],"not_validated")
+            self.assertEqual(c["current"]["lesson"]["id"],"c1_precision_fairness")
+            self.assertEqual(c["current"]["topics"],[])
+            self.assertEqual(c["vocabulary"],before["vocabulary"])
+            self.assertEqual(public_dashboard(db,ROOT)["totals"],before["totals"])

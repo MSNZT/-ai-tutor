@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "level": "B2",
+  "phases": {
+    "b2.phase.01": [
+      {
+        "id": "b2.oral.01.public_spaces",
+        "kind": "speaking_open",
+        "outcome": "en.b2.speaking.01.o01",
+        "instruction": "Обсуди, как город может сделать общественные пространства доступнее. Развивай собственную позицию, реагируй на возражения и задавай уточняющий вопрос.",
+        "stimulus": "Город выделяет ограниченный бюджет: выбор между ремонтом тротуаров, дополнительным освещением и небольшими зонами отдыха.",
+        "turns": [
+          "If the city could fund only one of these improvements first, which would you prioritise and why?",
+          "Some residents say a project should benefit as many people as possible, even if a smaller group has more urgent needs. How would you respond?",
+          "What information would you need before deciding, and what would you ask the people affected?",
+          "Given that the budget may not increase, how would you explain your final recommendation to the council?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Развитая позиция.",
+            "rubric": "Формулирует приоритет, объясняет аргументы и связывает их с ограниченным бюджетом."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Реакция на аргумент.",
+            "rubric": "Различает широту выгоды и срочность потребности, отвечает на возражение с обоснованием."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Уточнение и доказательства.",
+            "rubric": "Называет необходимые данные и формулирует уместный вопрос заинтересованным людям."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Связная итоговая рекомендация.",
+            "rubric": "Синтезирует позицию и ограничения, сохраняет нюансы; аргументирует без необоснованной уверенности."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "Сначала обозначь позицию, затем развивай её в ответ на возражения. Не путай спонтанное объяснение с заученной речью."
+      },
+      {
+        "id": "b2.oral.01.supplier_negotiation",
+        "kind": "speaking_open",
+        "outcome": "en.b2.speaking.02.o01",
+        "instruction": "Проведи переговоры с поставщиком оборудования. Уточни условия, защити важные требования и согласуй следующий шаг.",
+        "stimulus": "Бюджет £1 000, необходимо 12 устройств к 20 мая. Поставщик предлагает 12 за £1 080, доставка только 22 мая.",
+        "turns": [
+          "Our initial offer is twelve devices for one thousand and eighty pounds, delivered on the twenty-second of May. Would that be acceptable?",
+          "We could reduce the price to one thousand pounds if we deliver eight devices earlier and four a week later. Would a split delivery work?",
+          "There might be stock at another branch, but I can't confirm it today. What would you need from us before making a decision?",
+          "I can check stock by tomorrow afternoon. Can we agree on the next step?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Чёткое обозначение ограничений.",
+            "rubric": "Сохраняет количество, бюджет и крайний срок; не принимает неподходящие условия без оговорки."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Оценка встречного предложения.",
+            "rubric": "Учитывает, что нужно 12 к 20 мая; уточняет, что означает earlier, и предлагает подходящий вариант."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Уточнение рисков и условий.",
+            "rubric": "Запрашивает подтверждение наличия, сроки/цену, способ фиксации условий; не выдаёт возможность за факт."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Конструктивное завершение.",
+            "rubric": "Формулирует следующий шаг и условия принятия решения, сохраняет ключевые ограничения."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "Разделяй обязательные требования и гибкие условия. Итог переговоров должен быть понятен обеим сторонам."
+      }
+    ],
+    "b2.phase.02": [
+      {
+        "id": "b2.oral.02.explain_pilot",
+        "kind": "speaking_open",
+        "outcome": "en.b2.speaking.02.o02",
+        "instruction": "Объясни человеку без специальной подготовки, как оценить новый сервис. Используй конкретный пример, проверь понимание и уточни ограничения.",
+        "stimulus": "Пилот новой формы: 100 начали, 70 завершили, 20 попросили помощи, 10 отказались. Данных о старой форме нет.",
+        "turns": [
+          "I'm not familiar with service evaluations. What can we actually learn from these pilot figures?",
+          "So the new form is better than the old one, right?",
+          "Could you give me an example of a better follow-up test?",
+          "How would you explain your recommendation to someone who has only a minute?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Ясное объяснение данных.",
+            "rubric": "Объясняет 70 завершений, 20 запросов помощи, 10 отказов из 100 без необоснованной классификации помощи; использует понятный язык."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Коррекция неверного вывода.",
+            "rubric": "Объясняет отсутствие сравнения со старой формой и различие между наблюдением и причинным выводом."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Конкретный пример.",
+            "rubric": "Предлагает сравнение форм или реалистичные задания с учётом групп и измерений."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Адаптация сложности и краткий итог.",
+            "rubric": "Даёт понятный краткий итог, сохраняет ограничение данных и следующий шаг."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "Объясняй сложный вопрос от простого к конкретному. Если собеседник сделал неверный вывод, спокойно покажи, чего данные не доказывают."
+      }
+    ],
+    "b2.phase.03": [
+      {
+        "id": "b2.oral.03.remote_work",
+        "kind": "speaking_open",
+        "outcome": "en.b2.speaking.01.o02",
+        "instruction": "Развей аргумент о том, как организовать работу команды. Рассмотри контраргумент, приведи пример и уточни условия, при которых твоя позиция могла бы измениться.",
+        "stimulus": "Команда обсуждает обязательные офисные дни, гибридный график или удалённую работу.",
+        "turns": [
+          "Which arrangement would you favour for this team, and what is your strongest reason?",
+          "A colleague argues that flexibility makes coordination harder and disadvantages new employees. How would you address that concern?",
+          "Can you illustrate your argument with a realistic example rather than a general claim?",
+          "What evidence or change in circumstances would make you reconsider your recommendation?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Ясный аргумент.",
+            "rubric": "Выбирает или формулирует условный подход, объясняет причинную связь и релевантность."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Ответ на контраргумент.",
+            "rubric": "Признаёт или аргументированно оспаривает опасение, предлагает конкретную меру или объясняет ограничение."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Развитие аргумента примером.",
+            "rubric": "Приводит правдоподобный пример и связывает его с тезисом; не выдаёт придуманные данные за факты."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Нюансированная итоговая позиция.",
+            "rubric": "Называет условия пересмотра и сохраняет логическую связь с исходным аргументом."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "Контраргумент — возможность уточнить собственную позицию, а не обязательно отказаться от неё."
+      },
+      {
+        "id": "b2.oral.03.shared_workspace",
+        "kind": "speaking_open",
+        "outcome": "en.b2.speaking.02.o03",
+        "instruction": "Согласуй компромисс по использованию общего пространства. Учитывай интересы обеих групп и объясни условия пробного решения.",
+        "stimulus": "Одна группа проводит встречи с 14:00 до 17:00, другая нуждается в тихом месте в те же часы. Второго помещения нет.",
+        "turns": [
+          "Our group needs the room for collaborative meetings every afternoon. What's your group's main concern?",
+          "Moving every meeting to the morning is impossible for us. What arrangement could work for both groups?",
+          "How would we handle urgent meetings or occasions when quiet work is especially important?",
+          "Let's try an arrangement for two weeks. How should we decide whether to keep it?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Уточнение интересов.",
+            "rubric": "Объясняет потребность в тишине, различает интересы и позиции, уточняет или признаёт потребность другой группы."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Предложение компромисса.",
+            "rubric": "Предлагает реалистичное расписание, зоны или иной вариант с учётом отсутствия второго помещения."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Согласование исключений.",
+            "rubric": "Предлагает согласованные правила исключений/предупреждения, а не одностороннее решение."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Пробный план и критерии.",
+            "rubric": "Формулирует проверяемые признаки успеха, срок и процедуру пересмотра."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "В компромиссе учитывай причины требований обеих сторон. Опиши исключения и способ проверить, работает ли решение."
+      }
+    ],
+    "b2.phase.04": [
+      {
+        "id": "b2.oral.04.training_proposal",
+        "kind": "speaking_open",
+        "outcome": "en.b2.integration.01.o02",
+        "instruction": "Обсуди варианты корпоративного обучения и устно сформулируй аргументированный итог с контраргументом. Письменная версия проверяется отдельно.",
+        "stimulus": "Вариант A: всем один очный курс, £3 000, один день. Вариант B: модули онлайн, £2 000, гибкий график, меньше поддержки. У команды разный опыт.",
+        "turns": [
+          "Which training option would you recommend, given the different experience levels in the team?",
+          "The finance manager prefers the cheapest option, while some new staff need direct support. How would you respond to both sides?",
+          "What would you measure after the training, and why wouldn't satisfaction alone be enough?",
+          "Please summarise your recommendation, one serious counterargument, and the next step we should take."
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Сопоставление вариантов.",
+            "rubric": "Использует данные о цене, формате и поддержке; объясняет выбор с учётом разного опыта."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Ответ на конкурирующие аргументы.",
+            "rubric": "Учитывает бюджет и поддержку, предлагает обоснованное решение или гибрид с оговоркой о затратах."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Критерии эффективности.",
+            "rubric": "Различает удовлетворённость и самостоятельное применение навыка, предлагает релевантные измерения."
+          },
+          {
+            "id": "fourth",
+            "turn": 4,
+            "label": "Аргументированный устный итог.",
+            "rubric": "Связно формулирует рекомендацию, серьёзное возражение, ответ/оговорку и реалистичный следующий шаг."
+          },
+          {
+            "id": "language",
+            "turn": 4,
+            "label": "Связность и точность английской речи.",
+            "rubric": "Последняя реплика ясно связывает аргументы, использует достаточно точную лексику и разнообразные уместные грамматические конструкции; отдельные оговорки допустимы, если не искажают смысл. Не требуй конкретной заученной формы."
+          }
+        ],
+        "review_tip": "В итоговом ответе отрази разные интересы, решение и ограничения. Это устная часть интегрированной задачи, не замена письменного аргументированного текста."
+      }
+    ]
+  }
+}

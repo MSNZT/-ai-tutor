@@ -1,0 +1,415 @@
+{
+  "version": 2,
+  "language": "en",
+  "status": "design_not_runtime",
+  "goals": [
+    {
+      "id": "en.pilot.goal.greet",
+      "session_id": "en.pilot.01",
+      "prerequisites": [],
+      "outcome": "Поздороваться при встрече",
+      "introduced_chunks": [
+        "Hello!",
+        "Hi!"
+      ],
+      "rubric": "Распознаёт приветствие в разных голосах; отвечает подходящим приветствием без готовой строки",
+      "audio_stimuli_seed": [
+        "Hello!",
+        "Hi!"
+      ],
+      "independent_contexts": [
+        "Новый сосед говорит Hi!",
+        "Новый сотрудник говорит Hello!"
+      ],
+      "delayed_probe": "При следующей встрече через день отвечает на приветствие другого собеседника",
+      "repair_policy": "Если не узнаёт звук, показать текст после попытки; если не может ответить, дать образец и затем убрать.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.name-answer",
+      "session_id": "en.pilot.01",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Назвать своё или вымышленное имя",
+      "introduced_chunks": [
+        "I’m …",
+        "What’s your name?"
+      ],
+      "rubric": "Понимает вопрос об имени без текста; называет имя в понятной короткой реплике; My name is и другие корректные варианты допустимы",
+      "audio_stimuli_seed": [
+        "What’s your name?",
+        "Hi! What’s your name?"
+      ],
+      "independent_contexts": [
+        "Новый собеседник задаёт вопрос об имени",
+        "Другой собеседник спрашивает имя после приветствия"
+      ],
+      "delayed_probe": "На следующий день представиться в новом диалоге",
+      "repair_policy": "Незнакомое имя можно подтвердить вручную; не оценивать ошибку STT как грамматику.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.farewell",
+      "session_id": "en.pilot.01",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Попрощаться",
+      "introduced_chunks": [
+        "Bye!"
+      ],
+      "rubric": "Распознаёт завершение короткой беседы; уместно прощается",
+      "audio_stimuli_seed": [
+        "Bye!",
+        "Hi!"
+      ],
+      "independent_contexts": [
+        "Собеседник говорит Bye!",
+        "Ученик сам завершает короткое знакомство"
+      ],
+      "delayed_probe": "Завершить новый диалог после паузы между занятиями",
+      "repair_policy": "Не требовать Goodbye или See you later до знакомства с ними.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.how-are-you",
+      "session_id": "en.pilot.02",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Понять вопрос о самочувствии и ответить",
+      "introduced_chunks": [
+        "How are you?",
+        "Good, thanks.",
+        "I’m fine."
+      ],
+      "rubric": "Смысл ответа соответствует вопросу; ответы Fine, Good и другие уместные формы допустимы",
+      "audio_stimuli_seed": [
+        "How are you?",
+        "Hi! How are you?"
+      ],
+      "independent_contexts": [
+        "Новый собеседник задаёт вопрос после Hi",
+        "В знакомом коротком разговоре вопрос звучит без письменного текста"
+      ],
+      "delayed_probe": "В следующем занятии ответить на вопрос в иной последовательности реплик",
+      "repair_policy": "Не смешивать грамматику I’m и владение диалогом; уточнить при действительно непонятном ответе.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.reciprocal",
+      "session_id": "en.pilot.02",
+      "prerequisites": [
+        "en.pilot.goal.how-are-you"
+      ],
+      "outcome": "Вернуть вопрос собеседнику",
+      "introduced_chunks": [
+        "And you?"
+      ],
+      "rubric": "После ответа самостоятельно интересуется самочувствием собеседника; допускается How are you?",
+      "audio_stimuli_seed": [
+        "Good, thanks. And you?",
+        "I’m fine. And you?"
+      ],
+      "independent_contexts": [
+        "Собеседник спрашивает о самочувствии",
+        "Ученик начинает знакомую беседу"
+      ],
+      "delayed_probe": "В новой встрече через день продолжить разговор встречным вопросом",
+      "repair_policy": "Показать And you? только при необходимости и позже повторить без подсказки.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.repeat-request",
+      "session_id": "en.pilot.03",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Попросить повторить",
+      "introduced_chunks": [
+        "Sorry?",
+        "Again, please."
+      ],
+      "rubric": "В ситуации непонимания самостоятельно запрашивает повтор; допустим естественный эквивалент",
+      "audio_stimuli_seed": [
+        "Again, please.",
+        "Sorry?"
+      ],
+      "independent_contexts": [
+        "Знакомая реплика звучит один раз, ученик вправе запросить повтор",
+        "Сценарий с явно обозначенной ситуацией «не расслышал» без готовой фразы"
+      ],
+      "delayed_probe": "В новом коротком диалоге использовать просьбу при возникшем затруднении или в моделируемой ситуации",
+      "repair_policy": "Не имитировать дефект слуха громкостью или искажением; не считать отсутствие просьбы ошибкой, если реплика понята.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.not-understood",
+      "session_id": "en.pilot.03",
+      "prerequisites": [
+        "en.pilot.goal.repeat-request"
+      ],
+      "outcome": "Сообщить, что не понял",
+      "introduced_chunks": [
+        "I don’t understand."
+      ],
+      "rubric": "Самостоятельно сообщает о непонимании; затем использует полученное объяснение",
+      "audio_stimuli_seed": [
+        "I don’t understand.",
+        "Again, please."
+      ],
+      "independent_contexts": [
+        "Роль ученика, не понявшего инструкцию",
+        "Собеседник предлагает знакомую реплику, ученик в моделируемом сценарии сигнализирует непонимание"
+      ],
+      "delayed_probe": "Новый сценарий уточнения на следующем занятии",
+      "repair_policy": "Русская помощь разрешена; её использование не означает независимое владение английской фразой.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.thanks",
+      "session_id": "en.pilot.03",
+      "prerequisites": [
+        "en.pilot.goal.greet"
+      ],
+      "outcome": "Поблагодарить",
+      "introduced_chunks": [
+        "Thank you.",
+        "Thanks."
+      ],
+      "rubric": "Понимает благодарность и уместно благодарит собеседника",
+      "audio_stimuli_seed": [
+        "Thank you!",
+        "Thanks!"
+      ],
+      "independent_contexts": [
+        "Собеседник повторяет просьбу ученика",
+        "Собеседник помогает с простым знакомым действием"
+      ],
+      "delayed_probe": "Поблагодарить в новой ситуации без напоминания",
+      "repair_policy": "Не требовать одного регистра или точного шаблона.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.name-ask",
+      "session_id": "en.pilot.04",
+      "prerequisites": [
+        "en.pilot.goal.name-answer"
+      ],
+      "outcome": "Узнать имя собеседника",
+      "introduced_chunks": [
+        "What’s your name?",
+        "My name is …"
+      ],
+      "rubric": "Задаёт вопрос об имени, понимает полученный ответ; варианты допустимы",
+      "audio_stimuli_seed": [
+        "My name is Sam.",
+        "I’m Alex."
+      ],
+      "independent_contexts": [
+        "Собеседник ещё не назвал имени",
+        "В ролевой встрече необходимо узнать имя"
+      ],
+      "delayed_probe": "Через день спросить имя нового персонажа",
+      "repair_policy": "Не требовать точного повторения имени, если STT не уверен; подтвердить понимание.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.nice-to-meet",
+      "session_id": "en.pilot.04",
+      "prerequisites": [
+        "en.pilot.goal.name-ask"
+      ],
+      "outcome": "Вежливо отреагировать при знакомстве",
+      "introduced_chunks": [
+        "Nice to meet you.",
+        "Nice to meet you, too."
+      ],
+      "rubric": "Понимает формулу знакомства и отвечает естественно; too полезно, но не обязательное условие смысла",
+      "audio_stimuli_seed": [
+        "Nice to meet you!",
+        "Nice to meet you, too!"
+      ],
+      "independent_contexts": [
+        "Собеседник первым говорит Nice to meet you",
+        "Ученик знакомится с новым собеседником"
+      ],
+      "delayed_probe": "В следующем диалоге уместно завершить обмен именами",
+      "repair_policy": "Предложить короткую модель; не превращать too в отдельный тест.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.close-variant",
+      "session_id": "en.pilot.04",
+      "prerequisites": [
+        "en.pilot.goal.farewell"
+      ],
+      "outcome": "Узнать и использовать ещё один вариант прощания",
+      "introduced_chunks": [
+        "See you."
+      ],
+      "rubric": "Распознаёт See you как прощание; использует его или уже освоенное Bye в зависимости от цели",
+      "audio_stimuli_seed": [
+        "See you!",
+        "Bye!"
+      ],
+      "independent_contexts": [
+        "Собеседник прощается See you",
+        "Ученик завершает новую встречу"
+      ],
+      "delayed_probe": "Понять прощание другого голоса без текста",
+      "repair_policy": "Если Bye уже освоено, не требовать See you для доказательства общего навыка прощания.",
+      "evidence": {
+        "listening": {
+          "conditions": "audio_only; no transcript before response; record replay/support",
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "conditions": "no model answer or visible phrase; accept semantic alternatives; confirmation on uncertain STT",
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "marathon": {
+    "id": "en.pilot.marathon.01",
+    "level_ceiling": "A0",
+    "mode_options": [
+      "speaking_marathon",
+      "listening_marathon",
+      "immersion_marathon"
+    ],
+    "required_for_speaking": [
+      "en.pilot.goal.greet",
+      "en.pilot.goal.name-answer",
+      "en.pilot.goal.farewell",
+      "en.pilot.goal.how-are-you",
+      "en.pilot.goal.name-ask"
+    ],
+    "required_for_listening": [
+      "en.pilot.goal.greet",
+      "en.pilot.goal.name-answer",
+      "en.pilot.goal.farewell",
+      "en.pilot.goal.how-are-you",
+      "en.pilot.goal.name-ask"
+    ],
+    "optional_if_independently_demonstrated": [
+      "en.pilot.goal.reciprocal",
+      "en.pilot.goal.repeat-request",
+      "en.pilot.goal.not-understood",
+      "en.pilot.goal.thanks",
+      "en.pilot.goal.nice-to-meet",
+      "en.pilot.goal.close-variant"
+    ],
+    "scenario": "Новый собеседник: обмен приветствиями и именами, вопрос о самочувствии, прощание. Порядок варьируется. Не спрашивать возраст, город, профессию или семью до их освоения.",
+    "language_policy": "supported immersion; короткие целевые реплики, русский rescue; only independently demonstrated goals; no unseen grammar required",
+    "duration_minutes": [
+      2,
+      5
+    ],
+    "feedback": "Один-два существенных наблюдения и дальнейшая практика; не прерывать ради мелких ошибок; не назначать принудительные тесты.",
+    "completion": "Successful communication and recorded independent evidence, not time or turn count."
+  }
+}

@@ -23,5 +23,6 @@ def create_provider(config) -> LLMProvider:
         return LLM(config)
     if config.provider == 'deepseek':
         from .deepseek import DeepSeek
-        return DeepSeek(config)
+        key = getattr(config, 'deepseek_api_key', None)
+        return DeepSeek(config) if key is None else DeepSeek(config, api_key=key)
     raise ValueError('Unknown LLM provider')

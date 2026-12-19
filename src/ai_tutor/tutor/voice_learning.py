@@ -7,13 +7,16 @@ is independent and restricted to authored imitation prompts.
 import json
 import re
 from contextlib import closing
+from collections import OrderedDict
 from time import perf_counter
 from .exercise import review_norm
+from .context import exercise_reference
 from .board import StreamParser
 from .voice_intent import route_voice
 from .dynamic_teaching import DynamicTeaching
 from ..audio.tempo import stretch, speech_rate
 from ..audio.processing import SpeechBuffer, speech_language, prepare_text
+from ..audio.speech_plan import speech_parts
 
 
 class LocalVoiceIO:
@@ -25,12 +28,33 @@ class LocalVoiceIO:
         from ..inference.tts import TextToSpeech
         from ..audio.player import AudioPlayer
         self.mic = Microphone(model_path=config.vad)
-        self.stt = SpeechToText()
-        self.tts = TextToSpeech(config, voice=tutor.profile['voice'], warmup=False)
+        self.stt_backend=config.stt_backend
+        if self.stt_backend=='parakeet':
+            from ..inference.parakeet_stt import ParakeetSTT
+            self.stt=ParakeetSTT()
+        elif self.stt_backend=='whisper':
+            self.stt=SpeechToText()
+        else:
+            raise ValueError('Unknown STT backend')
+        if config.tts_backend == 'supertonic':
+            from ..inference.supertonic_tts import SupertonicTTS, DEFAULT_SUPERTONIC_VOICE
+            self.tts = SupertonicTTS(config.tts_voice or DEFAULT_SUPERTONIC_VOICE)
+        else:
+            self.tts = TextToSpeech(config, voice=tutor.profile['voice'], warmup=False)
+        self.switch_pause = config.tts_switch_pause
         self.player_factory = AudioPlayer
         self.last_stt_s = None
         self.last_audio_duration_s = None
+        self.last_speech_s = 0.
         self.speed = 1.0
+        self.last_auto_acceptable = False
+        self.verify_transcript = False
+        self._secondary_stt = None
+        self.last_voice_metrics = {}
+        self._audio_cache = OrderedDict()
+        self._blocked_player = None
+        self._last_audio = None
+        self._last_text = ''
         from ..inference.pronunciation import Pronunciation, model_path
         self.pronunciation = Pronunciation(model_path(config.db))
         self._pronunciation_sample = None
@@ -55,10 +79,56 @@ class LocalVoiceIO:
 
     def release_pronunciation(self):
         self.clear_recording()
+        self._last_audio = None
+        self._last_text = ''
         self.pronunciation.release()
 
+    def set_voice(self, voice):
+        if self.tts.voice != voice:
+            self.tts.set_voice(voice)
+            self._audio_cache.clear()
+
+    def pronunciation_feedback(self, sample=None):
+        """Use actual recorded audio, never infer pronunciation from text alone.
+        A known prompted sample is stronger than a recognized free-speech word.
+        """
+        audio, text = self._last_audio, self._last_text
+        self._last_audio = None
+        self._last_text = ''
+        target = sample or text
+        if audio is None or not target:
+            return None
+        try:
+            if sample:
+                return self.pronunciation.assess(target,audio) if self.pronunciation.available(target) else None
+            if re.search(r'[А-Яа-яЁё]',target) or not re.search(r'[A-Za-z]',target):
+                return None
+            return self.pronunciation.assess_transcript(target,audio)
+        finally:
+            self.pronunciation.release()
+
+    def record_pronunciation(self, sample):
+        if not self.pronunciation.available(sample):
+            return None
+        audio = self.mic.record(wait_seconds=8)
+        if audio is None or not len(audio):
+            return None
+        try:
+            return self.pronunciation.assess(sample,audio)
+        finally:
+            self.pronunciation.release()
+
+    def reset_devices(self):
+        from ..audio.device_refresh import refresh_devices
+        refresh_devices()
+        self._blocked_player=None
+
     def set_speed(self, value):
-        self.speed = speech_rate(value)
+        new=speech_rate(value)
+        if new!=self.speed and hasattr(self.tts,'set_speed'):
+            self.tts.set_speed(new)
+            self._audio_cache.clear()
+        self.speed=new
 
     def memory(self):
         import mlx.core as mx
@@ -70,29 +140,146 @@ class LocalVoiceIO:
                 'process_peak_rss_bytes':rss if sys.platform=='darwin' else rss*1024}
 
     def speak(self, text):
+        return self.speak_many([text])
+
+    def speak_many(self, texts):
+        # One output stream for a full turn, including scene and audio.
+        # Generate the next chunk while the previous one is playing.
+        import numpy as np
+        from ..audio.interruption import check
+        check()
+        if self._blocked_player is not None:
+            if self._blocked_player.worker and self._blocked_player.worker.is_alive():
+                self.last_voice_metrics = {'error_phase':'device_close','error_types':['AudioWorkerStillRunning']}
+                raise RuntimeError('Previous audio output worker is still running')
+            self._blocked_player = None
         player = self.player_factory()
-        buffer = SpeechBuffer(first=20, subsequent=65, maximum=150)
-        chunks = buffer.feed(prepare_text(text)) + buffer.flush()
+        started = perf_counter()
+        stage = 'segmentation'
+        chunks_count = 0
+        first_generated = None
+        cache_hits = 0
+        removed_edge_ms = 0.
+        speech_audio_s = 0.
         try:
-            for chunk in chunks:
-                for audio, rate in self.tts.stream(chunk, language=speech_language(chunk, 'en'), debug=False):
-                    player.push(stretch(audio, rate, self.speed), rate)
-            if not player.frames:
-                raise RuntimeError('Синтезатор не вернул звук.')
-            player.finish()
+            for text in texts:
+                check()
+                planned = speech_parts(prepare_text(text), 'en', switch_pause=getattr(self,'switch_pause',.32),
+                                       vocative_pause=.16 if hasattr(self.tts,'set_speed') else 0.)
+                for part_index, part in enumerate(planned):
+                    # Insert silence in PCM, not as punctuation which the
+                    # synthesizer may pronounce or ignore.
+                    if player.frames:
+                        player.push(np.zeros(round(player.rate*(part.pause_before if part_index else .22)),dtype=np.float32),player.rate)
+                    buffer = SpeechBuffer(first=35, subsequent=120, maximum=320)
+                    chunks = buffer.feed(part.text) + buffer.flush()
+                    for chunk in chunks:
+                        check()
+                        # Formatting-only material cannot produce speech.
+                        if not any(ch.isalnum() for ch in chunk):
+                            continue
+                        chunks_count += 1
+                        stage = 'synthesis'
+                        key = (self.tts.voice, part.language, chunk)
+                        cached = self._audio_cache.get(key)
+                        if cached is not None:
+                            cache_hits += 1
+                            self._audio_cache.move_to_end(key)
+                            frames = iter(cached)
+                        else:
+                            frames = self.tts.stream(chunk,language=part.language,debug=False)
+                        saved = []
+                        try:
+                            for audio, rate in frames:
+                                check()
+                                if first_generated is None:
+                                    first_generated = perf_counter()-started
+                                stage = 'audio_queue'
+                                pcm=audio if hasattr(self.tts,'set_speed') else stretch(audio,rate,self.speed)
+                                player.push(pcm,rate)
+                                speech_audio_s += len(pcm)/rate
+                                saved.append((audio,rate))
+                                stage = 'synthesis'
+                        finally:
+                            if hasattr(frames,'close'):
+                                frames.close()
+                        if not saved:
+                            raise RuntimeError('TTS returned no frames for a speech chunk')
+                        if cached is None:
+                            trim = getattr(self.tts,'last_trim',{})
+                            removed_edge_ms += trim.get('removed_leading_ms',0.) + trim.get('removed_trailing_ms',0.)
+                        if cached is None and len(chunk)<=65 and sum(a.nbytes for a,_ in saved)<=2*1024**2:
+                            self._audio_cache[key] = tuple(saved)
+                            while sum(a.nbytes for frames in self._audio_cache.values() for a,_ in frames)>8*1024**2:
+                                self._audio_cache.popitem(last=False)
+            if player.frames:
+                # A short silence lets the final PCM reach the device without
+                # cutting a final consonant. This cannot repair TTS omissions.
+                stage = 'drain'
+                player.push(np.zeros(round(player.rate*.12),dtype=np.float32),player.rate)
+                player.finish()
+            elif chunks_count:
+                raise RuntimeError('TTS returned no audio')
+            self.last_voice_metrics = {
+                'first_audio_s': round(player.first_write_at-started,3) if player.first_write_at is not None else None,
+                'first_generated_s': round(first_generated,3) if first_generated is not None else None,
+                'total_s': round(perf_counter()-started,3),'chunks':chunks_count,
+                'underflows':player.underflows,'cache_hits':cache_hits,
+                'removed_edge_ms_fresh':round(removed_edge_ms,1),
+                'speech_audio_s':round(speech_audio_s,4)}
+            print('Voice output: '+json.dumps(self.last_voice_metrics),flush=True)
+        except Exception as exc:
+            chain = []
+            cause = exc
+            while cause is not None and len(chain)<4:
+                chain.append(type(cause).__name__)
+                cause = cause.__cause__
+            self.last_voice_metrics = {'error_phase':stage,'error_types':chain,
+                                       'chunks':chunks_count,'elapsed_s':round(perf_counter()-started,3)}
+            print('Voice output error: '+json.dumps(self.last_voice_metrics),flush=True)
+            raise
         finally:
             player.close()
+            if player.worker and player.worker.is_alive():
+                self._blocked_player = player
 
     def listen(self):
         self.last_stt_s = None; self.last_audio_duration_s = None
+        self.last_speech_s = 0.
+        self.last_auto_acceptable = False
+        self._last_audio = None
+        self._last_text = ''
         audio = self.mic.record(wait_seconds=8)
         if audio is None or not len(audio):
             return None
         self.last_audio_duration_s=len(audio)/16000
+        self.last_speech_s=min(self.last_audio_duration_s,getattr(self.mic,'last_speech_s',0.))
+        from ..inference.transcript_quality import valid_transcript,agree
         start=perf_counter(); result = self.stt.recognize(audio, 'en')
+        if result and not valid_transcript(result.text):
+            result=None
+        from ..audio.interruption import interrupted
+        if self.stt_backend=='parakeet' and not interrupted() and (not result or self.verify_transcript):
+            from ..inference.stt import SpeechToText
+            if self._secondary_stt is None:
+                self._secondary_stt=SpeechToText()
+            try:
+                second=self._secondary_stt.recognize(audio,'en')
+            except Exception:
+                second=None
+            if second and valid_transcript(second.text):
+                if result is None:
+                    result=second
+                    result.auto_acceptable=False
+                elif self.verify_transcript:
+                    result.auto_acceptable=bool(second.auto_acceptable and agree(result.text,second.text))
         self.last_stt_s=round(perf_counter()-start,3)
-        if result and self._pronunciation_sample and len(audio)<=16000*8:
-            self._recording=audio
+        if result:
+            self.last_auto_acceptable = bool(getattr(result,'auto_acceptable',False))
+            if len(audio)<=16000*20:
+                self._last_audio, self._last_text = audio, result.text
+                if self._pronunciation_sample:
+                    self._recording=audio
         return result.text if result else None
 
 
@@ -401,13 +588,23 @@ class VoiceLearning:
         text=(self.sample if self.stage=='echo' else self._task_prompt(pending)) if task else self.last_spoken
         self._message(text or self._task_prompt(pending));self._status('ready')
 
-    def submit(self, text=None, *, question=False, automatic=False):
+    def submit_visual(self, exercise_id, value):
+        pending = self._pending()
+        if self.stage not in ('exercise', 'review') or self.phase not in ('ready', 'silence') or self.draft is not None:
+            raise ValueError('Сначала обработай голосовую реплику.')
+        if pending['id'] != exercise_id or not isinstance(value, str) or not value.strip() or len(value) > 2000 or '\x00' in value:
+            raise ValueError('Ответ относится к другому заданию или пуст.')
+        self._drop_recording()
+        self.draft = value.strip()
+        return self.submit(value, visual=True)
+
+    def submit(self, text=None, *, question=False, automatic=False, visual=False):
         pending=self._pending()
         if self.draft is None:raise ValueError('Нет распознанного ответа.')
         if automatic and (question or text is not None or not self.can_auto_send()):raise ValueError('Нужно подтвердить расшифровку.')
         if text is not None and not isinstance(text,str):raise ValueError('Invalid transcript')
         value=(self.draft if text is None else text).strip()
-        answer_source='speech' if value==self.draft else 'text'
+        answer_source='speech' if not visual and value==self.draft else 'text'
         if not value or len(value)>2000 or '\x00' in value:raise ValueError('Проверь расшифровку.')
         action=self._route.action if automatic else ('question' if question else 'answer')
         self._clear_route()
@@ -501,7 +698,7 @@ class VoiceLearning:
         history=[]
         for row in reversed(rows):
             history.extend([{'role':'user','content':row['user_text']},{'role':'assistant','content':row['assistant_text']}])
-        reference=t.knowledge.search(question,'en')
+        reference=exercise_reference(pending, assisted=self.stage!='echo') + '\n\n' + t.knowledge.search(question,t.profile['target_language'])
         reference += '\n\n'+json.dumps({'lesson':'Повторение лексики' if review else self._current()['title'], 'objective':goal['title'],
             'explanation':goal['explanation'] if self.stage=='echo' or pending['phase']=='practice' else None,
             'phase':pending['phase'],'task':pending['prompt'], 'stage':self.stage,
@@ -526,7 +723,7 @@ class VoiceLearning:
             self._status('draft');raise
         # Any help during a scored task is conservatively marked assisted; an
         # explanation during imitation is not an exercise attempt at all.
-        if self.stage!='echo': t.exercise_command('hint')
+        if self.stage!='echo': t.exercises.mark_assisted(pending['id'])
         self.draft=None
         try:
             key=prefix+str(t.storage.count_turns(t.conversation_id)+1)

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "target": [
+        "a0.foundation.v1",
+        "name.01"
+      ],
+      "sources": [
+        [
+          "a0.foundation.v1",
+          "greetings.03"
+        ],
+        [
+          "a0.foundation.v1",
+          "greetings.06"
+        ]
+      ],
+      "required": []
+    },
+    {
+      "target": [
+        "a0.foundation.v1",
+        "meet.01"
+      ],
+      "sources": [
+        [
+          "a0.foundation.v1",
+          "greetings.03"
+        ],
+        [
+          "a0.foundation.v1",
+          "greetings.06"
+        ],
+        [
+          "a0.foundation.v1",
+          "name.01"
+        ]
+      ],
+      "required": []
+    },
+    {
+      "target": [
+        "a0.foundation.v1",
+        "polite.06"
+      ],
+      "sources": [
+        [
+          "a0.foundation.v1",
+          "greetings.03"
+        ],
+        [
+          "a0.foundation.v1",
+          "greetings.06"
+        ],
+        [
+          "a0.foundation.v1",
+          "name.01"
+        ],
+        [
+          "a0.foundation.v1",
+          "meet.01"
+        ]
+      ],
+      "required": []
+    },
+    {
+      "target": [
+        "a0.foundation.v1",
+        "people.01"
+      ],
+      "sources": [
+        [
+          "a0.foundation.v1",
+          "actions.05"
+        ],
+        [
+          "a0.foundation.v1",
+          "actions.06"
+        ],
+        [
+          "a0.foundation.v1",
+          "actions.07"
+        ]
+      ],
+      "required": [
+        [
+          "a0.foundation.v1",
+          "actions.06"
+        ]
+      ]
+    },
+    {
+      "target": [
+        "a0.personal.v1",
+        "name_questions.01"
+      ],
+      "sources": [
+        [
+          "a0.foundation.v1",
+          "greetings.03"
+        ],
+        [
+          "a0.foundation.v1",
+          "greetings.06"
+        ],
+        [
+          "a0.foundation.v1",
+          "name.01"
+        ],
+        [
+          "a0.foundation.v1",
+          "meet.01"
+        ],
+        [
+          "a0.foundation.v1",
+          "polite.06"
+        ]
+      ],
+      "required": []
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "schema_version": 1,
+  "level": "B2",
+  "phases": {
+    "b2.phase.01": [
+      {
+        "id": "b2.transfer.01.timeline",
+        "kind": "writing",
+        "outcome": "en.b2.grammar.01.o03",
+        "instruction": "Напиши сообщение координатору поездки на английском (140–190 слов). Расскажи, что уже произошло, что ещё продолжается, что должно быть готово к сроку и как изменился план. Выбирай времена сам; названия конструкций не подсказываются. До 4000 символов.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "You are organising a weekend hiking trip. You began looking for accommodation on Monday. Yesterday, the hostel cancelled your reservation while you were arranging transport. You have contacted two alternatives; one has not replied yet. The group will leave at 7 a.m. on Saturday. Equipment checks must be completed by Friday evening. Write an update to your co-organiser.",
+        "criteria": [
+          {
+            "id": "chronology",
+            "label": "Сохрани последовательность событий.",
+            "rubric": "Понятно различает начало поиска, вчерашнюю отмену во время организации транспорта, уже сделанные обращения и отсутствие ответа."
+          },
+          {
+            "id": "future",
+            "label": "Передай будущие сроки.",
+            "rubric": "Сохраняет выезд в субботу в 7 утра и завершение проверки снаряжения к вечеру пятницы; предлагает реалистичное действие."
+          },
+          {
+            "id": "control",
+            "label": "Выбирай времена по смыслу.",
+            "rubric": "Различает завершённые прошлые действия, актуальные результаты, продолжающиеся процессы и будущие сроки; допускает естественные равнозначные конструкции, не требует конкретного названия времени."
+          },
+          {
+            "id": "organisation",
+            "label": "Сделай сообщение удобным для адресата.",
+            "rubric": "Связный текст с ясными переходами, уместной лексикой и разделением обновления и дальнейшего плана; не выдумывает подтверждённое бронирование."
+          }
+        ],
+        "review_tip": "Прочитай сообщение как организатор. Ясно ли, что произошло, что остаётся неизвестным и что необходимо сделать к пятнице?"
+      },
+      {
+        "id": "b2.transfer.01.decisions",
+        "kind": "writing",
+        "outcome": "en.b2.grammar.02.o01",
+        "instruction": "Напиши личное письмо на английском (140–190 слов). Объясни, почему сорвался план, какие решения были возможны раньше и что можно изменить теперь. Вырази сожаление без необоснованного обвинения. До 4000 символов.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "Your friend planned a birthday picnic. You trusted a weather forecast and did not reserve an indoor venue. It rained, so the picnic was cancelled. A cafe now has space next Sunday, but two friends may be unavailable. Write to your friend about what happened, what you wish had been different and what could be done now.",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Сохрани обстоятельства.",
+            "rubric": "Учитывает отсутствие забронированного помещения, дождь, отмену и новый возможный вариант в кафе; не выдаёт участие друзей за подтверждённое."
+          },
+          {
+            "id": "hypothesis",
+            "label": "Свяжи прошлое и возможные последствия.",
+            "rubric": "Выражает нереализованное прошлое условие и возможный альтернативный результат; при связи прошлого с нынешней ситуацией сохраняет временную логику."
+          },
+          {
+            "id": "regret",
+            "label": "Вырази сожаление и предложи решение.",
+            "rubric": "Уместно выражает сожаление и описывает реалистичные нынешние варианты; отличает неизвестность от невозможности."
+          },
+          {
+            "id": "register",
+            "label": "Сохрани естественный личный тон.",
+            "rubric": "Письмо звучит как обращение к другу, развивает мысль и не превращается в список грамматических примеров."
+          }
+        ],
+        "review_tip": "Не пытайся вставить все изученные conditional forms. Выбери те, которые выражают реальные отношения между событиями."
+      },
+      {
+        "id": "b2.transfer.01.extended_article",
+        "kind": "reading",
+        "outcome": "en.b2.reading.01.o01",
+        "instruction": "Прочитай статью. Сформулируй её основную мысль, объясни, что показывают и чего не показывают цифры, и почему автор упоминает жалобы посетителей. Ответь по-английски своими словами (70–130 слов). Можно привести короткие цитаты с объяснением.",
+        "stimulus": "A different way to lend",
+        "source_text": "When the library in Northbridge opened a repair and lending corner, its staff expected people to borrow tools mainly to save money. They had set aside a small room with a drill, a sewing machine, a few gardening tools and basic instructions for each item. Residents could reserve equipment for three days, and volunteers were available on Saturday mornings to demonstrate how it worked.\n\nThe early figures looked promising. In the first six months, the corner recorded 480 loans, and nearly half of those loans involved people who had not previously borrowed books from the library. Staff were particularly pleased that the service was reaching new visitors. However, the records showed individual loans rather than the number of people using the service. They also did not show how many borrowers would have bought the equipment if the library had not provided it.\n\nSome visitors said they appreciated being able to try a tool before deciding whether to buy one. Others valued the chance to learn from neighbours. One volunteer described the Saturday sessions as a way to make everyday repairs feel less intimidating. On the other hand, several residents with evening jobs complained that Saturday was their only opportunity to shop or look after family members. The library began considering a second demonstration session during the week.\n\nThe council must now decide whether to fund another room in a different neighbourhood. The original project suggests that a shared lending service can attract interest, but it does not yet establish which parts of the service are most valuable. Before expanding, staff intend to ask borrowers about their reasons for visiting and to test a weekday session. Their aim is not merely to count more loans, but to understand who benefits, and who is still being left out.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "main",
+            "label": "Передай главную мысль.",
+            "rubric": "Понимает, что библиотека тестирует полезность и доступность сервиса перед расширением; интерес сам по себе не доказывает все заявленные преимущества."
+          },
+          {
+            "id": "detail",
+            "label": "Различи данные и ограничения.",
+            "rubric": "Сохраняет 480 выдач за полгода и факт, что почти половина выдач связана с ранее не бравшими книги людьми; не превращает выдачи в число уникальных пользователей или предотвращённых покупок."
+          },
+          {
+            "id": "contrast",
+            "label": "Объясни роль противоположного примера.",
+            "rubric": "Жалобы людей с вечерней работой показывают, что субботние демонстрации подходят не всем, обосновывают пробу буднего сеанса."
+          },
+          {
+            "id": "synthesis",
+            "label": "Свяжи заключение с аргументом.",
+            "rubric": "Объясняет, зачем опрос и новая сессия перед расширением; пересказывает своими словами, краткие цитаты допустимы только с объяснением."
+          }
+        ],
+        "review_tip": "Отдели наблюдения от выводов. Спроси себя, какую информацию автор считает ещё необходимой."
+      },
+      {
+        "id": "b2.transfer.01.panel_open",
+        "kind": "listening_open",
+        "outcome": "en.b2.listening.01.o01",
+        "instruction": "Проследи три позиции участников, объясни, в чём они согласны и расходятся, и сформулируй компромисс. Имена участников произносятся в записи; пока используется один синтетический голос. Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Обсуждение городского проекта",
+        "audio": "The chair of a neighbourhood meeting asked three residents to respond to a proposal to turn part of a public car park into a small garden. Anna spoke first. She said the street had become much busier over the last few years and that families had very few places to sit outside. In her view, even a modest garden would make the area more welcoming. She accepted that some parking spaces would be lost, but suggested that people could use the larger car park near the station instead. David was not convinced. He explained that several local shops depended on customers who stopped for short visits. Although he liked the idea of more green space, he worried that removing the parking immediately might make shopping less convenient, particularly for people with limited mobility. He wanted the council to collect evidence before making a permanent change. Finally, Sara said both speakers had identified real problems, but she doubted that either parking figures or opinions collected at a single meeting would tell the whole story. She proposed a temporary garden for six weekends, while keeping several spaces reserved for accessible parking and short visits. The council could then ask shop owners and residents what had changed. The chair concluded that the disagreement was mainly about how to introduce the change, rather than whether a more pleasant street was desirable.",
+        "criteria": [
+          {
+            "id": "anna",
+            "label": "Передай позицию Анны и основание.",
+            "rubric": "За сад, мало мест отдыха; допустима потеря парковки, альтернатива у станции."
+          },
+          {
+            "id": "david",
+            "label": "Передай позицию Дэвида и основание.",
+            "rubric": "За зелень в принципе, опасается потери коротких визитов/доступности, просит данные."
+          },
+          {
+            "id": "sara",
+            "label": "Объясни компромисс.",
+            "rubric": "Временный сад на 6 выходных, сохраняет доступные/краткие парковки, собирает обратную связь."
+          },
+          {
+            "id": "agreement",
+            "label": "Сформулируй общее и различие.",
+            "rubric": "Все хотят приятную улицу; спор о способе и доказательствах перед постоянным изменением."
+          }
+        ],
+        "review_tip": "Сопоставь аргументы, а не только мнения «за» и «против»."
+      },
+      {
+        "id": "b2.transfer.01.transport_feature",
+        "kind": "reading",
+        "outcome": "en.b2.reading.01.o01",
+        "instruction": "Сформулируй главную мысль статьи. Почему число поездок само по себе не доказывает достижение целей? Как замечания работников влияют на оценку и какие данные нужны перед расширением? Ответь по-английски своими словами (70–130 слов).",
+        "stimulus": "What makes a bus service useful?",
+        "source_text": "When the fictional town of Westmere introduced a new evening bus service, its transport committee initially described the route as a success. During the first six weeks, the buses carried 1,240 passengers, well above the number anticipated in the planning document. Local newspapers repeated the figure, and several councillors called for the service to be extended to neighbouring villages.\nHowever, the total represents journeys, rather than individual residents. A person travelling to and from work each evening may account for ten journeys in a single week. Moreover, tickets sold do not reveal whether passengers previously drove, walked, used a taxi or simply stayed at home. These distinctions matter because the original proposal was intended both to improve access to employment and to reduce dependence on private cars.\nA small group of night-shift workers welcomed the service but pointed out that the last bus leaves before several factories finish their late shifts. Other residents reported that the timetable is difficult to use on Sundays. Their experiences do not invalidate the initial figures; they suggest that a popular service may still fail to reach some of the people it was designed for.\nThe committee has therefore proposed a short passenger survey and a trial of a later departure before making an expansion decision. A better assessment would consider not only how often the buses are used, but also whose options have changed and at what cost. In this case, measuring demand is a useful beginning, not the end of the evaluation.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "main",
+            "label": "Главная мысль",
+            "rubric": "Популярность полезна, но эффективность нужно оценивать по достижению целей и доступности."
+          },
+          {
+            "id": "figures",
+            "label": "Ограничения числа",
+            "rubric": "1240 — поездки, не уникальные жители; неизвестен прежний способ перемещения."
+          },
+          {
+            "id": "access",
+            "label": "Опыт жителей",
+            "rubric": "Последний автобус уходит до окончания некоторых смен, воскресный график неудобен; спрос не гарантирует охват целевой группы."
+          },
+          {
+            "id": "next",
+            "label": "Следующая проверка",
+            "rubric": "Опрос и проба позднего рейса; изменение доступности/способов поездки и затраты."
+          }
+        ],
+        "review_tip": "Свяжи каждое ограничение данных с исходными целями проекта."
+      }
+    ],
+    "b2.phase.02": [
+      {
+        "id": "b2.transfer.02.lecture",
+        "kind": "listening",
+        "outcome": "en.b2.listening.01.o02",
+        "instruction": "Послушай новый фрагмент доклада. Выбери последовательность предложенного анализа.",
+        "audio": "First, identify which residents cannot use the current service. Next, test a simpler form with that group. Finally, compare successful and unsuccessful attempts before expanding it. Faster processing is useful, but it is not the only measure of access.",
+        "options": [
+          "Identify excluded users, test a simpler form, then compare both successful and unsuccessful attempts.",
+          "Measure processing speed, expand immediately, then ask users for feedback.",
+          "Ask current users about satisfaction and replace all other measures."
+        ],
+        "answer": "Identify excluded users, test a simpler form, then compare both successful and unsuccessful attempts.",
+        "feedback": "Сначала определить исключённую группу, затем протестировать форму и сопоставить успешные и неуспешные попытки."
+      },
+      {
+        "id": "b2.transfer.02.stance",
+        "kind": "listening",
+        "outcome": "en.b2.listening.01.o03",
+        "instruction": "Послушай новый аргумент. Выбери позицию говорящего, включая то, что он признаёт.",
+        "audio": "The new scheduling tool has reduced routine administration, which is encouraging. My concern is that staff with unusual shifts may still need individual support. I would keep the tool, but review those cases before making it the only way to arrange shifts.",
+        "options": [
+          "Keep the tool while reviewing unusual shifts before making it the only option.",
+          "Remove the tool because it has not reduced administration.",
+          "Make the tool compulsory immediately because all staff benefit equally."
+        ],
+        "answer": "Keep the tool while reviewing unusual shifts before making it the only option.",
+        "feedback": "Говорящий признаёт экономию административной работы, но предлагает проверить случаи нестандартных смен до обязательного внедрения."
+      },
+      {
+        "id": "b2.transfer.02.report",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o03",
+        "instruction": "Напиши краткий самостоятельный отчёт на английском (примерно 100–120 слов, не более 1000 символов). Укажи цель, результаты, ограничение и рекомендации. Это сокращённая учебная практика, а не полный экзаменационный отчёт.",
+        "stimulus": "Pilot: 50 visitors tried an online appointment form. 36 completed it independently, 9 asked for help, 5 abandoned it. No data from the old form were collected. Write a report for the service manager.",
+        "criteria": [
+          {
+            "id": "purpose",
+            "label": "Укажи цель.",
+            "rubric": "Определяет цель пилота: проверить использование новой формы записи."
+          },
+          {
+            "id": "findings",
+            "label": "Передай результаты.",
+            "rubric": "Точно сообщает 36 самостоятельных завершений, 9 запросов помощи, 5 отказов из 50; не объединяет группы неправомерно."
+          },
+          {
+            "id": "limitation",
+            "label": "Назови ограничение.",
+            "rubric": "Отмечает отсутствие данных старой формы; не утверждает сравнительное улучшение."
+          },
+          {
+            "id": "recommendation",
+            "label": "Предложи следующий шаг.",
+            "rubric": "Предлагает конкретную сравнительную проверку и/или выяснение причин затруднений; текст структурирован и уместен для руководителя."
+          }
+        ],
+        "review_tip": "Раздели findings, limitations и recommendations. Проверь числа и не выдавай предполагаемое улучшение за факт."
+      },
+      {
+        "id": "b2.transfer.02.synthesis",
+        "kind": "writing",
+        "outcome": "en.b2.pragmatics.02.o01",
+        "instruction": "Напиши нейтральное резюме на английском (80–110 слов, не более 1000 символов) и один вопрос для следующей проверки. Не смешивай источники и не придумывай причин.",
+        "stimulus": "Source A: 54/80 survey respondents prefer digital tickets. Source B: 6/15 visitors in a separate test could not retrieve a digital ticket without help. Source C: no comparison with paper tickets has been made. Write for the event organiser.",
+        "criteria": [
+          {
+            "id": "survey",
+            "label": "Передай опрос.",
+            "rubric": "Сохраняет 54 из 80, именно предпочтение цифровых билетов, с атрибуцией опросу."
+          },
+          {
+            "id": "test",
+            "label": "Передай отдельный тест.",
+            "rubric": "Сохраняет 6 из 15, невозможность получить билет без помощи, отделяет тест от опроса."
+          },
+          {
+            "id": "limits",
+            "label": "Сохрани ограничение.",
+            "rubric": "Отмечает отсутствие сравнения с бумажными билетами; не делает причинного или общего вывода об улучшении."
+          },
+          {
+            "id": "question",
+            "label": "Предложи вопрос.",
+            "rubric": "Формулирует конкретный вопрос для сравнительной проверки доступности или успешности получения билета; тон нейтральный."
+          }
+        ],
+        "review_tip": "Используй According to the survey и In a separate test; явно назови неизвестное и вопрос для проверки."
+      },
+      {
+        "id": "b2.transfer.02.full_report",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o03",
+        "instruction": "Напиши полноценный отчёт на английском (140–190 слов, до 4000 символов) для руководителя спортивного центра. Укажи цель, наблюдения, ограничения и предложения. Выбери удобную структуру и деловой регистр.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "A sports centre introduced evening beginner classes at two branches for four weeks. There were 64 bookings and 46 recorded attendances, including repeat visits. Nine people responding to a feedback form mentioned transport difficulties. Staff said late sessions were harder to cover. There was no comparison with daytime attendance. The manager is considering expanding evening classes.",
+        "criteria": [
+          {
+            "id": "purpose",
+            "label": "Обозначь цель и контекст.",
+            "rubric": "Отчёт ясно отвечает на вопрос о расширении вечерних занятий, сохраняет два филиала и четыре недели."
+          },
+          {
+            "id": "findings",
+            "label": "Точно передай наблюдения.",
+            "rubric": "Различает 64 бронирования, 46 посещений с повторными визитами, девять ответов о транспорте и мнение персонала; не приравнивает брони к людям."
+          },
+          {
+            "id": "limitations",
+            "label": "Объясни ограничения.",
+            "rubric": "Указывает отсутствие сравнения с дневными занятиями, неизвестный охват опроса и кадровую нагрузку; не утверждает доказанный общий рост спроса."
+          },
+          {
+            "id": "recommendation",
+            "label": "Развивай рекомендацию и структуру.",
+            "rubric": "Предлагает реалистичный следующий шаг и способы оценки посещаемости, транспорта и обеспечения персоналом; связный деловой отчёт с понятной организацией."
+          }
+        ],
+        "review_tip": "Проверь, что вывод опирается на данные и руководителю понятно, какие действия следует предпринять."
+      },
+      {
+        "id": "b2.transfer.02.explained_process",
+        "kind": "writing",
+        "outcome": "en.b2.grammar.03.o03",
+        "instruction": "Напиши понятное письмо на английском владельцу квартиры (140–190 слов, до 4000 символов). Объясни, что случилось, что уже проверили, какие работы должен выполнить специалист и чего ты просишь. Не используй сложную грамматику только ради демонстрации правила.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "The washing machine in your rented flat stopped working two days ago. You checked the power supply and filter, but the fault remains. A neighbour said a technician repaired a similar model last month. You have not arranged a repair yet because the landlord must approve the expense. Ask for the repair to be arranged and clarify who will pay.",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Сохрани факты и атрибуцию.",
+            "rubric": "Различает проверенные питание и фильтр, сохраняющуюся неисправность и сообщение соседа о другом приборе."
+          },
+          {
+            "id": "agency",
+            "label": "Различи исполнителей.",
+            "rubric": "Ясно различает свои действия, действия специалиста и решение владельца; уместно выражает организацию ремонта, например causative have/get или равнозначную естественную конструкцию."
+          },
+          {
+            "id": "request",
+            "label": "Сформулируй решение.",
+            "rubric": "Просит согласовать расходы и организовать ремонт, уточняет ответственность за оплату без выдуманных договорных условий."
+          },
+          {
+            "id": "language",
+            "label": "Сохрани естественный регистр.",
+            "rubric": "Связное вежливое письмо с точной грамматикой и достаточным развитием; не требует дословного образца."
+          }
+        ],
+        "review_tip": "Проверь, что понятно, кто должен выполнить ремонт и что именно нужно подтвердить."
+      },
+      {
+        "id": "b2.transfer.02.extended_sources",
+        "kind": "reading",
+        "outcome": "en.b2.reading.02.o01",
+        "instruction": "Сопоставь источники. Объясни, в чём они согласны, чем различаются их акценты, какие ограничения есть у опроса и какой следующий шаг поддерживается обоими текстами. Ответь по-английски своими словами (70–130 слов). Можно привести короткие цитаты с объяснением.",
+        "stimulus": "Two reports on screen-free school breaks",
+        "source_text": "SOURCE A — School newsletter\n\nAt the beginning of the autumn term, Hillcrest School introduced a phone-free lunch break for pupils aged thirteen to fifteen. Phones were kept in bags, but pupils could use them in an emergency with a teacher's permission. The headteacher explained that the change was intended to make lunchtime more sociable, not to punish pupils for using technology.\n\nAfter four weeks, 112 of the 160 pupils in the year group answered a short anonymous questionnaire. Seventy-four respondents said they had spoken to someone they did not normally spend time with. Forty-one said the break felt more relaxing. Some pupils also reported missing the ability to check messages from home. The newsletter described the results as encouraging and announced that the trial would continue until the end of term.\n\nSOURCE B — Extract from the parent council minutes\n\nMembers agreed that the school should investigate how pupils experience the new rule before making it permanent. A representative noted that the survey had no comparison with lunchtime before the change. It was also unclear whether the pupils who chose not to answer would report a similar experience.\n\nThe council heard from three parents whose children found noisy social settings difficult. For these pupils, using a phone to read or listen to music had provided a predictable way to rest. The parents did not insist that phones should be allowed everywhere. Instead, they suggested that the school offer a quiet room or another activity during lunch.\n\nSeveral members supported the aim of encouraging conversation, while emphasising that social interaction should not be the only definition of a successful break. They asked the school to collect feedback from pupils who had not completed the questionnaire and to compare experiences in both quiet and social spaces. The council agreed to revisit the question once those findings were available.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "common",
+            "label": "Назови общую цель.",
+            "rubric": "Оба источника признают ценность улучшения обеденного перерыва/социального опыта; не приписывает совету отказ от телефонов повсюду или безусловное согласие с постоянным запретом."
+          },
+          {
+            "id": "difference",
+            "label": "Различи позиции и данные.",
+            "rubric": "Отделяет положительную реакцию части ответивших от беспокойства совета о разных потребностях, в том числе тихом отдыхе."
+          },
+          {
+            "id": "limits",
+            "label": "Назови ограничения.",
+            "rubric": "Сохраняет отсутствие сравнения до/после и неответивших; числа 112/160, 74 и 41 можно использовать корректно, не считать их числом всех довольных учеников."
+          },
+          {
+            "id": "next",
+            "label": "Предложи обоснованный совместный шаг.",
+            "rubric": "Описывает продолжение оценки, обратную связь и/или сравнение вариантов отдыха перед окончательным решением, без придуманного согласия о постоянной политике."
+          }
+        ],
+        "review_tip": "При сравнении используй отдельные обозначения источников. Не смешивай мнение совета и ответы учеников."
+      },
+      {
+        "id": "b2.transfer.02.lecture_open",
+        "kind": "listening_open",
+        "outcome": "en.b2.listening.01.o02",
+        "instruction": "Восстанови структуру доклада: почему одной метрики недостаточно, какие три шага предлагаются и какое ограничение остаётся после пилота? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Лекция о проверке новых услуг",
+        "audio": "When organisations introduce a new online service, they often report the number of people who have used it. That is a useful starting point, but it tells us remarkably little about who has been excluded. Imagine a council replacing paper appointment forms with an online system. If the number of completed appointments increases, the council might conclude that access has improved. Yet some residents may have given up before reaching the booking page, and their experiences would never appear in the completion figures. I would therefore suggest three steps. First, identify the people whose needs the service is intended to meet, including those who have never used the existing system. Interviews with community groups can help at this stage. Second, observe a small group of people trying to complete realistic tasks. Record not just whether they succeed, but where they hesitate, ask for help or abandon an attempt. Third, compare the findings with the original service and look for differences between groups. This does not mean that speed and convenience are unimportant; it means that they should be understood alongside measures of access. Even a carefully designed pilot has limitations. Participants may behave differently when someone is watching, and a small sample cannot represent every possible user. The purpose of a pilot is not to prove that a service will work for everyone. It is to identify weaknesses early, test improvements and establish what evidence is still needed before the service becomes the only option.",
+        "criteria": [
+          {
+            "id": "problem",
+            "label": "Объясни ограничение числа завершённых записей.",
+            "rubric": "Не учитывает тех, кто бросил до страницы бронирования, рост не доказывает доступность."
+          },
+          {
+            "id": "steps",
+            "label": "Восстанови три шага по порядку.",
+            "rubric": "Определить всех целевых пользователей, наблюдать реалистичные задания, сравнить с прежним сервисом и группы."
+          },
+          {
+            "id": "balance",
+            "label": "Укажи роль скорости и удобства.",
+            "rubric": "Важны вместе с доступностью, не вместо неё."
+          },
+          {
+            "id": "limit",
+            "label": "Объясни ограничения и цель пилота.",
+            "rubric": "Наблюдение меняет поведение, малая выборка; выявлять слабости и требуемые доказательства, не доказывать универсальность."
+          }
+        ],
+        "review_tip": "Слушай сигналы структуры: first, second, third, even."
+      },
+      {
+        "id": "b2.transfer.02.stance_open",
+        "kind": "listening_open",
+        "outcome": "en.b2.listening.01.o03",
+        "instruction": "Передай позицию говорящего, признанные преимущества, основное возражение и условия, при которых он поддержал бы решение. Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Комментарий о четырёхдневной рабочей неделе",
+        "audio": "Several companies in our industry have been experimenting with a four-day working week, and the early reports are understandably attracting attention. Employees often say that having an extra day away from work helps them recover, and managers in some teams have found that meetings become more focused when time is limited. I am not surprised by those findings, and I would welcome a better balance between work and personal life. What concerns me is the tendency to treat a reduction in the number of working days as though it automatically reduces the amount of work people have to do. In a team where deadlines cannot be moved, the same workload may simply be compressed into fewer days. Some employees might benefit, while others could find themselves working longer evenings. There is also the question of customer support. A company could remain open five days by organising different schedules, but that would require careful coordination rather than a single rule for everyone. I would be happy to support a trial if teams were allowed to redesign their workload and if the results included both employee wellbeing and the quality of the service. I would also want to hear from people who found the arrangement difficult, not just those who enjoyed it. In short, I am in favour of testing the idea, but I would resist making it permanent on the basis of enthusiasm alone.",
+        "criteria": [
+          {
+            "id": "stance",
+            "label": "Опиши общую позицию.",
+            "rubric": "Поддерживает испытание, не немедленное постоянное правило."
+          },
+          {
+            "id": "benefits",
+            "label": "Назови признанные преимущества.",
+            "rubric": "Восстановление сотрудников, более сфокусированные встречи, баланс."
+          },
+          {
+            "id": "concern",
+            "label": "Объясни основное возражение и вопрос обслуживания.",
+            "rubric": "Та же нагрузка за меньше дней, длиннее вечера; графики поддержки требуют координации."
+          },
+          {
+            "id": "conditions",
+            "label": "Укажи условия поддержки.",
+            "rubric": "Перестроить нагрузку, измерить благополучие и качество услуг, услышать недовольных."
+          }
+        ],
+        "review_tip": "Обрати внимание, что признание преимуществ не равно безусловной поддержке."
+      },
+      {
+        "id": "b2.transfer.02.museum_sources",
+        "kind": "reading",
+        "outcome": "en.b2.reading.02.o01",
+        "instruction": "Сопоставь источники. В чём совпадает их цель? Какие данные приводит музей, почему группа считает их неполными и какое дальнейшее решение разумно проверить? Ответь по-английски своими словами (70–130 слов).",
+        "stimulus": "Two perspectives on museum access",
+        "source_text": "SOURCE A — Museum newsletter\n\nThe fictional Eastbank Museum began offering free admission on Wednesday evenings three months ago. Attendance on those evenings has more than doubled compared with the same period last year, and staff have noticed that some visitors are coming straight from work. The museum's director considers the programme a promising way to reach people who cannot visit during normal opening hours. A survey of 90 evening visitors found that 58 had not visited the museum in the previous twelve months. The director proposes keeping the evening sessions for a further six months, while seeking funding to cover additional staffing costs.\n\nSOURCE B — Community access group\n\nWe welcome the opportunity to visit the museum outside standard working hours. Nevertheless, the present programme does little for people who work evenings, and some residents cannot get home by public transport after the museum closes. The visitor survey provides useful evidence about people who have already managed to attend, but it tells us little about residents who remain excluded. Before the museum commits to one permanent arrangement, we suggest trying a free Sunday morning session as well as collecting feedback from people who have not yet visited. This would allow the museum to compare different arrangements rather than assuming that a single evening programme meets everyone's needs.\n\nBoth organisations have agreed to discuss their findings at the next public meeting. No permanent timetable has been decided.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "common",
+            "label": "Общая цель",
+            "rubric": "Расширить доступ к музею вне привычного расписания."
+          },
+          {
+            "id": "data",
+            "label": "Данные музея",
+            "rubric": "Посещаемость вечерами выросла более чем вдвое; 58 из 90 не посещали за последние 12 месяцев, не обязательно впервые."
+          },
+          {
+            "id": "limits",
+            "label": "Ограничения",
+            "rubric": "Опрос только посетивших, не исключённых; вечерняя работа и транспорт могут мешать."
+          },
+          {
+            "id": "next",
+            "label": "Следующий шаг",
+            "rubric": "Обсудить продление и финансирование, протестировать воскресенье и опросить непосетителей; окончательное решение не принято."
+          }
+        ],
+        "review_tip": "Не приписывай обеим сторонам одинаковое предложение: сравни цели, аргументы и варианты."
+      }
+    ],
+    "b2.phase.03": [
+      {
+        "id": "b2.transfer.03.essay",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o01",
+        "instruction": "Напиши на английском мини-эссе (100–130 слов, не более 1000 символов): позиция, обоснование, пример, контраргумент и вывод. Это сокращённая практика, а не полное экзаменационное эссе.",
+        "stimulus": "Should local libraries stay open later in the evening? Some residents work during the day; extra opening hours require more staff. Write a short argument for a local discussion.",
+        "criteria": [
+          {
+            "id": "position",
+            "label": "Сформулируй позицию.",
+            "rubric": "Ясно отвечает на вопрос, при необходимости задаёт условие."
+          },
+          {
+            "id": "argument",
+            "label": "Обоснуй и приведи пример.",
+            "rubric": "Развивает причину и конкретный правдоподобный пример; не выдумывает статистику."
+          },
+          {
+            "id": "counterargument",
+            "label": "Ответь на возражение.",
+            "rubric": "Признаёт затраты или нагрузку сотрудников и аргументированно отвечает."
+          },
+          {
+            "id": "conclusion",
+            "label": "Подведи итог.",
+            "rubric": "Делает логичный вывод, связанный с аргументами; регистр нейтральный."
+          }
+        ],
+        "review_tip": "Проверь, что вывод следует из аргументов и что возражение не проигнорировано."
+      },
+      {
+        "id": "b2.transfer.03.complaint",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o02",
+        "instruction": "Напиши официальную жалобу на английском (80–110 слов, до 1000 символов). Сохрани факты и предложи конкретное решение.",
+        "stimulus": "You booked a workshop for Saturday at 10:00 and paid £40. The organiser moved it to Friday without asking you. You cannot attend on Friday. Write to the organiser.",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Укажи факты.",
+            "rubric": "Сохраняет субботу 10:00, оплату £40, перенос на пятницу без согласования."
+          },
+          {
+            "id": "impact",
+            "label": "Объясни проблему.",
+            "rubric": "Сообщает о невозможности посещения в пятницу."
+          },
+          {
+            "id": "remedy",
+            "label": "Попроси решение.",
+            "rubric": "Просит подходящую альтернативу или возврат, без выдуманных правовых обещаний."
+          },
+          {
+            "id": "register",
+            "label": "Сохрани вежливый тон.",
+            "rubric": "Ясный формальный запрос без оскорблений, с подходящим завершением."
+          }
+        ],
+        "review_tip": "Проверь адресата, факты, требуемое решение и тон."
+      },
+      {
+        "id": "b2.transfer.03.revision",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o04",
+        "instruction": "Отредактируй текст на английском для руководителя (до 1000 символов). После исправленного текста кратко объясни по-английски два важных изменения.",
+        "stimulus": "Draft: Everybody liked the new timetable. It's obviously the best option and we should change everything now. Facts: 18 of 25 survey respondents preferred it; there was no trial with evening staff.",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Сохрани данные.",
+            "rubric": "Точно передаёт 18 из 25 участников опроса и их предпочтение, а не мнение всех."
+          },
+          {
+            "id": "limits",
+            "label": "Отрази ограничение.",
+            "rubric": "Указывает, что вечерний персонал не участвовал в испытании; не заявляет об установленном превосходстве."
+          },
+          {
+            "id": "logic",
+            "label": "Исправь вывод и регистр.",
+            "rubric": "Предлагает осторожный следующий шаг, нейтральную формулировку и логичную связь."
+          },
+          {
+            "id": "explanation",
+            "label": "Объясни изменения.",
+            "rubric": "Называет минимум два конкретных изменения смысла/логики/регистра."
+          }
+        ],
+        "review_tip": "Сравни каждое утверждение с данными, затем проверь регистр."
+      },
+      {
+        "id": "b2.transfer.03.mediation",
+        "kind": "writing",
+        "outcome": "en.b2.pragmatics.02.o02",
+        "instruction": "Напиши нейтральное резюме двух позиций на английском и предложи совместный следующий шаг (80–110 слов, до 1000 символов).",
+        "stimulus": "Group A: Saturday sessions help people who work weekdays. Group B: weekend sessions create extra childcare costs for instructors. Both want the course to remain affordable. No schedule has been agreed.",
+        "criteria": [
+          {
+            "id": "first_view",
+            "label": "Передай первую позицию.",
+            "rubric": "Сохраняет пользу субботы для работающих в будни."
+          },
+          {
+            "id": "second_view",
+            "label": "Передай вторую позицию.",
+            "rubric": "Сохраняет дополнительные расходы преподавателей на уход за детьми."
+          },
+          {
+            "id": "shared_goal",
+            "label": "Назови общую цель.",
+            "rubric": "Отмечает доступную стоимость без выдуманного согласия по расписанию."
+          },
+          {
+            "id": "next_step",
+            "label": "Предложи следующий шаг.",
+            "rubric": "Предлагает обсуждение реалистичных вариантов или ограниченный пилот, не объявляет решение принятым."
+          }
+        ],
+        "review_tip": "Отдели позиции сторон от собственного предложения."
+      },
+      {
+        "id": "b2.transfer.03.full_essay",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o01",
+        "instruction": "Напиши аргументированное эссе на английском (140–190 слов, до 4000 символов). Сформулируй позицию, развей два основания, рассмотри сильное возражение и сделай обоснованный вывод.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "Should university students be required to complete a period of work experience before graduating? Consider practical skills, fair access to placements and the demands of academic study. Give your own view. No statistical evidence is supplied.",
+        "criteria": [
+          {
+            "id": "position",
+            "label": "Сформулируй ясную позицию.",
+            "rubric": "Отвечает на вопрос об обязательности, при необходимости задаёт условия; не подменяет вопрос общей пользой опыта."
+          },
+          {
+            "id": "development",
+            "label": "Развивай основания.",
+            "rubric": "Приводит два содержательных основания с конкретным правдоподобным примером или объяснением; не выдумывает статистику."
+          },
+          {
+            "id": "counterargument",
+            "label": "Рассмотри сильное возражение.",
+            "rubric": "Учитывает доступность стажировок, время или нагрузку и аргументированно отвечает, а не только упоминает противоположную позицию."
+          },
+          {
+            "id": "language",
+            "label": "Организация и язык.",
+            "rubric": "Связное эссе с логичными абзацами, уместным нейтральным регистром, достаточным диапазоном грамматики и словаря; вывод следует из аргументов."
+          }
+        ],
+        "review_tip": "Проверь, что каждый аргумент отвечает на вопрос об обязательности, а не только о пользе стажировок."
+      },
+      {
+        "id": "b2.transfer.03.full_review",
+        "kind": "writing",
+        "outcome": "en.b2.writing.01.o02",
+        "instruction": "Напиши обзор на английском для сайта клуба (140–190 слов, до 4000 символов). Оцени впечатления, объясни преимущества и недостатки и порекомендуй или не порекомендуй мероприятие конкретной аудитории.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "You attended a photography exhibition in a renovated railway station. The photographs and short audio stories helped you understand the lives of former railway workers. Some captions were difficult to read, and the final room was crowded. Entry cost £12. Write a review for a local cultural club, recommending who might enjoy it.",
+        "criteria": [
+          {
+            "id": "content",
+            "label": "Передай конкретные впечатления.",
+            "rubric": "Сохраняет выставку на бывшей станции, фотографии, короткие аудиоистории, трудночитаемые подписи, переполненный зал и £12; не придумывает факты как данные задания."
+          },
+          {
+            "id": "evaluation",
+            "label": "Обоснуй оценку.",
+            "rubric": "Связывает положительные и отрицательные впечатления с опытом посетителя; не ограничивается перечислением прилагательных."
+          },
+          {
+            "id": "audience",
+            "label": "Дай адресную рекомендацию.",
+            "rubric": "Объясняет, кому выставка подойдёт и кому стоит учесть ограничения, сохраняя обоснованную личную оценку."
+          },
+          {
+            "id": "style",
+            "label": "Выбери жанр обзора.",
+            "rubric": "Связный интересный обзор с естественной лексикой, уместным стилем для читателей клуба и разнообразием конструкций."
+          }
+        ],
+        "review_tip": "Проверь, что читатель сможет решить, стоит ли ему идти на выставку."
+      },
+      {
+        "id": "b2.transfer.03.extended_argument",
+        "kind": "reading",
+        "outcome": "en.b2.reading.02.o02",
+        "instruction": "Определи позицию автора. Объясни, почему аргумент «96 ремонтов доказывают успех программы» недостаточен. Рассмотри сильное возражение к предложенному решению и предложи, что нужно проверить. Ответь по-английски своими словами (70–130 слов). Можно привести короткие цитаты с объяснением.",
+        "stimulus": "Should shops repair what they sell?",
+        "source_text": "A growing number of retailers offer repair services alongside new products. Supporters argue that such schemes can make buying a durable product more attractive: customers know that a broken part need not mean replacing the entire item. Critics worry that requiring every retailer to provide repairs could raise prices and place a particularly heavy burden on small businesses.\n\nA useful example comes from a town where two electronics shops recently began offering repairs. Customers could bring in devices purchased elsewhere, provided replacement parts were available. Over three months, the shops reported completing 96 repairs. In 18 other cases, customers decided against a repair after receiving an estimate, while 11 devices could not be fixed because suitable parts were unavailable. Neither shop collected information about what customers did with devices that were not repaired.\n\nThe figures are often cited in support of a proposed town-wide repair programme. They show that a demand for repairs exists and that some devices can be returned to use. They do not, however, establish how many new purchases were prevented, whether the repaired devices continued to work for a long time, or whether the programme could cover its costs without higher retail prices.\n\nRather than requiring every shop to run a workshop, the town could create a shared repair service funded by participating businesses and customer fees. Shops would direct customers to trained technicians instead of hiring their own. This would lower the practical barriers for smaller retailers, although it would still require decisions about funding, access to spare parts and responsibility for poor-quality work.\n\nThe real question, therefore, is not whether repairing products is desirable in principle. It is whether a particular system makes repairs accessible, reliable and financially sustainable. A small shared-service trial with clear measures of cost and long-term repair quality would provide a stronger basis for a decision than a simple count of completed repairs.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "claim",
+            "label": "Передай позицию автора.",
+            "rubric": "Понимает условную поддержку доступного и устойчивого ремонта и предложение общей службы/пилота, а не требования всем магазинам создавать собственную мастерскую."
+          },
+          {
+            "id": "evidence",
+            "label": "Оцени пример и пределы.",
+            "rubric": "96 ремонтов показывают осуществлённые работы, но не число предотвращённых покупок, долговечность ремонта или финансовую устойчивость; учитывает неудачные/отклонённые ремонты."
+          },
+          {
+            "id": "counterpoint",
+            "label": "Рассмотри сильное возражение.",
+            "rubric": "Выбирает реальное ограничение общей службы — финансирование, детали, качество, доступность или ответственность — и объясняет, почему оно важно."
+          },
+          {
+            "id": "evaluation",
+            "label": "Предложи полезную проверку.",
+            "rubric": "Связывает предложение с измерением затрат, долгосрочной работоспособности или поведения клиентов; не придумывает данные."
+          }
+        ],
+        "review_tip": "Отдели тезис автора от аргументов сторон. Назови измерение, которое действительно могло бы изменить вывод."
+      },
+      {
+        "id": "b2.transfer.03.remote_argument",
+        "kind": "reading",
+        "outcome": "en.b2.reading.02.o02",
+        "instruction": "Определи позицию автора и объясни, почему обязательный офисный день не всегда даёт ожидаемый результат. Что показывает пример компании и чего он не доказывает? Какое возражение к гибкости автор учитывает? Ответь по-английски своими словами (70–130 слов).",
+        "stimulus": "Should every team have an office day?",
+        "source_text": "A common response to the difficulties of remote working is to require all employees to spend at least one day a week in the office. The argument is that informal conversations are harder to organise online and that newer members of staff benefit from observing experienced colleagues. These are reasonable concerns, particularly when tasks involve knowledge that is difficult to put into a written guide.\nYet an office day is not automatically a day of collaboration. If employees travel to the office only to attend the same video meetings they would have joined at home, they may gain little from the journey. Conversely, a carefully planned training session can be valuable even when some participants join remotely. The purpose of an activity should therefore be considered before its location is decided.\nA small software company recently tested a different arrangement. Each team chose one activity that it believed would benefit from meeting in person, such as a design discussion or a training session. After eight weeks, managers reported that some teams wanted to meet more often, whereas others preferred fewer but longer sessions. This example does not establish that the approach will work for all organisations. It simply shows that a flexible trial is possible.\nEmployers should also recognise that flexibility can be unfair if only senior staff have real control over their schedules. Any trial needs clear rules, ways for employees to raise concerns, and measures of how well new colleagues are supported. A shared workplace can be useful; its value depends on how people use it.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "claim",
+            "label": "Позиция",
+            "rubric": "Сначала определить цель деятельности; не отвергает офис, но не поддерживает одинаковое обязательное расписание как универсальный ответ."
+          },
+          {
+            "id": "mechanism",
+            "label": "Почему день не гарантирует пользу",
+            "rubric": "Можно выполнять те же видеозвонки; ценность зависит от реальной совместной работы/обучения."
+          },
+          {
+            "id": "evidence",
+            "label": "Пределы примера",
+            "rubric": "Показывает возможность гибкой пробы и разные предпочтения, не доказывает универсальную эффективность."
+          },
+          {
+            "id": "fairness",
+            "label": "Возражение",
+            "rubric": "Контроль графика может быть только у старших; нужны прозрачные правила, обратная связь и оценка поддержки новичков."
+          }
+        ],
+        "review_tip": "Отличай критику конкретного правила от отрицания пользы офиса."
+      }
+    ],
+    "b2.phase.04": [
+      {
+        "id": "b2.transfer.04.travel_update",
+        "kind": "listening",
+        "outcome": "en.b2.listening.02.o01",
+        "instruction": "Послушай новое сообщение об изменении маршрута. Выбери точное действие и время. Это практика понимания синтезированной речи, а не проверка разных акцентов.",
+        "audio": "The coach won't stop outside the museum this morning because of roadworks. Meet at the entrance to the public car park at ten to eleven instead. If you're running late, call the organiser before the coach leaves.",
+        "options": [
+          "Wait at the museum at 11:10.",
+          "Meet at the public car park entrance at 10:50; call if late.",
+          "Go to the car park exit at 11:00 without calling."
+        ],
+        "answer": "Meet at the public car park entrance at 10:50; call if late.",
+        "feedback": "Место изменилось на вход общественной парковки, время 10:50. При опоздании нужно позвонить организатору."
+      },
+      {
+        "id": "b2.transfer.04.recorded_results",
+        "kind": "listening",
+        "outcome": "en.b2.listening.02.o02",
+        "instruction": "Послушай новое сообщение о результатах проверки. Выбери вывод, который сохраняет измеренную группу и ограничение.",
+        "audio": "Of the forty applicants, thirty submitted the form without assistance. The ten who needed help were not included in the timing analysis. We cannot yet say whether the new form is faster for applicants overall. The next step is to include assisted attempts.",
+        "options": [
+          "All forty were faster than before.",
+          "Thirty completed independently; assisted attempts were excluded from timing, so overall speed is unknown.",
+          "Ten people failed to apply and there is no need to test again."
+        ],
+        "answer": "Thirty completed independently; assisted attempts were excluded from timing, so overall speed is unknown.",
+        "feedback": "30 из 40 справились без помощи; остальные 10 не вошли в анализ времени. Общая скорость не установлена."
+      },
+      {
+        "id": "b2.transfer.04.combined_sources",
+        "kind": "listening",
+        "outcome": "en.b2.integration.01.o01",
+        "instruction": "Прочитай письменный отчёт на экране, затем послушай новое устное дополнение. Выбери вывод, который сохраняет оба источника и их ограничения.",
+        "written_source": "Written report: 45 of 60 survey respondents favour extending evening opening hours. The survey did not ask about staffing costs or actual attendance.",
+        "audio": "In a separate two-week pilot, twelve people visited during the additional hours. Staffing costs were higher than expected, and we did not record how many visitors would otherwise have come during the day.",
+        "options": [
+          "The survey proves 45 people attended the pilot.",
+          "45 of 60 support the proposal; a separate pilot drew 12 visitors, staffing costs were higher than expected, and daytime substitution is unknown.",
+          "The pilot proves evening opening is unprofitable and nobody supports it."
+        ],
+        "answer": "45 of 60 support the proposal; a separate pilot drew 12 visitors, staffing costs were higher than expected, and daytime substitution is unknown.",
+        "feedback": "Опрос показывает поддержку 45 из 60; в отдельном пилоте пришли 12 человек, затраты выше ожидаемых. Неизвестно, пришли бы эти люди днём."
+      },
+      {
+        "id": "b2.transfer.04.final_argument",
+        "kind": "writing",
+        "outcome": "en.b2.integration.01.o02",
+        "instruction": "Напиши на английском сокращённый аргументированный текст (100–130 слов, до 1000 символов). Сохрани свою позицию, аргумент, контраргумент, альтернативу и обоснованный вывод.",
+        "stimulus": "A community centre is considering replacing its in-person registration desk with an app. The app may reduce routine work, but some visitors lack smartphones or need help. No pilot has been run. Write your recommendation to the centre manager.",
+        "criteria": [
+          {
+            "id": "position",
+            "label": "Сформулируй позицию.",
+            "rubric": "Даёт ясную позицию по предложению и обоснование потенциальной пользы, не заявляя об измеренном эффекте."
+          },
+          {
+            "id": "counterargument",
+            "label": "Учти возражение.",
+            "rubric": "Обсуждает отсутствие смартфонов или потребность в помощи и отвечает по существу."
+          },
+          {
+            "id": "alternative",
+            "label": "Предложи альтернативу.",
+            "rubric": "Предлагает реалистичный способ совместить приложение и доступную помощь либо обосновывает иной вариант."
+          },
+          {
+            "id": "conclusion",
+            "label": "Сделай обоснованный вывод.",
+            "rubric": "Учитывает отсутствие пилота, предлагает разумный следующий шаг и связывает итог с аргументами."
+          }
+        ],
+        "review_tip": "Проверь, что позиция и вывод согласованы, контраргумент не проигнорирован, а гипотеза не превратилась в факт."
+      },
+      {
+        "id": "b2.transfer.04.literary_response",
+        "kind": "writing",
+        "outcome": "en.b2.reading.01.o02",
+        "instruction": "Прочитай отрывок и напиши интерпретацию на английском (140–190 слов, до 4000 символов). Объясни, как меняется отношение героини, что показывают детали и какое альтернативное прочтение возможно. Опирайся на текст.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "Maya had rehearsed her farewell all week. At the station, she discovered that the train was delayed. She bought two coffees, then remembered that her brother had already moved away. She almost threw the second cup away, but offered it to a stranger instead. When the announcement finally came, she smiled. For once, she was not in a hurry to leave. She watched the light move across the empty platform and wondered whether she had been preparing for the wrong goodbye.",
+        "criteria": [
+          {
+            "id": "interpretation",
+            "label": "Предложи обоснованную интерпретацию.",
+            "rubric": "Объясняет возможный переход от ожидания отъезда к осмыслению утраты или перемены; допускает альтернативное толкование."
+          },
+          {
+            "id": "evidence",
+            "label": "Используй детали отрывка.",
+            "rubric": "Связывает по меньшей мере две конкретные детали — кофе, брата, задержку, улыбку, платформу или последнюю фразу — с интерпретацией."
+          },
+          {
+            "id": "limits",
+            "label": "Отдели факт от предположения.",
+            "rubric": "Не выдумывает биографию Майи, причину переезда или конкретное эмоциональное состояние как установленный факт; допускает неопределённость."
+          },
+          {
+            "id": "language",
+            "label": "Развивай связный анализ.",
+            "rubric": "Понятно формулирует мысль, связывает доказательства и вывод, использует подходящий словарь для интерпретации."
+          }
+        ],
+        "review_tip": "Не ищи единственно правильный скрытый смысл. Покажи, что твоё прочтение действительно поддерживается деталями текста."
+      },
+      {
+        "id": "b2.transfer.04.final_position",
+        "kind": "writing",
+        "outcome": "en.b2.integration.01.o02",
+        "instruction": "Напиши развёрнутую рекомендацию на английском (140–190 слов, до 4000 символов) после обсуждения трёх позиций. Сохрани доводы сторон, собственную позицию и реалистичный компромисс. Не представляй предложение как согласованное решение.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "A community arts festival must choose a venue. The outdoor park is free to rent but has no sheltered area. A local theatre has accessible facilities but charges £900. The organisers have £1,200 for venue and equipment combined. Volunteers favour the park; the accessibility coordinator prefers the theatre. No decision has been made.",
+        "criteria": [
+          {
+            "id": "source_fidelity",
+            "label": "Передай позиции и ограничения.",
+            "rubric": "Сохраняет отсутствие укрытия, доступность театра, £900 аренды и £1200 общего бюджета, позиции двух сторон."
+          },
+          {
+            "id": "argument",
+            "label": "Обоснуй собственное решение.",
+            "rubric": "Сопоставляет стоимость, погоду, доступность и оборудование, даёт собственную позицию с аргументами."
+          },
+          {
+            "id": "counterpoint",
+            "label": "Рассмотри альтернативу.",
+            "rubric": "Признаёт сильный довод другой стороны, предлагает реалистичный компромисс или дополнительную проверку без выдуманных цен и согласия."
+          },
+          {
+            "id": "organisation",
+            "label": "Сформулируй ясный итог.",
+            "rubric": "Связный текст для организаторов, естественный язык, вывод и конкретное следующее действие; сохраняет отсутствие принятого решения."
+          }
+        ],
+        "review_tip": "Сначала представь позиции честно, затем объясни свою рекомендацию и то, что ещё нужно выяснить."
+      },
+      {
+        "id": "b2.transfer.04.extended_narrative",
+        "kind": "reading",
+        "outcome": "en.b2.reading.01.o02",
+        "instruction": "Объясни, что означают для Лео два апельсина, почему ему трудно изменить привычку и как финал меняет смысл повторяющегося действия. Предложи обоснованное прочтение последней сцены. Ответь по-английски своими словами (70–130 слов). Можно привести короткие цитаты с объяснением.",
+        "stimulus": "The empty seat",
+        "source_text": "Every Friday, before the market closed, Leo stopped at the same stall and bought two oranges. He had done so since his father first took him there as a child. His father used to choose the smaller fruit, claiming that it was usually sweeter, and Leo would complain that he had been given the larger one. Later, when Leo moved to another part of the city, they continued to meet at the market whenever they could.\n\nThe first time Leo returned after his father's death, the stallholder reached for two oranges without asking. Leo almost explained that he needed only one, but the queue was growing and he did not want to turn an ordinary purchase into a conversation. He paid and put both oranges into his bag.\n\nFor several months, he continued the routine. Sometimes he left the second orange on his kitchen table until it dried out. Once, after an exhausting day at work, he ate both without thinking and was surprised by how guilty he felt. He knew perfectly well that no one expected him to keep buying two. Knowing this, however, had not made it any easier to stop.\n\nOne afternoon, a girl waiting beside him at the stall asked her mother whether they could buy an orange. Her mother looked at the coins in her hand and said they needed the money for the bus. Leo bought his usual two and offered one to the girl. She looked at her mother, who nodded.\n\nOn his way home, Leo noticed that his bag felt unusually light. He wondered whether he should buy two again the following Friday. For the first time, the question did not seem to have a right answer. At the bus stop, he sat on the bench, peeled his orange and watched the market workers fold their empty tables.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "motif",
+            "label": "Объясни повторяющуюся деталь.",
+            "rubric": "Связывает два апельсина с памятью о совместной привычке, отце и переживанием утраты; не выдумывает конкретные события сверх текста."
+          },
+          {
+            "id": "change",
+            "label": "Проследи изменение.",
+            "rubric": "Сопоставляет сохранение второго апельсина/чувство вины с подарком девочке и ощущением лёгкости; объясняет возможное изменение отношения."
+          },
+          {
+            "id": "ending",
+            "label": "Интерпретируй финал.",
+            "rubric": "Понимает отсутствие единственно правильного ответа и возможную свободу выбора, принятие или начало изменения; допускает другие подкреплённые текстом интерпретации."
+          },
+          {
+            "id": "evidence",
+            "label": "Опирайся на конкретные детали.",
+            "rubric": "Использует по меньшей мере две детали текста и объясняет их связь с выводом, а не просто цитирует или пересказывает сюжет."
+          }
+        ],
+        "review_tip": "Не пытайся угадать единственно правильную эмоцию героя. Покажи, как конкретные детали поддерживают твою интерпретацию."
+      },
+      {
+        "id": "b2.transfer.04.results_open",
+        "kind": "listening_open",
+        "outcome": "en.b2.listening.02.o02",
+        "instruction": "Выдели ключевые результаты, ограничения данных и дальнейшее решение. Объясни, почему положительные отзывы не доказывают эффективность программы. Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Результаты проекта по обучению",
+        "audio": "At the end of our first term of evening digital skills classes, we asked the participants to complete a short practical task and a satisfaction questionnaire. Sixty people registered for the programme, of whom forty-eight attended at least three sessions. Thirty-six of those forty-eight completed the final task independently, while eight needed occasional help and four did not finish. Most of the people who returned the questionnaire said they felt more confident using online services. At first sight, these findings look encouraging, particularly because several participants had previously avoided using such services altogether. However, we should be cautious about interpreting them. The final task was closely related to activities that participants had practised during the classes, so it does not necessarily show that they can handle an unfamiliar task on their own. We also know very little about the twelve people who stopped attending or attended fewer than three sessions. It is possible that the timetable did not suit them, that they found the classes too difficult, or that they had other commitments. The programme team is therefore planning a follow-up session a month later, using a different task and offering several time slots. We will also invite people who did not complete the course to tell us why. The aim is to distinguish short-term confidence from lasting practical ability. We are not proposing to abandon the classes; we are trying to understand which aspects work, for whom, and under what conditions.",
+        "criteria": [
+          {
+            "id": "data",
+            "label": "Передай основные результаты с правильным основанием.",
+            "rubric": "60 записались, 48 посещали ≥3, из 48: 36 самостоятельно, 8 с помощью, 4 не закончили."
+          },
+          {
+            "id": "limits",
+            "label": "Укажи два ограничения.",
+            "rubric": "Похожее отработанное задание; неизвестность о 12 мало посещавших."
+          },
+          {
+            "id": "confidence",
+            "label": "Объясни отличие отзывов от навыка.",
+            "rubric": "Уверенность/самооценка не доказывает независимый перенос и долговременное владение."
+          },
+          {
+            "id": "followup",
+            "label": "Передай последующий план.",
+            "rubric": "Через месяц новое задание, несколько временных слотов, опрос не завершивших."
+          }
+        ],
+        "review_tip": "Различай зарегистрированных, реально посещавших и ответивших на анкету."
+      },
+      {
+        "id": "b2.transfer.04.narrative_key",
+        "kind": "reading",
+        "outcome": "en.b2.reading.01.o02",
+        "instruction": "Объясни, какое значение приобрёл запасной ключ для Мары, почему она откладывает его возвращение и как растение и переписка меняют смысл финала. Подкрепи интерпретацию деталями текста. Ответь по-английски своими словами (70–130 слов).",
+        "stimulus": "The spare key",
+        "source_text": "For eleven years, a spare key to the flat next door had hung from a small hook in Mara's kitchen. Her neighbour, Mrs Lane, had given it to her before a holiday and had never asked for it back. Over the years, Mara had used it to water plants, rescue a forgotten pair of glasses and, once, to let a repair worker in. Most of the time the key simply hung there, unnoticed.\nWhen Mrs Lane announced that she was moving to another city, Mara took the key down and put it beside her front door. She meant to return it the next time they spoke. Instead, she found reasons to delay. There were boxes to carry and bags to take to the charity shop. The key could wait until the flat was empty.\nOn the morning of the move, Mrs Lane knocked and asked whether Mara would look after a small plant until she had somewhere to put it. Mara agreed, then remembered the key. She held it out without saying anything. Her neighbour smiled and placed it in an envelope with the other keys. For a moment Mara felt strangely embarrassed, as if she had offered something of very little value.\nThat evening, she watered the plant and looked at the empty hook. Then she picked up her phone and sent Mrs Lane a photograph of the plant on the windowsill. A reply arrived almost immediately: a picture of a pile of boxes, followed by a question about Mara's day. She moved the watering can nearer the window. The hook remained empty.",
+        "word_range": [
+          70,
+          130
+        ],
+        "criteria": [
+          {
+            "id": "symbol",
+            "label": "Значение ключа",
+            "rubric": "Доверие, привычная близость, помощь соседке; допускаются другие обоснованные трактовки."
+          },
+          {
+            "id": "delay",
+            "label": "Отсрочка",
+            "rubric": "Возвращение может символизировать конец привычных отношений/признание перемен; не выдавать догадку за прямой факт."
+          },
+          {
+            "id": "ending",
+            "label": "Финал",
+            "rubric": "Растение и обмен сообщениями позволяют сохранить связь иначе, хотя ключ возвращён."
+          },
+          {
+            "id": "evidence",
+            "label": "Опора на текст",
+            "rubric": "Не менее двух конкретных деталей с объяснением их связи с выводом."
+          }
+        ],
+        "review_tip": "Сравни физическое отсутствие ключа и продолжающееся общение. Не своди финал к единственной эмоции."
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ from ai_tutor.tutor.curriculum import Curriculum, LEVELS
 from ai_tutor.tutor.knowledge import KnowledgeBase
 from ai_tutor.tutor.lesson import LessonEngine
 from ai_tutor.tutor.engine import Tutor
-from ai_tutor.tutor.context import build_context
+from ai_tutor.tutor.context import build_context, visible_exercise, exercise_reference
 from test_lesson_session import FakeLLM
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +94,18 @@ class ContextBoundaryTests(unittest.TestCase):
         ref = build_context(t, 'Что такое space?').reference
         self.assertNotIn('Course navigation', ref)
         self.assertIn('Personal facts require evidence', ref)
+
+    def test_visible_task_projection_does_not_expose_private_fields(self):
+        pending={'id':42,'phase':'check','kind':'choice','prompt':'How are you?',
+                 'items':[], 'options':['Fine','Bye'],'answers':['SECRET'],
+                 'hint':'PRIVATE_HINT','criterion':'PRIVATE_CRITERION'}
+        visible=visible_exercise(pending)
+        self.assertEqual(visible['prompt'],'How are you?')
+        self.assertEqual(visible['options'],['Fine','Bye'])
+        ref=exercise_reference(pending,assisted=True)
+        for private in ('SECRET','PRIVATE_HINT','PRIVATE_CRITERION'):
+            self.assertNotIn(private,ref)
+        self.assertIn('Do not reveal the correct option',ref)
 
     def test_effective_study_level_not_lower_than_placement(self):
         t = self.tutor('en', 'B1')

@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -7,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from reader import CoursePackage
 from learning import PracticeCourse,PracticeStore
-from trajectory import load_trajectory
+from trajectory import DEPENDENCY_REVIEW_PATH, dependency_chronology, load_trajectory
 from validate import load,read
 
 class TrajectoryTests(unittest.TestCase):
@@ -51,13 +52,38 @@ class TrajectoryTests(unittest.TestCase):
         self.assertEqual(report["outcome_count"],371)
         self.assertEqual(report["dependency_edges"]["recommended"],243)
         self.assertEqual(len(report["recommended_order_warnings"]),35)
+        self.assertEqual(len(report["reviewed_reverse_recommendations"]),35)
+        self.assertEqual(report["unreviewed_reverse_recommendations"],[])
         self.assertEqual(report["hard_order_violations"],[])
         self.assertEqual(sum(p["outcomes"] for p in report["phases"]),371)
         first,second,third=report["phases"][:3]
-        self.assertEqual((first["guided_lessons"],first["guided_steps"]),(8,62))
-        self.assertEqual((second["guided_lessons"],second["guided_steps"]),(27,178))
-        self.assertEqual(second["guided_mapped_outcomes"],19)
+        self.assertEqual((first["guided_lessons"],first["guided_steps"]),(10,71))
+        self.assertEqual((second["guided_lessons"],second["guided_steps"]),(39,260))
+        self.assertEqual(second["guided_mapped_outcomes"],21)
         self.assertEqual(len(second["explicit_bank_case_links"]),3)
         self.assertGreater(third["bank_tasks"],0)
-        self.assertEqual(third["guided_steps"],0)
+        self.assertEqual(third["guided_steps"],190)
+        self.assertEqual(third["guided_mapped_outcomes"],15)
         self.assertGreater(sum(p["bank_tasks"] for p in report["phases"]),1000)
+
+    def test_reverse_reviews_cannot_mask_hard_edges_or_reuse_stale_pairs(self):
+        policy={o["id"]:self.c.package.outcome(o["id"])["policy"] for o in self.c.package.outcomes()}
+        review=load(ROOT,DEPENDENCY_REVIEW_PATH)
+        first=review["reviews"][0]
+        outcome,prior=first["outcome"],first["prior"]
+        policy[outcome]["hard_prerequisites"]=[prior]
+        report=dependency_chronology(ROOT,self.c.trajectory,policy,read)
+        self.assertEqual([(r["prior"],r["outcome"]) for r in report["hard_order_violations"]],
+                         [(prior,outcome)])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/DEPENDENCY_REVIEW_PATH
+            path.parent.mkdir()
+            review["reviews"].pop(0)
+            path.write_text(json.dumps(review))
+            report=dependency_chronology(root,self.c.trajectory,policy,read)
+            self.assertEqual(len(report["unreviewed_reverse_recommendations"]),1)
+            review["reviews"].append(dict(first,outcome=prior,prior=outcome))
+            path.write_text(json.dumps(review))
+            with self.assertRaisesRegex(ValueError,"Stale or duplicate"):
+                dependency_chronology(root,self.c.trajectory,policy,read)

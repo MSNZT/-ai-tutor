@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "level": "B1",
+  "phases": {
+    "b1.phase.01": [
+      {
+        "id": "b1.transfer.01.sequence",
+        "kind": "listening",
+        "outcome": "en.b1.listening.02.o01",
+        "instruction": "Послушай новый рассказ. Выбери правильный порядок событий.",
+        "audio": "I was cycling to work when I noticed that my bag was missing. I'd left it at the cafe where I'd stopped for breakfast. I called the cafe, and luckily they had found it. I went back to collect it before continuing to work.",
+        "options": [
+          "Left the bag at the cafe → noticed it was missing → called the cafe → collected it.",
+          "Noticed the bag was missing → left it at the cafe → called a friend.",
+          "Called the cafe → went to work → left the bag at the cafe."
+        ],
+        "answer": "Left the bag at the cafe → noticed it was missing → called the cafe → collected it.",
+        "feedback": "I'd left it at the cafe — оставил сумку раньше, чем заметил пропажу. Затем позвонил и вернулся за ней."
+      },
+      {
+        "id": "b1.transfer.01.work_story",
+        "kind": "listening",
+        "outcome": "en.b1.listening.02.o01",
+        "instruction": "Послушай новое сообщение. Выбери, что изменилось благодаря помощи коллеги.",
+        "audio": "I've been working in a new department for three months. At first, I struggled with the software because I'd never used it before. A colleague offered to show me how it worked. I've now finished two projects on my own, and next week I'll be training a new team member.",
+        "options": [
+          "The speaker learned the software and can now work independently.",
+          "The colleague completed every project for the speaker.",
+          "The speaker left the department because the software was difficult."
+        ],
+        "answer": "The speaker learned the software and can now work independently.",
+        "feedback": "Коллега показал программу; теперь рассказчик самостоятельно закончил два проекта и собирается обучать нового сотрудника."
+      },
+      {
+        "id": "b1.transfer.01.unexpected_day",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o02",
+        "instruction": "Напиши по-английски связный рассказ примерно на 80–120 слов. Можно придумать детали. Расскажи о дне, который пошёл не по плану, и о том, как ты справился.",
+        "stimulus": "A day that didn't go as planned: an unexpected delay, a misunderstanding or a problem. Describe the background, what happened, what you did and the result.",
+        "criteria": [
+          {
+            "id": "background",
+            "label": "Задай контекст.",
+            "rubric": "Указывает, где или когда происходило событие, и исходный план."
+          },
+          {
+            "id": "sequence",
+            "label": "Передай порядок событий.",
+            "rubric": "Описывает неожиданное событие, связанные действия и их последовательность, не создавая противоречий."
+          },
+          {
+            "id": "resolution",
+            "label": "Объясни результат.",
+            "rubric": "Сообщает, как решил проблему или чем всё закончилось, и даёт личную реакцию."
+          },
+          {
+            "id": "coherence",
+            "label": "Свяжи рассказ.",
+            "rubric": "Пишет связный английский текст, использует подходящие времена и связки; небольшие ошибки не мешают смыслу."
+          }
+        ],
+        "review_tip": "Начни с контекста, затем объясни проблему, действия и итог. Используй времена по смыслу, а не ради количества конструкций."
+      },
+      {
+        "id": "b1.transfer.01.help_story",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o02",
+        "instruction": "Напиши по-английски рассказ о том, как кто-то помог тебе освоить новый навык. Можно использовать вымышленный сюжет.",
+        "stimulus": "A time when someone helped you learn something new. Describe your initial difficulty, the help you received, what changed and what you learned.",
+        "criteria": [
+          {
+            "id": "difficulty",
+            "label": "Опиши исходную трудность.",
+            "rubric": "Называет навык и конкретную трудность до получения помощи."
+          },
+          {
+            "id": "help",
+            "label": "Расскажи о помощи.",
+            "rubric": "Объясняет, кто и как помог, с конкретной деталью."
+          },
+          {
+            "id": "change",
+            "label": "Покажи изменение.",
+            "rubric": "Рассказывает, что изменилось после помощи, и приводит результат или пример."
+          },
+          {
+            "id": "reflection",
+            "label": "Сделай вывод.",
+            "rubric": "Формулирует личный вывод; рассказ логически связан и понятен на английском."
+          }
+        ],
+        "review_tip": "Although, at first, after that и eventually помогают связать события. Не нужно вставлять каждую связку."
+      },
+      {
+        "id": "b1.transfer.01.review_reading",
+        "kind": "reading",
+        "outcome": "en.b1.reading.01.o01",
+        "instruction": "Прочитай личный отзыв. Объясни, почему автор начал учиться плавать, чем первые занятия отличались от ожиданий и какой прогресс автор считает особенно важным. Передай также совет читателю. Ответь по-английски своими словами (40–85 слов).",
+        "stimulus": "Learning to swim as an adult",
+        "source_text": "I'd always avoided swimming pools. When friends suggested going swimming, I usually found an excuse. Last year, however, I booked a holiday by the sea and realised that I was missing out on something I wanted to do.\n\nI joined a class for adults at a local pool. On the first evening, I expected everyone else to be much better than me. Instead, I met people who were just as nervous. Our teacher asked us to practise breathing in shallow water before trying to swim across the pool. At first I found that frustrating because I wanted to see quick results.\n\nAfter a month, I could swim a short distance without stopping. More importantly, I no longer felt embarrassed about asking for help. I still have a lot to learn, but I'm looking forward to my holiday now. I'd recommend the class to anyone who has been putting off learning a new skill. Just don't expect to become an expert overnight.",
+        "word_range": [
+          40,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "motivation",
+            "label": "Объясни мотив автора.",
+            "rubric": "Предстоящий отдых у моря заставил задуматься о том, что автор упускает."
+          },
+          {
+            "id": "expectation",
+            "label": "Сопоставь ожидание и реальность.",
+            "rubric": "Ожидал более опытных участников, но другие тоже нервничали; сначала отрабатывали дыхание."
+          },
+          {
+            "id": "progress",
+            "label": "Передай практический и личный прогресс.",
+            "rubric": "Может проплыть небольшое расстояние и больше не стесняется просить помощи; последнему уделено особое внимание."
+          },
+          {
+            "id": "advice",
+            "label": "Передай совет.",
+            "rubric": "Рекомендует занятия, но предупреждает, что обучение занимает время."
+          }
+        ],
+        "review_tip": "Отдели улучшение конкретного навыка от изменения отношения к обучению."
+      },
+      {
+        "id": "b1.transfer.01.story_open",
+        "kind": "listening_open",
+        "outcome": "en.b1.listening.02.o01",
+        "instruction": "Восстанови последовательность событий, объясни, почему первоначальный план не сработал, и что рассказчик изменит в следующий раз. Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "История о рабочем дне",
+        "audio": "Last month I agreed to organise a small workshop for new staff at our office. I booked a room and sent the invitation before checking how many people wanted to come. By Monday morning, twenty people had replied, but the room could only hold twelve. At first I thought I could simply move the workshop to the afternoon, when the larger room was free. Unfortunately, several colleagues had already arranged to leave early that day. I called the receptionist and discovered that another room was available in the morning, although it did not have a projector. Instead of cancelling the workshop, I divided everyone into small groups and printed the materials. The session went well, and several people said the group activities were more useful than slides. Next time, I will ask people to register before booking a room, but I think I will keep the group activities.",
+        "criteria": [
+          {
+            "id": "sequence",
+            "label": "Восстанови ключевую последовательность.",
+            "rubric": "Забронировал до регистрации, 20 при 12 местах, попытка переноса, найден другой зал без проектора, группы и распечатки."
+          },
+          {
+            "id": "problem",
+            "label": "Объясни, почему перенос на вторую половину дня не подошёл.",
+            "rubric": "Некоторые коллеги уже запланировали уйти рано."
+          },
+          {
+            "id": "learning",
+            "label": "Укажи, что изменит и что сохранит.",
+            "rubric": "Сначала регистрация, сохранит групповые задания."
+          }
+        ],
+        "review_tip": "Отдели первоначальную идею от того, что произошло на самом деле."
+      },
+      {
+        "id": "b1.transfer.01.community_review",
+        "kind": "reading",
+        "outcome": "en.b1.reading.01.o01",
+        "instruction": "Прочитай отзыв. Какие проблемы появились при работе из дома? Чем совместный офис отличался от ожиданий автора? Что изменилось в его режиме и какой совет он даёт? Ответь по-английски своими словами (40–85 слов).",
+        "stimulus": "A quieter place to work",
+        "source_text": "When I started working from home, I enjoyed not having to travel across the city every morning. After a few months, however, I found that I was missing the small conversations I used to have with colleagues. I also struggled to stop working at the end of the day.\nA friend recommended a shared office near my flat. I initially thought it would be expensive and noisy, but I discovered that I could pay for just two days a week. There is a quiet room for people who need to concentrate, and a larger space where talking is allowed. I now go there on Tuesdays and Thursdays. The change hasn't made every task easier, but leaving the office gives me a clear end to my working day.\nI would recommend trying a shared office before paying for a full month. Different places have different rules, and a busy office might not suit someone who spends most of the day on calls.",
+        "word_range": [
+          40,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "problems",
+            "label": "Проблемы дома",
+            "rubric": "Не хватало общения и трудно было вовремя закончить работу."
+          },
+          {
+            "id": "expectations",
+            "label": "Ожидания и действительность",
+            "rubric": "Ожидал дорогого шумного офиса; доступна оплата за два дня и отдельная тихая зона."
+          },
+          {
+            "id": "benefit",
+            "label": "Изменение режима",
+            "rubric": "Посещает по вторникам и четвергам; уход помогает отделить работу от свободного времени."
+          },
+          {
+            "id": "advice",
+            "label": "Совет",
+            "rubric": "Попробовать перед оплатой месяца, учитывать правила и свои задачи."
+          }
+        ],
+        "review_tip": "Различай личный опыт и общий совет автора."
+      }
+    ],
+    "b1.phase.02": [
+      {
+        "id": "b1.transfer.02.podcast_details",
+        "kind": "listening",
+        "outcome": "en.b1.listening.01.o02",
+        "instruction": "Послушай новый фрагмент разговора о поездке. Выбери вариант, который соответствует всем актуальным условиям.",
+        "audio": "We had planned to take the nine o'clock train, but there's a timetable change. The next direct train leaves at eleven and arrives at one. There's also a bus at ten that arrives at half past twelve. We need to be there by quarter to one, so let's take the bus. Remember to bring your student card.",
+        "options": [
+          "Bus at 10, arriving at 12:30; bring the student card.",
+          "Train at 11, arriving at 13:00; leave the card at home.",
+          "Train at 9; no change to the original plan."
+        ],
+        "answer": "Bus at 10, arriving at 12:30; bring the student card.",
+        "feedback": "Расписание изменилось; автобус прибывает в 12:30, до крайнего срока 12:45. Нужно взять студенческую карту."
+      },
+      {
+        "id": "b1.transfer.02.work_update",
+        "kind": "listening",
+        "outcome": "en.b1.listening.01.o02",
+        "instruction": "Послушай новое рабочее сообщение и выбери, что нужно сделать и в какой срок.",
+        "audio": "A quick update on the training session. We can still use the meeting room on Friday morning, but the projector won't be available. Please send me the handout by Thursday at noon so I can print enough copies. If you need a laptop, tell me today, not tomorrow.",
+        "options": [
+          "Send the handout by Thursday noon; ask for a laptop today if needed.",
+          "Move the training to Thursday; send the handout on Friday.",
+          "Book a projector tomorrow; no handout is needed."
+        ],
+        "answer": "Send the handout by Thursday noon; ask for a laptop today if needed.",
+        "feedback": "Дата тренинга остаётся пятницей. Материалы нужны к четвергу в полдень, просьба о ноутбуке — сегодня."
+      },
+      {
+        "id": "b1.transfer.02.change_request",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o01",
+        "instruction": "Напиши по-английски письмо организатору семинара примерно на 80–120 слов. Объясни причину, предложи альтернативу и попроси подтвердить её.",
+        "stimulus": "Ты записан на учебный семинар в пятницу в 15:00 (номер бронирования B41). Появилась обязательная рабочая встреча. На сайте указано: можно перенести занятие при наличии мест. Ты свободен в субботу до 14:00; наличие места неизвестно.",
+        "criteria": [
+          {
+            "id": "purpose",
+            "label": "Укажи цель и исходные данные.",
+            "rubric": "Просит перенести семинар, который назначен на пятницу в 15:00, указывает B41 и сообщает о конфликте с рабочей встречей."
+          },
+          {
+            "id": "alternative",
+            "label": "Предложи подходящий вариант.",
+            "rubric": "Просит субботу до 14:00, не утверждает наличие места."
+          },
+          {
+            "id": "confirmation",
+            "label": "Запроси подтверждение.",
+            "rubric": "Уточняет доступность и/или просит подтвердить перенос."
+          },
+          {
+            "id": "tone",
+            "label": "Соблюдай уместный тон.",
+            "rubric": "Связное вежливое письмо на английском с понятным обращением и завершением."
+          }
+        ],
+        "review_tip": "Начни с цели, затем объясни обстоятельства, предложи альтернативу и запроси подтверждение."
+      },
+      {
+        "id": "b1.transfer.02.team_reply",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o01",
+        "instruction": "Напиши по-английски ответ коллеге: вежливо не согласись с предложением, объясни две причины и предложи компромисс.",
+        "stimulus": "Hi,\nI think we should have a two-hour team meeting every evening next week. It would help us finish the project.\nThanks, Jordan\nТы занят по понедельникам и средам, а остальные участники уже жаловались на слишком длинные встречи. Предложи две короткие встречи и ежедневное обновление в общем чате.",
+        "criteria": [
+          {
+            "id": "response",
+            "label": "Отреагируй на предложение.",
+            "rubric": "Вежливо признаёт цель коллеги, ясно выражает несогласие с ежедневными длинными встречами."
+          },
+          {
+            "id": "reasons",
+            "label": "Назови две причины.",
+            "rubric": "Объясняет недоступность понедельника и среды и проблему длительности встреч для команды."
+          },
+          {
+            "id": "compromise",
+            "label": "Предложи компромисс.",
+            "rubric": "Предлагает две короткие встречи и ежедневное обновление в чате."
+          },
+          {
+            "id": "close",
+            "label": "Согласуй следующий шаг.",
+            "rubric": "Просит мнение или подтверждение коллеги, завершает связное письмо уместно."
+          }
+        ],
+        "review_tip": "I see your point, but… / How about…? / Would that work for you? — способы вежливо предложить другой план."
+      },
+      {
+        "id": "b1.transfer.02.work_reading",
+        "kind": "reading",
+        "outcome": "en.b1.reading.01.o02",
+        "instruction": "Прочитай рабочее письмо. Передай цель сообщения, новое место и время, обязательную подготовку и условия, при которых нужно ответить Хелен. Ответь по-английски (45–85 слов).",
+        "stimulus": "A change to the training day",
+        "source_text": "Subject: Friday training session\n\nHi everyone,\n\nI'm writing to confirm a few changes to Friday's training day. Our usual meeting room is being painted, so we will meet in the library on the ground floor instead. The session will still begin at ten, but please arrive ten minutes early so that we can check everyone's login details.\n\nYou do not need to bring your own laptop; the library has enough computers. However, please bring the notes from the short online course you completed last week. We'll use them during the first group activity. Anyone who hasn't finished that course should contact me by Thursday afternoon so we can arrange some extra time.\n\nThe second part of the day will be led by a colleague from the customer service team. She will explain how we can deal with difficult calls more effectively. We expect to finish at half past three, rather than four as originally planned.\n\nPlease reply only if you cannot attend or need help with the online course.\n\nThanks,\nHelen",
+        "word_range": [
+          45,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "purpose",
+            "label": "Передай цель письма.",
+            "rubric": "Хелен подтверждает изменения пятничного обучения."
+          },
+          {
+            "id": "time_place",
+            "label": "Назови место и время.",
+            "rubric": "Библиотека на первом/ground floor; начало в 10, прийти на 10 минут раньше; окончание в 15:30 вместо 16:00."
+          },
+          {
+            "id": "preparation",
+            "label": "Отличи необходимую подготовку.",
+            "rubric": "Принести конспект онлайн-курса; ноутбук не требуется. Незавершившим курс связаться к четвергу после обеда."
+          },
+          {
+            "id": "reply",
+            "label": "Уточни, кому нужно ответить.",
+            "rubric": "Только тем, кто не может прийти или нуждается в помощи с онлайн-курсом."
+          }
+        ],
+        "review_tip": "Отличай новые условия от тех, которые не изменились, и обязательные действия от необязательных."
+      },
+      {
+        "id": "b1.transfer.02.podcast_open",
+        "kind": "listening_open",
+        "outcome": "en.b1.listening.01.o02",
+        "instruction": "Какой эксперимент описывается? Какие преимущества и трудности обнаружил говорящий? Почему он не советует всем делать то же самое? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Подкаст о поездках на работу",
+        "audio": "For the last six weeks, I've been trying to travel to work without using my car. I wanted to find out whether it was really possible in a town where public transport isn't very frequent. On Mondays and Tuesdays, I cycle because I start later and have enough time. On the other days, I take a bus to the station and then catch the train. At first, I found the journey frustrating. If I missed the bus, I had to wait nearly half an hour for the next one. But after a couple of weeks I started using the train journey to read or plan my day, which meant I arrived at work feeling more relaxed. I also spent less on fuel, although the monthly train ticket was more expensive than I had expected. I wouldn't tell everyone to leave their car at home. Some people work at night or have to collect children from different places. For me, the best solution is to keep the car for those days when I really need it.",
+        "criteria": [
+          {
+            "id": "experiment",
+            "label": "Опиши эксперимент.",
+            "rubric": "Шесть недель без машины на работу: велосипед два дня, автобус и поезд в остальные."
+          },
+          {
+            "id": "benefits",
+            "label": "Назови преимущества и трудности.",
+            "rubric": "Меньше топлива/более расслабленный приезд/время читать; редкий автобус/ожидание/дорогой билет."
+          },
+          {
+            "id": "position",
+            "label": "Передай обоснованный вывод.",
+            "rubric": "Не универсально из-за смен/детей; оставить машину для необходимого."
+          }
+        ],
+        "review_tip": "Не своди вывод к тому, что машина всегда плоха."
+      },
+      {
+        "id": "b1.transfer.02.volunteer_notice",
+        "kind": "reading",
+        "outcome": "en.b1.reading.01.o02",
+        "instruction": "Прочитай письмо. Где и когда собираются участники? Что предоставят организаторы и что нужно принести? При каких условиях отменят мероприятие и кому нужно ответить? Ответь по-английски своими словами (45–85 слов).",
+        "stimulus": "River clean-up: updated instructions",
+        "source_text": "Subject: Saturday river clean-up\n\nThank you for signing up. The meeting point has moved from the car park to the entrance of the public garden because the road beside the river is being repaired. Please arrive at 9.15 so that we can divide everyone into small teams before we start at 9.30.\nWe will provide gloves, bags and drinking water. You should bring suitable shoes and a packed lunch. If you have your own litter picker, you are welcome to use it, but there is no need to buy one. Children under sixteen must stay with an adult throughout the event.\nWe expect to finish at about twelve. If the weather becomes unsafe, we will cancel the event and email everyone by eight on Saturday morning. You do not need to reply to this message unless you can no longer attend or have a question about access to the site. We look forward to seeing you.",
+        "word_range": [
+          45,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "meeting",
+            "label": "Место и время",
+            "rubric": "У входа в общественный сад к 9:15, начало в 9:30."
+          },
+          {
+            "id": "equipment",
+            "label": "Подготовка",
+            "rubric": "Перчатки, пакеты, вода от организаторов; обувь и обед с собой; инструмент необязателен."
+          },
+          {
+            "id": "cancellation",
+            "label": "Отмена",
+            "rubric": "При небезопасной погоде, письмо к 8 утра в субботу."
+          },
+          {
+            "id": "reply",
+            "label": "Ответ",
+            "rubric": "Только если не может прийти или есть вопрос о доступности площадки."
+          }
+        ],
+        "review_tip": "Отдели обязательные вещи от необязательных."
+      }
+    ],
+    "b1.phase.03": [
+      {
+        "id": "b1.transfer.03.interview_gist",
+        "kind": "listening",
+        "outcome": "en.b1.listening.01.o01",
+        "instruction": "Послушай новое интервью без текста. Выбери основную мысль, не отдельную деталь.",
+        "audio": "When we opened the community library, we expected people to come mainly to borrow books. But many visitors said they wanted a quiet place to study and meet others. So we added a small study area and a weekly discussion group. Books are still important, but the library has become a place where people learn together.",
+        "options": [
+          "The library developed into a shared learning space in response to visitors' needs.",
+          "The library stopped lending books and closed its study area.",
+          "The main change was an increase in book prices."
+        ],
+        "answer": "The library developed into a shared learning space in response to visitors' needs.",
+        "feedback": "Основная мысль — библиотека стала местом совместной учёбы, отвечая на потребности посетителей."
+      },
+      {
+        "id": "b1.transfer.03.speaker_intention",
+        "kind": "listening",
+        "outcome": "en.b1.listening.02.o02",
+        "instruction": "Послушай новое сообщение и выбери отношение и намерение говорящего.",
+        "audio": "I can see why the team wants to buy the new software. The interface looks much clearer than ours. However, I'm worried about the training time. We haven't asked the people who will use it every day. I'd prefer to let a few colleagues try it first and then decide whether to buy it for everyone.",
+        "options": [
+          "The speaker sees advantages but wants a small trial before deciding.",
+          "The speaker rejects the software and refuses to discuss it.",
+          "The speaker wants to buy the software for everyone immediately."
+        ],
+        "answer": "The speaker sees advantages but wants a small trial before deciding.",
+        "feedback": "Говорящий признаёт преимущества, но предлагает сначала ограниченный пробный запуск."
+      },
+      {
+        "id": "b1.transfer.03.review_article",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o03",
+        "instruction": "Напиши по-английски обзор на 100–140 слов вымышленного или знакомого учебного сервиса. Вырази мнение, приведи две причины, конкретный пример и ограничение.",
+        "stimulus": "A useful learning tool: describe what it does, explain two reasons why it is or is not useful, give an example, mention a limitation and make a recommendation.",
+        "criteria": [
+          {
+            "id": "position",
+            "label": "Ясная позиция.",
+            "rubric": "Представляет сервис и формулирует понятное мнение."
+          },
+          {
+            "id": "reasons",
+            "label": "Причины и пример.",
+            "rubric": "Приводит две связанные причины и конкретный пример использования."
+          },
+          {
+            "id": "limitation",
+            "label": "Ограничение и вывод.",
+            "rubric": "Признаёт недостаток или условие и даёт согласованную рекомендацию."
+          },
+          {
+            "id": "coherence",
+            "label": "Связность.",
+            "rubric": "Строит связный английский текст, использует подходящие связки и ясный регистр; мелкие ошибки допустимы."
+          }
+        ],
+        "review_tip": "Обозначь позицию, объясни её, приведи пример и сделай вывод с учётом ограничения."
+      },
+      {
+        "id": "b1.transfer.03.community_article",
+        "kind": "writing",
+        "outcome": "en.b1.writing.01.o03",
+        "instruction": "Напиши по-английски короткую статью с предложением улучшить учебный центр. Приведи причины, ответь на возможное возражение и предложи следующий шаг.",
+        "stimulus": "The centre has a spare room on Thursdays. Some learners want a quiet study space; others want conversation practice. Suggest a way to use the room. Explain two reasons, acknowledge an opposing view and conclude.",
+        "criteria": [
+          {
+            "id": "proposal",
+            "label": "Предложение.",
+            "rubric": "Предлагает реалистичный способ использовать комнату по четвергам."
+          },
+          {
+            "id": "reasons",
+            "label": "Обоснование.",
+            "rubric": "Даёт две связанные причины и/или конкретный пример."
+          },
+          {
+            "id": "counterargument",
+            "label": "Возражение.",
+            "rubric": "Учитывает другую позицию и предлагает ответ или компромисс."
+          },
+          {
+            "id": "conclusion",
+            "label": "Вывод.",
+            "rubric": "Заканчивает ясным следующим шагом, текст логически связан."
+          }
+        ],
+        "review_tip": "Введи тему, предложи решение, объясни его пользу, учти другую позицию."
+      },
+      {
+        "id": "b1.transfer.03.volunteer_relay",
+        "kind": "writing",
+        "outcome": "en.b1.pragmatics.02.o01",
+        "instruction": "Передай новому волонтёру по-английски существенные сведения в 50–80 словах. Перефразируй, сохрани все важные условия.",
+        "stimulus": "The event is on Sunday. Volunteers must arrive at the community centre by 8:45 and use the back entrance. Bring lunch; drinks will be provided. If you are delayed, call the organiser before 9:00. The event ends at 13:00.",
+        "criteria": [
+          {
+            "id": "arrival",
+            "label": "Прибытие.",
+            "rubric": "Сохраняет воскресенье, крайний срок 8:45 и задний вход."
+          },
+          {
+            "id": "supplies",
+            "label": "Что взять.",
+            "rubric": "Сообщает, что нужно взять обед, напитки предоставят."
+          },
+          {
+            "id": "delay",
+            "label": "При задержке.",
+            "rubric": "Передаёт условие позвонить организатору до 9:00 и окончание в 13:00."
+          },
+          {
+            "id": "summary",
+            "label": "Своими словами.",
+            "rubric": "Пишет ясное краткое сообщение новому волонтёру, не добавляет неизвестных условий."
+          }
+        ],
+        "review_tip": "Сохрани время, место, действия и исключения. Можно изменить порядок и формулировки."
+      },
+      {
+        "id": "b1.transfer.03.neutral_report",
+        "kind": "writing",
+        "outcome": "en.b1.pragmatics.02.o02",
+        "instruction": "Напиши по-английски краткое нейтральное сообщение коллеге. Передай результаты и явно сохрани неопределённость.",
+        "stimulus": "A trial of a new appointment system involved 24 users. Sixteen said booking was easier. Staff believe it may have reduced missed appointments, but no comparison with the old system has been completed.",
+        "criteria": [
+          {
+            "id": "numbers",
+            "label": "Числа и мнение.",
+            "rubric": "Точно передаёт 24 участника и 16, которые назвали бронирование более удобным."
+          },
+          {
+            "id": "attribution",
+            "label": "Источник предположения.",
+            "rubric": "Приписывает предположение персоналу и сохраняет may/might или равноценную оговорку."
+          },
+          {
+            "id": "uncertainty",
+            "label": "Ограничение.",
+            "rubric": "Сообщает, что сравнение со старой системой не завершено, и не заявляет доказанного эффекта."
+          }
+        ],
+        "review_tip": "Используй said, believe, may и явно назови недостающую проверку."
+      },
+      {
+        "id": "b1.transfer.03.argument_reading",
+        "kind": "reading",
+        "outcome": "en.b1.reading.02.o02",
+        "instruction": "Прочитай статью. Назови аргумент за позднее закрытие и опасение противников. Объясни, что предлагает совет, какую позицию занимает автор и почему. Ответь по-английски своими словами (45–85 слов).",
+        "stimulus": "Should the park stay open later?",
+        "source_text": "People in a small town have asked the council to keep the main park open until ten in the evening during the summer. At present, the gates close at eight. Supporters say that many people finish work too late to enjoy the park and that longer opening hours would give families and teenagers a free place to spend time together.\n\nHowever, some residents who live near the park are concerned about noise. They remember a music event last August when people stayed in the park until late at night. Others point out that keeping the gates open for two more hours would mean paying staff to work longer.\n\nThe council has suggested a trial: for four weeks, the park would close at ten on Fridays and Saturdays only. Staff would record visitor numbers, and nearby residents could report problems. The council would then decide whether to extend the new hours.\n\nIn my view, a short trial is a better choice than changing the rules immediately. It would give everyone a chance to see what actually happens, rather than arguing about what might happen.",
+        "word_range": [
+          45,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "support",
+            "label": "Передай аргумент сторонников.",
+            "rubric": "Поздно заканчивающие работу и семьи/подростки получат больше времени для бесплатного отдыха."
+          },
+          {
+            "id": "concern",
+            "label": "Назови обоснованное опасение.",
+            "rubric": "Шум у домов или дополнительные расходы на персонал."
+          },
+          {
+            "id": "trial",
+            "label": "Объясни предложение совета.",
+            "rubric": "Четыре недели, до десяти только по пятницам и субботам, сбор данных/жалоб до решения."
+          },
+          {
+            "id": "inference",
+            "label": "Объясни позицию автора.",
+            "rubric": "Поддерживает пробный период, чтобы принимать решение по наблюдаемым результатам, а не предположениям."
+          }
+        ],
+        "review_tip": "Смотри, чья это позиция: жителей, совета или автора. Предположения не равны уже установленным фактам."
+      },
+      {
+        "id": "b1.transfer.03.interview_open",
+        "kind": "listening_open",
+        "outcome": "en.b1.listening.01.o01",
+        "instruction": "В чём главная мысль рассказа? Что помогло человеку продолжить обучение? Как изменилось его отношение к ошибкам? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Интервью: обучение взрослого",
+        "audio": "When I signed up for my first evening photography class, I thought I would learn how to use all the settings on my camera. I was surprised when the teacher asked us to leave our cameras at home for the first meeting. Instead, we walked around the neighbourhood and talked about what we noticed: light in a window, colours on a wall, or people waiting for a bus. At first, I wondered whether I was wasting my money. But the following week, when we finally took some pictures, I realised that I was paying much more attention to what I wanted to show. The teacher never told us that a picture was simply good or bad. She asked what we had intended to do and whether the result matched our intention. That made it easier to share pictures that I wasn't proud of. Now I still want to understand the technical side of photography, but I no longer think that learning every setting is the main goal. I'm trying to notice things and communicate an idea, rather than avoid every mistake.",
+        "criteria": [
+          {
+            "id": "gist",
+            "label": "Передай главную мысль.",
+            "rubric": "Не только техника: наблюдать и передавать идею."
+          },
+          {
+            "id": "method",
+            "label": "Объясни, что помогло.",
+            "rubric": "Прогулка без камер, внимание к деталям, вопросы о замысле вместо good/bad."
+          },
+          {
+            "id": "attitude",
+            "label": "Опиши отношение к ошибкам.",
+            "rubric": "Легче делиться несовершенными снимками, цель не избегать каждой ошибки."
+          }
+        ],
+        "review_tip": "Заметь изменение ожиданий рассказчика от начала к концу."
+      },
+      {
+        "id": "b1.transfer.03.food_waste_argument",
+        "kind": "reading",
+        "outcome": "en.b1.reading.02.o02",
+        "instruction": "Прочитай статью. Назови ожидаемую пользу и два опасения. Как организаторы хотят проверить идею? Какова позиция автора и чем она отличается от обещания успеха? Ответь по-английски своими словами (45–85 слов).",
+        "stimulus": "Can a community fridge reduce waste?",
+        "source_text": "Several shops in the town of Millford throw away food that is still safe to eat but is unlikely to sell before closing time. A group of local residents wants to start a community fridge where shops can leave suitable products and anyone can collect them free of charge.\nSupporters say the idea would reduce waste while making food available to people who need it. Some shop owners are interested, but they worry that collecting and delivering products will take extra time. Other residents have asked who will check the fridge regularly and make sure that food is stored safely.\nThe organisers propose opening the fridge three afternoons a week for the first two months. Volunteers would record how much food is delivered and how much is collected, as well as any safety problems. They would also ask shops how much time the scheme takes.\nI think the idea deserves a trial. It would be a mistake, though, to promise large savings before we know whether the volunteers and shops can keep the service running.",
+        "word_range": [
+          45,
+          85
+        ],
+        "criteria": [
+          {
+            "id": "benefit",
+            "label": "Польза",
+            "rubric": "Сокращение отходов и доступ к бесплатной еде."
+          },
+          {
+            "id": "concerns",
+            "label": "Опасения",
+            "rubric": "Время магазинов и контроль безопасности/хранения."
+          },
+          {
+            "id": "trial",
+            "label": "Проверка",
+            "rubric": "Два месяца три дня после полудня в неделю; учёт доставленной и взятой еды, безопасности и затрат времени."
+          },
+          {
+            "id": "stance",
+            "label": "Позиция",
+            "rubric": "Поддерживает пробу, но не гарантирует экономию до проверки устойчивости."
+          }
+        ],
+        "review_tip": "Отличай ожидаемый результат от фактически измеренного."
+      }
+    ],
+    "b1.phase.04": [
+      {
+        "id": "b1.transfer.04.schedule_update",
+        "kind": "listening",
+        "outcome": "en.b1.integration.01.o01",
+        "instruction": "Прочитай исходное письмо на доске. Затем послушай новое устное сообщение и выбери актуальный план с учётом обоих источников.",
+        "written_source": "Email: The volunteer training is on Saturday at 10:00, Room 8. Bring your ID and a notebook. Please register by Thursday evening.",
+        "audio": "A quick update about Saturday's training. We'll start at eleven instead of ten, and we've moved to Room Three. The registration deadline hasn't changed. You'll still need to bring the items mentioned in the email.",
+        "options": [
+          "Saturday, 11:00, Room 3; bring ID and notebook; register by Thursday evening.",
+          "Saturday, 10:00, Room 8; bring ID only; register by Friday.",
+          "Thursday, 11:00, Room 3; bring no items; no registration needed."
+        ],
+        "answer": "Saturday, 11:00, Room 3; bring ID and notebook; register by Thursday evening.",
+        "feedback": "Устное сообщение изменило время на 11:00 и комнату на 3. Документы и блокнот, день и срок регистрации сохраняются из письма."
+      },
+      {
+        "id": "b1.transfer.04.travel_update",
+        "kind": "listening",
+        "outcome": "en.b1.integration.01.o01",
+        "instruction": "Прочитай план поездки. Послушай обновление и выбери вариант, который сохраняет неизменные сведения и учитывает новые.",
+        "written_source": "Email: Meet outside the main library on Sunday at 8:30. Coach leaves at 9:00. Bring lunch and a raincoat. Return at 18:00.",
+        "audio": "We've had to change the departure time. The coach now leaves at half past nine, so please meet us at nine. We're still meeting outside the main library. Everything else in the email stays the same.",
+        "options": [
+          "Sunday, library, meet at 9:00, depart 9:30, bring lunch and raincoat, return 18:00.",
+          "Sunday, library, meet 8:30, depart 9:00, return 18:00.",
+          "Sunday, station, meet 9:00, depart 9:30, bring no lunch, return 19:00."
+        ],
+        "answer": "Sunday, library, meet at 9:00, depart 9:30, bring lunch and raincoat, return 18:00.",
+        "feedback": "Изменились время встречи и отправления. Место, день, вещи и время возвращения берём из исходного письма."
+      },
+      {
+        "id": "b1.transfer.04.neutral_message",
+        "kind": "writing",
+        "outcome": "en.b1.lexis.03.o03",
+        "instruction": "Переформулируй неформальное сообщение по-английски для администратора. Сохрани причину, предложение и неопределённость. Не выдумывай подтверждение.",
+        "stimulus": "Hey, can't make it at 3 tomorrow. Gotta finish a project first. Couldja move it to Friday morning? Dunno if you've got a slot. Lemme know. Sorry!",
+        "criteria": [
+          {
+            "id": "facts",
+            "label": "Исходные сведения.",
+            "rubric": "Сохраняет невозможность прийти завтра в 15:00 и причину — необходимость завершить проект."
+          },
+          {
+            "id": "request",
+            "label": "Просьба и неопределённость.",
+            "rubric": "Вежливо просит перенести на пятницу утром, уточняет наличие места или просит сообщить ответ; не заявляет, что перенос подтверждён."
+          },
+          {
+            "id": "register",
+            "label": "Нейтральный регистр.",
+            "rubric": "Уместная английская формулировка для администратора; использует нейтральные слова вместо крайне неформальных записей."
+          }
+        ],
+        "review_tip": "Unfortunately, I won't be able to… / Could you…? / Please let me know… Сохрани все важные сведения."
+      },
+      {
+        "id": "b1.transfer.04.meeting_summary",
+        "kind": "writing",
+        "outcome": "en.b1.integration.01.o02",
+        "instruction": "Напиши по-английски итог состоявшегося учебного обсуждения в 60–90 словах для отсутствующего участника. Используй приведённые заметки; это отдельный пример, а не пересказ твоего предыдущего диалога.",
+        "stimulus": "Meeting notes: Alex proposed a park visit (free, 3 hours). Sam can only stay 2 hours. Mia suggested the museum (€12, indoors, 2 hours). Everyone agreed to check museum ticket availability and ask the group about the price before choosing. No tickets booked; final location still open.",
+        "criteria": [
+          {
+            "id": "alternatives",
+            "label": "Варианты и ограничение.",
+            "rubric": "Передаёт парк и музей, цену/время каждого и ограничение Сэма."
+          },
+          {
+            "id": "agreement",
+            "label": "Согласованный шаг.",
+            "rubric": "Точно передаёт решение проверить наличие билетов и спросить группу о цене."
+          },
+          {
+            "id": "open_question",
+            "label": "Открытый вопрос.",
+            "rubric": "Ясно указывает, что окончательное место не выбрано и билеты не куплены."
+          },
+          {
+            "id": "audience",
+            "label": "Сообщение участнику.",
+            "rubric": "Связное краткое английское сообщение для отсутствовавшего человека, без новых неподтверждённых фактов."
+          }
+        ],
+        "review_tip": "We agreed to check… / We still need to… / We haven't decided… Раздели решение и открытые вопросы."
+      },
+      {
+        "id": "b1.transfer.04.change_summary",
+        "kind": "writing",
+        "outcome": "en.b1.integration.01.o01",
+        "instruction": "Составь короткое актуальное сообщение по-английски для нового участника. Передай данные исходного письма и текстовой расшифровки обновления; это письменная репетиция объединения источников.",
+        "stimulus": "Email: Orientation on Friday at 14:00, Room 12. Bring ID. Register by Wednesday. Update: It has moved to Monday at 14:30, still Room 12. Registration deadline stays Wednesday. You no longer need to bring ID.",
+        "criteria": [
+          {
+            "id": "date_time",
+            "label": "Новый день и время.",
+            "rubric": "Сохраняет понедельник 14:30."
+          },
+          {
+            "id": "unchanged",
+            "label": "Неизменные условия.",
+            "rubric": "Передаёт комнату 12 и регистрацию до среды."
+          },
+          {
+            "id": "changed_requirement",
+            "label": "Изменившееся требование.",
+            "rubric": "Сообщает, что удостоверение больше не требуется."
+          },
+          {
+            "id": "coherence",
+            "label": "Ясность.",
+            "rubric": "Связное английское сообщение без противоречий или выдуманных деталей."
+          }
+        ],
+        "review_tip": "Сравни, что изменилось, и перенеси неизменные сведения. Не оставляй старое время или отменённое требование."
+      },
+      {
+        "id": "b1.transfer.04.event_open",
+        "kind": "listening_open",
+        "outcome": "en.b1.integration.01.o01",
+        "instruction": "Сопоставь исходное сообщение и аудио. Что изменилось, что осталось без изменений и какое сообщение нужно отправить участникам? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Обновление программы\n\nOriginal notice: Hall opens at 9. Volunteers arrive at 9.15. Visitors welcome from 11. Coffee van outside; volunteers collect drink payments. Repair workshop at 2 p.m.",
+        "audio": "Thanks for checking the plan for Saturday's community event. I've just spoken to the people who manage the hall. Unfortunately, they can't open the building at nine because there is a safety inspection in the morning. We can get inside from ten thirty, so I'd like the volunteers to arrive at ten fifteen and wait outside the main entrance. The public should still be able to come at eleven, as we only need half an hour to put the tables in place. There is another change. The coffee van has cancelled, but the café across the road has agreed to provide drinks. People will pay the café directly, so we don't need to collect any extra money. Everything else in the original message stays the same, including the afternoon repair workshop. Could you send a short update today and ask the volunteers to confirm that they can make the new time?",
+        "criteria": [
+          {
+            "id": "timing",
+            "label": "Передай изменения для волонтёров и зала.",
+            "rubric": "Волонтёры 10:15 у главного входа, зал с 10:30 вместо 9."
+          },
+          {
+            "id": "services",
+            "label": "Передай изменение по напиткам и оплате.",
+            "rubric": "Фургон отменён, кафе напротив, платят напрямую."
+          },
+          {
+            "id": "unchanged",
+            "label": "Назови неизменённые элементы.",
+            "rubric": "Посетители 11:00; дневной ремонтный мастер-класс."
+          },
+          {
+            "id": "message",
+            "label": "Сформулируй, что сообщить и запросить.",
+            "rubric": "Обновление сегодня, попросить волонтёров подтвердить новое время."
+          }
+        ],
+        "review_tip": "Сравни времена и услуги по двум источникам."
+      }
+    ]
+  }
+}

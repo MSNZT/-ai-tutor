@@ -2,6 +2,7 @@
 from queue import Queue, Full, Empty
 from threading import Event, Thread
 from time import perf_counter
+from .interruption import interrupted,check
 from .processing import pcm16, save_wav
 import numpy as np
 
@@ -29,7 +30,7 @@ class AudioPlayer:
             import sounddevice as sd
             with sd.OutputStream(samplerate=self.rate, channels=1, dtype='int16',
                                  blocksize=2048, latency='high') as stream:
-                while not self.cancel.is_set():
+                while not self.cancel.is_set() and not interrupted():
                     start = perf_counter()
                     try:
                         data = self.queue.get(timeout=0.1)
@@ -42,18 +43,19 @@ class AudioPlayer:
                     if self.first_write_at is not None:
                         self.queue_wait += perf_counter() - start
                     for i in range(0, len(data), 2048):
-                        if self.cancel.is_set():
+                        if self.cancel.is_set() or interrupted():
                             break
                         if self.first_write_at is None:
                             self.first_write_at = perf_counter()
                         self.underflows += int(stream.write(data[i:i+2048].reshape(-1, 1)))
-                if self.cancel.is_set():
+                if self.cancel.is_set() or interrupted():
                     stream.abort()
         except Exception as exc:
             self.error = exc
 
     def _put(self, item):
         while True:
+            check()
             if self.error is not None:
                 raise RuntimeError('Audio playback failed') from self.error
             if self.cancel.is_set() or (self.worker is not None and not self.worker.is_alive()):
@@ -65,6 +67,7 @@ class AudioPlayer:
                 pass
 
     def push(self, audio, rate):
+        check()
         data = pcm16(audio)
         if not len(data):
             return
@@ -85,7 +88,11 @@ class AudioPlayer:
             save_wav(self.save_path, np.concatenate(self.saved), self.rate)
         if self.worker:
             self._put(None)
-            self.worker.join(timeout=self.duration + 10)
+            deadline=perf_counter()+self.duration+10
+            while self.worker.is_alive() and perf_counter()<deadline:
+                check()
+                self.worker.join(timeout=.1)
+            check()
             if self.worker.is_alive():
                 raise RuntimeError('Audio playback timed out')
             if self.error:

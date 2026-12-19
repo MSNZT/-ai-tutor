@@ -1,0 +1,2577 @@
+{
+  "version": 2,
+  "language": "en",
+  "goals": [
+    {
+      "id": "en.pilot.goal.discussion-qualify",
+      "level": "B2",
+      "session_id": "en.pilot.78",
+      "module_id": "en.b2.discussion",
+      "prerequisites": [
+        "en.pilot.goal.argument-response",
+        "en.pilot.goal.news-source"
+      ],
+      "outcome": "Формулировать позицию с оговорками",
+      "introduced_chunks": [
+        "to some extent",
+        "assumption",
+        "provided that",
+        "premature",
+        "qualify a claim"
+      ],
+      "independent_contexts": [
+        "Qualify the claim that remote work improves productivity. Distinguish the claim, assumptions, and a reasonable exception.",
+        "A school receives positive comments after changing lesson length. Explain what can and cannot be concluded."
+      ],
+      "delayed_probe": "Qualify the statement that the cheapest transport option is always best.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.discussion-counterargument",
+      "level": "B2",
+      "session_id": "en.pilot.78",
+      "module_id": "en.b2.discussion",
+      "prerequisites": [
+        "en.pilot.goal.discussion-qualify"
+      ],
+      "outcome": "Реагировать на возражения и пересматривать позицию",
+      "introduced_chunks": [
+        "counterargument",
+        "fair objection",
+        "nevertheless",
+        "revise my position",
+        "implication"
+      ],
+      "independent_contexts": [
+        "Defend a preference for online meetings, then respond to the objection that new teams need personal contact. Revise or qualify your position.",
+        "Respond to someone who wants every language mistake corrected immediately. Acknowledge their reason and propose a balanced policy."
+      ],
+      "delayed_probe": "Discuss a fictional transport improvement and revise your position after an objection about crowding.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.professional-scope",
+      "level": "B2",
+      "session_id": "en.pilot.79",
+      "module_id": "en.b2.professional",
+      "prerequisites": [
+        "en.pilot.goal.work-deadline",
+        "en.pilot.goal.discussion-qualify"
+      ],
+      "outcome": "Согласовывать объём работы, приоритеты и зависимости",
+      "introduced_chunks": [
+        "deliverable",
+        "scope",
+        "dependency",
+        "stakeholder",
+        "align on …"
+      ],
+      "independent_contexts": [
+        "A prototype is due Friday but data import depends on another team. Explain the scope trade-off and ask a stakeholder to confirm priorities.",
+        "A customer requests three features and you can deliver only one this month. Clarify priorities and propose a plan."
+      ],
+      "delayed_probe": "Two colleagues disagree about what a report should contain. Clarify the expected deliverable before promising a date.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.professional-risk",
+      "level": "B2",
+      "session_id": "en.pilot.79",
+      "module_id": "en.b2.professional",
+      "prerequisites": [
+        "en.pilot.goal.professional-scope",
+        "en.pilot.goal.work-progress"
+      ],
+      "outcome": "Объяснять риски и условный прогноз",
+      "introduced_chunks": [
+        "risk",
+        "mitigation",
+        "by Friday we will have …",
+        "contingent on …",
+        "escalate"
+      ],
+      "independent_contexts": [
+        "Give a fictional project risk update. State a dependency, expected result by Friday, fallback and notification trigger.",
+        "Explain why an optional feature could threaten testing time and propose a mitigation."
+      ],
+      "delayed_probe": "Communicate a conditional deadline estimate without presenting it as a guaranteed commitment.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.negotiation-conditional",
+      "level": "B2",
+      "session_id": "en.pilot.80",
+      "module_id": "en.b2.negotiation",
+      "prerequisites": [
+        "en.pilot.goal.professional-risk",
+        "en.pilot.goal.problems-compromise"
+      ],
+      "outcome": "Предлагать условные уступки",
+      "introduced_chunks": [
+        "terms",
+        "concession",
+        "commitment",
+        "on condition that",
+        "if we had … we could …"
+      ],
+      "independent_contexts": [
+        "Negotiate a fictional earlier report deadline. Offer one concession on condition that another requirement changes.",
+        "A supplier offers a discount for later delivery. Propose terms that protect your need for essential items sooner."
+      ],
+      "delayed_probe": "Explain how a past delay affects what you can deliver now; propose feasible terms.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.negotiation-confirm",
+      "level": "B2",
+      "session_id": "en.pilot.80",
+      "module_id": "en.b2.negotiation",
+      "prerequisites": [
+        "en.pilot.goal.negotiation-conditional"
+      ],
+      "outcome": "Фиксировать договорённости и запасной план",
+      "introduced_chunks": [
+        "contingency",
+        "as I understand it …",
+        "subject to approval",
+        "outstanding",
+        "should have clarified"
+      ],
+      "independent_contexts": [
+        "Summarize a fictional agreement about a draft and final report. Identify an outstanding item and a contingency.",
+        "Confirm a smaller initial release while distinguishing future proposals from commitments."
+      ],
+      "delayed_probe": "A task was delayed by unclear ownership. Acknowledge the issue and confirm a new agreement.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.presentation-structure",
+      "level": "B2",
+      "session_id": "en.pilot.81",
+      "module_id": "en.b2.presentation",
+      "prerequisites": [
+        "en.pilot.goal.education-teach",
+        "en.pilot.goal.argument-position"
+      ],
+      "outcome": "Структурировать устную презентацию",
+      "introduced_chunks": [
+        "outline",
+        "highlight",
+        "illustrate",
+        "conclude",
+        "takeaway"
+      ],
+      "independent_contexts": [
+        "Give a short presentation about a fictional improvement to a work or study routine. State purpose, main points, limitation and takeaway.",
+        "Present two approaches to listening practice and explain when each is useful."
+      ],
+      "delayed_probe": "Present a comparison of two travel options and finish with a clear recommendation.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.presentation-qa",
+      "level": "B2",
+      "session_id": "en.pilot.81",
+      "module_id": "en.b2.presentation",
+      "prerequisites": [
+        "en.pilot.goal.presentation-structure",
+        "en.pilot.goal.discussion-counterargument"
+      ],
+      "outcome": "Отвечать на неожиданные вопросы после выступления",
+      "introduced_chunks": [
+        "Are you asking about …?",
+        "as far as we know",
+        "limitation",
+        "I don't have that information",
+        "to clarify …"
+      ],
+      "independent_contexts": [
+        "After a fictional presentation about a learning method, answer: Does it work for everyone? Explain what is known and what is uncertain.",
+        "A listener asks about the cost of a project. Clarify what cost they mean and answer without inventing figures."
+      ],
+      "delayed_probe": "Answer a question about a missing contingency in your fictional travel plan.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.society-perspectives",
+      "level": "B2",
+      "session_id": "en.pilot.82",
+      "module_id": "en.b2.society",
+      "prerequisites": [
+        "en.pilot.goal.discussion-counterargument",
+        "en.pilot.goal.news-source"
+      ],
+      "outcome": "Сопоставлять общественные интересы и последствия решений",
+      "introduced_chunks": [
+        "policy",
+        "impact",
+        "inequality",
+        "community",
+        "access to …"
+      ],
+      "independent_contexts": [
+        "Discuss a fictional proposal to extend library hours. Compare resident and staff interests and explain what information is missing.",
+        "Compare cheaper bus fares with better route coverage. Consider who might benefit and what constraints apply."
+      ],
+      "delayed_probe": "Discuss flexible study formats from two learner perspectives without inventing statistics.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.society-solutions",
+      "level": "B2",
+      "session_id": "en.pilot.82",
+      "module_id": "en.b2.society",
+      "prerequisites": [
+        "en.pilot.goal.society-perspectives",
+        "en.pilot.goal.negotiation-confirm"
+      ],
+      "outcome": "Предлагать решение и оценивать возможные последствия",
+      "introduced_chunks": [
+        "pilot scheme",
+        "unintended consequence",
+        "evaluate",
+        "affected groups",
+        "expand"
+      ],
+      "independent_contexts": [
+        "Propose a limited trial of extended library hours. Explain intended benefit, possible drawback and how to assess the trial.",
+        "Propose a fictional flexible school timetable and explain how you would evaluate it without relying only on sign-ups."
+      ],
+      "delayed_probe": "Suggest a trial of a later bus service and explain when you would change or expand it.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.science-mechanism",
+      "level": "B2",
+      "session_id": "en.pilot.83",
+      "module_id": "en.b2.science",
+      "prerequisites": [
+        "en.pilot.goal.technology-explain",
+        "en.pilot.goal.presentation-structure"
+      ],
+      "outcome": "Объяснять механизм и причинную цепочку",
+      "introduced_chunks": [
+        "mechanism",
+        "variable",
+        "outcome",
+        "lossless",
+        "recover",
+        "causal chain"
+      ],
+      "independent_contexts": [
+        "Explain lossless compression to a non-specialist. Describe the mechanism and why results vary by file.",
+        "Explain how a rechargeable battery supplies energy and acknowledge a limitation."
+      ],
+      "delayed_probe": "Explain why a backup on a separate device can be useful and what condition must hold.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.science-evidence",
+      "level": "B2",
+      "session_id": "en.pilot.83",
+      "module_id": "en.b2.science",
+      "prerequisites": [
+        "en.pilot.goal.science-mechanism",
+        "en.pilot.goal.discussion-qualify"
+      ],
+      "outcome": "Различать причинность, корреляцию и ограничения данных",
+      "introduced_chunks": [
+        "correlation",
+        "causation",
+        "confounding factor",
+        "controlled comparison",
+        "uncertainty"
+      ],
+      "independent_contexts": [
+        "Explain why an association between practice frequency and test performance does not prove causation. Suggest a stronger comparison.",
+        "A fictional app is faster on newer computers. Explain why this does not establish which component caused the improvement."
+      ],
+      "delayed_probe": "Two fictional listening groups had different methods and practice times. Explain the limitation and propose a fairer comparison.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.analysis-sources",
+      "level": "B2",
+      "session_id": "en.pilot.84",
+      "module_id": "en.b2.analysis",
+      "prerequisites": [
+        "en.pilot.goal.news-source",
+        "en.pilot.goal.discussion-qualify"
+      ],
+      "outcome": "Сопоставлять сообщения и степень подтверждения",
+      "introduced_chunks": [
+        "corroborate",
+        "estimate",
+        "independent source",
+        "tentative",
+        "reportedly"
+      ],
+      "independent_contexts": [
+        "Compare the railway operator's forty-minute delay with a passenger's hour-long extra journey. Explain what you would need to check.",
+        "Two articles repeat the same library attendance figure. Explain why this is not independent confirmation."
+      ],
+      "delayed_probe": "Report a five-day estimate that depends on data arriving tomorrow without presenting it as certain.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.analysis-inference",
+      "level": "B2",
+      "session_id": "en.pilot.84",
+      "module_id": "en.b2.analysis",
+      "prerequisites": [
+        "en.pilot.goal.analysis-sources",
+        "en.pilot.goal.science-evidence"
+      ],
+      "outcome": "Отделять вывод от доказательства и уточнять неизвестное",
+      "introduced_chunks": [
+        "might have …",
+        "must have …",
+        "alternative explanation",
+        "inconclusive",
+        "rule out"
+      ],
+      "independent_contexts": [
+        "Explain alternative reasons for lower workshop attendance and what information would help.",
+        "A colleague hasn't replied. Give two plausible explanations without assuming their intention."
+      ],
+      "delayed_probe": "Explain why faster performance after an update does not establish that the update caused it.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.culture-register",
+      "level": "B2",
+      "session_id": "en.pilot.85",
+      "module_id": "en.b2.culture",
+      "prerequisites": [
+        "en.pilot.goal.culture-recommend",
+        "en.pilot.goal.work-deadline"
+      ],
+      "outcome": "Выбирать формулировку по отношениям и ситуации",
+      "introduced_chunks": [
+        "register",
+        "deferential",
+        "send it over",
+        "when you have a moment",
+        "appropriate"
+      ],
+      "independent_contexts": [
+        "Ask for the same document from a close teammate and from a new external contact. Explain your wording choices.",
+        "Ask a friend and a supervisor for time to discuss a problem, adapting the tone."
+      ],
+      "delayed_probe": "Give a direct but respectful instruction for a fictional urgent technical issue.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.culture-indirect",
+      "level": "B2",
+      "session_id": "en.pilot.85",
+      "module_id": "en.b2.culture",
+      "prerequisites": [
+        "en.pilot.goal.culture-register"
+      ],
+      "outcome": "Понимать косвенные просьбы и уточнять ожидания",
+      "introduced_chunks": [
+        "Would you mind …ing?",
+        "It might be worth …ing",
+        "Are you suggesting that …?",
+        "convention"
+      ],
+      "independent_contexts": [
+        "A colleague says it might be worth revisiting the figures. Check whether they are asking for a review today.",
+        "Make a polite indirect request to lower the music, then explain its intended action."
+      ],
+      "delayed_probe": "Someone wonders whether Friday is realistic. Clarify whether they want a status update or a changed deadline.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.conflict-concern",
+      "level": "B2",
+      "session_id": "en.pilot.86",
+      "module_id": "en.b2.conflict",
+      "prerequisites": [
+        "en.pilot.goal.relationships-feelings",
+        "en.pilot.goal.discussion-counterargument"
+      ],
+      "outcome": "Выражать обеспокоенность без обвинений",
+      "introduced_chunks": [
+        "concern",
+        "frustrated",
+        "acknowledge",
+        "come across as …",
+        "resolve"
+      ],
+      "independent_contexts": [
+        "A fictional deadline changed without notice. Explain the impact, acknowledge uncertainty and request a specific improvement.",
+        "Respond to a customer upset about a changed booking without blaming an unknown person."
+      ],
+      "delayed_probe": "Discuss a cancelled meeting and propose a constructive communication agreement.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.conflict-deescalate",
+      "level": "B2",
+      "session_id": "en.pilot.86",
+      "module_id": "en.b2.conflict",
+      "prerequisites": [
+        "en.pilot.goal.conflict-concern",
+        "en.pilot.goal.negotiation-confirm"
+      ],
+      "outcome": "Снижать напряжение и подтверждать решение",
+      "introduced_chunks": [
+        "de-escalate",
+        "I understand why …",
+        "focus on …",
+        "take a moment",
+        "unresolved"
+      ],
+      "independent_contexts": [
+        "A colleague calls your plan unrealistic. Acknowledge their concern, ask a clarifying question and propose a change.",
+        "Two colleagues keep interrupting. Suggest a constructive pause with a time and purpose for resuming."
+      ],
+      "delayed_probe": "Handle a fictional delayed order while distinguishing available alternatives from uncertain promises.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.ambiguity-implication",
+      "level": "B2",
+      "session_id": "en.pilot.87",
+      "module_id": "en.b2.ambiguity",
+      "prerequisites": [
+        "en.pilot.goal.culture-indirect",
+        "en.pilot.goal.analysis-inference"
+      ],
+      "outcome": "Распознавать возможный подтекст, не выдавая его за факт",
+      "introduced_chunks": [
+        "imply",
+        "interpret",
+        "understatement",
+        "ambiguous",
+        "What did you mean by …?"
+      ],
+      "independent_contexts": [
+        "Offer two interpretations of 'That's certainly one way to do it' and ask a neutral clarifying question.",
+        "Someone says a long delay was 'a bit inconvenient.' Explain what it might suggest and why you cannot be sure."
+      ],
+      "delayed_probe": "A manager says 'We could probably make that work.' Clarify whether the plan has been approved.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.ambiguity-repair",
+      "level": "B2",
+      "session_id": "en.pilot.87",
+      "module_id": "en.b2.ambiguity",
+      "prerequisites": [
+        "en.pilot.goal.ambiguity-implication",
+        "en.pilot.goal.unscripted-paraphrase"
+      ],
+      "outcome": "Уточнять неоднозначные ссылки, эллипсис и договорённости",
+      "introduced_chunks": [
+        "By …, do you mean …?",
+        "Which one?",
+        "tag question",
+        "reference",
+        "Just to confirm …"
+      ],
+      "independent_contexts": [
+        "A colleague says 'Send it tomorrow' after discussing two versions. Clarify the reference and confirm the timing.",
+        "Someone says 'Friday, then?' after two events were discussed. Ask which event they mean."
+      ],
+      "delayed_probe": "A teammate asks whether you are using the old figures. Check the approved version rather than guessing.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.fast-speech-reductions",
+      "level": "B2",
+      "session_id": "en.pilot.88",
+      "module_id": "en.b2.fast-speech",
+      "prerequisites": [
+        "en.pilot.goal.spoken-reductions",
+        "en.pilot.goal.unscripted-link"
+      ],
+      "outcome": "Понимать сокращения и эллипсис в повседневной речи",
+      "introduced_chunks": [
+        "dunno",
+        "kinda",
+        "didja",
+        "weak form",
+        "linking"
+      ],
+      "independent_contexts": [
+        "Restate the meeting message in neutral English, then ask for confirmation of the time.",
+        "Explain the report delay in your own words, preserving the condition."
+      ],
+      "delayed_probe": "Paraphrase the plan about a performance in neutral or conversational English.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.fast-speech-idioms",
+      "level": "B2",
+      "session_id": "en.pilot.88",
+      "module_id": "en.b2.fast-speech",
+      "prerequisites": [
+        "en.pilot.goal.fast-speech-reductions",
+        "en.pilot.goal.culture-register"
+      ],
+      "outcome": "Понимать идиомы и разговорные сочетания по контексту",
+      "introduced_chunks": [
+        "get the hang of …",
+        "on the same page",
+        "call it a day",
+        "figure it out",
+        "give me a heads-up"
+      ],
+      "independent_contexts": [
+        "Explain how someone gradually learned to use a new app and became more independent.",
+        "Confirm a team agreement before ending work for today. Ask for advance notice if a dependency is late."
+      ],
+      "delayed_probe": "Explain an unresolved problem and suggest stopping for today and trying a different check tomorrow.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.extended-integrate",
+      "level": "B2",
+      "session_id": "en.pilot.89",
+      "module_id": "en.b2.extended",
+      "prerequisites": [
+        "en.pilot.goal.negotiation-confirm",
+        "en.pilot.goal.presentation-qa",
+        "en.pilot.goal.society-solutions",
+        "en.pilot.goal.science-evidence",
+        "en.pilot.goal.conflict-deescalate",
+        "en.pilot.goal.ambiguity-repair",
+        "en.pilot.goal.fast-speech-idioms"
+      ],
+      "outcome": "Связывать позиции нескольких участников",
+      "introduced_chunks": [
+        "so far",
+        "remaining issue",
+        "bring together",
+        "summarize the agreement",
+        "open question"
+      ],
+      "independent_contexts": [
+        "Summarize the fictional library discussion: residents need access, staff workload matters, and demand is uncertain. Suggest a trial and an unresolved item.",
+        "Lead a short discussion about a prototype deadline with an uncertain data dependency. Summarize positions and propose a next step."
+      ],
+      "delayed_probe": "Compare two listening methods and explain a fair way to evaluate them. Identify an open question.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.extended-repair",
+      "level": "B2",
+      "session_id": "en.pilot.89",
+      "module_id": "en.b2.extended",
+      "prerequisites": [
+        "en.pilot.goal.extended-integrate",
+        "en.pilot.goal.unscripted-link"
+      ],
+      "outcome": "Поддерживать содержательный диалог при изменении условий",
+      "introduced_chunks": [
+        "revisit",
+        "reframe",
+        "address the concern",
+        "revised proposal",
+        "recap"
+      ],
+      "independent_contexts": [
+        "A data delay affects your demonstration. Revise your plan, address a colleague's concern, and recap what must be confirmed.",
+        "A later bus service is proposed but extra vehicles are unavailable. Reframe the problem and suggest a trial without claiming approval."
+      ],
+      "delayed_probe": "Negotiate sending preliminary figures today and a verified report later. Confirm conditions and unresolved items.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "material": {
+    "en.pilot.goal.discussion-qualify": {
+      "model": "A claim is a statement that may need support; an assumption is something taken for granted. Qualify a claim by limiting its scope: To some extent, working remotely can improve concentration, provided that the worker has a suitable environment. It would be premature to conclude that this applies to everyone. Use concessions to distinguish disagreement with a claim from rejection of every supporting argument.",
+      "board": "to some extent — в некоторой степени / assumption — предположение / provided that — при условии, что / premature — преждевременный / qualify a claim — ограничить утверждение оговоркой",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "Some employees say remote work helps them concentrate. That seems plausible for tasks requiring uninterrupted attention, provided that they have a quiet place to work. However, we should not assume that the same arrangement benefits every team. New colleagues may need more direct support, and some tasks depend on frequent discussion.",
+          "answer": "Distinguishes limited benefit, conditions and exceptions; avoids universal claim. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A school introduced shorter lessons and received positive feedback from several students. Although this suggests the change was welcome, it does not establish that students learned more. We would need evidence of learning outcomes before drawing that conclusion.",
+          "answer": "Separates positive feedback from learning effectiveness and identifies missing evidence. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "An affordable train ticket may appear to be the best option at first. Yet the claim depends on whether the traveller can reach the station on time and whether changing trains creates a significant risk of delay.",
+          "answer": "Identifies qualified cost claim, timing and connection risk. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Qualify the claim that remote work improves productivity. Distinguish the claim, assumptions, and a reasonable exception.",
+          "audio": "",
+          "answer": "Presents qualified claim, relevant assumption and exception. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A school receives positive comments after changing lesson length. Explain what can and cannot be concluded.",
+          "audio": "",
+          "answer": "Distinguishes satisfaction from evidence of effectiveness. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Qualify the statement that the cheapest transport option is always best.",
+          "audio": "",
+          "answer": "Limits claim by relevant practical conditions. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.discussion-counterargument": {
+      "model": "A strong discussion addresses the other person's actual argument. Steelmanning means presenting their strongest reasonable point rather than a weaker version. That is a fair objection; nevertheless, … . I would revise my position if … . A counterargument may change the conclusion or narrow its application. Explain which part of your view changes and why.",
+      "board": "counterargument — контраргумент / fair objection — обоснованное возражение / nevertheless — тем не менее / revise my position — пересмотреть позицию / implication — следствие / подразумеваемый смысл",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A manager argues that all meetings should be online because travel wastes time. A colleague points out that new teams sometimes need informal face-to-face conversations to build trust. The manager accepts this objection and proposes online routine updates but occasional in-person workshops. The original aim remains reducing unnecessary travel, not eliminating personal contact.",
+          "answer": "Identifies original claim, objection, revised policy and retained objective. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "One learner believes that corrections should always be immediate. Another argues that interrupting every sentence makes it difficult to tell a story. They agree that errors preventing understanding should be addressed immediately, whereas minor recurring errors can be discussed afterwards.",
+          "answer": "Identifies competing priorities and conditional correction policy. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A resident supports cheaper public transport but is concerned about crowded buses. Rather than abandoning the proposal, she suggests improving service capacity before reducing fares. Her revised view takes the objection seriously.",
+          "answer": "Identifies concern, revised proposal and retained goal. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Defend a preference for online meetings, then respond to the objection that new teams need personal contact. Revise or qualify your position.",
+          "audio": "",
+          "answer": "Addresses strongest reasonable objection and explicitly qualifies position. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Respond to someone who wants every language mistake corrected immediately. Acknowledge their reason and propose a balanced policy.",
+          "audio": "",
+          "answer": "Balances correction and conversational continuity with reason. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Discuss a fictional transport improvement and revise your position after an objection about crowding.",
+          "audio": "",
+          "answer": "Responds to constraint and revises proposal coherently. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.professional-scope": {
+      "model": "A deliverable is a result that must be produced; scope defines what is included and excluded. A dependency is something needed before another task can proceed. Stakeholders are people or groups affected by a project. Align on priorities by asking what is essential for the deadline, what can wait, and who owns each dependency.",
+      "board": "deliverable — результат работы / scope — объём работ / dependency — зависимость / stakeholder — заинтересованная сторона / align on … — согласовать …",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The team is expected to deliver a working prototype by Friday. The design is ready, but the data import depends on another team. The project lead proposes keeping the core workflow in scope and postponing optional reports. Before confirming the plan, she asks the stakeholder whether the reduced scope meets the demonstration goal.",
+          "answer": "Identifies prototype, dependency, scope reduction and stakeholder confirmation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A customer wants three new features this month. The team can finish only one without delaying a scheduled release. The product owner asks which feature provides the greatest value and suggests moving the others to the backlog.",
+          "answer": "Identifies resource constraint, prioritization and backlog proposal. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The deadline is fixed, but the exact deliverable is unclear. One colleague expects a finished report, while another expects only a summary. They agree to clarify the scope with the person who requested the work before making commitments.",
+          "answer": "Identifies incompatible expectations and need to clarify deliverable. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A prototype is due Friday but data import depends on another team. Explain the scope trade-off and ask a stakeholder to confirm priorities.",
+          "audio": "",
+          "answer": "States dependency, prioritizes feasible scope and requests confirmation. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A customer requests three features and you can deliver only one this month. Clarify priorities and propose a plan.",
+          "audio": "",
+          "answer": "Elicits priority and proposes a realistic scope. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Two colleagues disagree about what a report should contain. Clarify the expected deliverable before promising a date.",
+          "audio": "",
+          "answer": "Clarifies conflicting expectations without premature commitment. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.professional-risk": {
+      "model": "Distinguish a known issue from a risk that may materialize. We have identified an issue with the import. There is a risk that testing will be delayed. By Friday, we will have completed the core workflow if the data arrives on time. Future perfect describes a result expected before a future reference point, not a guarantee. State assumptions and escalation triggers clearly.",
+      "board": "risk — риск / mitigation — меры снижения риска / by Friday we will have … — к пятнице мы уже … / contingent on … — при условии … / escalate — передать проблему на следующий уровень",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The core workflow is nearly finished, but testing depends on receiving sample data by Wednesday. If the data arrives as planned, we will have completed testing by Friday. If it does not, the team will use a small fictional sample for the demonstration and explain that full testing remains pending.",
+          "answer": "Distinguishes dependency, conditional forecast, fallback and uncompleted full testing. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "We have identified a problem with one optional feature. It does not affect the main workflow, but fixing it could consume time reserved for testing. The lead recommends removing it from the release unless the fix is verified by Thursday.",
+          "answer": "Identifies issue, potential testing risk and conditional release decision. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The team estimates that the report will be ready on Monday, contingent on receiving the final figures on Friday. The estimate is not a commitment. If the figures are late, the owner will notify the stakeholder immediately.",
+          "answer": "Identifies forecast assumption, uncertainty and escalation trigger. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Give a fictional project risk update. State a dependency, expected result by Friday, fallback and notification trigger.",
+          "audio": "",
+          "answer": "Separates facts, forecast, assumptions and fallback. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Explain why an optional feature could threaten testing time and propose a mitigation.",
+          "audio": "",
+          "answer": "Explains risk and practical mitigation. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Communicate a conditional deadline estimate without presenting it as a guaranteed commitment.",
+          "audio": "",
+          "answer": "Communicates uncertainty, dependency and next step. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.negotiation-conditional": {
+      "model": "A concession is something one side agrees to give up. A commitment is a promise to do something. Use conditional offers rather than vague agreement: We could bring the deadline forward, provided you reduce the scope. If we had received the data earlier, we could deliver sooner now. This mixed conditional connects a past condition to a present consequence. Do not promise terms you cannot meet.",
+      "board": "terms — условия / concession — уступка / commitment — обязательство / on condition that — при условии, что / if we had … we could … — если бы мы тогда …, сейчас могли бы …",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A client asks for a full report by Wednesday instead of Friday. The team can send the main figures on Wednesday, on condition that the detailed analysis remains due Friday. The client agrees, provided the main figures include a short explanation of their limitations. Neither side agrees to accelerate the full report.",
+          "answer": "Identifies conditional concessions, limits and Wednesday/Friday distinction. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A supplier offers a lower price if the buyer accepts a longer delivery window. The buyer needs part of the order sooner, so she proposes two deliveries: the essential items this week and the rest next month. The supplier agrees to check whether the split is feasible before committing.",
+          "answer": "Identifies conditional discount, split proposal and unconfirmed feasibility. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A team could meet the earlier deadline if it had received the necessary information last week. Since that did not happen, the lead proposes keeping the original date or reducing the deliverable. The stakeholder chooses the smaller deliverable.",
+          "answer": "Identifies counterfactual cause, actual alternatives and chosen scope. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Negotiate a fictional earlier report deadline. Offer one concession on condition that another requirement changes.",
+          "audio": "",
+          "answer": "Makes conditional offer, clarifies limits and checks agreement. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A supplier offers a discount for later delivery. Propose terms that protect your need for essential items sooner.",
+          "audio": "",
+          "answer": "Proposes reciprocal conditional terms without unsupported commitment. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Explain how a past delay affects what you can deliver now; propose feasible terms.",
+          "audio": "",
+          "answer": "Explains past cause and present consequence and offers alternatives. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.negotiation-confirm": {
+      "model": "A contingency is an alternative plan for a possible problem. Summarize agreed terms explicitly: As I understand it, we will send the draft on Wednesday, and you will review it by Thursday. If approval is delayed, we will agree a revised date rather than assume it. Distinguish a proposal from an accepted commitment. Modal perfects such as should have clarified can acknowledge a past mistake.",
+      "board": "contingency — запасной план / as I understand it … — насколько я понимаю … / subject to approval — при условии одобрения / outstanding — нерешённый / should have clarified — следовало уточнить",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The parties agree that a draft will be delivered Wednesday and reviewed Thursday. The final report is due Friday, subject to approval of the figures. If approval does not arrive by Thursday evening, they will discuss a revised date. The optional appendix is still outstanding and has not been agreed.",
+          "answer": "Separates accepted terms, approval condition, contingency and unresolved appendix. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A customer agrees to a smaller initial release. The team commits to the core workflow this month, while the additional features remain proposals for a later release. The project lead reads the agreement back and asks the customer to confirm the distinction.",
+          "answer": "Distinguishes commitment from proposals and confirmation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "The team assumed a colleague would send the data, but no one had confirmed ownership. The lead acknowledges that they should have clarified it earlier. They now agree on a named owner and a backup plan if the data is late.",
+          "answer": "Identifies past omission and new responsibility/fallback. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Summarize a fictional agreement about a draft and final report. Identify an outstanding item and a contingency.",
+          "audio": "",
+          "answer": "States concrete terms, unresolved item and conditional fallback. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Confirm a smaller initial release while distinguishing future proposals from commitments.",
+          "audio": "",
+          "answer": "Accurately separates agreed commitments from proposals. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A task was delayed by unclear ownership. Acknowledge the issue and confirm a new agreement.",
+          "audio": "",
+          "answer": "Acknowledges issue and clarifies ownership and fallback. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.presentation-structure": {
+      "model": "Signposting helps listeners follow an argument. Start with the purpose and a brief outline, highlight two or three main points, then conclude with a takeaway. For example: I'll start by outlining the problem, then illustrate the proposed solution, and finally discuss its limitations. Avoid promising details that never appear.",
+      "board": "outline — обозначить структуру / highlight — выделять / illustrate — иллюстрировать / conclude — подводить итог / takeaway — главный вывод",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "Today I want to explain how our fictional team improved its meeting routine. I'll begin with the problem, then describe the change, and finish with what we learned. Previously, updates were scattered across several conversations. We introduced a short weekly summary and a clear owner for each task. This did not remove the need for discussion, but it made responsibilities easier to track. The main takeaway is that a simple structure can support communication without replacing it.",
+          "answer": "Identifies purpose, problem, intervention, limitation and takeaway. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "I'll outline two ways to practise listening. The first is to listen for the main idea without reading. The second is to revisit a difficult section with a transcript. Neither method alone covers every listening skill. My conclusion is that the sequence should depend on what the learner is trying to understand.",
+          "answer": "Identifies two methods, limitation and conditional recommendation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "This presentation compares two travel options. First, consider the cost. Next, look at departure time and comfort. The train is cheaper but leaves too early for our group. Consequently, the bus is more practical in this particular situation.",
+          "answer": "Identifies comparison criteria and conclusion. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Give a short presentation about a fictional improvement to a work or study routine. State purpose, main points, limitation and takeaway.",
+          "audio": "",
+          "answer": "Gives coherent signposted presentation, limitation and conclusion. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Present two approaches to listening practice and explain when each is useful.",
+          "audio": "",
+          "answer": "Explains contrasting approaches with structured recommendation. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Present a comparison of two travel options and finish with a clear recommendation.",
+          "audio": "",
+          "answer": "Uses clear comparison criteria and conclusion. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.presentation-qa": {
+      "model": "When a question is ambiguous, clarify before answering: Are you asking about the cost or the time required? Give a direct answer, then explain the reason or limitation. If information is unavailable, say so and describe what would be needed. Having outlined the proposal, we can now consider its limitations: the participle clause refers to the same subject as the main clause.",
+      "board": "Are you asking about …? — Вы спрашиваете о …? / as far as we know — насколько нам известно / limitation — ограничение / I don't have that information — у меня нет этой информации / to clarify … — чтобы уточнить …",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "After a presentation on a new study routine, a listener asks whether it works for everyone. The speaker explains that the example involved only a small group. She says the approach looks promising for regular practice, but she cannot claim it works equally well for all learners. She suggests comparing results across different groups before reaching a broader conclusion.",
+          "answer": "Identifies question, limited evidence, qualified answer and further evidence needed. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A listener asks whether a proposed project will be expensive. The speaker asks whether they mean the initial development cost or the cost of running it. She can explain the development estimate but says the running cost has not been calculated yet.",
+          "answer": "Identifies clarification of cost type and known/unknown estimates. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "After presenting a travel plan, the speaker is asked what happens if the bus is cancelled. He acknowledges that the proposal has no confirmed backup yet and suggests checking the next available train before finalizing the plan.",
+          "answer": "Identifies contingency gap and proposed next step. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "After a fictional presentation about a learning method, answer: Does it work for everyone? Explain what is known and what is uncertain.",
+          "audio": "",
+          "answer": "Answers directly, qualifies evidence and identifies what would support conclusion. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A listener asks about the cost of a project. Clarify what cost they mean and answer without inventing figures.",
+          "audio": "",
+          "answer": "Clarifies question and distinguishes available information from unknowns. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Answer a question about a missing contingency in your fictional travel plan.",
+          "audio": "",
+          "answer": "Acknowledges gap and offers practical next step. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.society-perspectives": {
+      "model": "A policy is an agreed approach or rule. Impact means its effect; inequality refers to uneven access or outcomes. Compare the interests of affected groups without assuming that each group has a single opinion. Quantifiers such as some, many, a minority and most require appropriate evidence. In fictional exercises, use the information supplied instead of inventing statistics.",
+      "board": "policy — политика / правило / impact — влияние / inequality — неравенство / community — сообщество / access to … — доступ к …",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "In a fictional town, the council proposes extending library opening hours. Some residents welcome the change because they work during the day. Library staff are concerned about covering evening shifts. The proposal could improve access, but its impact depends on funding and staffing. The report does not include evidence about how many people would use the later hours.",
+          "answer": "Identifies beneficiaries, staffing concern, conditional impact and absent demand evidence. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A fictional community considers making buses cheaper. Lower fares may help people who cannot afford frequent journeys, while operators worry about funding the service. Some residents suggest improving routes first because a cheap bus is not useful if it does not serve their area.",
+          "answer": "Identifies affordability, funding and route access trade-offs. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A school is considering offering online and in-person study options. Some learners need flexible schedules, while others lack a quiet place to study at home. The discussion focuses on access rather than assuming that one format is best for every learner.",
+          "answer": "Identifies flexibility versus home-environment barriers and avoids universal preference. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Discuss a fictional proposal to extend library hours. Compare resident and staff interests and explain what information is missing.",
+          "audio": "",
+          "answer": "Compares interests, constraints and evidence gaps. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Compare cheaper bus fares with better route coverage. Consider who might benefit and what constraints apply.",
+          "audio": "",
+          "answer": "Explains trade-offs and relevant groups. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Discuss flexible study formats from two learner perspectives without inventing statistics.",
+          "audio": "",
+          "answer": "Acknowledges varied needs and evidence limitations. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.society-solutions": {
+      "model": "An effective proposal states the problem, the intended beneficiaries, possible side effects, and how success would be evaluated. A pilot scheme is a limited trial, not proof that a policy works. One option would be to test extended hours at two libraries before expanding the scheme. Use passive forms where the actor is less important: Feedback would be collected after the trial.",
+      "board": "pilot scheme — пилотная программа / unintended consequence — непредвиденное последствие / evaluate — оценивать / affected groups — затронутые группы / expand — расширять",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A fictional town decides to test later library hours at two locations for one month. The aim is to improve access for residents who work during the day. Attendance and staff feedback will be collected. The council will consider expanding the scheme only if demand is sufficient and staffing can be maintained. The trial does not guarantee that the same approach will work everywhere.",
+          "answer": "Identifies pilot scope, objective, measures, expansion conditions and limitation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A school tries a flexible timetable with a small group. Learners can choose an evening session, but the school must ensure that teachers have reasonable workloads. The evaluation will consider attendance and learner feedback, not just how many people initially sign up.",
+          "answer": "Identifies flexible trial, staff constraint and evaluation criteria. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A transport operator proposes a trial of a later bus service. It will compare actual use with operating costs and ask residents whether the schedule meets their needs. If demand is low, the operator will reconsider the route or departure time.",
+          "answer": "Identifies later service, evaluation criteria and possible adjustment. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Propose a limited trial of extended library hours. Explain intended benefit, possible drawback and how to assess the trial.",
+          "audio": "",
+          "answer": "Defines feasible pilot, intended benefit, side effect and measures. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Propose a fictional flexible school timetable and explain how you would evaluate it without relying only on sign-ups.",
+          "audio": "",
+          "answer": "Proposes trial and balanced outcome measures. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Suggest a trial of a later bus service and explain when you would change or expand it.",
+          "audio": "",
+          "answer": "Explains test conditions and evidence-based next decision. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.science-mechanism": {
+      "model": "A mechanism explains how a process produces an outcome. A variable is something that can change; a constraint limits what is possible. Use causal links clearly: When a file is compressed, repeated patterns can be represented more compactly, reducing its size. This example concerns lossless compression, where the original data can be recovered. Avoid implying that every file compresses equally well.",
+      "board": "mechanism — механизм / variable — переменная / outcome — результат / lossless — без потерь / recover — восстановить / causal chain — причинная цепочка",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "Lossless compression reduces file size without removing information needed to reconstruct the original. One way to achieve this is to represent repeated patterns more compactly. If a file already contains compressed data, further compression may produce little benefit. The outcome therefore depends partly on the structure of the original file.",
+          "answer": "Explains lossless recovery, pattern representation and constraint. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A rechargeable battery stores energy that can later be supplied to a device. During charging, electrical energy is converted into chemical energy; during use, the process supplies electrical energy to the circuit. Some energy is lost as heat, so the amount delivered is not identical to the amount used to charge it.",
+          "answer": "Explains charging/use energy conversion and heat limitation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A backup protects against losing an original file by keeping another copy. However, the mechanism only helps if the copy remains accessible when the original is lost. A backup stored on the same failed device may be unavailable, which is why the location of the copy matters.",
+          "answer": "Explains backup mechanism and shared-failure constraint. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Explain lossless compression to a non-specialist. Describe the mechanism and why results vary by file.",
+          "audio": "",
+          "answer": "Explains process accurately with causal chain and constraint. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Explain how a rechargeable battery supplies energy and acknowledge a limitation.",
+          "audio": "",
+          "answer": "Explains energy conversion and heat loss without claiming perfect efficiency. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Explain why a backup on a separate device can be useful and what condition must hold.",
+          "audio": "",
+          "answer": "Explains mechanism and accessibility constraint. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.science-evidence": {
+      "model": "Correlation means two variables vary together; it does not establish that one causes the other. A confounding factor may explain the relationship. A controlled comparison aims to isolate a variable, but results still have uncertainty. Use cautious language: The observation is consistent with the explanation, but it does not establish causation. The examples below use fictional observations.",
+      "board": "correlation — корреляция / causation — причинность / confounding factor — смешивающий фактор / controlled comparison — контролируемое сравнение / uncertainty — неопределённость",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "In a fictional learning group, students who practised more often also scored higher on a speaking task. This relationship does not establish that practice frequency alone caused the difference. Some students may have had more prior experience or more free time. A comparison that accounts for starting ability would provide stronger evidence.",
+          "answer": "Identifies observed correlation, alternative factors and stronger comparison. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "A fictional test finds that a new app runs faster on newer computers. The computers also have different processors and memory capacities, so the test cannot show which component caused the difference. A more controlled comparison would vary one factor while keeping other conditions similar.",
+          "answer": "Identifies multiple varying factors and need for control. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the central point, relevant details and any important qualification.",
+          "audio": "Two fictional groups use different listening methods. One group performs better on the final task, but it also had more practice time. The result is interesting, yet the difference in practice time makes it difficult to attribute the outcome to the method alone.",
+          "answer": "Identifies confounding practice time and cautious interpretation. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Explain why an association between practice frequency and test performance does not prove causation. Suggest a stronger comparison.",
+          "audio": "",
+          "answer": "Distinguishes association and causation, identifies alternative and improved design. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "A fictional app is faster on newer computers. Explain why this does not establish which component caused the improvement.",
+          "audio": "",
+          "answer": "Explains confounding and controlled comparison. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        },
+        {
+          "scene": "Two fictional listening groups had different methods and practice times. Explain the limitation and propose a fairer comparison.",
+          "audio": "",
+          "answer": "Identifies confound and suggests comparable practice time. Accept natural alternatives; assess meaning, coherence and relevant qualification, not exact wording."
+        }
+      ]
+    },
+    "en.pilot.goal.analysis-sources": {
+      "model": "Corroborate means independently support a claim. An estimate is not necessarily a measured result. Compare what each source actually states, whether the sources are independent, and which details remain uncertain. Reporting verbs differ: a source reports, claims, estimates or confirms something. Do not treat repetition of the same original claim as independent confirmation.",
+      "board": "corroborate — подтверждать независимыми данными / estimate — оценка / independent source — независимый источник / tentative — предварительный / reportedly — по сообщениям",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A fictional railway operator reports a delay of around forty minutes. A passenger says the journey took an hour longer than usual, including time spent waiting for a connection. These accounts need not contradict each other, because they may measure different parts of the journey.",
+          "answer": "Distinguishes delay from total journey time and explains compatibility. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Two fictional websites report that a library trial attracted two hundred visitors. Both cite the same announcement from the library. Neither provides separate attendance records, so the two articles do not constitute independent confirmation of the figure.",
+          "answer": "Identifies shared original source and lack of independent confirmation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A project manager estimates that a task will take five days. A developer says the estimate assumes that sample data arrives tomorrow. No delivery date has been confirmed, so the estimate should be reported together with its condition.",
+          "answer": "Identifies estimate, dependency and absence of confirmed date. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Compare the railway operator's forty-minute delay with a passenger's hour-long extra journey. Explain what you would need to check.",
+          "audio": "",
+          "answer": "Compares measurement definitions and identifies evidence needed. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Two articles repeat the same library attendance figure. Explain why this is not independent confirmation.",
+          "audio": "",
+          "answer": "Explains source dependence and missing corroboration. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Report a five-day estimate that depends on data arriving tomorrow without presenting it as certain.",
+          "audio": "",
+          "answer": "Reports estimate with condition and appropriate uncertainty. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.analysis-inference": {
+      "model": "Might have and could have express possible past explanations, not certainty. Must have expresses a strong inference, not independently verified fact. Distinguish a missing explanation from evidence that an explanation is false. Use the available information to compare plausible accounts and specify what would resolve uncertainty.",
+      "board": "might have … — возможно, … произошло / must have … — должно быть, … произошло / alternative explanation — альтернативное объяснение / inconclusive — не позволяющий сделать вывод / rule out — исключить",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "The attendance at a fictional workshop fell after its time was changed. The new schedule might have contributed, but the weather was also poor and several participants were away. Without further information, we cannot establish which factor mattered most.",
+          "answer": "Identifies possible causes without assigning certainty. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A colleague failed to reply to a message before a deadline. She might have missed the message, or she might have been busy with another task. The silence alone does not show that she deliberately ignored it.",
+          "answer": "Distinguishes silence from evidence of deliberate behavior. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A fictional report says an app became faster after an update. The test devices were also replaced that week. The update may have helped, but the available comparison cannot rule out the effect of the new devices.",
+          "answer": "Identifies simultaneous changes and inability to isolate cause. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Explain alternative reasons for lower workshop attendance and what information would help.",
+          "audio": "",
+          "answer": "Uses appropriately qualified explanations and identifies missing evidence. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "A colleague hasn't replied. Give two plausible explanations without assuming their intention.",
+          "audio": "",
+          "answer": "Distinguishes possible explanations from verified facts. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Explain why faster performance after an update does not establish that the update caused it.",
+          "audio": "",
+          "answer": "Explains competing causes and limits inference. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.culture-register": {
+      "model": "Register is the style suited to a situation. Can you send it over? is common in a friendly working relationship; Could you send me the report when you have a moment? is more deferential. Neither wording is universally best: urgency, familiarity, institutional expectations and the medium all matter. Avoid stereotypes about entire nationalities.",
+      "board": "register — речевой регистр / deferential — почтительный / деликатный / send it over — перешли это / when you have a moment — когда будет минутка / appropriate — уместный",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A colleague sends a familiar teammate a message saying, 'Can you send it over before lunch?' Later, she writes to a new external contact, 'Could you send me the document by noon, please?' Both requests state a deadline, but their tone and explicitness differ.",
+          "answer": "Identifies same deadline with different familiarity and tone. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A student asks a friend, 'Got a minute?' In a meeting with a supervisor, the student says, 'Would now be a good time to discuss the report?' The second version gives the listener more room to decline without sounding dismissive.",
+          "answer": "Identifies informal and deferential requests and room to decline. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "An urgent technical problem requires a direct instruction. The team lead says, 'Please stop the upload now; I'll explain why in a moment.' In this context, direct wording can be appropriate even when the people involved do not know each other well.",
+          "answer": "Explains why urgency justifies direct but respectful wording. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Ask for the same document from a close teammate and from a new external contact. Explain your wording choices.",
+          "audio": "",
+          "answer": "Adapts register while preserving intent and deadline. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Ask a friend and a supervisor for time to discuss a problem, adapting the tone.",
+          "audio": "",
+          "answer": "Adapts familiarity and politeness without changing purpose. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Give a direct but respectful instruction for a fictional urgent technical issue.",
+          "audio": "",
+          "answer": "Uses clear respectful urgency. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.culture-indirect": {
+      "model": "A question can function as a request: Would you mind closing the window? normally asks for an action, not an opinion about it. It might be worth revisiting the deadline can suggest a change, but its force depends on context. When uncertain, check: Are you suggesting that we move the deadline?",
+      "board": "Would you mind …ing? — Не могли бы вы …? / It might be worth …ing — Возможно, стоит … / Are you suggesting that …? — Вы предлагаете …? / convention — принятая норма",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A teammate says, 'It might be worth checking those figures again before we send the report.' She does not explicitly say that the figures are wrong. The listener asks whether she wants another review today, and she confirms that this is what she meant.",
+          "answer": "Recognizes likely review request without inferring error and identifies confirmation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "During a discussion, a guest asks, 'Would you mind turning the music down a little?' The host recognizes this as a polite request and lowers the volume rather than simply answering that the music is not a problem.",
+          "answer": "Recognizes polite action request. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A manager says, 'I wonder whether Friday is still realistic.' One employee interprets this as a suggestion to move the deadline, but another hears it as a request for a status update. The team asks what decision is needed.",
+          "answer": "Identifies two interpretations and need for clarification. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A colleague says it might be worth revisiting the figures. Check whether they are asking for a review today.",
+          "audio": "",
+          "answer": "Checks intended action and timing. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Make a polite indirect request to lower the music, then explain its intended action.",
+          "audio": "",
+          "answer": "Produces natural indirect request and identifies function. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Someone wonders whether Friday is realistic. Clarify whether they want a status update or a changed deadline.",
+          "audio": "",
+          "answer": "Clarifies two plausible intentions. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.conflict-concern": {
+      "model": "Describe an observable event, its effect, and a specific request. I'm concerned that the latest changes were not communicated. That makes it difficult to plan the work. Could we agree on a single place for updates? Acknowledge the other person's perspective without assuming their motives. Frustrated describes a feeling, not proof of wrongdoing.",
+      "board": "concern — обеспокоенность / frustrated — раздосадованный / acknowledge — признавать / учитывать / come across as … — производить впечатление … / resolve — разрешать",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A team member feels frustrated because a deadline changed without an update. Instead of accusing a colleague of being careless, she describes the missing information and its effect on her schedule. She asks the team to agree on a clear way to communicate future changes.",
+          "answer": "Identifies issue, effect, non-blaming request. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A customer is upset because a booking was changed. The employee acknowledges the inconvenience, explains what is known, and offers to check available alternatives. He avoids claiming that another employee caused the problem before checking the records.",
+          "answer": "Identifies acknowledgement, factual limits and alternative. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Two friends disagree about a cancelled meeting. One says the late message made planning difficult. The other explains that the cancellation was unexpected. They agree to send a short message as soon as a plan becomes uncertain.",
+          "answer": "Identifies both perspectives and communication agreement. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A fictional deadline changed without notice. Explain the impact, acknowledge uncertainty and request a specific improvement.",
+          "audio": "",
+          "answer": "Expresses concern with observable facts and actionable request. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Respond to a customer upset about a changed booking without blaming an unknown person.",
+          "audio": "",
+          "answer": "Acknowledges inconvenience, avoids unsupported blame and offers next step. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Discuss a cancelled meeting and propose a constructive communication agreement.",
+          "audio": "",
+          "answer": "Recognizes both perspectives and agrees a practical action. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.conflict-deescalate": {
+      "model": "When a conversation becomes tense, slow down and distinguish the disagreement from the relationship. I understand why that is frustrating does not necessarily mean agreement with every claim. Let's focus on what we can change now. If a conversation needs a pause, agree when to resume. Confirm the solution and unresolved concerns.",
+      "board": "de-escalate — снижать напряжение / I understand why … — Понимаю, почему … / focus on … — сосредоточиться на … / take a moment — взять паузу / unresolved — нерешённый",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A colleague says a proposed plan is completely unrealistic. The other person acknowledges that the deadline is difficult and asks which part of the plan causes the greatest concern. They identify a dependency and agree to reduce the scope rather than continue arguing about blame.",
+          "answer": "Identifies acknowledgement, specific concern and agreed scope change. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Two team members keep interrupting each other during a tense meeting. One suggests taking a short break and returning at three with written options. They agree that the disagreement about the schedule remains unresolved until the next discussion.",
+          "answer": "Identifies pause, resumption and unresolved issue. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A customer is angry about a delayed order. The employee confirms the delivery date is still uncertain, offers an available alternative, and checks whether the customer wants to accept it. The employee does not promise a date that has not been confirmed.",
+          "answer": "Identifies uncertainty, alternative and consent check. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A colleague calls your plan unrealistic. Acknowledge their concern, ask a clarifying question and propose a change.",
+          "audio": "",
+          "answer": "Responds without escalation and seeks concrete concern and solution. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Two colleagues keep interrupting. Suggest a constructive pause with a time and purpose for resuming.",
+          "audio": "",
+          "answer": "Proposes respectful pause, return time and unresolved topic. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Handle a fictional delayed order while distinguishing available alternatives from uncertain promises.",
+          "audio": "",
+          "answer": "Acknowledges concern and offers realistic alternative without false promise. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.ambiguity-implication": {
+      "model": "An implication is a meaning suggested rather than stated directly. 'That's an interesting choice' could express genuine interest, surprise or hesitation. Tone and prior context matter. Without enough evidence, keep multiple interpretations open. You can ask: What did you mean by that? or Is there anything you'd change?",
+      "board": "imply — подразумевать / interpret — интерпретировать / understatement — преуменьшение / ambiguous — неоднозначный / What did you mean by …? — Что вы имели в виду под …?",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "After seeing a draft, a colleague says, 'That's certainly one way to do it.' Without hearing the tone or knowing the relationship, the words alone do not establish whether the colleague approves or has reservations. The writer asks whether there is anything that should be changed.",
+          "answer": "Identifies ambiguous approval/reservation and clarification. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A friend describes a very long delay as 'a bit inconvenient.' This might be an understatement used for humor or politeness, but it might also reflect a genuinely mild reaction. A listener should consider the surrounding conversation rather than infer an emotion from the phrase alone.",
+          "answer": "Identifies understatement possibility and limits of inference. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A manager says, 'We could probably make that work.' The statement expresses some possibility, but it does not clearly establish approval or a firm commitment. The team asks which conditions must be met before they can proceed.",
+          "answer": "Distinguishes possibility from approval and identifies condition check. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Offer two interpretations of 'That's certainly one way to do it' and ask a neutral clarifying question.",
+          "audio": "",
+          "answer": "Provides plausible interpretations and neutral clarification. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Someone says a long delay was 'a bit inconvenient.' Explain what it might suggest and why you cannot be sure.",
+          "audio": "",
+          "answer": "Explains possible understatement without certainty. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "A manager says 'We could probably make that work.' Clarify whether the plan has been approved.",
+          "audio": "",
+          "answer": "Distinguishes tentative wording from commitment. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.ambiguity-repair": {
+      "model": "Ellipsis leaves out words recoverable from context: 'Which one?' or 'Friday, then?' A tag question may seek confirmation rather than introduce new information: We're meeting on Friday, aren't we? If the reference is unclear, paraphrase: By 'the final version', do you mean the reviewed report or the draft? Confirm the exact meaning.",
+      "board": "By …, do you mean …? — Под … вы имеете в виду …? / Which one? — Какой именно? / tag question — разделительный вопрос / reference — отсылка / Just to confirm … — Просто уточню …",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Two colleagues are discussing a draft report and a reviewed report. One asks, 'Can you send it tomorrow?' The other checks which version is meant. They establish that the draft is needed tomorrow and the reviewed report is due on Friday.",
+          "answer": "Identifies ambiguous reference and separate dates. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "At the end of a planning call, someone says, 'Friday, then?' The group has discussed both a delivery date and a review meeting. Another participant asks which event is scheduled for Friday, and the speaker confirms that it is the review meeting.",
+          "answer": "Identifies two possible events and confirmed review meeting. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A teammate asks, 'We're using the old figures, aren't we?' The listener remembers that a new set was requested. Instead of agreeing automatically, she checks which figures have been approved and confirms the version number.",
+          "answer": "Identifies confirmation request, conflicting context and version check. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A colleague says 'Send it tomorrow' after discussing two versions. Clarify the reference and confirm the timing.",
+          "audio": "",
+          "answer": "Clarifies referent and timing. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Someone says 'Friday, then?' after two events were discussed. Ask which event they mean.",
+          "audio": "",
+          "answer": "Identifies ambiguity and asks precise question. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "A teammate asks whether you are using the old figures. Check the approved version rather than guessing.",
+          "audio": "",
+          "answer": "Checks version and avoids automatic agreement. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.fast-speech-reductions": {
+      "model": "Informal speech often reduces familiar phrases: did you may sound like didja, don't know like dunno, and kind of like kinda. These spellings are approximate representations, not universal pronunciation rules. Standard spelling and clear full forms are appropriate in production. Read the examples as conversational scripts; actual linking, tempo and weak forms require verified recordings.",
+      "board": "dunno — разговорное don't know / kinda — разговорное kind of / didja — приблизительная запись did you / weak form — слабая форма / linking — связывание звуков",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "I dunno if the meeting is still on. Did you get a message about it? I'm kinda busy this afternoon, so I'd rather confirm the time before I change my plans. Let me know when you find out.",
+          "answer": "Identifies uncertainty about meeting, message question, availability and confirmation need. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Didja see the update about the report? I was gonna send the draft this morning, but I still need to check the figures. I think we can finish by Friday if the other team sends the data.",
+          "answer": "Recognizes did you and going to; identifies draft delay, check and conditional Friday. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "I'm kinda tired, and I don't think I'll stay long. I wanna see the final performance, though. If it starts late, I'll probably go home and ask you to tell me about it tomorrow.",
+          "answer": "Recognizes kind of and want to; identifies fatigue, performance wish and conditional departure. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Restate the meeting message in neutral English, then ask for confirmation of the time.",
+          "audio": "",
+          "answer": "Communicates relevant facts and question; full forms accepted. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Explain the report delay in your own words, preserving the condition.",
+          "audio": "",
+          "answer": "Communicates delay and conditional deadline; full forms accepted. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Paraphrase the plan about a performance in neutral or conversational English.",
+          "audio": "",
+          "answer": "Communicates preference and condition; full forms accepted. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.fast-speech-idioms": {
+      "model": "Don't translate every expression literally. Get the hang of something means learn how to do it; be on the same page means share an understanding; call it a day means finish work for now. Figure it out means find a solution or understand. These expressions are common in informal and some workplace contexts; plain alternatives are equally valid.",
+      "board": "get the hang of … — освоиться с … / on the same page — одинаково понимать ситуацию / call it a day — закончить на сегодня / figure it out — разобраться / give me a heads-up — предупреди заранее",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "It took me a few days to get the hang of the new app. At first I kept opening the wrong menu, but a colleague showed me the main steps. Now I can usually figure things out on my own.",
+          "answer": "Infers acquired skill and independent problem-solving. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Before we call it a day, let's make sure we're on the same page about the deadline. I'll finish the draft tomorrow, and you'll check the figures on Thursday. Give me a heads-up if the data arrives late.",
+          "answer": "Infers ending work, shared understanding, responsibilities and warning request. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "I haven't figured out why the file won't open yet. We can check it on another device tomorrow. For now, let's call it a day rather than spend another hour trying the same thing.",
+          "answer": "Infers unresolved problem, next check and stopping for today. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Explain how someone gradually learned to use a new app and became more independent.",
+          "audio": "",
+          "answer": "Communicates learning progress; idiom optional. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Confirm a team agreement before ending work for today. Ask for advance notice if a dependency is late.",
+          "audio": "",
+          "answer": "Confirms agreement and notice request; idioms optional. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Explain an unresolved problem and suggest stopping for today and trying a different check tomorrow.",
+          "audio": "",
+          "answer": "Communicates problem and next action; plain English accepted. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.extended-integrate": {
+      "model": "In a longer discussion, track the question, each participant's view, and what is agreed or still open. To bring the discussion together, say: So far, we agree that …; the remaining issue is …; one possible next step is … . Refer to an earlier argument accurately, and ask for confirmation before treating a suggestion as an agreement. The following texts report several voices; they do not simulate actual overlapping speech.",
+      "board": "so far — пока что / remaining issue — оставшийся вопрос / bring together — объединить / summarize the agreement — подвести итог договорённости / open question — открытый вопрос",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "In a fictional meeting, Maya supports extending library hours because some residents work late. Leo is concerned about staff workload and proposes a trial instead of a permanent change. Nina asks how demand would be measured. They agree to test two evenings a week for a month, but they have not yet decided how to cover the additional shifts.",
+          "answer": "Attributes three views, agreed trial and unresolved staffing. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "During a project discussion, Alex wants to deliver the complete prototype on Friday. Sam explains that testing depends on data from another team. Jo suggests demonstrating the core workflow with fictional data and clearly stating the testing limitation. The group agrees to ask the stakeholder whether that scope is sufficient before promising a delivery date.",
+          "answer": "Attributes three views, limitation and conditional next action. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Three fictional learners discuss listening practice. One prefers listening without a transcript, another likes checking difficult sections in writing, and the third worries that the group is comparing methods with different practice times. They agree to try both approaches for equal periods, but the assessment task has not yet been chosen.",
+          "answer": "Identifies three perspectives, fairer comparison and open assessment question. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Summarize the fictional library discussion: residents need access, staff workload matters, and demand is uncertain. Suggest a trial and an unresolved item.",
+          "audio": "",
+          "answer": "Integrates perspectives, proposes solution and names unresolved issue. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Lead a short discussion about a prototype deadline with an uncertain data dependency. Summarize positions and propose a next step.",
+          "audio": "",
+          "answer": "Synthesizes constraints and conditional agreement. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Compare two listening methods and explain a fair way to evaluate them. Identify an open question.",
+          "audio": "",
+          "answer": "Integrates methods, fair comparison and remaining question. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    },
+    "en.pilot.goal.extended-repair": {
+      "model": "During extended communication, use repair and clarification to stay on track rather than memorizing a script. If a new constraint appears, acknowledge it, revisit the original goal, and propose a revised option. Check whether the revision addresses the concern. Finish with a concise recap of the decision, conditions and open points.",
+      "board": "revisit — вернуться к рассмотрению / reframe — переформулировать / address the concern — учесть обеспокоенность / revised proposal — пересмотренное предложение / recap — краткий итог",
+      "listening": [
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A team originally plans a detailed demonstration on Friday, but the sample data will not arrive until Thursday evening. One member proposes shortening the demonstration; another worries that the main feature will be unclear. The team decides to show the core workflow with a clear limitation and schedule a separate review after full testing. They will confirm the plan with the stakeholder.",
+          "answer": "Tracks changed constraint, concern, revised demonstration and pending confirmation. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "A fictional community proposes a later bus service, but the operator cannot provide extra vehicles. Residents suggest changing an existing departure instead. The operator agrees to examine demand at both times before choosing a trial. The original goal remains improving access, and no new schedule has been approved yet.",
+          "answer": "Tracks resource constraint, alternative, evaluation and no approval yet. Accept equivalent wording and Russian for comprehension if needed."
+        },
+        {
+          "scene": "Listen to the passage. Explain the main point, relevant details and any uncertainty or qualification.",
+          "audio": "Two colleagues disagree about whether to send a draft before checking the figures. They clarify that the client only needs preliminary information today. They agree to label the draft clearly and send a checked version on Friday, provided the final figures arrive on Thursday.",
+          "answer": "Tracks clarified requirement, draft labeling and conditional final date. Accept equivalent wording and Russian for comprehension if needed."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "A data delay affects your demonstration. Revise your plan, address a colleague's concern, and recap what must be confirmed.",
+          "audio": "",
+          "answer": "Adapts to constraint, addresses concern and summarizes conditional next step. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "A later bus service is proposed but extra vehicles are unavailable. Reframe the problem and suggest a trial without claiming approval.",
+          "audio": "",
+          "answer": "Proposes feasible alternative and distinguishes proposal from approval. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        },
+        {
+          "scene": "Negotiate sending preliminary figures today and a verified report later. Confirm conditions and unresolved items.",
+          "audio": "",
+          "answer": "Clarifies requirements and summarizes conditions accurately. Accept natural alternatives; assess communicative meaning rather than memorized wording."
+        }
+      ]
+    }
+  },
+  "vocabulary": {
+    "discussion-qualify": [
+      [
+        "to some extent",
+        "в некоторой степени"
+      ],
+      [
+        "assumption",
+        "предположение"
+      ],
+      [
+        "provided that",
+        "при условии, что"
+      ],
+      [
+        "premature",
+        "преждевременный"
+      ],
+      [
+        "qualify a claim",
+        "ограничить утверждение оговоркой"
+      ]
+    ],
+    "discussion-counterargument": [
+      [
+        "counterargument",
+        "контраргумент"
+      ],
+      [
+        "fair objection",
+        "обоснованное возражение"
+      ],
+      [
+        "nevertheless",
+        "тем не менее"
+      ],
+      [
+        "revise my position",
+        "пересмотреть позицию"
+      ],
+      [
+        "implication",
+        "следствие / подразумеваемый смысл"
+      ]
+    ],
+    "professional-scope": [
+      [
+        "deliverable",
+        "результат работы"
+      ],
+      [
+        "scope",
+        "объём работ"
+      ],
+      [
+        "dependency",
+        "зависимость"
+      ],
+      [
+        "stakeholder",
+        "заинтересованная сторона"
+      ],
+      [
+        "align on …",
+        "согласовать …"
+      ]
+    ],
+    "professional-risk": [
+      [
+        "risk",
+        "риск"
+      ],
+      [
+        "mitigation",
+        "меры снижения риска"
+      ],
+      [
+        "by Friday we will have …",
+        "к пятнице мы уже …"
+      ],
+      [
+        "contingent on …",
+        "при условии …"
+      ],
+      [
+        "escalate",
+        "передать проблему на следующий уровень"
+      ]
+    ],
+    "negotiation-conditional": [
+      [
+        "terms",
+        "условия"
+      ],
+      [
+        "concession",
+        "уступка"
+      ],
+      [
+        "commitment",
+        "обязательство"
+      ],
+      [
+        "on condition that",
+        "при условии, что"
+      ],
+      [
+        "if we had … we could …",
+        "если бы мы тогда …, сейчас могли бы …"
+      ]
+    ],
+    "negotiation-confirm": [
+      [
+        "contingency",
+        "запасной план"
+      ],
+      [
+        "as I understand it …",
+        "насколько я понимаю …"
+      ],
+      [
+        "subject to approval",
+        "при условии одобрения"
+      ],
+      [
+        "outstanding",
+        "нерешённый"
+      ],
+      [
+        "should have clarified",
+        "следовало уточнить"
+      ]
+    ],
+    "presentation-structure": [
+      [
+        "outline",
+        "обозначить структуру"
+      ],
+      [
+        "highlight",
+        "выделять"
+      ],
+      [
+        "illustrate",
+        "иллюстрировать"
+      ],
+      [
+        "conclude",
+        "подводить итог"
+      ],
+      [
+        "takeaway",
+        "главный вывод"
+      ]
+    ],
+    "presentation-qa": [
+      [
+        "Are you asking about …?",
+        "Вы спрашиваете о …?"
+      ],
+      [
+        "as far as we know",
+        "насколько нам известно"
+      ],
+      [
+        "limitation",
+        "ограничение"
+      ],
+      [
+        "I don't have that information",
+        "у меня нет этой информации"
+      ],
+      [
+        "to clarify …",
+        "чтобы уточнить …"
+      ]
+    ],
+    "society-perspectives": [
+      [
+        "policy",
+        "политика / правило"
+      ],
+      [
+        "impact",
+        "влияние"
+      ],
+      [
+        "inequality",
+        "неравенство"
+      ],
+      [
+        "community",
+        "сообщество"
+      ],
+      [
+        "access to …",
+        "доступ к …"
+      ]
+    ],
+    "society-solutions": [
+      [
+        "pilot scheme",
+        "пилотная программа"
+      ],
+      [
+        "unintended consequence",
+        "непредвиденное последствие"
+      ],
+      [
+        "evaluate",
+        "оценивать"
+      ],
+      [
+        "affected groups",
+        "затронутые группы"
+      ],
+      [
+        "expand",
+        "расширять"
+      ]
+    ],
+    "science-mechanism": [
+      [
+        "mechanism",
+        "механизм"
+      ],
+      [
+        "variable",
+        "переменная"
+      ],
+      [
+        "outcome",
+        "результат"
+      ],
+      [
+        "lossless",
+        "без потерь"
+      ],
+      [
+        "recover",
+        "восстановить"
+      ],
+      [
+        "causal chain",
+        "причинная цепочка"
+      ]
+    ],
+    "science-evidence": [
+      [
+        "correlation",
+        "корреляция"
+      ],
+      [
+        "causation",
+        "причинность"
+      ],
+      [
+        "confounding factor",
+        "смешивающий фактор"
+      ],
+      [
+        "controlled comparison",
+        "контролируемое сравнение"
+      ],
+      [
+        "uncertainty",
+        "неопределённость"
+      ]
+    ],
+    "analysis-sources": [
+      [
+        "corroborate",
+        "подтверждать независимыми данными"
+      ],
+      [
+        "estimate",
+        "оценка"
+      ],
+      [
+        "independent source",
+        "независимый источник"
+      ],
+      [
+        "tentative",
+        "предварительный"
+      ],
+      [
+        "reportedly",
+        "по сообщениям"
+      ]
+    ],
+    "analysis-inference": [
+      [
+        "might have …",
+        "возможно, … произошло"
+      ],
+      [
+        "must have …",
+        "должно быть, … произошло"
+      ],
+      [
+        "alternative explanation",
+        "альтернативное объяснение"
+      ],
+      [
+        "inconclusive",
+        "не позволяющий сделать вывод"
+      ],
+      [
+        "rule out",
+        "исключить"
+      ]
+    ],
+    "culture-register": [
+      [
+        "register",
+        "речевой регистр"
+      ],
+      [
+        "deferential",
+        "почтительный / деликатный"
+      ],
+      [
+        "send it over",
+        "перешли это"
+      ],
+      [
+        "when you have a moment",
+        "когда будет минутка"
+      ],
+      [
+        "appropriate",
+        "уместный"
+      ]
+    ],
+    "culture-indirect": [
+      [
+        "Would you mind …ing?",
+        "Не могли бы вы …?"
+      ],
+      [
+        "It might be worth …ing",
+        "Возможно, стоит …"
+      ],
+      [
+        "Are you suggesting that …?",
+        "Вы предлагаете …?"
+      ],
+      [
+        "convention",
+        "принятая норма"
+      ]
+    ],
+    "conflict-concern": [
+      [
+        "concern",
+        "обеспокоенность"
+      ],
+      [
+        "frustrated",
+        "раздосадованный"
+      ],
+      [
+        "acknowledge",
+        "признавать / учитывать"
+      ],
+      [
+        "come across as …",
+        "производить впечатление …"
+      ],
+      [
+        "resolve",
+        "разрешать"
+      ]
+    ],
+    "conflict-deescalate": [
+      [
+        "de-escalate",
+        "снижать напряжение"
+      ],
+      [
+        "I understand why …",
+        "Понимаю, почему …"
+      ],
+      [
+        "focus on …",
+        "сосредоточиться на …"
+      ],
+      [
+        "take a moment",
+        "взять паузу"
+      ],
+      [
+        "unresolved",
+        "нерешённый"
+      ]
+    ],
+    "ambiguity-implication": [
+      [
+        "imply",
+        "подразумевать"
+      ],
+      [
+        "interpret",
+        "интерпретировать"
+      ],
+      [
+        "understatement",
+        "преуменьшение"
+      ],
+      [
+        "ambiguous",
+        "неоднозначный"
+      ],
+      [
+        "What did you mean by …?",
+        "Что вы имели в виду под …?"
+      ]
+    ],
+    "ambiguity-repair": [
+      [
+        "By …, do you mean …?",
+        "Под … вы имеете в виду …?"
+      ],
+      [
+        "Which one?",
+        "Какой именно?"
+      ],
+      [
+        "tag question",
+        "разделительный вопрос"
+      ],
+      [
+        "reference",
+        "отсылка"
+      ],
+      [
+        "Just to confirm …",
+        "Просто уточню …"
+      ]
+    ],
+    "fast-speech-reductions": [
+      [
+        "dunno",
+        "разговорное don't know"
+      ],
+      [
+        "kinda",
+        "разговорное kind of"
+      ],
+      [
+        "didja",
+        "приблизительная запись did you"
+      ],
+      [
+        "weak form",
+        "слабая форма"
+      ],
+      [
+        "linking",
+        "связывание звуков"
+      ]
+    ],
+    "fast-speech-idioms": [
+      [
+        "get the hang of …",
+        "освоиться с …"
+      ],
+      [
+        "on the same page",
+        "одинаково понимать ситуацию"
+      ],
+      [
+        "call it a day",
+        "закончить на сегодня"
+      ],
+      [
+        "figure it out",
+        "разобраться"
+      ],
+      [
+        "give me a heads-up",
+        "предупреди заранее"
+      ]
+    ],
+    "extended-integrate": [
+      [
+        "so far",
+        "пока что"
+      ],
+      [
+        "remaining issue",
+        "оставшийся вопрос"
+      ],
+      [
+        "bring together",
+        "объединить"
+      ],
+      [
+        "summarize the agreement",
+        "подвести итог договорённости"
+      ],
+      [
+        "open question",
+        "открытый вопрос"
+      ]
+    ],
+    "extended-repair": [
+      [
+        "revisit",
+        "вернуться к рассмотрению"
+      ],
+      [
+        "reframe",
+        "переформулировать"
+      ],
+      [
+        "address the concern",
+        "учесть обеспокоенность"
+      ],
+      [
+        "revised proposal",
+        "пересмотренное предложение"
+      ],
+      [
+        "recap",
+        "краткий итог"
+      ]
+    ]
+  },
+  "marathons": [
+    {
+      "id": "en.pilot.marathon.21",
+      "level_ceiling": "B2",
+      "scenario": "Discussion and counterarguments",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar goals only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.discussion-qualify",
+        "en.pilot.goal.discussion-counterargument",
+        "en.pilot.goal.society-perspectives",
+        "en.pilot.goal.society-solutions"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.discussion-qualify",
+        "en.pilot.goal.discussion-counterargument",
+        "en.pilot.goal.society-perspectives",
+        "en.pilot.goal.society-solutions"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Defer minor corrections; focus on coherent argument and communication.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.22",
+      "level_ceiling": "B2",
+      "scenario": "Project planning and negotiation",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar goals only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.professional-scope",
+        "en.pilot.goal.professional-risk",
+        "en.pilot.goal.negotiation-conditional",
+        "en.pilot.goal.negotiation-confirm"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.professional-scope",
+        "en.pilot.goal.professional-risk",
+        "en.pilot.goal.negotiation-conditional",
+        "en.pilot.goal.negotiation-confirm"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Defer minor corrections; focus on coherent argument and communication.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.23",
+      "level_ceiling": "B2",
+      "scenario": "Presentation and technical explanation",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar goals only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.presentation-structure",
+        "en.pilot.goal.presentation-qa",
+        "en.pilot.goal.science-mechanism",
+        "en.pilot.goal.science-evidence"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.presentation-structure",
+        "en.pilot.goal.presentation-qa",
+        "en.pilot.goal.science-mechanism",
+        "en.pilot.goal.science-evidence"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Defer minor corrections; focus on coherent argument and communication.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.24",
+      "level_ceiling": "B2",
+      "scenario": "Sources and implied meaning",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.analysis-sources",
+        "en.pilot.goal.analysis-inference",
+        "en.pilot.goal.ambiguity-implication",
+        "en.pilot.goal.ambiguity-repair"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.analysis-sources",
+        "en.pilot.goal.analysis-inference",
+        "en.pilot.goal.ambiguity-implication",
+        "en.pilot.goal.ambiguity-repair"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Focus on meaning, pragmatic appropriateness and coherent response; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.25",
+      "level_ceiling": "B2",
+      "scenario": "Register and resolving disagreement",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.culture-register",
+        "en.pilot.goal.culture-indirect",
+        "en.pilot.goal.conflict-concern",
+        "en.pilot.goal.conflict-deescalate"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.culture-register",
+        "en.pilot.goal.culture-indirect",
+        "en.pilot.goal.conflict-concern",
+        "en.pilot.goal.conflict-deescalate"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Focus on meaning, pragmatic appropriateness and coherent response; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.26",
+      "level_ceiling": "B2",
+      "scenario": "Connected discussion and conversational English",
+      "language_policy": "English-first; Russian rescue available; confirmed familiar material only.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.fast-speech-reductions",
+        "en.pilot.goal.fast-speech-idioms",
+        "en.pilot.goal.extended-integrate",
+        "en.pilot.goal.extended-repair"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.fast-speech-reductions",
+        "en.pilot.goal.fast-speech-idioms",
+        "en.pilot.goal.extended-integrate",
+        "en.pilot.goal.extended-repair"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        10,
+        25
+      ],
+      "feedback": "Focus on meaning, pragmatic appropriateness and coherent response; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    }
+  ],
+  "marathon_plans": {
+    "en.pilot.marathon.21": [
+      [
+        "discussion-qualify",
+        "Does remote work improve productivity?",
+        "Gives qualified position.",
+        ""
+      ],
+      [
+        "discussion-counterargument",
+        "But what about people who need more support from colleagues?",
+        "Addresses counterargument and qualifies position.",
+        ""
+      ],
+      [
+        "society-perspectives",
+        "",
+        "Compares perspectives on a fictional policy.",
+        ""
+      ],
+      [
+        "society-solutions",
+        "",
+        "Suggests limited trial with evaluation criteria.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.22": [
+      [
+        "professional-scope",
+        "",
+        "Clarifies scope and dependencies.",
+        ""
+      ],
+      [
+        "professional-risk",
+        "",
+        "Gives conditional forecast and fallback.",
+        ""
+      ],
+      [
+        "negotiation-conditional",
+        "Could you deliver the full report on Wednesday instead of Friday?",
+        "Makes feasible conditional offer.",
+        ""
+      ],
+      [
+        "negotiation-confirm",
+        "",
+        "Summarizes proposed terms and checks agreement.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.23": [
+      [
+        "presentation-structure",
+        "",
+        "Presents a structured explanation with takeaway.",
+        ""
+      ],
+      [
+        "presentation-qa",
+        "Does that approach work in every situation?",
+        "Answers with limitation and qualification.",
+        ""
+      ],
+      [
+        "science-mechanism",
+        "",
+        "Explains process and constraint.",
+        ""
+      ],
+      [
+        "science-evidence",
+        "",
+        "Distinguishes association and causation.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.24": [
+      [
+        "analysis-sources",
+        "",
+        "Compares reports and identifies missing corroboration.",
+        ""
+      ],
+      [
+        "analysis-inference",
+        "",
+        "Gives qualified explanation without unsupported certainty.",
+        ""
+      ],
+      [
+        "ambiguity-implication",
+        "",
+        "Offers plausible interpretations and asks for clarification.",
+        ""
+      ],
+      [
+        "ambiguity-repair",
+        "",
+        "Clarifies referent and agreement.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.25": [
+      [
+        "culture-register",
+        "",
+        "Adapts request to relationship.",
+        ""
+      ],
+      [
+        "culture-indirect",
+        "I wonder whether Friday is still realistic.",
+        "Clarifies whether this is a status request or proposed change.",
+        ""
+      ],
+      [
+        "conflict-concern",
+        "",
+        "States concern without blame.",
+        ""
+      ],
+      [
+        "conflict-deescalate",
+        "I don't think that plan is realistic.",
+        "Acknowledges concern and suggests next step.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.26": [
+      [
+        "fast-speech-reductions",
+        "I dunno if the meeting is still on. Did you get a message?",
+        "Responds appropriately to uncertainty, using full or reduced forms.",
+        ""
+      ],
+      [
+        "fast-speech-idioms",
+        "Let's make sure we're on the same page before we call it a day.",
+        "Confirms the agreement; plain language accepted.",
+        ""
+      ],
+      [
+        "extended-integrate",
+        "",
+        "Summarizes positions and proposes next step.",
+        ""
+      ],
+      [
+        "extended-repair",
+        "The sample data won't arrive until Thursday evening. What can we change?",
+        "Adapts proposal and checks remaining conditions.",
+        ""
+      ]
+    ]
+  },
+  "marathon_cues": {
+    "society-perspectives": "A fictional library may extend its opening hours. Compare resident and staff perspectives.",
+    "society-solutions": "Suggest a trial and explain how you would evaluate it.",
+    "professional-scope": "A project is due Friday, but data import depends on another team. Clarify the essential deliverable.",
+    "professional-risk": "Give a risk update and explain the fallback if the data is late.",
+    "negotiation-confirm": "Summarize the terms you propose, identify any outstanding item, and ask for confirmation.",
+    "presentation-structure": "Give a short presentation on a fictional improvement to a study routine.",
+    "science-mechanism": "Explain how lossless compression works and why results vary.",
+    "science-evidence": "In a fictional group, frequent practice is associated with higher scores. Explain why that does not prove causation.",
+    "analysis-sources": "Two reports repeat one original claim. Explain what is and is not independently confirmed.",
+    "analysis-inference": "A workshop had lower attendance after a schedule change. Suggest two possible explanations without assuming causation.",
+    "ambiguity-implication": "Someone says 'That's certainly one way to do it.' Explain two possible meanings and check which was intended.",
+    "ambiguity-repair": "We discussed two reports, and I asked you to send it tomorrow. Clarify which report.",
+    "culture-register": "Request the same document from a teammate and a new external contact.",
+    "conflict-concern": "A deadline changed without notice. Express concern and suggest a specific change.",
+    "extended-integrate": "We need to demonstrate a prototype on Friday, but data may be late. Compare the options and propose a next step."
+  }
+}

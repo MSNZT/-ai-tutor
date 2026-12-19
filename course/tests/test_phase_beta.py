@@ -31,7 +31,8 @@ class PhaseBetaTests(unittest.TestCase):
         self.assertFalse(report["live_devices_tested"])
         self.assertFalse(report["provider_tested"])
         self.assertTrue(report["practice_audio"])
-        self.assertTrue(all(set(c)=={"clip_id","reviewed_available"} and not c["reviewed_available"]
+        self.assertTrue(all(set(c)=={"clip_id","reviewed_available","synthesis_recipe_available"}
+                            and not c["reviewed_available"] and not c["synthesis_recipe_available"]
                             for c in report["practice_audio"]))
         queue=recording_queue(ROOT)
         jobs=practice_phase_jobs(ROOT,queue,self.phase)

@@ -1,0 +1,431 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.personal.v1",
+  "level": "A0",
+  "phase": "a0.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "ask_name_what",
+      "title": "Как спросить имя",
+      "intro": "Привет! Сегодня научимся самостоятельно задавать вопрос об имени. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Научимся самостоятельно задавать вопрос об имени",
+      "outcomes": [
+        "en.a0.grammar.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "ask_name_what.01",
+          "kind": "study",
+          "instruction": "В вопросе what означает «что», а your name — «твоё имя». Полная и сокращённая формы задают один и тот же вопрос.",
+          "cue": "",
+          "stimulus": "What is your name? — Как тебя зовут?\nWhat's your name? — обычное сокращение.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "ask_name_what.02",
+          "kind": "recall",
+          "instruction": "Ты встретил нового человека. Спроси его имя по-английски.",
+          "cue": "",
+          "accept": [
+            "what is your name",
+            "what's your name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal_details",
+      "title": "Страна, город и возраст",
+      "intro": "Привет! Сегодня потренируем личные сведения в маленьком разговоре. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем личные сведения в маленьком разговоре",
+      "outcomes": [
+        "en.a0.lexis.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "personal_details.01",
+          "kind": "study",
+          "instruction": "Сейчас сыграем короткую роль. Это вымышленные сведения, не твои личные данные. Различай from — откуда, и in — где сейчас.",
+          "cue": "",
+          "stimulus": "Name — Sam\nCountry — Germany\nCity — Berlin\nAge — 20",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "personal_details.02",
+          "kind": "respond",
+          "instruction": "Ты Сэм. Я спрашиваю имя, ответь от лица Сэма.",
+          "cue": "What's your name?",
+          "accept": [
+            "my name is sam",
+            "i am sam",
+            "i'm sam"
+          ]
+        },
+        {
+          "id": "personal_details.03",
+          "kind": "respond",
+          "instruction": "Ты из Германии. Ответь на вопрос о стране.",
+          "cue": "Where are you from?",
+          "accept": [
+            "i'm from germany"
+          ]
+        },
+        {
+          "id": "personal_details.04",
+          "kind": "respond",
+          "instruction": "Ты сейчас в Берлине. Ответь, где ты.",
+          "cue": "Where are you?",
+          "accept": [
+            "i'm in berlin"
+          ]
+        },
+        {
+          "id": "personal_details.05",
+          "kind": "respond",
+          "instruction": "Тебе двадцать. Ответь о возрасте.",
+          "cue": "How old are you?",
+          "accept": [
+            "i'm twenty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hear_personal",
+      "title": "Какой вопрос прозвучал",
+      "intro": "Привет! Сегодня научимся понимать вопросы о личных данных без текста. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Научимся понимать вопросы о личных данных без текста",
+      "outcomes": [
+        "en.a0.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "hear_personal.01",
+          "kind": "study",
+          "instruction": "Вспомни четыре знакомых вопроса. В следующем задании текст будет скрыт. Нужно определить, какие сведения у тебя спрашивают.",
+          "cue": "",
+          "stimulus": "What's your name? — имя\nWhere are you from? — откуда ты\nWhere are you? — где ты\nHow old are you? — возраст",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "hear_personal.02",
+          "kind": "listen_choice",
+          "instruction": "Послушай вопрос и выбери, что хочет узнать собеседник.",
+          "cue": "Where are you from?",
+          "stimulus": "",
+          "options": [
+            "Имя",
+            "Возраст",
+            "Откуда человек",
+            "Где человек сейчас"
+          ],
+          "accept": [
+            "Откуда человек"
+          ],
+          "hint": "Прислушайся к знакомому вопросительному выражению."
+        },
+        {
+          "id": "hear_personal.03",
+          "kind": "listen_choice",
+          "instruction": "Послушай вопрос и выбери, что хочет узнать собеседник.",
+          "cue": "How old are you?",
+          "stimulus": "",
+          "options": [
+            "Имя",
+            "Возраст",
+            "Откуда человек",
+            "Где человек сейчас"
+          ],
+          "accept": [
+            "Возраст"
+          ],
+          "hint": "Прислушайся к знакомому вопросительному выражению."
+        },
+        {
+          "id": "hear_personal.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай вопрос и выбери, что хочет узнать собеседник.",
+          "cue": "What's your name?",
+          "stimulus": "",
+          "options": [
+            "Имя",
+            "Возраст",
+            "Откуда человек",
+            "Где человек сейчас"
+          ],
+          "accept": [
+            "Имя"
+          ],
+          "hint": "Прислушайся к знакомому вопросительному выражению."
+        },
+        {
+          "id": "hear_personal.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай вопрос и выбери, что хочет узнать собеседник.",
+          "cue": "Where are you?",
+          "stimulus": "",
+          "options": [
+            "Имя",
+            "Возраст",
+            "Откуда человек",
+            "Где человек сейчас"
+          ],
+          "accept": [
+            "Где человек сейчас"
+          ],
+          "hint": "Прислушайся к знакомому вопросительному выражению."
+        }
+      ]
+    },
+    {
+      "id": "hear_cardinals",
+      "title": "Похожие числа на слух",
+      "intro": "Привет! Сегодня научимся различать похожие английские числа. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Научимся различать похожие английские числа",
+      "outcomes": [
+        "en.a0.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "hear_cardinals.01",
+          "kind": "study",
+          "instruction": "Числа с -teen и похожие десятки могут звучать близко. У чисел 13–19 часто сильнее слышно окончание -teen, у десятков ударение обычно в начале. Слушай всё слово, а не только начало.",
+          "cue": "",
+          "stimulus": "13 — thirteen / 30 — thirty\n15 — fifteen / 50 — fifty\n17 — seventeen / 70 — seventy",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "hear_cardinals.02",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Thirty",
+          "stimulus": "",
+          "options": [
+            "13",
+            "30"
+          ],
+          "accept": [
+            "30"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        },
+        {
+          "id": "hear_cardinals.03",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Fifteen",
+          "stimulus": "",
+          "options": [
+            "50",
+            "15"
+          ],
+          "accept": [
+            "15"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        },
+        {
+          "id": "hear_cardinals.04",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Thirteen",
+          "stimulus": "",
+          "options": [
+            "30",
+            "13"
+          ],
+          "accept": [
+            "13"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        },
+        {
+          "id": "hear_cardinals.05",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Fifty",
+          "stimulus": "",
+          "options": [
+            "15",
+            "50"
+          ],
+          "accept": [
+            "50"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        },
+        {
+          "id": "hear_cardinals.06",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Seventeen",
+          "stimulus": "",
+          "options": [
+            "17",
+            "70"
+          ],
+          "accept": [
+            "17"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        },
+        {
+          "id": "hear_cardinals.07",
+          "kind": "listen_choice",
+          "instruction": "Какое число прозвучало?",
+          "cue": "Seventy",
+          "stimulus": "",
+          "options": [
+            "17",
+            "70"
+          ],
+          "accept": [
+            "70"
+          ],
+          "hint": "Сравни окончание и ритм слова."
+        }
+      ]
+    },
+    {
+      "id": "spell_names",
+      "title": "Имя по буквам",
+      "intro": "Привет! Сегодня потренируем произношение названий букв в знакомом имени. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Потренируем произношение названий букв в знакомом имени",
+      "outcomes": [
+        "en.a0.phonology.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "spell_names.01",
+          "kind": "study",
+          "instruction": "В анкете имя иногда просят произнести по буквам. Называй именно английские буквы, с небольшими паузами. Это тренировка, автоматическая расшифровка не подтверждает качество звуков.",
+          "cue": "",
+          "stimulus": "Sam → S, A, M\nMia → M, I, A",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "spell_names.02",
+          "kind": "model",
+          "instruction": "Послушай названия букв имени Sam и повтори их по порядку.",
+          "cue": "S, A, M.",
+          "accept": [
+            "s a m"
+          ]
+        },
+        {
+          "id": "spell_names.03",
+          "kind": "model",
+          "instruction": "Послушай буквы имени Mia и повтори.",
+          "cue": "M, I, A.",
+          "accept": [
+            "m i a"
+          ]
+        },
+        {
+          "id": "spell_names.04",
+          "kind": "recall",
+          "instruction": "Представь, что тебя зовут Sam. Назови три английские буквы по порядку.",
+          "cue": "",
+          "accept": [
+            "s a m"
+          ]
+        },
+        {
+          "id": "spell_names.05",
+          "kind": "recall",
+          "instruction": "Теперь произнеси по буквам имя Mia.",
+          "cue": "",
+          "accept": [
+            "m i a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "word_sound",
+      "title": "Написание и звучание",
+      "intro": "Привет! Сегодня научимся связывать знакомое написание с произнесённым словом. Сначала вспомним знакомые выражения, потом попробуем применить их.",
+      "goal": "Научимся связывать знакомое написание с произнесённым словом",
+      "outcomes": [
+        "en.a0.phonology.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "word_sound.01",
+          "kind": "study",
+          "instruction": "В английском одинаковая буква или конечная e не гарантирует одинаковое произношение. Запоминай звучание знакомых слов вместе с написанием, не выводи универсальное правило по двум примерам.",
+          "cue": "",
+          "stimulus": "name — имя, /neɪm/\ncome — приходить, /kʌm/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри объяснение и спроси, если что-то непонятно."
+        },
+        {
+          "id": "word_sound.02",
+          "kind": "model",
+          "instruction": "Name — имя. Послушай и повтори целое слово.",
+          "cue": "Name.",
+          "accept": [
+            "name"
+          ]
+        },
+        {
+          "id": "word_sound.03",
+          "kind": "model",
+          "instruction": "Come — приходить. Послушай и повтори.",
+          "cue": "Come.",
+          "accept": [
+            "come"
+          ]
+        },
+        {
+          "id": "word_sound.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай слово. Выбери его написание.",
+          "cue": "Come.",
+          "stimulus": "",
+          "options": [
+            "name",
+            "come"
+          ],
+          "accept": [
+            "come"
+          ],
+          "hint": "Сравни гласные в двух словах."
+        },
+        {
+          "id": "word_sound.05",
+          "kind": "listen_choice",
+          "instruction": "Какое из двух слов прозвучало?",
+          "cue": "Name.",
+          "stimulus": "",
+          "options": [
+            "come",
+            "name"
+          ],
+          "accept": [
+            "name"
+          ],
+          "hint": "Вспомни образец звучания."
+        }
+      ]
+    }
+  ]
+}

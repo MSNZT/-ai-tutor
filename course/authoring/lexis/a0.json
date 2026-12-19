@@ -36,14 +36,15 @@
           "meaning_ru": "увидимся позже",
           "pos": "formula",
           "example": "Bye! See you later.",
-          "cloze": "I'm leaving now. ___!"
+          "cloze": "I'm leaving now. ___!",
+          "production_cue_ru": "увидимся позже (с later)"
         },
         {
           "expression": "good afternoon",
           "meaning_ru": "добрый день",
           "pos": "formula",
           "example": "Good afternoon, Ms Lee.",
-          "cloze": "___, Mr Brown."
+          "cloze": "It's 2 p.m. ___, Mr Brown."
         },
         {
           "expression": "good evening",
@@ -57,21 +58,24 @@
           "meaning_ru": "пока",
           "pos": "formula",
           "example": "Bye, Tom!",
-          "cloze": "___! See you tomorrow."
+          "cloze": "___! See you tomorrow.",
+          "production_cue_ru": "пока (короткое прощание из одного слова)"
         },
         {
           "expression": "goodbye",
           "meaning_ru": "до свидания",
           "pos": "formula",
           "example": "Goodbye, Mr Hill.",
-          "cloze": "___, Ms Smith."
+          "cloze": "___, Ms Smith.",
+          "production_cue_ru": "до свидания (нейтральное прощание)"
         },
         {
           "expression": "good to see you",
           "meaning_ru": "Рад тебя видеть",
           "pos": "formula",
           "example": "Good to see you, Sam!",
-          "cloze": "Hi, Alex! ___."
+          "cloze": "Hi, Alex! ___.",
+          "production_cue_ru": "рад тебя видеть (с good)"
         },
         {
           "expression": "nice meeting you",
@@ -85,14 +89,16 @@
           "meaning_ru": "рад познакомиться",
           "pos": "phrase",
           "example": "Hi, good to meet you.",
-          "cloze": "I'm Alex. ___!"
+          "cloze": "I'm Alex. ___!",
+          "production_cue_ru": "рад познакомиться (с good)"
         },
         {
           "expression": "see you",
           "meaning_ru": "увидимся, пока",
           "pos": "phrase",
           "example": "See you, Mia!",
-          "cloze": "I have to go. ___!"
+          "cloze": "I have to go. ___!",
+          "production_cue_ru": "увидимся (короткое прощание без уточнения времени)"
         },
         {
           "expression": "welcome",
@@ -122,21 +128,24 @@
           "meaning_ru": "спасибо",
           "pos": "formula",
           "example": "Thank you for the tea.",
-          "cloze": "___ for your help."
+          "cloze": "___ for your help.",
+          "production_cue_ru": "спасибо (два слова)"
         },
         {
           "expression": "thanks",
           "meaning_ru": "спасибо (обычно неформально)",
           "pos": "formula",
           "example": "Thanks, Jo!",
-          "cloze": "___ for the lift!"
+          "cloze": "___ for the lift!",
+          "production_cue_ru": "спасибо (короткий вариант из одного слова)"
         },
         {
           "expression": "sorry",
           "meaning_ru": "извини",
           "pos": "formula",
           "example": "Sorry, I'm late.",
-          "cloze": "___, I forgot."
+          "cloze": "___, I forgot.",
+          "production_cue_ru": "извини (одно слово)"
         },
         {
           "expression": "you're welcome",
@@ -150,21 +159,24 @@
           "meaning_ru": "извините (чтобы привлечь внимание)",
           "pos": "formula",
           "example": "Excuse me, is this your bag?",
-          "cloze": "___, where is the exit?"
+          "cloze": "___, where is the exit?",
+          "production_cue_ru": "извините, чтобы привлечь внимание (с excuse)"
         },
         {
           "expression": "that's all right",
           "meaning_ru": "ничего страшного",
           "pos": "formula",
           "example": "I'm sorry. — That's all right.",
-          "cloze": "Sorry I'm late. — ___."
+          "cloze": "Sorry I'm late. — ___.",
+          "production_cue_ru": "ничего страшного (с all right)"
         },
         {
           "expression": "many thanks",
           "meaning_ru": "большое спасибо",
           "pos": "formula",
           "example": "Many thanks for the book.",
-          "cloze": "___ for the gift."
+          "cloze": "___ for the gift.",
+          "production_cue_ru": "большое спасибо (с many)"
         },
         {
           "expression": "no worries",
@@ -178,28 +190,64 @@
           "meaning_ru": "большое спасибо",
           "pos": "phrase",
           "example": "Thank you very much for the tea.",
-          "cloze": "___ for your help."
+          "cloze": "___ for your help.",
+          "production_cue_ru": "большое спасибо (с very much)"
         },
         {
           "expression": "I'm sorry",
           "meaning_ru": "мне очень жаль, извините",
           "pos": "phrase",
           "example": "I'm sorry I'm late.",
-          "cloze": "___ about the noise."
+          "cloze": "___ about the noise.",
+          "production_cue_ru": "извини (фраза, начинающаяся с I'm)"
         },
         {
           "expression": "pardon me",
           "meaning_ru": "простите (вежливо)",
           "pos": "phrase",
           "example": "Pardon me, is this your seat?",
-          "cloze": "___, can I pass?"
+          "cloze": "___, can I pass?",
+          "production_cue_ru": "простите, чтобы привлечь внимание (с pardon)"
         },
         {
           "expression": "that's fine",
           "meaning_ru": "ничего страшного, всё в порядке",
           "pos": "phrase",
           "example": "That's fine. Don't worry.",
-          "cloze": "A: Sorry I'm late. B: ___."
+          "cloze": "A: Sorry I'm late. B: ___.",
+          "production_cue_ru": "ничего страшного, всё в порядке (с fine)"
+        },
+        {
+          "expression": "thank",
+          "meaning_ru": "благодарить",
+          "pos": "verb",
+          "example": "I want to thank you.",
+          "cloze": "Please ___ her.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "dear",
+          "meaning_ru": "дорогой (в обращении)",
+          "pos": "adjective",
+          "example": "Dear Sam, hello!",
+          "cloze": "___ Anna, thank you.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "lovely",
+          "meaning_ru": "прекрасный, приятный",
+          "pos": "adjective",
+          "example": "This is a lovely gift.",
+          "cloze": "What a ___ day!",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wonderful",
+          "meaning_ru": "замечательный",
+          "pos": "adjective",
+          "example": "That's wonderful!",
+          "cloze": "Have a ___ day.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -207,7 +255,7 @@
       "outcome_id": "en.a0.lexis.01.o03",
       "level": "A0",
       "title": "Попросить повторить короткую фразу",
-      "transfer_prompt": "Ты не расслышал имя и хочешь, чтобы человек говорил медленнее.",
+      "transfer_prompt": "Ты не расслышал имя и хочешь, чтобы человек говорил медленнее. Напиши две короткие просьбы по-английски.",
       "transfer_reference": "Could you say that again, please? Slowly, please.",
       "senses": [
         {
@@ -222,7 +270,7 @@
           "meaning_ru": "повторить",
           "pos": "verb",
           "example": "Please repeat the word.",
-          "cloze": "Can you ___ that?"
+          "cloze": "I didn't hear the word. Can you ___ it?"
         },
         {
           "expression": "say that again",
@@ -236,28 +284,29 @@
           "meaning_ru": "медленно",
           "pos": "adverb",
           "example": "Speak slowly, please.",
-          "cloze": "Please read it ___."
+          "cloze": "I can't follow. Please read it ___."
         },
         {
           "expression": "again",
           "meaning_ru": "ещё раз",
           "pos": "adverb",
           "example": "Can you say it again?",
-          "cloze": "Please read it ___."
+          "cloze": "I missed the first part. Please read it ___."
         },
         {
           "expression": "louder",
           "meaning_ru": "громче",
           "pos": "adverb",
           "example": "Can you speak louder?",
-          "cloze": "Please speak ___."
+          "cloze": "I can't hear you. Please speak ___."
         },
         {
           "expression": "one more time",
           "meaning_ru": "ещё один раз",
           "pos": "phrase",
           "example": "One more time, please.",
-          "cloze": "Say it ___."
+          "cloze": "Say it ___.",
+          "production_cue_ru": "ещё один раз (три слова)"
         },
         {
           "expression": "I don't know",
@@ -271,7 +320,7 @@
           "meaning_ru": "я не понимаю",
           "pos": "phrase",
           "example": "Sorry, I don't understand this word.",
-          "cloze": "Can you repeat that? ___."
+          "cloze": "This word is new to me. ___."
         },
         {
           "expression": "what does it mean?",
@@ -284,8 +333,40 @@
           "expression": "a little",
           "meaning_ru": "немного",
           "pos": "phrase",
-          "example": "I speak English a little.",
+          "example": "I speak a little English.",
           "cloze": "Please speak ___ more slowly."
+        },
+        {
+          "expression": "clearly",
+          "meaning_ru": "ясно, отчётливо",
+          "pos": "adverb",
+          "example": "Please speak clearly.",
+          "cloze": "Say it more ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "quickly",
+          "meaning_ru": "быстро",
+          "pos": "adverb",
+          "example": "Don't speak quickly.",
+          "cloze": "He reads very ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "simply",
+          "meaning_ru": "просто",
+          "pos": "adverb",
+          "example": "Say it simply.",
+          "cloze": "Can you explain it ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "carefully",
+          "meaning_ru": "внимательно, осторожно",
+          "pos": "adverb",
+          "example": "Listen carefully.",
+          "cloze": "Read the word ___.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -1155,7 +1236,7 @@
       "outcome_id": "en.a0.lexis.02.o02",
       "level": "A0",
       "title": "Назвать личные данные, страну и город",
-      "transfer_prompt": "Назови вымышленное имя, город и страну.",
+      "transfer_prompt": "Напиши по-английски три фразы о вымышленном человеке от его лица: имя, страна, город.",
       "transfer_reference": "My name is Sam. I'm from Canada. I live in Toronto.",
       "senses": [
         {
@@ -1191,14 +1272,14 @@
           "meaning_ru": "имя (не фамилия)",
           "pos": "noun",
           "example": "My first name is Nora.",
-          "cloze": "What's your ___?"
+          "cloze": "I know your last name. What's your ___?"
         },
         {
           "expression": "last name",
           "meaning_ru": "фамилия",
           "pos": "noun",
           "example": "Her last name is Green.",
-          "cloze": "Write your ___ here."
+          "cloze": "First name: Sam. Write your ___ here."
         },
         {
           "expression": "age",
@@ -1219,28 +1300,29 @@
           "meaning_ru": "адрес проживания или почтовый адрес",
           "pos": "noun",
           "example": "My address is 8 King Street.",
-          "cloze": "Please write your ___."
+          "cloze": "Please write your home ___."
         },
         {
           "expression": "email address",
           "meaning_ru": "адрес электронной почты",
           "pos": "noun",
           "example": "My email address is on the form.",
-          "cloze": "Write your ___ here."
+          "cloze": "We need to email you. Write your ___ here."
         },
         {
           "expression": "street",
           "meaning_ru": "улица",
           "pos": "noun",
           "example": "I live on King Street.",
-          "cloze": "What is the name of your ___?"
+          "cloze": "What is the name of the ___ where you live?"
         },
         {
           "expression": "surname",
           "meaning_ru": "фамилия",
           "pos": "noun",
           "example": "My surname is Brown.",
-          "cloze": "Please write your ___ here."
+          "cloze": "Please write your ___ here.",
+          "production_cue_ru": "фамилия (одно слово, не last name)"
         },
         {
           "expression": "number",
@@ -1261,7 +1343,7 @@
           "meaning_ru": "из, родом из",
           "pos": "preposition",
           "example": "I'm from Spain.",
-          "cloze": "She's ___ Poland."
+          "cloze": "Her home country is Poland. She's ___ Poland."
         },
         {
           "expression": "language",
@@ -1289,7 +1371,40 @@
           "meaning_ru": "гражданство, национальность (в анкетах)",
           "pos": "noun",
           "example": "Write your nationality on the form.",
-          "cloze": "What's your ___?"
+          "cloze": "What's your ___?",
+          "production_cue_ru": "гражданство (поле анкеты)"
+        },
+        {
+          "expression": "capital",
+          "meaning_ru": "столица",
+          "pos": "noun",
+          "example": "Berlin is a capital.",
+          "cloze": "This city is the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "north",
+          "meaning_ru": "север",
+          "pos": "noun",
+          "example": "My town is in the north.",
+          "cloze": "We live in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "south",
+          "meaning_ru": "юг",
+          "pos": "noun",
+          "example": "He lives in the south.",
+          "cloze": "My home is in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "university",
+          "meaning_ru": "университет",
+          "pos": "noun",
+          "example": "This is a university.",
+          "cloze": "I am at a ___.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -1297,7 +1412,7 @@
       "outcome_id": "en.a0.lexis.02.o03",
       "level": "A0",
       "title": "Назвать распространённую профессию",
-      "transfer_prompt": "Скажи, что твоя сестра врач, а ты студент.",
+      "transfer_prompt": "Напиши по-английски, что твоя сестра врач, а ты студент.",
       "transfer_reference": "My sister is a doctor. I'm a student.",
       "senses": [
         {
@@ -1340,28 +1455,28 @@
           "meaning_ru": "продавец-консультант",
           "pos": "noun",
           "example": "She's a shop assistant.",
-          "cloze": "I work in a shop. I'm a ___."
+          "cloze": "I help customers in a shop. I'm a ___."
         },
         {
           "expression": "waiter",
           "meaning_ru": "официант",
           "pos": "noun",
           "example": "The waiter brings our food.",
-          "cloze": "He serves food. He's a ___."
+          "cloze": "He serves food to people in a restaurant. He's a ___."
         },
         {
           "expression": "police officer",
           "meaning_ru": "полицейский",
           "pos": "noun",
           "example": "My sister is a police officer.",
-          "cloze": "He's a ___."
+          "cloze": "He works for the police. He's a ___."
         },
         {
           "expression": "dentist",
           "meaning_ru": "стоматолог",
           "pos": "noun",
           "example": "My aunt is a dentist.",
-          "cloze": "He looks after teeth. He's a ___."
+          "cloze": "He works at a dental clinic. He's a ___."
         },
         {
           "expression": "artist",
@@ -1410,7 +1525,7 @@
           "meaning_ru": "механик",
           "pos": "noun",
           "example": "He's a car mechanic.",
-          "cloze": "The ___ can fix my car."
+          "cloze": "He repairs cars. He's a ___."
         },
         {
           "expression": "pilot",
@@ -1425,6 +1540,167 @@
           "pos": "noun",
           "example": "He's a musician.",
           "cloze": "My friend plays music for work. He's a ___."
+        },
+        {
+          "expression": "writer",
+          "meaning_ru": "писатель",
+          "pos": "noun",
+          "example": "I am a writer.",
+          "cloze": "She is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "scientist",
+          "meaning_ru": "учёный",
+          "pos": "noun",
+          "example": "He is a scientist.",
+          "cloze": "My sister is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "lawyer",
+          "meaning_ru": "юрист",
+          "pos": "noun",
+          "example": "She is a lawyer.",
+          "cloze": "He is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "actor",
+          "meaning_ru": "актёр",
+          "pos": "noun",
+          "example": "He is an actor.",
+          "cloze": "She is an ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "coach",
+          "meaning_ru": "тренер",
+          "pos": "noun",
+          "example": "She is a coach.",
+          "cloze": "He is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "secretary",
+          "meaning_ru": "секретарь",
+          "pos": "noun",
+          "example": "My aunt is a secretary.",
+          "cloze": "I am a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "officer",
+          "meaning_ru": "офицер, служащий (например, police officer)",
+          "pos": "noun",
+          "example": "He is a police officer.",
+          "cloze": "She is an ___.",
+          "learning_target": "productive_target",
+          "production_cue_ru": "офицер, сотрудник полиции"
+        },
+        {
+          "expression": "director",
+          "meaning_ru": "директор, руководитель",
+          "pos": "noun",
+          "example": "He is a director.",
+          "cloze": "She is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "guard",
+          "meaning_ru": "охранник",
+          "pos": "noun",
+          "example": "I'm a guard.",
+          "cloze": "He is a ___ at the museum.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "singer",
+          "meaning_ru": "певец или певица",
+          "pos": "noun",
+          "example": "She's a singer.",
+          "cloze": "My sister is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "painter",
+          "meaning_ru": "художник, человек, который пишет картины",
+          "pos": "noun",
+          "example": "He's a painter.",
+          "cloze": "My aunt is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "baker",
+          "meaning_ru": "пекарь, человек, который печёт хлеб",
+          "pos": "noun",
+          "example": "I'm a baker.",
+          "cloze": "My dad is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "chef",
+          "meaning_ru": "повар в ресторане, шеф-повар",
+          "pos": "noun",
+          "example": "I'm a chef.",
+          "cloze": "My brother is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "barber",
+          "meaning_ru": "парикмахер, который стрижёт мужчин",
+          "pos": "noun",
+          "example": "He's a barber.",
+          "cloze": "My uncle is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "photographer",
+          "meaning_ru": "фотограф",
+          "pos": "noun",
+          "example": "She's a photographer.",
+          "cloze": "Are you a ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "actress",
+          "meaning_ru": "актриса",
+          "pos": "noun",
+          "example": "I'm an actress.",
+          "cloze": "My sister is an ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "gardener",
+          "meaning_ru": "садовник",
+          "pos": "noun",
+          "example": "I'm a gardener.",
+          "cloze": "My grandpa is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "vet",
+          "meaning_ru": "ветеринар, обычное короткое название",
+          "pos": "noun",
+          "example": "She's a vet.",
+          "cloze": "My sister is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "librarian",
+          "meaning_ru": "библиотекарь",
+          "pos": "noun",
+          "example": "He's a librarian.",
+          "cloze": "My mum is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "firefighter",
+          "meaning_ru": "пожарный",
+          "pos": "noun",
+          "example": "I'm a firefighter.",
+          "cloze": "My brother is a ___.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -1432,7 +1708,7 @@
       "outcome_id": "en.a0.lexis.03.o01",
       "level": "A0",
       "title": "Назвать знакомые цвета, предметы и членов семьи",
-      "transfer_prompt": "Назови двух членов семьи и опиши цвет одного предмета.",
+      "transfer_prompt": "Напиши названия двух членов семьи и одну фразу о цвете предмета.",
       "transfer_reference": "My mother and my brother. My bag is blue.",
       "senses": [
         {
@@ -1608,14 +1884,14 @@
           "meaning_ru": "школа",
           "pos": "noun",
           "example": "My school is near here.",
-          "cloze": "I go to ___ every day."
+          "cloze": "I go to ___ to study every day."
         },
         {
           "expression": "home",
           "meaning_ru": "дом, место проживания",
           "pos": "noun",
           "example": "I'm at home.",
-          "cloze": "We go ___ after class."
+          "cloze": "After class, we go ___ to our families."
         },
         {
           "expression": "orange",
@@ -1706,7 +1982,7 @@
           "meaning_ru": "письменный стол",
           "pos": "noun",
           "example": "The book is on my desk.",
-          "cloze": "I write at my ___."
+          "cloze": "I do my homework at my ___."
         },
         {
           "expression": "computer",
@@ -1819,6 +2095,774 @@
           "pos": "noun",
           "example": "My pens are in my pencil case.",
           "cloze": "Put your pencil in the ___."
+        },
+        {
+          "expression": "hair",
+          "meaning_ru": "волосы",
+          "pos": "noun",
+          "example": "My hair is brown.",
+          "cloze": "Her ___ is black.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "mouth",
+          "meaning_ru": "рот",
+          "pos": "noun",
+          "example": "Open your mouth.",
+          "cloze": "Close your ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "leg",
+          "meaning_ru": "нога",
+          "pos": "noun",
+          "example": "This is my leg.",
+          "cloze": "My left ___ hurts.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "finger",
+          "meaning_ru": "палец руки",
+          "pos": "noun",
+          "example": "Look at my finger.",
+          "cloze": "This is my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "ball",
+          "meaning_ru": "мяч",
+          "pos": "noun",
+          "example": "I have a ball.",
+          "cloze": "This is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "camera",
+          "meaning_ru": "фотоаппарат, камера",
+          "pos": "noun",
+          "example": "I have a camera.",
+          "cloze": "This is her ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "ring",
+          "meaning_ru": "кольцо",
+          "pos": "noun",
+          "example": "This is my ring.",
+          "cloze": "She has a gold ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "photograph",
+          "meaning_ru": "фотография",
+          "pos": "noun",
+          "example": "Look at this photograph.",
+          "cloze": "I have a ___ of my family.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "bird",
+          "meaning_ru": "птица",
+          "pos": "noun",
+          "example": "I see a bird.",
+          "cloze": "This is a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "horse",
+          "meaning_ru": "лошадь",
+          "pos": "noun",
+          "example": "That is a horse.",
+          "cloze": "I see a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "flower",
+          "meaning_ru": "цветок",
+          "pos": "noun",
+          "example": "This flower is red.",
+          "cloze": "I have a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "rock",
+          "meaning_ru": "камень, скала",
+          "pos": "noun",
+          "example": "This is a rock.",
+          "cloze": "I see a big ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "river",
+          "meaning_ru": "река",
+          "pos": "noun",
+          "example": "The river is long.",
+          "cloze": "I see a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sea",
+          "meaning_ru": "море",
+          "pos": "noun",
+          "example": "I see the sea.",
+          "cloze": "This is the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "mountain",
+          "meaning_ru": "гора",
+          "pos": "noun",
+          "example": "That is a mountain.",
+          "cloze": "I see a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "forest",
+          "meaning_ru": "лес",
+          "pos": "noun",
+          "example": "This is a forest.",
+          "cloze": "I see a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wood",
+          "meaning_ru": "дерево, древесина",
+          "pos": "noun",
+          "example": "The table is made of wood.",
+          "cloze": "This door is made of ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "stone",
+          "meaning_ru": "камень (материал)",
+          "pos": "noun",
+          "example": "This is stone.",
+          "cloze": "The wall is made of ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "gold",
+          "meaning_ru": "золото",
+          "pos": "noun",
+          "example": "This ring is gold.",
+          "cloze": "The ring is made of ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "plastic",
+          "meaning_ru": "пластик",
+          "pos": "noun",
+          "example": "This cup is plastic.",
+          "cloze": "The bottle is made of ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "dark",
+          "meaning_ru": "тёмный",
+          "pos": "adjective",
+          "example": "The room is dark.",
+          "cloze": "The sky is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "heavy",
+          "meaning_ru": "тяжёлый",
+          "pos": "adjective",
+          "example": "This box is heavy.",
+          "cloze": "My bag is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "strong",
+          "meaning_ru": "сильный",
+          "pos": "adjective",
+          "example": "He is strong.",
+          "cloze": "My brother is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "quick",
+          "meaning_ru": "быстрый, недолгий",
+          "pos": "adjective",
+          "example": "This is a quick lesson.",
+          "cloze": "I need a ___ answer.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "fresh",
+          "meaning_ru": "свежий",
+          "pos": "adjective",
+          "example": "The bread is fresh.",
+          "cloze": "The milk is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "funny",
+          "meaning_ru": "смешной",
+          "pos": "adjective",
+          "example": "The film is funny.",
+          "cloze": "This picture is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "safe",
+          "meaning_ru": "безопасный",
+          "pos": "adjective",
+          "example": "This place is safe.",
+          "cloze": "Is the street ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "healthy",
+          "meaning_ru": "здоровый (о человеке или животном)",
+          "pos": "adjective",
+          "example": "She is healthy.",
+          "cloze": "My child is ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "radio",
+          "meaning_ru": "радио",
+          "pos": "noun",
+          "example": "I have a radio.",
+          "cloze": "The ___ is on the table.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "telephone",
+          "meaning_ru": "телефон",
+          "pos": "noun",
+          "example": "This is a telephone.",
+          "cloze": "Where is the ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "gift",
+          "meaning_ru": "подарок",
+          "pos": "noun",
+          "example": "This is a gift.",
+          "cloze": "I have a ___ for you.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pair",
+          "meaning_ru": "пара",
+          "pos": "noun",
+          "example": "I have a pair of socks.",
+          "cloze": "This is a ___ of shoes.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "meal",
+          "meaning_ru": "приём пищи, еда за один приём",
+          "pos": "noun",
+          "example": "This is my meal.",
+          "cloze": "I want a hot ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "dish",
+          "meaning_ru": "блюдо (еда)",
+          "pos": "noun",
+          "example": "This dish has rice.",
+          "cloze": "I like this ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "bowl",
+          "meaning_ru": "миска, глубокая тарелка",
+          "pos": "noun",
+          "example": "This is a bowl.",
+          "cloze": "Put the rice in a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wine",
+          "meaning_ru": "вино",
+          "pos": "noun",
+          "example": "This is red wine.",
+          "cloze": "The ___ is red.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "neck",
+          "meaning_ru": "шея",
+          "pos": "noun",
+          "example": "This is my neck.",
+          "cloze": "My ___ is cold.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "shoulder",
+          "meaning_ru": "плечо",
+          "pos": "noun",
+          "example": "This is my shoulder.",
+          "cloze": "This bag is on my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "knee",
+          "meaning_ru": "колено",
+          "pos": "noun",
+          "example": "This is my knee.",
+          "cloze": "My ___ hurts.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "stomach",
+          "meaning_ru": "живот, когда говорим о части тела",
+          "pos": "noun",
+          "example": "This is my stomach.",
+          "cloze": "My ___ hurts.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "lip",
+          "meaning_ru": "губа, одна из двух",
+          "pos": "noun",
+          "example": "This is my lip.",
+          "cloze": "My lower ___ is dry.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "chin",
+          "meaning_ru": "подбородок",
+          "pos": "noun",
+          "example": "This is my chin.",
+          "cloze": "This scarf is under my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "cheek",
+          "meaning_ru": "щека",
+          "pos": "noun",
+          "example": "This is my cheek.",
+          "cloze": "I have a mark on my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "tongue",
+          "meaning_ru": "язык, часть рта",
+          "pos": "noun",
+          "example": "This is my tongue.",
+          "cloze": "My ___ hurts.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "skirt",
+          "meaning_ru": "юбка",
+          "pos": "noun",
+          "example": "This is my skirt.",
+          "cloze": "I have a black ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "shorts",
+          "meaning_ru": "шорты",
+          "pos": "noun",
+          "example": "These are my shorts.",
+          "cloze": "My ___ are blue.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "helmet",
+          "meaning_ru": "шлем",
+          "pos": "noun",
+          "example": "This is my helmet.",
+          "cloze": "I have a bike and a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "uniform",
+          "meaning_ru": "форменная одежда",
+          "pos": "noun",
+          "example": "This is my uniform.",
+          "cloze": "This is my work ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "purse",
+          "meaning_ru": "небольшой кошелёк для денег, британское употребление",
+          "pos": "noun",
+          "example": "Here is my purse.",
+          "cloze": "My coins are in my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "badge",
+          "meaning_ru": "значок, например с именем",
+          "pos": "noun",
+          "example": "Here is my badge.",
+          "cloze": "My name is on my ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "cap",
+          "meaning_ru": "кепка с козырьком",
+          "pos": "noun",
+          "example": "Here is my cap.",
+          "cloze": "I want a blue ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "button",
+          "meaning_ru": "пуговица на одежде",
+          "pos": "noun",
+          "example": "Here is a button.",
+          "cloze": "This shirt has a red ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sheet",
+          "meaning_ru": "простыня",
+          "pos": "noun",
+          "example": "This is a sheet.",
+          "cloze": "The white ___ is on the bed.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "fan",
+          "meaning_ru": "вентилятор",
+          "pos": "noun",
+          "example": "Here is a fan.",
+          "cloze": "It is hot. Can I use the ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "mat",
+          "meaning_ru": "небольшой коврик",
+          "pos": "noun",
+          "example": "This is a mat.",
+          "cloze": "The red ___ is at the door.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "hook",
+          "meaning_ru": "крючок, на который вешают вещи",
+          "pos": "noun",
+          "example": "Here is a hook.",
+          "cloze": "My coat is on a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "brush",
+          "meaning_ru": "щётка, например для волос",
+          "pos": "noun",
+          "example": "This is a brush.",
+          "cloze": "Where is my hair ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sponge",
+          "meaning_ru": "губка для мытья",
+          "pos": "noun",
+          "example": "Here is a sponge.",
+          "cloze": "The ___ is wet.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "shampoo",
+          "meaning_ru": "шампунь",
+          "pos": "noun",
+          "example": "This is shampoo.",
+          "cloze": "I need ___ for my hair.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "comb",
+          "meaning_ru": "расчёска с зубчиками",
+          "pos": "noun",
+          "example": "Here is a comb.",
+          "cloze": "My ___ is next to the mirror.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pot",
+          "meaning_ru": "кастрюля для варки",
+          "pos": "noun",
+          "example": "This is a pot.",
+          "cloze": "The soup is in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pan",
+          "meaning_ru": "сковорода для жарки",
+          "pos": "noun",
+          "example": "Here is a pan.",
+          "cloze": "The egg is in the frying ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "lid",
+          "meaning_ru": "крышка для кастрюли или ёмкости",
+          "pos": "noun",
+          "example": "This is a lid.",
+          "cloze": "Put the ___ on the pot, please.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "mug",
+          "meaning_ru": "кружка с ручкой",
+          "pos": "noun",
+          "example": "This is my mug.",
+          "cloze": "My tea is in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sandwich",
+          "meaning_ru": "сэндвич, бутерброд с начинкой между ломтиками хлеба",
+          "pos": "noun",
+          "example": "This is a sandwich.",
+          "cloze": "I'd like a cheese ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sausage",
+          "meaning_ru": "сосиска или колбаска",
+          "pos": "noun",
+          "example": "Here is a sausage.",
+          "cloze": "There is a ___ on my plate.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "ham",
+          "meaning_ru": "ветчина",
+          "pos": "noun",
+          "example": "This is ham.",
+          "cloze": "I'd like a ___ sandwich.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "bacon",
+          "meaning_ru": "бекон",
+          "pos": "noun",
+          "example": "Here is some bacon.",
+          "cloze": "Do you like eggs and ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "tuna",
+          "meaning_ru": "тунец, рыба или мясо этой рыбы",
+          "pos": "noun",
+          "example": "This is tuna.",
+          "cloze": "Can I have a ___ sandwich?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "steak",
+          "meaning_ru": "стейк, кусок мяса для жарки",
+          "pos": "noun",
+          "example": "Here is a steak.",
+          "cloze": "I'd like a ___, please.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "cookie",
+          "meaning_ru": "печенье, обычное американское название",
+          "pos": "noun",
+          "example": "This is a cookie.",
+          "cloze": "I have a chocolate ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "candy",
+          "meaning_ru": "конфеты, сладости, американское слово",
+          "pos": "noun",
+          "example": "This is candy.",
+          "cloze": "This shop has ___ for children.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pear",
+          "meaning_ru": "груша",
+          "pos": "noun",
+          "example": "This is a pear.",
+          "cloze": "The ___ is green.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "peach",
+          "meaning_ru": "персик",
+          "pos": "noun",
+          "example": "This is a peach.",
+          "cloze": "This ___ is soft.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "plum",
+          "meaning_ru": "слива",
+          "pos": "noun",
+          "example": "This is a plum.",
+          "cloze": "The ___ is purple.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "melon",
+          "meaning_ru": "дыня",
+          "pos": "noun",
+          "example": "This is a melon.",
+          "cloze": "This ___ is big.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "lettuce",
+          "meaning_ru": "листовой салат, листья для еды",
+          "pos": "noun",
+          "example": "This is lettuce.",
+          "cloze": "The salad has ___ and tomato.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "garlic",
+          "meaning_ru": "чеснок",
+          "pos": "noun",
+          "example": "Here is some garlic.",
+          "cloze": "I can smell the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pumpkin",
+          "meaning_ru": "тыква",
+          "pos": "noun",
+          "example": "This is a pumpkin.",
+          "cloze": "The ___ is big and orange.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "corn",
+          "meaning_ru": "кукуруза, обычное американское название",
+          "pos": "noun",
+          "example": "Here is some corn.",
+          "cloze": "The soup has ___ and chicken.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "sky",
+          "meaning_ru": "небо",
+          "pos": "noun",
+          "example": "This is the sky.",
+          "cloze": "The ___ is blue.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "moon",
+          "meaning_ru": "луна",
+          "pos": "noun",
+          "example": "Look at the moon.",
+          "cloze": "I can see the ___ tonight.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "grass",
+          "meaning_ru": "трава",
+          "pos": "noun",
+          "example": "This is grass.",
+          "cloze": "The ___ is green.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "leaf",
+          "meaning_ru": "лист растения",
+          "pos": "noun",
+          "example": "Here is a leaf.",
+          "cloze": "This ___ is yellow.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "yard",
+          "meaning_ru": "двор, участок при доме, обычное американское употребление",
+          "pos": "noun",
+          "example": "This is the yard.",
+          "cloze": "The dog is in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "fence",
+          "meaning_ru": "забор",
+          "pos": "noun",
+          "example": "Here is a fence.",
+          "cloze": "The ___ is white.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "hill",
+          "meaning_ru": "холм",
+          "pos": "noun",
+          "example": "This is a hill.",
+          "cloze": "The house is on a ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pond",
+          "meaning_ru": "пруд, небольшой водоём",
+          "pos": "noun",
+          "example": "Here is a pond.",
+          "cloze": "I can see a duck in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "duck",
+          "meaning_ru": "утка",
+          "pos": "noun",
+          "example": "There is a duck.",
+          "cloze": "I can see a ___ in the water.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "frog",
+          "meaning_ru": "лягушка",
+          "pos": "noun",
+          "example": "Here is a frog.",
+          "cloze": "Look at the green ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "rabbit",
+          "meaning_ru": "кролик",
+          "pos": "noun",
+          "example": "This is a rabbit.",
+          "cloze": "I have a white ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "butterfly",
+          "meaning_ru": "бабочка, насекомое",
+          "pos": "noun",
+          "example": "Look at the butterfly.",
+          "cloze": "I can see a yellow ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "envelope",
+          "meaning_ru": "конверт",
+          "pos": "noun",
+          "example": "Here is an envelope.",
+          "cloze": "The letter is in the ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "stamp",
+          "meaning_ru": "почтовая марка",
+          "pos": "noun",
+          "example": "This is a stamp.",
+          "cloze": "I need a ___ for this letter.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "scissors",
+          "meaning_ru": "ножницы",
+          "pos": "noun",
+          "example": "These are scissors.",
+          "cloze": "I cut paper with ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "glue",
+          "meaning_ru": "клей",
+          "pos": "noun",
+          "example": "This is glue.",
+          "cloze": "I need ___ for the paper.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -1826,7 +2870,7 @@
       "outcome_id": "en.a0.lexis.03.o02",
       "level": "A0",
       "title": "Распознать распространённые действия",
-      "transfer_prompt": "Скажи, что ты читаешь, пьёшь воду и хочешь идти домой.",
+      "transfer_prompt": "Напиши три фразы по-английски: ты читаешь, пьёшь воду и хочешь идти домой.",
       "transfer_reference": "I read. I drink water. I want to go home.",
       "senses": [
         {
@@ -1876,7 +2920,7 @@
           "meaning_ru": "слушать",
           "pos": "verb",
           "example": "Listen to the teacher.",
-          "cloze": "Please ___."
+          "cloze": "The teacher is speaking. Please ___."
         },
         {
           "expression": "write",
@@ -1897,7 +2941,7 @@
           "meaning_ru": "стоять",
           "pos": "verb",
           "example": "Stand here.",
-          "cloze": "Please ___ near the door."
+          "cloze": "There is no chair. Please ___ near the door."
         },
         {
           "expression": "come",
@@ -1911,7 +2955,7 @@
           "meaning_ru": "смотреть",
           "pos": "verb",
           "example": "Look at the book.",
-          "cloze": "Please ___ at the picture."
+          "cloze": "Please ___ at the picture, not at your phone."
         },
         {
           "expression": "walk",
@@ -1974,14 +3018,14 @@
           "meaning_ru": "слышать",
           "pos": "verb",
           "example": "I hear music.",
-          "cloze": "Can you ___ me?"
+          "cloze": "I'm speaking quietly. Can you ___ me?"
         },
         {
           "expression": "like",
           "meaning_ru": "нравиться",
           "pos": "verb",
           "example": "I like tea.",
-          "cloze": "I ___ this book."
+          "cloze": "This is my favourite book. I ___ it."
         },
         {
           "expression": "want",
@@ -1995,7 +3039,7 @@
           "meaning_ru": "нуждаться, нужно",
           "pos": "verb",
           "example": "We need water.",
-          "cloze": "I ___ a pen."
+          "cloze": "I have no pen, but I must write. I ___ a pen."
         },
         {
           "expression": "work",
@@ -2094,6 +3138,198 @@
           "pos": "verb",
           "example": "I finish work at five.",
           "cloze": "Please ___ your lunch."
+        },
+        {
+          "expression": "jump",
+          "meaning_ru": "прыгать",
+          "pos": "verb",
+          "example": "I can jump.",
+          "cloze": "Can you ___?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wake",
+          "meaning_ru": "просыпаться, будить",
+          "pos": "verb",
+          "example": "I wake up at seven.",
+          "cloze": "I ___ up early.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "cry",
+          "meaning_ru": "плакать",
+          "pos": "verb",
+          "example": "Babies cry.",
+          "cloze": "Don't ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "catch",
+          "meaning_ru": "ловить",
+          "pos": "verb",
+          "example": "I catch the ball.",
+          "cloze": "Can you ___ this?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "shake",
+          "meaning_ru": "трясти, качать",
+          "pos": "verb",
+          "example": "I shake my head.",
+          "cloze": "Please ___ the bottle.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "hide",
+          "meaning_ru": "прятать",
+          "pos": "verb",
+          "example": "I hide my key.",
+          "cloze": "Don't ___ the book.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "feed",
+          "meaning_ru": "кормить",
+          "pos": "verb",
+          "example": "I feed my cat.",
+          "cloze": "Please ___ the dog.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "paint",
+          "meaning_ru": "рисовать красками, красить",
+          "pos": "verb",
+          "example": "I paint a picture.",
+          "cloze": "Can you ___ the door?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "drop",
+          "meaning_ru": "ронять",
+          "pos": "verb",
+          "example": "Don't drop the glass.",
+          "cloze": "Be careful not to ___ it.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "cross",
+          "meaning_ru": "пересекать",
+          "pos": "verb",
+          "example": "Cross the road here.",
+          "cloze": "We can ___ the street.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "hang",
+          "meaning_ru": "вешать",
+          "pos": "verb",
+          "example": "Hang your coat here.",
+          "cloze": "Please ___ your bag here.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "count",
+          "meaning_ru": "считать",
+          "pos": "verb",
+          "example": "Count the chairs.",
+          "cloze": "Can you ___ to ten?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "press",
+          "meaning_ru": "нажимать (кнопку, клавишу)",
+          "pos": "verb",
+          "example": "Press the green button.",
+          "cloze": "Please ___ the key.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "mix",
+          "meaning_ru": "смешивать",
+          "pos": "verb",
+          "example": "Mix the water and milk.",
+          "cloze": "Please ___ the sugar with the water.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "taste",
+          "meaning_ru": "пробовать на вкус",
+          "pos": "verb",
+          "example": "Taste the soup.",
+          "cloze": "Can you ___ the tea?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "copy",
+          "meaning_ru": "копировать, переписывать",
+          "pos": "verb",
+          "example": "Copy the word.",
+          "cloze": "Please ___ this sentence.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "stir",
+          "meaning_ru": "помешивать ложкой",
+          "pos": "verb",
+          "example": "I stir the soup.",
+          "cloze": "Please ___ the soup with a spoon.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pour",
+          "meaning_ru": "лить, наливать",
+          "pos": "verb",
+          "example": "I pour the tea.",
+          "cloze": "Can you ___ the milk into my cup?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "smell",
+          "meaning_ru": "нюхать, чувствовать запах",
+          "pos": "verb",
+          "example": "I smell the bread.",
+          "cloze": "I can ___ the coffee.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "serve",
+          "meaning_ru": "подавать еду или напиток",
+          "pos": "verb",
+          "example": "I serve the soup.",
+          "cloze": "We ___ lunch at twelve.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "kick",
+          "meaning_ru": "пнуть, ударить ногой",
+          "pos": "verb",
+          "example": "I kick the ball.",
+          "cloze": "Can you ___ the ball?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wave",
+          "meaning_ru": "махать рукой, чтобы поздороваться или попрощаться",
+          "pos": "verb",
+          "example": "I wave to my friend.",
+          "cloze": "Please ___ to the camera.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "knock",
+          "meaning_ru": "стучать в дверь",
+          "pos": "verb",
+          "example": "I knock on the door.",
+          "cloze": "Please ___ before you come in.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "wipe",
+          "meaning_ru": "вытирать поверхность тряпкой или салфеткой",
+          "pos": "verb",
+          "example": "I wipe the table.",
+          "cloze": "Please ___ the glass.",
+          "learning_target": "productive_target"
         }
       ]
     },
@@ -2101,7 +3337,7 @@
       "outcome_id": "en.a0.lexis.03.o03",
       "level": "A0",
       "title": "Уместно использовать простые реакции yes/no/okay/sure",
-      "transfer_prompt": "Согласись помочь, а затем откажись от чая.",
+      "transfer_prompt": "Напиши две реплики: согласись помочь, а затем откажись от чая.",
       "transfer_reference": "Sure. No, thank you.",
       "senses": [
         {
@@ -2123,28 +3359,32 @@
           "meaning_ru": "хорошо/ладно",
           "pos": "formula",
           "example": "Meet me at six. — Okay.",
-          "cloze": "Let's go. — ___."
+          "cloze": "Let's go. — ___.",
+          "production_cue_ru": "хорошо, ладно (одно слово)"
         },
         {
           "expression": "sure",
           "meaning_ru": "конечно (согласие)",
           "pos": "formula",
           "example": "Can you help? — Sure.",
-          "cloze": "Can I sit here? — ___."
+          "cloze": "Can I sit here? — ___.",
+          "production_cue_ru": "конечно (одно слово, согласие)"
         },
         {
           "expression": "of course",
           "meaning_ru": "конечно",
           "pos": "formula",
           "example": "Can I sit here? — Of course.",
-          "cloze": "Can I ask? — ___."
+          "cloze": "Can I ask? — ___.",
+          "production_cue_ru": "конечно (два слова)"
         },
         {
           "expression": "all right",
           "meaning_ru": "хорошо, ладно",
           "pos": "formula",
           "example": "Meet me here. — All right.",
-          "cloze": "Open the book. — ___."
+          "cloze": "Open the book. — ___.",
+          "production_cue_ru": "хорошо, ладно (два слова)"
         },
         {
           "expression": "maybe",
@@ -2164,7 +3404,7 @@
           "expression": "right",
           "meaning_ru": "верно, правильно",
           "pos": "interjection",
-          "example": "Right, let's go.",
+          "example": "A: Your name is Sam? B: Right.",
           "cloze": "A: It's Monday. B: ___."
         },
         {
@@ -2199,80 +3439,91 @@
       "senses": [
         {
           "expression": "I'm",
-          "meaning_ru": "I am (я есть/нахожусь)",
+          "meaning_ru": "сокращение I am; «я» + состояние, имя или место",
           "pos": "contraction",
           "example": "I'm ready.",
-          "cloze": "___ at home."
+          "cloze": "___ at home.",
+          "production_cue_ru": "сократи I am"
         },
         {
           "expression": "you're",
-          "meaning_ru": "you are",
+          "meaning_ru": "сокращение you are; «ты/вы» + состояние, имя или место",
           "pos": "contraction",
           "example": "You're late.",
-          "cloze": "___ my friend."
+          "cloze": "___ my friend.",
+          "production_cue_ru": "сократи you are"
         },
         {
           "expression": "it's",
-          "meaning_ru": "it is (в данном значении)",
+          "meaning_ru": "сокращение it is; о предмете, состоянии или ситуации",
           "pos": "contraction",
           "example": "It's cold.",
-          "cloze": "___ a book."
+          "cloze": "___ a book.",
+          "production_cue_ru": "сократи it is"
         },
         {
           "expression": "we're",
-          "meaning_ru": "мы есть или находимся, сокращение we are",
+          "meaning_ru": "сокращение we are; о нас",
           "pos": "contraction",
           "example": "We're at home.",
-          "cloze": "___ ready."
+          "cloze": "___ ready.",
+          "production_cue_ru": "сократи we are"
         },
         {
           "expression": "he's",
-          "meaning_ru": "он есть или находится, сокращение he is",
+          "meaning_ru": "сокращение he is; о нём",
           "pos": "contraction",
           "example": "He's a doctor.",
-          "cloze": "___ at school."
+          "cloze": "___ at school.",
+          "production_cue_ru": "сократи he is"
         },
         {
           "expression": "she's",
-          "meaning_ru": "она есть или находится, сокращение she is",
+          "meaning_ru": "сокращение she is; о ней",
           "pos": "contraction",
           "example": "She's my sister.",
-          "cloze": "___ a teacher."
+          "cloze": "___ a teacher.",
+          "production_cue_ru": "сократи she is"
         },
         {
           "expression": "they're",
-          "meaning_ru": "они есть или находятся, сокращение they are",
+          "meaning_ru": "сокращение they are; о них",
           "pos": "contraction",
           "example": "They're here.",
-          "cloze": "___ students."
+          "cloze": "___ students.",
+          "production_cue_ru": "сократи they are"
         },
         {
           "expression": "that's",
-          "meaning_ru": "это, то есть (that is)",
+          "meaning_ru": "сокращение that is; «это» (указание на предмет или факт)",
           "pos": "contraction",
           "example": "That's my book.",
-          "cloze": "___ my phone."
+          "cloze": "___ my phone.",
+          "production_cue_ru": "сократи that is"
         },
         {
           "expression": "what's",
-          "meaning_ru": "что, какой (what is)",
+          "meaning_ru": "сокращение what is; «что/какой» в вопросе",
           "pos": "contraction",
           "example": "What's this?",
-          "cloze": "___ your name?"
+          "cloze": "___ your name?",
+          "production_cue_ru": "сократи what is"
         },
         {
           "expression": "where's",
-          "meaning_ru": "где (where is)",
+          "meaning_ru": "сокращение where is; «где» в вопросе",
           "pos": "contraction",
           "example": "Where's the bus stop?",
-          "cloze": "___ my key?"
+          "cloze": "___ my key?",
+          "production_cue_ru": "сократи where is"
         },
         {
           "expression": "there's",
-          "meaning_ru": "есть, имеется (there is)",
+          "meaning_ru": "сокращение there is; «есть», «имеется»",
           "pos": "contraction",
           "example": "There's a pen here.",
-          "cloze": "___ a chair by the door."
+          "cloze": "___ a chair by the door.",
+          "production_cue_ru": "сократи there is"
         }
       ]
     },
@@ -2280,15 +3531,16 @@
       "outcome_id": "en.a0.lexis.04.o02",
       "level": "A0",
       "title": "Использовать знакомые формулы общения в новом простом контексте",
-      "transfer_prompt": "Познакомься с новым человеком, спроси его имя и закончи разговор.",
-      "transfer_reference": "Nice to meet you. What's your name? Have a nice day!",
+      "transfer_prompt": "Напиши три реплики при знакомстве: поздоровайся и назови вымышленное имя, спроси имя собеседника, затем попрощайся.",
+      "transfer_reference": "Hi, I'm Sam. What's your name? See you!",
       "senses": [
         {
           "expression": "nice to meet you",
           "meaning_ru": "приятно познакомиться",
           "pos": "formula",
           "example": "Hi, I'm Jo. Nice to meet you.",
-          "cloze": "I'm Sam. ___!"
+          "cloze": "I'm Sam. ___!",
+          "production_cue_ru": "приятно познакомиться (с nice)"
         },
         {
           "expression": "what's your name?",
@@ -2330,7 +3582,8 @@
           "meaning_ru": "увидимся завтра",
           "pos": "formula",
           "example": "Bye! See you tomorrow.",
-          "cloze": "Good night. ___."
+          "cloze": "Good night. ___.",
+          "production_cue_ru": "увидимся завтра (с tomorrow)"
         },
         {
           "expression": "where are you from?",
@@ -2351,7 +3604,8 @@
           "meaning_ru": "скоро увидимся",
           "pos": "formula",
           "example": "Bye, see you soon.",
-          "cloze": "Take care. ___!"
+          "cloze": "Take care. ___!",
+          "production_cue_ru": "скоро увидимся (с soon)"
         },
         {
           "expression": "we both",
@@ -2407,7 +3661,7 @@
           "meaning_ru": "вот, держите (при передаче)",
           "pos": "phrase",
           "example": "Here you are. One ticket.",
-          "cloze": "A: A pen, please. B: ___."
+          "cloze": "A: A pen, please. B: ___. (B hands A a pen.)"
         },
         {
           "expression": "this way",
@@ -2436,6 +3690,102 @@
           "pos": "phrase",
           "example": "Bye! See you on Monday.",
           "cloze": "Have a good weekend. ___."
+        },
+        {
+          "expression": "under",
+          "meaning_ru": "под",
+          "pos": "preposition",
+          "example": "The cat is under the chair.",
+          "cloze": "My key is ___ the book.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "behind",
+          "meaning_ru": "за, позади",
+          "pos": "preposition",
+          "example": "The door is behind me.",
+          "cloze": "The cat is ___ the sofa.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "inside",
+          "meaning_ru": "внутри",
+          "pos": "preposition",
+          "example": "The key is inside the box.",
+          "cloze": "The dog is ___ the house.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "above",
+          "meaning_ru": "над, выше",
+          "pos": "preposition",
+          "example": "The light is above the table.",
+          "cloze": "The clock is ___ the door.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "tonight",
+          "meaning_ru": "сегодня вечером, этой ночью",
+          "pos": "adverb",
+          "example": "See you tonight.",
+          "cloze": "I am free ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "here",
+          "meaning_ru": "здесь, сюда",
+          "pos": "adverb",
+          "example": "I am here.",
+          "cloze": "Come ___, please.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "once",
+          "meaning_ru": "один раз",
+          "pos": "adverb",
+          "example": "Say it once.",
+          "cloze": "Please read it ___.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "away",
+          "meaning_ru": "в отъезде, не здесь",
+          "pos": "adverb",
+          "example": "She is away today.",
+          "cloze": "He is ___ tomorrow.",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "excuse",
+          "meaning_ru": "извините, первое слово в формуле для вежливого обращения",
+          "pos": "verb",
+          "example": "Excuse me.",
+          "cloze": "___ me, can you help?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "pardon",
+          "meaning_ru": "простите, можно повторить? Вежливый короткий переспрос",
+          "pos": "interjection",
+          "example": "Pardon?",
+          "cloze": "___? Can you say that again?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "quietly",
+          "meaning_ru": "тихо, негромко",
+          "pos": "adverb",
+          "example": "Speak quietly, please.",
+          "cloze": "Can you speak ___, please?",
+          "learning_target": "productive_target"
+        },
+        {
+          "expression": "later",
+          "meaning_ru": "позже, до следующей встречи в формуле прощания",
+          "pos": "adverb",
+          "example": "See you later.",
+          "cloze": "Sorry, not now. See you ___.",
+          "learning_target": "productive_target"
         }
       ]
     }

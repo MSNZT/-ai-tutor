@@ -51,3 +51,21 @@ class BetaReportTests(unittest.TestCase):
                     r.event("custom", "ok")
             finally:
                 r.close()
+
+
+    def test_route_and_usage_metadata_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"report.jsonl"
+            r=BetaReport(path,self.course,"A0",None,db=Path(d)/"db.sqlite")
+            r.event("tutor_route","recorded",route="exact")
+            r.event("tutor_decision","recorded",decision="help")
+            with self.assertRaises(ValueError):
+                r.event("tutor_route","recorded",route="learner secret")
+            r.record_usage({"local":2,"deepseek":3},{"requests":3,"prompt_tokens":100,
+                           "cached_prompt_tokens":40,"completion_tokens":20,"unknown_requests":1,
+                           "estimated_peak_usd":0.001,"private":"learner secret"})
+            r.close()
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            self.assertEqual(rows[-1]["transport_attempts"],{"local":2,"deepseek":3})
+            self.assertEqual(rows[-1]["cloud_tokens"]["cached_prompt_tokens"],40)
+            self.assertNotIn("learner secret",path.read_text())

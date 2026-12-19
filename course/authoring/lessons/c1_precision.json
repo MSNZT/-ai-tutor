@@ -1,0 +1,986 @@
+{
+  "schema_version": 3,
+  "route_id": "c1.precision.v1",
+  "level": "C1",
+  "phase": "c1.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "c1_precision_fairness",
+      "title": "Справедливость и критерии решения",
+      "intro": "Разберём тему «Справедливость и критерии решения» и применим её в обсуждении.",
+      "goal": "Справедливость и критерии решения",
+      "outcomes": [
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Fairness — справедливость, но разные критерии могут приводить к разным решениям. Equal treatment означает одинаковое отношение; equitable access — доступ с учётом разных потребностей. Сначала определи критерий: By fairness, I mean… Затем проверь его на противоположном случае: Would the same principle apply if…? Хорошая позиция не обязана быть категоричной: I would favour X, provided that Y.",
+          "cue": "",
+          "stimulus": "Equal treatment / equitable access / competing priorities.\nBy fairness, I mean…\nWould the same principle apply if…?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_fairness.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "A community centre allocates rooms solely by predicted demand. Which question tests a competing criterion of fairness?",
+          "options": [
+            "How can the centre guarantee that the most popular groups always win?",
+            "What happens to small groups whose needs are not reflected in the demand figures?",
+            "Why should all groups have identical interests?"
+          ],
+          "accept": [
+            "What happens to small groups whose needs are not reflected in the demand figures?"
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_fairness.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What would make the allocation system fair?",
+            "But isn't meeting the greatest demand the most efficient approach?",
+            "What alternative would you propose?",
+            "What if that reservation leaves some rooms empty?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Город распределяет общественные помещения по прогнозируемому спросу. Малые группы могут редко получать помещение. Решение не принято.",
+          "id": "c1_precision_fairness.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_abstract_terms",
+      "title": "Абстрактные понятия и точная лексика",
+      "intro": "Разберём тему «Абстрактные понятия и точная лексика» и применим её в обсуждении.",
+      "goal": "Абстрактные понятия и точная лексика",
+      "outcomes": [
+        "en.c1.lexis.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Accountability — ответственность с возможностью потребовать объяснения действий; transparency — доступность сведений о том, как принимаются решения. Legitimacy — обоснованность или признанность полномочий, а autonomy — самостоятельность в принятии решений. Trade-off обозначает ситуацию, когда улучшение одного показателя требует уступки по другому. Не заменяй эти понятия общим словом fairness: сначала назови конкретное свойство решения.",
+          "cue": "",
+          "stimulus": "Accountability: who must explain a decision?\nTransparency: what can people see?\nAutonomy: who can decide?\nTrade-off: what must be given up?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_abstract_terms.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "An organisation publishes its criteria but provides no appeal or explanation of individual decisions. Which is the most precise description?",
+          "options": [
+            "Publishing criteria improves transparency, but accountability may still be limited.",
+            "The organisation has no transparency of any kind.",
+            "Publishing criteria proves that every decision is legitimate."
+          ],
+          "accept": [
+            "Publishing criteria improves transparency, but accountability may still be limited."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_abstract_terms.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Does publishing the criteria solve the fairness problem?",
+            "Should staff have complete freedom to make exceptions?",
+            "What is the main trade-off?",
+            "How would you make the procedure more legitimate?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Учебный совет публикует правила отбора, но отказавшимся участникам не объясняет решения. Обсуди свойства такой системы.",
+          "id": "c1_precision_abstract_terms.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_hedging",
+      "title": "Hedging: степень уверенности",
+      "intro": "Разберём тему «Hedging: степень уверенности» и применим её в обсуждении.",
+      "goal": "Hedging: степень уверенности",
+      "outcomes": [
+        "en.c1.grammar.02.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Hedging — языковое смягчение категоричности. It appears that… передаёт впечатление; the evidence suggests… опирается на данные, но не гарантирует вывод. May, might и could обозначают возможность; be likely to — вероятность. Сравни: The policy caused the change и The policy may have contributed to the change. Во второй фразе may have передаёт возможное влияние в прошлом, а contributed to не утверждает единственную причину. Не ослабляй установленный факт без основания.",
+          "cue": "",
+          "stimulus": "The data show a decline.\nThe policy may have contributed to it.\nIt remains unclear whether the effect will persist.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_hedging.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "Complaints fell after a new policy began. Other changes happened at the same time. Which statement fits the evidence?",
+          "options": [
+            "The policy is the only possible explanation.",
+            "Complaints fell, but the policy may have been only one contributing factor.",
+            "We cannot even say that recorded complaints fell."
+          ],
+          "accept": [
+            "Complaints fell, but the policy may have been only one contributing factor."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_hedging.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What can we confidently say?",
+            "Do you think the policy made the difference?",
+            "Can we predict that the decline will continue?",
+            "How would you phrase the conclusion in a briefing?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Число зарегистрированных жалоб снизилось после введения правила. Одновременно изменились часы работы и форма подачи жалоб.",
+          "id": "c1_precision_hedging.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_negative_inversion",
+      "title": "Negative inversion: усиление и ограничение",
+      "intro": "Разберём тему «Negative inversion: усиление и ограничение» и применим её в обсуждении.",
+      "goal": "Negative inversion: усиление и ограничение",
+      "outcomes": [
+        "en.c1.grammar.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Negative inversion — обратный порядок подлежащего и вспомогательного глагола после некоторых начальных отрицательных или ограничительных выражений. Rarely do we see such agreement. Never had I seen such a response. Если в обычном предложении нет вспомогательного глагола, нужен do, does или did: Only then did we understand. После Only after the review was complete инверсия относится к главной части: did we publish the results. Обычный порядок тоже правильный, а инверсия здесь служит стилистическому акценту.",
+          "cue": "",
+          "stimulus": "We rarely see such agreement. → Rarely do we see such agreement.\nWe understood only then. → Only then did we understand.\nOnly after the review was complete did we publish the results.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_negative_inversion.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "Choose the emphatic but grammatically correct sentence.",
+          "options": [
+            "Only after the report arrived we did understand the issue.",
+            "Only after the report arrived did we understand the issue.",
+            "Only after did the report arrive we understood the issue."
+          ],
+          "accept": [
+            "Only after the report arrived did we understand the issue."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_negative_inversion.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "How unusual was the agreement?",
+            "When did you realise the original estimate was wrong?",
+            "Were any results published before the review?",
+            "Would you use that style in a casual chat?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Команда получила важную информацию после проверки. Ты выступаешь с коротким формальным объяснением задержки.",
+          "id": "c1_precision_negative_inversion.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_conditional_inversion",
+      "title": "Conditional inversion: условие без if",
+      "intro": "Разберём тему «Conditional inversion: условие без if» и применим её в обсуждении.",
+      "goal": "Conditional inversion: условие без if",
+      "outcomes": [
+        "en.c1.grammar.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Conditional inversion — условная конструкция без if. Had we known… соответствует If we had known…; Were the proposal to fail… соответствует If the proposal were to fail…; Should you require assistance… означает If you should require assistance…. После had, were или should подлежащее стоит перед оставшейся частью конструкции. Не переносим правило на любое условие с обычным глаголом. Такие формы часто звучат формальнее обычных if-clauses.",
+          "cue": "",
+          "stimulus": "Had we known, we would have acted earlier.\nWere the pilot to fail, we would reconsider.\nShould you need assistance, contact the team.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_conditional_inversion.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "The speaker is describing a counterfactual past. Choose the correct formal alternative to If we had received the warning earlier.",
+          "options": [
+            "Had we received the warning earlier, we could have responded.",
+            "Should we received the warning earlier, we could respond.",
+            "Were we have received the warning, we had responded."
+          ],
+          "accept": [
+            "Had we received the warning earlier, we could have responded."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_conditional_inversion.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What might have happened if the warning had arrived earlier?",
+            "What if the second pilot were to fail?",
+            "What should participants do if they need help?",
+            "How would you give that last instruction to a friend?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты представляешь итоги вымышленного пилота и обсуждаешь условия дальнейших действий.",
+          "id": "c1_precision_conditional_inversion.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_cleft_focus",
+      "title": "Cleft sentences и fronting",
+      "intro": "Разберём тему «Cleft sentences и fronting» и применим её в обсуждении.",
+      "goal": "Cleft sentences и fronting",
+      "outcomes": [
+        "en.c1.grammar.01.o02",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Cleft sentence делит сообщение на части, чтобы выделить элемент: It was the delay that caused concern. What concerned us was the lack of information. В первой конструкции it + be выделяет конкретную часть, во второй what-clause задаёт тему. Fronting переносит элемент в начало: That particular risk we had overlooked. Это стилистически заметный порядок; не всякое вынесение требует инверсии. Выбирай конструкцию по смыслу: что известно собеседнику, а что нужно уточнить.",
+          "cue": "",
+          "stimulus": "It was the delay that caused concern.\nWhat concerned us was the lack of information.\nThat particular risk we had overlooked.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_cleft_focus.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "The listener thinks cost was the problem. The speaker wants to emphasise unreliable delivery. Choose the cleft sentence.",
+          "options": [
+            "It was unreliable delivery that caused the problem, not the cost.",
+            "It caused unreliable delivery that the cost was a problem.",
+            "What the cost was the unreliable delivery caused."
+          ],
+          "accept": [
+            "It was unreliable delivery that caused the problem, not the cost."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_cleft_focus.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Was the budget the reason you paused the project?",
+            "What bothered the team most?",
+            "Had you considered the risk of missing notifications?",
+            "What would you say in a shorter everyday reply?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Коллега считает, что проект остановили из-за бюджета. На самом деле причиной была ненадёжная поставка и отсутствие своевременных уведомлений.",
+          "id": "c1_precision_cleft_focus.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_ellipsis",
+      "title": "Ellipsis и substitution: естественная краткость",
+      "intro": "Разберём тему «Ellipsis и substitution: естественная краткость» и применим её в обсуждении.",
+      "goal": "Ellipsis и substitution: естественная краткость",
+      "outcomes": [
+        "en.c1.grammar.01.o03",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Ellipsis — опущение восстановимых слов: I could attend, but she couldn't. После couldn't подразумевается attend. Substitution — замена повторяющейся части: I think so; I hope not; the cheaper one; do so. So может заменять содержание утверждения, one или ones — исчисляемое существительное. Не сокращай, если собеседник не сможет понять, к чему относится замена. В официальных инструкциях явное повторение иногда полезнее.",
+          "cue": "",
+          "stimulus": "I can attend, but she can't.\nDo you think the trial will work? — I hope so.\nWhich option? — The cheaper one.\nWe agreed to review it and will do so tomorrow.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_ellipsis.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "Two colleagues are discussing the same proposal. Choose the natural response to Do you think they'll approve it?",
+          "options": [
+            "I think so, but they may ask for changes.",
+            "I think it so the proposal.",
+            "I hope one will it."
+          ],
+          "accept": [
+            "I think so, but they may ask for changes."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_ellipsis.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Can you attend the review on Friday? Nina can't.",
+            "Which of these two schedules would you choose?",
+            "Do you think the manager will approve it?",
+            "Can you send a revised proposal tomorrow?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Команда обсуждает два варианта расписания и согласование предложения. Смысл предыдущих реплик известен обоим собеседникам.",
+          "id": "c1_precision_ellipsis.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_nominalisation",
+      "title": "Nominalisation: глагол и существительное",
+      "intro": "Разберём тему «Nominalisation: глагол и существительное» и применим её в обсуждении.",
+      "goal": "Nominalisation: глагол и существительное",
+      "outcomes": [
+        "en.c1.grammar.01.o04",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Nominalisation — преобразование действия или свойства в именную конструкцию: The team assessed the risks → the team's assessment of the risks. Такой оборот может связать абзацы или сделать тему предложения компактнее. Но the cancellation of the event может скрыть того, кто отменил событие. Если исполнитель важен, сохрани его: the organiser's cancellation of the event. Обратное преобразование часто облегчает понимание: We implemented the change вместо the implementation of the change took place.",
+          "cue": "",
+          "stimulus": "The team assessed the risks. → The team's assessment of the risks.\nThe organiser cancelled the event. → The organiser's cancellation of the event.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_nominalisation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "Which revision preserves the actor and action in The council rejected the application?",
+          "options": [
+            "The rejection of the council was the application.",
+            "The council's rejection of the application.",
+            "The application rejected the council."
+          ],
+          "accept": [
+            "The council's rejection of the application."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_nominalisation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "How would you refer back to the council's decision in a report?",
+            "Why would you avoid simply writing the cancellation of the meeting?",
+            "How would you simplify the implementation of the revised procedure commenced on Monday?",
+            "When is a nominalised expression useful?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Готовишь краткую справку о решении комиссии. Совет отклонил заявку из-за отсутствующих документов; организатор отменил встречу.",
+          "id": "c1_precision_nominalisation.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_reporting_distance",
+      "title": "Reporting: дистанция от чужой позиции",
+      "intro": "Разберём тему «Reporting: дистанция от чужой позиции» и применим её в обсуждении.",
+      "goal": "Reporting: дистанция от чужой позиции",
+      "outcomes": [
+        "en.c1.grammar.02.o02",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Reporting verbs различаются по силе и отношению к сообщению. Says и reports обычно нейтральнее; claims может подчёркивать, что утверждение не подтверждено говорящим, но не обязательно означает ложь. Alleges часто относится к неподтверждённому обвинению. Acknowledges или admits обозначают признание, причём admits может передавать нежелательность признанного факта. According to the report обозначает источник, а the report suggests отделяет интерпретацию от факта. Не используй оценочный глагол, если источник не даёт оснований.",
+          "cue": "",
+          "stimulus": "The supplier claims that the problem is fixed.\nThe audit reports three unresolved cases.\nThe findings suggest a possible improvement.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_reporting_distance.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "A supplier says an issue is resolved; an independent audit lists three unresolved cases. Which wording best preserves both sources?",
+          "options": [
+            "The audit proves the supplier deliberately lied.",
+            "The supplier says the issue is resolved, while the audit reports three unresolved cases.",
+            "Both sources confirm the issue is resolved."
+          ],
+          "accept": [
+            "The supplier says the issue is resolved, while the audit reports three unresolved cases."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_reporting_distance.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "How would you describe the supplier's statement?",
+            "What did the audit find?",
+            "Can we say the supplier admitted wrongdoing?",
+            "What would you recommend reporting to the manager?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Поставщик сообщает, что проблема решена. Независимый аудит указывает три нерешённых случая. Причина расхождения пока неизвестна.",
+          "id": "c1_precision_reporting_distance.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_narrative_perspective",
+      "title": "Временная и повествовательная перспектива",
+      "intro": "Разберём тему «Временная и повествовательная перспектива» и применим её в обсуждении.",
+      "goal": "Временная и повествовательная перспектива",
+      "outcomes": [
+        "en.c1.grammar.02.o03",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Narrative perspective — точка отсчёта рассказа. Past Simple обычно двигает события вперёд, Past Perfect показывает более раннее событие относительно прошлого момента, Past Continuous задаёт фон. Future in the past выражает ожидавшееся тогда будущее: They thought the service would reopen in May. Present Perfect может связывать изменение с настоящим: It has since reopened. Не меняй время только ради разнообразия: читателю должно быть понятно, когда информация была известна и что действительно произошло.",
+          "cue": "",
+          "stimulus": "By March, the team had completed the review.\nThey expected the centre would reopen in May.\nIt actually reopened in July.\nIt has since expanded its opening hours.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_narrative_perspective.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "Which sentence correctly presents an expectation held in March, not a confirmed event?",
+          "options": [
+            "In March, they expected the centre would reopen in May.",
+            "In March, they had reopened it in May.",
+            "In March, they have confirmed it reopens last May."
+          ],
+          "accept": [
+            "In March, they expected the centre would reopen in May."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_narrative_perspective.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What had happened by the time the review ended in March?",
+            "What did the team expect at that point?",
+            "What actually happened?",
+            "How has the situation changed since then?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "В январе центр закрылся, к марту завершили проверку. Тогда ожидали открытия в мае, но фактически открылись в июле. Сейчас работают дольше.",
+          "id": "c1_precision_narrative_perspective.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_connotations",
+      "title": "Коннотации, оттенки и многозначность",
+      "intro": "Разберём тему «Коннотации, оттенки и многозначность» и применим её в обсуждении.",
+      "goal": "Коннотации, оттенки и многозначность",
+      "outcomes": [
+        "en.c1.lexis.02.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Connotation — дополнительный оттенок слова. Persistent может положительно описывать настойчивость, а stubborn часто обозначает нежелание менять позицию. Assertive — уверенно выражающий свои потребности, aggressive — напористый вплоть до враждебности. Economical описывает разумную экономию, cheap в оценке качества может звучать отрицательно. Не приписывай отрицательный оттенок автоматически: cheap tickets — обычное описание низкой цены. Polysemy — многозначность; значение уточняется сочетанием и ситуацией.",
+          "cue": "",
+          "stimulus": "persistent / stubborn\nassertive / aggressive\neconomical / cheap\nA cheap ticket ≠ a cheap-looking product.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_connotations.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "A colleague firmly explains their needs while respecting other people. Which description is most appropriate?",
+          "options": [
+            "Aggressive, because any disagreement is hostile.",
+            "Assertive, because they communicate clearly without attacking others.",
+            "Stubborn, because they speak at all."
+          ],
+          "accept": [
+            "Assertive, because they communicate clearly without attacking others."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_connotations.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Would you call this colleague stubborn?",
+            "They speak firmly in meetings. Is aggressive the best word?",
+            "How would you describe a service that costs little but works well?",
+            "How would you write a fair overall review?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Редактор составляет отзыв о сотруднике: он настойчиво добивается решения, ясно формулирует просьбы и уважает чужие позиции.",
+          "id": "c1_precision_connotations.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_argument_architecture",
+      "title": "Чтение длинного аргумента: устройство текста",
+      "intro": "Разберём тему «Чтение длинного аргумента: устройство текста» и применим её в обсуждении.",
+      "goal": "Чтение длинного аргумента: устройство текста",
+      "outcomes": [
+        "en.c1.reading.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При чтении сложного текста сначала найди вопрос и основной тезис, затем проследи функцию каждого абзаца. Descriptive claim описывает положение дел, normative claim — то, как, по мнению автора, следует действовать. Counterargument может быть признан, но ограничен: an argument against a particular measure is not necessarily an argument against measurement. Не подменяй аргумент собственным мнением. Приводи конкретные детали источника.",
+          "cue": "",
+          "stimulus": "Trace: attractive metric → blind spot → alternative explanations → counterargument → proposal → purpose.\nDescriptive claim: what is observed.\nNormative claim: what ought to be done.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_argument_architecture.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию.",
+          "cue": "",
+          "stimulus": "The architecture of inconvenience\nA city's digital services are often judged by how efficiently a request can be completed. Such a measure is attractive: completion times can be logged automatically, compared across departments and translated into a clear target. The difficulty is that the measure begins only after a resident has reached the relevant form. It says remarkably little about those who never locate the service, abandon the process before logging in, or ask a relative to complete it on their behalf.\nOne department recently introduced an online application that reduced the average time recorded for successful submissions. The improvement was real within the boundaries of the measurement. What remained uncertain was whether the service had become easier to access overall. A telephone helpline reported more enquiries about eligibility, while community organisations described spending additional time helping residents create accounts. Neither observation established that the new form was responsible: the application coincided with changes to eligibility rules and a publicity campaign. But the observations exposed a gap between the official indicator and the experience that the indicator was supposed to represent.\nThe problem is not an argument against measurement. On the contrary, an institution that cannot describe the consequences of its decisions is poorly equipped to improve them. Nor is the solution simply to collect every conceivable indicator. Measurement has costs, and indicators themselves influence behaviour. A department rewarded for successful submissions may have little incentive to investigate failed attempts; one judged solely on call volumes may discourage useful conversations. The question is whether the measures chosen make the institution more attentive to its purpose or merely more efficient at reporting activity.\nAn alternative approach would combine completion data with a small, deliberately diverse sample of journeys, including unsuccessful ones. It would also ask whether costs had been transferred from the institution to residents and intermediaries. Such an approach would not produce a single reassuring number. It might, however, expose the kinds of inconvenience that an apparently successful reform can conceal. The distinction matters because a public service is not merely a transaction: it is a means of exercising an entitlement. The value of speed depends on who is able to reach the starting line.",
+          "options": [
+            "The author rejects measurement altogether because public services cannot be evaluated.",
+            "The author argues for measures that account for access and unsuccessful journeys, not just completed transactions.",
+            "The author establishes that the new form caused all extra work for community organisations."
+          ],
+          "accept": [
+            "The author argues for measures that account for access and unsuccessful journeys, not just completed transactions."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_argument_architecture.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What is the central weakness of measuring completed requests?",
+            "Did the author prove that the new form caused the extra enquiries?",
+            "Does the author want the city to stop measuring performance?",
+            "What alternative is proposed, and why?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Обсуждаешь статью The architecture of inconvenience. Источник доступен на доске. Сохрани различие между наблюдаемыми результатами и нормативной рекомендацией.",
+          "id": "c1_precision_argument_architecture.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_genre_shift",
+      "title": "Чтение разных жанров: повествование и аналитика",
+      "intro": "Разберём тему «Чтение разных жанров: повествование и аналитика» и применим её в обсуждении.",
+      "goal": "Чтение разных жанров: повествование и аналитика",
+      "outcomes": [
+        "en.c1.reading.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Жанр влияет на то, какие свидетельства уместны. В художественном тексте рассказчик может сообщать события косвенно через детали, а интерпретация остаётся открытой. Рецензия оценивает художественное решение и аргументирует оценку. Аналитический текст требует отличать факты от причинных выводов. Не считай высказывание персонажа автоматически позицией автора. Сравни, какую функцию выполняет деталь в каждом жанре.",
+          "cue": "",
+          "stimulus": "Fiction: actions, imagery, perspective.\nReview: interpretation, evaluation, justification.\nAnalysis: claim, evidence, limitations.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_genre_shift.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию.",
+          "cue": "",
+          "stimulus": "Fiction: The museum announced that its collection would now be open to everyone. At the launch, Mara followed a group of visitors into the new digital gallery. They moved from screen to screen, laughing at photographs of streets that no longer existed. An older visitor waited at a terminal, tried the same button twice and finally stepped aside. Mara offered to help. He thanked her, but said he had come to find a photograph of his mother's shop, not to learn a new system. At closing time, the attendance counter recorded a successful visit. Mara found the photograph in the archive and printed a copy. She put it beside the terminal for the next morning.\nReview: The scene avoids a simple rejection of technology. The enthusiastic visitors are not mocked, and the final act does not undo digitisation. Instead, the story questions what institutions count as access: attendance alone cannot capture whether a visitor finds what matters to them.",
+          "options": [
+            "The story and review both insist that digital collections should be abandoned.",
+            "The review interprets the contrast between recorded attendance and a visitor's unmet purpose, without denying the benefits of the gallery.",
+            "The narrator explicitly states that every older visitor dislikes technology."
+          ],
+          "accept": [
+            "The review interprets the contrast between recorded attendance and a visitor's unmet purpose, without denying the benefits of the gallery."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_genre_shift.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "What contrast does the scene establish?",
+            "Why is the attendance counter important in the story?",
+            "Does the review argue that the gallery should be removed?",
+            "Could Mara's final act be interpreted differently?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Книжный клуб обсуждает художественный эпизод и рецензию. Опирайся на конкретные детали, а не на предположения о возрасте или взглядах персонажа.",
+          "id": "c1_precision_genre_shift.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_author_subtext",
+      "title": "Неявная позиция автора",
+      "intro": "Разберём тему «Неявная позиция автора» и применим её в обсуждении.",
+      "goal": "Неявная позиция автора",
+      "outcomes": [
+        "en.c1.reading.01.o02",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Implicit stance — неявная позиция. Ищи контраст между заявленной ценностью и описанными последствиями, выбор деталей, understatement и ироническое преувеличение. Слова no rule had been broken могут быть буквальным оправданием или частью критики формального соблюдения правил. Сформулируй вероятное прочтение и назови текстовое основание; если есть другая правдоподобная интерпретация, не исключай её без доказательств.",
+          "cue": "",
+          "stimulus": "Declared value / described behaviour / implied evaluation.\nThe wording suggests…, particularly because…\nAn alternative reading would be…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_author_subtext.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст на экране и выбери наиболее обоснованную интерпретацию.",
+          "cue": "",
+          "stimulus": "The committee celebrated its commitment to transparency by publishing the full report on a Friday evening. Its summary, prominently displayed on the homepage, highlighted three improvements. The appendices, accessible through a separate registration form, contained the figures on unresolved cases. No rule had been broken. Indeed, the institution could now describe itself as more transparent than ever.",
+          "options": [
+            "The author probably questions whether formal publication amounts to meaningful transparency, given the prominence of successes and the restricted access to unresolved cases.",
+            "The author proves that the committee broke the law.",
+            "The author explicitly states that the report contains false data."
+          ],
+          "accept": [
+            "The author probably questions whether formal publication amounts to meaningful transparency, given the prominence of successes and the restricted access to unresolved cases."
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_author_subtext.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Does the paragraph openly accuse the committee of dishonesty?",
+            "Which detail supports that interpretation?",
+            "Could there be a less critical reading?",
+            "How would you summarise the likely stance?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Редакторы обсуждают абзац о публикации отчёта. Не утверждай незаконность или подлог: в источнике этого нет.",
+          "id": "c1_precision_author_subtext.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_spoken_subtext",
+      "title": "Аудирование: отношение и подтекст",
+      "intro": "Разберём тему «Аудирование: отношение и подтекст» и применим её в обсуждении.",
+      "goal": "Аудирование: отношение и подтекст",
+      "outcomes": [
+        "en.c1.listening.02.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Implied meaning — подразумеваемый смысл. В устной речи его подсказывают ситуация, выбор слов, продолжение фразы и просодия. That's excellent timing после сообщения о задержке может быть иронией, особенно если говорящий объясняет неприятное последствие. Но сама фраза не доказывает эмоцию. Слушай, какая проблема названа и чего человек хочет дальше. Здесь синтезируем один голос: оцениваем смысловые признаки, а не точное распознавание интонационного контура.",
+          "cue": "",
+          "stimulus": "Literal wording / context / consequence / implied request.\nA likely interpretation, not a certain emotion.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_spoken_subtext.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори сообщение по-английски. Обрати внимание на обстоятельства и дальнейшее действие.",
+          "cue": "Well, that's excellent timing. We've already sent the schedule to everyone, and now the venue has changed. I'd rather confirm the new address before sending another update.",
+          "accept": [
+            "well that's excellent timing we've already sent the schedule to everyone and now the venue has changed i'd rather confirm the new address before sending another update"
+          ],
+          "id": "c1_precision_spoken_subtext.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай сообщение ещё раз и выбери наиболее обоснованное прочтение.",
+          "cue": "Well, that's excellent timing. We've already sent the schedule to everyone, and now the venue has changed. I'd rather confirm the new address before sending another update.",
+          "stimulus": "",
+          "options": [
+            "The speaker is definitely delighted about the change.",
+            "The speaker probably finds the timing inconvenient and wants to verify the address before sending another update.",
+            "The speaker has already confirmed that no venue change occurred."
+          ],
+          "accept": [
+            "The speaker probably finds the timing inconvenient and wants to verify the address before sending another update."
+          ],
+          "hint": "Учитывай, когда отправили расписание и что нужно сделать до следующего сообщения.",
+          "id": "c1_precision_spoken_subtext.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Well, that's excellent timing. We've already sent the schedule to everyone.",
+            "The venue has changed, but the starting time hasn't.",
+            "I'd rather not send a fifth update unless we're certain."
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Коллега получил обновление после отправки расписания посетителям. Попроси уточнить, как действовать дальше; не утверждай, что собеседник обязательно сердится.",
+          "id": "c1_precision_spoken_subtext.04"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_pragmatic_subtext",
+      "title": "Прагматика: понимать намёк и отвечать по делу",
+      "intro": "Разберём тему «Прагматика: понимать намёк и отвечать по делу» и применим её в обсуждении.",
+      "goal": "Прагматика: понимать намёк и отвечать по делу",
+      "outcomes": [
+        "en.c1.pragmatics.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Pragmatics изучает смысл высказывания в ситуации. Implicature — смысл, который не сказан прямо, но может быть выведен из контекста. It would be helpful to have the figures before the meeting может быть вежливой просьбой, а не простым замечанием. В ответ полезно проверить действие: Would you like me to send them by nine? Если фраза кажется ироничной, назови проблему нейтрально и предложи решение. Не надо отвечать на возможную колкость колкостью.",
+          "cue": "",
+          "stimulus": "It would be helpful to have the figures before the meeting.\nWould you like me to send them by nine?\nI see the issue; let's confirm the deadline.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_pragmatic_subtext.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее передаёт нужный смысл.",
+          "cue": "",
+          "stimulus": "A colleague has received the report two days late and says, 'Thanks for the impressively early delivery. We had already sent the figures to the client.' Which reply handles the likely implication?",
+          "options": [
+            "You're welcome; I'm glad the timing was perfect.",
+            "I'm sorry the report arrived after you needed it. Shall we check what must be corrected and agree an earlier deadline next time?",
+            "You are obviously furious and should calm down."
+          ],
+          "accept": [
+            "I'm sorry the report arrived after you needed it. Shall we check what must be corrected and agree an earlier deadline next time?"
+          ],
+          "hint": "Сопоставь смысл, контекст и точность формулировок.",
+          "id": "c1_precision_pragmatic_subtext.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, развивай аргумент и учитывай реплики собеседника.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "Thanks for the impressively early delivery. We'd already sent the figures.",
+            "It would be helpful if we didn't have to issue another correction.",
+            "Can we avoid the same problem next week?",
+            "I don't want to spend another afternoon chasing updates."
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Коллега получил отчёт позже нужного срока. Действия уже были выполнены по старым данным. Твоя задача — разобраться с последствиями, а не угадывать настроение.",
+          "id": "c1_precision_pragmatic_subtext.03"
+        }
+      ]
+    },
+    {
+      "id": "c1_precision_prosodic_nuance",
+      "title": "Prosody: смысловое выделение и нюанс",
+      "intro": "Разберём тему «Prosody: смысловое выделение и нюанс» и применим её в обсуждении.",
+      "goal": "Prosody: смысловое выделение и нюанс",
+      "outcomes": [
+        "en.c1.phonology.01.o01",
+        "en.c1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Prosody — просодия: ритм, фразовое ударение, высота и длительность. We didn't CANCEL the meeting может противопоставлять отмену переносу; We didn't cancel the MEETING может уточнять, что отменили другое событие. Это возможные значения в заданном контексте, а не универсальные правила. В осторожной рекомендации сочетай смысловое выделение с языковыми маркерами: I'd recommend a limited TRIAL, not a permanent rollout. Заглавные буквы на доске лишь показывают намерение. Сейчас репетируем произношение, а не измеряем его.",
+          "cue": "",
+          "stimulus": "We didn't CANCEL the meeting. → rescheduled it.\nWe didn't cancel the MEETING. → cancelled the workshop.\nI'd recommend a limited TRIAL, not a permanent rollout.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить термин, правило или попросить пример.",
+          "id": "c1_precision_prosodic_nuance.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Попробуй выделить противопоставление limited trial и permanent rollout. Это репетиция, не проверка звучания.",
+          "cue": "I'd recommend a limited trial, not a permanent rollout.",
+          "accept": [
+            "i'd recommend a limited trial not a permanent rollout"
+          ],
+          "id": "c1_precision_prosodic_nuance.02"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси по-английски знакомую рекомендацию: «Я бы рекомендовал ограниченный пилот, а не постоянное внедрение». Выдели смысловой контраст.",
+          "cue": "",
+          "accept": [
+            "i'd recommend a limited trial not a permanent rollout"
+          ],
+          "id": "c1_precision_prosodic_nuance.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни смысл по-английски. Попробуй выделить контраст голосом, но сейчас оценивается только содержание.",
+          "target": "en.c1.speaking.01.o01",
+          "task_id": "task.en.c1.speaking.01.o01.case.1",
+          "cues": [
+            "So you've cancelled the meeting?",
+            "And you're recommending a permanent rollout now?",
+            "Are you sure the trial will succeed?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Собеседник перепутал отмену и перенос встречи, а также пилот и постоянное внедрение. Уточни смысл своими словами.",
+          "id": "c1_precision_prosodic_nuance.04"
+        }
+      ]
+    }
+  ]
+}

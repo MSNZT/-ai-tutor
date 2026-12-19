@@ -1,0 +1,1063 @@
+{
+  "schema_version": 3,
+  "route_id": "a2.stories.v1",
+  "level": "A2",
+  "phase": "a2.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a2_past_background",
+      "title": "Past Continuous: действие в процессе",
+      "intro": "Сегодня научимся описывать, что происходило в определённый момент в прошлом. Сравним Past Continuous с уже знакомым Past Simple и поговорим о вчерашнем вечере.",
+      "goal": "Past Continuous: was/were + форма глагола с -ing. Он показывает действие в процессе в прошлом.",
+      "outcomes": [
+        "en.a2.grammar.01.o01",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_past_background.01",
+          "kind": "study",
+          "instruction": "Yesterday at eight, I was cooking dinner — вчера в восемь я готовил ужин. Здесь Past Continuous: действие уже происходило в этот момент. С I, he, she, it используем was, с you, we, they — were, а основной глагол получает форму с -ing. Для отрицания добавляем not: I wasn't sleeping.",
+          "cue": "",
+          "stimulus": "I was cooking at eight.\nThey were watching TV.\nI wasn't sleeping.\nWere you working?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_past_background.02",
+          "kind": "study",
+          "instruction": "В разговоре можно сначала назвать время, а потом рассказать, чем занимался. Например, At seven I was reading, and at eight I was cooking. Не обязательно описывать реальный вечер — можно представить ситуацию.",
+          "cue": "",
+          "stimulus": "At seven I was reading.\nAt eight I was cooking.\nTell a little story.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_past_background.03",
+          "kind": "read_choice",
+          "instruction": "Выбери форму, которая описывает действие в процессе вчера в девять.",
+          "cue": "",
+          "stimulus": "They ___ dinner at nine last night.",
+          "options": [
+            "were having",
+            "was having",
+            "have"
+          ],
+          "accept": [
+            "were having"
+          ],
+          "hint": "They — were; действие в процессе — having."
+        },
+        {
+          "id": "a2_past_background.04",
+          "kind": "model",
+          "instruction": "Послушай и произнеси за мной: «Я читал в восемь» в Past Continuous.",
+          "cue": "I was reading at eight.",
+          "accept": [
+            "i was reading at eight"
+          ]
+        },
+        {
+          "id": "a2_past_background.05",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски двумя связанными фразами. Представь, чем ты занимался вчера в семь и в восемь. Не нужно повторять мой пример.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "What were you doing at seven yesterday?",
+            "And what were you doing at eight?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Вечер вчера: придумай два действия, которые происходили в 19:00 и 20:00. Можно использовать cooking, reading, watching TV, working."
+        }
+      ]
+    },
+    {
+      "id": "a2_past_interrupt",
+      "title": "Past Simple и Past Continuous",
+      "intro": "Разберём, как описать фоновое действие и событие, которое произошло на его фоне. Это пригодится, когда рассказываешь о неожиданности.",
+      "goal": "Past Continuous описывает процесс; Past Simple — отдельное завершённое событие. When и while помогают соединить действия.",
+      "outcomes": [
+        "en.a2.grammar.01.o01",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_past_interrupt.01",
+          "kind": "study",
+          "instruction": "I was walking home when it started to rain — я шёл домой, когда начался дождь. Walking — действие в процессе, started — отдельное событие. While обычно вводит действие, которое продолжалось: While I was walking, it started to rain. When может вводить и событие, и более длительную ситуацию, поэтому выбираем время по смыслу, а не только по союзу.",
+          "cue": "",
+          "stimulus": "I was walking home when it started to rain.\nWhile we were having dinner, the phone rang.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_past_interrupt.02",
+          "kind": "read_choice",
+          "instruction": "Выбери подходящее время для короткого события, которое прервало процесс.",
+          "cue": "",
+          "stimulus": "While I was reading, someone ___ the door.",
+          "options": [
+            "was knocking",
+            "knocked",
+            "knocks"
+          ],
+          "accept": [
+            "knocked"
+          ],
+          "hint": "Здесь речь об одном событии на фоне чтения — knocked. Were knocking описывало бы процесс."
+        },
+        {
+          "id": "a2_past_interrupt.03",
+          "kind": "model",
+          "instruction": "Повтори предложение, в котором есть фоновое действие и событие.",
+          "cue": "I was cooking when the phone rang.",
+          "accept": [
+            "i was cooking when the phone rang"
+          ]
+        },
+        {
+          "id": "a2_past_interrupt.04",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски, что произошло. Используй сведения на доске и сравни два действия.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "What happened on the bus yesterday?",
+            "And what happened when you were cooking?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Вчера: ты ехал на автобусе, когда увидел знакомого. Позже дома: ты готовил ужин, когда позвонил друг."
+        }
+      ]
+    },
+    {
+      "id": "a2_sequence",
+      "title": "Порядок событий",
+      "intro": "Теперь сделаем рассказ связным. Вместо отдельных предложений научимся показывать, что было сначала, затем и в конце.",
+      "goal": "First, then, after that, finally связывают события по порядку. Before/after соединяют обстоятельства и действия.",
+      "outcomes": [
+        "en.a2.grammar.01.o02",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_sequence.01",
+          "kind": "study",
+          "instruction": "First — сначала, then — затем, after that — после этого, finally — наконец. Например: First I bought a ticket. Then I got on the train. Finally I arrived home. Before означает «до», after — «после». После них можно использовать существительное или полноценную часть предложения: after lunch, after we had lunch.",
+          "cue": "",
+          "stimulus": "First I bought a ticket.\nThen I got on the train.\nAfter that I called my friend.\nFinally I arrived home.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_sequence.02",
+          "kind": "read_choice",
+          "instruction": "Выбери связку, которая показывает последнее событие истории.",
+          "cue": "",
+          "stimulus": "First we packed our bags. Then we got a taxi. ___ we arrived at the airport.",
+          "options": [
+            "Before",
+            "Finally",
+            "While"
+          ],
+          "accept": [
+            "Finally"
+          ],
+          "hint": "Finally обозначает завершающее событие."
+        },
+        {
+          "id": "a2_sequence.03",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о поездке по порядку. Используй хотя бы две временные связки.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "How did your trip start? Tell me the first two things you did.",
+            "What did you do after that, and how did the day end?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Поездка: купил билет → сел на поезд → встретил друга → вернулся домой. Можно придумать дополнительные детали."
+        }
+      ]
+    },
+    {
+      "id": "a2_experience",
+      "title": "Present Perfect: жизненный опыт",
+      "intro": "Сегодня поговорим об опыте: где ты бывал, что пробовал и чего ещё не делал. Для этого познакомимся с Present Perfect.",
+      "goal": "Present Perfect: have/has + past participle (третья форма глагола); опыт до настоящего момента без указания законченного времени.",
+      "outcomes": [
+        "en.a2.grammar.01.o03",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_experience.01",
+          "kind": "study",
+          "instruction": "Have you ever been to Spain? — ты когда-нибудь был в Испании? Здесь Present Perfect: have или has и третья форма глагола, past participle. У правильных глаголов она обычно совпадает с формой на -ed, у неправильных её нужно запомнить: go — went — gone, be — was или were — been, see — saw — seen, try — tried — tried. Когда говорим о посещении и возвращении, естественно I've been to Spain.",
+          "cue": "",
+          "stimulus": "I have been to Spain.\nShe has seen this film.\nI've never tried sushi.\nHave you ever travelled alone?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_experience.02",
+          "kind": "read_choice",
+          "instruction": "Выбери третью форму для опыта.",
+          "cue": "",
+          "stimulus": "I've never ___ this film.",
+          "options": [
+            "saw",
+            "seen",
+            "see"
+          ],
+          "accept": [
+            "seen"
+          ],
+          "hint": "See — saw — seen. После have нужна третья форма."
+        },
+        {
+          "id": "a2_experience.03",
+          "kind": "model",
+          "instruction": "Произнеси вопрос о жизненном опыте.",
+          "cue": "Have you ever tried sushi?",
+          "accept": [
+            "have you ever tried sushi"
+          ]
+        },
+        {
+          "id": "a2_experience.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори возможный ответ.",
+          "cue": "I've never tried sushi.",
+          "accept": [
+            "i've never tried sushi"
+          ]
+        },
+        {
+          "id": "a2_experience.05",
+          "kind": "conversation",
+          "instruction": "Поговорим по-английски о жизненном опыте. Ответь на первый вопрос, затем задай мне собственный вопрос с Have you ever. Можно придумать ответ.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "Have you ever travelled abroad?",
+            "That's interesting. What would you like to ask me about my experiences?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Разговор с новым знакомым о путешествиях и еде. Точные даты не обязательны."
+        }
+      ]
+    },
+    {
+      "id": "a2_recent",
+      "title": "Present Perfect: недавний результат",
+      "intro": "Представь, что друзья собираются в поездку и уточняют, всё ли готово. Разберём Present Perfect для результата, важного сейчас.",
+      "goal": "Present Perfect связывает прошедшее действие с настоящим; have/has + третья форма, haven't/hasn't в отрицании.",
+      "outcomes": [
+        "en.a2.grammar.01.o03",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_recent.01",
+          "kind": "study",
+          "instruction": "I've packed my bag — я собрал сумку, она сейчас готова. She's lost her keys — она потеряла ключи, сейчас их нет. Для вопроса have или has ставим перед подлежащим: Have you packed? Для отрицания: I haven't packed. Мы не указываем, когда именно произошло действие, если важно его состояние сейчас.",
+          "cue": "",
+          "stimulus": "I've packed my bag.\nShe's lost her keys.\nHave you booked the tickets?\nWe haven't booked them.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_recent.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму с правильным вспомогательным глаголом и третьей формой.",
+          "cue": "",
+          "stimulus": "My friend ___ his keys, so he can't open the door.",
+          "options": [
+            "have lost",
+            "has lost",
+            "has lose"
+          ],
+          "accept": [
+            "has lost"
+          ],
+          "hint": "С he используется has, третья форма lose — lost."
+        },
+        {
+          "id": "a2_recent.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски на вопросы друга о подготовке к поездке. Используй факты на доске и Present Perfect.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "Have you packed your bag?",
+            "Have you bought the tickets?",
+            "What would you like to ask me before we leave?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "К поездке: сумка собрана, билеты ещё не куплены. Задай другу вопрос о его готовности."
+        }
+      ]
+    },
+    {
+      "id": "a2_already_yet",
+      "title": "Just, already и yet",
+      "intro": "Научимся уточнять, что сделано только что, уже сделано или пока ещё нет. Эти слова часто встречаются с Present Perfect.",
+      "goal": "Just — только что, already — уже, yet — ещё не/уже в вопросе; типичный порядок в Present Perfect.",
+      "outcomes": [
+        "en.a2.grammar.01.o04",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_already_yet.01",
+          "kind": "study",
+          "instruction": "I've just arrived — я только что приехал. I've already booked the tickets — я уже забронировал билеты. I haven't booked the hotel yet — я ещё не забронировал отель. В вопросе Have you booked the hotel yet? слово yet означает «уже?». Just и already часто стоят между have и третьей формой, yet — в конце вопроса или отрицания.",
+          "cue": "",
+          "stimulus": "I've just arrived.\nI've already booked the tickets.\nI haven't booked the hotel yet.\nHave you booked it yet?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_already_yet.02",
+          "kind": "read_choice",
+          "instruction": "Выбери слово со значением «ещё не».",
+          "cue": "",
+          "stimulus": "I haven't finished my homework ___.",
+          "options": [
+            "already",
+            "yet",
+            "just"
+          ],
+          "accept": [
+            "yet"
+          ],
+          "hint": "В отрицании о незавершённом действии подходит yet."
+        },
+        {
+          "id": "a2_already_yet.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски о состоянии дел. Используй just, already и yet согласно ситуации.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "When did you get here? Have you just arrived?",
+            "Have you booked the tickets?",
+            "What about the hotel?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты только что приехал, уже купил билеты, ещё не забронировал отель."
+        }
+      ]
+    },
+    {
+      "id": "a2_for_since",
+      "title": "For и since: сколько времени",
+      "intro": "Поговорим о том, как давно продолжается ситуация. Научимся различать её длительность и момент начала.",
+      "goal": "For — длительность, since — точка начала продолжающейся ситуации; Present Perfect с have/has.",
+      "outcomes": [
+        "en.a2.grammar.01.o04",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_for_since.01",
+          "kind": "study",
+          "instruction": "I've lived here for three years — я живу здесь три года. I've lived here since 2023 — я живу здесь с 2023 года. For отвечает на вопрос «как долго?», since — «с какого момента?». Используем Present Perfect, если ситуация началась раньше и продолжается сейчас. How long have you lived here? — как долго ты здесь живёшь?",
+          "cue": "",
+          "stimulus": "for two months / for three years\nsince Monday / since 2023\nHow long have you lived here?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_for_since.02",
+          "kind": "read_choice",
+          "instruction": "Выбери предлог, который указывает момент начала.",
+          "cue": "",
+          "stimulus": "She's worked here ___ Monday.",
+          "options": [
+            "for",
+            "since",
+            "during"
+          ],
+          "accept": [
+            "since"
+          ],
+          "hint": "Monday — точка начала; since."
+        },
+        {
+          "id": "a2_for_since.03",
+          "kind": "read_choice",
+          "instruction": "Выбери предлог, который обозначает длительность.",
+          "cue": "",
+          "stimulus": "I've known Sam ___ five years.",
+          "options": [
+            "since",
+            "for",
+            "at"
+          ],
+          "accept": [
+            "for"
+          ],
+          "hint": "Five years — промежуток времени; for."
+        },
+        {
+          "id": "a2_for_since.04",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски о вымышленной ситуации. Используй Present Perfect с for и since.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "How long have you studied English?",
+            "How long have you lived in this city?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Ты учишь английский три месяца. Ты живёшь в этом городе с 2023 года. Оба факта продолжаются сейчас."
+        }
+      ]
+    },
+    {
+      "id": "a2_perfect_or_past",
+      "title": "Present Perfect или Past Simple",
+      "intro": "Сравним два времени, чтобы выбирать их по смыслу. На вопрос об опыте можно ответить в Present Perfect, а затем рассказать, когда это произошло, в Past Simple.",
+      "goal": "Present Perfect — опыт/результат без законченного времени; Past Simple — событие в законченном прошлом.",
+      "outcomes": [
+        "en.a2.grammar.01.o05",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_perfect_or_past.01",
+          "kind": "study",
+          "instruction": "Have you ever been to Rome? — вопрос об опыте до настоящего момента. Yes, I have. I went there last year — а теперь конкретное прошлое, поэтому Past Simple. Yesterday, last week и in 2022 обычно указывают на законченный период. Не выбирай время только по наличию слова: важен смысл и временная рамка.",
+          "cue": "",
+          "stimulus": "Have you ever been to Rome?\nYes, I have. I went there last year.\nI've lost my keys. / I lost them yesterday.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_perfect_or_past.02",
+          "kind": "read_choice",
+          "instruction": "Выбери время, подходящее для законченного периода last year.",
+          "cue": "",
+          "stimulus": "I ___ Rome last year.",
+          "options": [
+            "have visited",
+            "visited",
+            "visit"
+          ],
+          "accept": [
+            "visited"
+          ],
+          "hint": "Last year — законченный период; Past Simple."
+        },
+        {
+          "id": "a2_perfect_or_past.03",
+          "kind": "conversation",
+          "instruction": "Поговорим по-английски об опыте, а затем о конкретных подробностях. Представь, что был в Риме в прошлом году.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "Have you ever been to Rome?",
+            "When did you go there?",
+            "What did you do there, and how did you feel?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты был в Риме в прошлом году, посетил музей и попробовал местную еду. Придумай впечатление."
+        }
+      ]
+    },
+    {
+      "id": "a2_future",
+      "title": "Will, going to и Present Continuous",
+      "intro": "Теперь перейдём к будущему. Разберём три распространённых способа рассказать о намерении, договорённости и решении.",
+      "goal": "Going to — намерение; Present Continuous — договорённость; will — решение в момент речи, обещание или прогноз. Выбор зависит от контекста.",
+      "outcomes": [
+        "en.a2.grammar.02.o01",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_future.01",
+          "kind": "study",
+          "instruction": "I'm going to visit my sister — у меня есть намерение. I'm meeting her at three tomorrow — встреча уже согласована. Oh, you're tired? I'll make some tea — решение возникло сейчас. Will также используется для обещаний и прогнозов. Эти формы не всегда взаимоисключающие: мы выбираем ту, которая лучше выражает ситуацию.",
+          "cue": "",
+          "stimulus": "I'm going to visit my sister.\nI'm meeting her at three tomorrow.\nI'll make some tea.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_future.02",
+          "kind": "read_choice",
+          "instruction": "Выбери наиболее естественную реплику для решения, принятого сейчас.",
+          "cue": "",
+          "stimulus": "Your friend says: I'm thirsty. You decide to get them water now.",
+          "options": [
+            "I'll get you some water.",
+            "I got you some water.",
+            "I'm getting water yesterday."
+          ],
+          "accept": [
+            "I'll get you some water."
+          ],
+          "hint": "I'll get — решение в момент разговора."
+        },
+        {
+          "id": "a2_future.03",
+          "kind": "read_choice",
+          "instruction": "Выбери форму, которая явно подчёркивает уже согласованную встречу.",
+          "cue": "",
+          "stimulus": "We have arranged the time with Mia. We ___ her at three tomorrow.",
+          "options": [
+            "are meeting",
+            "met",
+            "have met"
+          ],
+          "accept": [
+            "are meeting"
+          ],
+          "hint": "Present Continuous подходит для согласованной будущей встречи."
+        },
+        {
+          "id": "a2_future.04",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о намерении и согласованной встрече, а затем предложи помощь.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "What are you going to do this weekend?",
+            "When are you meeting Mia?",
+            "Oh, I'm cold."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Планы: хочешь посетить музей. Уже договорился встретиться с Миа завтра в три. Друг говорит, что ему холодно."
+        }
+      ]
+    },
+    {
+      "id": "a2_used_to",
+      "title": "Used to: прежние привычки",
+      "intro": "Вспомним, чем отличалась твоя жизнь раньше. Used to помогает описать привычку или состояние, которые больше не характерны.",
+      "goal": "Used to + начальная форма глагола; didn't use to / Did you use to? в отрицании и вопросе.",
+      "outcomes": [
+        "en.a2.grammar.06.o04",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_used_to.01",
+          "kind": "study",
+          "instruction": "I used to play football every day — раньше я каждый день играл в футбол, а теперь эта привычка изменилась. I didn't use to drink coffee — раньше я не пил кофе. Did you use to live here? В стандартной письменной форме после did или didn't пишем use to, без d. Не путай с be used to, которое означает «быть привыкшим к чему-либо».",
+          "cue": "",
+          "stimulus": "I used to play football.\nI didn't use to drink coffee.\nDid you use to live here?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_used_to.02",
+          "kind": "read_choice",
+          "instruction": "Выбери стандартную письменную форму вопроса о прежней привычке.",
+          "cue": "",
+          "stimulus": "Did you ___ walk to school?",
+          "options": [
+            "used to",
+            "use to",
+            "using to"
+          ],
+          "accept": [
+            "use to"
+          ],
+          "hint": "После did — начальная форма use."
+        },
+        {
+          "id": "a2_used_to.03",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о прежней привычке и о том, что изменилось. Можно всё придумать.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "What did you use to do in your free time?",
+            "What do you do now?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Представь, что раньше часто играл в футбол, а теперь предпочитаешь ходить пешком. Можно выбрать другие привычки."
+        }
+      ]
+    },
+    {
+      "id": "a2_reasons",
+      "title": "Причины и последовательность",
+      "intro": "Научимся связывать события не только по времени, но и по причине. Так собеседнику будет легче понять, почему ты принял решение.",
+      "goal": "Because — причина, so — следствие, but — противопоставление; when/then/after that — последовательность.",
+      "outcomes": [
+        "en.a2.grammar.06.o05",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_reasons.01",
+          "kind": "study",
+          "instruction": "I stayed home because it was raining — я остался дома, потому что шёл дождь. It was raining, so I stayed home — шёл дождь, поэтому я остался дома. But противопоставляет две мысли: I wanted to go out, but it was raining. Then и after that показывают, что случилось дальше.",
+          "cue": "",
+          "stimulus": "I stayed home because it was raining.\nIt was raining, so I stayed home.\nI wanted to go out, but it was raining.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_reasons.02",
+          "kind": "read_choice",
+          "instruction": "Выбери связку, которая вводит следствие.",
+          "cue": "",
+          "stimulus": "I missed the bus, ___ I was late.",
+          "options": [
+            "because",
+            "so",
+            "but"
+          ],
+          "accept": [
+            "so"
+          ],
+          "hint": "Опоздание — результат того, что автобус ушёл; so."
+        },
+        {
+          "id": "a2_reasons.03",
+          "kind": "conversation",
+          "instruction": "Объясни по-английски другу, почему изменились твои планы, и предложи решение. Свяжи мысли с because или so.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "Why didn't you come to the meeting?",
+            "What can we do instead?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Автобус не пришёл, поэтому ты пропустил встречу. Можешь встретиться завтра."
+        }
+      ]
+    },
+    {
+      "id": "a2_money",
+      "title": "Досуг и деньги",
+      "intro": "Поговорим о том, как люди тратят деньги, копят на цель и выбирают занятия в свободное время. Новые слова будем использовать сразу в ситуации.",
+      "goal": "Afford, save up, spend, budget, free time, hobby и join a club — базовые выражения темы.",
+      "outcomes": [
+        "en.a2.lexis.01.o03",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_money.01",
+          "kind": "study",
+          "instruction": "Afford означает иметь возможность оплатить: I can't afford it. Save up — копить на цель: I'm saving up for a bike. Spend — тратить деньги или время: I spend ten pounds a week. Budget — бюджет. Free time — свободное время, hobby — увлечение, join a club — вступить в клуб.",
+          "cue": "",
+          "stimulus": "I can't afford it.\nI'm saving up for a bike.\nI spend ten pounds a week.\nMy budget is thirty pounds.\nI'd like to join a club in my free time.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_money.02",
+          "kind": "read_choice",
+          "instruction": "Выбери выражение, которое означает «коплю на велосипед».",
+          "cue": "",
+          "stimulus": "I have a goal: buy a bike later.",
+          "options": [
+            "I'm saving up for a bike.",
+            "I'm lending a bike.",
+            "I'm wasting a bike."
+          ],
+          "accept": [
+            "I'm saving up for a bike."
+          ],
+          "hint": "Save up for — копить на определённую цель."
+        },
+        {
+          "id": "a2_money.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски о досуге и выборе покупки. Используй хотя бы одно новое выражение по смыслу.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "What do you enjoy doing in your free time?",
+            "The club costs twenty pounds, and the trip costs fifty. Which can you afford, and why?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Твой бюджет — 30 фунтов. Занятие в клубе стоит 20, поездка — 50. Можно отказаться или выбрать доступный вариант."
+        }
+      ]
+    },
+    {
+      "id": "a2_feelings",
+      "title": "Эмоции и впечатления",
+      "intro": "Чтобы рассказ звучал живее, научимся описывать не только события, но и впечатления. Сравним несколько слов для разных эмоций.",
+      "goal": "Excited, worried, disappointed, relieved, proud, nervous, surprised — слова для эмоций; причины с because.",
+      "outcomes": [
+        "en.a2.lexis.01.o03",
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_feelings.01",
+          "kind": "study",
+          "instruction": "Excited — в предвкушении или приятно взволнован; worried — обеспокоен; disappointed — разочарован; relieved — почувствовал облегчение. Proud — горд собой или кем-то. Nervous — нервничаешь, surprised — удивлён. Например, I was worried before the exam, but I felt relieved afterwards.",
+          "cue": "",
+          "stimulus": "I was excited about the trip.\nI felt disappointed when it was cancelled.\nI was worried, but then I felt relieved.\nI'm proud of my friend.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_feelings.02",
+          "kind": "read_choice",
+          "instruction": "Выбери эмоцию, подходящую к ситуации.",
+          "cue": "",
+          "stimulus": "You lost your keys, but then you found them.",
+          "options": [
+            "relieved",
+            "disappointed",
+            "jealous"
+          ],
+          "accept": [
+            "relieved"
+          ],
+          "hint": "Relieved — испытывающий облегчение."
+        },
+        {
+          "id": "a2_feelings.03",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о переживаниях персонажа. Назови эмоцию и причину.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "How did Mia feel before the exam, and why?",
+            "How did she feel after the exam?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Миа волновалась перед экзаменом. Она сдала его и почувствовала облегчение. Придумай ещё одну деталь."
+        }
+      ]
+    },
+    {
+      "id": "a2_read_gist",
+      "title": "Чтение: главная мысль",
+      "intro": "Теперь прочитаем короткую историю. Не нужно переводить каждое слово: сначала поймём, о чём текст в целом.",
+      "goal": "Главная мысль — то, о чём говорится в целом; детали помогают её подтвердить, но не заменяют.",
+      "outcomes": [
+        "en.a2.reading.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a2_read_gist.01",
+          "kind": "study",
+          "instruction": "При первом чтении спроси себя: кто или что в центре текста? Что изменилось? Например, в тексте о Сэме, который боялся идти в клуб, но познакомился с друзьями, главная мысль — его новый опыт и изменение отношения, а не цена билета.",
+          "cue": "",
+          "stimulus": "Sam was nervous about joining a club. He went on Friday and met two friendly people. Now he wants to go again.\nГлавная мысль: новый опыт оказался приятным.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_read_gist.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай новый короткий текст и выбери его главную мысль.",
+          "cue": "",
+          "stimulus": "Last month, Lina wanted to buy a bike, but she couldn't afford one. She decided to save up instead of spending money on snacks. Yesterday she finally bought a second-hand bike. She was proud of herself.",
+          "options": [
+            "Лина накопила на велосипед и достигла цели.",
+            "Лина перестала ездить на велосипеде.",
+            "Лина купила закуски вчера."
+          ],
+          "accept": [
+            "Лина накопила на велосипед и достигла цели."
+          ],
+          "hint": "Обрати внимание на проблему в начале и результат в конце."
+        },
+        {
+          "id": "a2_read_gist.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай ещё одну историю и выбери её главную мысль.",
+          "cue": "",
+          "stimulus": "Tom used to spend weekends at home. In April, a friend invited him to a walking club. At first he was worried, but he enjoyed the walks. Now he meets the group every Saturday.",
+          "options": [
+            "Том нашёл новое занятие и изменил привычку.",
+            "Том работает каждую субботу.",
+            "Том больше не любит прогулки."
+          ],
+          "accept": [
+            "Том нашёл новое занятие и изменил привычку."
+          ],
+          "hint": "Главная мысль объединяет начало и конец истории."
+        }
+      ]
+    },
+    {
+      "id": "a2_read_order",
+      "title": "Чтение: последовательность событий",
+      "intro": "Прочитаем рассказ и восстановим, что случилось раньше, а что позже. Порядок событий в тексте может отличаться от порядка предложений.",
+      "goal": "Before, after, when, then и finally помогают определить реальную последовательность событий.",
+      "outcomes": [
+        "en.a2.reading.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_read_order.01",
+          "kind": "study",
+          "instruction": "Before we left, we bought some food — еду купили до отъезда, хотя первым в предложении стоит left. After we arrived, we called Mia — сначала приехали, потом позвонили. При чтении выделяй временные связки и проверяй порядок.",
+          "cue": "",
+          "stimulus": "Before we left, we bought food.\nПорядок: bought food → left.\nAfter we arrived, we called Mia.\nПорядок: arrived → called Mia.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_read_order.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай рассказ и выбери правильный порядок.",
+          "cue": "",
+          "stimulus": "Before Nina left home, she checked her ticket. When she arrived at the station, she bought a coffee. After that, she got on the train.",
+          "options": [
+            "Проверила билет → купила кофе → села в поезд.",
+            "Купила кофе → проверила билет → села в поезд.",
+            "Села в поезд → проверила билет → купила кофе."
+          ],
+          "accept": [
+            "Проверила билет → купила кофе → села в поезд."
+          ],
+          "hint": "Before и after that помогают расположить события."
+        },
+        {
+          "id": "a2_read_order.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай сообщение и выбери событие, которое произошло первым.",
+          "cue": "",
+          "stimulus": "I got home at nine. Before that, I had dinner with Ben. We met after I finished work.",
+          "options": [
+            "Закончил работу.",
+            "Поужинал с Беном.",
+            "Пришёл домой."
+          ],
+          "accept": [
+            "Закончил работу."
+          ],
+          "hint": "Before that указывает на более раннее событие; встреча была после работы."
+        }
+      ]
+    },
+    {
+      "id": "a2_story_sounds",
+      "title": "Произношение в рассказе",
+      "intro": "Потренируем окончания прошедшего времени и ударение в коротких связанных фразах. Смысл рассказа важнее скорости.",
+      "goal": "Окончание -ed может звучать как /t/, /d/, /ɪd/; смысловое ударение выделяет ключевую информацию.",
+      "outcomes": [
+        "en.a2.phonology.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_story_sounds.01",
+          "kind": "study",
+          "instruction": "Окончание -ed произносится по-разному. После глухого звука, кроме t, обычно слышим /t/: watched. После звонкого звука, кроме d, — /d/: played. После t или d появляется отдельный слог /ɪd/: wanted, needed. В рассказе выделяй голосом важные слова, а служебные слова обычно произносятся слабее.",
+          "cue": "",
+          "stimulus": "watched /t/\nplayed /d/\nwanted /ɪd/\nI WATCHED a film.\nWe PLAYED tennis.\nShe WANTED a ticket.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_story_sounds.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори предложение, обрати внимание на окончание watched.",
+          "cue": "I watched a film.",
+          "accept": [
+            "i watched a film"
+          ]
+        },
+        {
+          "id": "a2_story_sounds.03",
+          "kind": "model",
+          "instruction": "Теперь произнеси фразу с played, не добавляя отдельный слог к окончанию.",
+          "cue": "We played tennis.",
+          "accept": [
+            "we played tennis"
+          ]
+        },
+        {
+          "id": "a2_story_sounds.04",
+          "kind": "model",
+          "instruction": "Произнеси предложение с wanted. В этом слове окончание образует отдельный слог.",
+          "cue": "She wanted a ticket.",
+          "accept": [
+            "she wanted a ticket"
+          ]
+        },
+        {
+          "id": "a2_story_sounds.05",
+          "kind": "recall",
+          "instruction": "Скажи по-английски «Мы играли в теннис». Вспомни, как звучит played.",
+          "cue": "",
+          "accept": [
+            "we played tennis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_write_story",
+      "title": "Письмо: короткая история",
+      "intro": "Соберём изученные времена и связки в небольшой письменный рассказ. Сначала потренируем структуру, затем будем писать собственные истории в отдельной практике.",
+      "goal": "Связный рассказ: фон, событие, последствия и впечатление; последовательность и понятные временные рамки.",
+      "outcomes": [
+        "en.a2.writing.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_write_story.01",
+          "kind": "study",
+          "instruction": "В коротком рассказе полезно обозначить время и ситуацию, затем основное событие, а в конце результат или впечатление. Например: Last Saturday I was walking home when it started to rain. I called a friend, so we took a taxi. Finally we arrived home. I felt relieved. Не обязательно использовать все времена сразу — выбирай нужное по смыслу.",
+          "cue": "",
+          "stimulus": "Last Saturday I was walking home when it started to rain.\nI called a friend, so we took a taxi.\nFinally we arrived home.\nI felt relieved.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_write_story.02",
+          "kind": "read_choice",
+          "instruction": "Выбери предложение, которое естественно продолжает историю и показывает результат.",
+          "cue": "",
+          "stimulus": "I missed my train because I left home late. ___",
+          "options": [
+            "Before that, I packed my bag.",
+            "So I bought another ticket.",
+            "But I like travelling by train."
+          ],
+          "accept": [
+            "So I bought another ticket."
+          ],
+          "hint": "So вводит следствие пропущенного поезда."
+        },
+        {
+          "id": "a2_write_story.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски заключительное предложение: «Наконец мы добрались домой». Используй finally и get home в Past Simple.",
+          "cue": "",
+          "stimulus": "Заключение истории: наконец мы добрались домой.",
+          "accept": [
+            "Finally we got home.",
+            "Finally, we got home."
+          ],
+          "hint": "Get — got; finally показывает последнее событие."
+        }
+      ]
+    },
+    {
+      "id": "a2_story_dialogue",
+      "title": "Связный рассказ и будущие планы",
+      "intro": "В завершение этапа расскажем о прошлом опыте, впечатлениях и планах на следующий раз. Можно использовать вымышленную историю.",
+      "goal": "Связные фразы о прошлом, впечатлении и будущем, причины и временные связки.",
+      "outcomes": [
+        "en.a2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_story_dialogue.01",
+          "kind": "study",
+          "instruction": "У рассказа может быть простой порядок: когда и где это было, что случилось, как ты себя чувствовал, что собираешься сделать в следующий раз. Например: Last weekend I went to a museum. I enjoyed the visit because the paintings were interesting. Next time I'm going to take a friend. Не нужно повторять образец.",
+          "cue": "",
+          "stimulus": "When and where → What happened → How you felt → Next time and why",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_story_dialogue.02",
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о недавней поездке или выходном дне. Отвечай несколькими связанными предложениями, объясняй причины. Можно всё придумать.",
+          "target": "en.a2.speaking.01.o02",
+          "task_id": "task.en.a2.speaking.01.o02.case.1",
+          "cues": [
+            "Where did you go recently, and what did you do there?",
+            "Did anything unexpected happen? What were you doing at the time?",
+            "How did you feel about the experience, and why?",
+            "What are you going to do differently next time?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Недавняя поездка или выходные. Расскажи, где был, что происходило, что случилось неожиданно, какое впечатление осталось и что хочешь сделать в следующий раз."
+        }
+      ]
+    }
+  ]
+}

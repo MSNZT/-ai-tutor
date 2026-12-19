@@ -1,0 +1,131 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "bridge_cafe",
+      "title": "Простой заказ в кафе",
+      "intro": "Привет! Прочитать простое меню, спросить цену, выбрать напиток и поблагодарить.",
+      "goal": "Прочитать простое меню, спросить цену, выбрать напиток и поблагодарить",
+      "outcomes": [
+        "en.a0.pragmatics.01.o02",
+        "en.a0.reading.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "bridge_cafe.01",
+          "kind": "study",
+          "instruction": "Посмотри на короткое меню: Water — вода, Tea — чай. Знак фунта перед числом показывает цену. Вода стоит два фунта, чай — пять. Когда будешь готов, продолжим.",
+          "cue": "",
+          "stimulus": "MENU\nWater — £2\nTea — £5",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Смотри на название напитка и число рядом."
+        },
+        {
+          "id": "bridge_cafe.02",
+          "kind": "read_choice",
+          "instruction": "Представь, что в другом кафе есть новое меню. Прочитай его и выбери цену чая.",
+          "cue": "",
+          "stimulus": "MENU\nTea — £3\nWater — £2",
+          "options": [
+            "2 фунта",
+            "3 фунта"
+          ],
+          "accept": [
+            "3 фунта"
+          ],
+          "hint": "Найди слово Tea, затем число рядом с ним."
+        },
+        {
+          "id": "bridge_cafe.03",
+          "kind": "model",
+          "instruction": "Если цена не указана, можно спросить How much is it? — «Сколько это стоит?». How much здесь помогает узнать цену. Послушай и повтори весь вопрос.",
+          "cue": "How much is it?",
+          "accept": [
+            "how much is it"
+          ]
+        },
+        {
+          "id": "bridge_cafe.04",
+          "kind": "recall",
+          "instruction": "Представь, что выбрал бутылку воды, но не видишь цену. Спроси продавца по-английски, сколько она стоит.",
+          "cue": "",
+          "accept": [
+            "how much is it"
+          ],
+          "reply": "Two pounds."
+        },
+        {
+          "id": "bridge_cafe.05",
+          "kind": "model",
+          "instruction": "Water — вода. Чтобы попросить воду, можно сказать Water, please — «Воду, пожалуйста». Повтори всю просьбу за мной.",
+          "cue": "Water, please.",
+          "accept": [
+            "water please"
+          ]
+        },
+        {
+          "id": "bridge_cafe.06",
+          "kind": "model",
+          "instruction": "Если хочется чаю, подойдёт Tea, please — «Чай, пожалуйста». Послушай и повтори всю просьбу.",
+          "cue": "Tea, please.",
+          "accept": [
+            "tea please"
+          ]
+        },
+        {
+          "id": "bridge_cafe.07",
+          "kind": "model",
+          "instruction": "В кафе сотрудник может спросить What would you like? — «Что бы вы хотели?». Пока запомним это как готовую вежливую фразу. Послушай и повтори весь вопрос.",
+          "cue": "What would you like?",
+          "accept": [
+            "what would you like"
+          ]
+        },
+        {
+          "id": "bridge_cafe.08",
+          "kind": "model",
+          "instruction": "Когда передают заказ, можно услышать Here you are — «Вот, держите». Послушай и повтори эту реплику.",
+          "cue": "Here you are.",
+          "accept": [
+            "here you are"
+          ]
+        },
+        {
+          "id": "bridge_cafe.09",
+          "kind": "model",
+          "instruction": "После получения заказа можно поблагодарить: Thank you — «Спасибо». Повтори оба слова вместе.",
+          "cue": "Thank you.",
+          "accept": [
+            "thank you"
+          ]
+        },
+        {
+          "id": "bridge_cafe.10",
+          "kind": "respond",
+          "instruction": "Теперь ты покупатель. Выбери напиток: воду или чай. Послушай вопрос сотрудника и закажи выбранный напиток по-английски.",
+          "cue": "What would you like?",
+          "accept": [
+            "water please",
+            "tea please"
+          ],
+          "reply": "Here you are."
+        },
+        {
+          "id": "bridge_cafe.11",
+          "kind": "recall",
+          "instruction": "Представь, что тебе передали выбранный напиток. Поблагодари сотрудника по-английски.",
+          "cue": "",
+          "accept": [
+            "thank you"
+          ]
+        }
+      ]
+    }
+  ]
+}

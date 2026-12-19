@@ -1,0 +1,1182 @@
+{
+  "schema_version": 3,
+  "route_id": "b2.arguments.v1",
+  "level": "B2",
+  "phase": "b2.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b2_argument_argument",
+      "title": "Аргумент и контраргумент",
+      "intro": "Разберём тему «Аргумент и контраргумент». В конце потренируемся в разговоре.",
+      "goal": "Аргумент и контраргумент",
+      "outcomes": [
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_argument.01",
+          "kind": "study",
+          "instruction": "У аргумента есть тезис, основание и объяснение механизма. Free buses could reduce car use if services are reliable. Could обозначает возможный эффект, а if задаёт условие. Конкретный пример помогает представить механизм, но сам по себе не доказывает общий вывод. На возражение сначала ответь по существу: That's a valid concern, but… Затем уточни, какие данные или условия изменили бы твою позицию.",
+          "cue": "",
+          "stimulus": "Claim: free buses may reduce car use.\nReason: lower travel costs.\nLimitation: reliable service matters.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_argument.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "A city is considering free buses. Which argument explains a mechanism and acknowledges a condition?",
+          "options": [
+            "Free buses may reduce car use if frequent routes make them a practical alternative.",
+            "Free buses always eliminate congestion because everyone likes free things.",
+            "Free buses are a good idea because they are a good idea."
+          ],
+          "accept": [
+            "Free buses may reduce car use if frequent routes make them a practical alternative."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_argument.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "What is your position on free public transport?",
+            "How exactly would that reduce car use?",
+            "Wouldn't taxpayers still have to cover the cost?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты участвуешь в открытом обсуждении бесплатного городского транспорта. Расходы и эффект пока не измерены."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_compromise",
+      "title": "Компромисс и интересы сторон",
+      "intro": "Разберём тему «Компромисс и интересы сторон». В конце потренируемся в разговоре.",
+      "goal": "Компромисс и интересы сторон",
+      "outcomes": [
+        "en.b2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_compromise.01",
+          "kind": "study",
+          "instruction": "Позиция — это то, чего человек просит. Интерес — причина этой просьбы. We need the room at ten может означать, что важен именно утренний час, либо что позже придёт меньше участников. Сначала уточни ограничения: Is ten essential, or could you start later? Затем предложи условный обмен: If we move our session, could you finish by noon? В конце проверь, что договорённость понята одинаково: So we're agreed that… Is that right?",
+          "cue": "",
+          "stimulus": "Position: We need the room at ten.\nInterest: our guests leave at noon.\nConditional offer: If…, could…?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_compromise.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Team A needs the room before noon. Team B can start later but needs two uninterrupted hours. What is a workable option?",
+          "options": [
+            "Give both teams the room at 10 and let them sort it out.",
+            "Ask A to finish before noon and reserve two continuous hours for B afterwards.",
+            "Give B only one hour because A asked first."
+          ],
+          "accept": [
+            "Ask A to finish before noon and reserve two continuous hours for B afterwards."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_compromise.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.1",
+          "cues": [
+            "We were hoping to use the hall at ten. Why does your team need it then?",
+            "We could start later, but we need two uninterrupted hours.",
+            "That sounds possible. Can you confirm the arrangement?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Один зал свободен с 9 до 15. Твоей команде нужно два часа до полудня. Другая команда хочет два часа подряд."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_past_habits",
+      "title": "Would для прошлых привычек",
+      "intro": "Разберём тему «Would для прошлых привычек». В конце потренируемся в разговоре.",
+      "goal": "Would для прошлых привычек",
+      "outcomes": [
+        "en.b2.grammar.05.o01",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_past_habits.01",
+          "kind": "study",
+          "instruction": "Would с обычным глаголом может описывать повторявшееся действие в прошлом, если прошлый период уже задан: When I was at school, we would meet after class. Used to подходит и для прошлых действий, и для состояний: I used to live nearby. Для состояния live, know или like в таком значении обычно выбираем used to, а не habitual would. Если событие произошло один раз, нужен Past Simple.",
+          "cue": "",
+          "stimulus": "When I was a child, we would visit my aunt every Sunday.\nI used to live near her.\nLast Sunday I visited her once.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_past_habits.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Choose the natural description of a repeated past action and a past state.",
+          "options": [
+            "I would know the neighbours and visited them once every week.",
+            "I used to know the neighbours, and we would visit them every Sunday.",
+            "I would live next door last year and would move on one particular day."
+          ],
+          "accept": [
+            "I used to know the neighbours, and we would visit them every Sunday."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_past_habits.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "What did you regularly do after school when you were younger?",
+            "Where did you live back then?",
+            "What changed that routine?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Расскажи о вымышленных или своих школьных годах: регулярное действие, прежнее состояние, одно изменение."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_adverb_focus",
+      "title": "Положение наречия и смысловой фокус",
+      "intro": "Разберём тему «Положение наречия и смысловой фокус». В конце потренируемся в разговоре.",
+      "goal": "Положение наречия и смысловой фокус",
+      "outcomes": [
+        "en.b2.grammar.05.o02",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_adverb_focus.01",
+          "kind": "study",
+          "instruction": "Наречия фокуса, focusing adverbs, выделяют определённую часть фразы. Only Maya checked the report означает, что никто другой не проверил отчёт. Maya only checked the report может подчёркивать, что она только проверила его, не исправляла. Maya checked only the report ограничивает объект. В речи интонация тоже помогает определить фокус, поэтому в неоднозначном контексте лучше перестроить предложение явно.",
+          "cue": "",
+          "stimulus": "Only Maya checked the report.\nMaya checked only the report.\nEven Maya checked it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_adverb_focus.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Maya checked the report but not the spreadsheet. Which sentence limits the object?",
+          "options": [
+            "Only Maya checked the report.",
+            "Maya checked only the report.",
+            "Even Maya checked the report."
+          ],
+          "accept": [
+            "Maya checked only the report."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_adverb_focus.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "Was Maya the only person who checked anything?",
+            "Did Leo fix the spreadsheet?",
+            "Was everyone expected to check something?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты уточняешь результаты работы команды. Maya проверила только отчёт; Leo проверил и таблицу, но ничего не исправлял."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_gradable",
+      "title": "Gradable и non-gradable adjectives",
+      "intro": "Разберём тему «Gradable и non-gradable adjectives». В конце потренируемся в разговоре.",
+      "goal": "Gradable и non-gradable adjectives",
+      "outcomes": [
+        "en.b2.grammar.05.o03",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_gradable.01",
+          "kind": "study",
+          "instruction": "Gradable adjectives обозначают степень признака: cold, tired, useful. С ними обычны very, quite, rather. Extreme или absolute adjectives часто сочетаются с absolutely, completely, totally: absolutely exhausted, completely impossible. Really подходит во многих случаях. Это не абсолютный запрет: конкретное значение и контекст могут менять сочетаемость. Лучше запоминать естественные пары и различать буквальное значение и усиление.",
+          "cue": "",
+          "stimulus": "very tired / absolutely exhausted\nrather difficult / completely impossible\nreally useful / really amazing",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_gradable.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "A task is difficult but still possible. Which wording best matches that meaning?",
+          "options": [
+            "It's absolutely impossible, but everyone can do it.",
+            "It's rather difficult, but it's manageable.",
+            "It's completely impossible because it needs some effort."
+          ],
+          "accept": [
+            "It's rather difficult, but it's manageable."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_gradable.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "How difficult was the route?",
+            "How cold did it feel at the top?",
+            "Would you say it was impossible for beginners?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты обсуждаешь тяжёлый, но выполнимый поход. Погода очень холодная, а к вечеру вы сильно устали."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_generic_articles",
+      "title": "Артикли при обобщении",
+      "intro": "Разберём тему «Артикли при обобщении». В конце потренируемся в разговоре.",
+      "goal": "Артикли при обобщении",
+      "outcomes": [
+        "en.b2.grammar.05.o04",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_generic_articles.01",
+          "kind": "study",
+          "instruction": "Для обобщения часто употребляют множественное число без артикля: Libraries provide access to information. Неисчисляемые существительные тоже часто идут без артикля: Education matters. A или an с единственным числом представляет типичного представителя: A library can serve as a community centre. The нужен для конкретной известной группы, а в некоторых формальных классификациях обозначает вид: The tiger is endangered. Выбор зависит от смысла, а не только от числа.",
+          "cue": "",
+          "stimulus": "Libraries are useful.\nA library can be a meeting place.\nThe library near the station closes at six.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_generic_articles.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Choose a general claim about education, not a particular course.",
+          "options": [
+            "The education we received last year was useful.",
+            "Education can improve access to employment.",
+            "An education in this exact programme ended yesterday."
+          ],
+          "accept": [
+            "Education can improve access to employment."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_generic_articles.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "Why do libraries matter in general?",
+            "What can a typical library offer besides books?",
+            "What about the library near the station?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты обсуждаешь роль библиотек и образования в городе. Говори сначала в общем, затем о конкретной библиотеке возле станции."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_complex_comparison",
+      "title": "Сложные сравнительные конструкции",
+      "intro": "Разберём тему «Сложные сравнительные конструкции». В конце потренируемся в разговоре.",
+      "goal": "Сложные сравнительные конструкции",
+      "outcomes": [
+        "en.b2.grammar.05.o05",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_complex_comparison.01",
+          "kind": "study",
+          "instruction": "Far, considerably и slightly уточняют степень сравнительной формы: considerably cheaper, slightly more reliable. As…as выражает равенство, not nearly as…as — заметное отставание. The more… the more… описывает связанную зависимость: The more often buses run, the more convenient they become. Это не доказательство причинности; если связь пока лишь предполагается, добавь may или could.",
+          "cue": "",
+          "stimulus": "considerably cheaper\nnot nearly as convenient as\nThe more frequently…, the easier…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_complex_comparison.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Option A costs £100; B costs £105. Which describes the price difference accurately?",
+          "options": [
+            "B is considerably more expensive than A.",
+            "B is slightly more expensive than A.",
+            "B is not nearly as expensive as A."
+          ],
+          "accept": [
+            "B is slightly more expensive than A."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_complex_comparison.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.2",
+          "cues": [
+            "Is plan B much more expensive?",
+            "What is the main difference in convenience?",
+            "How might frequency influence demand?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты сравниваешь два вымышленных плана: A стоит 100 фунтов и идёт раз в час; B стоит 105 фунтов и идёт каждые 15 минут."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_concession",
+      "title": "Even though и even if",
+      "intro": "Разберём тему «Even though и even if». В конце потренируемся в разговоре.",
+      "goal": "Even though и even if",
+      "outcomes": [
+        "en.b2.grammar.06.o01",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_concession.01",
+          "kind": "study",
+          "instruction": "Even though вводит реальный или принятый в контексте факт: Even though it was raining, we went out. Even if вводит гипотетическое условие: Even if it rains tomorrow, we'll go out. Even if не утверждает, что дождь обязательно будет. В обсуждении это различие особенно важно, когда признаёшь возражение или говоришь о возможных рисках.",
+          "cue": "",
+          "stimulus": "Even though the pilot was expensive, it was useful.\nEven if the next pilot is expensive, we may still run it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_concession.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "The weather tomorrow is unknown, but the decision to go is firm. Choose the appropriate statement.",
+          "options": [
+            "Even though it rained tomorrow, we'll go.",
+            "Even if it rains tomorrow, we'll go.",
+            "Even though it rains tomorrow, it definitely rained."
+          ],
+          "accept": [
+            "Even if it rains tomorrow, we'll go."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_concession.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "Last year's event was expensive. Was it still useful?",
+            "We don't know if the venue will cost more next year. Would that change your plan?",
+            "What would you need before deciding?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Обсуждаешь вымышленное мероприятие. Прошлый пилот был дорогим, а расходы будущего пока неизвестны."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_purpose_result",
+      "title": "Цель и результат",
+      "intro": "Разберём тему «Цель и результат». В конце потренируемся в разговоре.",
+      "goal": "Цель и результат",
+      "outcomes": [
+        "en.b2.grammar.06.o02",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_purpose_result.01",
+          "kind": "study",
+          "instruction": "Для цели подходят in order to, so as to и so that: We changed the form so that users could complete it independently. Для результата — so…that, such…that или with the result that: The form was so confusing that many users gave up. So that может иметь и результативное значение, поэтому смотрим на контекст. Слово so само по себе не доказывает причинную связь.",
+          "cue": "",
+          "stimulus": "in order to reduce errors\nso that users could find the link\nso confusing that users gave up",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_purpose_result.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "The intention was to improve accessibility; actual results are not known. Which sentence expresses purpose?",
+          "options": [
+            "The form was so accessible that nobody needed help.",
+            "We simplified the form so that users could find the relevant information.",
+            "The change resulted in universal access."
+          ],
+          "accept": [
+            "We simplified the form so that users could find the relevant information."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_purpose_result.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "Why did you simplify the form?",
+            "What did you want people to be able to do?",
+            "Can we say the change eliminated errors?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты объясняешь изменение формы записи: цель — уменьшить ошибки, результаты пилота пока не собраны."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_paragraph_links",
+      "title": "Связность абзацев и регистр",
+      "intro": "Разберём тему «Связность абзацев и регистр». В конце потренируемся в разговоре.",
+      "goal": "Связность абзацев и регистр",
+      "outcomes": [
+        "en.b2.grammar.06.o03",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_paragraph_links.01",
+          "kind": "study",
+          "instruction": "Связки показывают отношение между идеями. However вводит контраст, therefore — вывод, in addition — добавление. Для связи абзацев можно повторить ключевое понятие или использовать this limitation, such a change, these findings. В официальном отчёте точность важнее красивых слов. В разговоре часто достаточно but, so или that said. Не ставь therefore, если следствие логически не вытекает из предыдущего утверждения.",
+          "cue": "",
+          "stimulus": "The pilot was small. However, the feedback was consistent.\nThis limitation should be addressed before expansion.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_paragraph_links.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "The first paragraph describes a promising result; the second explains why expansion is premature. Choose a coherent transition.",
+          "options": [
+            "Therefore, the result proves the service works everywhere.",
+            "However, the limited sample makes it too early to recommend expansion.",
+            "In addition, the small sample guarantees the same result in every city."
+          ],
+          "accept": [
+            "However, the limited sample makes it too early to recommend expansion."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_paragraph_links.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "How would you introduce the positive finding?",
+            "How would you connect that to the main limitation?",
+            "What conclusion follows from those two points?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Представляешь руководителю вымышленный пилот: отзывы хорошие, но участников было только двенадцать."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_society_words",
+      "title": "Общество, культура, образование и экология",
+      "intro": "Разберём тему «Общество, культура, образование и экология». В конце потренируемся в разговоре.",
+      "goal": "Общество, культура, образование и экология",
+      "outcomes": [
+        "en.b2.lexis.01.o02",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_society_words.01",
+          "kind": "study",
+          "instruction": "Когда говорим об общественных вопросах, полезны access to education, social inequality, cultural heritage, public funding и environmental impact. Access — возможность пользоваться чем-либо, а не гарантия результата. Preserve cultural heritage означает сохранять культурное наследие, reduce environmental impact — снижать воздействие на окружающую среду. В аргументации уточняй, какая группа получает пользу и какой возможен компромисс.",
+          "cue": "",
+          "stimulus": "access to education\nsocial inequality\ncultural heritage\npublic funding\nenvironmental impact",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_society_words.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "A museum wants to help visitors with low incomes attend exhibitions. Which phrase fits the goal?",
+          "options": [
+            "Protect environmental impact.",
+            "Improve access to cultural activities.",
+            "Increase barriers to participation."
+          ],
+          "accept": [
+            "Improve access to cultural activities."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_society_words.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "What should the city prioritise?",
+            "Why invest in cultural heritage at all?",
+            "How would you handle the limited budget and environmental concerns?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Город обсуждает финансирование библиотек и музеев. Денег недостаточно на все инициативы."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_collocations",
+      "title": "Коллокации и многозначность",
+      "intro": "Разберём тему «Коллокации и многозначность». В конце потренируемся в разговоре.",
+      "goal": "Коллокации и многозначность",
+      "outcomes": [
+        "en.b2.lexis.02.o02",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_collocations.01",
+          "kind": "study",
+          "instruction": "Collocations — привычные сочетания: raise a concern, address an issue, meet a requirement, reach a decision. Слово issue может означать проблему, тему или выпуск журнала, а address — адрес либо действие: address a problem. Поэтому не переводи слово отдельно от фразы. Raise a concern значит обозначить опасение, а address a concern — рассмотреть его и принять меры.",
+          "cue": "",
+          "stimulus": "raise a concern / address a concern\nmeet a requirement / reach a decision\nan issue of a magazine",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_collocations.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "A colleague has pointed out a risk. What should the team do next?",
+          "options": [
+            "Meet a concern.",
+            "Address the concern.",
+            "Reach the concern."
+          ],
+          "accept": [
+            "Address the concern."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_collocations.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "What did the user bring up?",
+            "What should the team do about it?",
+            "When can we make a final choice?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Обсуждаешь проект с коллегой: пользователь указал на проблему доступности, а решение ещё не принято."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_idioms",
+      "title": "Идиомы и фразовые глаголы",
+      "intro": "Разберём тему «Идиомы и фразовые глаголы». В конце потренируемся в разговоре.",
+      "goal": "Идиомы и фразовые глаголы",
+      "outcomes": [
+        "en.b2.lexis.02.o03",
+        "en.b2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_idioms.01",
+          "kind": "study",
+          "instruction": "Bring up an issue — поднять вопрос, rule out an option — исключить вариант, work out a solution — найти решение, follow up on a request — вернуться к запросу. Идиома be on the same page значит одинаково понимать ситуацию, а not set in stone — ещё не окончательно решено. Идиомы подходят не всегда: в официальной инструкции буквальная формулировка может быть яснее.",
+          "cue": "",
+          "stimulus": "bring up / rule out / work out / follow up on\nbe on the same page\nnot set in stone",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_idioms.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "The proposed date can still change. Which expression fits?",
+          "options": [
+            "The date is not set in stone.",
+            "The date has been ruled out completely.",
+            "We are on the same page about an irreversible date."
+          ],
+          "accept": [
+            "The date is not set in stone."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_idioms.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.1",
+          "cues": [
+            "Can I raise an issue about the venue?",
+            "The main hall is already booked. What should we do?",
+            "Is the date fixed?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Команда обсуждает предварительный план мероприятия. Дата гибкая, один зал недоступен, решение ещё ищут."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_register_words",
+      "title": "Лексика и регистр",
+      "intro": "Разберём тему «Лексика и регистр». В конце потренируемся в разговоре.",
+      "goal": "Лексика и регистр",
+      "outcomes": [
+        "en.b2.lexis.02.o04",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_register_words.01",
+          "kind": "study",
+          "instruction": "Регистр — выбор выражений с учётом отношений, цели и ситуации. Can you send me the file? обычно подходит знакомому коллеге. Could you send me the file by Friday? нейтрально и вежливо. I would appreciate it if you could provide the document by Friday подходит формальному запросу. При этом формальный стиль не требует длинных слов: ясный короткий запрос часто лучше перегруженного.",
+          "cue": "",
+          "stimulus": "send / provide\nfind out / establish\nask for / request\nhelp / assistance",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_register_words.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Write a polite first message to an external organisation asking for a document.",
+          "options": [
+            "Hey, send it over now.",
+            "Could you provide a copy of the document by Friday?",
+            "I demand that you give me the thing immediately."
+          ],
+          "accept": [
+            "Could you provide a copy of the document by Friday?"
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_register_words.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "How would you ask a close colleague for the file?",
+            "How would you ask a new external contact?",
+            "Why not use very complicated vocabulary?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужно попросить копию документа у знакомого коллеги и у внешней организации."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_evidence_limits",
+      "title": "Аргумент, подтверждение и ограничения",
+      "intro": "Разберём тему «Аргумент, подтверждение и ограничения». В конце потренируемся в разговоре.",
+      "goal": "Аргумент, подтверждение и ограничения",
+      "outcomes": [
+        "en.b2.reading.02.o02",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_evidence_limits.01",
+          "kind": "study",
+          "instruction": "При чтении различай claim, evidence и limitation. Тезис — то, что автор утверждает. Доказательство или данные — основание, которое можно проверить. Ограничение показывает, чего данные не позволяют заключить. Например, опрос двадцати добровольцев может описывать их предпочтения, но не обязательно мнение всего города. Важно оценить не только правдоподобие тезиса, но и качество его обоснования.",
+          "cue": "",
+          "stimulus": "A survey of 20 volunteers found that 16 preferred online booking. The author concludes that all city residents prefer online booking.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_evidence_limits.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "What is the main weakness in the conclusion?",
+          "options": [
+            "The survey proves nobody likes online booking.",
+            "The conclusion generalises from a small self-selected sample to all residents.",
+            "The author must be correct because 16 is more than half of 20."
+          ],
+          "accept": [
+            "The conclusion generalises from a small self-selected sample to all residents."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_evidence_limits.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.2",
+          "cues": [
+            "What does the survey actually show?",
+            "Does it prove that all residents prefer it?",
+            "What evidence would strengthen the claim?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Редактор просит оценить вымышленную статью. Опрос 20 добровольцев, 16 предпочли онлайн-запись; других данных нет."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_essay",
+      "title": "Структура аргументированного эссе",
+      "intro": "Разберём тему «Структура аргументированного эссе». В конце потренируемся в разговоре.",
+      "goal": "Структура аргументированного эссе",
+      "outcomes": [
+        "en.b2.writing.01.o01",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_essay.01",
+          "kind": "study",
+          "instruction": "Аргументированное эссе обычно начинается с постановки вопроса и позиции автора. Каждый основной абзац развивает один аргумент: тезис, объяснение и пример. Отдельно можно признать сильное возражение и показать, как оно влияет на позицию. В заключении подведи итог без нового необъяснённого аргумента. Сочетания One reason is…, Admittedly…, Nevertheless… помогают обозначить логику, но не заменяют её.",
+          "cue": "",
+          "stimulus": "Introduction: position\nBody: reason, explanation, example\nCounterargument and response\nConclusion: qualified position",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_essay.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Which outline is logically organised for an essay about remote work?",
+          "options": [
+            "List unrelated opinions; introduce the thesis only in the final sentence.",
+            "State a position; develop reasons; consider a counterargument; draw a qualified conclusion.",
+            "State a position; repeat it in every paragraph without explaining why."
+          ],
+          "accept": [
+            "State a position; develop reasons; consider a counterargument; draw a qualified conclusion."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_essay.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "What's your position on hybrid work?",
+            "What's one reason and a concrete example?",
+            "What about new employees who need mentoring?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты готовишь эссе о гибридной работе. Обсуди позицию, причину и возражение коллеги. Самостоятельное письмо будет отдельной задачей."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_formal_complaint",
+      "title": "Обзор и официальная жалоба",
+      "intro": "Разберём тему «Обзор и официальная жалоба». В конце потренируемся в разговоре.",
+      "goal": "Обзор и официальная жалоба",
+      "outcomes": [
+        "en.b2.writing.01.o02",
+        "en.b2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_formal_complaint.01",
+          "kind": "study",
+          "instruction": "В обзоре опиши опыт, оцени сильные и слабые стороны и обоснуй рекомендацию. В жалобе важны проверяемые факты, ожидаемая услуга, несоответствие и разумная просьба: I am writing regarding…, I was charged…, I would appreciate a refund of…. Избегай оскорблений и утверждений о намерениях компании. Вежливый тон не мешает быть конкретным и твёрдым.",
+          "cue": "",
+          "stimulus": "Review: context, assessment, recommendation.\nComplaint: facts, discrepancy, requested remedy.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_formal_complaint.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "You booked a quiet room but were given a noisy room. Which opening suits a formal complaint?",
+          "options": [
+            "Your staff are terrible and deliberately ruined my trip.",
+            "I am writing regarding my booking of a quiet room, which was not provided on arrival.",
+            "I had some kind of issue and you should know what I mean."
+          ],
+          "accept": [
+            "I am writing regarding my booking of a quiet room, which was not provided on arrival."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_formal_complaint.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.1",
+          "cues": [
+            "Could you explain what went wrong with your booking?",
+            "We can't offer another room tonight. What would you like us to do?",
+            "How would you describe the hotel in a review?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты обращаешься в гостиницу: обещали тихий номер, фактически он выходил на шумную улицу; нужны решение и срок."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_revision",
+      "title": "Редактирование логики и стиля",
+      "intro": "Разберём тему «Редактирование логики и стиля». В конце потренируемся в разговоре.",
+      "goal": "Редактирование логики и стиля",
+      "outcomes": [
+        "en.b2.writing.01.o04",
+        "en.b2.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_revision.01",
+          "kind": "study",
+          "instruction": "Редактирование лучше делать в два прохода. Сначала проверь содержание: цель, аргументы, точность фактов, отсутствие противоречий. Потом язык: регистр, ясность, повторения и связки. Everybody loved the trial — слишком сильное обобщение, если положительно ответили 15 из 20. A more precise version is Fifteen of the twenty respondents rated the trial positively. Не заменяй простой текст сложным только ради формальности.",
+          "cue": "",
+          "stimulus": "Original: Everybody loved the pilot. So it's obviously perfect.\nData: 15 of 20 respondents rated it positively.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_revision.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Which revision preserves the evidence and avoids an unjustified conclusion?",
+          "options": [
+            "Everyone agreed the pilot was flawless.",
+            "Fifteen of the twenty respondents rated the pilot positively, but further feedback is needed.",
+            "The trial failed because five people did not give positive ratings."
+          ],
+          "accept": [
+            "Fifteen of the twenty respondents rated the pilot positively, but further feedback is needed."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_revision.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.2",
+          "cues": [
+            "What's wrong with saying everybody loved it?",
+            "How would you rewrite that sentence?",
+            "What conclusion would you add?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты редактируешь письмо руководителю: 15 из 20 участников дали положительную оценку. Причины остальных оценок неизвестны."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_politeness",
+      "title": "Вежливость и степень прямоты",
+      "intro": "Разберём тему «Вежливость и степень прямоты». В конце потренируемся в разговоре.",
+      "goal": "Вежливость и степень прямоты",
+      "outcomes": [
+        "en.b2.pragmatics.01.o01",
+        "en.b2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_politeness.01",
+          "kind": "study",
+          "instruction": "Вежливость зависит от отношений и нагрузки просьбы. Can you open the window? подходит обычной ситуации. Would you mind opening the window? мягче; после mind используем форму с ing. Для более сложной просьбы полезно назвать причину и дать возможность отказаться: Would it be possible to move the meeting? I have another appointment. Излишняя косвенность иногда мешает понять, что именно нужно.",
+          "cue": "",
+          "stimulus": "Can you…?\nWould you mind doing…?\nWould it be possible to…?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_politeness.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "You need a supervisor you hardly know to move a meeting. Which is polite and clear?",
+          "options": [
+            "Move the meeting. I don't have time.",
+            "Would it be possible to move our meeting to Thursday? I have a conflicting appointment.",
+            "It would be nice if things were different somehow."
+          ],
+          "accept": [
+            "Would it be possible to move our meeting to Thursday? I have a conflicting appointment."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_politeness.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.1",
+          "cues": [
+            "You wanted to discuss the meeting time?",
+            "Thursday morning is difficult for me.",
+            "Friday at eleven works. Is that all right?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Попроси руководителя перенести встречу; у тебя другая запись, четверг подходит, но у руководителя могут быть свои ограничения."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_discussion_management",
+      "title": "Управление обсуждением",
+      "intro": "Разберём тему «Управление обсуждением». В конце потренируемся в разговоре.",
+      "goal": "Управление обсуждением",
+      "outcomes": [
+        "en.b2.pragmatics.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_discussion_management.01",
+          "kind": "study",
+          "instruction": "В сложном обсуждении полезно явно управлять ходом разговора. Could we hear your view on this? приглашает участника. If I understand correctly… проверяет понимание. So far, we agree that… подводит итог, не приписывая согласие там, где его нет. Before we move on, can we clarify… возвращает к нерешённому вопросу. Старайся отделять собственное мнение от роли ведущего.",
+          "cue": "",
+          "stimulus": "Could we hear your view?\nIf I understand correctly…\nSo far, we agree…\nBefore we move on…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_discussion_management.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "Two participants disagree about cost but both want a reliable service. Which summary is neutral?",
+          "options": [
+            "Everyone agrees that the expensive plan is best.",
+            "Both want a reliable service; the cost remains unresolved.",
+            "The person worried about cost clearly doesn't care about quality."
+          ],
+          "accept": [
+            "Both want a reliable service; the cost remains unresolved."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_discussion_management.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.pragmatics.01.o02",
+          "task_id": "task.en.b2.pragmatics.01.o02.case.1",
+          "cues": [
+            "Mira wants the most reliable option, but Jon thinks it may cost too much. Can you summarise?",
+            "I haven't heard what the support team thinks.",
+            "We're running out of time. What should happen next?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты ведёшь обсуждение. Mira хочет надёжную систему, Jon беспокоится о расходах. Оба хотят избежать сбоев."
+        }
+      ]
+    },
+    {
+      "id": "b2_argument_mediate_views",
+      "title": "Нейтральная передача позиций",
+      "intro": "Разберём тему «Нейтральная передача позиций». В конце потренируемся в разговоре.",
+      "goal": "Нейтральная передача позиций",
+      "outcomes": [
+        "en.b2.pragmatics.02.o02",
+        "en.b2.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "b2_argument_mediate_views.01",
+          "kind": "study",
+          "instruction": "В медиации не нужно выбирать победителя. X is concerned about… описывает опасение, Y emphasises… — приоритет, both agree that… — только реально общее. Избегай оценочных слов вроде obviously wrong, если передаёшь чужое мнение. Затем сформулируй вопрос или вариант, который стороны могут обсудить: Could we explore an option that…? Не называй предложение согласованным, пока его не приняли.",
+          "cue": "",
+          "stimulus": "Mira emphasises accessibility.\nJon is concerned about cost.\nBoth want reliable service.\nCould we explore…?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить значение, правило или попросить дополнительный пример."
+        },
+        {
+          "id": "b2_argument_mediate_views.02",
+          "kind": "read_choice",
+          "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант.",
+          "cue": "",
+          "stimulus": "A wants evening classes; B worries about staff schedules. Which statement mediates neutrally?",
+          "options": [
+            "A is right and B is just being difficult.",
+            "A values evening access, while B is concerned about staffing. A small trial could help clarify demand and costs.",
+            "Both have agreed to evening classes every day."
+          ],
+          "accept": [
+            "A values evening access, while B is concerned about staffing. A small trial could help clarify demand and costs."
+          ],
+          "hint": "Сопоставь варианты с только что разобранным смыслом и контекстом."
+        },
+        {
+          "id": "b2_argument_mediate_views.03",
+          "kind": "conversation",
+          "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.2",
+          "cues": [
+            "Could you explain what each side is asking for?",
+            "Do they have any shared interests?",
+            "What could we propose for further discussion?"
+          ],
+          "closing": "",
+          "hint": "Используй подходящие выражения из урока; не обязательно повторять образцы дословно.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты передаёшь позиции двух групп: учащимся нужны вечерние занятия, преподаватели беспокоятся о нагрузке. Обе группы хотят, чтобы курс оставался доступным и устойчивым. Решения нет."
+        }
+      ]
+    }
+  ]
+}

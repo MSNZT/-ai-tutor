@@ -1,0 +1,828 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "c1.integration.v1",
+  "phase": "c1.phase.04",
+  "skills": [
+    {
+      "id": "skill.c1.integration.precision_choice",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.06.o01",
+      "label": "Точный выбор конструкции без подсказки",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.self_edit",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.06.o02",
+      "label": "Самостоятельная грамматическая редактура",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.extended_listening",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.01.o01",
+      "label": "Длинная естественная речь: структура и аргумент",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.accent_tempo",
+      "kind": "phonology",
+      "outcome": "en.c1.phonology.02.o01",
+      "label": "Разные темпы, акценты и восстановление смысла",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.spontaneous_fluency",
+      "kind": "phonology",
+      "outcome": "en.c1.phonology.02.o02",
+      "label": "Понятная спонтанная речь без заученного текста",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.source_synthesis",
+      "kind": "pragmatic",
+      "outcome": "en.c1.integration.01.o01",
+      "label": "Синтез новых материалов с ограничениями",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.defend_recommendation",
+      "kind": "pragmatic",
+      "outcome": "en.c1.integration.01.o02",
+      "label": "Устная защита рекомендации",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.integration.written_synthesis",
+      "kind": "pragmatic",
+      "outcome": "en.c1.integration.01.o03",
+      "label": "Развёрнутый письменный синтез для адресата",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "c1_integration_precision_choice.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.precision_choice"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_precision_choice.02",
+      "mode": "written_reception",
+      "variants": {
+        "Had the missing records been retained, a fuller comparison would be possible now; the available evidence does not establish causation.": [
+          "skill.c1.integration.precision_choice"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_self_edit.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.self_edit"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_self_edit.02",
+      "mode": "written_reception",
+      "variants": {
+        "Having examined the pilot figures, the panel recommended a further test. The objectives are to reduce waiting times, improve access and protect privacy. The effect on newcomers remains unknown.": [
+          "skill.c1.integration.self_edit"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_extended_listening.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.extended_listening"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_extended_listening.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.extended_listening"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_accent_tempo.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.accent_tempo"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_accent_tempo.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.accent_tempo"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_spontaneous_fluency.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.spontaneous_fluency"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_spontaneous_fluency.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.spontaneous_fluency"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_source_synthesis.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.source_synthesis"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_source_synthesis.02",
+      "mode": "written_reception",
+      "variants": {
+        "Bookings increased, but attendance, total support workload and the extent of access barriers remain unclear.": [
+          "skill.c1.integration.source_synthesis"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_defend_recommendation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.defend_recommendation"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_defend_recommendation.02",
+      "mode": "written_reception",
+      "variants": {
+        "Conduct a comparative trial while retaining a phone alternative; measure access, assistance and successful completion across groups.": [
+          "skill.c1.integration.defend_recommendation"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_written_synthesis.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.integration.written_synthesis"
+        ]
+      }
+    },
+    {
+      "step": "c1_integration_written_synthesis.02",
+      "mode": "written_reception",
+      "variants": {
+        "This report considers whether to expand flexible evening sessions. Demand among existing members is encouraging, but attendance, staffing feasibility and outcomes require further examination.": [
+          "skill.c1.integration.written_synthesis"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "c1_integration_precision_choice.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Связывает утрату записей в прошлом с невозможностью полного сравнения сейчас; естественный выбор формы.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Связывает утрату записей в прошлом с невозможностью полного сравнения сейчас; естественный выбор формы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет возможное улучшение, но ограничивает причинный вывод; допустимы разные формы hedging.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Сохраняет возможное улучшение, но ограничивает причинный вывод; допустимы разные формы hedging.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Ясно выделяет недостающие записи и предлагает проверку без придуманного результата.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Ясно выделяет недостающие записи и предлагает проверку без придуманного результата.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_self_edit.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выявляет dangling participle и непараллельное перечисление.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Выявляет dangling participle и непараллельное перечисление.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Исправляет субъект и три параллельных цели, не меняет решение комиссии.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Исправляет субъект и три параллельных цели, не меняет решение комиссии.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет отсутствие доказательства эффекта для новых участников.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Сохраняет отсутствие доказательства эффекта для новых участников.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_extended_listening.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт начальное наблюдение о времени.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Передаёт начальное наблюдение о времени.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет исключение незавершённых заявок и дополнительный источник.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Объясняет исключение незавершённых заявок и дополнительный источник.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет результат в узкой области и необходимость более широкого измерения.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Сохраняет результат в узкой области и необходимость более широкого измерения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_accent_tempo.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Уточняет конкретное число и предлагает подтверждение.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Уточняет конкретное число и предлагает подтверждение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает предварительный и окончательный график.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Различает предварительный и окончательный график.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Просит альтернативный способ передачи важной детали без негативного суждения об акценте.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Просит альтернативный способ передачи важной детали без негативного суждения об акценте.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_spontaneous_fluency.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт обе стороны и условную рекомендацию; не измеряет длительность или акустику.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Передаёт обе стороны и условную рекомендацию; не измеряет длительность или акустику.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Понятно описывает доступ к услуге без заданного слова.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Понятно описывает доступ к услуге без заданного слова.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Переформулирует главный вывод и сохраняет условие.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Переформулирует главный вывод и сохраняет условие.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_source_synthesis.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает рост бронирований, интервью ограниченной группы и число операций у стойки.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Различает рост бронирований, интервью ограниченной группы и число операций у стойки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет совместимость показателей, не распространяет интервью на всех.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Объясняет совместимость показателей, не распространяет интервью на всех.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает данные о посещении, общей поддержке и барьерах, желательно сопоставимые группы.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Предлагает данные о посещении, общей поддержке и барьерах, желательно сопоставимые группы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует условное решение, не утверждает доказанный общий эффект.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Формулирует условное решение, не утверждает доказанный общий эффект.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_defend_recommendation.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Структурирует выступление, точно передаёт 84/120 и 36, три недели, отсутствие сравнения; предлагает решение.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Структурирует выступление, точно передаёт 84/120 и 36, три недели, отсутствие сравнения; предлагает решение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает большинство и доступ для всех; не выдумывает потребности 36 участников.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Различает большинство и доступ для всех; не выдумывает потребности 36 участников.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Признаёт экономию как фактор, требует учёта доступности и полной стоимости.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Признаёт экономию как фактор, требует учёта доступности и полной стоимости.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Называет проверяемые условия изменения позиции, учитывает альтернативную поддержку.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Называет проверяемые условия изменения позиции, учитывает альтернативную поддержку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_integration_written_synthesis.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Определяет задачу, точно различает 104/160, 72 брони, 49 посещений и интервью персонала.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Определяет задачу, точно различает 104/160, 72 брони, 49 посещений и интервью персонала.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Указывает повторные посещения, два сайта, шесть недель, отсутствие данных о новых людях и учебных результатах.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Указывает повторные посещения, два сайта, шесть недель, отсутствие данных о новых людях и учебных результатах.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает ограниченный план и критерии спроса, кадровой нагрузки и результата.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Предлагает ограниченный план и критерии спроса, кадровой нагрузки и результата.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Структурирует текст с последовательностью цель — данные — ограничения — рекомендация, сохраняет деловой регистр.",
+        "retry_ru": "Попробуй уточнить ответ, сохраняя смысл. Структурирует текст с последовательностью цель — данные — ограничения — рекомендация, сохраняет деловой регистр.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "c1_integration_precision_choice": "Сегодня соберём изученную грамматику в единую систему. Будем выбирать форму по смыслу, а не искать в задании название правила.",
+      "c1_integration_self_edit": "Возьмём связный английский текст без списка ошибок и отредактируем его так, чтобы смысл и стиль остались прежними.",
+      "c1_integration_extended_listening": "Подготовимся понимать длинное выступление даже тогда, когда говорящий делает отступления, уточняет себя и возвращается к прежней мысли.",
+      "c1_integration_accent_tempo": "Научимся справляться с незнакомым звучанием английского и вежливо уточнять именно тот фрагмент, который оказался непонятен.",
+      "c1_integration_spontaneous_fluency": "Потренируем связную речь с естественными паузами и переформулированием. Важно, чтобы собеседнику было легко следить за мыслью.",
+      "c1_integration_source_synthesis": "Сопоставим несколько новых источников, которые по-разному описывают одно изменение, и выведем из них осторожный общий вывод.",
+      "c1_integration_defend_recommendation": "Теперь представь, что тебе нужно обосновать решение перед комиссией и ответить на вопросы, которые заранее не были предусмотрены.",
+      "c1_integration_written_synthesis": "В последнем уроке соберём точную лексику, грамматику, работу с источниками и аргументацию в цельный письменный материал."
+    },
+    "summaries": {
+      "c1_integration_precision_choice": "Выбор грамматической формы начинается с намерения и временной логики. Сложная конструкция уместна, если она делает смысл точнее, а не просто выглядит сложнее.",
+      "c1_integration_self_edit": "При самостоятельной редактуре сначала сохраняй мысль автора. Исправляй субъект, временные связи, отсылки и параллельные конструкции; не заменяй неизвестное доказанным.",
+      "c1_integration_extended_listening": "В длинной речи отслеживай тезис, основания, отступления и уточнения. Текстовая подготовка помогает понять стратегию, но ещё не подтверждает восприятие естественного темпа.",
+      "c1_integration_accent_tempo": "Понимание разных акцентов требует реальных записей. Сегодня отработали стратегии восстановления смысла; не нужно имитировать акцент или угадывать важные детали.",
+      "c1_integration_spontaneous_fluency": "Связная речь требует смысловой организации, а не максимальной скорости. Паузы и переформулирование естественны. Фактическая понятность должна оцениваться по записи, а не по транскрипции.",
+      "c1_integration_source_synthesis": "Синтез связывает источники вокруг решения, но не стирает различия метрик и групп. Письменная практика не заменяет будущий перенос между аудио и текстом.",
+      "c1_integration_defend_recommendation": "Устная защита — аргументация с готовностью уточнять и менять позицию. Точно передавай данные, отвечай на возражения и называй условия пересмотра.",
+      "c1_integration_written_synthesis": "Развёрнутый синтез должен помогать адресату принять решение, сохраняя источники и ограничения. Следующий самостоятельный текст выполняется на новом материале, а не по готовому образцу."
+    },
+    "steps": {
+      "c1_integration_precision_choice.01": {
+        "instruction": "На C1 важен не максимальный набор сложных конструкций, а точность выбора. Сначала реши, что нужно выразить: нереализованное прошлое условие, нынешний результат, предположение или ограничение вывода. Mixed conditional подходит для связи разных времён; passive voice — когда важнее объект или результат; cleft sentence — для смыслового выделения; hedging — для ограничения уверенности. Например, If we had collected the missing records, we could compare the results now связывает прошлую возможность с сегодняшним результатом. Where the records exist, the results can be compared ограничивает область вывода и не утверждает обратного."
+      },
+      "c1_integration_precision_choice.02": {
+        "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки."
+      },
+      "c1_integration_precision_choice.03": {
+        "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно."
+      },
+      "c1_integration_self_edit.01": {
+        "instruction": "Self-editing — самостоятельная редактура. Сначала прочитай текст как адресат: понятен ли ход мысли? Затем проверь время и согласование, субъект причастного оборота, референцию, параллелизм и форму после глагола. Например, Having reviewed the figures, the board requested a second analysis — комиссия изучила данные. Having reviewed the figures, a second analysis was requested оставляет неясным исполнителя. Не превращай грамматическую правку в переписывание фактов; несколько вариантов могут быть одинаково удачными."
+      },
+      "c1_integration_self_edit.02": {
+        "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки."
+      },
+      "c1_integration_self_edit.03": {
+        "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно."
+      },
+      "c1_integration_extended_listening.01": {
+        "instruction": "В длинном устном тексте не нужно запоминать каждое слово. Выделяй тему, тезис, основания, оговорку и итог. Signposting — речевые ориентиры: that brings me to…, having said that…, the point is… Самоисправление I should qualify that может менять силу предыдущего вывода. Сейчас разберём письменную модель; естественный темп и непрерывное аудирование проверяются только на отдельной записи, без видимого текста."
+      },
+      "c1_integration_extended_listening.02": {
+        "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется."
+      },
+      "c1_integration_extended_listening.03": {
+        "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются."
+      },
+      "c1_integration_accent_tempo.01": {
+        "instruction": "Accent — особенности произношения; tempo — скорость речи. Connected speech включает редукции, связывание звуков и выпадение некоторых согласных. Они различаются по говорящим и ситуации, а не по жёстким национальным шаблонам. В незнакомом акценте сначала используй контекст и ударные слова; если важное число, имя или условие неясно, уточни его. Could you repeat the last figure? / Did you say fifteen or fifty? Не требуется подражать акценту. Здесь репетиция уточнения, а не акустическая проверка разных голосов."
+      },
+      "c1_integration_accent_tempo.02": {
+        "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется."
+      },
+      "c1_integration_accent_tempo.03": {
+        "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются."
+      },
+      "c1_integration_spontaneous_fluency.01": {
+        "instruction": "Fluency — способность развивать высказывание без чрезмерных остановок, intelligibility — понятность речи. Это не скорость любой ценой. Деление на thought groups, выделение ключевых слов и короткая пауза перед новой мыслью помогают слушателю. Если не вспоминается слово, circumlocution — описание понятия другими словами — лучше прекращения разговора. Let me rephrase that… позволяет исправить мысль. Транскрипция отражает слова, но не измеряет темп, паузы или произношение; здесь только репетиция."
+      },
+      "c1_integration_spontaneous_fluency.02": {
+        "instruction": "Разберём стратегию на письменном примере. Само звучание здесь не проверяется."
+      },
+      "c1_integration_spontaneous_fluency.03": {
+        "instruction": "Обсуди ситуацию своими словами по-английски. Это репетиция содержания; акустические характеристики не оцениваются."
+      },
+      "c1_integration_source_synthesis.01": {
+        "instruction": "Source synthesis — объединение сведений вокруг конкретного вопроса. Сначала установи, что измеряет каждый источник и какие группы представлены. Затем выдели совместимые результаты и расхождения. Whereas и by contrast помогают сопоставлять; taken together — объединять без ложного усреднения; cannot establish — обозначать границы. Например, рост зарегистрированных заявок может сочетаться с жалобами на качество поддержки. Это не доказывает ни общего улучшения, ни общего ухудшения. Сейчас работаем с письменными материалами; синтез аудио и текста — отдельная будущая проверка."
+      },
+      "c1_integration_source_synthesis.02": {
+        "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки."
+      },
+      "c1_integration_source_synthesis.03": {
+        "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно."
+      },
+      "c1_integration_defend_recommendation.01": {
+        "instruction": "При защите позиции отделяй утверждение от основания и его ограничений. Начни с ясного решения и критерия, а не с перечня всех данных. На вопрос ответь по существу, затем уточни, насколько результат переносим на другие условия. В спорном случае назови сведения, которые могли бы изменить позицию: My recommendation would change if… Не защищай тезис любой ценой. Это короткая учебная репетиция; длительное самостоятельное выступление и акустика не оцениваются."
+      },
+      "c1_integration_defend_recommendation.02": {
+        "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки."
+      },
+      "c1_integration_defend_recommendation.03": {
+        "instruction": "Представь обоснованную рекомендацию по-английски и ответь на вопросы комиссии. Не заучивай готовый текст."
+      },
+      "c1_integration_written_synthesis.01": {
+        "instruction": "В развёрнутом synthesis report важны задача адресата, сопоставимость данных, логика переходов, ясность и ограничения. План: purpose — finding — comparison — implications — recommendation. Сопоставляй данные без добавления причин: Although the survey indicates demand, attendance records do not establish uptake among the wider population. Проверяй coherence (логика целого текста), cohesion (связь предложений), register (уместность) и source fidelity (точность передачи источника). На учебном шаге составим план и обсудим решение; затем будет самостоятельный текст на других материалах."
+      },
+      "c1_integration_written_synthesis.02": {
+        "instruction": "Прочитай материал и выбери самый точный вариант. Ориентируйся на задачу, не на сложность формулировки."
+      },
+      "c1_integration_written_synthesis.03": {
+        "instruction": "Обсуди материал своими словами по-английски. Выбирай грамматику и лексику в зависимости от задачи; не повторяй образец дословно."
+      }
+    }
+  },
+  "fixtures": {
+    "c1_integration_precision_choice.03": [
+      "Because some records weren't retained last year, we cannot make a full comparison now. Had they been retained, a fuller comparison would be possible.",
+      "The existing records suggest that an improvement may have occurred, but they don't establish what caused it.",
+      "What we lack is the historical comparison data. I'd establish a consistent recording process and compare equivalent periods prospectively."
+    ],
+    "c1_integration_self_edit.03": [
+      "The opening participle has no clear human subject in the main clause, and the list mixes an infinitive, an -ing form and a bare verb.",
+      "After examining the pilot figures, the panel recommended another test. Its objectives are to reduce waiting times, improve access and protect privacy.",
+      "Only existing members participated, so we cannot establish what the effect would be for newcomers."
+    ],
+    "c1_integration_extended_listening.03": [
+      "The speaker sees the reduction in processing times as encouraging.",
+      "The timing data cover completed applications only, and staff report questions from people who did not finish.",
+      "The process may be faster for successful applicants, but its overall accessibility remains unclear. The full journey should be measured."
+    ],
+    "c1_integration_accent_tempo.03": [
+      "Sorry, did you say fifteen or fifty? Could you confirm the figure in writing?",
+      "Just to check, is the schedule provisional or has it been confirmed?",
+      "Thanks. I still haven't caught the figure clearly. Would you mind typing it in the chat?"
+    ],
+    "c1_integration_spontaneous_fluency.03": [
+      "The digital service could reduce costs, but people without reliable internet might lose access. I'd test it alongside the advice desk before deciding whether to replace the current service.",
+      "I mean whether people can actually use the service, even if they lack a reliable internet connection or need assistance.",
+      "My recommendation is to keep an alternative during a limited trial and assess whether the digital service meets different users' needs."
+    ],
+    "c1_integration_source_synthesis.03": [
+      "Bookings increased by 18%, but bookings were not distinguished from attendance. Twelve assisted visitors reported account-creation problems. Counter transactions fell, although online support time was not recorded.",
+      "Not necessarily. Bookings can rise even while some assisted visitors have difficulty creating accounts.",
+      "I'd compare reservations with attendance, record support time across all channels and examine failed bookings and the experiences of different visitor groups.",
+      "The figures justify further investigation, not an unconditional rollout. I'd retain assistance while measuring attendance and the full support workload."
+    ],
+    "c1_integration_defend_recommendation.03": [
+      "I recommend a comparative trial before closing the phone line. Eighty-four of 120 volunteers booked unaided, while the remaining 36 needed help or did not complete the process. That suggests the new system works independently for many participants, but the three-week study did not compare it with the existing system. The phone line should remain available while the council examines access, completion rates and support requirements across different groups.",
+      "A majority succeeded unaided, but that does not establish universal access. We don't yet know what would happen to those who depend on telephone support.",
+      "Lower operating costs would strengthen the case, but I would also include the cost of assistance, unsuccessful bookings and the impact on people who cannot use the digital channel.",
+      "I'd support replacement if a comparative trial showed that different groups could complete bookings reliably, that accessible alternative support was available and that the total cost was favourable."
+    ],
+    "c1_integration_written_synthesis.03": [
+      "The report should assess whether flexible evening sessions warrant expansion. In a survey, 104 of 160 existing members expressed possible interest. The six-week trial recorded 72 reservations and 49 attendances, including repeat participation. Staff interviews raised difficulties with cover.",
+      "The survey excludes non-members, and the trial covers two sites over only six weeks. Bookings do not equal unique attendees; there are also no learning-outcome data.",
+      "I'd recommend a limited extension subject to a viable staffing plan, while recording unique participants, unmet demand, staffing hours and comparable learning outcomes.",
+      "I'd open with the decision question, group findings by evidence type, explain their limitations, then give a conditional recommendation with criteria and a date for review."
+    ]
+  },
+  "transfers": [
+    {
+      "id": "c1.transfer.04.precision",
+      "kind": "writing",
+      "outcome": "en.c1.grammar.06.o01",
+      "instruction": "Напиши по-английски записку для руководителя (100–140 слов, до 1600 символов). Объясни, что произошло, чего теперь нельзя установить, и предложи действие. Выбирай конструкции самостоятельно; названия правил не подсказываются.",
+      "word_range": [
+        100,
+        140
+      ],
+      "stimulus": "Last year's volunteer records were incomplete. This year, 68 of 90 participants attended the final session; no earlier comparable rate is available. Participants reported that the revised schedule was helpful, but no controlled comparison was made. The director wants to claim that the revised schedule caused the higher attendance.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "label": "Сохрани временную логику.",
+          "rubric": "Связывает прошлую неполноту записей с нынешней невозможностью сравнения; точно передаёт 68 из 90."
+        },
+        {
+          "id": "precision",
+          "label": "Сохрани степень уверенности.",
+          "rubric": "Не выводит причинность из самоотчётов и не утверждает рост без прошлой сопоставимой доли."
+        },
+        {
+          "id": "language",
+          "label": "Выбери точный язык.",
+          "rubric": "Уместно и грамматически корректно выражает время, условие и ограничения; не требует конкретной конструкции."
+        },
+        {
+          "id": "recommendation",
+          "label": "Предложи следующий шаг.",
+          "rubric": "Предлагает сопоставимое измерение и осторожную формулировку для директора."
+        }
+      ],
+      "review_tip": "Прочитай записку как руководитель: ясно ли, что известно, что неизвестно и почему?"
+    },
+    {
+      "id": "c1.transfer.04.self_edit",
+      "kind": "writing",
+      "outcome": "en.c1.grammar.06.o02",
+      "instruction": "Отредактируй текст и кратко объясни по-английски не менее двух исправлений (всего 90–140 слов, до 1600 символов). Найди ошибки самостоятельно; сохраняй исходные факты и профессиональный тон.",
+      "word_range": [
+        90,
+        140
+      ],
+      "stimulus": "Having compared the two schedules, a limited extension was recommended by the committee. The new arrangement aims to improve coverage, reducing overtime and the protection of service quality. Neither the interviews nor the survey establishes long-term outcomes, and the trial did not include staff on night shifts. These suggests the need for a broader review. The committee agreed to collect further evidence before permanent adoption.",
+      "criteria": [
+        {
+          "id": "structure",
+          "label": "Исправь структурные ошибки.",
+          "rubric": "Исправляет субъект вводного причастного оборота и параллельное перечисление трёх целей."
+        },
+        {
+          "id": "agreement",
+          "label": "Исправь согласование.",
+          "rubric": "Исправляет These suggests через естественную ясную отсылку или согласованную форму; не требует одного буквального варианта."
+        },
+        {
+          "id": "fidelity",
+          "label": "Сохрани смысл.",
+          "rubric": "Сохраняет ограниченное продление, отсутствие долгосрочных результатов, исключение ночных смен и дополнительную проверку перед постоянным принятием."
+        },
+        {
+          "id": "explanation",
+          "label": "Объясни редактуру.",
+          "rubric": "Ясно объясняет не менее двух существенных правок, не создаёт новых ошибок."
+        }
+      ],
+      "review_tip": "Сначала проверь, что результат передаёт исходный смысл, затем прочитай его для проверки согласования и структуры."
+    },
+    {
+      "id": "c1.transfer.04.source_synthesis",
+      "kind": "writing",
+      "outcome": "en.c1.integration.01.o01",
+      "instruction": "Напиши нейтральный синтез на английском для руководителя городской библиотеки (140–190 слов, до 4000 символов). Сопоставь все три источника, ограничения и вопрос следующего этапа.",
+      "word_range": [
+        140,
+        190
+      ],
+      "stimulus": "A: Over eight weeks, the library recorded 22% more digital reservations than in the preceding eight weeks. Completed loans were not tracked separately. B: A survey of 34 users of the telephone service found that 19 needed help navigating online accounts; digital-only users were not surveyed. C: Staff recorded fewer calls but did not record time spent assisting at the counter. The board is considering reducing telephone hours.",
+      "criteria": [
+        {
+          "id": "sources",
+          "label": "Сохрани три источника.",
+          "rubric": "Различает +22% бронирований, два восьминедельных периода, 19/34 опрошенных телефонных пользователей и число звонков; не приравнивает брони к выдачам."
+        },
+        {
+          "id": "limitations",
+          "label": "Сохрани ограничения.",
+          "rubric": "Указывает ограничение выборки и отсутствие полного учёта работы сотрудников."
+        },
+        {
+          "id": "synthesis",
+          "label": "Сопоставь результаты.",
+          "rubric": "Объясняет, почему рост бронирований и проблемы части пользователей совместимы; не утверждает доказанный эффект для всех."
+        },
+        {
+          "id": "next_step",
+          "label": "Предложи следующее действие.",
+          "rubric": "Связывает решение о часах телефонной поддержки с доступом, выдачами и общей нагрузкой."
+        }
+      ],
+      "review_tip": "Сохрани различия между показателями и не усредняй несопоставимые данные."
+    },
+    {
+      "id": "c1.transfer.04.final_report",
+      "kind": "writing",
+      "outcome": "en.c1.integration.01.o03",
+      "instruction": "Напиши развёрнутый отчёт на английском для совета профессионального учебного центра (260–330 слов, до 4000 символов). Представь задачу, синтез, ограничения, варианты, рекомендацию и конкретные критерии пересмотра решения.",
+      "word_range": [
+        260,
+        330
+      ],
+      "stimulus": "A: A survey of 200 existing trainees found that 138 favoured more self-paced study; people who had withdrawn were not contacted. B: A six-week pilot with 80 volunteers recorded 56 completed modules, but did not compare performance with instructor-led lessons or measure retention. C: Interviews with 12 instructors reported that some trainees asked for more feedback; the number of affected trainees was not recorded. The board is considering replacing half of instructor-led hours.",
+      "criteria": [
+        {
+          "id": "fidelity",
+          "label": "Точно передай факты.",
+          "rubric": "Сохраняет 138/200, исключение выбывших, 56/80, шесть недель, 12 интервью, отсутствие численности затронутых учеников и отсутствие измерения удержания."
+        },
+        {
+          "id": "integration",
+          "label": "Развивай общий аргумент.",
+          "rubric": "Сопоставляет предпочтение, выполнение модулей и качественные сообщения; не приравнивает их к доказанному росту знаний."
+        },
+        {
+          "id": "decision",
+          "label": "Обоснуй реалистичное решение.",
+          "rubric": "Сравнивает варианты и предлагает условную рекомендацию, включая критерии сопоставимого прогресса, обратной связи, удержания и доступа."
+        },
+        {
+          "id": "style",
+          "label": "Организация и язык.",
+          "rubric": "Связный развёрнутый отчёт для совета, уместные переходы и точный регистр; вывод следует из анализа."
+        }
+      ],
+      "review_tip": "Проверь, что рекомендация позволяет совету принять обоснованное решение и сохраняет ограничения всех источников."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "c1_precision_under_pressure",
+      "title": "Точная формулировка при неожиданном возражении",
+      "intro": "Отстаивай смысл своих слов, выбирая грамматику самостоятельно.",
+      "lessons": [
+        "c1_integration_precision_choice",
+        "c1_integration_self_edit"
+      ],
+      "opening": "If the preliminary results look encouraging, why shouldn't we describe the change as a success?",
+      "role": "Скептически настроенный редактор; задавай вопросы, учитывающие ответ ученика. Фактов сверх предварительных результатов нет. Не заставляй употреблять одну заданную конструкцию.",
+      "words": "qualify, warrant, implication, caveat, rephrase"
+    },
+    {
+      "id": "c1_defend_new_policy",
+      "title": "Защитить решение при неполных данных",
+      "intro": "Предложи решение и ответь на новые вопросы комиссии.",
+      "lessons": [
+        "c1_integration_source_synthesis",
+        "c1_integration_defend_recommendation"
+      ],
+      "opening": "Our board wants to move a public service entirely online. The cost estimate looks promising, but we have no comparative access data. What would you recommend?",
+      "role": "Член совета; развивай вопросы об условиях, доступности и стоимости. Не придумывай цифры или доказательства. Принимай обоснованную смену позиции.",
+      "words": "conditional recommendation, feasible, access, trade-off, evidence"
+    },
+    {
+      "id": "c1_explain_report",
+      "title": "Обсудить сложный отчёт с руководителем",
+      "intro": "Объясни смысл источников, критерии и предлагаемое действие.",
+      "lessons": [
+        "c1_integration_source_synthesis",
+        "c1_integration_written_synthesis"
+      ],
+      "opening": "We have bookings, customer comments and staffing records. They appear to tell different stories. How should we approach the decision?",
+      "role": "Руководитель; проси разграничивать показатели, уточняй потребности адресата, задавай новые вопросы по ответу. Не выдумывай содержание источников.",
+      "words": "synthesis, source fidelity, limitation, comparable, recommendation"
+    },
+    {
+      "id": "c1_speak_and_clarify",
+      "title": "Свободный разговор с уточнениями",
+      "intro": "Поддерживай содержательную беседу, проси переформулировать непонятное и сохраняй нить разговора.",
+      "lessons": [
+        "c1_integration_accent_tempo",
+        "c1_integration_spontaneous_fluency"
+      ],
+      "opening": "When a team has to make an important decision quickly, how can it balance efficiency with careful discussion?",
+      "role": "Естественный собеседник, предложи реальные контраргументы в рамках абстрактной темы. Реагируй на ответы; при уточнении переформулируй. Не оценивай акцент, скорость или произношение по транскрипции.",
+      "words": "trade-off, deliberation, put another way, clarify, uncertainty"
+    }
+  ],
+  "audio_drafts": [
+    {
+      "id": "c1.audio.04.extended_natural",
+      "outcome": "en.c1.listening.01.o01",
+      "status": "awaiting_reviewed_continuous_natural_recording",
+      "instruction": "Послушай непрерывное выступление в естественном темпе без видимого текста. Передай исходный тезис, два уточнения и итоговую рекомендацию; не повторяй дословно.",
+      "segments": [
+        {
+          "speaker": "presenter",
+          "text": "When we launched the new appointment system, the figure that received most attention was the reduction in processing time. That was understandable. People who completed an appointment were getting through the administrative part more quickly, and the staff responsible for the system were keen to publicise the result. But I should qualify that finding before we turn it into a broader claim. The timing data started once a person had successfully reached the booking page. They did not include the time spent trying to establish an account, recovering a password, or looking for an alternative channel. During the same period, the reception team noticed more requests for help with those earlier stages. That observation is worth investigating, although we cannot say that the new system caused every request. A change in opening hours may have contributed as well. Some colleagues have suggested that we simply combine the timing figures with the number of requests for assistance. That would be tempting, but the two measures describe different things and come from different groups of users. What matters for the council is whether people can actually make an appointment, how much support they require, and whether the overall service is more accessible. I am not arguing that we should abandon the system. On the contrary, the improvements observed among successful users deserve attention. My recommendation is to retain the existing support arrangements while we run a comparative trial that covers both completed and abandoned journeys. That would give us a much better basis for deciding which elements should become permanent."
+        }
+      ],
+      "review": "Записать естественную непрерывную речь, проверить темп, разборчивость, отсутствие разрывов и скрытие текста. Экспертная проверка уровня сложности и целостности. Оценивать тезис, метрику, два ограничения, отсутствие причинности и условную рекомендацию; не требовать буквального совпадения."
+    },
+    {
+      "id": "c1.audio.04.accents",
+      "outcome": "en.c1.phonology.02.o01",
+      "status": "awaiting_distinct_reviewed_speakers_and_tempo",
+      "instruction": "Прослушай три сообщения разных реальных говорящих о расписании; уточни важные детали, которые не расслышал.",
+      "segments": [
+        {
+          "speaker": "speaker_a",
+          "text": "We've provisionally booked fifteen places for Tuesday morning, but the final figure depends on the venue confirming the room."
+        },
+        {
+          "speaker": "speaker_b",
+          "text": "I can confirm that the room will hold fifty people in total. The booking for our group is separate, so please don't use that capacity as the attendance figure."
+        },
+        {
+          "speaker": "speaker_c",
+          "text": "Just to clarify, the final timetable won't be available until Thursday. If you're sending invitations before then, describe the schedule as provisional."
+        }
+      ],
+      "review": "Использовать действительно различающиеся, естественные акценты и темпы; не имитировать национальные стереотипы. Проверить различимость чисел и ролей, доступ к повторному прослушиванию и стратегии уточнения. Не активировать с одним синтезированным голосом."
+    },
+    {
+      "id": "c1.audio.04.spontaneous",
+      "outcome": "en.c1.phonology.02.o02",
+      "status": "awaiting_real_learner_recording_and_acoustic_review",
+      "instruction": "На новом материале объясни позицию без заучивания; дай два связанных ответа на неожиданные вопросы. Записать реальную речь с согласия ученика. Оценивать фактическую понятность, организацию пауз, восстановление мысли и влияние звуковых ошибок, не скорость и не близость к одному акценту.",
+      "review": "Требуется отдельная проверка записи и калиброванный акустический или человеческий критерий. Транскрипция и длительность сами по себе не доказательства; не использовать синтетические ответы как речь ученика."
+    }
+  ],
+  "preparation_only": [
+    "en.c1.listening.01.o01",
+    "en.c1.phonology.02.o01",
+    "en.c1.phonology.02.o02"
+  ],
+  "limitations": [
+    "Long natural audio, accent/tempo comprehension and spontaneous acoustic evidence remain preparation only.",
+    "Text-source integration is formative; linked unseen audio-to-text synthesis remains unverified.",
+    "Oral defence is a short fixed dialogue rehearsal, not independent timed oral examination.",
+    "Long written transfer is bounded formative rubric practice, not certification."
+  ],
+  "route_sha256": "1c3f5e5b773c483c5aac68028e5c299aa0ffc1e1434b3da67e7f752359acdea9"
+}

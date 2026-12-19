@@ -59,7 +59,9 @@ def readiness(session,level="A0",phase=None):
         root=course.package.root
         jobs=practice_phase_jobs(root,recording_queue(root),phase)
         reviewed=session.practice.audio
-        clips=[{"clip_id":j["clip_id"],"reviewed_available":bool(reviewed and reviewed.available(j["clip_id"],j["task_id"]))} for j in jobs]
+        synthesized=session.practice.synthesized_audio
+        clips=[{"clip_id":j["clip_id"],"reviewed_available":bool(reviewed and reviewed.available(j["clip_id"],j["task_id"])),
+                "synthesis_recipe_available":bool(synthesized and synthesized.available(j["clip_id"],j["task_id"]))} for j in jobs]
         report.update({"phase_scope":phase,"course_version":course.version,"practice_audio":clips,
                        "live_devices_tested":False,"provider_tested":False,
                        "all_practice_targets_routable":all(p["ready_targets"]==p["practice_targets"] for p in phases)})

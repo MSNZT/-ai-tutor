@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "ru_stress_1",
+      "lang": "ru",
+      "text": "Привет! Сегодня мы поздороваемся, познакомимся и разберёмся, как задать вопрос.",
+      "check": "поздоро́ваемся; познако́мимся; разберёмся"
+    },
+    {
+      "id": "ru_stress_2",
+      "lang": "ru",
+      "text": "Мы начнём с того места, где остановились. Как твоё самочувствие?",
+      "check": "того — естественное /в/; самочу́вствие — без избыточного в"
+    },
+    {
+      "id": "ru_homographs",
+      "lang": "ru",
+      "text": "На двери висит замок, а за рекой стоит старый замок. Я плачу за урок, но не плачу от обиды.",
+      "check": "замо́к / за́мок; плачу́ / пла́чу"
+    },
+    {
+      "id": "ru_numbers",
+      "lang": "ru",
+      "text": "Сегодня 11 декабря. У нас 54 урока, а занятие займёт примерно 25 минут.",
+      "check": "числа и падежи, без пропусков"
+    },
+    {
+      "id": "ru_short",
+      "lang": "ru",
+      "text": "Отлично! А теперь попробуй ещё раз.",
+      "check": "доброжелательно, без театральности"
+    },
+    {
+      "id": "en_greeting",
+      "lang": "en",
+      "text": "Hello! Nice to meet you. What's your name?",
+      "check": "естественные паузы и интонация вопроса"
+    },
+    {
+      "id": "en_short",
+      "lang": "en",
+      "text": "I. Hi. Bye, Sam!",
+      "check": "различимые короткие слова, пауза перед Sam"
+    },
+    {
+      "id": "en_th",
+      "lang": "en",
+      "text": "Think. This. Three. They.",
+      "check": "контраст θ/ð, не /s/ и /z/"
+    },
+    {
+      "id": "en_wv",
+      "lang": "en",
+      "text": "West. Vest. Wine. Vine.",
+      "check": "контраст w/v"
+    },
+    {
+      "id": "en_vowels",
+      "lang": "en",
+      "text": "Ship. Sheep. Live. Leave.",
+      "check": "контраст ɪ/iː; live — глагол"
+    },
+    {
+      "id": "en_stress",
+      "lang": "en",
+      "text": "Thirteen. Thirty. Fifteen. Fifty. Teacher. Afternoon.",
+      "check": "ритм чисел и словесное ударение"
+    },
+    {
+      "id": "en_natural",
+      "lang": "en",
+      "text": "I'm from Germany. I'm gonna grab a cup of tea. Would you like some?",
+      "check": "сокращения и естественный темп"
+    },
+    {
+      "id": "es_greeting",
+      "lang": "es",
+      "text": "¡Hola! ¿Cómo estás? Me llamo Daniel. Mucho gusto.",
+      "check": "интонация и ударения"
+    },
+    {
+      "id": "es_contrast",
+      "lang": "es",
+      "text": "Pero quiero un perro. ¿Dónde está la estación?",
+      "check": "r/rr, ударение estación"
+    },
+    {
+      "id": "es_numbers",
+      "lang": "es",
+      "text": "Tengo veintitrés años. Vivo en Berlín.",
+      "check": "числа, акценты"
+    },
+    {
+      "id": "mix_ru_en",
+      "lang": "auto",
+      "text": "Отлично! Повтори за мной: Hello, my name is Sam. А теперь скажи своё имя.",
+      "check": "смена языка без дрейфа акцента и долгих пауз"
+    },
+    {
+      "id": "mix_ru_es",
+      "lang": "auto",
+      "text": "По-испански скажи: Buenos días. Muy bien. Отлично, продолжаем.",
+      "check": "смена языка и одинаковый тембр"
+    }
+  ]
+}

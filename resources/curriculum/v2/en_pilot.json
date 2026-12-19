@@ -1,0 +1,291 @@
+{
+  "version": 2,
+  "language": "en",
+  "status": "pilot_outline_not_runtime",
+  "sessions": [
+    {
+      "id": "en.pilot.01",
+      "module_id": "en.a0.contact",
+      "title": "Первый контакт",
+      "prerequisites": [],
+      "active_seed": [
+        "Hello!",
+        "Hi!",
+        "Bye!",
+        "I’m …",
+        "What’s your name?"
+      ],
+      "audio_stimuli_seed": [
+        "Hi! I’m Daniel. What’s your name?",
+        "Hello! What’s your name?",
+        "Bye!"
+      ],
+      "scenario": "Услышать приветствие, ответить, назвать имя, попрощаться. Вариант роли: новый сосед.",
+      "adaptation": "Hello / Hi: различение; имя без опоры. Если имя распознано неверно, подтвердить, не считать ошибкой.",
+      "independent_transfer": "Повторить имя и приветствие после паузы; следующий день — новый собеседник.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.02",
+      "module_id": "en.a0.contact",
+      "title": "Как дела?",
+      "prerequisites": [
+        "en.pilot.01"
+      ],
+      "active_seed": [
+        "How are you?",
+        "Good, thanks.",
+        "And you?",
+        "I’m fine."
+      ],
+      "audio_stimuli_seed": [
+        "Hi! How are you?",
+        "Good, thanks. And you?"
+      ],
+      "scenario": "Обменяться приветствием и короткими ответами; завершить знакомую беседу.",
+      "adaptation": "Не требовать I’m fine как единственный вариант. Различать вопрос и ответ.",
+      "independent_transfer": "Услышать How are you? без текста, ответить и спросить в ответ.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.03",
+      "module_id": "en.a0.repair",
+      "title": "Если не расслышал",
+      "prerequisites": [
+        "en.pilot.01"
+      ],
+      "active_seed": [
+        "Sorry?",
+        "Again, please.",
+        "I don’t understand.",
+        "Thank you."
+      ],
+      "audio_stimuli_seed": [
+        "Hi! What’s your name?",
+        "Again, please.",
+        "Thank you!"
+      ],
+      "scenario": "В контролируемой ситуации не понять реплику и самостоятельно попросить повторить.",
+      "adaptation": "Не вводить длинные Could you say that again, please? как обязательную форму. Повторить яснее по просьбе.",
+      "independent_transfer": "Новая реплика в пределах известного материала с возможностью запросить повтор.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.04",
+      "module_id": "en.a0.contact",
+      "title": "Знакомство чуть подробнее",
+      "prerequisites": [
+        "en.pilot.01",
+        "en.pilot.02"
+      ],
+      "active_seed": [
+        "My name is …",
+        "Nice to meet you.",
+        "Nice to meet you, too.",
+        "See you."
+      ],
+      "audio_stimuli_seed": [
+        "My name is Sam.",
+        "Nice to meet you!",
+        "See you!"
+      ],
+      "scenario": "Начать и закончить знакомство с новой ролью.",
+      "adaptation": "Объяснить I’m / My name is по необходимости. Не требовать формального ответа, если естественная реплика достаточна.",
+      "independent_transfer": "Первый короткий speaking marathon после подтверждения навыков 01–04.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.05",
+      "module_id": "en.a0.details",
+      "title": "Числа 0–10",
+      "prerequisites": [
+        "en.pilot.01"
+      ],
+      "active_seed": [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ],
+      "audio_stimuli_seed": [
+        "three",
+        "eight",
+        "two, five, nine"
+      ],
+      "scenario": "Понять и назвать короткие группы цифр; выбрать нужный номер из аудио.",
+      "adaptation": "Вводить числа небольшими группами. Не оценивать акцент по STT. Повторять трудноразличимые пары.",
+      "independent_transfer": "Передать 3 цифры нового вымышленного кода.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.06",
+      "module_id": "en.a0.details",
+      "title": "Возраст и числа до 100",
+      "prerequisites": [
+        "en.pilot.05"
+      ],
+      "active_seed": [
+        "How old are you?",
+        "I’m …",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "twenty",
+        "thirty",
+        "forty",
+        "fifty"
+      ],
+      "audio_stimuli_seed": [
+        "How old are you?",
+        "I’m twenty.",
+        "thirteen / thirty"
+      ],
+      "scenario": "Спросить возраст и понять ответ; расширять числа группами до 100 в нескольких циклах.",
+      "adaptation": "Не требовать выучить все числа в одном занятии. Отдельно проверить teen/tens и ударение.",
+      "independent_transfer": "Новый вымышленный возраст и короткий номер без текста.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.07",
+      "module_id": "en.a0.details",
+      "title": "Имя по буквам",
+      "prerequisites": [
+        "en.pilot.01"
+      ],
+      "active_seed": [
+        "How do you spell it?",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "audio_stimuli_seed": [
+        "A, B, C",
+        "How do you spell it?"
+      ],
+      "scenario": "Продиктовать своё или вымышленное имя; понять короткое имя по буквам.",
+      "adaptation": "Алфавит вводить по группам, нужным для имён; полное покрытие A–Z отдельными циклами.",
+      "independent_transfer": "Распознать новое короткое имя; не считать STT собственных имён точной фонетической оценкой.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.08",
+      "module_id": "en.a0.identity",
+      "title": "Откуда ты?",
+      "prerequisites": [
+        "en.pilot.01"
+      ],
+      "active_seed": [
+        "I’m from …",
+        "Where are you from?",
+        "country",
+        "Russia",
+        "Spain",
+        "Germany"
+      ],
+      "audio_stimuli_seed": [
+        "Where are you from?",
+        "I’m from Spain."
+      ],
+      "scenario": "Обменяться странами происхождения, используя вымышленные или реальные данные по желанию.",
+      "adaptation": "Места выбирать индивидуально; новые названия стран не требовать без знакомства.",
+      "independent_transfer": "Ответить новому собеседнику без готовой строки.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.09",
+      "module_id": "en.a0.identity",
+      "title": "Где ты живёшь?",
+      "prerequisites": [
+        "en.pilot.08"
+      ],
+      "active_seed": [
+        "I live in …",
+        "Where do you live?",
+        "city",
+        "here"
+      ],
+      "audio_stimuli_seed": [
+        "Where do you live?",
+        "I live in Berlin."
+      ],
+      "scenario": "Сообщить город и узнать город собеседника.",
+      "adaptation": "Различить from и live in на примере; do как формульный вопрос, полная грамматика позже.",
+      "independent_transfer": "Понять два разных вопроса в неожиданном порядке.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.10",
+      "module_id": "en.a0.identity",
+      "title": "Чем занимаешься?",
+      "prerequisites": [
+        "en.pilot.08"
+      ],
+      "active_seed": [
+        "I’m a student.",
+        "I work.",
+        "Are you a student?",
+        "Yes, I am.",
+        "No, I’m not."
+      ],
+      "audio_stimuli_seed": [
+        "Are you a student?",
+        "I work."
+      ],
+      "scenario": "Ответить о занятии и спросить собеседника.",
+      "adaptation": "Ввести a/an только в знакомых профессиях; не принуждать раскрывать личные данные.",
+      "independent_transfer": "Новый персонаж, вопрос и короткий ответ.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.11",
+      "module_id": "en.a0.identity",
+      "title": "Знакомство без сценария",
+      "prerequisites": [
+        "en.pilot.04",
+        "en.pilot.06",
+        "en.pilot.07",
+        "en.pilot.09",
+        "en.pilot.10"
+      ],
+      "active_seed": [],
+      "audio_stimuli_seed": [
+        "What’s your name?",
+        "Where do you live?",
+        "How old are you?"
+      ],
+      "scenario": "Комбинировать освоенные вопросы в новом порядке; поддерживать разговор и попросить повтор.",
+      "adaptation": "Никаких обязательных новых слов. Разговор с мягкой поддержкой; ошибки разобрать после.",
+      "independent_transfer": "Speaking/Listening marathon на подтверждённых целях, не на всех темах A0.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    },
+    {
+      "id": "en.pilot.12",
+      "module_id": "en.a0.identity",
+      "title": "Повторение после перерыва",
+      "prerequisites": [
+        "en.pilot.11"
+      ],
+      "active_seed": [],
+      "audio_stimuli_seed": [
+        "Hi! I’m Sam. What’s your name?",
+        "Where are you from?",
+        "Are you a student?"
+      ],
+      "scenario": "Новая ситуация спустя реальный интервал; восстановить пробелы, а не повторить тот же тест.",
+      "adaptation": "Если интервал ещё не прошёл, отложить проверку; продолжить доступную практику.",
+      "independent_transfer": "Отдельные наблюдения listening и speaking; не объявлять уровень A0 завершённым.",
+      "status": "pilot_outline_needs_authored_material_and_audio_qa"
+    }
+  ]
+}

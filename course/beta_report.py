@@ -7,9 +7,13 @@ import re
 import time
 
 STAGES={"provider","tts","microphone","stt","transcript_confirmation","phoneme_hint",
-        "audio_playback","teach","present","answer","voice_attempt","skip","provider_switch","session_end","guided_step"}
+        "audio_playback","teach","present","answer","voice_attempt","skip","provider_switch","session_end","guided_step","tutor_route","tutor_decision","short_model_asr"}
 STATUSES={"ok","error","interrupted","recorded","ungraded","skipped","pending","presented","resumed","completed"}
+# Terminal outcomes are not generic per-stage statuses.
+SESSION_END_STATUSES={"interrupted","completed","pending","provider_failed","context_unavailable","error"}
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
+ROUTES={"exact","equivalent","form_focus","skip","replay","continue","local_help","semantic","practice_match","practice_semantic"}
+DECISIONS={"accept","correct","help","clarify","aside","unavailable"}
 
 class BetaReport:
     def __init__(self,path,course,level,phase,*,db):
@@ -33,8 +37,9 @@ class BetaReport:
         self.stream.write(json.dumps(row,ensure_ascii=False,separators=(",",":"))+"\n")
         self.stream.flush()
     def event(self,stage,status,*,task_id=None,provider=None,duration_ms=None,rating=None,
-              repeated=None,assisted=None):
-        if self.closed or stage not in STAGES or status not in STATUSES:
+              repeated=None,assisted=None,route=None,decision=None):
+        valid=SESSION_END_STATUSES if stage=="session_end" else STATUSES
+        if self.closed or stage not in STAGES or status not in valid:
             raise ValueError("Invalid beta event")
         if task_id is not None and (not isinstance(task_id,str) or not re.fullmatch(r"task\.[a-z0-9._]+",task_id)):
             raise ValueError("Invalid beta task identity")
@@ -46,10 +51,12 @@ class BetaReport:
             raise ValueError("Invalid beta rating")
         if any(x is not None and type(x) is not bool for x in (repeated,assisted)):
             raise ValueError("Explicit beta flags required")
+        if (route is not None and (stage!="tutor_route" or route not in ROUTES)) or (decision is not None and (stage!="tutor_decision" or decision not in DECISIONS)):
+            raise ValueError("Invalid tutor routing metadata")
         row={"type":"event","stage":stage,"status":status,
              "elapsed_ms":round((time.monotonic()-self.start)*1000)}
         for k,v in (("task_id",task_id),("provider",provider),("duration_ms",duration_ms),
-                    ("rating",rating),("repeated",repeated),("assisted",assisted)):
+                    ("rating",rating),("repeated",repeated),("assisted",assisted),("route",route),("decision",decision)):
             if v is not None:
                 row[k]=v
         self._write(row)
@@ -67,6 +74,27 @@ class BetaReport:
         finally:
             self.event(stage,status,task_id=task_id,provider=provider,
                        duration_ms=round((time.monotonic()-start)*1000))
+    def record_usage(self,request_counts,usage):
+        """Transport counts and known billed-token usage; never log raw provider data."""
+        if self.closed:
+            raise ValueError("Report closed")
+        counts={k:request_counts.get(k,0) for k in ("local","deepseek")}
+        if any(type(n) is not int or n<0 for n in counts.values()):
+            raise ValueError("Invalid request counts")
+        row={"type":"usage","transport_attempts":counts}
+        if isinstance(usage,dict):
+            keys=("requests","prompt_tokens","cached_prompt_tokens","completion_tokens","unknown_requests")
+            values={k:usage.get(k) for k in keys}
+            if all(type(n) is int and n>=0 for n in values.values()) and values["cached_prompt_tokens"]<=values["prompt_tokens"]:
+                row["cloud_tokens"]=values
+            # The installed adapter reports an estimate, not the actual invoice.
+            import math
+            for key in ("estimated_peak_usd","unknown_reserve_usd"):
+                value=usage.get(key)
+                if type(value) in (int,float) and math.isfinite(value) and value>=0:
+                    row[key]=value
+        self._write(row)
+
     def close(self):
         if not self.closed:
             self.stream.close()

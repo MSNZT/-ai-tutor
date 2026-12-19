@@ -82,8 +82,12 @@ class TestCourseValidator(unittest.TestCase):
             check_evidence(self.root,manifest,"A0","coverage",rel,module.read)
 
     def test_release_requires_all_guided_phases_and_not_direct_group_forms(self):
+        full_errors,_=module.validate(self.root,True)
+        route_error="release requires guided routes for all trajectory phases"
+        self.assertNotIn(route_error,full_errors)
+        self.edit("authoring/lessons/index.json",lambda d:d["routes"].pop())
         errors,_=module.validate(self.root,True)
-        self.assertIn("release requires guided routes for all trajectory phases",errors)
+        self.assertIn(route_error,errors)
         self.assertTrue(any("unvalidated objective group" in e for e in errors))
         self.assertTrue(any("unvalidated/uncovered atomic outcome" in e for e in errors))
 
@@ -214,13 +218,13 @@ class TestCourseValidator(unittest.TestCase):
     def test_lexical_inventory(self):
         p = CoursePackage(self.root, allow_draft=True)
         report = p.lexical_inventory()
-        self.assertEqual(report["distinct_forms"], 1661)
-        self.assertEqual(report["distinct_nonnumber_forms"], 1560)
-        self.assertEqual(report["repeated_forms"], 40)
+        self.assertEqual(report["distinct_forms"], 3111)
+        self.assertEqual(report["distinct_nonnumber_forms"], 3010)
+        self.assertEqual(report["repeated_forms"], 41)
         inventory = report["levels"]
         self.assertEqual(sum(row["units"] for row in inventory.values()), 57)
-        self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 1708)
-        self.assertEqual(sum(row["tasks"] for row in inventory.values()), 3382)
+        self.assertEqual(sum(row["sense_records"] for row in inventory.values()), 3159)
+        self.assertEqual(sum(row["tasks"] for row in inventory.values()), 6279)
         units = [m for m in p.list_materials() if m["kind"] == "lexical_unit"]
         for entry in units:
             lesson = p.material(entry["id"])
@@ -259,6 +263,12 @@ class TestCourseValidator(unittest.TestCase):
                     continue
                 pattern = r"(?<![A-Za-z])" + re.escape(keys[task["id"]]) + r"(?![A-Za-z])"
                 self.assertIsNone(re.search(pattern, task["prompt"], re.IGNORECASE), task["id"])
+        for entry in manifest["lexical_review_banks"]:
+            review_keys={k["task_id"]:k["reference"] for k in module.load(self.root,entry["scoring_path"])["keys"]}
+            for task in module.load(self.root,entry["path"])["tasks"]:
+                if task["phase"]=="production":
+                    pattern=r"(?<![A-Za-z])"+re.escape(review_keys[task["id"]])+r"(?![A-Za-z])"
+                    self.assertIsNone(re.search(pattern,task["prompt"],re.IGNORECASE),task["id"])
 
     def test_lexical_missing_key_even_with_valid_hash(self):
         entry = module.load(self.root, "manifest.json")["lexical_scoring"][0]

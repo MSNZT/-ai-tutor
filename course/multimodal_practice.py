@@ -12,6 +12,7 @@ if __package__:
     from .learning import PracticeStore,check_profile,parse,iso,RATINGS,successful
     from .unified_diagnostics import CAPABILITIES,validate_recording,canonical,digest,nonempty
     from .reviewed_audio import ReviewedAudio
+    from .synthesized_audio import SynthesizedPracticeAudio
     from .skill_examiner import SkillExaminer
     from .assessment_schema import DIMENSIONS
     from .validate import load,read
@@ -20,6 +21,7 @@ else:
     from learning import PracticeStore,check_profile,parse,iso,RATINGS,successful
     from unified_diagnostics import CAPABILITIES,validate_recording,canonical,digest,nonempty
     from reviewed_audio import ReviewedAudio
+    from synthesized_audio import SynthesizedPracticeAudio
     from skill_examiner import SkillExaminer
     from assessment_schema import DIMENSIONS
     from validate import load,read
@@ -45,7 +47,7 @@ def hash_json(value):
     return digest(canonical(value).encode("utf-8"))
 
 class MultimodalPracticeStore(PracticeStore):
-    def __init__(self,path,course,*,capabilities=(),audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
+    def __init__(self,path,course,*,capabilities=(),audio=None,synthesized_audio=None,clock=None,retain_responses=False,formative_voice=False,capture_limit_seconds=None):
         if type(formative_voice) is not bool:
             raise ValueError("Explicit formative mode required")
         self.formative_voice=formative_voice
@@ -58,6 +60,9 @@ class MultimodalPracticeStore(PracticeStore):
         if audio is not None and (not isinstance(audio,ReviewedAudio) or audio.manifest_hash!=course.manifest_hash or audio.root!=course.package.root):
             raise ValueError("Reviewed audio must match practice course")
         self.audio=audio
+        if synthesized_audio is not None and (not isinstance(synthesized_audio,SynthesizedPracticeAudio) or synthesized_audio.root!=course.package.root or synthesized_audio.manifest_hash!=course.manifest_hash):
+            raise ValueError("Synthesized audio must match practice course")
+        self.synthesized_audio=synthesized_audio
         self.contracts={}
         self.references={}
         self.examiner=SkillExaminer(course.package.root,allow_draft=True)
@@ -119,6 +124,18 @@ class MultimodalPracticeStore(PracticeStore):
         super().__init__(path,course,retain_responses=retain_responses,clock=clock)
         with self._connection() as db:
             db.executescript(SCHEMA)
+        with self._transaction() as db:
+            columns={r["name"] for r in db.execute("PRAGMA table_info(practice_playbacks)")}
+            if "audio_origin" not in columns:
+                db.execute("ALTER TABLE practice_playbacks ADD COLUMN audio_origin TEXT NOT NULL DEFAULT 'reviewed' CHECK(audio_origin IN ('reviewed','synthesized'))")
+            if "duration_s" not in columns:
+                db.execute("ALTER TABLE practice_playbacks ADD COLUMN duration_s REAL")
+    def _audio_source(self,c):
+        if c["clip_id"] and self.audio and self.audio.available(c["clip_id"],c["source_task_id"]):
+            return "reviewed",self.audio
+        if c["clip_id"] and self.synthesized_audio and self.synthesized_audio.available(c["clip_id"],c["source_task_id"]):
+            return "synthesized",self.synthesized_audio
+        return None,None
     def task_contract(self,task_id):
         return deepcopy(self.contracts[task_id])
     def scorer_reference(self,task_id):
@@ -137,11 +154,8 @@ class MultimodalPracticeStore(PracticeStore):
             missing.discard("acoustic_or_human_review")
         if self.capture_limit_seconds is not None and MIN_CONTINUOUS_SECONDS.get(c["task_id"],0)>self.capture_limit_seconds:
             missing.add("long_speech_capture")
-        if c["clip_id"]:
-            if self.audio is None:
-                missing.add("reviewed_audio_adapter")
-            elif not self.audio.available(c["clip_id"],c["source_task_id"]):
-                missing.add("reviewed_clip")
+        if c["clip_id"] and self._audio_source(c)[1] is None:
+            missing.add("reviewed_audio_adapter" if self.audio is None else "reviewed_clip")
         return sorted(missing)
     def target_ready(self,target):
         t=self.course.targets[target]
@@ -192,20 +206,30 @@ class MultimodalPracticeStore(PracticeStore):
         check_profile(profile)
         if type(speed) not in (int,float) or not 0.5<=speed<=1.5:
             raise ValueError("Invalid playback speed")
+        # Render outside the SQLite write lock; synthesis may be slow.
+        with self._connection() as db:
+            _,c=self._active(db,profile,attempt_id)
+            if not c["clip_id"] or self._missing(c):
+                raise ValueError("Practice playback unavailable")
+            origin,adapter=self._audio_source(c)
+            if db.execute("SELECT 1 FROM practice_playbacks WHERE attempt_id=? AND completed_at IS NULL",(attempt_id,)).fetchone():
+                raise ValueError("Finish or interrupt active playback")
+        asset=adapter.load(c["clip_id"],c["source_task_id"])
         now=self._now()
         with self._transaction() as db:
-            row,c=self._active(db,profile,attempt_id)
-            if not c["clip_id"] or self._missing(c):
-                raise ValueError("Reviewed playback unavailable")
+            row,current=self._active(db,profile,attempt_id)
+            if current!=c or self._audio_source(c)!=(origin,adapter):
+                raise ValueError("Playback contract changed")
             if now<parse(row["presented_at"]):
                 raise ValueError("Playback before presentation")
             if db.execute("SELECT 1 FROM practice_playbacks WHERE attempt_id=? AND completed_at IS NULL",(attempt_id,)).fetchone():
                 raise ValueError("Finish or interrupt active playback")
-            asset=self.audio.load(c["clip_id"],c["source_task_id"])
+            if db.execute("SELECT 1 FROM practice_playbacks WHERE attempt_id=? AND audio_origin!=?",(attempt_id,origin)).fetchone():
+                raise ValueError("Cannot mix synthesized and reviewed playback; restart practice")
             pid=uuid.uuid4().hex
-            db.execute("INSERT INTO practice_playbacks(id,attempt_id,clip_id,asset_sha256,script_sha256,speed,started_at) VALUES (?,?,?,?,?,?,?)",
-                (pid,attempt_id,c["clip_id"],asset["asset_sha256"],asset["script_sha256"],float(speed),iso(now)))
-            return {"playback_id":pid,"wav":asset["wav"],"clip_id":c["clip_id"],"speed":float(speed)}
+            db.execute("INSERT INTO practice_playbacks(id,attempt_id,clip_id,asset_sha256,script_sha256,speed,started_at,audio_origin,duration_s) VALUES (?,?,?,?,?,?,?,?,?)",
+                (pid,attempt_id,c["clip_id"],asset["asset_sha256"],asset["script_sha256"],float(speed),iso(now),origin,asset["duration_s"]))
+            return {"playback_id":pid,"wav":asset["wav"],"clip_id":c["clip_id"],"speed":float(speed),"audio_origin":origin}
     def finish_playback(self,profile,attempt_id,playback_id,*,completed):
         check_profile(profile)
         if type(completed) is not bool:
@@ -222,20 +246,41 @@ class MultimodalPracticeStore(PracticeStore):
             if completed:
                 if self._missing(c):
                     raise ValueError("Reviewed playback unavailable")
-                info=self.audio.info(c["clip_id"],c["source_task_id"])
-                if (event["asset_sha256"],event["script_sha256"])!=(info["asset_sha256"],info["script_sha256"]):
-                    raise ValueError("Playback asset changed")
-                if elapsed+0.05<info["duration_s"]/event["speed"]:
+                origin,adapter=self._audio_source(c)
+                if event["audio_origin"]!=origin:
+                    raise ValueError("Playback source changed")
+                if origin=="synthesized":
+                    if event["script_sha256"]!=adapter.script_hash(c["clip_id"],c["source_task_id"]):
+                        raise ValueError("Playback recipe changed")
+                    duration=event["duration_s"]
+                    if duration is None or duration<=0:
+                        raise ValueError("Missing synthesized playback duration")
+                else:
+                    info=adapter.info(c["clip_id"],c["source_task_id"])
+                    if (event["asset_sha256"],event["script_sha256"])!=(info["asset_sha256"],info["script_sha256"]):
+                        raise ValueError("Playback asset changed")
+                    duration=info["duration_s"]
+                if elapsed+0.05<duration/event["speed"]:
                     raise ValueError("Playback completed before expected duration")
             db.execute("UPDATE practice_playbacks SET completed_at=?,successful=? WHERE id=?",(iso(now),int(completed),playback_id))
     def _playback(self,db,row,c):
-        asset=self.audio.load(c["clip_id"],c["source_task_id"])
+        origin,adapter=self._audio_source(c)
         events=[dict(r) for r in db.execute("SELECT * FROM practice_playbacks WHERE attempt_id=? ORDER BY started_at,rowid",(row["id"],))]
         if not events or any(e["completed_at"] is None for e in events) or not any(e["successful"] for e in events):
             raise ValueError("Completed playback required")
-        if any((e["clip_id"],e["asset_sha256"],e["script_sha256"])!=(c["clip_id"],asset["asset_sha256"],asset["script_sha256"]) for e in events):
-            raise ValueError("Playback does not match reviewed clip")
-        return {"reviewed_audio":asset["asset_sha256"],"playback_log":hash_json(events)},len(events)!=1 or any(e["successful"]!=1 or e["speed"]!=1.0 for e in events)
+        if any(e["audio_origin"]!=origin or e["clip_id"]!=c["clip_id"] for e in events):
+            raise ValueError("Playback source changed")
+        if origin=="synthesized":
+            recipe=adapter.script_hash(c["clip_id"],c["source_task_id"])
+            if any(e["script_sha256"]!=recipe or not e["duration_s"] for e in events):
+                raise ValueError("Playback does not match synthesis recipe")
+            hashes={"synthesized_audio":hash_json([e["asset_sha256"] for e in events]),"playback_log":hash_json(events)}
+        else:
+            asset=adapter.load(c["clip_id"],c["source_task_id"])
+            if any((e["asset_sha256"],e["script_sha256"])!=(asset["asset_sha256"],asset["script_sha256"]) for e in events):
+                raise ValueError("Playback does not match reviewed clip")
+            hashes={"reviewed_audio":asset["asset_sha256"],"playback_log":hash_json(events)}
+        return hashes,len(events)!=1 or any(e["successful"]!=1 or e["speed"]!=1.0 for e in events)
     def record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,notes,technical_failure=False,formative_transcript=None):
         check_profile(profile)
         if type(assisted) is not bool or type(technical_failure) is not bool or not nonempty(reviewer) or not nonempty(notes) or len(notes)>20000 or not isinstance(artifacts,dict) or not isinstance(ratings,dict):
@@ -270,6 +315,9 @@ class MultimodalPracticeStore(PracticeStore):
                 if c["clip_id"]:
                     ph,pa=self._playback(db,row,c)
                     hashes.update(ph)
+                    if "synthesized_audio" in ph:
+                        required.remove("reviewed_audio")
+                        required.add("synthesized_audio")
                     assisted=assisted or pa
                 if "speech_recording" in required:
                     recording=validate_recording(artifacts["speech_recording"])
@@ -308,8 +356,8 @@ class MultimodalPracticeStore(PracticeStore):
                     hashes["formative_transcript"]=digest(formative_transcript.encode("utf-8"))
             db.execute("INSERT INTO practice_modality_observations VALUES (?,?,?,?)",(attempt_id,canonical(hashes),canonical(ratings),int(technical_failure)))
             db.execute("UPDATE practice_attempts SET completed_at=?,rating=?,assisted=?,response_sha256=?,response_text=NULL,reviewer=?,notes=? WHERE id=?",
-                (iso(now),rating,int(assisted),hash_json(hashes) if hashes else None,reviewer,"Formative transcript only; acoustic assessment pending." if formative else "Modality evidence; see dimension ratings.",attempt_id))
-        return {"status":"formative_voice_observation" if formative else "provisional_practice_observation","rating":rating,"assisted":assisted,"mastery_status":"not_validated"}
+                (iso(now),rating,int(assisted),hash_json(hashes) if hashes else None,reviewer,"Formative transcript only; acoustic assessment pending." if formative else "Synthesized listening practice; not reviewed audio." if "synthesized_audio" in hashes else "Modality evidence; see dimension ratings.",attempt_id))
+        return {"status":"formative_voice_observation" if formative else "formative_synthesized_audio_observation" if "synthesized_audio" in hashes else "provisional_practice_observation","rating":rating,"assisted":assisted,"mastery_status":"not_validated"}
     def abandon(self,profile,attempt_id):
         check_profile(profile)
         with self._connection() as db:

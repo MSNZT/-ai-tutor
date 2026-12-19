@@ -1,0 +1,2047 @@
+{
+  "version": 2,
+  "language": "en",
+  "status": "blueprint_not_runtime",
+  "scope": "Oral-first CEFR-oriented curriculum, not certification",
+  "levels": {
+    "A0": {
+      "modules": [
+        "en.a0.contact",
+        "en.a0.repair",
+        "en.a0.details",
+        "en.a0.identity",
+        "en.a0.people",
+        "en.a0.objects",
+        "en.a0.needs",
+        "en.a0.requests",
+        "en.a0.time",
+        "en.a0.first-dialogue"
+      ],
+      "oral_activity_target": 0.7
+    },
+    "A1": {
+      "modules": [
+        "en.a1.routine",
+        "en.a1.home",
+        "en.a1.food",
+        "en.a1.shopping",
+        "en.a1.city",
+        "en.a1.transport",
+        "en.a1.work",
+        "en.a1.leisure",
+        "en.a1.past",
+        "en.a1.plans",
+        "en.a1.health",
+        "en.a1.daily"
+      ],
+      "oral_activity_target": 0.75
+    },
+    "A2": {
+      "modules": [
+        "en.a2.stories",
+        "en.a2.travel",
+        "en.a2.travel-problem",
+        "en.a2.experience",
+        "en.a2.compare",
+        "en.a2.social",
+        "en.a2.health",
+        "en.a2.work",
+        "en.a2.decisions",
+        "en.a2.advice",
+        "en.a2.opinions",
+        "en.a2.independent"
+      ],
+      "oral_activity_target": 0.8
+    },
+    "B1": {
+      "modules": [
+        "en.b1.narrative",
+        "en.b1.work",
+        "en.b1.interview",
+        "en.b1.relationships",
+        "en.b1.news",
+        "en.b1.technology",
+        "en.b1.culture",
+        "en.b1.education",
+        "en.b1.problems",
+        "en.b1.hypothetical",
+        "en.b1.argument",
+        "en.b1.unscripted"
+      ],
+      "oral_activity_target": 0.85
+    },
+    "B2": {
+      "modules": [
+        "en.b2.discussion",
+        "en.b2.professional",
+        "en.b2.negotiation",
+        "en.b2.presentation",
+        "en.b2.society",
+        "en.b2.science",
+        "en.b2.analysis",
+        "en.b2.culture",
+        "en.b2.conflict",
+        "en.b2.ambiguity",
+        "en.b2.fast-speech",
+        "en.b2.extended"
+      ],
+      "oral_activity_target": 0.85
+    },
+    "C1": {
+      "modules": [
+        "en.c1.precision",
+        "en.c1.register",
+        "en.c1.argument",
+        "en.c1.speaking",
+        "en.c1.negotiation",
+        "en.c1.academic",
+        "en.c1.humour",
+        "en.c1.cultural",
+        "en.c1.regional",
+        "en.c1.complex-listening",
+        "en.c1.improvise",
+        "en.c1.capstone"
+      ],
+      "oral_activity_target": 0.85
+    }
+  },
+  "modules": [
+    {
+      "id": "en.a0.contact",
+      "level": "A0",
+      "title": "Первый контакт",
+      "prerequisites": [],
+      "outcomes": {
+        "speaking": "Поздороваться, назвать имя, попрощаться",
+        "listening": "Распознать приветствие и вопрос об имени без текста"
+      },
+      "language": {
+        "grammar": "I’m; my name is; what’s",
+        "active_seed": [
+          "hello",
+          "hi",
+          "bye",
+          "name",
+          "I’m…"
+        ],
+        "receptive_seed": [
+          "good morning",
+          "nice to meet you"
+        ]
+      },
+      "independent_transfer": "Встреча нового собеседника: поздороваться, ответить на имя и завершить разговор",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.repair",
+      "level": "A0",
+      "title": "Понимание собеседника",
+      "prerequisites": [
+        "en.a0.contact"
+      ],
+      "outcomes": {
+        "speaking": "Попросить повторить и сообщить о непонимании",
+        "listening": "Отличить повторение от новой реплики"
+      },
+      "language": {
+        "grammar": "формульные просьбы; can you как готовая конструкция",
+        "active_seed": [
+          "again, please",
+          "sorry",
+          "I don’t understand"
+        ],
+        "receptive_seed": [
+          "slowly",
+          "can you say that again?"
+        ]
+      },
+      "independent_transfer": "В разговоре с непонятной репликой самостоятельно запросить повтор",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.details",
+      "level": "A0",
+      "title": "Личные данные",
+      "prerequisites": [
+        "en.a0.contact"
+      ],
+      "outcomes": {
+        "speaking": "Назвать возраст и продиктовать номер",
+        "listening": "Распознать цифры и короткие вопросы"
+      },
+      "language": {
+        "grammar": "how old; numbers; I’m + age",
+        "active_seed": [
+          "zero–nine",
+          "ten",
+          "age",
+          "phone number"
+        ],
+        "receptive_seed": [
+          "teen/tens",
+          "double"
+        ]
+      },
+      "independent_transfer": "Передать вымышленные личные данные и понять номер собеседника",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.identity",
+      "level": "A0",
+      "title": "Кто я",
+      "prerequisites": [
+        "en.a0.contact"
+      ],
+      "outcomes": {
+        "speaking": "Назвать страну, город и занятие",
+        "listening": "Понять вопросы where/from/work"
+      },
+      "language": {
+        "grammar": "be; live in; work; a/an",
+        "active_seed": [
+          "I’m from…",
+          "I live in…",
+          "student",
+          "work"
+        ],
+        "receptive_seed": [
+          "country",
+          "city",
+          "where"
+        ]
+      },
+      "independent_transfer": "Обменяться тремя фактами с незнакомым человеком",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.people",
+      "level": "A0",
+      "title": "Люди вокруг",
+      "prerequisites": [
+        "en.a0.identity"
+      ],
+      "outcomes": {
+        "speaking": "Представить близкого человека",
+        "listening": "Понять короткое описание семьи"
+      },
+      "language": {
+        "grammar": "he/she; possessives; have",
+        "active_seed": [
+          "mother",
+          "friend",
+          "brother",
+          "my",
+          "her"
+        ],
+        "receptive_seed": [
+          "parents",
+          "children",
+          "family"
+        ]
+      },
+      "independent_transfer": "Описать вымышленную семью и узнать факт о семье собеседника",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.objects",
+      "level": "A0",
+      "title": "Предметы вокруг",
+      "prerequisites": [
+        "en.a0.contact"
+      ],
+      "outcomes": {
+        "speaking": "Назвать предмет и описать его",
+        "listening": "Распознать предмет, цвет и количество"
+      },
+      "language": {
+        "grammar": "this/that; plurals; adjective order",
+        "active_seed": [
+          "book",
+          "phone",
+          "bag",
+          "red",
+          "big",
+          "small"
+        ],
+        "receptive_seed": [
+          "these",
+          "those",
+          "colour"
+        ]
+      },
+      "independent_transfer": "Указать нужный предмет по устному описанию",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.needs",
+      "level": "A0",
+      "title": "Желания и потребности",
+      "prerequisites": [
+        "en.a0.objects"
+      ],
+      "outcomes": {
+        "speaking": "Сообщить простое желание и предпочтение",
+        "listening": "Понять предложение еды или напитка"
+      },
+      "language": {
+        "grammar": "I want/need/like; don’t like",
+        "active_seed": [
+          "water",
+          "tea",
+          "coffee",
+          "food",
+          "want",
+          "need"
+        ],
+        "receptive_seed": [
+          "hungry",
+          "thirsty",
+          "would you like"
+        ]
+      },
+      "independent_transfer": "Ответить на предложение и самостоятельно сказать, чего хочется",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.requests",
+      "level": "A0",
+      "title": "Простые просьбы",
+      "prerequisites": [
+        "en.a0.needs",
+        "en.a0.repair"
+      ],
+      "outcomes": {
+        "speaking": "Вежливо попросить предмет или помощь",
+        "listening": "Понять короткую реакцию на просьбу"
+      },
+      "language": {
+        "grammar": "can I; please; imperatives как chunks",
+        "active_seed": [
+          "help",
+          "please",
+          "thank you",
+          "can I have…?"
+        ],
+        "receptive_seed": [
+          "here you are",
+          "of course"
+        ]
+      },
+      "independent_transfer": "Попросить воду и уточнить непонятный ответ",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.time",
+      "level": "A0",
+      "title": "Время и числа",
+      "prerequisites": [
+        "en.a0.details"
+      ],
+      "outcomes": {
+        "speaking": "Понять время, цену и день",
+        "listening": "Различить часы и похожие числа"
+      },
+      "language": {
+        "grammar": "what time; how much; on/at в готовых фразах",
+        "active_seed": [
+          "today",
+          "tomorrow",
+          "Monday",
+          "o’clock",
+          "price"
+        ],
+        "receptive_seed": [
+          "half past",
+          "pounds",
+          "dollars"
+        ]
+      },
+      "independent_transfer": "Услышать время встречи и подтвердить его",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a0.first-dialogue",
+      "level": "A0",
+      "title": "Первый самостоятельный диалог",
+      "prerequisites": [
+        "en.a0.repair",
+        "en.a0.details",
+        "en.a0.identity",
+        "en.a0.people",
+        "en.a0.requests",
+        "en.a0.time"
+      ],
+      "outcomes": {
+        "speaking": "Объединить освоенные реплики",
+        "listening": "Следить за знакомыми вопросами в новом порядке"
+      },
+      "language": {
+        "grammar": "повторение A0; без новых правил",
+        "active_seed": [
+          "активные выражения предыдущих модулей"
+        ],
+        "receptive_seed": [
+          "знакомые варианты приветствий и вопросов"
+        ]
+      },
+      "independent_transfer": "В новом коротком диалоге представиться, уточнить непонятное, ответить и попрощаться",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.routine",
+      "level": "A1",
+      "title": "Мой день",
+      "prerequisites": [
+        "en.a0.first-dialogue"
+      ],
+      "outcomes": {
+        "speaking": "Рассказать о распорядке и задать вопрос",
+        "listening": "Понять последовательность действий и время"
+      },
+      "language": {
+        "grammar": "Present Simple; frequency; do/does",
+        "active_seed": [
+          "wake up",
+          "work",
+          "usually",
+          "every day"
+        ],
+        "receptive_seed": [
+          "commute",
+          "weekdays"
+        ]
+      },
+      "independent_transfer": "Обменяться описанием обычного дня",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.home",
+      "level": "A1",
+      "title": "Дом",
+      "prerequisites": [
+        "en.a0.objects"
+      ],
+      "outcomes": {
+        "speaking": "Описать жильё и расположение вещей",
+        "listening": "Понять описание комнаты"
+      },
+      "language": {
+        "grammar": "there is/are; prepositions; some/any",
+        "active_seed": [
+          "room",
+          "kitchen",
+          "next to",
+          "behind"
+        ],
+        "receptive_seed": [
+          "upstairs",
+          "downstairs"
+        ]
+      },
+      "independent_transfer": "Найти комнату по описанию, описать свою",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.food",
+      "level": "A1",
+      "title": "Еда и напитки",
+      "prerequisites": [
+        "en.a0.requests"
+      ],
+      "outcomes": {
+        "speaking": "Заказать еду и уточнить состав",
+        "listening": "Понять заказ и вопрос официанта"
+      },
+      "language": {
+        "grammar": "count/noncount; some; would like",
+        "active_seed": [
+          "menu",
+          "order",
+          "bill",
+          "without",
+          "a glass of"
+        ],
+        "receptive_seed": [
+          "side dish",
+          "ingredients"
+        ]
+      },
+      "independent_transfer": "Сделать заказ с одним ограничением",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.shopping",
+      "level": "A1",
+      "title": "Покупки",
+      "prerequisites": [
+        "en.a0.time",
+        "en.a1.home"
+      ],
+      "outcomes": {
+        "speaking": "Спросить цену, цвет и размер",
+        "listening": "Понять цену и альтернативы"
+      },
+      "language": {
+        "grammar": "this/these; how much/many; one/ones",
+        "active_seed": [
+          "size",
+          "colour",
+          "try on",
+          "cheaper"
+        ],
+        "receptive_seed": [
+          "receipt",
+          "fitting room"
+        ]
+      },
+      "independent_transfer": "Выбрать подходящий товар в диалоге",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.city",
+      "level": "A1",
+      "title": "Город",
+      "prerequisites": [
+        "en.a1.home"
+      ],
+      "outcomes": {
+        "speaking": "Спросить дорогу и понять маршрут",
+        "listening": "Понять несколько простых указаний"
+      },
+      "language": {
+        "grammar": "imperatives; place prepositions; can",
+        "active_seed": [
+          "turn left",
+          "straight",
+          "near",
+          "station"
+        ],
+        "receptive_seed": [
+          "crossroads",
+          "opposite"
+        ]
+      },
+      "independent_transfer": "Дойти до места по услышанным инструкциям",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.transport",
+      "level": "A1",
+      "title": "Транспорт",
+      "prerequisites": [
+        "en.a1.city",
+        "en.a0.time"
+      ],
+      "outcomes": {
+        "speaking": "Купить билет и уточнить время",
+        "listening": "Понять платформу, номер и время"
+      },
+      "language": {
+        "grammar": "to/from; at; question forms",
+        "active_seed": [
+          "ticket",
+          "train",
+          "bus",
+          "platform",
+          "return"
+        ],
+        "receptive_seed": [
+          "departure",
+          "single ticket"
+        ]
+      },
+      "independent_transfer": "Купить билет и подтвердить детали поездки",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.work",
+      "level": "A1",
+      "title": "Работа и учёба",
+      "prerequisites": [
+        "en.a1.routine"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить чем занимаешься",
+        "listening": "Понять вопросы о занятиях и графике"
+      },
+      "language": {
+        "grammar": "third-person -s; do/does; possessives",
+        "active_seed": [
+          "job",
+          "study",
+          "office",
+          "lesson",
+          "start"
+        ],
+        "receptive_seed": [
+          "shift",
+          "subject"
+        ]
+      },
+      "independent_transfer": "Обсудить учёбу или работу с собеседником",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.leisure",
+      "level": "A1",
+      "title": "Свободное время",
+      "prerequisites": [
+        "en.a1.routine"
+      ],
+      "outcomes": {
+        "speaking": "Обсудить интересы",
+        "listening": "Распознать предпочтения и частоту"
+      },
+      "language": {
+        "grammar": "like + -ing; can; adverbs",
+        "active_seed": [
+          "read",
+          "play",
+          "watch",
+          "enjoy",
+          "often"
+        ],
+        "receptive_seed": [
+          "hobby",
+          "favourite"
+        ]
+      },
+      "independent_transfer": "Найти общий интерес и задать два вопроса",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.past",
+      "level": "A1",
+      "title": "Прошедшие события",
+      "prerequisites": [
+        "en.a1.routine"
+      ],
+      "outcomes": {
+        "speaking": "Рассказать о вчерашнем дне",
+        "listening": "Понять короткую историю в прошлом"
+      },
+      "language": {
+        "grammar": "Past Simple; was/were; did; regular/irregular",
+        "active_seed": [
+          "yesterday",
+          "went",
+          "saw",
+          "had",
+          "did"
+        ],
+        "receptive_seed": [
+          "last night",
+          "ago"
+        ]
+      },
+      "independent_transfer": "Обменяться короткими историями о вчера",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.plans",
+      "level": "A1",
+      "title": "Планы",
+      "prerequisites": [
+        "en.a1.leisure",
+        "en.a0.time"
+      ],
+      "outcomes": {
+        "speaking": "Договориться о встрече",
+        "listening": "Понять предложение, отказ и новое время"
+      },
+      "language": {
+        "grammar": "going to; present continuous arrangements; will chunks",
+        "active_seed": [
+          "meet",
+          "free",
+          "tomorrow",
+          "let’s",
+          "next"
+        ],
+        "receptive_seed": [
+          "sounds good",
+          "maybe"
+        ]
+      },
+      "independent_transfer": "Согласовать время и место встречи",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.health",
+      "level": "A1",
+      "title": "Самочувствие",
+      "prerequisites": [
+        "en.a0.needs"
+      ],
+      "outcomes": {
+        "speaking": "Описать простое недомогание",
+        "listening": "Понять базовые вопросы о симптомах"
+      },
+      "language": {
+        "grammar": "have/feel; should as chunk",
+        "active_seed": [
+          "headache",
+          "tired",
+          "hurt",
+          "feel",
+          "sick"
+        ],
+        "receptive_seed": [
+          "temperature",
+          "sore throat"
+        ]
+      },
+      "independent_transfer": "Сообщить о симптомах и понять простой ответ",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a1.daily",
+      "level": "A1",
+      "title": "Повседневные диалоги",
+      "prerequisites": [
+        "en.a1.food",
+        "en.a1.shopping",
+        "en.a1.transport",
+        "en.a1.work",
+        "en.a1.past",
+        "en.a1.plans",
+        "en.a1.health"
+      ],
+      "outcomes": {
+        "speaking": "Решить бытовую задачу без сценария",
+        "listening": "Понять знакомые реплики в ином порядке"
+      },
+      "language": {
+        "grammar": "интеграция A1",
+        "active_seed": [
+          "знакомые бытовые chunks"
+        ],
+        "receptive_seed": [
+          "естественные варианты изученных вопросов"
+        ]
+      },
+      "independent_transfer": "Новый бытовой сценарий с уточнением и изменением условий",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.stories",
+      "level": "A2",
+      "title": "Истории из жизни",
+      "prerequisites": [
+        "en.a1.past"
+      ],
+      "outcomes": {
+        "speaking": "Связно рассказать событие",
+        "listening": "Понять порядок и фон событий"
+      },
+      "language": {
+        "grammar": "Past Continuous; Past Simple contrast; when/while",
+        "active_seed": [
+          "at first",
+          "suddenly",
+          "while",
+          "then"
+        ],
+        "receptive_seed": [
+          "in the meantime",
+          "eventually"
+        ]
+      },
+      "independent_transfer": "Пересказать услышанное и рассказать похожую историю",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.travel",
+      "level": "A2",
+      "title": "Путешествия",
+      "prerequisites": [
+        "en.a1.transport"
+      ],
+      "outcomes": {
+        "speaking": "Заселиться и пройти регистрацию",
+        "listening": "Понять инструкции и детали брони"
+      },
+      "language": {
+        "grammar": "polite requests; present perfect result as chunk",
+        "active_seed": [
+          "booking",
+          "luggage",
+          "check in",
+          "passport"
+        ],
+        "receptive_seed": [
+          "boarding pass",
+          "reservation"
+        ]
+      },
+      "independent_transfer": "Заселиться с уточнением условий",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.travel-problem",
+      "level": "A2",
+      "title": "Проблемы в поездке",
+      "prerequisites": [
+        "en.a2.travel"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить потерю или поломку",
+        "listening": "Понять предложенное решение"
+      },
+      "language": {
+        "grammar": "past/result; need to; could",
+        "active_seed": [
+          "lost",
+          "broken",
+          "delayed",
+          "refund"
+        ],
+        "receptive_seed": [
+          "replacement",
+          "cancelled"
+        ]
+      },
+      "independent_transfer": "Договориться о решении проблемы",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.experience",
+      "level": "A2",
+      "title": "Опыт",
+      "prerequisites": [
+        "en.a1.past"
+      ],
+      "outcomes": {
+        "speaking": "Рассказать о жизненном опыте",
+        "listening": "Понять вопросы ever/never и детали"
+      },
+      "language": {
+        "grammar": "Present Perfect experience vs Past Simple",
+        "active_seed": [
+          "ever",
+          "never",
+          "been",
+          "tried",
+          "visited"
+        ],
+        "receptive_seed": [
+          "so far",
+          "recently"
+        ]
+      },
+      "independent_transfer": "Обменяться опытом и уточнить когда",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.compare",
+      "level": "A2",
+      "title": "Сравнение",
+      "prerequisites": [
+        "en.a1.shopping"
+      ],
+      "outcomes": {
+        "speaking": "Сравнить два варианта и выбрать",
+        "listening": "Понять сравнительные характеристики"
+      },
+      "language": {
+        "grammar": "comparatives; superlatives; as…as; too/enough",
+        "active_seed": [
+          "better",
+          "worse",
+          "more",
+          "enough",
+          "comfortable"
+        ],
+        "receptive_seed": [
+          "worth",
+          "similar"
+        ]
+      },
+      "independent_transfer": "Обосновать выбор услуги",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.social",
+      "level": "A2",
+      "title": "Социальная жизнь",
+      "prerequisites": [
+        "en.a1.plans"
+      ],
+      "outcomes": {
+        "speaking": "Пригласить и вежливо отказаться",
+        "listening": "Понять предложение и неявное затруднение"
+      },
+      "language": {
+        "grammar": "would like; could; might; polite forms",
+        "active_seed": [
+          "join",
+          "invite",
+          "unfortunately",
+          "another time"
+        ],
+        "receptive_seed": [
+          "I’d love to",
+          "I’m afraid"
+        ]
+      },
+      "independent_transfer": "Договориться о совместном плане",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.health",
+      "level": "A2",
+      "title": "Здоровье",
+      "prerequisites": [
+        "en.a1.health"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить симптом и его длительность",
+        "listening": "Понять простые рекомендации"
+      },
+      "language": {
+        "grammar": "for/since chunks; should; have to",
+        "active_seed": [
+          "symptom",
+          "pain",
+          "since",
+          "medicine",
+          "appointment"
+        ],
+        "receptive_seed": [
+          "prescription",
+          "recover"
+        ]
+      },
+      "independent_transfer": "Разыграть визит к врачу без медицинских советов от системы",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.work",
+      "level": "A2",
+      "title": "Работа",
+      "prerequisites": [
+        "en.a1.work"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить задачу и запросить уточнение",
+        "listening": "Понять рабочую инструкцию"
+      },
+      "language": {
+        "grammar": "have to; must; need to; sequencing",
+        "active_seed": [
+          "task",
+          "deadline",
+          "finish",
+          "explain",
+          "report"
+        ],
+        "receptive_seed": [
+          "priority",
+          "update"
+        ]
+      },
+      "independent_transfer": "Согласовать простую рабочую задачу",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.decisions",
+      "level": "A2",
+      "title": "Планы и решения",
+      "prerequisites": [
+        "en.a1.plans"
+      ],
+      "outcomes": {
+        "speaking": "Обсудить варианты и последствия",
+        "listening": "Понять условия и намерения"
+      },
+      "language": {
+        "grammar": "First Conditional; may/might; going to",
+        "active_seed": [
+          "if",
+          "decide",
+          "plan",
+          "possible",
+          "otherwise"
+        ],
+        "receptive_seed": [
+          "unless",
+          "in case"
+        ]
+      },
+      "independent_transfer": "Выбрать план при изменении условий",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.advice",
+      "level": "A2",
+      "title": "Советы",
+      "prerequisites": [
+        "en.a2.decisions"
+      ],
+      "outcomes": {
+        "speaking": "Попросить и дать рекомендацию",
+        "listening": "Понять причину совета"
+      },
+      "language": {
+        "grammar": "should; could; why don’t; gerund/infinitive chunks",
+        "active_seed": [
+          "recommend",
+          "try",
+          "avoid",
+          "suggest"
+        ],
+        "receptive_seed": [
+          "it depends",
+          "instead"
+        ]
+      },
+      "independent_transfer": "Дать совет с причиной",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.opinions",
+      "level": "A2",
+      "title": "Мнения",
+      "prerequisites": [
+        "en.a2.compare"
+      ],
+      "outcomes": {
+        "speaking": "Выразить предпочтение и причину",
+        "listening": "Понять простое несогласие"
+      },
+      "language": {
+        "grammar": "because/although; think that; quantifiers",
+        "active_seed": [
+          "I think",
+          "agree",
+          "prefer",
+          "reason"
+        ],
+        "receptive_seed": [
+          "on the other hand",
+          "actually"
+        ]
+      },
+      "independent_transfer": "Обсудить два варианта и объяснить позицию",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.a2.independent",
+      "level": "A2",
+      "title": "Самостоятельное общение",
+      "prerequisites": [
+        "en.a2.stories",
+        "en.a2.travel-problem",
+        "en.a2.experience",
+        "en.a2.social",
+        "en.a2.health",
+        "en.a2.work",
+        "en.a2.advice",
+        "en.a2.opinions"
+      ],
+      "outcomes": {
+        "speaking": "Поддержать знакомый разговор с неожиданным поворотом",
+        "listening": "Следить за несколькими репликами без текста"
+      },
+      "language": {
+        "grammar": "интеграция A2",
+        "active_seed": [
+          "изученные выражения"
+        ],
+        "receptive_seed": [
+          "gonna/wanna/gotta в освоенных контекстах"
+        ]
+      },
+      "independent_transfer": "Решить две связанные задачи и пересказать результат",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.narrative",
+      "level": "B1",
+      "title": "Развёрнутый рассказ",
+      "prerequisites": [
+        "en.a2.stories"
+      ],
+      "outcomes": {
+        "speaking": "Связно рассказать историю и причины",
+        "listening": "Понять сюжет и хронологию"
+      },
+      "language": {
+        "grammar": "narrative tenses; Past Perfect; discourse markers",
+        "active_seed": [
+          "by the time",
+          "meanwhile",
+          "realize",
+          "happen"
+        ],
+        "receptive_seed": [
+          "apparently",
+          "afterwards"
+        ]
+      },
+      "independent_transfer": "Пересказать новую историю и ответить на уточнения",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.work",
+      "level": "B1",
+      "title": "Общение на работе",
+      "prerequisites": [
+        "en.a2.work"
+      ],
+      "outcomes": {
+        "speaking": "Обсудить сроки и препятствия",
+        "listening": "Понять статус и договорённости"
+      },
+      "language": {
+        "grammar": "Present Perfect Continuous; indirect questions",
+        "active_seed": [
+          "progress",
+          "issue",
+          "schedule",
+          "clarify"
+        ],
+        "receptive_seed": [
+          "workload",
+          "pending"
+        ]
+      },
+      "independent_transfer": "Согласовать следующий шаг рабочего обсуждения",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.interview",
+      "level": "B1",
+      "title": "Собеседования",
+      "prerequisites": [
+        "en.b1.work",
+        "en.a2.experience"
+      ],
+      "outcomes": {
+        "speaking": "Описать опыт и достижения",
+        "listening": "Понять уточняющие вопросы"
+      },
+      "language": {
+        "grammar": "perfect aspect; relative clauses",
+        "active_seed": [
+          "experience",
+          "responsibility",
+          "achievement",
+          "skill"
+        ],
+        "receptive_seed": [
+          "strength",
+          "candidate"
+        ]
+      },
+      "independent_transfer": "Ответить на неожиданный вопрос о вымышленном опыте",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.relationships",
+      "level": "B1",
+      "title": "Отношения",
+      "prerequisites": [
+        "en.a2.social"
+      ],
+      "outcomes": {
+        "speaking": "Обсудить чувства и конфликт",
+        "listening": "Понять отношение говорящего"
+      },
+      "language": {
+        "grammar": "reported speech; verbs of feeling; modals",
+        "active_seed": [
+          "upset",
+          "trust",
+          "apologize",
+          "misunderstanding"
+        ],
+        "receptive_seed": [
+          "get along",
+          "let down"
+        ]
+      },
+      "independent_transfer": "Объяснить конфликт и предложить решение",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.news",
+      "level": "B1",
+      "title": "Новости",
+      "prerequisites": [
+        "en.b1.narrative"
+      ],
+      "outcomes": {
+        "speaking": "Пересказать основные события",
+        "listening": "Выделить главную мысль и детали"
+      },
+      "language": {
+        "grammar": "passive; reported speech",
+        "active_seed": [
+          "report",
+          "witness",
+          "according to",
+          "event"
+        ],
+        "receptive_seed": [
+          "allegedly",
+          "coverage"
+        ]
+      },
+      "independent_transfer": "Устно передать главное из короткого сообщения",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.technology",
+      "level": "B1",
+      "title": "Технологии",
+      "prerequisites": [
+        "en.a2.work"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить назначение и работу предмета",
+        "listening": "Понять инструкцию и причину сбоя"
+      },
+      "language": {
+        "grammar": "relative clauses; passive; sequence",
+        "active_seed": [
+          "device",
+          "connect",
+          "function",
+          "troubleshoot"
+        ],
+        "receptive_seed": [
+          "feature",
+          "reliable"
+        ]
+      },
+      "independent_transfer": "Объяснить процесс собеседнику без специальных знаний",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.culture",
+      "level": "B1",
+      "title": "Культура",
+      "prerequisites": [
+        "en.a2.opinions"
+      ],
+      "outcomes": {
+        "speaking": "Обсудить произведение и впечатление",
+        "listening": "Понять отзыв и отношение"
+      },
+      "language": {
+        "grammar": "adjective clauses; contrast; evaluation",
+        "active_seed": [
+          "plot",
+          "character",
+          "performance",
+          "review"
+        ],
+        "receptive_seed": [
+          "moving",
+          "overrated"
+        ]
+      },
+      "independent_transfer": "Рекомендовать произведение и ответить на вопрос",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.education",
+      "level": "B1",
+      "title": "Образование",
+      "prerequisites": [
+        "en.b1.technology"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить понятие и учебную цель",
+        "listening": "Понять краткое объяснение"
+      },
+      "language": {
+        "grammar": "infinitive/gerund; purpose clauses",
+        "active_seed": [
+          "learn",
+          "improve",
+          "method",
+          "example"
+        ],
+        "receptive_seed": [
+          "approach",
+          "feedback"
+        ]
+      },
+      "independent_transfer": "Объяснить знакомый навык новичку",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.problems",
+      "level": "B1",
+      "title": "Решение проблем",
+      "prerequisites": [
+        "en.b1.work",
+        "en.a2.decisions"
+      ],
+      "outcomes": {
+        "speaking": "Предложить варианты и компромисс",
+        "listening": "Понять ограничения и возражения"
+      },
+      "language": {
+        "grammar": "conditionals; modals; suggestions",
+        "active_seed": [
+          "option",
+          "solution",
+          "compromise",
+          "trade-off"
+        ],
+        "receptive_seed": [
+          "feasible",
+          "drawback"
+        ]
+      },
+      "independent_transfer": "Совместно выбрать решение с ограничениями",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.hypothetical",
+      "level": "B1",
+      "title": "Гипотетические ситуации",
+      "prerequisites": [
+        "en.a2.decisions"
+      ],
+      "outcomes": {
+        "speaking": "Рассуждать о воображаемом выборе",
+        "listening": "Понять условие и следствие"
+      },
+      "language": {
+        "grammar": "Second Conditional; wish chunks",
+        "active_seed": [
+          "imagine",
+          "would",
+          "suppose",
+          "opportunity"
+        ],
+        "receptive_seed": [
+          "otherwise",
+          "hypothetical"
+        ]
+      },
+      "independent_transfer": "Обосновать выбор в новой ситуации",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.argument",
+      "level": "B1",
+      "title": "Аргументация",
+      "prerequisites": [
+        "en.a2.opinions",
+        "en.b1.problems"
+      ],
+      "outcomes": {
+        "speaking": "Обосновать и уточнить позицию",
+        "listening": "Понять доводы и контраргументы"
+      },
+      "language": {
+        "grammar": "concession; reason/result; contrast",
+        "active_seed": [
+          "point",
+          "evidence",
+          "however",
+          "I’d argue"
+        ],
+        "receptive_seed": [
+          "nevertheless",
+          "perspective"
+        ]
+      },
+      "independent_transfer": "Защитить позицию и ответить на возражение",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b1.unscripted",
+      "level": "B1",
+      "title": "Неподготовленный разговор",
+      "prerequisites": [
+        "en.b1.narrative",
+        "en.b1.interview",
+        "en.b1.relationships",
+        "en.b1.news",
+        "en.b1.culture",
+        "en.b1.education",
+        "en.b1.hypothetical",
+        "en.b1.argument"
+      ],
+      "outcomes": {
+        "speaking": "Поддерживать разговор и перефразировать",
+        "listening": "Понять знакомую тему в естественном темпе"
+      },
+      "language": {
+        "grammar": "интеграция B1",
+        "active_seed": [
+          "изученные discourse markers и collocations"
+        ],
+        "receptive_seed": [
+          "контекстно понятные варианты знакомой лексики"
+        ]
+      },
+      "independent_transfer": "Новый разговор с сменой подтемы внутри изученных областей",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.discussion",
+      "level": "B2",
+      "title": "Дискуссии",
+      "prerequisites": [
+        "en.b1.argument"
+      ],
+      "outcomes": {
+        "speaking": "Развить позицию и реагировать на возражения",
+        "listening": "Различить тезисы и оговорки"
+      },
+      "language": {
+        "grammar": "complex subordination; concession; hedging",
+        "active_seed": [
+          "claim",
+          "assumption",
+          "counterargument",
+          "qualified"
+        ],
+        "receptive_seed": [
+          "plausible",
+          "implication"
+        ]
+      },
+      "independent_transfer": "Сравнить доводы и пересмотреть позицию",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.professional",
+      "level": "B2",
+      "title": "Профессиональное общение",
+      "prerequisites": [
+        "en.b1.work"
+      ],
+      "outcomes": {
+        "speaking": "Участвовать в рабочем обсуждении",
+        "listening": "Понять приоритеты и скрытые ограничения"
+      },
+      "language": {
+        "grammar": "modality; future perfect where useful",
+        "active_seed": [
+          "deliverable",
+          "dependency",
+          "scope",
+          "align"
+        ],
+        "receptive_seed": [
+          "stakeholder",
+          "backlog"
+        ]
+      },
+      "independent_transfer": "Согласовать приоритеты и уточнить риски",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.negotiation",
+      "level": "B2",
+      "title": "Переговоры",
+      "prerequisites": [
+        "en.b2.professional",
+        "en.b1.problems"
+      ],
+      "outcomes": {
+        "speaking": "Договориться об условиях",
+        "listening": "Понять условные предложения и уступки"
+      },
+      "language": {
+        "grammar": "mixed conditionals; modal perfects",
+        "active_seed": [
+          "terms",
+          "concession",
+          "leverage",
+          "commitment"
+        ],
+        "receptive_seed": [
+          "contingency",
+          "binding"
+        ]
+      },
+      "independent_transfer": "Договориться о сроках с альтернативой",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.presentation",
+      "level": "B2",
+      "title": "Презентации",
+      "prerequisites": [
+        "en.b1.education"
+      ],
+      "outcomes": {
+        "speaking": "Структурировать выступление и Q&A",
+        "listening": "Понять аргумент и структуру выступления"
+      },
+      "language": {
+        "grammar": "signposting; participle clauses",
+        "active_seed": [
+          "outline",
+          "highlight",
+          "illustrate",
+          "conclude"
+        ],
+        "receptive_seed": [
+          "notably",
+          "takeaway"
+        ]
+      },
+      "independent_transfer": "Короткая презентация с неожиданными вопросами",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.society",
+      "level": "B2",
+      "title": "Общество",
+      "prerequisites": [
+        "en.b2.discussion",
+        "en.b1.news"
+      ],
+      "outcomes": {
+        "speaking": "Обсуждать общественные явления",
+        "listening": "Сопоставить точки зрения"
+      },
+      "language": {
+        "grammar": "passive; quantification; complex noun phrases",
+        "active_seed": [
+          "policy",
+          "inequality",
+          "impact",
+          "community"
+        ],
+        "receptive_seed": [
+          "trade-offs",
+          "demographic"
+        ]
+      },
+      "independent_transfer": "Обсудить проблему с альтернативными решениями",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.science",
+      "level": "B2",
+      "title": "Наука и технологии",
+      "prerequisites": [
+        "en.b1.technology",
+        "en.b2.presentation"
+      ],
+      "outcomes": {
+        "speaking": "Объяснить сложный процесс",
+        "listening": "Понять причинные связи и ограничения"
+      },
+      "language": {
+        "grammar": "passive; nominalization; causal clauses",
+        "active_seed": [
+          "mechanism",
+          "variable",
+          "outcome",
+          "constraint"
+        ],
+        "receptive_seed": [
+          "correlation",
+          "uncertainty"
+        ]
+      },
+      "independent_transfer": "Объяснить процесс и ответить на сомнение",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.analysis",
+      "level": "B2",
+      "title": "Новости и аналитика",
+      "prerequisites": [
+        "en.b1.news",
+        "en.b2.discussion"
+      ],
+      "outcomes": {
+        "speaking": "Сопоставлять источники и оговорки",
+        "listening": "Отличить факт, мнение и предположение"
+      },
+      "language": {
+        "grammar": "reporting verbs; modal perfect; evidential hedges",
+        "active_seed": [
+          "source",
+          "claim",
+          "estimate",
+          "corroborate"
+        ],
+        "receptive_seed": [
+          "bias",
+          "tentative"
+        ]
+      },
+      "independent_transfer": "Устно сопоставить два коротких сообщения",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.culture",
+      "level": "B2",
+      "title": "Межкультурное общение",
+      "prerequisites": [
+        "en.b1.culture"
+      ],
+      "outcomes": {
+        "speaking": "Адаптировать вежливость и регистр",
+        "listening": "Распознать косвенную просьбу"
+      },
+      "language": {
+        "grammar": "indirectness; modal politeness; register",
+        "active_seed": [
+          "appropriate",
+          "respectful",
+          "convention",
+          "awkward"
+        ],
+        "receptive_seed": [
+          "nuance",
+          "etiquette"
+        ]
+      },
+      "independent_transfer": "Сменить формулировку для другого собеседника",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.conflict",
+      "level": "B2",
+      "title": "Эмоции и конфликт",
+      "prerequisites": [
+        "en.b1.relationships",
+        "en.b2.discussion"
+      ],
+      "outcomes": {
+        "speaking": "Корректно выразить несогласие",
+        "listening": "Понять эмоциональный тон"
+      },
+      "language": {
+        "grammar": "softeners; conditionals; stance",
+        "active_seed": [
+          "frustrated",
+          "concern",
+          "acknowledge",
+          "resolve"
+        ],
+        "receptive_seed": [
+          "resentment",
+          "defensive"
+        ]
+      },
+      "independent_transfer": "Разрешить недопонимание без агрессии",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.ambiguity",
+      "level": "B2",
+      "title": "Неоднозначные ситуации",
+      "prerequisites": [
+        "en.b2.culture",
+        "en.b2.analysis"
+      ],
+      "outcomes": {
+        "speaking": "Уточнить скрытый смысл",
+        "listening": "Распознать импликацию без поспешного вывода"
+      },
+      "language": {
+        "grammar": "ellipsis; pragmatic inference; tag questions",
+        "active_seed": [
+          "imply",
+          "clarify",
+          "interpret",
+          "assume"
+        ],
+        "receptive_seed": [
+          "ambiguous",
+          "understatement"
+        ]
+      },
+      "independent_transfer": "Проверить несколько возможных интерпретаций",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.fast-speech",
+      "level": "B2",
+      "title": "Быстрая естественная речь",
+      "prerequisites": [
+        "en.b1.unscripted"
+      ],
+      "outcomes": {
+        "speaking": "Сохранять понимание при смене темпа",
+        "listening": "Распознать reductions, linking и разные голоса"
+      },
+      "language": {
+        "grammar": "spoken ellipsis; contractions; discourse chunks",
+        "active_seed": [
+          "repair phrases",
+          "fillers",
+          "common collocations"
+        ],
+        "receptive_seed": [
+          "weak forms",
+          "regional variants"
+        ]
+      },
+      "independent_transfer": "Понять смысл незнакомой записи на освоенную тему",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.b2.extended",
+      "level": "B2",
+      "title": "Продолжительный разговор",
+      "prerequisites": [
+        "en.b2.negotiation",
+        "en.b2.presentation",
+        "en.b2.society",
+        "en.b2.science",
+        "en.b2.conflict",
+        "en.b2.ambiguity",
+        "en.b2.fast-speech"
+      ],
+      "outcomes": {
+        "speaking": "Поддерживать содержательную беседу",
+        "listening": "Следить за аргументами нескольких говорящих"
+      },
+      "language": {
+        "grammar": "интеграция B2",
+        "active_seed": [
+          "изученные профессиональные и разговорные chunks"
+        ],
+        "receptive_seed": [
+          "контекстные идиомы"
+        ]
+      },
+      "independent_transfer": "Обсудить проблему, предложить решение и подвести итог",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.precision",
+      "level": "C1",
+      "title": "Точность выражения",
+      "prerequisites": [
+        "en.b2.extended"
+      ],
+      "outcomes": {
+        "speaking": "Передавать тонкие различия в значении",
+        "listening": "Распознавать оговорки и степень уверенности"
+      },
+      "language": {
+        "grammar": "stance; modality; clefts",
+        "active_seed": [
+          "qualify",
+          "distinguish",
+          "subtle",
+          "precise"
+        ],
+        "receptive_seed": [
+          "ostensibly",
+          "arguably"
+        ]
+      },
+      "independent_transfer": "Переформулировать мысль с изменением степени уверенности",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.register",
+      "level": "C1",
+      "title": "Стилистика",
+      "prerequisites": [
+        "en.b2.culture",
+        "en.c1.precision"
+      ],
+      "outcomes": {
+        "speaking": "Гибко переключать регистр",
+        "listening": "Распознавать формальность и дистанцию"
+      },
+      "language": {
+        "grammar": "ellipsis; nominalization; information structure",
+        "active_seed": [
+          "formal/informal paraphrase",
+          "soften",
+          "concise"
+        ],
+        "receptive_seed": [
+          "marked register",
+          "understatement"
+        ]
+      },
+      "independent_transfer": "Передать одну просьбу трём разным аудиториям",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.argument",
+      "level": "C1",
+      "title": "Сложная аргументация",
+      "prerequisites": [
+        "en.b2.discussion",
+        "en.c1.precision"
+      ],
+      "outcomes": {
+        "speaking": "Строить многоуровневый аргумент",
+        "listening": "Следить за длинной цепочкой рассуждений"
+      },
+      "language": {
+        "grammar": "inversion; complex concession; discourse cohesion",
+        "active_seed": [
+          "premise",
+          "inference",
+          "refute",
+          "caveat"
+        ],
+        "receptive_seed": [
+          "fallacy",
+          "nuanced"
+        ]
+      },
+      "independent_transfer": "Защитить тезис, ответить на контраргумент и уточнить вывод",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.speaking",
+      "level": "C1",
+      "title": "Публичные выступления",
+      "prerequisites": [
+        "en.b2.presentation",
+        "en.c1.argument"
+      ],
+      "outcomes": {
+        "speaking": "Выступать и импровизировать в Q&A",
+        "listening": "Понять сложные вопросы и подтекст"
+      },
+      "language": {
+        "grammar": "rhetorical emphasis; clefts; signposting",
+        "active_seed": [
+          "frame",
+          "elaborate",
+          "address",
+          "reiterate"
+        ],
+        "receptive_seed": [
+          "rhetorical devices",
+          "digression"
+        ]
+      },
+      "independent_transfer": "Выступить перед новой аудиторией и ответить на вопросы",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.negotiation",
+      "level": "C1",
+      "title": "Профессиональные переговоры",
+      "prerequisites": [
+        "en.b2.negotiation",
+        "en.c1.register"
+      ],
+      "outcomes": {
+        "speaking": "Согласовывать неоднозначные условия",
+        "listening": "Понимать условные уступки и недосказанность"
+      },
+      "language": {
+        "grammar": "conditional inversion; modal nuance",
+        "active_seed": [
+          "contingency",
+          "reconcile",
+          "provisional",
+          "safeguard"
+        ],
+        "receptive_seed": [
+          "implicit commitment",
+          "caveat"
+        ]
+      },
+      "independent_transfer": "Согласовать сложный компромисс и устно суммировать условия",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.academic",
+      "level": "C1",
+      "title": "Академическое общение",
+      "prerequisites": [
+        "en.b2.science",
+        "en.c1.argument"
+      ],
+      "outcomes": {
+        "speaking": "Объяснять идеи и ограничения",
+        "listening": "Понять абстрактное рассуждение"
+      },
+      "language": {
+        "grammar": "nominalization; hedging; complex clauses",
+        "active_seed": [
+          "framework",
+          "validity",
+          "inference",
+          "methodology"
+        ],
+        "receptive_seed": [
+          "confounding",
+          "tentative conclusion"
+        ]
+      },
+      "independent_transfer": "Синтезировать два коротких объяснения и обсудить ограничения",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.humour",
+      "level": "C1",
+      "title": "Юмор и ирония",
+      "prerequisites": [
+        "en.b2.ambiguity",
+        "en.c1.register"
+      ],
+      "outcomes": {
+        "speaking": "Понимать неявные смыслы и уместно реагировать",
+        "listening": "Распознать иронию по контексту и интонации"
+      },
+      "language": {
+        "grammar": "pragmatics; indirect speech acts",
+        "active_seed": [
+          "sarcasm",
+          "irony",
+          "tease",
+          "take literally"
+        ],
+        "receptive_seed": [
+          "deadpan",
+          "wordplay"
+        ]
+      },
+      "independent_transfer": "Объяснить две интерпретации реплики и выбрать уместную реакцию",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.cultural",
+      "level": "C1",
+      "title": "Культурный контекст",
+      "prerequisites": [
+        "en.c1.register",
+        "en.b2.culture"
+      ],
+      "outcomes": {
+        "speaking": "Распознавать культурные отсылки",
+        "listening": "Улавливать контекстно объяснимые аллюзии"
+      },
+      "language": {
+        "grammar": "idiomatic patterns; register",
+        "active_seed": [
+          "reference",
+          "connotation",
+          "convention",
+          "context"
+        ],
+        "receptive_seed": [
+          "allusion",
+          "idiomatic variation"
+        ]
+      },
+      "independent_transfer": "Уточнить непонятную отсылку и объяснить её значение",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.regional",
+      "level": "C1",
+      "title": "Региональные варианты",
+      "prerequisites": [
+        "en.b2.fast-speech"
+      ],
+      "outcomes": {
+        "speaking": "Понимать вариативность без требования имитации",
+        "listening": "Сопоставить естественные варианты произношения"
+      },
+      "language": {
+        "grammar": "regional lexis; syntax variation",
+        "active_seed": [
+          "варианты уже изученных выражений"
+        ],
+        "receptive_seed": [
+          "regional vocabulary",
+          "dialect features"
+        ]
+      },
+      "independent_transfer": "Понять записи разных говорящих на знакомую тему",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.complex-listening",
+      "level": "C1",
+      "title": "Сложное аудирование",
+      "prerequisites": [
+        "en.c1.regional",
+        "en.c1.academic"
+      ],
+      "outcomes": {
+        "speaking": "Выделять структуру неупорядоченной речи",
+        "listening": "Понимать отступления, импликации и смену говорящих"
+      },
+      "language": {
+        "grammar": "discourse repair; ellipsis; stance",
+        "active_seed": [
+          "summarizing",
+          "clarification",
+          "hedging chunks"
+        ],
+        "receptive_seed": [
+          "overlapping speech",
+          "self-repair"
+        ]
+      },
+      "independent_transfer": "Синтезировать содержание новой записи без транскрипта",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.improvise",
+      "level": "C1",
+      "title": "Импровизация",
+      "prerequisites": [
+        "en.c1.speaking",
+        "en.c1.humour"
+      ],
+      "outcomes": {
+        "speaking": "Гибко реагировать на непредвиденные вопросы",
+        "listening": "Следить за сменой ракурса в диалоге"
+      },
+      "language": {
+        "grammar": "flexible syntax; paraphrase; repair",
+        "active_seed": [
+          "reframe",
+          "qualify",
+          "elaborate",
+          "clarify"
+        ],
+        "receptive_seed": [
+          "unexpected idiomatic variants"
+        ]
+      },
+      "independent_transfer": "Продолжить разговор без готового сценария",
+      "status": "blueprint"
+    },
+    {
+      "id": "en.c1.capstone",
+      "level": "C1",
+      "title": "Итоговое владение",
+      "prerequisites": [
+        "en.c1.negotiation",
+        "en.c1.academic",
+        "en.c1.cultural",
+        "en.c1.complex-listening",
+        "en.c1.improvise"
+      ],
+      "outcomes": {
+        "speaking": "Гибко решать сложные коммуникативные задачи",
+        "listening": "Синтезировать разные источники и позиции"
+      },
+      "language": {
+        "grammar": "интеграция C1",
+        "active_seed": [
+          "индивидуальная активная лексика"
+        ],
+        "receptive_seed": [
+          "индивидуальная рецептивная лексика"
+        ]
+      },
+      "independent_transfer": "Обсудить новую ситуацию в освоенной области, синтезировать услышанное и аргументировать решение",
+      "status": "blueprint"
+    }
+  ]
+}

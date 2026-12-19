@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "level": "A1",
+  "phases": {
+    "a1.phase.01": [
+      {
+        "id": "a1.transfer.01.profile",
+        "outcome": "en.a1.writing.01.o02",
+        "kind": "writing",
+        "instruction": "Напиши по-английски короткое сообщение для знакомства в разговорном клубе. Представься, расскажи, чем занимаешься, и назови одно обычное занятие. Достаточно трёх-четырёх простых предложений. Можно всё придумать.",
+        "stimulus": "English conversation club\nYour name • work or study • a daily habit",
+        "criteria": [
+          {
+            "id": "name",
+            "label": "Представься.",
+            "rubric": "Указывает имя, реальное или вымышленное, понятным способом."
+          },
+          {
+            "id": "occupation",
+            "label": "Расскажи о работе или учёбе.",
+            "rubric": "Указывает занятие, работу, учёбу или отсутствие работы/учёбы."
+          },
+          {
+            "id": "habit",
+            "label": "Назови одно привычное действие.",
+            "rubric": "Описывает регулярное действие понятной фразой с Present Simple; не требовать конкретного действия."
+          },
+          {
+            "id": "clarity",
+            "label": "Проверь, понятны ли предложения.",
+            "rubric": "Сообщение в целом понятно на английском; небольшие ошибки в артиклях, пунктуации или орфографии, не мешающие пониманию, допустимы."
+          }
+        ],
+        "review_tip": "Для привычного действия используй Present Simple: начальная форма глагола после I, например I read in the evening."
+      },
+      {
+        "id": "a1.transfer.01.room",
+        "outcome": "en.a1.writing.01.o02",
+        "kind": "writing",
+        "instruction": "Опиши по-английски комнату для нового соседа: назови два предмета и одну характеристику комнаты. Напиши два-три простых предложения. Используй сведения на экране, но сформулируй их сам.",
+        "stimulus": "КОМНАТА\nНебольшая, светлая (light).\nПисьменный стол и кровать.\nКровать твоя, стол — соседа.",
+        "criteria": [
+          {
+            "id": "description",
+            "label": "Опиши комнату.",
+            "rubric": "Понятно описывает комнату как small и/или light/bright."
+          },
+          {
+            "id": "objects",
+            "label": "Назови оба предмета.",
+            "rubric": "Упоминает desk и bed."
+          },
+          {
+            "id": "ownership",
+            "label": "Укажи, кому принадлежит один предмет.",
+            "rubric": "Правильно передаёт принадлежность хотя бы одного предмета: bed принадлежит автору, desk — адресату; допускаются my/your/mine/yours."
+          }
+        ],
+        "review_tip": "Принадлежность можно выразить притяжательным прилагательным my или your перед существительным либо местоимением mine или yours без существительного."
+      },
+      {
+        "id": "a1.transfer.01.person_reading",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o03",
+        "instruction": "Прочитай описание Анны. Где она живёт, где работает и что делает после работы? Ответь по-английски короткими фразами (8–30 слов).",
+        "stimulus": "My neighbour",
+        "source_text": "My neighbour's name is Anna. She lives with her brother in a small flat near the park. Anna works in a bookshop. She likes her job. After work, she often goes for a walk. On Sundays, she cooks dinner with her brother.",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "home",
+            "label": "Укажи, где живёт Анна.",
+            "rubric": "В небольшой квартире возле парка; достаточно near the park или in a small flat."
+          },
+          {
+            "id": "work",
+            "label": "Укажи место работы.",
+            "rubric": "Книжный магазин."
+          },
+          {
+            "id": "activity",
+            "label": "Назови занятие после работы.",
+            "rubric": "Часто гуляет."
+          }
+        ],
+        "review_tip": "Найди в тексте слова lives, works и after work."
+      },
+      {
+        "id": "a1.transfer.01.neighbour_notice",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o03",
+        "instruction": "Прочитай описание Дэниела. С кем он живёт? Где он работает? Чем супруги занимаются в субботу? Ответь по-английски своими словами (8–30 слов).",
+        "stimulus": "A new neighbour",
+        "source_text": "I'm Daniel. I live on the second floor with my wife and our little dog. I work at a hospital from Monday to Friday. My wife teaches music at home. On Saturdays we go to the market together. On Sunday mornings I walk the dog in the park.",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "home",
+            "label": "С кем живёт Дэниел?",
+            "rubric": "С женой и собакой."
+          },
+          {
+            "id": "job",
+            "label": "Где работает?",
+            "rubric": "В больнице."
+          },
+          {
+            "id": "saturday",
+            "label": "Что делают по субботам?",
+            "rubric": "Вместе ходят на рынок."
+          }
+        ],
+        "review_tip": "Отдели занятия Дэниела от занятий его жены."
+      }
+    ],
+    "a1.phase.02": [
+      {
+        "id": "a1.transfer.02.price",
+        "outcome": "en.a1.listening.01.o01",
+        "kind": "listening",
+        "instruction": "Послушай продавца и выбери общую стоимость покупки.",
+        "audio": "The apples are two pounds, and the milk is one pound fifty. That's three pounds fifty, please.",
+        "options": [
+          "£2.50",
+          "£3.50",
+          "£4.50"
+        ],
+        "answer": "£3.50",
+        "feedback": "Продавец назвал общую сумму three pounds fifty — три фунта пятьдесят."
+      },
+      {
+        "id": "a1.transfer.02.date",
+        "outcome": "en.a1.listening.01.o01",
+        "kind": "listening",
+        "instruction": "Послушай объявление. Выбери день и время начала занятия.",
+        "audio": "The cooking class is on Friday at quarter past four in the afternoon, not at four thirty.",
+        "options": [
+          "Пятница, 16:30",
+          "Суббота, 16:15",
+          "Пятница, 16:15"
+        ],
+        "answer": "Пятница, 16:15",
+        "feedback": "Quarter past four — четверть пятого, 4:15. В объявлении уточнили, что не в 4:30."
+      },
+      {
+        "id": "a1.transfer.02.cafe",
+        "outcome": "en.a1.listening.02.o01",
+        "kind": "listening",
+        "instruction": "Послушай ответ официанта. Выбери, что сегодня можно заказать вместо супа.",
+        "audio": "Sorry, we haven't got any soup today, but we have cheese sandwiches and salad.",
+        "options": [
+          "Сэндвич с сыром или салат",
+          "Суп или салат",
+          "Только суп"
+        ],
+        "answer": "Сэндвич с сыром или салат",
+        "feedback": "We haven't got any soup — супа нет. Есть сэндвичи с сыром и салат."
+      },
+      {
+        "id": "a1.transfer.02.request",
+        "outcome": "en.a1.pragmatics.01.o01",
+        "kind": "writing",
+        "instruction": "Напиши по-английски короткую вежливую просьбу сотруднику кафе. Попроси воду и уточни, есть ли яблочный сок. Поблагодари. Можно использовать свои формулировки.",
+        "stimulus": "At the café\nWater • apple juice • polite request",
+        "criteria": [
+          {
+            "id": "water",
+            "label": "Вежливо попроси воду.",
+            "rubric": "Просит воду, уместная просьба с please, can/could, would like или естественным эквивалентом."
+          },
+          {
+            "id": "juice",
+            "label": "Уточни наличие яблочного сока.",
+            "rubric": "Спрашивает, есть ли apple juice; не утверждает наличие."
+          },
+          {
+            "id": "tone",
+            "label": "Заверши просьбу вежливо.",
+            "rubric": "Благодарит либо использует thanks/thank you; общий тон уместен."
+          }
+        ],
+        "review_tip": "Для вежливой просьбы подойдёт Can I have…? или Could I have…? В вопросе о наличии можно использовать Do you have any…?"
+      },
+      {
+        "id": "a1.transfer.02.menu_reading",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o01",
+        "instruction": "Посмотри меню. Ты хочешь пообедать супом и выпить чай. Сколько это стоит вместе? В какое время подают обед и в какой день кафе закрыто? Ответь по-английски (6–25 слов).",
+        "stimulus": "The Station Café",
+        "source_text": "Breakfast: 8 am–11 am.\nToast with jam: £3. Eggs with toast: £5.\nLunch: 12 pm–3 pm.\nSoup: £4. Cheese sandwich: £4.50. Chicken sandwich: £5.\nTea: £2. Coffee: £2.50.\nYou can pay by card or in cash. We are closed on Mondays.",
+        "word_range": [
+          6,
+          25
+        ],
+        "criteria": [
+          {
+            "id": "price",
+            "label": "Укажи общую стоимость.",
+            "rubric": "£6, six pounds; не требовать вычисления в словах."
+          },
+          {
+            "id": "time",
+            "label": "Укажи время обеда.",
+            "rubric": "С 12 до 15 часов."
+          },
+          {
+            "id": "day",
+            "label": "Назови день закрытия.",
+            "rubric": "Monday."
+          }
+        ],
+        "review_tip": "Найди цены двух позиций, затем время Lunch и день закрытия."
+      },
+      {
+        "id": "a1.transfer.02.price_open",
+        "kind": "listening_open",
+        "outcome": "en.a1.listening.01.o01",
+        "instruction": "Когда открывается магазин в субботу? Сколько стоит синяя сумка? В какой день магазин закрыт? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Объявление в магазине",
+        "audio": "Good morning! Our shop opens at nine on Saturday, not at eight. The blue bag in the window is twelve pounds. The red one is fifteen pounds. We close at five today. On Sunday the shop is closed.",
+        "criteria": [
+          {
+            "id": "time",
+            "label": "Укажи время открытия в субботу.",
+            "rubric": "В субботу в девять, не в восемь."
+          },
+          {
+            "id": "price",
+            "label": "Укажи цену синей сумки.",
+            "rubric": "Двенадцать фунтов."
+          },
+          {
+            "id": "day",
+            "label": "Назови день, когда магазин закрыт.",
+            "rubric": "В воскресенье."
+          }
+        ],
+        "review_tip": "Отличай цену нужного предмета от цены другого."
+      },
+      {
+        "id": "a1.transfer.02.shop_notice",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o01",
+        "instruction": "Посмотри объявление магазина. Сколько стоят белая футболка и одна пара носков вместе? До какого времени можно примерять одежду? Как можно заплатить? Ответь по-английски своими словами (6–25 слов).",
+        "stimulus": "At the sports shop",
+        "source_text": "Sports shop — Saturday offers\nA blue T-shirt: £12. A white T-shirt: £10. Socks: £3 a pair. Water bottles: £5.\nOpen from 9 am to 6 pm. The changing rooms close at 5.30 pm. You can pay by card or in cash.",
+        "word_range": [
+          6,
+          25
+        ],
+        "criteria": [
+          {
+            "id": "price",
+            "label": "Общая цена",
+            "rubric": "£13."
+          },
+          {
+            "id": "time",
+            "label": "Время закрытия примерочных",
+            "rubric": "17:30 / 5.30 pm."
+          },
+          {
+            "id": "payment",
+            "label": "Способы оплаты",
+            "rubric": "Картой или наличными."
+          }
+        ],
+        "review_tip": "Различай время закрытия магазина и примерочных."
+      }
+    ],
+    "a1.phase.03": [
+      {
+        "id": "a1.transfer.03.train",
+        "outcome": "en.a1.listening.01.o02",
+        "kind": "listening",
+        "instruction": "Послушай объявление на вокзале. Выбери новую платформу поезда.",
+        "audio": "The next train to Bristol leaves at eleven twenty from platform six, not platform two.",
+        "options": [
+          "Платформа 2",
+          "Платформа 4",
+          "Платформа 6"
+        ],
+        "answer": "Платформа 6",
+        "feedback": "Поезд отправляется с platform six, а не с platform two."
+      },
+      {
+        "id": "a1.transfer.03.meeting",
+        "outcome": "en.a1.listening.02.o02",
+        "kind": "listening",
+        "instruction": "Послушай сообщение друга. Выбери, где и когда вы встретитесь.",
+        "audio": "Hi! The park is closed today. Let's meet outside the museum at half past two in the afternoon instead.",
+        "options": [
+          "В парке в 14:30",
+          "У музея в 14:30",
+          "У музея в 12:30"
+        ],
+        "answer": "У музея в 14:30",
+        "feedback": "Outside the museum — снаружи, у музея. Half past two — половина третьего."
+      },
+      {
+        "id": "a1.transfer.03.directions",
+        "outcome": "en.a1.listening.02.o02",
+        "kind": "listening",
+        "instruction": "Послушай инструкцию прохожего. Выбери, куда нужно повернуть и у какого здания.",
+        "audio": "Go straight along this street. Turn right at the library. The station is next to the bank.",
+        "options": [
+          "Налево у банка",
+          "Направо у библиотеки",
+          "Направо у банка"
+        ],
+        "answer": "Направо у библиотеки",
+        "feedback": "Turn right at the library — поверни направо у библиотеки. Банк — ориентир у станции."
+      },
+      {
+        "id": "a1.transfer.03.relay",
+        "outcome": "en.a1.pragmatics.02.o01",
+        "kind": "writing",
+        "instruction": "Прочитай объявление и напиши по-английски короткое сообщение другу, который его не видел. Передай день, новое время, место и просьбу. Не добавляй причину переноса.",
+        "stimulus": "NOTICE\nThursday's English class is now in Room 12.\nIt starts at 5:30 pm, not at six.\nPlease bring a pen.",
+        "criteria": [
+          {
+            "id": "day",
+            "label": "Передай день занятия.",
+            "rubric": "Правильно называет Thursday."
+          },
+          {
+            "id": "time",
+            "label": "Передай новое время.",
+            "rubric": "Указывает 5:30 pm / half past five / 17:30, а не 6."
+          },
+          {
+            "id": "room",
+            "label": "Назови кабинет.",
+            "rubric": "Указывает Room 12."
+          },
+          {
+            "id": "pen",
+            "label": "Передай просьбу принести ручку.",
+            "rubric": "Просит принести pen; не заменяет предмет."
+          }
+        ],
+        "review_tip": "С днём недели используй предлог on, с точным временем — at, а с номером кабинета — in. Передай только факты объявления."
+      },
+      {
+        "id": "a1.transfer.03.invite",
+        "outcome": "en.a1.writing.01.o01",
+        "kind": "writing",
+        "instruction": "Ответь другу по-английски. Ты не можешь прийти в пятницу, но свободен в субботу после обеда. Вежливо предложи другое время и уточни место встречи. Напиши короткое сообщение своими словами.",
+        "stimulus": "Hi! Do you want to go to the cinema on Friday at six? — Mia\nТы свободен в субботу после 12:00.",
+        "criteria": [
+          {
+            "id": "decline",
+            "label": "Вежливо отклони пятницу.",
+            "rubric": "Понятно сообщает, что Friday не подходит; дружеский тон."
+          },
+          {
+            "id": "alternative",
+            "label": "Предложи субботу после обеда.",
+            "rubric": "Предлагает Saturday afternoon или конкретное время субботы после 12:00."
+          },
+          {
+            "id": "place",
+            "label": "Уточни место встречи.",
+            "rubric": "Задаёт вопрос о месте, кинотеатре или точке встречи."
+          }
+        ],
+        "review_tip": "Для дружеского отказа можно начать с Sorry, I can't… Затем предложи другой день или время с How about…?"
+      },
+      {
+        "id": "a1.transfer.03.schedule_reading",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o02",
+        "instruction": "Прочитай сообщение Люси. Когда и где она предлагает встретиться? На каком автобусе можно приехать и что нужно взять? Ответь по-английски короткими фразами (8–30 слов).",
+        "stimulus": "A Saturday message",
+        "source_text": "Hi Tom! Let's meet on Saturday. The museum opens at ten, but I have a class in the morning. Can we meet at twelve outside the museum? Bus number 14 stops next to it. Bring your student card. See you there! Lucy",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "meeting",
+            "label": "Назови время и место встречи.",
+            "rubric": "В субботу в 12, снаружи у музея; не в 10."
+          },
+          {
+            "id": "bus",
+            "label": "Назови номер автобуса.",
+            "rubric": "14."
+          },
+          {
+            "id": "item",
+            "label": "Назови нужную вещь.",
+            "rubric": "Студенческий билет."
+          }
+        ],
+        "review_tip": "Различай время открытия музея и время встречи."
+      },
+      {
+        "id": "a1.transfer.03.station_open",
+        "kind": "listening_open",
+        "outcome": "en.a1.listening.01.o02",
+        "instruction": "Во сколько отправится поезд в Брайтон? С какой платформы? Где можно купить билет? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Объявление на станции",
+        "audio": "The next train to Brighton leaves at ten fifteen from platform three. The train on platform two goes to London. If you need a ticket, the ticket office is next to the main entrance. There is also a ticket machine near platform one.",
+        "criteria": [
+          {
+            "id": "time",
+            "label": "Укажи время отправления.",
+            "rubric": "10:15."
+          },
+          {
+            "id": "platform",
+            "label": "Назови платформу поезда в Брайтон.",
+            "rubric": "Третья, не вторая."
+          },
+          {
+            "id": "ticket",
+            "label": "Назови одно место покупки билета.",
+            "rubric": "Касса у главного входа или автомат у первой платформы."
+          }
+        ],
+        "review_tip": "Следи за названием города, прежде чем записывать номер платформы."
+      },
+      {
+        "id": "a1.transfer.03.class_message",
+        "kind": "reading",
+        "outcome": "en.a1.reading.01.o02",
+        "instruction": "Прочитай сообщение. В какой аудитории и во сколько сегодня занятие? Какие две вещи нужно взять с собой? Ответь по-английски своими словами (8–30 слов).",
+        "stimulus": "A class message",
+        "source_text": "Hi Alex, our English class is not in Room 4 today. Go to Room 7 on the first floor. The class starts at six, not half past six. Please bring your book and a pen. I have an extra notebook if you need one. See you there! — Kim",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "room",
+            "label": "Аудитория",
+            "rubric": "Room 7, первый этаж необязателен."
+          },
+          {
+            "id": "time",
+            "label": "Начало занятия",
+            "rubric": "В 6, не 6:30."
+          },
+          {
+            "id": "items",
+            "label": "Вещи",
+            "rubric": "Книга и ручка."
+          }
+        ],
+        "review_tip": "Проверь, какие сведения изменились, а какие предметы нужно принести."
+      }
+    ],
+    "a1.phase.04": [
+      {
+        "id": "a1.transfer.04.past",
+        "outcome": "en.a1.listening.02.o03",
+        "kind": "listening",
+        "instruction": "Послушай новый вопрос. Выбери подходящий ответ по смыслу.",
+        "audio": "What did you buy at the market yesterday?",
+        "options": [
+          "I bought some bread and apples.",
+          "I went there tomorrow.",
+          "Yes, I'm at home."
+        ],
+        "answer": "I bought some bread and apples.",
+        "feedback": "Вопрос What did you buy? просит назвать покупку в прошлом."
+      },
+      {
+        "id": "a1.transfer.04.reason",
+        "outcome": "en.a1.listening.02.o03",
+        "kind": "listening",
+        "instruction": "Послушай вопрос. Выбери ответ, который объясняет причину.",
+        "audio": "Why didn't you come to the cinema last night?",
+        "options": [
+          "At seven thirty.",
+          "I often watch films.",
+          "Because I was ill."
+        ],
+        "answer": "Because I was ill.",
+        "feedback": "Why спрашивает о причине. Because I was ill — потому что я болел."
+      },
+      {
+        "id": "a1.transfer.04.story",
+        "outcome": "en.a1.writing.01.o03",
+        "kind": "writing",
+        "instruction": "Напиши по-английски небольшую историю о вчерашнем дне. Используй три события на экране и покажи их порядок. Напиши три-четыре предложения в Past Simple, добавив first, then или after that по смыслу.",
+        "stimulus": "ВЧЕРА\nУтром: поехал в центр на автобусе.\nПотом: купил книгу.\nВечером: посмотрел фильм дома.",
+        "criteria": [
+          {
+            "id": "travel",
+            "label": "Расскажи о поездке утром.",
+            "rubric": "Указывает поездку в центр на автобусе утром, с понятной формой Past Simple; took a bus/went by bus допустимы."
+          },
+          {
+            "id": "purchase",
+            "label": "Расскажи о покупке книги.",
+            "rubric": "Сообщает о покупке книги в прошлом, bought a book или эквивалент."
+          },
+          {
+            "id": "film",
+            "label": "Назови вечернее событие.",
+            "rubric": "Сообщает о просмотре фильма дома вечером, Past Simple."
+          },
+          {
+            "id": "sequence",
+            "label": "Свяжи события по порядку.",
+            "rubric": "События в заданном порядке; применена хотя бы одна уместная связка или временной маркер."
+          }
+        ],
+        "review_tip": "В Past Simple правильные глаголы обычно имеют окончание -ed, неправильные меняют форму: take — took, buy — bought. Связки first, then и after that показывают порядок событий."
+      },
+      {
+        "id": "a1.transfer.04.reply",
+        "outcome": "en.a1.integration.01.o02",
+        "kind": "writing",
+        "instruction": "Прочитай сообщение Бена и напиши ему ответ по-английски. Выбери одно время из двух, подтверди просьбу и уточни полезную деталь. Не нужно повторять всё исходное сообщение.",
+        "stimulus": "Hi! Can we meet on Sunday at eleven or at two at the library? Please bring your dictionary. — Ben",
+        "criteria": [
+          {
+            "id": "time",
+            "label": "Выбери одно предложенное время.",
+            "rubric": "Выбирает Sunday at eleven или at two / одно из двух в контексте; не предлагает другое время."
+          },
+          {
+            "id": "dictionary",
+            "label": "Подтверди просьбу.",
+            "rubric": "Подтверждает, что принесёт dictionary; не заменяет предмет."
+          },
+          {
+            "id": "question",
+            "label": "Уточни полезную деталь.",
+            "rubric": "Задаёт релевантный вопрос, например о точном входе, адресе или о том, что будут делать."
+          },
+          {
+            "id": "clarity",
+            "label": "Проверь ясность ответа.",
+            "rubric": "Короткое понятное сообщение в дружеском тоне; мелкие ошибки допустимы."
+          }
+        ],
+        "review_tip": "В коротком ответе сначала назови подходящее время, затем подтверди просьбу и задай уточняющий вопрос, например с Where или What."
+      },
+      {
+        "id": "a1.transfer.04.weekend_reading",
+        "kind": "reading",
+        "outcome": "en.a1.reading.02.o01",
+        "instruction": "Прочитай рассказ. Почему друзья не пошли на пляж? Что они сделали дома и куда пошли позже? Ответь по-английски (8–30 слов).",
+        "stimulus": "A different Sunday",
+        "source_text": "Last Sunday, I wanted to go to the beach with my friends. It rained all morning, so we stayed at my house. We made lunch and watched a film. In the afternoon, the sun came out and we walked to the park. It was a good day.",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "reason",
+            "label": "Передай причину изменения планов.",
+            "rubric": "Шёл дождь утром."
+          },
+          {
+            "id": "home",
+            "label": "Назови занятия дома.",
+            "rubric": "Приготовили обед и посмотрели фильм."
+          },
+          {
+            "id": "later",
+            "label": "Назови место, куда пошли позже.",
+            "rubric": "В парк после обеда, когда выглянуло солнце."
+          }
+        ],
+        "review_tip": "Сначала найди причину после so, затем события дома и in the afternoon."
+      },
+      {
+        "id": "a1.transfer.04.weekend_open",
+        "kind": "listening_open",
+        "outcome": "en.a1.listening.02.o03",
+        "instruction": "Что говорящий делал утром? Почему он не пошёл в парк? О чём он спрашивает тебя в конце? Ответь коротко своими словами по-русски или по-английски.",
+        "stimulus": "Вопрос о выходных",
+        "audio": "Yesterday was Sunday. I got up late and made breakfast for my sister. We wanted to go to the park, but it was cold and rainy. We stayed at home and watched a film. What did you do yesterday afternoon?",
+        "criteria": [
+          {
+            "id": "morning",
+            "label": "Расскажи о действиях утром.",
+            "rubric": "Поздно встал и приготовил завтрак сестре."
+          },
+          {
+            "id": "reason",
+            "label": "Объясни причину изменения плана.",
+            "rubric": "Было холодно и дождливо."
+          },
+          {
+            "id": "question",
+            "label": "Передай смысл последнего вопроса.",
+            "rubric": "Что ученик делал вчера после обеда."
+          }
+        ],
+        "review_tip": "Обрати внимание на but и на вопрос в конце."
+      },
+      {
+        "id": "a1.transfer.04.lost_bag",
+        "kind": "reading",
+        "outcome": "en.a1.reading.02.o01",
+        "instruction": "Прочитай историю. Что произошло с сумкой? Кто её нашёл и когда человек получил её обратно? Ответь по-английски своими словами (8–30 слов).",
+        "stimulus": "A bag on the bus",
+        "source_text": "Yesterday I went to town by bus. I bought a present for my sister and had coffee with a friend. When I got home, I couldn't find my bag. I called the bus company. A driver found it under a seat. I went back to the station and got my bag that evening.",
+        "word_range": [
+          8,
+          30
+        ],
+        "criteria": [
+          {
+            "id": "problem",
+            "label": "Что случилось?",
+            "rubric": "Оставил или потерял сумку в автобусе."
+          },
+          {
+            "id": "finder",
+            "label": "Кто нашёл?",
+            "rubric": "Водитель."
+          },
+          {
+            "id": "return",
+            "label": "Когда вернул?",
+            "rubric": "Тем же вечером."
+          }
+        ],
+        "review_tip": "Проследи последовательность событий от поездки до возвращения сумки."
+      }
+    ]
+  }
+}

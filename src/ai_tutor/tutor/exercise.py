@@ -423,11 +423,14 @@ class ExerciseEngine:
         if row['state']!='pending' or not valid:raise ValueError('Exercise is no longer active')
         return row
 
-    def hint(self,eid):
+    def mark_assisted(self,eid):
         with self.conn:
             self.conn.execute('begin immediate');row=self._active(eid)
             self.conn.execute('update exercises set hint_used=1 where id=?',(eid,))
-        return json.loads(row['payload'])['hint']
+        return row
+
+    def hint(self,eid):
+        return json.loads(self.mark_assisted(eid)['payload'])['hint']
 
     def cancel(self,eid):
         with self.conn:

@@ -1,31 +1,7 @@
 name: Standalone course validation
+# Experimental branch: conserve Actions quota; run validation locally.
 on:
-  push:
-    paths:
-      - 'course/**'
-      - 'scripts/run_course_pilot.py'
-      - 'scripts/course_provider.py'
-      - 'scripts/course_voice_io.py'
-      - 'scripts/evaluate_course_grading.py'
-      - 'scripts/render_course_audio.py'
-      - 'scripts/course_desktop_bridge.py'
-      - 'scripts/course_recorder.py'
-      - 'scripts/course_desktop.sh'
-      - 'desktop/**'
-      - '.github/workflows/course.yml'
-  pull_request:
-    paths:
-      - 'course/**'
-      - 'scripts/run_course_pilot.py'
-      - 'scripts/course_provider.py'
-      - 'scripts/course_voice_io.py'
-      - 'scripts/evaluate_course_grading.py'
-      - 'scripts/render_course_audio.py'
-      - 'scripts/course_desktop_bridge.py'
-      - 'scripts/course_recorder.py'
-      - 'scripts/course_desktop.sh'
-      - 'desktop/**'
-      - '.github/workflows/course.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -38,9 +14,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py scripts/course_desktop_bridge.py scripts/course_recorder.py
+          python3 -m py_compile scripts/run_course_pilot.py scripts/course_provider.py scripts/course_voice_io.py scripts/evaluate_course_grading.py scripts/course_desktop_bridge.py scripts/course_recorder.py scripts/tts_audition.py
+          python3 scripts/tts_audition.py --list > "$RUNNER_TEMP/tts-audition.json"
           bash -n scripts/course_desktop.sh
           python3 scripts/course_desktop_bridge.py --help
+          python3 -m py_compile scripts/course_lan.py scripts/course_remote_audio.py scripts/course_ui.py
+          python3 scripts/course_lan.py --help
+          bash -n scripts/course_lan.sh scripts/setup.sh
+          python3 -m pip install --disable-pip-version-check fsrs==6.3.0
+          python3 scripts/tests/test_course_lan.py
+          cd web-svelte
+          if [[ -f package-lock.json ]]; then npm ci; else npm install; fi
+          npm run check
+          npm test
+          npm run build
+          cd ..
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --preflight > "$RUNNER_TEMP/pilot.json"
           python3 scripts/run_course_pilot.py --db "$RUNNER_TEMP/unused-pilot.sqlite" --provider deepseek --phase a0.phase.01 --preflight > "$RUNNER_TEMP/phase.json"
           python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert len(p["phases"])==1 and p["practice_audio"] and not p["live_devices_tested"]' "$RUNNER_TEMP/phase.json"
@@ -86,10 +74,35 @@ jobs:
           path: ${{ runner.temp }}/standalone-course/integrated-audit.json
           if-no-files-found: warn
 
+  a0-desktop-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Walk every A0 lesson using simulated desktop transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a course "$RUNNER_TEMP/a0-e2e-course"
+          cd "$RUNNER_TEMP/a0-e2e-course"
+          python3 guided_tutor_benchmark.py --output "$RUNNER_TEMP/guided-tutor-routing.json"
+          A0_E2E_REPORT="$RUNNER_TEMP/a0-e2e.json" python3 tests/a0_desktop_e2e.py
+          A0_DIAGNOSTIC_E2E_REPORT="$RUNNER_TEMP/a0-diagnostic-e2e.json" python3 tests/a0_diagnostic_e2e.py
+      - name: Save full route report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a0-desktop-e2e
+          path: |
+            ${{ runner.temp }}/a0-e2e.json
+            ${{ runner.temp }}/a0-diagnostic-e2e.json
+            ${{ runner.temp }}/guided-tutor-routing.json
+          if-no-files-found: warn
+
   swift-beta:
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Build native beta (no microphone or models)
-        run: swift build --package-path desktop --product AITutorCourseBeta
+      - name: Build native beta in release configuration (no microphone or models)
+        run: swift build --package-path desktop --product AITutorCourseBeta -c release

@@ -1,0 +1,662 @@
+{
+  "schema_version": 3,
+  "route_id": "b2.realworld.v1",
+  "level": "B2",
+  "phase": "b2.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b2_real_regional_words",
+      "title": "Британские и американские слова",
+      "intro": "Разберём тему «Британские и американские слова». Применим её в новой ситуации.",
+      "goal": "Британские и американские слова",
+      "outcomes": [
+        "en.b2.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Flat и apartment могут обозначать квартиру; lift и elevator — лифт, queue и line — очередь, return ticket и round-trip ticket — билет туда и обратно. В британском английском pavement обычно означает тротуар, в американском pavement может обозначать дорожное покрытие; для тротуара употребляют sidewalk. Football зависит от контекста: soccer в США обычно означает футбол с круглым мячом. Эти различия не строгие границы: слова путешествуют между регионами. Уточняй смысл, если он влияет на действие.",
+          "cue": "",
+          "stimulus": "flat / apartment\nlift / elevator\nqueue / line\nreturn ticket / round-trip ticket\npavement (BrE) / sidewalk (AmE)",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_regional_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай сообщение путешественнику и выбери, что ему нужно сделать.",
+          "cue": "",
+          "stimulus": "Take the lift to the second floor and join the queue outside the office.",
+          "options": [
+            "Use the stairs and go outside the building.",
+            "Take the elevator and wait in line outside the office.",
+            "Buy a return ticket and wait at the station."
+          ],
+          "accept": [
+            "Take the elevator and wait in line outside the office."
+          ],
+          "hint": "Сопоставь варианты с контекстом, а не только отдельными словами.",
+          "id": "b2_real_regional_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Общайся по-английски с гостем из другой страны. Уточняй региональные выражения, если они меняют маршрут или действие.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "Is there a lift in this building?",
+            "Could I buy a return ticket to the museum district?",
+            "The sign says to stay on the pavement. Does that mean the road?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты встречаешь гостя в вымышленном городе. Он использует британские и американские слова, не нужно угадывать национальность.",
+          "review": true,
+          "id": "b2_real_regional_words.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_humour",
+      "title": "Юмор, ирония и разговорные реакции",
+      "intro": "Разберём тему «Юмор, ирония и разговорные реакции». Применим её в новой ситуации.",
+      "goal": "Юмор, ирония и разговорные реакции",
+      "outcomes": [
+        "en.b2.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "That's just what we needed! после поломки может быть иронической реакцией: буквально звучит положительно, но ситуация отрицательная. Tell me about it часто выражает согласие с жалобой, а не просьбу рассказать историю. No kidding может означать удивление или согласие. Understatement — намеренное преуменьшение: a bit of a problem при серьёзной проблеме. Ирония зависит от контекста и интонации; по одной фразе нельзя уверенно определить намерение. Можно ответить нейтрально: Do you mean that's a problem?",
+          "cue": "",
+          "stimulus": "The printer broke again. — Just what we needed!\nThe commute is exhausting. — Tell me about it.\nA bit of a problem (understatement, depending on context).",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_humour.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери наиболее вероятное значение реплики в этой ситуации.",
+          "cue": "",
+          "stimulus": "A colleague has just discovered that the last train has been cancelled. They say, 'Well, that's just what we needed.'",
+          "options": [
+            "They are probably pleased about the cancellation.",
+            "They are probably expressing frustration, although tone and context matter.",
+            "They are asking you to cancel the next train too."
+          ],
+          "accept": [
+            "They are probably expressing frustration, although tone and context matter."
+          ],
+          "hint": "Сопоставь варианты с контекстом, а не только отдельными словами.",
+          "id": "b2_real_humour.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с коллегой, у которого неудачный день. Учитывай контекст, но не приписывай ему эмоции с полной уверенностью.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "The printer has broken again. Just what we needed!",
+            "The morning commute was awful too. Tell me about it.",
+            "Well, I suppose things could be worse."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Коллега сообщает о неприятных событиях. Реагируй естественно; если намерение неясно, можно спросить.",
+          "review": true,
+          "id": "b2_real_humour.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_slang",
+      "title": "Сленг и границы уместности",
+      "intro": "Разберём тему «Сленг и границы уместности». Применим её в новой ситуации.",
+      "goal": "Сленг и границы уместности",
+      "outcomes": [
+        "en.b2.lexis.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "I'm knackered — распространённое британское неформальное выражение сильной усталости. I'm wiped out тоже разговорное. That was a rip-off означает, что цена или сделка воспринимается как несправедливая; в официальной жалобе лучше назвать факты. My bad — неформальное признание ошибки; в деловой ситуации подойдёт Sorry about the mistake. Ghost someone — неожиданно прекратить общение без объяснений. Не используй сленг, если не уверен в его значении или уместности. Нейтральная речь остаётся естественной.",
+          "cue": "",
+          "stimulus": "I'm knackered / I'm exhausted.\nMy bad / Sorry about the mistake.\nA rip-off / much more expensive than expected.\nGhost someone / stop responding without explanation.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_slang.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери подходящую формулировку для первого письма в службу поддержки.",
+          "cue": "",
+          "stimulus": "You paid £40 but were charged £80. You want a clear, professional request.",
+          "options": [
+            "What a rip-off, you lot!",
+            "My bad, just fix it.",
+            "I was charged £80 instead of £40. Could you look into this, please?"
+          ],
+          "accept": [
+            "I was charged £80 instead of £40. Could you look into this, please?"
+          ],
+          "hint": "Сопоставь варианты с контекстом, а не только отдельными словами.",
+          "id": "b2_real_slang.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Ответь по-английски сначала другу, затем сотруднику службы поддержки. Передай один смысл в подходящих регистрах.",
+          "target": "en.b2.speaking.02.o03",
+          "task_id": "task.en.b2.speaking.02.o03.case.1",
+          "cues": [
+            "I paid twice. What a rip-off!",
+            "Hi, this is customer support. What seems to be the issue?",
+            "We can investigate if you provide the booking reference. Is that all right?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг жалуется на двойное списание; затем ты обращаешься в поддержку от своего лица. Никаких реальных платежей.",
+          "review": true,
+          "id": "b2_real_slang.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_fast_listening",
+      "title": "Естественная речь: смысловые опоры",
+      "intro": "Разберём тему «Естественная речь: смысловые опоры». Применим её в новой ситуации.",
+      "goal": "Естественная речь: смысловые опоры",
+      "outcomes": [
+        "en.b2.listening.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В связной речи безударные слова могут ослабляться, а границы между словами не всегда слышны отчётливо. Вместо попытки записать каждый звук выделяй смысловые опоры: что изменилось, когда, почему и что теперь делать. Например, if the lift is out of order, use the stairs — условие и действие. Если потерял деталь, переспроси: Did you say before nine or after nine? Здесь мы тренируем понимание синтезированной речи; реальное разнообразие акцентов проверим отдельно.",
+          "cue": "",
+          "stimulus": "Change → time → reason → action.\nDid you say before nine or after nine?\nCould you repeat the last part?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_fast_listening.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори короткое сообщение по-английски, выделяя время и изменение плана.",
+          "cue": "We were going to meet at the station, but the lift is out of order, so let's meet outside the main entrance at quarter past nine.",
+          "accept": [
+            "we were going to meet at the station but the lift is out of order so let's meet outside the main entrance at quarter past nine"
+          ],
+          "id": "b2_real_fast_listening.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое сообщение ещё раз и выбери, где и когда состоится встреча.",
+          "cue": "We were going to meet at the station, but the lift is out of order, so let's meet outside the main entrance at quarter past nine.",
+          "stimulus": "",
+          "options": [
+            "Inside the station at nine.",
+            "Outside the main entrance at 9:15.",
+            "At the lift at 8:45."
+          ],
+          "accept": [
+            "Outside the main entrance at 9:15."
+          ],
+          "hint": "При повторном прослушивании обращай внимание на смысловые группы и ключевые детали.",
+          "id": "b2_real_fast_listening.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски детали новой встречи. Не угадывай время, если оно неясно.",
+          "target": "en.b2.speaking.02.o02",
+          "task_id": "task.en.b2.speaking.02.o02.case.2",
+          "cues": [
+            "The lift's out of order, so let's meet outside instead.",
+            "Yes, at quarter past nine. Does that work?",
+            "If it's raining, we can wait under the canopy."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Собеседник меняет место встречи. Вход доступен с улицы; время 9:15.",
+          "review": true,
+          "id": "b2_real_fast_listening.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_recorded_evidence",
+      "title": "Аудирование: важные детали и вывод",
+      "intro": "Разберём тему «Аудирование: важные детали и вывод». Применим её в новой ситуации.",
+      "goal": "Аудирование: важные детали и вывод",
+      "outcomes": [
+        "en.b2.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При слушании отчёта полезно записывать не отдельные числа, а число вместе с группой, к которой оно относится. Of the thirty participants, twenty-four completed the task — двадцать четыре из тридцати. Among those who finished ограничивает вывод только завершившими. We have yet to measure… обозначает неизвестное. После прослушивания сформулируй, что подтверждено и чего пока нельзя утверждать.",
+          "cue": "",
+          "stimulus": "Result: 24 out of 30 completed the task.\nScope: among those who finished.\nLimitation: no comparison with the old process.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_recorded_evidence.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай сообщение и повтори его по-английски, обращая внимание на то, к какой группе относятся числа.",
+          "cue": "Twenty-four of the thirty participants completed the task. Among those who finished, the average time was six minutes. We have no timing data from the old process.",
+          "accept": [
+            "twenty four of the thirty participants completed the task among those who finished the average time was six minutes we have no timing data from the old process"
+          ],
+          "id": "b2_real_recorded_evidence.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай сообщение ещё раз и выбери точный вывод.",
+          "cue": "Twenty-four of the thirty participants completed the task. Among those who finished, the average time was six minutes. We have no timing data from the old process.",
+          "stimulus": "",
+          "options": [
+            "The new process is six minutes faster than the old one.",
+            "All thirty participants completed the task in six minutes.",
+            "Twenty-four completed it; the average among them was six minutes, with no comparison to the old process."
+          ],
+          "accept": [
+            "Twenty-four completed it; the average among them was six minutes, with no comparison to the old process."
+          ],
+          "hint": "При повторном прослушивании обращай внимание на смысловые группы и ключевые детали.",
+          "id": "b2_real_recorded_evidence.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски результаты и их ограничения коллеге, который хочет быстро принять решение.",
+          "target": "en.b2.speaking.02.o02",
+          "task_id": "task.en.b2.speaking.02.o02.case.1",
+          "cues": [
+            "How many participants managed to finish?",
+            "Does six minutes mean everyone was faster?",
+            "What would you measure next?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Известны только 24 завершения из 30, среднее шесть минут среди завершивших, нет сравнения со старым процессом.",
+          "review": true,
+          "id": "b2_real_recorded_evidence.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_interpretation",
+      "title": "Подтекст в аналитическом и художественном тексте",
+      "intro": "Разберём тему «Подтекст в аналитическом и художественном тексте». Применим её в новой ситуации.",
+      "goal": "Подтекст в аналитическом и художественном тексте",
+      "outcomes": [
+        "en.b2.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Inference — вывод из текста, а не произвольное предположение. В художественном тексте важны действия, выбор деталей, контраст и точка зрения рассказчика. Если герой говорит, что рад переменам, но прячет ключ от старого дома, это может показывать смешанные чувства; нужно учитывать контекст. В аналитическом тексте слова may, reportedly и not yet позволяют отличать вывод от установленного факта. Обосновывай интерпретацию конкретной деталью и допускай альтернативу, если источник неоднозначен.",
+          "cue": "",
+          "stimulus": "Explicit statement / inference / unsupported assumption.\nThe narrator may be reluctant to leave, because…\nThe evidence suggests…, but does not establish…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_interpretation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай оба фрагмента на экране и выбери интерпретацию, которая опирается на текст.",
+          "cue": "",
+          "stimulus": "Fiction: When the last boxes were loaded, Lina told her brother that she was looking forward to the new flat. She smiled, checked the time and went back into the empty house. On the kitchen wall, the pencil marks of their children's heights were still visible. She took a photograph, then slipped the old key into her pocket instead of leaving it on the table. Her brother called from the car. 'One minute,' she said.\n\nAnalysis: A small survey suggests that people moving to smaller homes often value convenience, although many report missing familiar places. The survey did not track how these feelings changed over time.",
+          "options": [
+            "Lina definitely regrets moving and the survey proves her regret.",
+            "Lina may have mixed feelings about leaving; the survey reports a possible pattern but does not establish how feelings develop.",
+            "The survey confirms that everyone who moves feels happier immediately."
+          ],
+          "accept": [
+            "Lina may have mixed feelings about leaving; the survey reports a possible pattern but does not establish how feelings develop."
+          ],
+          "hint": "Сопоставь варианты с контекстом, а не только отдельными словами.",
+          "id": "b2_real_interpretation.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски прочитанное. Отделяй возможную интерпретацию от того, что автор сообщил явно.",
+          "target": "en.b2.speaking.01.o02",
+          "task_id": "task.en.b2.speaking.01.o02.case.1",
+          "cues": [
+            "Do you think Lina is simply excited about the move?",
+            "Could there be another reason for keeping the key?",
+            "Does the survey explain what will happen to Lina's feelings later?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Книжный клуб обсуждает историю Lina и отдельный небольшой опрос о переездах. Не додумывай причины и дальнейшие события.",
+          "review": true,
+          "id": "b2_real_interpretation.03"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_intonation",
+      "title": "Интонация и смысловой контраст",
+      "intro": "Разберём тему «Интонация и смысловой контраст». Применим её в новой ситуации.",
+      "goal": "Интонация и смысловой контраст",
+      "outcomes": [
+        "en.b2.phonology.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Sentence stress выделяет важную часть высказывания. We need it on MONDAY может исправлять день, а WE need it on Monday — уточнять, кому это нужно. Intonation — движение высоты голоса; оно может выражать завершённость, вопрос, осторожность или контраст, но одинаковый контур не всегда имеет одинаковый смысл. На доске заглавные буквы обозначают возможный фокус. Сейчас разберём намерение и контекст. По тексту нельзя проверить, что именно было слышно в записи.",
+          "cue": "",
+          "stimulus": "We need it on MONDAY. (not Tuesday)\nWE need it on Monday. (not another team)\nIntonation depends on context and speaker.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_intonation.01"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Исправь по-английски недопонимание собеседника. Можешь выделить важное слово голосом или пояснить смысл; интонацию отдельно не оцениваем.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "So you need the report on Tuesday?",
+            "Is it the finance team that needs it on Monday?",
+            "So your team needs it by Monday, right?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Твоей команде нужен отчёт в понедельник, а не во вторник; другой команде он нужен позже.",
+          "review": true,
+          "id": "b2_real_intonation.02"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_thought_groups",
+      "title": "Просодия: смысловые группы и выделение",
+      "intro": "Разберём тему «Просодия: смысловые группы и выделение». Применим её в новой ситуации.",
+      "goal": "Просодия: смысловые группы и выделение",
+      "outcomes": [
+        "en.b2.phonology.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Prosody включает ритм, фразовое ударение и интонацию. Thought groups — смысловые группы, которые помогают слушателю следить за длинной мыслью. Сравни: Although the trial was small / the results were promising / so we'd recommend a larger test. Не надо делать паузу после каждого слова. Выделение может выражаться высотой, длительностью и интенсивностью, а не криком. Возможны разные естественные варианты. Сейчас репетируем фразу, а не выставляем оценку звучанию.",
+          "cue": "",
+          "stimulus": "Although the trial was small / the results were promising / so we'd recommend a larger test.\nContrast: small sample / promising results.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_thought_groups.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу по-английски. Раздели её по смыслу, оставив короткие естественные границы между мыслями. Это репетиция, не проверка просодии.",
+          "cue": "Although the trial was small, the results were promising, so we'd recommend a larger test.",
+          "accept": [
+            "although the trial was small the results were promising so we'd recommend a larger test"
+          ],
+          "id": "b2_real_thought_groups.02"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси по-английски знакомую мысль: «Хотя испытание было небольшим, результаты обнадёживали, поэтому мы рекомендуем более крупную проверку». Говори смысловыми группами.",
+          "cue": "",
+          "accept": [
+            "although the trial was small the results were promising so we'd recommend a larger test"
+          ],
+          "id": "b2_real_thought_groups.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски результат, ограничение и рекомендацию своими словами. Старайся говорить смысловыми группами; сейчас проверяется содержание, а не голос.",
+          "target": "en.b2.speaking.02.o02",
+          "task_id": "task.en.b2.speaking.02.o02.case.1",
+          "cues": [
+            "What did the trial show?",
+            "What makes you cautious about it?",
+            "What do you recommend?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты представляешь итоги небольшого вымышленного пилота. Отзывы положительные, но выборка мала.",
+          "review": true,
+          "id": "b2_real_thought_groups.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_fluency",
+      "title": "Беглость без гонки за скоростью",
+      "intro": "Разберём тему «Беглость без гонки за скоростью». Применим её в новой ситуации.",
+      "goal": "Беглость без гонки за скоростью",
+      "outcomes": [
+        "en.b2.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Беглость — не просто высокая скорость речи. Важно, чтобы мысль развивалась понятно и собеседник мог задавать вопросы. Начни с problem, proposed solution, limitation. Если не вспоминается слово, переформулируй: What I mean is… или Let me put it another way. Можно ненадолго остановиться и изменить позицию после возражения. Сейчас тренируем связность ответа и реакцию на собеседника, а длительность, ритм и понятность звучания проверяются по отдельной записи.",
+          "cue": "",
+          "stimulus": "Problem → proposed solution → limitation.\nWhat I mean is…\nLet me put it another way.\nOn second thought…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_fluency.01"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о проблеме и предложи решение без готового текста. Попробуй развить первую мысль примерно за минуту, затем ответь на уточнения. Время и акустика пока не оцениваются.",
+          "target": "en.b2.speaking.02.o02",
+          "task_id": "task.en.b2.speaking.02.o02.case.1",
+          "cues": [
+            "What would you change to reduce delays in the team?",
+            "Wouldn't tracking every task create extra administrative work?",
+            "How would you know it was helping?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "В команде часто задерживаются задачи: неясно, кто отвечает за следующие шаги. Предложи свой способ улучшить работу.",
+          "review": true,
+          "id": "b2_real_fluency.02"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_accents",
+      "title": "Разные варианты произношения: стратегии понимания",
+      "intro": "Разберём тему «Разные варианты произношения: стратегии понимания». Применим её в новой ситуации.",
+      "goal": "Разные варианты произношения: стратегии понимания",
+      "outcomes": [
+        "en.b2.phonology.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Различия в звучании могут касаться гласных, согласных, ритма и связной речи. Например, разные говорящие по-разному произносят r после гласной. Это не ошибка и не надёжный способ определить происхождение человека. Если смысл понятен, не нужно просить повторить только из-за непривычного звучания. Если неясна важная деталь, уточни её: Was that thirteen or thirty? Did you say the ground floor or the first floor? Для практики реального разнообразия нужны разные проверенные голоса; эта часть урока тренирует стратегии уточнения.",
+          "cue": "",
+          "stimulus": "Was that thirteen or thirty?\nCould you repeat the room number?\nJust to confirm, do you mean the floor above the entrance level?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_accents.01"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Потренируй по-английски уточнение неоднозначных деталей. В этом сценарии проверяем смысл ответа, не распознавание акцента.",
+          "target": "en.b2.speaking.01.o01",
+          "task_id": "task.en.b2.speaking.01.o01.case.1",
+          "cues": [
+            "The meeting is at thirteen thirty.",
+            "That's right. Room thirty, on the first floor.",
+            "Exactly, go up one level from the entrance."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты идёшь на встречу в незнакомом здании. Уточни время, номер комнаты и этаж; собеседник может использовать разные названия этажей.",
+          "review": true,
+          "id": "b2_real_accents.02"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_dual_source",
+      "title": "Сопоставление устного сообщения и письменного отчёта",
+      "intro": "Разберём тему «Сопоставление устного сообщения и письменного отчёта». Применим её в новой ситуации.",
+      "goal": "Сопоставление устного сообщения и письменного отчёта",
+      "outcomes": [
+        "en.b2.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Сначала отметь в письменном источнике результат, группу и ограничение. Затем выдели из устного сообщения новые сведения и проверь, относятся ли они к той же группе. Если отчёт говорит о предпочтениях, а запись — об успешном выполнении задачи, это разные показатели. Слова in a separate test, among those participants и no data were collected помогают не объединять выборки. В конце сформулируй вывод, который сохраняет оба источника.",
+          "cue": "",
+          "stimulus": "Written report: 80 of 120 survey respondents prefer a new interface.\nSpoken update: separate usability test.\nDo not combine denominators or confuse preference with completion.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_dual_source.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори устное дополнение по-английски, обращая внимание на отдельную группу участников.",
+          "cue": "In a separate usability test, six of twenty visitors needed help to complete a task. We did not compare completion times with the old interface.",
+          "accept": [
+            "in a separate usability test six of twenty visitors needed help to complete a task we did not compare completion times with the old interface"
+          ],
+          "id": "b2_real_dual_source.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай дополнение ещё раз и выбери вывод, который соответствует письменному отчёту и записи.",
+          "cue": "In a separate usability test, six of twenty visitors needed help to complete a task. We did not compare completion times with the old interface.",
+          "stimulus": "",
+          "options": [
+            "All eighty people who preferred the new interface completed the task without help.",
+            "The survey suggests a preference, but a separate test found that six of twenty needed help; comparative timing is unknown.",
+            "The new interface is proved faster because most survey respondents preferred it."
+          ],
+          "accept": [
+            "The survey suggests a preference, but a separate test found that six of twenty needed help; comparative timing is unknown."
+          ],
+          "hint": "При повторном прослушивании обращай внимание на смысловые группы и ключевые детали.",
+          "id": "b2_real_dual_source.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски оба источника руководителю и предложи, какие сведения нужны дальше.",
+          "target": "en.b2.speaking.02.o02",
+          "task_id": "task.en.b2.speaking.02.o02.case.1",
+          "cues": [
+            "What does the survey tell us?",
+            "And what did the separate test reveal?",
+            "Should we roll it out everywhere?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Письменный опрос: 80 из 120 предпочитают новый интерфейс. Отдельный тест: 6 из 20 нуждались в помощи; нет сравнения времени.",
+          "review": true,
+          "id": "b2_real_dual_source.04"
+        }
+      ]
+    },
+    {
+      "id": "b2_real_discussion_to_text",
+      "title": "От обсуждения к аргументированному тексту",
+      "intro": "Разберём тему «От обсуждения к аргументированному тексту». Применим её в новой ситуации.",
+      "goal": "От обсуждения к аргументированному тексту",
+      "outcomes": [
+        "en.b2.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Перед письмом после дискуссии выпиши три вещи: свою позицию, сильнейший аргумент другой стороны и то, что изменилось после обсуждения. Не называй согласованным то, что осталось спорным. Используй a possible benefit is… для предполагаемой пользы, admittedly… для признания возражения, provided that… для условия. Заключение должно следовать из аргументов. В полном задании B2 потребуется 160–210 слов; пока самостоятельная практика ограничена тысячей символов и служит подготовкой к полной проверке.",
+          "cue": "",
+          "stimulus": "Proposal: replace a staffed information desk with kiosks.\nBenefit: shorter routine queues (hypothesis).\nConcern: accessibility and privacy.\nAlternative: mixed service.\nConclusion: decision conditional on evidence.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можешь уточнить выражение или попросить дополнительный пример.",
+          "id": "b2_real_discussion_to_text.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери итог обсуждения, в котором сохранены позиция, возражение и разумная альтернатива.",
+          "cue": "",
+          "stimulus": "The library wants kiosks to reduce routine queues. No trial has been run. Some visitors need staff assistance.",
+          "options": [
+            "Replace the desk immediately; kiosks are proved to be faster.",
+            "Keep the desk unchanged because technology is always harmful.",
+            "Trial kiosks for routine tasks while retaining staff assistance; measure access, privacy and waiting times before deciding."
+          ],
+          "accept": [
+            "Trial kiosks for routine tasks while retaining staff assistance; measure access, privacy and waiting times before deciding."
+          ],
+          "hint": "Сопоставь варианты с контекстом, а не только отдельными словами.",
+          "id": "b2_real_discussion_to_text.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски, стоит ли заменить библиотечную стойку автоматами. Назови свою позицию, ответь на возражение и предложи итог. Затем будет отдельное письменное задание.",
+          "target": "en.b2.integration.01.o02",
+          "task_id": "task.en.b2.integration.01.o02.case.1",
+          "cues": [
+            "Should the library replace its staffed information desk with kiosks?",
+            "What benefit could kiosks offer?",
+            "What about people who need assistance or have privacy concerns?",
+            "What would your final recommendation be?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; при необходимости попроси уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вымышленная библиотека обсуждает киоски самообслуживания. Пилот ещё не проводили. Часть посетителей нуждается в помощи сотрудников.",
+          "id": "b2_real_discussion_to_text.03"
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "How old + be + подлежащее спрашивает возраст. В ответе be + число, years old можно опустить."
+      "text": "How old — выражение, с которым спрашивают о возрасте. После него ставим форму глагола to be и подлежащее: How old are you? При ответе используем to be и число. Years old можно опустить: I'm twenty."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси возраст Анны.",
+      "prompt": "Напиши по-английски вопрос о возрасте Анны.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси возраст собеседника и ответь за себя: 19.",
+      "prompt": "Напиши мини-диалог: сначала спроси собеседника о возрасте, затем от его лица ответь, что ему 19 лет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси возраст двух детей, а затем сообщи, что им по пять лет.",
+      "prompt": "Напиши вопрос о возрасте двух детей. Затем от лица собеседника сообщи, что обоим по пять лет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что ему 30 лет.",
+      "prompt": "Напиши, что ему 30 лет.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

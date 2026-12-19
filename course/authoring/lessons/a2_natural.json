@@ -1,0 +1,804 @@
+{
+  "schema_version": 3,
+  "route_id": "a2.natural.v1",
+  "level": "A2",
+  "phase": "a2.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a2_collocations_daily",
+      "title": "Collocations: make, do, take и have",
+      "intro": "Разберём устойчивые сочетания с четырьмя очень частотными глаголами. Они помогают говорить естественнее, не переводя каждое слово с русского.",
+      "goal": "Collocations — привычные сочетания: make a decision, do the dishes, take notes, have a rest. Запоминай выражение целиком.",
+      "outcomes": [
+        "en.a2.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Collocations — слова, которые часто употребляются вместе. Мы говорим make a decision — принять решение, make a plan — составить план, do the dishes — мыть посуду, do the shopping — ходить за покупками. Take notes — делать записи, take a photo — фотографировать. Have a shower — принять душ, have a rest — отдохнуть. Не ищи универсального перевода make или do: запоминай сочетание.",
+          "cue": "",
+          "stimulus": "make a decision / make a plan\ndo the dishes / do the shopping\ntake notes / take a photo\nhave a shower / have a rest",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_collocations_daily.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественное сочетание для учебной ситуации.",
+          "cue": "",
+          "stimulus": "During the lecture, I usually ___ notes.",
+          "options": [
+            "make",
+            "take",
+            "do"
+          ],
+          "accept": [
+            "take"
+          ],
+          "hint": "Take notes — делать записи.",
+          "id": "a2_collocations_daily.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски подготовку к совместному выходному. Используй знакомые сочетания, где они подходят.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "We have a free Saturday. What should we do first?",
+            "We need some food for lunch. Can you help?",
+            "What would you like to do after lunch?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужно составить план, сходить за покупками и отдохнуть после обеда. Детали выбираешь сам.",
+          "review": true,
+          "id": "a2_collocations_daily.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_collocations_services",
+      "title": "Устойчивые сочетания в просьбах и услугах",
+      "intro": "Продолжим работу с сочетаниями: как записаться на приём, попросить об одолжении и уточнить детали.",
+      "goal": "Make an appointment, make sure, do me a favour, take your time и have trouble — полезные выражения для повседневных разговоров.",
+      "outcomes": [
+        "en.a2.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Make an appointment — записаться на приём; make a reservation — забронировать. Make sure the door is locked — убедись, что дверь закрыта на замок. Could you do me a favour? — не мог бы ты оказать мне услугу? Take your time — не спеши. Have trouble doing something — испытывать трудности с каким-либо действием. Например, I have trouble opening the file — мне трудно открыть файл.",
+          "cue": "",
+          "stimulus": "make an appointment / make a reservation\nmake sure\ndo me a favour\ntake your time\nhave trouble opening the file",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_collocations_services.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, чтобы попросить друга об одолжении.",
+          "cue": "",
+          "stimulus": "You need your friend to check a file.",
+          "options": [
+            "Could you make me a favour?",
+            "Could you do me a favour?",
+            "Could you take me a favour?"
+          ],
+          "accept": [
+            "Could you do me a favour?"
+          ],
+          "hint": "Do someone a favour — оказать кому-то услугу.",
+          "id": "a2_collocations_services.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с администратором: запишись на консультацию, объясни проблему и уточни детали.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "Hello, how can I help you?",
+            "What's the problem?",
+            "We have an appointment at three on Friday. Does that work for you?"
+          ],
+          "closing": "Three on Friday. See you then!",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужна консультация по компьютеру в пятницу после двух. Ты не можешь открыть учебный файл. У администратора есть время в три.",
+          "review": true,
+          "id": "a2_collocations_services.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_word_formation",
+      "title": "Word formation: суффиксы и приставки",
+      "intro": "Поговорим об образовании слов. Научимся замечать, как меняется значение и часть речи.",
+      "goal": "Word formation помогает распознавать семьи слов: decide — decision, help — helpful, comfortable — uncomfortable. Не все производные образуются по одному шаблону.",
+      "outcomes": [
+        "en.a2.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Word formation — словообразование. Суффикс стоит после основы, приставка — перед ней. Help — помощь или помогать, helpful — полезный, готовый помочь. Careful — осторожный, careless — неосторожный. Uncomfortable — неудобный, unfair — несправедливый. У некоторых слов меняется основа: decide — решать, decision — решение; improve — улучшать, improvement — улучшение. Information обычно неисчисляемое: some information, а не an information.",
+          "cue": "",
+          "stimulus": "help → helpful\ncare → careful / careless\ncomfortable → uncomfortable\nfair → unfair\ndecide → decision\nimprove → improvement\ninform → information",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_word_formation.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери существительное, чтобы закончить предложение.",
+          "cue": "",
+          "stimulus": "We need more ___ about the course.",
+          "options": [
+            "inform",
+            "informative",
+            "information"
+          ],
+          "accept": [
+            "information"
+          ],
+          "hint": "После more здесь требуется существительное information.",
+          "id": "a2_word_formation.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери прилагательное для описания неудобного кресла.",
+          "cue": "",
+          "stimulus": "This chair is very ___. My back hurts when I sit in it.",
+          "options": [
+            "uncomfortable",
+            "comfortably",
+            "comfort"
+          ],
+          "accept": [
+            "uncomfortable"
+          ],
+          "hint": "После is very здесь нужно прилагательное uncomfortable.",
+          "id": "a2_word_formation.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о недавнем посещении курса. Опиши, что понравилось и что стоило бы улучшить.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "How was the course?",
+            "Was there anything you didn't like?",
+            "What could we improve?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Преподаватель помогал, но стул был неудобным. Не хватало информации о расписании. Предложи улучшение.",
+          "review": true,
+          "id": "a2_word_formation.04"
+        }
+      ]
+    },
+    {
+      "id": "a2_articles_general",
+      "title": "Articles: общее и конкретное значение",
+      "intro": "Вернёмся к артиклям. Теперь важна разница между предметом вообще и конкретным предметом, о котором мы говорим.",
+      "goal": "Без артикля часто говорят о множестве или веществе вообще; the обозначает конкретный известный предмет или группу. A/an вводят один исчисляемый предмет.",
+      "outcomes": [
+        "en.a2.grammar.05.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Articles — артикли. I like books — я люблю книги вообще. The books on this shelf are mine — конкретные книги на этой полке мои. Water is important — вода вообще важна; the water in this bottle — вода в этой конкретной бутылке. С исчисляемым существительным в единственном числе обычно нужен определитель: a book — одна книга, the book — известная книга. A или an выбираются по следующему звуку: an hour, a university.",
+          "cue": "",
+          "stimulus": "Books are useful.\nThe books on this shelf are mine.\nWater is important.\nThe water in this bottle is cold.\nI bought a book. The book was cheap.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_articles_general.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери артикль для книг вообще.",
+          "cue": "",
+          "stimulus": "___ books can help you learn new words.",
+          "options": [
+            "The",
+            "A",
+            "Без артикля"
+          ],
+          "accept": [
+            "Без артикля"
+          ],
+          "hint": "Множественное число в общем значении часто употребляется без артикля.",
+          "id": "a2_articles_general.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери артикль для конкретной уже известной вещи.",
+          "cue": "",
+          "stimulus": "I bought a charger yesterday. ___ charger doesn't work.",
+          "options": [
+            "A",
+            "The",
+            "An"
+          ],
+          "accept": [
+            "The"
+          ],
+          "hint": "The charger — тот самый зарядник, который уже упоминался.",
+          "id": "a2_articles_general.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски продавцу, что купил и какая конкретная вещь не работает.",
+          "target": "en.a2.speaking.02.o01",
+          "task_id": "task.en.a2.speaking.02.o01.case.1",
+          "cues": [
+            "What did you buy yesterday?",
+            "Which item doesn't work?",
+            "Do you have the receipt?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вчера купил зарядник и кабель. Кабель работает, зарядник не работает. Чек есть.",
+          "review": true,
+          "id": "a2_articles_general.04"
+        }
+      ]
+    },
+    {
+      "id": "a2_as_as",
+      "title": "Сравнение с as…as",
+      "intro": "Научимся сравнивать два варианта по цене, удобству или скорости, когда они одинаковы или различаются.",
+      "goal": "As + adjective/adverb + as — одинаковая степень признака. Not as…as — один вариант уступает другому по этому признаку.",
+      "outcomes": [
+        "en.a2.grammar.06.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "As…as — конструкция сравнения равной степени. The bus is as comfortable as the train — автобус такой же удобный, как поезд. The bus isn't as fast as the train — автобус не такой быстрый, как поезд. Между as ставим обычную форму прилагательного или наречия, не сравнительную: as fast as, не as faster as. Можно уточнить: almost as cheap as — почти такой же дешёвый.",
+          "cue": "",
+          "stimulus": "The bus is as comfortable as the train.\nThe bus isn't as fast as the train.\nShe speaks as clearly as her colleague.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_as_as.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери сравнение, если оба билета стоят 12 евро.",
+          "cue": "",
+          "stimulus": "The bus ticket costs €12. The train ticket also costs €12.",
+          "options": [
+            "The bus ticket is as expensive as the train ticket.",
+            "The bus ticket is more expensive.",
+            "The bus ticket is cheaper."
+          ],
+          "accept": [
+            "The bus ticket is as expensive as the train ticket."
+          ],
+          "hint": "As expensive as — такой же дорогой.",
+          "id": "a2_as_as.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски, каким транспортом поедете. Сравни варианты и объясни свой выбор.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "How do the prices compare?",
+            "Is the bus as fast as the train?",
+            "Which one would you choose, and why?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Автобус: 12 евро, 60 минут, удобные сиденья. Поезд: 12 евро, 30 минут, удобные сиденья. Выбери подходящий вариант.",
+          "review": true,
+          "id": "a2_as_as.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_informal_reductions",
+      "title": "Неформальная речь: gonna и wanna",
+      "intro": "В фильмах и обычных разговорах слова часто звучат не так, как пишутся. Научимся понимать gonna и wanna, сохраняя нейтральную форму в собственной речи.",
+      "goal": "Gonna — разговорная форма going to перед глаголом, wanna — want to. Для письма и нейтральной речи используй полные формы.",
+      "outcomes": [
+        "en.a2.lexis.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Gonna — неформальная передача звучания going to перед глаголом: I'm gonna call you — I'm going to call you. Wanna — want to: Do you wanna come? — Do you want to come? В I'm going to London после to стоит место, поэтому заменять going to на gonna нельзя. Эти формы нормально слышать в разговоре, но в официальном письме лучше полная форма. Самому употреблять их необязательно.",
+          "cue": "",
+          "stimulus": "I'm gonna call you. = I'm going to call you.\nDo you wanna come? = Do you want to come?\nI'm going to London. (место, не gonna)",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_informal_reductions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери нейтральную форму реплики.",
+          "cue": "",
+          "stimulus": "I'm gonna check the timetable.",
+          "options": [
+            "I'm going to check the timetable.",
+            "I'm going to the timetable.",
+            "I checked the timetable."
+          ],
+          "accept": [
+            "I'm going to check the timetable."
+          ],
+          "hint": "Gonna check — going to check.",
+          "id": "a2_informal_reductions.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори нейтральную фразу.",
+          "cue": "Do you want to come?",
+          "accept": [
+            "do you want to come"
+          ],
+          "id": "a2_informal_reductions.03"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай знакомый разговорный вариант. Можешь повторить его ради практики восприятия.",
+          "cue": "Do you wanna come?",
+          "accept": [
+            "do you wanna come"
+          ],
+          "id": "a2_informal_reductions.04"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомый вариант и выбери его смысл.",
+          "cue": "Do you wanna come?",
+          "stimulus": "",
+          "options": [
+            "Ты хочешь пойти с нами?",
+            "Ты уже пришёл?",
+            "Ты должен прийти."
+          ],
+          "accept": [
+            "Ты хочешь пойти с нами?"
+          ],
+          "hint": "Wanna come — want to come.",
+          "id": "a2_informal_reductions.05"
+        }
+      ]
+    },
+    {
+      "id": "a2_informal_more",
+      "title": "Gotcha, gotta и другие разговорные формы",
+      "intro": "Разберём ещё несколько выражений, которые можно услышать в неформальной беседе. Важно понимать их смысл, а не специально говорить со сленгом.",
+      "goal": "Gotcha часто означает «понял», gotta go — «мне пора», gimme a minute — «дай минутку». Учитывай контекст и собеседника.",
+      "outcomes": [
+        "en.a2.lexis.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Gotcha может означать I understand — понял, хотя в других ситуациях значение бывает иным. Gotta go — разговорное I've got to go, мне пора. Gimme a minute — give me a minute, дай минутку. D'you want some tea? — сокращённое звучание Do you want some tea? Это неформальные формы; нейтральный вариант подходит почти в любой ситуации.",
+          "cue": "",
+          "stimulus": "Gotcha! = I understand.\nSorry, gotta go! = Sorry, I've got to go!\nGimme a minute. = Give me a minute.\nD'you want some tea? = Do you want some tea?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_informal_more.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери смысл фразы в обычной дружеской переписке.",
+          "cue": "",
+          "stimulus": "Sorry, gotta run. My train leaves in five minutes.",
+          "options": [
+            "Мне пора бежать.",
+            "Я уже добежал до поезда.",
+            "Я не хочу ехать."
+          ],
+          "accept": [
+            "Мне пора бежать."
+          ],
+          "hint": "Gotta run — нужно уходить, тороплюсь.",
+          "id": "a2_informal_more.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с другом. Пойми разговорные реплики и отвечай в удобной тебе нейтральной форме.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "Hey, wanna meet tomorrow?",
+            "Gotcha. What time works for you?",
+            "Sorry, gotta go. Can we talk later?"
+          ],
+          "closing": "Sounds good. See you!",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг предлагает встречу, но должен быстро уйти. Ты можешь договориться о времени на завтра.",
+          "review": true,
+          "id": "a2_informal_more.03"
+        }
+      ]
+    },
+    {
+      "id": "a2_reduction_hearing",
+      "title": "Аудирование: редукция в связной речи",
+      "intro": "Послушаем, как в быстрых репликах сокращаются знакомые конструкции. Сначала разберём примеры, затем попробуем узнать их на слух.",
+      "goal": "Редукция — ослабление или сокращение звуков в речи. Понимай смысл фразы целиком; качество произношения требует отдельной акустической проверки.",
+      "outcomes": [
+        "en.a2.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Редукция — изменение или ослабление звуков в связной речи. Going to может звучать как gonna, want to — как wanna, have to — как hafta. Не нужно мысленно восстанавливать каждый звук: выдели главное действие и контекст. Сравни нейтральный вариант и разговорный. В упражнениях после урока будут новые фразы без транскрипта.",
+          "cue": "",
+          "stimulus": "They're going to leave soon. / They're gonna leave soon.\nI have to leave now. / I hafta leave now.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_reduction_hearing.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори нейтральную фразу.",
+          "cue": "They're going to leave soon.",
+          "accept": [
+            "they're going to leave soon"
+          ],
+          "id": "a2_reduction_hearing.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай разговорный вариант и попробуй повторить его целиком.",
+          "cue": "They're gonna leave soon.",
+          "accept": [
+            "they're gonna leave soon"
+          ],
+          "id": "a2_reduction_hearing.03"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу с have to.",
+          "cue": "I have to leave now.",
+          "accept": [
+            "i have to leave now"
+          ],
+          "id": "a2_reduction_hearing.04"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори разговорный вариант, чтобы познакомиться с его звучанием. В обычной беседе можешь использовать нейтральную форму.",
+          "cue": "I hafta leave now.",
+          "accept": [
+            "i hafta leave now"
+          ],
+          "id": "a2_reduction_hearing.05"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую разговорную фразу и выбери её нейтральный вариант.",
+          "cue": "They're gonna leave soon.",
+          "stimulus": "",
+          "options": [
+            "They left yesterday.",
+            "They're going to leave soon.",
+            "They want to stay."
+          ],
+          "accept": [
+            "They're going to leave soon."
+          ],
+          "hint": "Gonna leave — going to leave.",
+          "id": "a2_reduction_hearing.06"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую реплику и выбери её смысл.",
+          "cue": "I hafta leave now.",
+          "stimulus": "",
+          "options": [
+            "Мне нужно уйти сейчас.",
+            "Я уже ушёл.",
+            "Мне можно остаться."
+          ],
+          "accept": [
+            "Мне нужно уйти сейчас."
+          ],
+          "hint": "Hafta — разговорное звучание have to.",
+          "id": "a2_reduction_hearing.07"
+        }
+      ]
+    },
+    {
+      "id": "a2_thought_groups",
+      "title": "Смысловые группы и ударение в предложении",
+      "intro": "Попробуем произносить предложения целиком, выделяя важные детали. Не будем делать искусственную паузу после каждого слова.",
+      "goal": "Смысловая группа передаёт небольшой фрагмент мысли. Выделяй важные слова, не разрывая тесно связанные выражения. Текстовая расшифровка не подтверждает акустическое качество.",
+      "outcomes": [
+        "en.a2.phonology.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Thought groups — смысловые группы. Например, в Before lunch, we met near the station первая часть задаёт время, вторая сообщает событие и место. Можно сделать небольшую паузу после lunch, но не нужно разрывать near the station. В инструкции выделяй ориентиры и порядок действий. Варианты естественных пауз бывают разными.",
+          "cue": "",
+          "stimulus": "Before lunch | we met near the station.\nAfter breakfast | I usually walk to the station.\nGo straight | then turn left at the bank.\n| отмечает возможную границу, не обязательную паузу.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_thought_groups.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори предложение, стараясь сохранить связность.",
+          "cue": "Before lunch, we met near the station.",
+          "accept": [
+            "before lunch we met near the station"
+          ],
+          "id": "a2_thought_groups.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори инструкцию. Выдели направление и ориентир.",
+          "cue": "Go straight, then turn left at the bank.",
+          "accept": [
+            "go straight then turn left at the bank"
+          ],
+          "id": "a2_thought_groups.03"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Скажи по-английски знакомую инструкцию: иди прямо, затем поверни налево у банка. Произнеси её как связную мысль.",
+          "cue": "",
+          "accept": [
+            "go straight then turn left at the bank"
+          ],
+          "id": "a2_thought_groups.04"
+        }
+      ]
+    },
+    {
+      "id": "a2_read_email",
+      "title": "Чтение личных писем и сообщений",
+      "intro": "Потренируемся быстро понимать, зачем человек написал, что изменилось и чего он ждёт от нас.",
+      "goal": "В письме отделяй основную цель, факты, сроки и просьбу. Не нужно понимать каждое слово, чтобы верно отреагировать.",
+      "outcomes": [
+        "en.a2.reading.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В коротком письме сначала найди причину обращения: I'm writing about… или I wanted to let you know… Затем отметь время, место и просьбу. Например, Could you let me know by Friday? означает, что от тебя ждут ответа к пятнице. Обрати внимание на but, instead и unfortunately: они часто показывают изменение плана.",
+          "cue": "",
+          "stimulus": "Hi Maya,\nI can't meet on Monday, but I'm free on Tuesday.\nCould you let me know by Friday?\nThanks, Leo",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_read_email.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай новое письмо и выбери, какой ответ ждёт отправитель.",
+          "cue": "",
+          "stimulus": "Hi Ben,\nI've booked a table for four at seven on Saturday. Lucy can't come, but she can join us for lunch on Sunday instead. Could you check whether Tom is free on Sunday before I change the booking?\nThanks, Nina",
+          "options": [
+            "Проверить, свободен ли Том в воскресенье.",
+            "Отменить бронирование без обсуждения.",
+            "Прийти в субботу в четыре."
+          ],
+          "accept": [
+            "Проверить, свободен ли Том в воскресенье."
+          ],
+          "hint": "Could you check whether Tom is free on Sunday — уточнить доступность Тома.",
+          "id": "a2_read_email.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай другое письмо и выбери актуальный срок.",
+          "cue": "",
+          "stimulus": "Dear students,\nThe library will be closed on Friday. You can return books on Monday morning without paying a late fee. Please use the box by the main door if you need to return a book earlier.\nLibrary team",
+          "options": [
+            "Вернуть книги не позже пятницы с доплатой.",
+            "Вернуть книги в понедельник утром без доплаты.",
+            "Дождаться вторника."
+          ],
+          "accept": [
+            "Вернуть книги в понедельник утром без доплаты."
+          ],
+          "hint": "Monday morning without paying a late fee — понедельник утром без штрафа.",
+          "id": "a2_read_email.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски с другом содержание письма Нины. Сообщи, что изменилось, и согласуйте следующий шаг.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "What did Nina say about Lucy?",
+            "Do we know if Tom can come on Sunday?",
+            "What should we do before changing the booking?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Люси не может прийти в субботу, но свободна в воскресенье на обед. Нужно узнать, свободен ли Том. Не выдумывай его ответ.",
+          "review": true,
+          "id": "a2_read_email.04"
+        }
+      ]
+    },
+    {
+      "id": "a2_audio_clarify",
+      "title": "Голосовое сообщение и уточнение деталей",
+      "intro": "Объединим аудирование и разговор. Услышим бытовое сообщение, выделим важные факты и зададим вопрос о недостающей информации.",
+      "goal": "Уточняй то, чего не было в сообщении: время, место, действие при изменении планов. Новые аудиосообщения идут отдельно от знакомой репетиции.",
+      "outcomes": [
+        "en.a2.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В бытовом голосовом сообщении сначала определи, кто звонит и зачем, затем выпиши или запомни время, место и нужное действие. Between nine and eleven — с девяти до одиннадцати, это интервал. Если не сказано, что делать при твоём отсутствии, спроси What should I do if I'm not at home? Не угадывай неизвестные условия.",
+          "cue": "",
+          "stimulus": "Your parcel will arrive on Tuesday between nine and eleven.\nPlease meet the driver at the main entrance.\nWhat should I do if I'm not at home?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_audio_clarify.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори сообщение об интервале доставки.",
+          "cue": "Your parcel will arrive on Tuesday between nine and eleven.",
+          "accept": [
+            "your parcel will arrive on tuesday between nine and eleven"
+          ],
+          "id": "a2_audio_clarify.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори сообщение о месте встречи.",
+          "cue": "Please meet the driver at the main entrance.",
+          "accept": [
+            "please meet the driver at the main entrance"
+          ],
+          "id": "a2_audio_clarify.03"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое сообщение и выбери время доставки.",
+          "cue": "Your parcel will arrive on Tuesday between nine and eleven.",
+          "stimulus": "",
+          "options": [
+            "Во вторник с девяти до одиннадцати.",
+            "Во вторник ровно в одиннадцать.",
+            "В четверг с девяти до одиннадцати."
+          ],
+          "accept": [
+            "Во вторник с девяти до одиннадцати."
+          ],
+          "hint": "Between nine and eleven — интервал с девяти до одиннадцати.",
+          "id": "a2_audio_clarify.04"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое сообщение и выбери место встречи.",
+          "cue": "Please meet the driver at the main entrance.",
+          "stimulus": "",
+          "options": [
+            "У заднего входа.",
+            "На стойке регистрации.",
+            "У главного входа."
+          ],
+          "accept": [
+            "У главного входа."
+          ],
+          "hint": "Main entrance — главный вход.",
+          "id": "a2_audio_clarify.05"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Позвони по-английски в службу доставки. Подтверди время и место из услышанного сообщения, затем уточни, что делать при отсутствии дома.",
+          "target": "en.a2.speaking.02.o03",
+          "task_id": "task.en.a2.speaking.02.o03.case.1",
+          "cues": [
+            "Hello, how can I help?",
+            "Where did the driver ask you to meet?",
+            "Is there anything else you'd like to check?"
+          ],
+          "closing": "Please call us before the delivery if you won't be there.",
+          "hint": "Отвечай своими словами. Если нужно, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты получил сообщение о доставке во вторник с девяти до одиннадцати, у главного входа. У тебя может быть занятие; порядок действий при отсутствии неизвестен.",
+          "review": true,
+          "id": "a2_audio_clarify.06"
+        }
+      ]
+    },
+    {
+      "id": "a2_rules_to_message",
+      "title": "Из правил — к самостоятельному сообщению",
+      "intro": "Последний урок основной программы A2. Научимся читать правила, соотносить их с собственной ситуацией и составлять понятную просьбу.",
+      "goal": "Сначала найди подходящее условие, затем напиши о своей ситуации, попроси конкретное решение и уточни неизвестное. Это применение навыков, а не подтверждение уровня.",
+      "outcomes": [
+        "en.a2.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Когда нужно решить вопрос письменно, раздели правило и собственную ситуацию. Например, Free changes are possible up to 48 hours before a lesson — бесплатно перенести занятие можно не позднее чем за 48 часов до начала. Если подходишь под условие, напиши дату, номер бронирования и просьбу. Если новое время неизвестно, спроси, а не утверждай, что место есть.",
+          "cue": "",
+          "stimulus": "Rule: Free changes are possible up to 48 hours before a lesson.\nMessage: Hello, I can't attend my lesson on Friday. Could I move it to next week? My booking number is F21. Is there a free time on Monday?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "a2_rules_to_message.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай правила и ситуацию, затем выбери подходящую просьбу.",
+          "cue": "",
+          "stimulus": "SPORTS CLUB\nCancel a booking free of charge at least 24 hours before the session. Contact reception with your booking number.\nToday is Monday morning. Your session is Wednesday evening, booking M17. You can't attend.",
+          "options": [
+            "Hello, I can't attend my session on Wednesday. Could you cancel booking M17 free of charge? Thank you.",
+            "Hello, I attended on Wednesday. Please send me a new ticket.",
+            "I cancelled my session last week. Please refund it."
+          ],
+          "accept": [
+            "Hello, I can't attend my session on Wednesday. Could you cancel booking M17 free of charge? Thank you."
+          ],
+          "hint": "До среды вечером больше 24 часов; нужны конкретная просьба и номер бронирования.",
+          "id": "a2_rules_to_message.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай другие правила и выбери, какую недостающую деталь нужно уточнить.",
+          "cue": "",
+          "stimulus": "REPAIR SHOP\nBring your receipt when collecting a repaired device. You can collect devices Monday to Friday, 9 am to 5 pm. Your device is ready. You have the receipt but cannot arrive before 5:30 pm.",
+          "options": [
+            "Whether the shop can arrange collection after five.",
+            "Whether your device is ready.",
+            "Whether you have a receipt."
+          ],
+          "accept": [
+            "Whether the shop can arrange collection after five."
+          ],
+          "hint": "Известно, что устройство готово и чек есть. Неизвестно, можно ли договориться о выдаче после пяти.",
+          "id": "a2_rules_to_message.03"
+        }
+      ]
+    }
+  ]
+}

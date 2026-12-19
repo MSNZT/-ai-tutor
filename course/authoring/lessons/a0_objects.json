@@ -1,0 +1,753 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "nearby_objects",
+      "title": "Предметы вокруг нас",
+      "goal": "Научимся называть предметы у себя на столе",
+      "intro": "Привет! Научимся называть предметы у себя на столе.",
+      "outcomes": [
+        "en.a0.lexis.03.o01",
+        "en.a0.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "nearby_objects.01",
+          "kind": "model",
+          "instruction": "Pen — «ручка». Послушай и повтори.",
+          "cue": "Pen.",
+          "accept": [
+            "pen"
+          ]
+        },
+        {
+          "id": "nearby_objects.02",
+          "kind": "model",
+          "instruction": "Book — «книга». Послушай и повтори.",
+          "cue": "Book.",
+          "accept": [
+            "book"
+          ]
+        },
+        {
+          "id": "nearby_objects.03",
+          "kind": "model",
+          "instruction": "Cup — «кружка». Послушай и повтори.",
+          "cue": "Cup.",
+          "accept": [
+            "cup"
+          ]
+        },
+        {
+          "id": "nearby_objects.04",
+          "kind": "model",
+          "instruction": "Door — «дверь». Послушай и повтори.",
+          "cue": "Door.",
+          "accept": [
+            "door"
+          ]
+        },
+        {
+          "id": "nearby_objects.05",
+          "kind": "read_choice",
+          "instruction": "Прочитай слово. Какой это предмет?",
+          "cue": "",
+          "accept": [
+            "книга"
+          ],
+          "stimulus": "BOOK",
+          "options": [
+            "ручка",
+            "книга",
+            "кружка"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "nearby_objects.06",
+          "kind": "recall",
+          "instruction": "Как по-английски называется предмет, которым пишут? Назови ручку.",
+          "cue": "",
+          "accept": [
+            "pen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_object",
+      "title": "Одна ручка и одно яблоко",
+      "goal": "Научимся называть один предмет с a или an",
+      "intro": "Привет! Научимся называть один предмет с a или an.",
+      "outcomes": [
+        "en.a0.grammar.04.o01",
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "one_object.01",
+          "kind": "model",
+          "instruction": "Если говорим об одной ручке, обычно говорим a pen. Перед звуком /p/ ставим a. Повтори.",
+          "cue": "A pen.",
+          "accept": [
+            "a pen"
+          ]
+        },
+        {
+          "id": "one_object.02",
+          "kind": "model",
+          "instruction": "Одна книга — a book. Перед начальным звуком /b/ ставим a. Повтори.",
+          "cue": "A book.",
+          "accept": [
+            "a book"
+          ]
+        },
+        {
+          "id": "one_object.03",
+          "kind": "model",
+          "instruction": "Apple означает «яблоко». В начале слышен гласный звук. Повтори.",
+          "cue": "Apple.",
+          "accept": [
+            "apple"
+          ]
+        },
+        {
+          "id": "one_object.04",
+          "kind": "model",
+          "instruction": "Перед гласным звуком рассмотренного слова говорим an apple. Важно, какой звук слышим первым. Повтори.",
+          "cue": "An apple.",
+          "accept": [
+            "an apple"
+          ]
+        },
+        {
+          "id": "one_object.05",
+          "kind": "model",
+          "instruction": "Я показываю на предмет. По-русски скажем «Это ручка». По-английски it указывает на предмет, о котором мы говорим. Повтори всю фразу.",
+          "cue": "It is a pen.",
+          "accept": [
+            "it is a pen"
+          ]
+        },
+        {
+          "id": "one_object.06",
+          "kind": "read_choice",
+          "instruction": "Выбери, как назвать одно яблоко.",
+          "cue": "",
+          "accept": [
+            "an apple"
+          ],
+          "stimulus": "Яблоко (одно)",
+          "options": [
+            "a apple",
+            "an apple"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "one_object.07",
+          "kind": "recall",
+          "instruction": "Представь, что я показываю предмет для письма. Обозначь его целой знакомой фразой.",
+          "cue": "",
+          "accept": [
+            "it is a pen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colours",
+      "title": "Цвета предметов",
+      "goal": "Научимся отличать синюю ручку от красной",
+      "intro": "Привет! Научимся отличать синюю ручку от красной.",
+      "outcomes": [
+        "en.a0.lexis.03.o01",
+        "en.a0.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "colours.01",
+          "kind": "model",
+          "instruction": "Red — «красный». Послушай и повтори.",
+          "cue": "Red.",
+          "accept": [
+            "red"
+          ]
+        },
+        {
+          "id": "colours.02",
+          "kind": "model",
+          "instruction": "Blue — «синий». Послушай и повтори.",
+          "cue": "Blue.",
+          "accept": [
+            "blue"
+          ]
+        },
+        {
+          "id": "colours.03",
+          "kind": "model",
+          "instruction": "Цвет ставим перед предметом: a red pen — «красная ручка». Повтори.",
+          "cue": "A red pen.",
+          "accept": [
+            "a red pen"
+          ]
+        },
+        {
+          "id": "colours.04",
+          "kind": "model",
+          "instruction": "A blue pen — «синяя ручка». Скажи фразу целиком.",
+          "cue": "A blue pen.",
+          "accept": [
+            "a blue pen"
+          ]
+        },
+        {
+          "id": "colours.05",
+          "kind": "read_choice",
+          "instruction": "Прочитай метку и выбери, о чём она.",
+          "cue": "",
+          "accept": [
+            "синяя ручка"
+          ],
+          "stimulus": "a blue pen",
+          "options": [
+            "красная ручка",
+            "синяя ручка",
+            "книга"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "colours.06",
+          "kind": "recall",
+          "instruction": "На столе лежат две ручки. Назови красную.",
+          "cue": "",
+          "accept": [
+            "a red pen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "several_objects",
+      "title": "Один или несколько предметов",
+      "goal": "Научимся говорить о нескольких ручках и книгах",
+      "intro": "Привет! Научимся говорить о нескольких ручках и книгах.",
+      "outcomes": [
+        "en.a0.grammar.04.o02",
+        "en.a0.reading.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "several_objects.01",
+          "kind": "model",
+          "instruction": "Если ручек две, к pen добавляем -s: two pens. Скажи «две ручки».",
+          "cue": "Two pens.",
+          "accept": [
+            "two pens"
+          ]
+        },
+        {
+          "id": "several_objects.02",
+          "kind": "model",
+          "instruction": "У book во множественном числе тоже добавляем -s. Послушай и скажи «две книги».",
+          "cue": "Two books.",
+          "accept": [
+            "two books"
+          ]
+        },
+        {
+          "id": "several_objects.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай и определи, какая запись показывает две книги.",
+          "cue": "",
+          "accept": [
+            "two books"
+          ],
+          "stimulus": "Список для школьной полки",
+          "options": [
+            "a book",
+            "two books"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "several_objects.04",
+          "kind": "recall",
+          "instruction": "В классе тебе дали две ручки. Как назвать это количество?",
+          "cue": "",
+          "accept": [
+            "two pens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pointing",
+      "title": "Близко и далеко",
+      "goal": "Научимся уточнять, какой предмет имеем в виду",
+      "intro": "Привет! Научимся уточнять, какой предмет имеем в виду.",
+      "outcomes": [
+        "en.a0.grammar.04.o03"
+      ],
+      "steps": [
+        {
+          "id": "pointing.01",
+          "kind": "model",
+          "instruction": "Держу одну ручку. This pen — «эта ручка», близко. Повтори.",
+          "cue": "This pen.",
+          "accept": [
+            "this pen"
+          ]
+        },
+        {
+          "id": "pointing.02",
+          "kind": "model",
+          "instruction": "Я показываю на одну ручку на дальней полке. That pen — «та ручка». Повтори.",
+          "cue": "That pen.",
+          "accept": [
+            "that pen"
+          ]
+        },
+        {
+          "id": "pointing.03",
+          "kind": "model",
+          "instruction": "Несколько ручек рядом со мной: these pens — «эти ручки». Повтори.",
+          "cue": "These pens.",
+          "accept": [
+            "these pens"
+          ]
+        },
+        {
+          "id": "pointing.04",
+          "kind": "model",
+          "instruction": "Несколько ручек на дальней полке: those pens — «те ручки». Повтори.",
+          "cue": "Those pens.",
+          "accept": [
+            "those pens"
+          ]
+        },
+        {
+          "id": "pointing.05",
+          "kind": "read_choice",
+          "instruction": "Несколько ручек на дальней полке. Какая подпись указывает именно на них?",
+          "cue": "",
+          "accept": [
+            "those pens"
+          ],
+          "stimulus": "Я показываю на полку в конце класса.",
+          "options": [
+            "this pen",
+            "those pens",
+            "these pens"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "pointing.06",
+          "kind": "recall",
+          "instruction": "У тебя на столе несколько ручек. Как сказать «эти ручки»?",
+          "cue": "",
+          "accept": [
+            "these pens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whose_objects",
+      "title": "Чьи это книги",
+      "goal": "Научимся различать «мой», «твой», «его» и «её»",
+      "intro": "Привет! Научимся различать «мой», «твой», «его» и «её».",
+      "outcomes": [
+        "en.a0.grammar.04.o04",
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "whose_objects.01",
+          "kind": "model",
+          "instruction": "Mother — «мама». Послушай и повтори.",
+          "cue": "Mother.",
+          "accept": [
+            "mother"
+          ]
+        },
+        {
+          "id": "whose_objects.02",
+          "kind": "model",
+          "instruction": "Father — «папа». Послушай и повтори.",
+          "cue": "Father.",
+          "accept": [
+            "father"
+          ]
+        },
+        {
+          "id": "whose_objects.03",
+          "kind": "model",
+          "instruction": "Sister — «сестра». Послушай и повтори.",
+          "cue": "Sister.",
+          "accept": [
+            "sister"
+          ]
+        },
+        {
+          "id": "whose_objects.04",
+          "kind": "model",
+          "instruction": "Книга моя. По-английски скажу my book. Повтори.",
+          "cue": "My book.",
+          "accept": [
+            "my book"
+          ]
+        },
+        {
+          "id": "whose_objects.05",
+          "kind": "model",
+          "instruction": "Когда говорю с тобой о твоей книге, скажу your book. Повтори.",
+          "cue": "Your book.",
+          "accept": [
+            "your book"
+          ]
+        },
+        {
+          "id": "whose_objects.06",
+          "kind": "model",
+          "instruction": "Папа оставил свою книгу. Когда говорю о его книге, использую his book. Повтори.",
+          "cue": "His book.",
+          "accept": [
+            "his book"
+          ]
+        },
+        {
+          "id": "whose_objects.07",
+          "kind": "model",
+          "instruction": "Мама оставила свою книгу. Когда говорю о её книге, использую her book. Повтори.",
+          "cue": "Her book.",
+          "accept": [
+            "her book"
+          ]
+        },
+        {
+          "id": "whose_objects.08",
+          "kind": "read_choice",
+          "instruction": "Мама зовёт тебя и просит вернуть свою книгу. Как ты назовёшь книгу, когда рассказываешь об этом учителю?",
+          "cue": "",
+          "accept": [
+            "her book"
+          ],
+          "stimulus": "Книга принадлежит маме.",
+          "options": [
+            "my book",
+            "his book",
+            "her book"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "whose_objects.09",
+          "kind": "recall",
+          "instruction": "Книга принадлежит твоему собеседнику. Обратись к нему и скажи «твоя книга».",
+          "cue": "",
+          "accept": [
+            "your book"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "have_like",
+      "title": "Что у меня есть и что мне нравится",
+      "goal": "Научимся сообщать о наличии предмета и о предпочтении",
+      "intro": "Привет! Научимся сообщать о наличии предмета и о предпочтении.",
+      "outcomes": [
+        "en.a0.grammar.05.o01"
+      ],
+      "steps": [
+        {
+          "id": "have_like.01",
+          "kind": "model",
+          "instruction": "I have a pen означает «У меня есть ручка». Have сообщает, что предмет у тебя есть. Повтори.",
+          "cue": "I have a pen.",
+          "accept": [
+            "i have a pen"
+          ]
+        },
+        {
+          "id": "have_like.02",
+          "kind": "model",
+          "instruction": "На столе у меня есть чай: I have tea. Скажи эту фразу.",
+          "cue": "I have tea.",
+          "accept": [
+            "i have tea"
+          ]
+        },
+        {
+          "id": "have_like.03",
+          "kind": "model",
+          "instruction": "I like tea — знакомая фраза «Мне нравится чай». Так говорят о предпочтении. Повтори.",
+          "cue": "I like tea.",
+          "accept": [
+            "i like tea"
+          ]
+        },
+        {
+          "id": "have_like.04",
+          "kind": "read_choice",
+          "instruction": "Какой смысл у фразы?",
+          "cue": "",
+          "accept": [
+            "У меня есть ручка."
+          ],
+          "stimulus": "I have a pen.",
+          "options": [
+            "У меня есть ручка.",
+            "Мне нравится чай."
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "have_like.05",
+          "kind": "recall",
+          "instruction": "На столе лежит твоя ручка. Сообщи, что она у тебя есть.",
+          "cue": "",
+          "accept": [
+            "i have a pen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "needs_requests",
+      "title": "Попросить предмет",
+      "goal": "Научимся говорить о желании, потребности и вежливой просьбе",
+      "intro": "Привет! Научимся говорить о желании, потребности и вежливой просьбе.",
+      "outcomes": [
+        "en.a0.grammar.05.o02",
+        "en.a0.pragmatics.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "needs_requests.01",
+          "kind": "model",
+          "instruction": "I want a cup — «Я хочу кружку». Want выражает желание. Повтори.",
+          "cue": "I want a cup.",
+          "accept": [
+            "i want a cup"
+          ]
+        },
+        {
+          "id": "needs_requests.02",
+          "kind": "model",
+          "instruction": "Чтобы записать ответ, мне нужна ручка. I need a pen. Need говорит о том, что мне нужно. Повтори.",
+          "cue": "I need a pen.",
+          "accept": [
+            "i need a pen"
+          ]
+        },
+        {
+          "id": "needs_requests.03",
+          "kind": "model",
+          "instruction": "Я могу одолжить ручку. Попроси её коротко и вежливо: A pen, please. Повтори.",
+          "cue": "A pen, please.",
+          "accept": [
+            "a pen please"
+          ]
+        },
+        {
+          "id": "needs_requests.04",
+          "kind": "model",
+          "instruction": "А вот другой вариант просьбы: «Можно ручку, пожалуйста?» Послушай и повтори целиком.",
+          "cue": "Can I have a pen, please?",
+          "accept": [
+            "can i have a pen please"
+          ]
+        },
+        {
+          "id": "needs_requests.05",
+          "kind": "model",
+          "instruction": "В ответ на просьбу Sure значит «Конечно». Повтори.",
+          "cue": "Sure.",
+          "accept": [
+            "sure"
+          ]
+        },
+        {
+          "id": "needs_requests.06",
+          "kind": "recall",
+          "instruction": "Мы в классе. У тебя нет ручки. Попроси её у меня по-английски одним из двух вежливых способов.",
+          "cue": "",
+          "accept": [
+            "a pen please",
+            "can i have a pen please"
+          ],
+          "reply": "Sure."
+        },
+        {
+          "id": "needs_requests.07",
+          "kind": "respond",
+          "instruction": "Теперь поменяемся ролями. У тебя есть ручка, и ты согласен её дать. Услышь мою просьбу и ответь.",
+          "cue": "Can I have a pen, please?",
+          "accept": [
+            "sure",
+            "okay"
+          ]
+        },
+        {
+          "id": "needs_requests.08",
+          "kind": "recall",
+          "instruction": "Перед контрольной тебе нужно писать, но ручки нет. Как скажешь, что она тебе нужна?",
+          "cue": "",
+          "accept": [
+            "i need a pen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow_directions",
+      "title": "Услышать простое действие",
+      "goal": "Научимся различать просьбы открыть и закрыть знакомый предмет",
+      "intro": "Привет! Научимся различать просьбы открыть и закрыть знакомый предмет.",
+      "outcomes": [
+        "en.a0.lexis.03.o02",
+        "en.a0.listening.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "follow_directions.01",
+          "kind": "model",
+          "instruction": "Open — «открыть». Послушай и повтори.",
+          "cue": "Open.",
+          "accept": [
+            "open"
+          ]
+        },
+        {
+          "id": "follow_directions.02",
+          "kind": "model",
+          "instruction": "Close — «закрыть». Послушай и повтори.",
+          "cue": "Close.",
+          "accept": [
+            "close"
+          ]
+        },
+        {
+          "id": "follow_directions.03",
+          "kind": "model",
+          "instruction": "Ситуация: книга уже перед тобой. Open the book означает «Открой книгу». Послушай и повтори.",
+          "cue": "Open the book.",
+          "accept": [
+            "open the book"
+          ]
+        },
+        {
+          "id": "follow_directions.04",
+          "kind": "model",
+          "instruction": "Когда закончили, можно сказать Close the book — «Закрой книгу». Повтори.",
+          "cue": "Close the book.",
+          "accept": [
+            "close the book"
+          ]
+        },
+        {
+          "id": "follow_directions.05",
+          "kind": "model",
+          "instruction": "А если говорят о знакомой двери: Open the door — «Открой дверь». Повтори.",
+          "cue": "Open the door.",
+          "accept": [
+            "open the door"
+          ]
+        },
+        {
+          "id": "follow_directions.06",
+          "kind": "listen_choice",
+          "instruction": "Что ты сделаешь? Послушай реплику и выбери действие.",
+          "cue": "Close the book.",
+          "accept": [
+            "закрыть книгу"
+          ],
+          "stimulus": "",
+          "options": [
+            "открыть книгу",
+            "закрыть книгу",
+            "открыть дверь"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "follow_directions.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай следующий вариант. Что нужно открыть?",
+          "cue": "Open the door.",
+          "accept": [
+            "открыть дверь"
+          ],
+          "stimulus": "",
+          "options": [
+            "открыть книгу",
+            "закрыть книгу",
+            "открыть дверь"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "title": "Найти выход и комнату",
+      "goal": "Научимся читать короткие таблички в здании",
+      "intro": "Привет! Научимся читать короткие таблички в здании.",
+      "outcomes": [
+        "en.a0.reading.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "signs.01",
+          "kind": "study",
+          "instruction": "EXIT показывает, где выход. ROOM с номером показывает, где находится нужная комната.",
+          "cue": "",
+          "accept": [
+            "continue"
+          ],
+          "stimulus": "EXIT — выход\nROOM 2 — комната 2",
+          "hint": "Сравни подписи."
+        },
+        {
+          "id": "signs.02",
+          "kind": "read_choice",
+          "instruction": "Тебе нужно выйти из здания. Какую табличку ищешь?",
+          "cue": "",
+          "accept": [
+            "EXIT"
+          ],
+          "stimulus": "В коридоре две таблички.",
+          "options": [
+            "ROOM 4",
+            "EXIT"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        },
+        {
+          "id": "signs.03",
+          "kind": "read_choice",
+          "instruction": "Тебя ждут в комнате 3. К какой табличке пойдёшь?",
+          "cue": "",
+          "accept": [
+            "ROOM 3"
+          ],
+          "stimulus": "На указателе три подписи.",
+          "options": [
+            "ROOM 2",
+            "EXIT",
+            "ROOM 3"
+          ],
+          "hint": "Сравни варианты и попробуй ещё раз."
+        }
+      ]
+    }
+  ]
+}

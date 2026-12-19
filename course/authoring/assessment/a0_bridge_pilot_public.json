@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "scope": "supervised_pre_a1_bridge_pilot",
+  "forms": [
+    {
+      "id": "a0.bridge.initial",
+      "stage": "initial",
+      "tasks": [
+        {
+          "id": "a0.bridge.initial.price",
+          "topic": "price",
+          "modality": "listening_choice",
+          "prompt": "Послушай, сколько стоит товар. Выбери названную цену.",
+          "stimulus": "",
+          "options": [
+            "4 фунта",
+            "7 фунтов",
+            "9 фунтов"
+          ]
+        },
+        {
+          "id": "a0.bridge.initial.weekday",
+          "topic": "weekday",
+          "modality": "listening_choice",
+          "prompt": "Послушай название дня встречи. Выбери день недели.",
+          "stimulus": "",
+          "options": [
+            "суббота",
+            "среда",
+            "понедельник"
+          ]
+        },
+        {
+          "id": "a0.bridge.initial.date",
+          "topic": "date",
+          "modality": "listening_choice",
+          "prompt": "Послушай дату и выбери её в календаре.",
+          "stimulus": "",
+          "options": [
+            "9 июня",
+            "6 мая",
+            "9 мая"
+          ]
+        },
+        {
+          "id": "a0.bridge.initial.menu",
+          "topic": "menu",
+          "modality": "reading_choice",
+          "prompt": "Прочитай меню. Сколько стоит вода?",
+          "stimulus": "MENU\nTea — £4\nWater — £6",
+          "options": [
+            "4 фунта",
+            "6 фунтов",
+            "7 фунтов"
+          ]
+        },
+        {
+          "id": "a0.bridge.initial.order",
+          "topic": "order",
+          "modality": "dialogue",
+          "prompt": "Ты в кафе. Выбери один напиток, попроси его по-английски, узнай цену и поблагодари сотрудника. Когда услышишь цену, назови её проверяющему по-русски или по-английски.",
+          "stimulus": "Water\nTea",
+          "options": []
+        },
+        {
+          "id": "a0.bridge.initial.interaction",
+          "topic": "interaction",
+          "modality": "dialogue",
+          "prompt": "Вы познакомились перед занятием. Ответь на два простых вопроса по-английски, затем задай собеседнику встречный вопрос о последней теме. Можно использовать вымышленные сведения.",
+          "stimulus": "",
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "a0.bridge.delayed",
+      "stage": "delayed",
+      "tasks": [
+        {
+          "id": "a0.bridge.delayed.price",
+          "topic": "price",
+          "modality": "listening_choice",
+          "prompt": "Послушай цену другого товара и выбери число с валютой.",
+          "stimulus": "",
+          "options": [
+            "8 фунтов",
+            "3 фунта",
+            "6 фунтов"
+          ]
+        },
+        {
+          "id": "a0.bridge.delayed.weekday",
+          "topic": "weekday",
+          "modality": "listening_choice",
+          "prompt": "Собеседник называет день занятия. Послушай и выбери его.",
+          "stimulus": "",
+          "options": [
+            "пятница",
+            "четверг",
+            "вторник"
+          ]
+        },
+        {
+          "id": "a0.bridge.delayed.date",
+          "topic": "date",
+          "modality": "listening_choice",
+          "prompt": "Послушай дату занятия и найди её среди вариантов.",
+          "stimulus": "",
+          "options": [
+            "2 июня",
+            "6 июня",
+            "6 мая"
+          ]
+        },
+        {
+          "id": "a0.bridge.delayed.menu",
+          "topic": "menu",
+          "modality": "reading_choice",
+          "prompt": "Посмотри на новое меню. Сколько стоит чай?",
+          "stimulus": "MENU\nWater — £5\nTea — £8",
+          "options": [
+            "8 фунтов",
+            "5 фунтов",
+            "6 фунтов"
+          ]
+        },
+        {
+          "id": "a0.bridge.delayed.order",
+          "topic": "order",
+          "modality": "dialogue",
+          "prompt": "Ты выбираешь напиток у другого продавца. Попроси чай или воду по-английски, уточни цену и закончи обмен вежливо. Услышанную цену назови проверяющему на русском или английском.",
+          "stimulus": "Tea\nWater",
+          "options": []
+        },
+        {
+          "id": "a0.bridge.delayed.interaction",
+          "topic": "interaction",
+          "modality": "dialogue",
+          "prompt": "Новый знакомый хочет узнать немного о тебе. Ответь на два вопроса по-английски. После второго ответа сам поинтересуйся тем же у собеседника.",
+          "stimulus": "",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

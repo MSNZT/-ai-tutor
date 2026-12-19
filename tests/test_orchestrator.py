@@ -114,6 +114,40 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(self.t.exercises.pending(),pending)
         self.assertEqual(self.t.lesson.status(),before)
 
+    def test_active_exercise_help_uses_visible_task_and_preserves_identity(self):
+        self.model.outputs=[task(prompt='Как переводится «See you later!»?',
+                                 options=['Рад познакомиться!', 'До утра!', 'Увидимся позже!'],
+                                 answers=['Увидимся позже!'])]
+        with redirect_stdout(StringIO()):
+            self.t.exercise_command('create','choice')
+        pending=self.t.exercises.pending()
+        before=self.t.lesson.status()
+        self.model.reply='See you later говорят, когда прощаются и рассчитывают встретиться позже.'
+        self.turn('Я не знаю как переводится','exercise_help')
+        after=self.t.exercises.pending()
+        self.assertEqual(after['id'],pending['id'])
+        self.assertEqual(after['hint_used'],1)
+        self.assertEqual(self.t.lesson.status(),before)
+        self.assertEqual(self.t.exercises.history(),[])
+        payload=self.model.structured[-1][1]['active_exercise']
+        self.assertEqual(payload['prompt'],pending['prompt'])
+        self.assertEqual(payload['options'],pending['options'])
+        self.assertNotIn('answers',payload)
+        self.assertNotIn('hint',payload)
+        self.assertIn('See you later!',self.model.calls[-1][3])
+        self.assertIn('Active exercise (visible data)',self.model.calls[-1][3])
+        self.assertIsNone(self.t.course_offer)
+
+    def test_chat_fallback_still_sees_active_exercise_without_grading(self):
+        self.model.outputs=[task(prompt='Как переводится «Hello!»?')]
+        with redirect_stdout(StringIO()):
+            self.t.exercise_command('create','choice')
+        pending=self.t.exercises.pending()
+        self.turn('А что это значит?','chat')
+        self.assertIn(pending['prompt'],self.model.calls[-1][3])
+        self.assertEqual(self.t.exercises.pending(),pending)
+        self.assertEqual(self.t.exercises.history(),[])
+
     def test_course_explanation_has_full_context(self):
         self.turn('Продолжим урок','course_explain')
         self.assertEqual(self.t.last_metrics['context_scope'],'course')

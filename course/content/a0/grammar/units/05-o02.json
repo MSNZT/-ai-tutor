@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "I want + предмет или to + глагол выражает желание; I need + предмет/to + глагол — потребность. Вежливый запрос можно позднее заменить I'd like."
+      "text": "Глагол want выражает желание, а need — необходимость. Если говорим о предмете, после глагола ставим его название: I want tea. Если речь о действии, используем to и начальную форму глагола: I need to rest. В просьбах I want иногда звучит слишком прямо; позднее познакомимся с более мягким I'd like."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "translation",
       "modality": "text",
-      "prompt": "Переведи «Мне нужно поспать», используя need + to + глагол.",
+      "prompt": "Переведи «Мне нужно поспать», используя need, to и глагол.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что хочешь чай и тебе нужно идти.",
+      "prompt": "Напиши две английские фразы: ты хочешь чай и тебе нужно идти.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Ты в дороге: хочешь отдохнуть и тебе нужен билет. Скажи это двумя фразами.",
+      "prompt": "Представь, что ты в дороге. Напиши по-английски две фразы: хочешь отдохнуть и тебе нужен билет.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что хочешь учиться.",
+      "prompt": "Напиши, что хочешь учиться.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

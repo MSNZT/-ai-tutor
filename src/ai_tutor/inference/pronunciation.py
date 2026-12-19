@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import hashlib
 import os
+import re
 import numpy as np
 
 REPO = 'ron-jo/hubert-base-phoneme-en-onnx'
@@ -17,6 +18,7 @@ PHONES = tuple('AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG 
 BLANK = 40
 SAMPLE_RATE = 16000
 MAX_SECONDS = 8
+MAX_FREE_SECONDS = 20
 
 # A small authored bank, stress-less ARPAbet. Some common vowel/reduction
 # alternatives are accepted; unmatched realizations remain inconclusive.
@@ -38,6 +40,10 @@ CUES = {
 }
 
 
+def re_english(sample):
+    return bool(re.search(r'[A-Za-z]',sample)) and not re.search(r'[А-Яа-яЁё]',sample)
+
+
 def reference_key(sample):
     return sample.strip().casefold().replace('’', "'").rstrip('!.?').strip()
 
@@ -55,9 +61,9 @@ def verify_model(path):
         raise ValueError('Unexpected pronunciation model checksum')
 
 
-def normalize_audio(audio):
+def normalize_audio(audio, *, max_seconds=MAX_SECONDS):
     x = np.asarray(audio, dtype=np.float32)
-    if x.ndim != 1 or not SAMPLE_RATE * .25 <= x.size <= SAMPLE_RATE * MAX_SECONDS:
+    if x.ndim != 1 or not SAMPLE_RATE * .25 <= x.size <= SAMPLE_RATE * max_seconds:
         return None
     if not np.isfinite(x).all() or np.max(np.abs(x)) > 1.01:
         return None
@@ -85,7 +91,7 @@ class Feedback:
 
 def decode(logits):
     x = np.asarray(logits, dtype=np.float32)
-    if x.ndim != 3 or x.shape[0] != 1 or x.shape[2] != len(PHONES) or not 1 <= x.shape[1] <= 500 or not np.isfinite(x).all():
+    if x.ndim != 3 or x.shape[0] != 1 or x.shape[2] != len(PHONES) or not 1 <= x.shape[1] <= 1100 or not np.isfinite(x).all():
         raise ValueError('Unexpected phone logits')
     x=x[0]
     best=x.argmax(axis=1)
@@ -162,6 +168,44 @@ class Pronunciation:
             self.failed=True;self.session=None
             print('Pronunciation model unavailable: '+type(exc).__name__,flush=True)
             return Feedback('unavailable','Анализ звуков пока недоступен. Продолжим занятие.')
+
+    def assess_transcript(self, sample, audio):
+        """Compare a recognized English utterance to dictionary phones.
+
+        The transcript is a hypothesis, not a known intended phrase. For
+        spontaneous speech do not diagnose substitutions or award scores:
+        coarticulation, accent variants and recognition errors can explain
+        differences. This method has no effect on course evidence.
+        """
+        from .phone_references import reference_sequences
+        if os.environ.get('AI_TUTOR_PRONUNCIATION','1')=='0' or self.failed or not self.path.is_file():
+            return Feedback('unavailable','Акустическая модель недоступна.')
+        if not re_english(sample):
+            return Feedback('not_english','Анализ звуков доступен для английской речи.')
+        refs=tuple(tuple(s.split()) for s in REFERENCES.get(reference_key(sample),()))
+        if not refs:
+            refs=reference_sequences(sample)
+        refs=tuple(r for r in refs if all(p in PHONES[:39] for p in r))
+        if not refs:
+            return Feedback('uncertain','Не удалось подобрать надёжный фонемный образец для этой реплики.')
+        x=normalize_audio(audio,max_seconds=MAX_FREE_SECONDS)
+        if x is None:
+            return Feedback('uncertain','Запись недостаточно ясная для анализа звуков.')
+        try:
+            if self.session is None:
+                self.session=self.session_factory(self.path)
+            inputs=self.session.get_inputs();outputs=self.session.get_outputs()
+            if len(inputs)!=1 or len(outputs)!=1:
+                raise ValueError('Unexpected phone model interface')
+            phones=decode(self.session.run([outputs[0].name],{inputs[0].name:x[None,:]})[0])
+            observed=tuple(p.token for p in phones)
+            if phones and all(.60<=p.confidence<=1 and p.token!='[UNK]' for p in phones) and observed in refs:
+                return Feedback('match','Распознанные звуки согласуются с английским текстом реплики. Это не оценка акцента.',observed)
+            return Feedback('uncertain','Фонемы не удалось уверенно сопоставить с текстом. Это не обязательно ошибка произношения.',observed)
+        except Exception as exc:
+            self.failed=True;self.session=None
+            print('Pronunciation model unavailable: '+type(exc).__name__,flush=True)
+            return Feedback('unavailable','Анализ звуков пока недоступен.')
 
     def release(self):
         self.session=None

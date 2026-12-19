@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "core_help",
+      "title": "Помоги и говори медленнее",
+      "intro": "Когда трудно понять собеседника, не нужно угадывать. Можно попросить помощи или попросить говорить медленнее.",
+      "goal": "Попросить помощь или более медленную речь",
+      "outcomes": [
+        "en.a0.speaking.02.o02",
+        "en.a0.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "core_help.01",
+          "kind": "model",
+          "instruction": "Help me, please. — «Помоги мне, пожалуйста». Послушай и повтори.",
+          "cue": "Help me, please.",
+          "accept": [
+            "help me please"
+          ]
+        },
+        {
+          "id": "core_help.02",
+          "kind": "model",
+          "instruction": "Slowly — медленно. Например, More slowly, please — помедленнее, пожалуйста. Послушай и повтори само слово или выражение.",
+          "cue": "Slowly",
+          "accept": [
+            "slowly"
+          ]
+        },
+        {
+          "id": "core_help.03",
+          "kind": "model",
+          "instruction": "Когда собеседник говорит слишком быстро, можно сказать More slowly, please. — «Помедленнее, пожалуйста». Повтори просьбу целиком.",
+          "cue": "More slowly, please.",
+          "accept": [
+            "more slowly please"
+          ]
+        },
+        {
+          "id": "core_help.04",
+          "kind": "recall",
+          "instruction": "Не получается заполнить поле анкеты. Попроси человека помочь тебе по-английски.",
+          "cue": "",
+          "accept": [
+            "help me please"
+          ]
+        },
+        {
+          "id": "core_help.05",
+          "kind": "recall",
+          "instruction": "Собеседник говорит слишком быстро. Попроси его говорить медленнее.",
+          "cue": "",
+          "accept": [
+            "more slowly please"
+          ]
+        },
+        {
+          "id": "core_help.06",
+          "kind": "recall",
+          "instruction": "Ты не можешь найти нужную комнату. Вежливо попроси собеседника помочь тебе.",
+          "cue": "",
+          "accept": [
+            "help me please"
+          ]
+        },
+        {
+          "id": "core_help.07",
+          "kind": "recall",
+          "instruction": "Ты почти понял вопрос, но человек торопится. Вежливо попроси произнести его медленнее.",
+          "cue": "",
+          "accept": [
+            "more slowly please"
+          ]
+        }
+      ]
+    }
+  ]
+}

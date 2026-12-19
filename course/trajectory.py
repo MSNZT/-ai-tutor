@@ -3,6 +3,57 @@ import hashlib
 import json
 from copy import deepcopy
 
+DEPENDENCY_REVIEW_PATH="authoring/dependency_reviews.json"
+
+
+def dependency_chronology(root,trajectory,entries,read):
+    """Classify reverse recommendations while keeping the hard graph ordered."""
+    positions={oid:(li,pi,oi)
+               for li,level in enumerate(("A0","A1","A2","B1","B2","C1"))
+               for pi,phase in enumerate(trajectory.get(level,[]))
+               for oi,oid in enumerate(phase["outcomes"])}
+    if set(positions)!=set(entries):
+        raise ValueError("Incomplete curriculum chronology")
+    edges={"recommended":0,"hard":0}
+    warnings={}
+    hard_violations=[]
+    for oid in positions:
+        for kind,key in (("recommended","recommended_prior_outcomes"),("hard","hard_prerequisites")):
+            priors=entries[oid][key]
+            if len(set(priors))!=len(priors):
+                raise ValueError("Duplicate curriculum dependency: "+oid)
+            for prior in priors:
+                edges[kind]+=1
+                if prior not in positions or prior==oid:
+                    raise ValueError("Invalid curriculum dependency: "+prior)
+                if positions[prior]>=positions[oid]:
+                    row={"prior":prior,"outcome":oid,"prior_position":positions[prior],
+                         "outcome_position":positions[oid]}
+                    if kind=="hard":
+                        hard_violations.append(row)
+                    else:
+                        warnings[prior,oid]=row
+    reviews={}
+    if (root/DEPENDENCY_REVIEW_PATH).is_file():
+        raw=json.loads(read(root,DEPENDENCY_REVIEW_PATH).read_bytes())
+        if (not isinstance(raw,dict) or set(raw)!={"schema_version","reviews"}
+                or type(raw["schema_version"]) is not int or raw["schema_version"]!=1
+                or not isinstance(raw["reviews"],list)):
+            raise ValueError("Invalid dependency review schema")
+        for review in raw["reviews"]:
+            if (not isinstance(review,dict) or set(review)!={"prior","outcome","decision","rationale"}
+                    or any(not isinstance(value,str) or not value.strip() for value in review.values())
+                    or review["decision"] not in ("parallel","reinforcement")):
+                raise ValueError("Invalid reverse dependency review")
+            pair=(review["prior"],review["outcome"])
+            if pair not in warnings or pair in reviews:
+                raise ValueError(f"Stale or duplicate reverse dependency review: {pair}")
+            reviews[pair]={**warnings[pair],**review}
+    return {"dependency_edges":edges,"hard_order_violations":hard_violations,
+            "recommended_order_warnings":list(warnings.values()),
+            "unreviewed_reverse_recommendations":[row for pair,row in warnings.items() if pair not in reviews],
+            "reviewed_reverse_recommendations":[reviews[pair] for pair in warnings if pair in reviews]}
+
 def load_trajectory(root,manifest,outcomes,read):
     index=manifest["trajectory"]
     if set(index)!={"path","sha256"}:

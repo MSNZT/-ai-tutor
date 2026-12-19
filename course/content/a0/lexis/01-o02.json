@@ -156,6 +156,54 @@
       "learning_target": "productive_target",
       "pronunciation_status": "not_reviewed",
       "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.013",
+      "expression": "thank",
+      "meaning_ru": "благодарить",
+      "pos": "verb",
+      "example": "I want to thank you.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.014",
+      "expression": "dear",
+      "meaning_ru": "дорогой (в обращении)",
+      "pos": "adjective",
+      "example": "Dear Sam, hello!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.015",
+      "expression": "lovely",
+      "meaning_ru": "прекрасный, приятный",
+      "pos": "adjective",
+      "example": "This is a lovely gift.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o02.016",
+      "expression": "wonderful",
+      "meaning_ru": "замечательный",
+      "pos": "adjective",
+      "example": "That's wonderful!",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
     }
   ],
   "tasks": [
@@ -173,7 +221,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.001",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (спасибо). ___ for your help.",
+      "prompt": "Заполни пропуск по смыслу (спасибо (два слова)). ___ for your help.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -191,7 +239,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.002",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (спасибо (обычно неформально)). ___ for the lift!",
+      "prompt": "Заполни пропуск по смыслу (спасибо (короткий вариант из одного слова)). ___ for the lift!",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -209,7 +257,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.003",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (извини). ___, I forgot.",
+      "prompt": "Заполни пропуск по смыслу (извини (одно слово)). ___, I forgot.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -245,7 +293,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.005",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (извините (чтобы привлечь внимание)). ___, where is the exit?",
+      "prompt": "Заполни пропуск по смыслу (извините, чтобы привлечь внимание (с excuse)). ___, where is the exit?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -263,7 +311,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.006",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (ничего страшного). Sorry I'm late. — ___.",
+      "prompt": "Заполни пропуск по смыслу (ничего страшного (с all right)). Sorry I'm late. — ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -281,7 +329,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.007",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (большое спасибо). ___ for the gift.",
+      "prompt": "Заполни пропуск по смыслу (большое спасибо (с many)). ___ for the gift.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -317,7 +365,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.009",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (большое спасибо). ___ for your help.",
+      "prompt": "Заполни пропуск по смыслу (большое спасибо (с very much)). ___ for your help.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -335,7 +383,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.010",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (мне очень жаль, извините). ___ about the noise.",
+      "prompt": "Заполни пропуск по смыслу (извини (фраза, начинающаяся с I'm)). ___ about the noise.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -353,7 +401,7 @@
       "sense_id": "sense.en.a0.lexis.01.o02.011",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (простите (вежливо)). ___, can I pass?",
+      "prompt": "Заполни пропуск по смыслу (простите, чтобы привлечь внимание (с pardon)). ___, can I pass?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -371,7 +419,79 @@
       "sense_id": "sense.en.a0.lexis.01.o02.012",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (ничего страшного, всё в порядке). A: Sorry I'm late. B: ___.",
+      "prompt": "Заполни пропуск по смыслу (ничего страшного, всё в порядке (с fine)). A: Sorry I'm late. B: ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.013.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «I want to thank you.» объясни по-русски значение выражения «thank».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.013.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (благодарить). Please ___ her.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.014.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Dear Sam, hello!» объясни по-русски значение выражения «dear».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.014.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (дорогой (в обращении)). ___ Anna, thank you.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.015.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «This is a lovely gift.» объясни по-русски значение выражения «lovely».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.015.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (прекрасный, приятный). What a ___ day!",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.016.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o02.016",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «That's wonderful!» объясни по-русски значение выражения «wonderful».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o02.016.production",
+      "sense_id": "sense.en.a0.lexis.01.o02.016",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (замечательный). Have a ___ day.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },

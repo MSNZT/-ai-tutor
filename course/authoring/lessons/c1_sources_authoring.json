@@ -1,0 +1,1725 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "c1.sources.v1",
+  "phase": "c1.phase.02",
+  "skills": [
+    {
+      "id": "skill.c1.sources.presentation",
+      "kind": "pragmatic",
+      "outcome": "en.c1.speaking.02.o01",
+      "label": "Структурированная презентация",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.audience_questions",
+      "kind": "pragmatic",
+      "outcome": "en.c1.speaking.02.o02",
+      "label": "Вопросы аудитории и границы ответа",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.professional_terms",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.01.o02",
+      "label": "Профессиональная и академическая лексика",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.critical_words",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.01.o03",
+      "label": "Лексика критики и аргументации",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.collocation",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.02.o04",
+      "label": "Естественные коллокации в сложной речи",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.mixed_conditions",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.03.o01",
+      "label": "Mixed conditionals и временная логика",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.passive_agency",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.03.o02",
+      "label": "Passive voice и обозначение исполнителя",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.participle_relative",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.03.o03",
+      "label": "Participle clauses и сложные relative clauses",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.restrictive_conditions",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.03.o04",
+      "label": "Ограничительные условия: provided that, unless, only if",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.concession_refutation",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.04.o01",
+      "label": "Сложная уступка и опровержение",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.causal_temporal",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.04.o02",
+      "label": "Причина, время и причинная неопределённость",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.reference",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.04.o03",
+      "label": "Информационная структура и референция",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.compare_arguments",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.02.o01",
+      "label": "Сравнение аргументов и исследовательских ограничений",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.contradictory_sources",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.02.o02",
+      "label": "Синтез противоречивых источников",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.talk_questions",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.01.o02",
+      "label": "Доклад и вопросы аудитории",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.implicit_link",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.02.o03",
+      "label": "Аудирование: неявная связь между наблюдениями",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.report",
+      "kind": "pragmatic",
+      "outcome": "en.c1.writing.01.o01",
+      "label": "Развёрнутый отчёт и ясная рекомендация",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.essay_transitions",
+      "kind": "pragmatic",
+      "outcome": "en.c1.writing.01.o03",
+      "label": "Эссе: логические переходы и стиль",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.sources.mediation_sources",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.02.o02",
+      "label": "Медиация: синтез для конкретного адресата",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "c1_sources_presentation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.presentation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_presentation.02",
+      "mode": "written_reception",
+      "variants": {
+        "The trial shows that 38 of 50 volunteers completed the task unaided; comparative performance remains unknown.": [
+          "skill.c1.sources.presentation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_audience_questions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.audience_questions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_audience_questions.02",
+      "mode": "written_reception",
+      "variants": {
+        "We cannot quantify a speed difference because the trial did not compare the two versions; a matched-task study would address that.": [
+          "skill.c1.sources.audience_questions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_professional_terms.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.professional_terms"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_professional_terms.02",
+      "mode": "written_reception",
+      "variants": {
+        "Reliable responses do not necessarily establish validity for assessing access among all potential users.": [
+          "skill.c1.sources.professional_terms"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_critical_words.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.critical_words"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_critical_words.02",
+      "mode": "written_reception",
+      "variants": {
+        "Qualify the claim.": [
+          "skill.c1.sources.critical_words"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_collocation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.collocation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_collocation.02",
+      "mode": "written_reception",
+      "variants": {
+        "The evidence lends support to the explanation.": [
+          "skill.c1.sources.collocation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_mixed_conditions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.mixed_conditions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_mixed_conditions.02",
+      "mode": "written_reception",
+      "variants": {
+        "If we had kept records last year, we could explain the changes now.": [
+          "skill.c1.sources.mixed_conditions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_passive_agency.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.passive_agency"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_passive_agency.02",
+      "mode": "written_reception",
+      "variants": {
+        "The files were removed by the contractor, according to the audit.": [
+          "skill.c1.sources.passive_agency"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_participle_relative.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.participle_relative"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_participle_relative.02",
+      "mode": "written_reception",
+      "variants": {
+        "Having reviewed the evidence, the panel revised its recommendation.": [
+          "skill.c1.sources.participle_relative"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_restrictive_conditions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.restrictive_conditions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_restrictive_conditions.02",
+      "mode": "written_reception",
+      "variants": {
+        "Passing the checks is necessary, but other conditions may still matter.": [
+          "skill.c1.sources.restrictive_conditions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_concession_refutation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.concession_refutation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_concession_refutation.02",
+      "mode": "written_reception",
+      "variants": {
+        "Although the cost reduction is real, it does not establish that access has improved for all users.": [
+          "skill.c1.sources.concession_refutation"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_causal_temporal.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.causal_temporal"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_causal_temporal.02",
+      "mode": "written_reception",
+      "variants": {
+        "Enquiries increased following both changes; their separate effects remain unclear.": [
+          "skill.c1.sources.causal_temporal"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_reference.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.reference"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_reference.02",
+      "mode": "written_reception",
+      "variants": {
+        "The absence of comparative timing data limits the conclusion about speed.": [
+          "skill.c1.sources.reference"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_compare_arguments.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.compare_arguments"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_compare_arguments.02",
+      "mode": "written_reception",
+      "variants": {
+        "The trial provides evidence on short-term completion; interviews identify possible burdens among people who withdrew. Neither establishes long-term learning retention.": [
+          "skill.c1.sources.compare_arguments"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_contradictory_sources.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.contradictory_sources"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_contradictory_sources.02",
+      "mode": "written_reception",
+      "variants": {
+        "The sources suggest changed weekend footfall and travel patterns, while some businesses report weekday losses. They cannot establish a single net economic effect.": [
+          "skill.c1.sources.contradictory_sources"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_talk_questions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.talk_questions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_implicit_link.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.implicit_link"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_implicit_link.02",
+      "mode": "spoken_production",
+      "variants": {
+        "completion rose among people who reached the new form meanwhile calls about signing in increased we haven't established why the next review should include people who never managed to open the form": [
+          "skill.c1.sources.implicit_link"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_implicit_link.03",
+      "mode": "synthesized_listening",
+      "variants": {
+        "The form may be easier for people who reach it, while barriers before that stage remain possible.": [
+          "skill.c1.sources.implicit_link"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_report.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.report"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_report.02",
+      "mode": "written_reception",
+      "variants": {
+        "The pilot found a preference for summaries among 45 volunteers, while 20 missed detail; the groups may overlap and learning outcomes were not compared.": [
+          "skill.c1.sources.report"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_essay_transitions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.essay_transitions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_essay_transitions.02",
+      "mode": "written_reception",
+      "variants": {
+        "A more substantial objection concerns the risk of identifying individuals in small groups.": [
+          "skill.c1.sources.essay_transitions"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_mediation_sources.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.sources.mediation_sources"
+        ]
+      }
+    },
+    {
+      "step": "c1_sources_mediation_sources.02",
+      "mode": "written_reception",
+      "variants": {
+        "The trial supports improved completion during the study, while interviews identify possible burden among those who withdrew; retention remains unknown.": [
+          "skill.c1.sources.mediation_sources"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "c1_sources_presentation.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Строит связное выступление: цель, обе группы, ограничение, условная рекомендация; не оценивает длительность или акустику.",
+        "retry_ru": "Представь цель, результаты, ограничение и рекомендацию своими словами.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет знаменатель и значимость второй группы.",
+        "retry_ru": "Назови показатель и не исключай нуждавшихся в помощи.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает сопоставимые критерии оценки.",
+        "retry_ru": "Предложи конкретные критерии следующего теста.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Завершает конкретным действием и условием.",
+        "retry_ru": "Сформулируй итоговую рекомендацию.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_audience_questions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Отвечает прямо, уточняет ограничение.",
+        "retry_ru": "Разъясни, чего испытание не измеряло.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Исправляет ложную предпосылку без категоричного отрицания.",
+        "retry_ru": "Различи отсутствие доказательства и доказанное отсутствие эффекта.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Описывает возможную неоднородность и нужную проверку.",
+        "retry_ru": "Назови неизвестное и способ его выяснить.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает решение с учётом обратимости и данных.",
+        "retry_ru": "Ответь на вопрос, предложив обоснованный вариант.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_professional_terms.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает reliability и validity.",
+        "retry_ru": "Объясни, почему устойчивый результат не равен точному измерению общей доступности.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Употребляет generalisability и объясняет причину.",
+        "retry_ru": "Назови, кого исключает выборка.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Употребляет feasibility и предлагает подход.",
+        "retry_ru": "Предложи выполнимый способ набора участников.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Применяет точную методологическую лексику.",
+        "retry_ru": "Назови фактор, который может повлиять на сравнение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_critical_words.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Употребляет plausible и qualify с точным смыслом.",
+        "retry_ru": "Признай ценность результата и ограничь вывод.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Точно называет предпосылку.",
+        "retry_ru": "Укажи конкретную предпосылку.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает критику переноса и опровержение результата.",
+        "retry_ru": "Объясни, что именно не опровергнуто.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает данные и применяет collocations.",
+        "retry_ru": "Назови доказательства, которые усилили бы вывод.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_collocation.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Естественно употребляет draw a distinction.",
+        "retry_ru": "Назови два разных показателя.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уместно сочетает pose a challenge и address a shortcoming.",
+        "retry_ru": "Назови трудность и возможный пробел.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует lend support и reach a tentative conclusion.",
+        "retry_ru": "Сохрани степень уверенности.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Употребляет strike a balance для реального компромисса.",
+        "retry_ru": "Назови две конкурирующие цели.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_mixed_conditions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выражает нереализованное прошлое условие и текущий результат.",
+        "retry_ru": "Свяжи отсутствие прошлых записей с нынешней трудностью.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Связывает гипотетическое состояние с прошлым возможным результатом.",
+        "retry_ru": "Опиши нынешнее качество команды и возможное прошлое следствие.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет неопределённость контрфактического результата.",
+        "retry_ru": "Уточни, почему результат не гарантирован.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Отличает контрфактический анализ от выполнимого действия.",
+        "retry_ru": "Предложи реальный следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_passive_agency.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует пассив с указанием агента и источника.",
+        "retry_ru": "Сохрани исполнителя и ссылку на аудит.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует пассив без придуманного агента.",
+        "retry_ru": "Сообщи о повреждении и неизвестной причине.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не расширяет ответственность сверх источника.",
+        "retry_ru": "Раздели два события и установленного исполнителя.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Выбирает активный залог для ясного распределения ответственности.",
+        "retry_ru": "Назови исполнителей двух дальнейших действий.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_participle_relative.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Употребляет perfect participle с правильным субъектом.",
+        "retry_ru": "Соедини действия комиссии через having + participle.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует reduced relative clause, сохраняя ограничение группы.",
+        "retry_ru": "Уточни, какие заявки требуют проверки.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует non-defining relative clause.",
+        "retry_ru": "Добавь сведения о понедельнике как дополнительную информацию.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Объясняет dangling participle и предлагает исправление.",
+        "retry_ru": "Назови ошибочный подразумеваемый субъект.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_restrictive_conditions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Корректно употребляет unless.",
+        "retry_ru": "Назови условие через unless.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет оба условия.",
+        "retry_ru": "Назови оба условия через provided that.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает необходимое условие и обязанность.",
+        "retry_ru": "Объясни, почему разрешение не равно обязательству.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Использует only if и сохраняет отдельное решение.",
+        "retry_ru": "Сформулируй точную границу разрешения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_concession_refutation.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Признаёт подтверждённый результат и ограничивает вывод.",
+        "retry_ru": "Признай снижение расходов, но уточни предел аргумента.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уместно использует уступку и альтернативу.",
+        "retry_ru": "Признай пользу и предложи поэтапный вариант.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Устраняет неверную интерпретацию позиции.",
+        "retry_ru": "Уточни, что именно ты не утверждаешь.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Указывает условие пересмотра позиции.",
+        "retry_ru": "Назови данные, которые могли бы изменить твоё решение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_causal_temporal.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт временную связь без причинного утверждения.",
+        "retry_ru": "Назови последовательность событий.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выражает основание через given that.",
+        "retry_ru": "Объясни, почему влияния сложно разделить.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Ограничивает область вывода.",
+        "retry_ru": "Назови область, в которой данные полезны.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Связывает последовательность проверки с ограничением.",
+        "retry_ru": "Предложи следующий этап и учти другой фактор.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_reference.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Ясно вводит два различных объекта.",
+        "retry_ru": "Назови два источника и их показатели.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Корректно использует former и уточняет референт.",
+        "retry_ru": "Отнеси former к опросу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует конкретную именную отсылку вместо неоднозначного this.",
+        "retry_ru": "Назови именно ограничение испытания.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Связывает обе мысли без подмены показателей.",
+        "retry_ru": "Сделай общий переход к следующему шагу.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_compare_arguments.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно передаёт вопрос, период и выборку.",
+        "retry_ru": "Назови, что и у кого измерялось.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выделяет вклад интервью и ограничение выборки.",
+        "retry_ru": "Объясни пользу и предел интервью.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет совместимость результатов без ложного объединения.",
+        "retry_ru": "Назови возможное совместимое объяснение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает исследование с несколькими показателями и горизонтом.",
+        "retry_ru": "Назови показатели, группы и срок.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_contradictory_sources.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Создаёт общую рамку синтеза.",
+        "retry_ru": "Назови общий вопрос, не смешивая показатели.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет, почему результаты могут сосуществовать.",
+        "retry_ru": "Различи время, посещаемость и продажи.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Точно передаёт транспортный показатель и ограничение.",
+        "retry_ru": "Назови изменение видов транспорта и неизменный показатель.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает сопоставимые показатели и разбивку.",
+        "retry_ru": "Назови данные, необходимые для решения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_talk_questions.02": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Отделяет исходный вывод от переноса.",
+        "retry_ru": "Назови исходный вывод и его группу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт уточнение аудитории и изменение области вывода.",
+        "retry_ru": "Объясни, чего мы не узнали о новых пользователях.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет два уточнения и первоначальный результат.",
+        "retry_ru": "Суммируй доклад с обоими ограничениями.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_implicit_link.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Сохраняет два показателя.",
+        "retry_ru": "Назови оба наблюдения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Формулирует вероятную неявную связь.",
+        "retry_ru": "Объясни возможную связь без категоричности.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Указывает отсутствующие причинность и общий результат.",
+        "retry_ru": "Назови, чего данные не доказывают.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_report.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Формулирует задачу и альтернативу.",
+        "retry_ru": "Назови цель отчёта.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет числа, знаменатель и пересечение.",
+        "retry_ru": "Передай результаты без сложения групп.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает предпочтение и результат обучения.",
+        "retry_ru": "Назови отсутствующий показатель.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает условное решение и критерии.",
+        "retry_ru": "Предложи действие и способ его оценки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_essay_transitions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Определяет критерий и позицию.",
+        "retry_ru": "Назови принцип и его границу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Даёт правдоподобный гипотетический пример с условием.",
+        "retry_ru": "Развивай основание через пример.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Честно представляет сильное возражение.",
+        "retry_ru": "Учти конфиденциальность и стимулы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Связывает вывод с аргументами и условием пересмотра.",
+        "retry_ru": "Сформулируй вывод и условие изменения позиции.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_sources_mediation_sources.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выделяет релевантный результат и различие метрик.",
+        "retry_ru": "Назови главное наблюдение и его границу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет статус самоотчётов и ограничение выборки.",
+        "retry_ru": "Передай вклад интервью без обобщения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает реалистичный вариант, не упрощает источники.",
+        "retry_ru": "Предложи альтернативу двум крайностям.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует общий нерешённый вопрос.",
+        "retry_ru": "Назови долгосрочный критерий решения.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "c1_sources_presentation": "Начнём с короткого выступления для руководства. Вместо заученного монолога построим ясное сообщение с данными, ограничениями и рекомендацией.",
+      "c1_sources_audience_questions": "После выступления часто задают вопросы, которых докладчик не ожидал. Потренируемся отвечать по существу, сохраняя точность и не выдумывая информацию.",
+      "c1_sources_professional_terms": "Поговорим о том, как оценить исследование и объяснить его профессиональному собеседнику без неопределённых слов вроде good или bad.",
+      "c1_sources_critical_words": "Разберём, как выразить несогласие с аргументом, не переходя на оценку человека и не преувеличивая силу возражения.",
+      "c1_sources_collocation": "Потренируемся выбирать привычные сочетания в профессиональном и обычном английском. Смысл должен звучать естественно, а не как буквальный перевод.",
+      "c1_sources_mixed_conditions": "Вернёмся к условным предложениям, но теперь будем связывать причины и последствия, относящиеся к разному времени.",
+      "c1_sources_passive_agency": "Разберём, как пассивный залог меняет информационный фокус и когда важно сохранить имя человека или организации, совершивших действие.",
+      "c1_sources_participle_relative": "Научимся уплотнять длинное предложение, не теряя того, кто выполняет действие, и не создавая двусмысленности.",
+      "c1_sources_restrictive_conditions": "Различим выражения, которые задают условия допустимости решения, исключения и необходимые условия.",
+      "c1_sources_concession_refutation": "Научимся признавать сильную часть возражения, не соглашаясь автоматически со всем выводом собеседника.",
+      "c1_sources_causal_temporal": "Поработаем с ситуациями, где два события происходят рядом во времени, но из этого ещё нельзя сделать причинный вывод.",
+      "c1_sources_reference": "Разберём, как связать несколько сложных мыслей, чтобы слушатель понимал, к чему относятся местоимения и отсылки.",
+      "c1_sources_compare_arguments": "Прочитаем два исследования с разными вопросами. Задача — не выбрать победителя, а понять, что именно подтверждает каждый источник.",
+      "c1_sources_contradictory_sources": "Теперь сопоставим три источника, которые описывают одно изменение разными показателями. Попробуем объединить их без сглаживания важных различий.",
+      "c1_sources_talk_questions": "Подготовимся к прослушиванию доклада с вопросами. Важно понимать, кто выдвинул предположение, как докладчик ответил и изменился ли первоначальный вывод.",
+      "c1_sources_implicit_link": "Послушаем сообщение, в котором вывод не сформулирован прямо. Важно соединить наблюдения, но не приписать им доказанную причинность.",
+      "c1_sources_report": "Сегодня разберём структуру полноценного отчёта, а затем составим устный план. В конце этапа будет самостоятельное письмо на новом материале.",
+      "c1_sources_essay_transitions": "Потренируем аргументированное эссе, где переходы показывают реальную связь между идеями. Не будем украшать слабый аргумент формальными словами.",
+      "c1_sources_mediation_sources": "В заключении фазы соберём сложные источники в короткое сообщение для руководителя. Сохранить статус каждого источника важнее, чем сделать вывод эффектнее."
+    },
+    "summaries": {
+      "c1_sources_presentation": "Потренировали структуру презентации и signposting. Цель, результат, ограничение и следующий шаг должны быть понятны слушателю, а не только автору. Длительность и звучание проверим отдельно.",
+      "c1_sources_audience_questions": "Ответ на неожиданный вопрос начинается с его предпосылки. Не подменяй неизвестное отрицательным результатом; уточняй данные и предлагаемый способ проверки.",
+      "c1_sources_professional_terms": "Различили methodology, feasibility, validity, reliability и generalisability. Точная профессиональная лексика полезна, когда позволяет назвать конкретное свойство исследования, а не просто придать речи формальный вид.",
+      "c1_sources_critical_words": "Критика может уточнять, ограничивать или опровергать утверждение — это разные действия. Используй substantiate, challenge, qualify и refute в соответствии с силой доказательств.",
+      "c1_sources_collocation": "Коллокации — привычные сочетания, которые делают речь точнее и естественнее. На C1 важно выбирать выражение в контексте, а не механически заменять простые слова сложными.",
+      "c1_sources_mixed_conditions": "Mixed conditionals связывают разные временные перспективы. Сначала определи время условия и результата, затем выбирай форму и степень уверенности.",
+      "c1_sources_passive_agency": "Пассивный залог помогает выбрать, о чём говорит предложение. Если исполнитель важен для ответственности или смысла, сохрани его либо используй активную конструкцию.",
+      "c1_sources_participle_relative": "Participle clauses и relative clauses позволяют компактно связывать информацию. Проверяй субъект действия и границы уточняемой группы, а не сокращай предложение любой ценой.",
+      "c1_sources_restrictive_conditions": "Provided that, unless и only if выражают разные отношения между условием и решением. Особенно важно не превращать необходимое условие в достаточное или разрешение в обязанность.",
+      "c1_sources_concession_refutation": "Сложная уступка признаёт сильную часть аргумента, а опровержение объясняет, почему из неё не следует весь вывод. Так разговор остаётся точным и конструктивным.",
+      "c1_sources_causal_temporal": "Временная связь и причина — не одно и то же. Выражения following, given that и insofar as помогают точно показать последовательность, основание и предел вывода.",
+      "c1_sources_reference": "Reference и информационная структура помогают слушателю следить за мыслью. Когда местоимение допускает несколько прочтений, точное повторение существительного лучше искусственного разнообразия.",
+      "c1_sources_compare_arguments": "Сравнение исследований требует учитывать вопрос, дизайн, выборку и время. Разные источники могут дополнять друг друга, даже если на первый взгляд их выводы расходятся.",
+      "c1_sources_contradictory_sources": "При синтезе противоречивых источников сохраняй группы, сроки и показатели. Совместимое объяснение не должно стирать различия или превращать отдельное наблюдение в общий вывод.",
+      "c1_sources_talk_questions": "Разобрали, как вопрос аудитории меняет силу или область вывода доклада. Пока это подготовка по содержанию и диалог; полноценное многоголосое аудирование останется отдельной задачей.",
+      "c1_sources_implicit_link": "При слушании неявную связь выводим из контраста и контекста. Сначала назови два наблюдения, затем возможный смысл и то, что остаётся недоказанным.",
+      "c1_sources_report": "Структура отчёта помогает адресату принять решение: цель, данные, ограничения и рекомендация. Устный план — подготовка; дальше понадобится полноценный самостоятельный текст.",
+      "c1_sources_essay_transitions": "В эссе логические переходы показывают, как основание, пример и контраргумент связаны с тезисом. Сильный вывод объясняет границы позиции, а не просто повторяет её.",
+      "c1_sources_mediation_sources": "Медиация объединяет данные вокруг потребности адресата, но сохраняет происхождение и ограничения каждого источника. Итог должен помогать принять решение, не подменяя его недоказанной уверенностью."
+    },
+    "steps": {
+      "c1_sources_presentation.01": {
+        "instruction": "В презентации сначала обозначь вопрос и главный вывод: The purpose of this briefing is… The key finding is… Затем назови показатель и группу, к которой он относится. После данных объясни ограничение, а рекомендацию сформулируй как действие с условием. Signposting — словесные ориентиры, помогающие слушателю следить за структурой: Turning to the limitations…, Before making a decision… В конце повтори, что именно предлагается решить."
+      },
+      "c1_sources_presentation.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_presentation.03": {
+        "instruction": "Представь результаты по-английски в кратком связном выступлении, затем ответь на вопросы. Это репетиция полной презентации: длительность и акустика пока отдельно не оцениваются."
+      },
+      "c1_sources_audience_questions.01": {
+        "instruction": "Сначала проверь предпосылку вопроса: Are you asking whether…? Если она неверна, исправь её спокойно: That isn't quite what the study measured. Затем ответь на известную часть и обозначь неизвестную: We haven't established that yet. Если вопрос содержит два вопроса, раздели их. Bridging — переход к релевантной части ответа, а не способ уклониться от вопроса."
+      },
+      "c1_sources_audience_questions.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_audience_questions.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_professional_terms.01": {
+        "instruction": "Methodology — принципы и методы исследования; feasibility — практическая осуществимость; validity — обоснованность измерения или вывода, reliability — устойчивость результата при повторении. Generalisability обозначает возможность распространить результаты на другие группы или ситуации. A limitation — граница применимости, а confounding factor — фактор, который может искажать оценку связи. Не объявляй исследование бесполезным только из-за одного ограничения."
+      },
+      "c1_sources_professional_terms.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_professional_terms.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_critical_words.01": {
+        "instruction": "To substantiate a claim — подкрепить утверждение; to challenge an assumption — поставить под вопрос предпосылку; to refute an argument — опровергнуть его, а to qualify a claim — ограничить или уточнить его. Plausible означает правдоподобный, а compelling — убедительный; neither means proven. A caveat — существенная оговорка. A flawed argument имеет недостаток, но это не обязательно делает весь вывод ложным."
+      },
+      "c1_sources_critical_words.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_critical_words.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_collocation.01": {
+        "instruction": "Collocation — устойчивое или типичное сочетание слов. Draw a distinction, lend support to a claim, reach a tentative conclusion, pose a challenge, address a shortcoming и strike a balance встречаются в конкретных контекстах. Не пытайся заменить каждое простое слово более редким синонимом: do research и conduct research естественны, make research обычно нет. Сохраняй смысл и регистр; допускай несколько обычных сочетаний."
+      },
+      "c1_sources_collocation.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_collocation.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_mixed_conditions.01": {
+        "instruction": "Mixed conditionals соединяют условие и результат из разных временных периодов. If we had consulted users earlier, the service would be more accessible now — нереализованное прошлое условие и возможный нынешний результат. If the team were more experienced, it might have spotted the problem yesterday — устойчивое гипотетическое состояние и возможный прошлый результат. Не смешивай времена случайно: определи время каждого события. Might вместо would показывает менее уверенный результат."
+      },
+      "c1_sources_mixed_conditions.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_mixed_conditions.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_passive_agency.01": {
+        "instruction": "Passive voice строится с be и past participle: The applications were reviewed by an independent panel. Пассив полезен, если объект действия важнее исполнителя, либо исполнитель неизвестен: The files were damaged. Если ответственность существенна, by-phrase или активный залог сохраняет её. It is believed that… или The change is believed to have… могут указывать на чужую оценку, но без источника не делают её доказанным фактом. Не используй пассив, чтобы скрыть ответственность."
+      },
+      "c1_sources_passive_agency.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_passive_agency.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_participle_relative.01": {
+        "instruction": "Participle clauses могут передавать одновременность, причину или предшествование: Having reviewed the evidence, the panel revised its recommendation. Подразумеваемый субъект должен совпадать с субъектом главной части. Reduced relative clauses уточняют существительное: the applications submitted after Friday; participants who were excluded → participants excluded. Non-defining relative clauses добавляют информацию с запятыми, defining — определяют группу. Следи за областью уточнения, особенно рядом с несколькими существительными."
+      },
+      "c1_sources_participle_relative.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_participle_relative.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_restrictive_conditions.01": {
+        "instruction": "Provided that и on condition that задают условие: We can extend the trial provided that funding is available. Unless обычно означает if not: We won't extend unless funding is confirmed. Only if обозначает необходимое условие, но не гарантирует, что его выполнения достаточно. As long as может означать условие или длительность; контекст уточняет смысл. Не путай разрешение с обязательством: may proceed only if… не означает must proceed whenever…."
+      },
+      "c1_sources_restrictive_conditions.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_restrictive_conditions.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_concession_refutation.01": {
+        "instruction": "Concessive clauses выражают уступку: Much as I recognise the benefits, I would not recommend expansion yet. While и although могут признавать реальный аргумент, even if — допускать гипотетическое условие. Admittedly вводит признание, nevertheless — противопоставление; that is not to say that… ограничивает интерпретацию. Опровержение требует основания, а не просто however. Не подменяй позицию собеседника более слабой версией."
+      },
+      "c1_sources_concession_refutation.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_concession_refutation.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_causal_temporal.01": {
+        "instruction": "Given that и because of вводят основание или причину; following, subsequent to и once обозначают временную связь. Insofar as ограничивает область утверждения, а in that может пояснять, в каком отношении что-то верно. In the wake of означает после события и не само по себе доказывает причинность. Сравни: Complaints increased following the change и Complaints increased because of the change. Выбирай формулировку по имеющимся основаниям."
+      },
+      "c1_sources_causal_temporal.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_causal_temporal.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_reference.01": {
+        "instruction": "Reference — отсылка к уже названному объекту или мысли. The former и the latter обычно указывают на первый и второй из двух элементов; this finding, this limitation и the resulting delay могут связывать целые утверждения. Если рядом несколько возможных объектов, повтори конкретное существительное. Theme и focus помогают двигаться от известного к новому: начни с понятной темы, затем добавь важную информацию. Связность не требует избегать любого повторения."
+      },
+      "c1_sources_reference.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_reference.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_compare_arguments.01": {
+        "instruction": "Сравнивай question, design, population, outcome и time horizon. Контролируемый эксперимент может лучше отвечать на вопрос об эффекте, а интервью раскрывают опыт и возможные механизмы. Selection bias ограничивает перенос выводов, особенно если группы набраны разными способами. Различие методов не делает один источник автоматически бесполезным. Вывод должен соответствовать вопросу и измеренному показателю."
+      },
+      "c1_sources_compare_arguments.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_compare_arguments.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_contradictory_sources.01": {
+        "instruction": "Synthesis — не три пересказа подряд, а объединение сведений вокруг общего вопроса. Сначала выясни, совпадают ли population, denominator, period и metric. Затем объясни, какие результаты совместимы и что действительно противоречит друг другу. Do not equate visits with sales, preference with success, or a percentage change with a number of people. В заключении назови вопрос, который остаётся открытым."
+      },
+      "c1_sources_contradictory_sources.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_contradictory_sources.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_talk_questions.01": {
+        "instruction": "При слушании доклада запиши тезис и его основания. В вопросах аудитории отличай утверждение от гипотезы: Could the change be due to…? не означает, что причина установлена. Ответ докладчика может уточнить выборку, изменить степень уверенности или обозначить неизвестное. Используй три поля: initial claim, question, clarification. Сейчас разберём структуру письменной реплики и обсудим её устно. Настоящее многоголосое аудио требует отдельных проверенных голосов; этот урок не засчитывает его как аудирование."
+      },
+      "c1_sources_talk_questions.02": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_implicit_link.01": {
+        "instruction": "В устной речи говорящий может сопоставить два факта и оставить вывод слушателю. Маркеры meanwhile, notably, at the same time и yet помогают заметить связь или контраст. Если после новой формы выросло число звонков, это может указывать на трудности, но возможны и другие причины. Сформулируй inference — обоснованный вывод, затем его ограничение. Отделяй what was said от what is suggested."
+      },
+      "c1_sources_implicit_link.02": {
+        "instruction": "Послушай и повтори сообщение по-английски. Выдели два наблюдения и ограничение."
+      },
+      "c1_sources_implicit_link.03": {
+        "instruction": "Послушай сообщение ещё раз и выбери наиболее обоснованную неявную связь."
+      },
+      "c1_sources_implicit_link.04": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_report.01": {
+        "instruction": "Отчёт для принятия решения обычно начинается с цели и краткого вывода, затем содержит findings, interpretation, limitations и recommendation. Используй заголовки, если они помогают адресату быстро найти информацию. Укажи знаменатель, возможность пересечения групп и отсутствие сравнения. Не подменяй результаты рекомендацией: The findings indicate…; On the basis of these limited data, I recommend…. Заключение должно обозначать решение и критерии следующего этапа."
+      },
+      "c1_sources_report.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_report.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_essay_transitions.01": {
+        "instruction": "Claim — тезис; warrant — основание, объясняющее, почему причина поддерживает тезис. Развивай каждый аргумент через пример и ограничение. A stronger objection is… помогает честно представить возражение, nevertheless или even so — показать, почему позиция сохраняется, а on those grounds — обозначить основание вывода. Переход должен отражать логику. Укажи, при каком условии позиция изменилась бы. Гипотетический пример не выдавай за статистику."
+      },
+      "c1_sources_essay_transitions.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_essay_transitions.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "c1_sources_mediation_sources.01": {
+        "instruction": "Mediation — передача и преобразование информации для адресата без потери существенного смысла. Сначала определи его вопрос, затем сгруппируй сведения по теме. Controlled findings могут поддерживать вывод об эффекте в исследовании; self-reports описывают опыт; operational counts фиксируют наблюдаемую деятельность. Не усредняй разные показатели и не объявляй согласие источников, если они отвечают на разные вопросы. Отдельно назови следующий шаг."
+      },
+      "c1_sources_mediation_sources.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее точную формулировку или интерпретацию."
+      },
+      "c1_sources_mediation_sources.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая условия и реплики собеседника."
+      }
+    }
+  },
+  "fixtures": {
+    "c1_sources_presentation.03": [
+      "The purpose of this briefing is to assess whether the pilot justifies further investment. Thirty-eight of fifty volunteers completed the task without assistance, while twelve needed help. This suggests that independent completion is possible for many participants, but it does not establish that the revised process is better. Turning to the limitations, we lack a comparison with the previous process and the volunteers may not represent the wider user population. I would therefore recommend a larger comparative trial, with particular attention to people who require assistance. The decision should depend on completion rates, the quality of support and comparable task times, rather than a single headline figure.",
+      "Thirty-eight out of fifty completed unaided. The twelve who required help matter equally when assessing accessibility.",
+      "I'd compare completion and time on equivalent tasks, record assistance separately, and include participants with a wider range of needs.",
+      "I recommend a controlled comparative trial before any permanent rollout, with accessibility and completion as explicit decision criteria."
+    ],
+    "c1_sources_audience_questions.03": [
+      "Not from this trial. We observed forty volunteers using the prototype, but we didn't compare their times with the old version.",
+      "No. I'm saying the comparative improvement hasn't been established. A lack of comparative evidence isn't evidence that the effect is zero.",
+      "It might be, but we don't have a separate analysis for that group. I'd recruit participants with different experience levels before making a claim.",
+      "I'd distinguish between a reversible trial extension and a permanent rollout. The former could be justified while we gather comparative evidence; the latter would be premature."
+    ],
+    "c1_sources_professional_terms.03": [
+      "It may be reliable for measuring current users' responses, but its validity as a measure of overall access is limited.",
+      "Not confidently. The sampling method excludes them, which limits the generalisability of the findings.",
+      "A broader study is feasible if we recruit through community groups rather than relying solely on the existing user database.",
+      "We should examine potential confounding factors, including differences in prior digital experience, and define the outcome consistently."
+    ],
+    "c1_sources_critical_words.03": [
+      "No. The findings are plausible, but I'd qualify the claim rather than dismiss the study.",
+      "I'd challenge the assumption that the participants represent all organisations.",
+      "Not necessarily. It exposes a flaw in the generalisation, but it doesn't refute the finding within the original sample.",
+      "Evidence from a more diverse sample, with comparable outcomes across settings, would make the broader claim more compelling."
+    ],
+    "c1_sources_collocation.03": [
+      "We need to draw a distinction between satisfaction and successful task completion.",
+      "Recruiting people who abandoned the process poses a challenge, but it's important to address that shortcoming.",
+      "It lends some support to it, but we can only reach a tentative conclusion.",
+      "We need to strike a balance between collecting useful evidence and keeping the study manageable."
+    ],
+    "c1_sources_mixed_conditions.03": [
+      "If we'd kept detailed records last year, we could explain the change more confidently now.",
+      "If the team were more experienced in this kind of analysis, it might have recognised the warning yesterday.",
+      "Not necessarily. It might have made the explanation easier, but other information could still be missing.",
+      "We can reconstruct the available records and establish a consistent collection procedure for future comparisons."
+    ],
+    "c1_sources_passive_agency.03": [
+      "The records were removed by the contractor, according to the audit.",
+      "Several other files were damaged, but the cause has not been established.",
+      "No. The audit identifies the contractor as the agent of the removal, not as the proven cause of the separate damage.",
+      "The contractor should explain the removal, and the audit team should investigate the separate damage."
+    ],
+    "c1_sources_participle_relative.03": [
+      "Having reviewed the evidence, the panel revised its recommendation.",
+      "The applications submitted after Friday require a separate check.",
+      "The panel, which met on Monday, published a revised recommendation.",
+      "It suggests that the recommendation reviewed the evidence. I'd make the panel the subject or use a full subordinate clause."
+    ],
+    "c1_sources_restrictive_conditions.03": [
+      "It cannot continue unless funding is confirmed.",
+      "No. We can extend the trial provided that funding is confirmed and participants agree to continue.",
+      "No. They make an extension permissible, but they don't make it compulsory.",
+      "The trial may be extended only if both requirements are met, subject to a separate decision on whether continuation is worthwhile."
+    ],
+    "c1_sources_concession_refutation.03": [
+      "Admittedly, the cost reduction is encouraging. Nevertheless, it does not establish that the service is accessible to everyone.",
+      "Much as I recognise the potential benefits, I'd favour a staged rollout rather than immediate expansion.",
+      "That is not to say that savings are unimportant. They should be considered alongside accessibility rather than used as the sole criterion.",
+      "If a comparative test showed that access had improved without shifting costs onto users, I'd be more confident about expansion."
+    ],
+    "c1_sources_causal_temporal.03": [
+      "Enquiries increased following the rule change and the publicity campaign.",
+      "Given that the two changes occurred at the same time, their individual contributions are difficult to establish.",
+      "Insofar as they show a change in recorded enquiries, yes. They do not explain why that change occurred.",
+      "Once the publicity campaign has ended, we could compare enquiry patterns under otherwise similar conditions, while allowing for seasonal changes."
+    ],
+    "c1_sources_reference.03": [
+      "The survey measures preference, whereas the trial measures successful completion.",
+      "The former, the preference survey, tells us how respondents assessed the service, but not how non-users would assess it.",
+      "The absence of comparative timing data in the trial limits any claim about speed.",
+      "Taken together, the sources justify further investigation rather than a claim of superiority. The next comparison should measure both preference and completion."
+    ],
+    "c1_sources_compare_arguments.03": [
+      "It addresses whether reminders improve task completion during a four-week trial among the recruited volunteers.",
+      "They suggest a possible burden among people who withdrew, especially those with established routines. They don't estimate the prevalence of that experience among all learners.",
+      "No. Reminders could improve short-term completion for some learners while becoming intrusive for others. The studies also concern different populations.",
+      "I'd compare different reminder strategies, measure completion and reported burden, include participants who withdraw, and test knowledge retention after three months."
+    ],
+    "c1_sources_contradictory_sources.03": [
+      "They help assess how the traffic restriction affects access and activity in the centre, though each measures a different aspect.",
+      "Not directly. They concern different periods and outcomes. Higher pedestrian counts need not translate into higher sales for every business.",
+      "It suggests a change in travel mode without a change in total weekday visits. It doesn't establish the distribution of economic effects.",
+      "Comparable sales and visits across periods, disaggregated by business type, alongside travel-mode and accessibility data."
+    ],
+    "c1_sources_talk_questions.02": [
+      "It establishes a short-term observation for the existing users in the pilot, not an outcome for new users.",
+      "It limits the scope. We cannot infer that the same result applies to people who have never used the service.",
+      "The pilot suggests higher completion among existing users, but provides no evidence about long-term retention or outcomes for new users."
+    ],
+    "c1_sources_implicit_link.04": [
+      "Completion among people who started the form, and calls about signing in. Those are different measures.",
+      "The form may be easier once people reach it, while access to the starting point may remain difficult. That's a possible interpretation.",
+      "We cannot establish that the new form caused the extra calls, or whether overall access improved."
+    ],
+    "c1_sources_report.03": [
+      "To assess whether the pilot justifies replacing recorded lectures with interactive summaries or whether a combined approach should be considered.",
+      "Forty-five of sixty volunteers preferred summaries for revision, and twenty reported missing detailed explanations. These responses may overlap.",
+      "The pilot measured preferences rather than comparative exam performance, so it cannot establish that summaries improve learning outcomes.",
+      "Retain recordings while testing summaries as a supplementary resource, and compare learning outcomes and access needs before deciding on replacement."
+    ],
+    "c1_sources_essay_transitions.03": [
+      "I would favour transparency where it enables meaningful accountability, rather than publication of every indicator regardless of context.",
+      "For instance, publishing average response times could help residents assess a service, provided the measure is clearly defined and does not expose personal information.",
+      "A substantial objection is that detailed figures from small groups could identify individuals, and some targets might encourage departments to optimise the indicator rather than the service.",
+      "On those grounds, I'd support selective publication with safeguards and explanations. If anonymisation could not prevent identification, I'd favour restricting that particular dataset."
+    ],
+    "c1_sources_mediation_sources.03": [
+      "The trial suggests that reminders improved task completion during twelve weeks, but that is not the same as long-term learning retention.",
+      "They provide accounts of reminder fatigue among people who withdrew. They may help explain a burden, but they do not establish its prevalence among all learners.",
+      "I'd recommend testing adjustable reminder settings rather than treating the existing design as universally effective or ineffective.",
+      "Whether reminders produce durable learning benefits without unacceptable burden, including for participants who might otherwise withdraw."
+    ]
+  },
+  "transfers": [
+    {
+      "id": "c1.transfer.02.implicit_link",
+      "kind": "listening",
+      "outcome": "en.c1.listening.02.o03",
+      "instruction": "Послушай новый фрагмент доклада. Выбери возможную связь двух наблюдений и сохрани ограничение причинного вывода.",
+      "audio": "The library's new booking tool reduced the time recorded for completed bookings. Meanwhile, staff reported more requests for help before booking began. Those requests were not included in the timing figures. We need to look at the entire journey before judging the change.",
+      "options": [
+        "The tool certainly caused all requests for help.",
+        "The recorded time improved for completed bookings, but difficulties before booking may be excluded; overall access remains unclear.",
+        "The library has established that no visitors needed help."
+      ],
+      "answer": "The recorded time improved for completed bookings, but difficulties before booking may be excluded; overall access remains unclear.",
+      "feedback": "Время завершённых записей сократилось, но обращения до начала записи не включались в измерение. Возможен пробел в оценке доступности; причинность и общий эффект не установлены."
+    },
+    {
+      "id": "c1.transfer.02.compare_methods",
+      "kind": "writing",
+      "outcome": "en.c1.reading.02.o01",
+      "instruction": "Напиши по-английски сравнительную заметку (90–120 слов, до 1000 символов): вклад каждого источника, ограничения и следующий вопрос.",
+      "stimulus": "A: A six-week randomised trial with 80 volunteers found higher attendance after flexible scheduling. No attendance after the trial was measured. B: Interviews with 15 former participants in another programme describe uncertainty about changing work shifts. Only people who stopped attending were interviewed.",
+      "criteria": [
+        {
+          "id": "methods",
+          "label": "Различи типы свидетельств.",
+          "rubric": "Сохраняет контролируемый дизайн, 80 добровольцев и шесть недель; интервью 15 выбывших из другой программы."
+        },
+        {
+          "id": "limitations",
+          "label": "Укажи ограничения.",
+          "rubric": "Отмечает отсутствие данных после испытания и выборку интервью; не делает универсальный вывод."
+        },
+        {
+          "id": "compatibility",
+          "label": "Объясни совместимость.",
+          "rubric": "Показывает, что гибкость может улучшать посещение и одновременно отдельные люди испытывают трудности, не приписывая причинность интервью."
+        },
+        {
+          "id": "next_question",
+          "label": "Предложи следующий вопрос.",
+          "rubric": "Предлагает проверить посещение после испытания и опыт разных участников."
+        }
+      ],
+      "review_tip": "Сравни вопросы, группы и горизонты, а не просто рейтинг источников."
+    },
+    {
+      "id": "c1.transfer.02.contradictory",
+      "kind": "writing",
+      "outcome": "en.c1.reading.02.o02",
+      "instruction": "Напиши по-английски синтез трёх источников (110–150 слов, до 1600 символов). Сохрани различия показателей, времени и групп.",
+      "word_range": [
+        110,
+        150
+      ],
+      "stimulus": "A: A station reports 20% more weekend entries after a fare change. B: Interviews with commuters describe higher weekday costs for some routes. C: A travel survey reports fewer car journeys but unchanged total weekday trips. The three sources cover different periods and populations.",
+      "criteria": [
+        {
+          "id": "fidelity",
+          "label": "Сохрани три источника.",
+          "rubric": "Точно передаёт +20% входов в выходные, опыт более дорогих поездок по некоторым маршрутам в будни, меньше поездок на машине и неизменное число поездок в будни."
+        },
+        {
+          "id": "differences",
+          "label": "Объясни расхождение.",
+          "rubric": "Различает временные периоды, показатели и группы, не суммирует числа."
+        },
+        {
+          "id": "synthesis",
+          "label": "Сформулируй общий вывод.",
+          "rubric": "Предлагает совместимое объяснение без утверждения установленного общего эффекта."
+        },
+        {
+          "id": "data",
+          "label": "Назови необходимые данные.",
+          "rubric": "Предлагает сопоставимые данные о поездках, стоимости и группах до принятия решения."
+        }
+      ],
+      "review_tip": "Сохрани источниковые различия в едином аргументе."
+    },
+    {
+      "id": "c1.transfer.02.full_report",
+      "kind": "writing",
+      "outcome": "en.c1.writing.01.o01",
+      "instruction": "Напиши полноценный отчёт на английском для правления (240–320 слов, до 4000 символов): цель, результаты, интерпретация, ограничения, рекомендация и критерии следующего этапа.",
+      "word_range": [
+        240,
+        320
+      ],
+      "stimulus": "A community education provider tested a new online practice platform with 72 volunteers. 54 said flexible access helped them practise; 21 reported difficulty getting feedback; these groups may overlap. The trial lasted four weeks and did not compare progress with the existing programme. The provider is considering replacing its current practice sessions.",
+      "criteria": [
+        {
+          "id": "findings",
+          "label": "Точно передай данные.",
+          "rubric": "Сохраняет 72 добровольца, 54 и 21, возможное пересечение, четыре недели; не выдаёт самоотчёт за измеренный рост навыка."
+        },
+        {
+          "id": "interpretation",
+          "label": "Оцени интерпретацию и ограничения.",
+          "rubric": "Отличает пользу гибкого доступа от качества обратной связи, отмечает отсутствие сравнительных данных и ограничения выборки/срока."
+        },
+        {
+          "id": "recommendation",
+          "label": "Предложи решение и критерии.",
+          "rubric": "Предлагает реалистичный вариант и измеримые критерии следующей проверки (сопоставимый прогресс, обратная связь, доступ), не заявляя доказанного превосходства."
+        },
+        {
+          "id": "organisation",
+          "label": "Структура, регистр и развитие.",
+          "rubric": "Развёрнутый отчёт с ясной целью, логичным переходом от данных к рекомендациям и профессиональным регистром. Развивает аргументацию, не ограничивается несколькими отдельными фразами."
+        }
+      ],
+      "review_tip": "Проверь, что отчёт отвечает на вопрос правления, сохраняет ограничения и позволяет понять, что именно следует делать."
+    },
+    {
+      "id": "c1.transfer.02.full_essay",
+      "kind": "writing",
+      "outcome": "en.c1.writing.01.o03",
+      "instruction": "Напиши аргументированное эссе на английском (260–330 слов, до 4000 символов). Определи критерии, развивай аргументы, представь сильное возражение и ответ, обозначь условие пересмотра позиции.",
+      "word_range": [
+        260,
+        330
+      ],
+      "stimulus": "Should employers make all internal productivity dashboards visible to employees? Consider accountability, privacy and possible incentives to optimise the indicators rather than the work. No empirical data are supplied.",
+      "criteria": [
+        {
+          "id": "position",
+          "label": "Определи критерии и тезис.",
+          "rubric": "Формулирует ясную позицию, объясняет критерии прозрачности, конфиденциальности или справедливого использования показателей."
+        },
+        {
+          "id": "development",
+          "label": "Развивай аргументы и примеры.",
+          "rubric": "Обосновывает позицию, использует правдоподобные гипотетические примеры и не выдумывает эмпирические данные."
+        },
+        {
+          "id": "counterargument",
+          "label": "Представь сильное возражение.",
+          "rubric": "Честно рассматривает существенное возражение и отвечает на него, сохраняя ограничение или компромисс."
+        },
+        {
+          "id": "coherence",
+          "label": "Связность, стиль и вывод.",
+          "rubric": "Развёрнутый логически связный текст, уместные переходы и регистр, вывод с условиями, при которых позиция изменилась бы."
+        }
+      ],
+      "review_tip": "Проверь, что каждый переход отражает реальное отношение между мыслями и вывод следует из аргументов."
+    },
+    {
+      "id": "c1.transfer.02.mediation",
+      "kind": "writing",
+      "outcome": "en.c1.pragmatics.02.o02",
+      "instruction": "Напиши нейтральное резюме на английском для руководителя (100–140 слов, до 1600 символов). Сохрани разные типы свидетельств и предложи следующий шаг.",
+      "word_range": [
+        100,
+        140
+      ],
+      "stimulus": "A: A controlled eight-week trial found that optional practice sessions increased task completion. B: Interviews with people who withdrew describe difficulty fitting sessions around work. C: Administrative records show increased bookings, but do not distinguish attendance from reservations. No later skill retention was measured.",
+      "criteria": [
+        {
+          "id": "source_status",
+          "label": "Сохрани статус источников.",
+          "rubric": "Различает контролируемый результат, самоотчёты выбывших и административные брони."
+        },
+        {
+          "id": "limitations",
+          "label": "Сохрани ограничения.",
+          "rubric": "Не приравнивает брони к посещению, выполнение задач к долгосрочному навыку или интервью к опыту всех."
+        },
+        {
+          "id": "synthesis",
+          "label": "Синтезируй для решения.",
+          "rubric": "Объединяет данные вокруг вопроса о полезности и доступности дополнительных занятий; не пересказывает механически и не утверждает доказанную причинность за пределами испытания."
+        },
+        {
+          "id": "next_step",
+          "label": "Предложи разумную проверку.",
+          "rubric": "Предлагает сравнить посещение, выполнение и удержание навыка и учитывать графики работы."
+        }
+      ],
+      "review_tip": "Резюме должно быть понятно руководителю и точно сохранять статус каждого источника."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "c1_defend_a_briefing",
+      "title": "Защитить презентацию перед комиссией",
+      "intro": "Представь данные пилота и ответь на вопросы, включая новые условия.",
+      "lessons": [
+        "c1_sources_presentation",
+        "c1_sources_audience_questions",
+        "c1_sources_professional_terms"
+      ],
+      "opening": "Our pilot involved fifty volunteers, and thirty-eight completed the task unaided. How would you present this finding to the board?",
+      "role": "Член вымышленной комиссии. 50 добровольцев, 38 завершили без помощи, 12 с помощью; нет сравнения со старой системой. Задавай вопросы на основе ответа ученика, не задавай заранее известный перечень, не придумывай данные.",
+      "words": "validity, generalisability, caveat, comparable, conditional recommendation"
+    },
+    {
+      "id": "c1_research_comparison",
+      "title": "Сопоставление исследований",
+      "intro": "Различи методы, выборки и показатели двух исследований; предложи исследование, которое закроет пробел.",
+      "lessons": [
+        "c1_sources_compare_arguments",
+        "c1_sources_contradictory_sources",
+        "c1_sources_causal_temporal"
+      ],
+      "opening": "One short trial found that reminders improved completion, while interviews with former learners describe reminder fatigue. Are these findings incompatible?",
+      "role": "Коллега-исследователь. Периоды и группы различаются, удержание навыка не измерялось. Проси уточнить, что подтверждает каждый источник, принимай аргументированные альтернативы.",
+      "words": "selection bias, validity, self-report, time horizon, insofar as, confounding"
+    },
+    {
+      "id": "c1_policy_conditions",
+      "title": "Условия решения и сильные возражения",
+      "intro": "Обсуди поэтапное внедрение с условиями, пересмотром позиции и компромиссами.",
+      "lessons": [
+        "c1_sources_mixed_conditions",
+        "c1_sources_restrictive_conditions",
+        "c1_sources_concession_refutation"
+      ],
+      "opening": "The pilot has reduced some costs, but we haven't tested accessibility for all groups. Under what conditions would you support expansion?",
+      "role": "Участник вымышленного обсуждения. Снижение части расходов установлено, полная доступность не проверялась. Предлагай реалистичные возражения, не объявляй согласие без подтверждения ученика.",
+      "words": "provided that, unless, only if, admittedly, nevertheless, trade-off"
+    },
+    {
+      "id": "c1_editorial_synthesis",
+      "title": "Редактура отчёта и аргументированного текста",
+      "intro": "Объясни структуру сложного текста и сохрани точные источниковые ограничения.",
+      "lessons": [
+        "c1_sources_report",
+        "c1_sources_essay_transitions",
+        "c1_sources_mediation_sources"
+      ],
+      "opening": "Our draft mixes survey preferences, actual task completion and booking counts. How would you organise a clearer report for management?",
+      "role": "Редактор. Данных сверх названных типов нет. Проси объяснить структуру, уточнить информационный фокус, дать примеры переходов и обоснованный вывод. Не пиши работу вместо ученика.",
+      "words": "warrant, qualify, source fidelity, reference, recommendation, caveat"
+    }
+  ],
+  "audio_drafts": [
+    {
+      "id": "c1.audio.02.talk_questions",
+      "outcome": "en.c1.listening.01.o02",
+      "status": "awaiting_distinct_reviewed_voices",
+      "instruction": "Послушай доклад и два вопроса аудитории. Передай первоначальный вывод, уточнения и границы рекомендации, не приписывая вопрос докладчику.",
+      "segments": [
+        {
+          "speaker": "presenter",
+          "text": "In a six-week pilot, forty-eight of sixty existing members completed the weekly task. That is higher than the previous month's recorded figure, but the tasks were not identical."
+        },
+        {
+          "speaker": "audience_a",
+          "text": "Were people who had never used the service invited to take part?"
+        },
+        {
+          "speaker": "presenter",
+          "text": "No. We recruited existing members. We cannot infer the same completion rate for newcomers."
+        },
+        {
+          "speaker": "audience_b",
+          "text": "Did you check whether the skills were retained after the trial?"
+        },
+        {
+          "speaker": "presenter",
+          "text": "Not yet. We have no delayed measurement. I would recommend a comparative test before drawing a long-term conclusion."
+        }
+      ],
+      "review": "Записать три реально различимых голоса; проверенный естественный темп, отсутствие видимого текста до ответа. Не засчитывать по одному синтезированному голосу. Оценивать точность двух уточнений и первоначального вывода."
+    }
+  ],
+  "preparation_only": [
+    "en.c1.listening.01.o02"
+  ],
+  "limitations": [
+    "Multi-speaker lecture Q&A has written preparation only; requires reviewed distinct voices and hidden audio runtime.",
+    "Single-speaker synthesized listening assesses semantic inference, not acoustic discrimination.",
+    "Structured oral presentation practice is not a timed or acoustically evaluated independent presentation; current confirmed turn is limited to 1000 characters.",
+    "Full-length C1 report and essay use an explicit bounded extended-writing contract. Formative criteria are not independent certification."
+  ],
+  "route_sha256": "bc7adc6abda79afa4a1a5eaad418a4bf1176d382ed5b6969859c4a8aedcaf6f2"
+}

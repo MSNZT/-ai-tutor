@@ -9,6 +9,11 @@ import hashlib
 import json
 from pathlib import Path
 import re
+if __package__:
+    from .trajectory import DEPENDENCY_REVIEW_PATH
+else:
+    from trajectory import DEPENDENCY_REVIEW_PATH
+
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -26,17 +31,21 @@ def subject_hash(root,manifest,read):
     registry_path="authoring/lessons/index.json"
     registry_raw=read(root,registry_path).read_bytes()
     sources[registry_path]=digest(registry_raw)
-    alignment_path="authoring/lessons/alignment.json"
-    if (root/alignment_path).is_file():
-        sources[alignment_path]=digest(read(root,alignment_path).read_bytes())
+    for path in (DEPENDENCY_REVIEW_PATH,"authoring/lessons/alignment.json","authoring/lessons/skills.json","authoring/lessons/presentation.json","authoring/lessons/step_presentation.json","authoring/lessons/response_policy.json"):
+        if (root/path).is_file():
+            sources[path]=digest(read(root,path).read_bytes())
     for route in json.loads(registry_raw)["routes"]:
-        for key in ("path","extension"):
-            if key in route:
-                name=route[key]
-                if not isinstance(name,str) or Path(name).name!=name:
-                    raise ValueError("Invalid guided source path")
-                path="authoring/lessons/"+name
-                sources[path]=digest(read(root,path).read_bytes())
+        names=[route[key] for key in ("path","extension","supplement") if key in route]
+        names.extend(route.get("addenda",[]))
+        names.extend(route.get("late_addenda",[]))
+        for name in names:
+            if not isinstance(name,str) or Path(name).name!=name:
+                raise ValueError("Invalid guided source path")
+            path="authoring/lessons/"+name
+            sources[path]=digest(read(root,path).read_bytes())
+    for path in ("authoring/assessment/a0_bridge_pilot_public.json","authoring/assessment/a0_bridge_pilot_examiner.json"):
+        if (root/path).is_file():
+            sources[path]=digest(read(root,path).read_bytes())
     # Course-owned runtime files are part of the reviewed implementation.
     # This includes the planner, templates, validation and evidence logic.
     for path in sorted(root.glob("*.py")):

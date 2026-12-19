@@ -13,10 +13,12 @@ if __package__:
     from .learning import PracticeCourse,PracticeStore
     from .validate import read,load
     from .recognition import read_bank
+    from .tutor_scope import safe_reply
 else:
     from learning import PracticeCourse,PracticeStore
     from validate import read,load
     from recognition import read_bank
+    from tutor_scope import safe_reply
 
 VERDICTS=("correct","partially_correct","incorrect","uncertain")
 TARGETS=("demonstrated","partial","not_demonstrated","uncertain")
@@ -117,6 +119,8 @@ def decode(raw,response):
         return invalid_output("unknown_enum")
     if len(row["feedback_ru"])>400 or len(row["correction"])>500 or len(row["evidence"])>500:
         return invalid_output("field_too_long")
+    if not safe_reply(row["feedback_ru"],allow_empty=True) or not safe_reply(row["correction"],allow_empty=True):
+        return invalid_output("unsafe_feedback_format")
     v,t=row["verdict"],row["target"]
     if v=="uncertain" or t=="uncertain":
         return abstain("provider_uncertain")

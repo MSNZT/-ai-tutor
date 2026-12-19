@@ -1,7 +1,5 @@
 import sys
 import json
-import shutil
-import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +7,8 @@ from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
-from migration_42_43 import TOP_DATA,DATA_DIRS,sha
+from migration_42_43 import sha
+from migration_test_fixtures import additive_pair
 from migration_43_44 import migrate,compatibility,FROM_VERSION,TO_VERSION,CHANGED_OUTCOMES
 
 class AdditiveMigrationTests(unittest.TestCase):
@@ -20,50 +19,8 @@ class AdditiveMigrationTests(unittest.TestCase):
         cls.root=Path(tmp.name)
         cls.old=cls.root/"old"
         cls.new=cls.root/"new"
-        cls.old.mkdir()
-        cls.new.mkdir()
-        for p in (*TOP_DATA,"trajectory.json"):
-            for dest in (cls.old,cls.new):
-                shutil.copyfile(ROOT/p,dest/p)
-        for folder in DATA_DIRS:
-            for dest in (cls.old,cls.new):
-                shutil.copytree(ROOT/folder,dest/folder)
-        m=json.loads((ROOT/"manifest.json").read_bytes())
-        m["version"]=TO_VERSION
-        (cls.new/"manifest.json").write_text(json.dumps(m),encoding="utf-8")
-        m["version"]=FROM_VERSION
-        # Derive a synthetic prior package by removing exactly the append-only
-        # additions in the four units. Not a byte-for-byte historical checkout.
-        original_counts={"en.a1.lexis.01.o01":31,"en.a1.lexis.01.o02":39,
-                         "en.a1.lexis.01.o03":31,"en.a1.lexis.02.o02":33}
-        removed=set()
-        def save(path,obj):
-            p=cls.old/path
-            p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-            return sha(p)
-        for e in m["materials"]:
-            if e["kind"]!="lexical_unit":
-                continue
-            data=json.loads((ROOT/e["path"]).read_bytes())
-            oid=data["objective_ids"][0]
-            if oid not in original_counts:
-                continue
-            n=original_counts[oid]
-            removed.update(s["id"] for s in data["senses"][n:])
-            data["senses"]=data["senses"][:n]
-            data["tasks"]=[t for t in data["tasks"] if t["sense_id"] not in removed]
-            e["sha256"]=save(e["path"],data)
-        cls.removed=removed
-        e=next(e for e in m["lexical_scoring"] if e["level"]=="A1")
-        data=json.loads((ROOT/e["path"]).read_bytes())
-        data["keys"]=[k for k in data["keys"] if k["sense_id"] not in removed]
-        e["sha256"]=save(e["path"],data)
-        e=next(e for e in m["lexical_review_banks"] if e["level"]=="A1")
-        for path,key,field in ((e["path"],"sha256","tasks"),(e["scoring_path"],"scoring_sha256","keys")):
-            data=json.loads((ROOT/path).read_bytes())
-            data[field]=[k for k in data[field] if k["sense_id"] not in removed]
-            e[key]=save(path,data)
-        save("manifest.json",m)
+        cls.removed=additive_pair(ROOT,cls.old,cls.new,FROM_VERSION,TO_VERSION,
+                                 CHANGED_OUTCOMES,85)
         cls.now=datetime(2026,1,1,tzinfo=timezone.utc)
     def test_existing_progress_preserved_new_senses_unintroduced(self):
         src=self.root/"source.sqlite"

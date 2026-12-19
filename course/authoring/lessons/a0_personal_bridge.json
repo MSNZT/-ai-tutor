@@ -1,0 +1,381 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.personal.v1",
+  "level": "A0",
+  "phase": "a0.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "bridge_prices",
+      "title": "Числа в ценах",
+      "intro": "Привет! Понять простую цену с опорой на знакомые числа.",
+      "goal": "Понять простую цену с опорой на знакомые числа",
+      "outcomes": [
+        "en.a0.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "bridge_prices.01",
+          "kind": "model",
+          "instruction": "Два фунта по-английски — Two pounds. Послушай и повтори оба английских слова вместе.",
+          "cue": "Two pounds.",
+          "accept": [
+            "two pounds"
+          ]
+        },
+        {
+          "id": "bridge_prices.02",
+          "kind": "model",
+          "instruction": "Пять фунтов по-английски — Five pounds. Послушай и повтори оба английских слова вместе.",
+          "cue": "Five pounds.",
+          "accept": [
+            "five pounds"
+          ]
+        },
+        {
+          "id": "bridge_prices.03",
+          "kind": "model",
+          "instruction": "Десять фунтов по-английски — Ten pounds. Послушай и повтори оба английских слова вместе.",
+          "cue": "Ten pounds.",
+          "accept": [
+            "ten pounds"
+          ]
+        },
+        {
+          "id": "bridge_prices.04",
+          "kind": "listen_choice",
+          "instruction": "Представь, что продавец назвал цену. Послушай и выбери её на экране.",
+          "cue": "Five pounds.",
+          "stimulus": "",
+          "options": [
+            "5 фунтов",
+            "2 фунта",
+            "10 фунтов"
+          ],
+          "accept": [
+            "5 фунтов"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_prices.05",
+          "kind": "listen_choice",
+          "instruction": "Представь, что продавец назвал цену. Послушай и выбери её на экране.",
+          "cue": "Two pounds.",
+          "stimulus": "",
+          "options": [
+            "10 фунтов",
+            "5 фунтов",
+            "2 фунта"
+          ],
+          "accept": [
+            "2 фунта"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_prices.06",
+          "kind": "listen_choice",
+          "instruction": "Представь, что продавец назвал цену. Послушай и выбери её на экране.",
+          "cue": "Ten pounds.",
+          "stimulus": "",
+          "options": [
+            "5 фунтов",
+            "10 фунтов",
+            "2 фунта"
+          ],
+          "accept": [
+            "10 фунтов"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        }
+      ]
+    },
+    {
+      "id": "bridge_weekdays",
+      "title": "Дни недели на слух",
+      "intro": "Привет! Распознать дни недели в календарном контексте.",
+      "goal": "Распознать дни недели в календарном контексте",
+      "outcomes": [
+        "en.a0.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "bridge_weekdays.01",
+          "kind": "model",
+          "instruction": "Monday — понедельник. Послушай и повтори название дня.",
+          "cue": "Monday.",
+          "accept": [
+            "monday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.02",
+          "kind": "model",
+          "instruction": "Tuesday — вторник. Послушай и повтори название дня.",
+          "cue": "Tuesday.",
+          "accept": [
+            "tuesday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.03",
+          "kind": "model",
+          "instruction": "Wednesday — среда. Обрати внимание: написание Wednesday и его произношение отличаются. Послушай и повтори название дня.",
+          "cue": "Wednesday.",
+          "accept": [
+            "wednesday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.04",
+          "kind": "model",
+          "instruction": "Thursday — четверг. Послушай и повтори название дня.",
+          "cue": "Thursday.",
+          "accept": [
+            "thursday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай название дня недели и выбери его на экране.",
+          "cue": "Wednesday.",
+          "stimulus": "",
+          "options": [
+            "понедельник",
+            "среда",
+            "вторник"
+          ],
+          "accept": [
+            "среда"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_weekdays.06",
+          "kind": "listen_choice",
+          "instruction": "Послушай название дня недели и выбери его на экране.",
+          "cue": "Tuesday.",
+          "stimulus": "",
+          "options": [
+            "вторник",
+            "среда",
+            "четверг"
+          ],
+          "accept": [
+            "вторник"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_weekdays.07",
+          "kind": "model",
+          "instruction": "Friday — пятница. Послушай и повтори название дня.",
+          "cue": "Friday.",
+          "accept": [
+            "friday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.08",
+          "kind": "model",
+          "instruction": "Saturday — суббота. Послушай и повтори название дня.",
+          "cue": "Saturday.",
+          "accept": [
+            "saturday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.09",
+          "kind": "model",
+          "instruction": "Sunday — воскресенье. Послушай и повтори название дня.",
+          "cue": "Sunday.",
+          "accept": [
+            "sunday"
+          ]
+        },
+        {
+          "id": "bridge_weekdays.10",
+          "kind": "listen_choice",
+          "instruction": "Послушай название дня недели и выбери его на экране.",
+          "cue": "Sunday.",
+          "stimulus": "",
+          "options": [
+            "пятница",
+            "суббота",
+            "воскресенье"
+          ],
+          "accept": [
+            "воскресенье"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_weekdays.11",
+          "kind": "listen_choice",
+          "instruction": "Послушай название дня недели и выбери его на экране.",
+          "cue": "Friday.",
+          "stimulus": "",
+          "options": [
+            "суббота",
+            "пятница",
+            "воскресенье"
+          ],
+          "accept": [
+            "пятница"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        }
+      ]
+    },
+    {
+      "id": "bridge_dates",
+      "title": "Простая дата",
+      "intro": "Привет! Узнать знакомую короткую дату с календарной опорой.",
+      "goal": "Узнать знакомую короткую дату с календарной опорой",
+      "outcomes": [
+        "en.a0.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "bridge_dates.01",
+          "kind": "model",
+          "instruction": "May — май, sixth — шестое. May sixth — шестое мая. Послушай и повтори дату целиком.",
+          "cue": "May sixth.",
+          "accept": [
+            "may sixth"
+          ]
+        },
+        {
+          "id": "bridge_dates.02",
+          "kind": "model",
+          "instruction": "June — июнь, second — второе. June second — второе июня. Послушай и повтори дату целиком.",
+          "cue": "June second.",
+          "accept": [
+            "june second"
+          ]
+        },
+        {
+          "id": "bridge_dates.03",
+          "kind": "model",
+          "instruction": "Ninth — девятое. June ninth — девятое июня. Послушай и повтори дату целиком.",
+          "cue": "June ninth.",
+          "accept": [
+            "june ninth"
+          ]
+        },
+        {
+          "id": "bridge_dates.04",
+          "kind": "listen_choice",
+          "instruction": "Собеседник назвал дату встречи. Послушай и выбери дату на экране.",
+          "cue": "June ninth.",
+          "stimulus": "",
+          "options": [
+            "6 мая",
+            "2 июня",
+            "9 июня"
+          ],
+          "accept": [
+            "9 июня"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_dates.05",
+          "kind": "listen_choice",
+          "instruction": "Собеседник назвал дату встречи. Послушай и выбери дату на экране.",
+          "cue": "May sixth.",
+          "stimulus": "",
+          "options": [
+            "6 мая",
+            "2 июня",
+            "9 июня"
+          ],
+          "accept": [
+            "6 мая"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        },
+        {
+          "id": "bridge_dates.06",
+          "kind": "listen_choice",
+          "instruction": "Собеседник назвал дату встречи. Послушай и выбери дату на экране.",
+          "cue": "June second.",
+          "stimulus": "",
+          "options": [
+            "9 июня",
+            "2 июня",
+            "6 мая"
+          ],
+          "accept": [
+            "2 июня"
+          ],
+          "hint": "Послушай ещё раз и сравни варианты."
+        }
+      ]
+    },
+    {
+      "id": "bridge_preferences",
+      "title": "Короткий разговор о привычках",
+      "intro": "Привет! Ответить на простые вопросы и задать встречный вопрос.",
+      "goal": "Ответить на простые вопросы и задать встречный вопрос",
+      "outcomes": [
+        "en.a0.speaking.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "bridge_preferences.01",
+          "kind": "model",
+          "instruction": "Чтобы спросить «Ты работаешь?», используем общий вопрос в Present Simple с вспомогательным глаголом do. Перед you ставим do, а work остаётся без изменений. Послушай и повтори весь вопрос.",
+          "cue": "Do you work?",
+          "accept": [
+            "do you work"
+          ]
+        },
+        {
+          "id": "bridge_preferences.02",
+          "kind": "model",
+          "instruction": "По той же схеме можно спросить «Тебе нравится чай?». Do you like tea? Послушай и повтори вопрос целиком.",
+          "cue": "Do you like tea?",
+          "accept": [
+            "do you like tea"
+          ]
+        },
+        {
+          "id": "bridge_preferences.03",
+          "kind": "model",
+          "instruction": "Если ответ утвердительный, можно сказать Yes, I do — «Да». В коротком ответе сохраняется вспомогательный глагол do. Повтори всю реплику.",
+          "cue": "Yes, I do.",
+          "accept": [
+            "yes i do"
+          ]
+        },
+        {
+          "id": "bridge_preferences.04",
+          "kind": "model",
+          "instruction": "Если ответ отрицательный, подойдёт No, I don't — «Нет». Don't — сокращение do not. Послушай и повтори весь ответ.",
+          "cue": "No, I don't.",
+          "accept": [
+            "no i don't"
+          ]
+        },
+        {
+          "id": "bridge_preferences.05",
+          "kind": "conversation",
+          "instruction": "Представь, что мы знакомимся на занятии. Ответь по-английски на два вопроса о себе, как тебе удобно. После второго ответа спроси меня о том же. Можно использовать вымышленные сведения.",
+          "target": "en.a0.speaking.01.o03",
+          "task_id": "task.en.a0.speaking.01.o03.case.1",
+          "cues": [
+            "Do you work?",
+            "Do you like tea?"
+          ],
+          "closing": "Yes, I do.",
+          "hint": "Короткие ответы подходят. После второго ответа задай встречный вопрос.",
+          "min_turns": 2,
+          "max_turns": 2
+        }
+      ]
+    }
+  ]
+}

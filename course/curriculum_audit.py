@@ -8,47 +8,29 @@ from pathlib import Path
 import argparse
 import json
 if __package__:
+    from .trajectory import dependency_chronology
+    from .validate import read
     from .reader import CoursePackage
     from .learning import PracticeCourse,LEVEL_ORDER
     from .lesson_planner import LessonPlan,route_registry
 else:
+    from trajectory import dependency_chronology
+    from validate import read
     from reader import CoursePackage
     from learning import PracticeCourse,LEVEL_ORDER
     from lesson_planner import LessonPlan,route_registry
 
 def chronology(course):
-    positions={}
-    phases=[]
-    for li,level in enumerate(LEVEL_ORDER):
-        for pi,phase in enumerate(course.trajectory[level]):
-            phases.append((level,phase))
-            for oi,oid in enumerate(phase["outcomes"]):
-                positions[oid]=(li,pi,oi)
-    if set(positions)!={o["id"] for o in course.package.outcomes()}:
-        raise ValueError("Incomplete curriculum chronology")
-    warnings=[]
-    hard_violations=[]
-    edges={"recommended":0,"hard":0}
-    hard={}
-    for oid in positions:
-        policy=course.package.outcome(oid)["policy"]
-        hard[oid]=tuple(policy["hard_prerequisites"])
-        for kind,key in (("recommended","recommended_prior_outcomes"),("hard","hard_prerequisites")):
-            for prior in policy[key]:
-                edges[kind]+=1
-                if prior not in positions:
-                    raise ValueError("Unknown curriculum dependency: "+prior)
-                if positions[prior]>=positions[oid]:
-                    row={"prior":prior,"outcome":oid,"prior_position":positions[prior],
-                         "outcome_position":positions[oid]}
-                    (warnings if kind=="recommended" else hard_violations).append(row)
+    phases=[(level,phase) for level in LEVEL_ORDER for phase in course.trajectory[level]]
+    policies={o["id"]:course.package.outcome(o["id"])["policy"] for o in course.package.outcomes()}
+    dependencies=dependency_chronology(course.package.root,course.trajectory,policies,read)
     registry=route_registry(course)
     plans={}
     for level,phase in phases:
         if (level,phase["id"]) in registry:
             plans[(level,phase["id"])]=LessonPlan(course,level,phase["id"])
-    by_outcome={oid:set() for oid in positions}
-    review_by_outcome={oid:set() for oid in positions}
+    by_outcome={oid:set() for oid in policies}
+    review_by_outcome={oid:set() for oid in policies}
     for target in course.targets.values():
         oid=target["outcome_id"]
         by_outcome[oid].update(task["id"] for task in target["tasks"])
@@ -75,9 +57,8 @@ def chronology(course):
             "bank_tasks":len(set().union(*(by_outcome[oid] for oid in outcomes))),
             "lexical_review_tasks":len(set().union(*(review_by_outcome[oid] for oid in outcomes))),
             "explicit_bank_case_links":sorted(directly_linked)})
-    return {"course_version":course.version,"outcome_count":len(positions),
-            "phase_count":len(phases),"dependency_edges":edges,
-            "recommended_order_warnings":warnings,"hard_order_violations":hard_violations,
+    return {"course_version":course.version,"outcome_count":len(policies),
+            "phase_count":len(phases),**dependencies,
             "phases":report,
             "limits":"Inventory only. Mapped outcomes, available bank tasks and direct links do not prove mastery or full curriculum integration."}
 

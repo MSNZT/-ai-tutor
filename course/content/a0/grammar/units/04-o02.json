@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "Для обычного множественного числа добавляем -s; после s, sh, ch, x часто -es; consonant+y меняется на -ies. Некоторые формы нерегулярны и учатся отдельно."
+      "text": "Множественное число существительных помогает назвать несколько предметов. Обычно добавляем окончание s. После s, sh, ch и x часто нужно es. Если слово заканчивается согласной буквой и y, меняем y на ies. У некоторых существительных особые формы, которые запоминают отдельно."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Сделай множественное число: cup, bus, baby.",
+      "prompt": "Напиши множественное число каждого существительного: cup, bus, baby.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: two boxs; three toyies; four bus.",
+      "prompt": "Исправь формы множественного числа: two boxs; three toyies; four bus.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Назови два стула и три коробки.",
+      "prompt": "Напиши по-английски: два стула и три коробки.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Образуй plural: class, pen, story.",
+      "prompt": "Напиши эти существительные во множественном числе: class, pen, story.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

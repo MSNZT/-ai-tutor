@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from .lexical_schema import reveals_production_answer
+else:
+    from lexical_schema import reveals_production_answer
+
 ROOT = Path(__file__).resolve().parent
 LEVELS = ("a0", "a1", "a2", "b1", "b2", "c1")
 RECEPTIVE = {"en.a2.lexis.03.o03", "en.b1.lexis.03.o02", "en.b2.lexis.03.o02", "en.c1.lexis.03.o02"}
@@ -58,6 +63,8 @@ def build(root=ROOT, check=False):
             senses, tasks = [], []
             def task(sid, phase, prompt, answer, evidence):
                 tid = f"task.{sid}.{phase}" if sid else f"task.{oid}.lexical_transfer"
+                if phase=="production" and reveals_production_answer(prompt,answer):
+                    raise ValueError(f"Production prompt reveals the answer: {tid}")
                 tasks.append({"id":tid,"sense_id":sid,"phase":phase,"modality":"text","prompt":prompt,"assistance":"none","evidence_candidate":evidence})
                 keys.append({"task_id":tid,"material_id":iid,"revision":1,"outcome_id":oid,"sense_id":sid,"reference":answer,"criterion":CRITERIA[phase]})
             for i, sense in enumerate(record["senses"], 1):

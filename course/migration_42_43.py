@@ -66,7 +66,7 @@ def migrate(source,destination,old_root,new_root):
         raise ValueError("Learner DBs must be outside course roots")
     return copy_migration(source,destination,old_root,new_root,compatibility(old_root,new_root))
 
-def copy_migration(source,destination,old_root,new_root,report):
+def copy_migration(source,destination,old_root,new_root,report,*,preflight=None):
     """Internal snapshot publication shared by explicit revision policies."""
     source,destination=Path(source).resolve(),Path(destination).resolve()
     old_root,new_root=Path(old_root).resolve(),Path(new_root).resolve()
@@ -104,6 +104,8 @@ def copy_migration(source,destination,old_root,new_root,report):
                 raise ValueError("Finish or abandon active attempts before migration")
             if dst.execute("PRAGMA integrity_check").fetchone()[0]!="ok" or dst.execute("PRAGMA foreign_key_check").fetchone():
                 raise ValueError("Invalid source database integrity")
+            if preflight is not None:
+                preflight(dst,tables)
             counts={t:dst.execute("SELECT COUNT(*) FROM "+t).fetchone()[0] for t in sorted(REQUIRED_TABLES-{"meta"})}
             dst.execute("UPDATE meta SET value=? WHERE key='version'",(to_version,))
             dst.execute("UPDATE meta SET value=? WHERE key='manifest_sha256'",(report["to_manifest_sha256"],))

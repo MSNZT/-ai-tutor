@@ -1,0 +1,1609 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "b2.arguments.v1",
+  "phase": "b2.phase.03",
+  "skills": [
+    {
+      "id": "skill.b2.arguments.speaking.01.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.speaking.01.o02",
+      "label": "Аргумент и контраргумент",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.speaking.02.o03",
+      "kind": "pragmatic",
+      "outcome": "en.b2.speaking.02.o03",
+      "label": "Компромисс и интересы сторон",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.05.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.05.o01",
+      "label": "Would для прошлых привычек",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.05.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.05.o02",
+      "label": "Положение наречия и смысловой фокус",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.05.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.05.o03",
+      "label": "Gradable и non-gradable adjectives",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.05.o04",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.05.o04",
+      "label": "Артикли при обобщении",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.05.o05",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.05.o05",
+      "label": "Сложные сравнительные конструкции",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.06.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.06.o01",
+      "label": "Even though и even if",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.06.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.06.o02",
+      "label": "Цель и результат",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.grammar.06.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.06.o03",
+      "label": "Связность абзацев и регистр",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.lexis.01.o02",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.01.o02",
+      "label": "Общество, культура, образование и экология",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.lexis.02.o02",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.02.o02",
+      "label": "Коллокации и многозначность",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.lexis.02.o03",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.02.o03",
+      "label": "Идиомы и фразовые глаголы",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.lexis.02.o04",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.02.o04",
+      "label": "Лексика и регистр",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.reading.02.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.reading.02.o02",
+      "label": "Аргумент, подтверждение и ограничения",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.writing.01.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.writing.01.o01",
+      "label": "Структура аргументированного эссе",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.writing.01.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.writing.01.o02",
+      "label": "Обзор и официальная жалоба",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.writing.01.o04",
+      "kind": "pragmatic",
+      "outcome": "en.b2.writing.01.o04",
+      "label": "Редактирование логики и стиля",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.pragmatics.01.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.pragmatics.01.o01",
+      "label": "Вежливость и степень прямоты",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.pragmatics.01.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.pragmatics.01.o02",
+      "label": "Управление обсуждением",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.arguments.pragmatics.02.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.pragmatics.02.o02",
+      "label": "Нейтральная передача позиций",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "b2_argument_argument.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.speaking.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_argument.02",
+      "mode": "written_reception",
+      "variants": {
+        "Free buses may reduce car use if frequent routes make them a practical alternative.": [
+          "skill.b2.arguments.speaking.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_compromise.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.speaking.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_compromise.02",
+      "mode": "written_reception",
+      "variants": {
+        "Ask A to finish before noon and reserve two continuous hours for B afterwards.": [
+          "skill.b2.arguments.speaking.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_past_habits.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.05.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_past_habits.02",
+      "mode": "written_reception",
+      "variants": {
+        "I used to know the neighbours, and we would visit them every Sunday.": [
+          "skill.b2.arguments.grammar.05.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_adverb_focus.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.05.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_adverb_focus.02",
+      "mode": "written_reception",
+      "variants": {
+        "Maya checked only the report.": [
+          "skill.b2.arguments.grammar.05.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_gradable.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.05.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_gradable.02",
+      "mode": "written_reception",
+      "variants": {
+        "It's rather difficult, but it's manageable.": [
+          "skill.b2.arguments.grammar.05.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_generic_articles.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.05.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_generic_articles.02",
+      "mode": "written_reception",
+      "variants": {
+        "Education can improve access to employment.": [
+          "skill.b2.arguments.grammar.05.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_complex_comparison.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.05.o05"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_complex_comparison.02",
+      "mode": "written_reception",
+      "variants": {
+        "B is slightly more expensive than A.": [
+          "skill.b2.arguments.grammar.05.o05"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_concession.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.06.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_concession.02",
+      "mode": "written_reception",
+      "variants": {
+        "Even if it rains tomorrow, we'll go.": [
+          "skill.b2.arguments.grammar.06.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_purpose_result.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.06.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_purpose_result.02",
+      "mode": "written_reception",
+      "variants": {
+        "We simplified the form so that users could find the relevant information.": [
+          "skill.b2.arguments.grammar.06.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_paragraph_links.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.grammar.06.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_paragraph_links.02",
+      "mode": "written_reception",
+      "variants": {
+        "However, the limited sample makes it too early to recommend expansion.": [
+          "skill.b2.arguments.grammar.06.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_society_words.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.lexis.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_society_words.02",
+      "mode": "written_reception",
+      "variants": {
+        "Improve access to cultural activities.": [
+          "skill.b2.arguments.lexis.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_collocations.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.lexis.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_collocations.02",
+      "mode": "written_reception",
+      "variants": {
+        "Address the concern.": [
+          "skill.b2.arguments.lexis.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_idioms.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.lexis.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_idioms.02",
+      "mode": "written_reception",
+      "variants": {
+        "The date is not set in stone.": [
+          "skill.b2.arguments.lexis.02.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_register_words.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.lexis.02.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_register_words.02",
+      "mode": "written_reception",
+      "variants": {
+        "Could you provide a copy of the document by Friday?": [
+          "skill.b2.arguments.lexis.02.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_evidence_limits.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.reading.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_evidence_limits.02",
+      "mode": "written_reception",
+      "variants": {
+        "The conclusion generalises from a small self-selected sample to all residents.": [
+          "skill.b2.arguments.reading.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_essay.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.writing.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_essay.02",
+      "mode": "written_reception",
+      "variants": {
+        "State a position; develop reasons; consider a counterargument; draw a qualified conclusion.": [
+          "skill.b2.arguments.writing.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_formal_complaint.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.writing.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_formal_complaint.02",
+      "mode": "written_reception",
+      "variants": {
+        "I am writing regarding my booking of a quiet room, which was not provided on arrival.": [
+          "skill.b2.arguments.writing.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_revision.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.writing.01.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_revision.02",
+      "mode": "written_reception",
+      "variants": {
+        "Fifteen of the twenty respondents rated the pilot positively, but further feedback is needed.": [
+          "skill.b2.arguments.writing.01.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_politeness.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.pragmatics.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_politeness.02",
+      "mode": "written_reception",
+      "variants": {
+        "Would it be possible to move our meeting to Thursday? I have a conflicting appointment.": [
+          "skill.b2.arguments.pragmatics.01.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_discussion_management.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.pragmatics.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_discussion_management.02",
+      "mode": "written_reception",
+      "variants": {
+        "Both want a reliable service; the cost remains unresolved.": [
+          "skill.b2.arguments.pragmatics.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_mediate_views.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.arguments.pragmatics.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_argument_mediate_views.02",
+      "mode": "written_reception",
+      "variants": {
+        "A values evening access, while B is concerned about staffing. A small trial could help clarify demand and costs.": [
+          "skill.b2.arguments.pragmatics.02.o02"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "b2_argument_argument.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Формулирует позицию и называет основание.",
+        "retry_ru": "Назови свою позицию и причину.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет механизм и условие.",
+        "retry_ru": "Объясни, почему люди могли бы пересесть на автобус.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Признаёт возражение о финансировании и предлагает проверяемый ответ.",
+        "retry_ru": "Учти расходы и предложи способ проверить идею.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_compromise.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Объясняет интерес и уточняет ограничение другой стороны.",
+        "retry_ru": "Объясни, почему вашей команде нужно утро, и уточни нужды другой.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает реалистичный график с непрерывным временем для обеих сторон.",
+        "retry_ru": "Предложи два непересекающихся двухчасовых интервала.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Подтверждает конкретные условия и обозначает необходимое уточнение.",
+        "retry_ru": "Повтори время для каждой команды и проверь договорённость.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_past_habits.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Задаёт прошлый период и описывает повторявшееся действие с habitual would.",
+        "retry_ru": "Задай период в прошлом и назови регулярное действие с would.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Описывает прошлое состояние с used to.",
+        "retry_ru": "Опиши прежнее место жительства с used to.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Передаёт единичное изменение и его следствие.",
+        "retry_ru": "Назови событие, после которого привычка изменилась.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_adverb_focus.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Размещает only так, чтобы ограничить объект, не участника.",
+        "retry_ru": "Уточни, какой документ проверила Maya.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Ограничивает действие с only и уточняет смысл.",
+        "retry_ru": "Покажи, что Leo только проверял, а не исправлял.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует even для неожиданного участника.",
+        "retry_ru": "Приведи пример неожиданного участника с even.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_gradable.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует градуируемую оценку и не преувеличивает.",
+        "retry_ru": "Опиши степень сложности, не называя маршрут невозможным.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уместно сочетает усилитель и extreme adjective.",
+        "retry_ru": "Передай сильный холод подходящим сочетанием.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает сложность и невозможность, уточняет условие.",
+        "retry_ru": "Объясни разницу между трудным и невозможным.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_generic_articles.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Употребляет множественное число без артикля для общего класса.",
+        "retry_ru": "Расскажи о библиотеках в целом.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует a для типичного представителя класса.",
+        "retry_ru": "Опиши типичную библиотеку с a.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Употребляет the для конкретного известного места.",
+        "retry_ru": "Укажи на конкретную библиотеку с the.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_complex_comparison.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно выражает небольшую разницу в цене.",
+        "retry_ru": "Назови небольшую разницу в цене.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сравнивает частоту через not nearly as…as.",
+        "retry_ru": "Сравни удобство двух вариантов.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Употребляет связанное сравнение и сохраняет гипотетичность.",
+        "retry_ru": "Свяжи частоту и удобство через the more.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_concession.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Признаёт известный факт с even though.",
+        "retry_ru": "Признай известные расходы и объясни пользу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выражает гипотетическое условие с even if.",
+        "retry_ru": "Используй even if для неизвестного условия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уточняет основания решения вместо выдуманного факта.",
+        "retry_ru": "Назови данные, необходимые для решения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_purpose_result.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует конструкцию цели без заявления о достигнутом результате.",
+        "retry_ru": "Объясни, зачем упростили форму.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выражает цель через so that.",
+        "retry_ru": "Назови желаемое действие пользователей с so that.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Отделяет намерение от доказанного результата.",
+        "retry_ru": "Уточни, чего пока нельзя утверждать.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_paragraph_links.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Ясно передаёт исходный результат.",
+        "retry_ru": "Назови положительный результат.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует контраст и объясняет ограничение.",
+        "retry_ru": "Свяжи результат и ограничение через контраст.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Формулирует логически обоснованный следующий шаг.",
+        "retry_ru": "Сделай вывод, учитывая ограничение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_society_words.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует точную лексику доступа и образования.",
+        "retry_ru": "Назови группу людей и её потребность.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет ценность культурного наследия.",
+        "retry_ru": "Объясни пользу сохранения культурного наследия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Связывает финансирование и экологическое воздействие.",
+        "retry_ru": "Предложи способ учесть бюджет и экологию.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_collocations.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Естественно использует raise a concern.",
+        "retry_ru": "Опиши опасение пользователя.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует address an issue в значении решения проблемы.",
+        "retry_ru": "Объясни, как рассмотреть или решить проблему.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уместно употребляет meet requirements и reach a decision.",
+        "retry_ru": "Свяжи требования и принятие решения.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_idioms.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Уместно реагирует с bring up.",
+        "retry_ru": "Разреши собеседнику поднять вопрос.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уместно использует rule out и work out.",
+        "retry_ru": "Исключи недоступный зал и предложи искать решение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует идиомы с подходящим значением.",
+        "retry_ru": "Уточни, окончательна ли дата, и проверь общее понимание.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_register_words.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Использует естественный нейтральный запрос к коллеге.",
+        "retry_ru": "Попроси файл у коллеги.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Адаптирует лексику и вежливость к формальному адресату.",
+        "retry_ru": "Сформулируй просьбу для внешнего адресата.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет уместность регистра без отождествления формальности со сложностью.",
+        "retry_ru": "Объясни, почему ясность важнее сложности.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_evidence_limits.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно передаёт данные и размер группы.",
+        "retry_ru": "Назови, кого опросили и что они ответили.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Отделяет подтверждение от необоснованного обобщения.",
+        "retry_ru": "Объясни, почему нельзя сделать вывод обо всех жителях.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает конкретный способ проверить обобщение.",
+        "retry_ru": "Предложи более подходящий способ сбора данных.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_essay.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Формулирует ясную позицию с условием.",
+        "retry_ru": "Назови позицию, при необходимости уточни условие.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Развивает один аргумент с примером без недоказанного обобщения.",
+        "retry_ru": "Добавь причину и пример.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Признаёт возражение и уточняет позицию.",
+        "retry_ru": "Учти вопрос наставничества и уточни позицию.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_formal_complaint.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно сообщает несоответствие без личных нападок.",
+        "retry_ru": "Опиши, что обещали и что получили.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает ясное и разумное средство решения.",
+        "retry_ru": "Попроси конкретное решение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Даёт сбалансированный обзор с основанием и рекомендацией.",
+        "retry_ru": "Дай оценку с основанием и рекомендацией.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_revision.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выявляет необоснованное обобщение и сохраняет числа.",
+        "retry_ru": "Назови несоответствие исходной фразы данным.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает точную нейтральную формулировку.",
+        "retry_ru": "Переформулируй предложение без преувеличения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Добавляет логически осторожный вывод.",
+        "retry_ru": "Предложи вывод, соответствующий данным.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_politeness.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Формулирует ясную вежливую просьбу и причину.",
+        "retry_ru": "Попроси перенести встречу и объясни причину.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает альтернативы с учётом адресата.",
+        "retry_ru": "Предложи другой вариант.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Подтверждает договорённость и сохраняет вежливый тон.",
+        "retry_ru": "Подтверди время и поблагодари собеседника.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_discussion_management.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Нейтрально суммирует общий интерес и разногласие.",
+        "retry_ru": "Назови общее и нерешённый вопрос.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт слово участнику и объясняет уместность.",
+        "retry_ru": "Пригласи команду поддержки высказаться.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает процедуру выбора и следующий шаг без ложного согласия.",
+        "retry_ru": "Предложи, как продолжить обсуждение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_argument_mediate_views.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно и нейтрально передаёт обе позиции.",
+        "retry_ru": "Назови приоритеты обеих групп без оценок.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выделяет общую цель, не выдавая график за согласованный.",
+        "retry_ru": "Назови общую цель, не придумывая согласие по расписанию.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает обсуждаемый компромисс без заявления о согласии.",
+        "retry_ru": "Предложи вариант для дальнейшего обсуждения.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "b2_argument_argument": "Сегодня обсудим, стоит ли сделать городской транспорт бесплатным. Научимся обосновывать позицию и отвечать на возражения, а не просто повторять своё мнение.",
+      "b2_argument_compromise": "Представь, что две команды хотят пользоваться одним залом. Разберём, как выяснить, что важно каждой стороне, и согласовать решение.",
+      "b2_argument_past_habits": "Вспомним прошлые привычки и разберём, чем would отличается от used to. В разговоре это поможет естественнее описывать воспоминания.",
+      "b2_argument_adverb_focus": "Одно маленькое слово может изменить смысл всего высказывания. Посмотрим, как положение only, even и almost влияет на то, что мы сообщаем.",
+      "b2_argument_gradable": "Разберём, почему very cold звучит естественно, а для freezing обычно выбирают другое усиление. Поговорим о силе оценки без механического правила.",
+      "b2_argument_generic_articles": "Сегодня поговорим о том, как по-английски говорить не об одном конкретном предмете, а о целом классе или явлении.",
+      "b2_argument_complex_comparison": "Будем точнее сравнивать варианты: не просто better или worse, а насколько они различаются и как один фактор связан с другим.",
+      "b2_argument_concession": "Различим два похожих союза. Один признаёт существующий факт, а второй показывает, что решение не зависит от возможного условия.",
+      "b2_argument_purpose_result": "Разберём, как сообщить, зачем мы что-то сделали и что в итоге произошло. Эти значения легко перепутать в отчёте или дискуссии.",
+      "b2_argument_paragraph_links": "Посмотрим, как связывать мысли в развёрнутом тексте, не превращая его в набор формальных связок.",
+      "b2_argument_society_words": "Расширим словарь для обсуждения доступности образования, культурных возможностей и экологических решений.",
+      "b2_argument_collocations": "Посмотрим, как контекст помогает выбирать естественные сочетания слов и нужное значение многозначного слова.",
+      "b2_argument_idioms": "Разберём несколько разговорных выражений, которые действительно помогают в обсуждении, и посмотрим, когда лучше выбрать нейтральную формулировку.",
+      "b2_argument_register_words": "Потренируемся менять лексику в зависимости от адресата: друг, коллега или человек, с которым мы ещё не знакомы.",
+      "b2_argument_evidence_limits": "Прочитаем небольшой аргумент и проверим, насколько вывод соответствует приведённым данным.",
+      "b2_argument_essay": "Разберём, как построить эссе с ясной позицией, аргументами и ответом на возражение. После этого потренируем аргументацию в разговоре.",
+      "b2_argument_formal_complaint": "Поговорим о двух задачах письма: оценить услугу в обзоре и попросить конкретное решение в официальной жалобе.",
+      "b2_argument_revision": "Сегодня отредактируем текст: проверим, соответствует ли он адресату, нет ли необоснованных выводов и ясны ли связи между мыслями.",
+      "b2_argument_politeness": "Разберём, как просить об одном и том же в разных ситуациях, сохраняя уважение и не теряя ясности.",
+      "b2_argument_discussion_management": "Представь, что ты ведёшь рабочую дискуссию. Научимся приглашать других высказаться, подводить промежуточный итог и возвращаться к цели.",
+      "b2_argument_mediate_views": "Разберём, как передать чужие позиции так, чтобы обе стороны узнали в твоём резюме свой смысл, и предложить общий следующий шаг."
+    },
+    "summaries": {
+      "b2_argument_argument": "Разобрали, как связывать позицию с причиной, примером и условием. На возражение полезно ответить по существу, сохраняя различие между гипотезой и доказанным эффектом.",
+      "b2_argument_compromise": "Потренировали переговоры: выяснить интерес, предложить обмен и подтвердить условия. Компромисс работает, только если обе стороны понимают его одинаково.",
+      "b2_argument_past_habits": "Сегодня различали habitual would, used to и Past Simple. Would подходит для повторявшихся действий в заданном прошлом, а used to также описывает прежние состояния.",
+      "b2_argument_adverb_focus": "Положение focusing adverbs помогает показать, кого, что или какое действие мы выделяем. Если есть риск двусмысленности, уточняй смысл полной фразой.",
+      "b2_argument_gradable": "Различали gradable и non-gradable adjectives. Естественное усиление зависит от значения прилагательного; very tired и absolutely exhausted выражают разную степень оценки.",
+      "b2_argument_generic_articles": "Разобрали артикли в обобщениях: множественное число и неисчисляемые понятия часто не требуют артикля, а a и the помогают различать типичного и конкретного представителя.",
+      "b2_argument_complex_comparison": "Потренировали уточнение степени сравнения и конструкцию the more, the more. Сравнение должно отражать реальные различия, а не преувеличивать их.",
+      "b2_argument_concession": "Even though признаёт факт, even if — возможное условие. Это различие помогает ясно отделять реальные возражения от предположений.",
+      "b2_argument_purpose_result": "Различили конструкции цели и результата: in order to и so that помогают объяснить намерение, а результат нужно описывать только при наличии соответствующих данных.",
+      "b2_argument_paragraph_links": "Связки нужны для логики, а не украшения текста. However, therefore и отсылки вроде this limitation помогают читателю увидеть отношения между абзацами.",
+      "b2_argument_society_words": "Обсудили access, public funding, cultural heritage и environmental impact. Эти сочетания помогают говорить об общественных решениях конкретно, с учётом интересов разных групп.",
+      "b2_argument_collocations": "Потренировали коллокации и разные значения issue и address. Запоминай выражение целиком: это помогает избежать буквального перевода и выбирать слова точнее.",
+      "b2_argument_idioms": "Разобрали фразовые глаголы и идиомы для совместного решения проблем. В разговоре они естественны, но в официальном тексте иногда лучше выразить тот же смысл прямо.",
+      "b2_argument_register_words": "Сравнили нейтральную и формальную лексику. Регистр определяется адресатом и целью; ясность и конкретность важнее сложности выражений.",
+      "b2_argument_evidence_limits": "Различили тезис, данные и ограничения. Сильный аргумент должен соответствовать объёму и качеству доказательств, а не только звучать убедительно.",
+      "b2_argument_essay": "Разобрали структуру аргументированного эссе: позиция, аргументы, возражение и вывод. Дальше полезно применить её в самостоятельном тексте.",
+      "b2_argument_formal_complaint": "Различили обзор и официальную жалобу. Для жалобы полезны точные факты и конкретная просьба, для обзора — аргументированная оценка опыта.",
+      "b2_argument_revision": "Потренировали редактирование в два прохода: сначала смысл и логика, затем стиль. Точность фактов и выводов важнее более сложной лексики.",
+      "b2_argument_politeness": "Сравнили степень прямоты просьб и конструкции would you mind и would it be possible. Вежливость не должна скрывать конкретную цель запроса.",
+      "b2_argument_discussion_management": "Потренировали управление обсуждением: приглашать к участию, проверять понимание, выделять общее и нерешённое и предлагать следующий шаг.",
+      "b2_argument_mediate_views": "Разобрали нейтральную передачу позиций. В медиации важно сохранять причины и ограничения каждой стороны, а возможный компромисс не выдавать за принятое решение."
+    },
+    "steps": {
+      "b2_argument_argument.01": {
+        "instruction": "У аргумента есть тезис, основание и объяснение механизма. Free buses could reduce car use if services are reliable. Could обозначает возможный эффект, а if задаёт условие. Конкретный пример помогает представить механизм, но сам по себе не доказывает общий вывод. На возражение сначала ответь по существу: That's a valid concern, but… Затем уточни, какие данные или условия изменили бы твою позицию."
+      },
+      "b2_argument_argument.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_argument.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_compromise.01": {
+        "instruction": "Позиция — это то, чего человек просит. Интерес — причина этой просьбы. We need the room at ten может означать, что важен именно утренний час, либо что позже придёт меньше участников. Сначала уточни ограничения: Is ten essential, or could you start later? Затем предложи условный обмен: If we move our session, could you finish by noon? В конце проверь, что договорённость понята одинаково: So we're agreed that… Is that right?"
+      },
+      "b2_argument_compromise.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_compromise.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_past_habits.01": {
+        "instruction": "Would с обычным глаголом может описывать повторявшееся действие в прошлом, если прошлый период уже задан: When I was at school, we would meet after class. Used to подходит и для прошлых действий, и для состояний: I used to live nearby. Для состояния live, know или like в таком значении обычно выбираем used to, а не habitual would. Если событие произошло один раз, нужен Past Simple."
+      },
+      "b2_argument_past_habits.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_past_habits.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_adverb_focus.01": {
+        "instruction": "Наречия фокуса, focusing adverbs, выделяют определённую часть фразы. Only Maya checked the report означает, что никто другой не проверил отчёт. Maya only checked the report может подчёркивать, что она только проверила его, не исправляла. Maya checked only the report ограничивает объект. В речи интонация тоже помогает определить фокус, поэтому в неоднозначном контексте лучше перестроить предложение явно."
+      },
+      "b2_argument_adverb_focus.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_adverb_focus.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_gradable.01": {
+        "instruction": "Gradable adjectives обозначают степень признака: cold, tired, useful. С ними обычны very, quite, rather. Extreme или absolute adjectives часто сочетаются с absolutely, completely, totally: absolutely exhausted, completely impossible. Really подходит во многих случаях. Это не абсолютный запрет: конкретное значение и контекст могут менять сочетаемость. Лучше запоминать естественные пары и различать буквальное значение и усиление."
+      },
+      "b2_argument_gradable.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_gradable.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_generic_articles.01": {
+        "instruction": "Для обобщения часто употребляют множественное число без артикля: Libraries provide access to information. Неисчисляемые существительные тоже часто идут без артикля: Education matters. A или an с единственным числом представляет типичного представителя: A library can serve as a community centre. The нужен для конкретной известной группы, а в некоторых формальных классификациях обозначает вид: The tiger is endangered. Выбор зависит от смысла, а не только от числа."
+      },
+      "b2_argument_generic_articles.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_generic_articles.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_complex_comparison.01": {
+        "instruction": "Far, considerably и slightly уточняют степень сравнительной формы: considerably cheaper, slightly more reliable. As…as выражает равенство, not nearly as…as — заметное отставание. The more… the more… описывает связанную зависимость: The more often buses run, the more convenient they become. Это не доказательство причинности; если связь пока лишь предполагается, добавь may или could."
+      },
+      "b2_argument_complex_comparison.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_complex_comparison.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_concession.01": {
+        "instruction": "Even though вводит реальный или принятый в контексте факт: Even though it was raining, we went out. Even if вводит гипотетическое условие: Even if it rains tomorrow, we'll go out. Even if не утверждает, что дождь обязательно будет. В обсуждении это различие особенно важно, когда признаёшь возражение или говоришь о возможных рисках."
+      },
+      "b2_argument_concession.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_concession.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_purpose_result.01": {
+        "instruction": "Для цели подходят in order to, so as to и so that: We changed the form so that users could complete it independently. Для результата — so…that, such…that или with the result that: The form was so confusing that many users gave up. So that может иметь и результативное значение, поэтому смотрим на контекст. Слово so само по себе не доказывает причинную связь."
+      },
+      "b2_argument_purpose_result.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_purpose_result.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_paragraph_links.01": {
+        "instruction": "Связки показывают отношение между идеями. However вводит контраст, therefore — вывод, in addition — добавление. Для связи абзацев можно повторить ключевое понятие или использовать this limitation, such a change, these findings. В официальном отчёте точность важнее красивых слов. В разговоре часто достаточно but, so или that said. Не ставь therefore, если следствие логически не вытекает из предыдущего утверждения."
+      },
+      "b2_argument_paragraph_links.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_paragraph_links.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_society_words.01": {
+        "instruction": "Когда говорим об общественных вопросах, полезны access to education, social inequality, cultural heritage, public funding и environmental impact. Access — возможность пользоваться чем-либо, а не гарантия результата. Preserve cultural heritage означает сохранять культурное наследие, reduce environmental impact — снижать воздействие на окружающую среду. В аргументации уточняй, какая группа получает пользу и какой возможен компромисс."
+      },
+      "b2_argument_society_words.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_society_words.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_collocations.01": {
+        "instruction": "Collocations — привычные сочетания: raise a concern, address an issue, meet a requirement, reach a decision. Слово issue может означать проблему, тему или выпуск журнала, а address — адрес либо действие: address a problem. Поэтому не переводи слово отдельно от фразы. Raise a concern значит обозначить опасение, а address a concern — рассмотреть его и принять меры."
+      },
+      "b2_argument_collocations.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_collocations.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_idioms.01": {
+        "instruction": "Bring up an issue — поднять вопрос, rule out an option — исключить вариант, work out a solution — найти решение, follow up on a request — вернуться к запросу. Идиома be on the same page значит одинаково понимать ситуацию, а not set in stone — ещё не окончательно решено. Идиомы подходят не всегда: в официальной инструкции буквальная формулировка может быть яснее."
+      },
+      "b2_argument_idioms.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_idioms.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_register_words.01": {
+        "instruction": "Регистр — выбор выражений с учётом отношений, цели и ситуации. Can you send me the file? обычно подходит знакомому коллеге. Could you send me the file by Friday? нейтрально и вежливо. I would appreciate it if you could provide the document by Friday подходит формальному запросу. При этом формальный стиль не требует длинных слов: ясный короткий запрос часто лучше перегруженного."
+      },
+      "b2_argument_register_words.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_register_words.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_evidence_limits.01": {
+        "instruction": "При чтении различай claim, evidence и limitation. Тезис — то, что автор утверждает. Доказательство или данные — основание, которое можно проверить. Ограничение показывает, чего данные не позволяют заключить. Например, опрос двадцати добровольцев может описывать их предпочтения, но не обязательно мнение всего города. Важно оценить не только правдоподобие тезиса, но и качество его обоснования."
+      },
+      "b2_argument_evidence_limits.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_evidence_limits.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_essay.01": {
+        "instruction": "Аргументированное эссе обычно начинается с постановки вопроса и позиции автора. Каждый основной абзац развивает один аргумент: тезис, объяснение и пример. Отдельно можно признать сильное возражение и показать, как оно влияет на позицию. В заключении подведи итог без нового необъяснённого аргумента. Сочетания One reason is…, Admittedly…, Nevertheless… помогают обозначить логику, но не заменяют её."
+      },
+      "b2_argument_essay.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_essay.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_formal_complaint.01": {
+        "instruction": "В обзоре опиши опыт, оцени сильные и слабые стороны и обоснуй рекомендацию. В жалобе важны проверяемые факты, ожидаемая услуга, несоответствие и разумная просьба: I am writing regarding…, I was charged…, I would appreciate a refund of…. Избегай оскорблений и утверждений о намерениях компании. Вежливый тон не мешает быть конкретным и твёрдым."
+      },
+      "b2_argument_formal_complaint.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_formal_complaint.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_revision.01": {
+        "instruction": "Редактирование лучше делать в два прохода. Сначала проверь содержание: цель, аргументы, точность фактов, отсутствие противоречий. Потом язык: регистр, ясность, повторения и связки. Everybody loved the trial — слишком сильное обобщение, если положительно ответили 15 из 20. A more precise version is Fifteen of the twenty respondents rated the trial positively. Не заменяй простой текст сложным только ради формальности."
+      },
+      "b2_argument_revision.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_revision.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_politeness.01": {
+        "instruction": "Вежливость зависит от отношений и нагрузки просьбы. Can you open the window? подходит обычной ситуации. Would you mind opening the window? мягче; после mind используем форму с ing. Для более сложной просьбы полезно назвать причину и дать возможность отказаться: Would it be possible to move the meeting? I have another appointment. Излишняя косвенность иногда мешает понять, что именно нужно."
+      },
+      "b2_argument_politeness.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_politeness.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_discussion_management.01": {
+        "instruction": "В сложном обсуждении полезно явно управлять ходом разговора. Could we hear your view on this? приглашает участника. If I understand correctly… проверяет понимание. So far, we agree that… подводит итог, не приписывая согласие там, где его нет. Before we move on, can we clarify… возвращает к нерешённому вопросу. Старайся отделять собственное мнение от роли ведущего."
+      },
+      "b2_argument_discussion_management.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_discussion_management.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      },
+      "b2_argument_mediate_views.01": {
+        "instruction": "В медиации не нужно выбирать победителя. X is concerned about… описывает опасение, Y emphasises… — приоритет, both agree that… — только реально общее. Избегай оценочных слов вроде obviously wrong, если передаёшь чужое мнение. Затем сформулируй вопрос или вариант, который стороны могут обсудить: Could we explore an option that…? Не называй предложение согласованным, пока его не приняли."
+      },
+      "b2_argument_mediate_views.02": {
+        "instruction": "Прочитай ситуацию на экране и выбери наиболее подходящий вариант."
+      },
+      "b2_argument_mediate_views.03": {
+        "instruction": "Теперь обсуди ситуацию на английском. Отвечай своими словами, учитывая условия и реплики собеседника."
+      }
+    }
+  },
+  "fixtures": {
+    "b2_argument_argument.03": [
+      "I would support a trial because lower fares might encourage some drivers to switch.",
+      "If buses were frequent and reliable, people who currently drive short distances might leave their cars at home.",
+      "That's a valid concern. I'd start with a limited trial and compare operating costs and passenger numbers before expanding it."
+    ],
+    "b2_argument_compromise.03": [
+      "Our guests have to leave at noon, so we need two hours before that. Is your start time flexible?",
+      "We could use the hall from nine to eleven, and you could have it from eleven to one. Would that suit your team?",
+      "So we're agreed that our team has nine to eleven and yours has eleven to one. I'll check that our guests can arrive by nine."
+    ],
+    "b2_argument_past_habits.03": [
+      "When I was at school, we would play basketball after class.",
+      "I used to live near the school, so I could walk home.",
+      "We moved to another town in my final year, so I stopped going to the court."
+    ],
+    "b2_argument_adverb_focus.03": [
+      "No. Maya checked only the report, and Leo checked the spreadsheet as well.",
+      "No, he only checked it; he didn't make any changes.",
+      "Yes, even the new team member was asked to check a section."
+    ],
+    "b2_argument_gradable.03": [
+      "It was quite challenging, but we managed to finish it.",
+      "It was absolutely freezing, especially when the wind picked up.",
+      "Not impossible, just very demanding. Beginners would need suitable equipment and a guide."
+    ],
+    "b2_argument_generic_articles.03": [
+      "Libraries give people access to books, information and quiet places to study.",
+      "A library can provide a place for community meetings and free internet access.",
+      "The library near the station closes early, which makes it hard for people who work late to use it."
+    ],
+    "b2_argument_complex_comparison.03": [
+      "No, it's only slightly more expensive than plan A.",
+      "Plan A isn't nearly as convenient as B because it runs only once an hour.",
+      "The more frequently the service runs, the easier it may be for people to fit it into their day."
+    ],
+    "b2_argument_concession.03": [
+      "Even though it was expensive, it helped us identify what visitors needed.",
+      "Even if the venue costs more, I'd consider a smaller event rather than cancel it.",
+      "I'd need a firm estimate and evidence that the smaller venue would still meet our needs."
+    ],
+    "b2_argument_purpose_result.03": [
+      "We simplified it in order to reduce avoidable errors.",
+      "We added clearer labels so that visitors could find the right information.",
+      "Not yet. We'd need pilot results before claiming that errors fell."
+    ],
+    "b2_argument_paragraph_links.03": [
+      "Participants generally gave positive feedback about the new service.",
+      "However, only twelve people took part, so the findings may not represent all users.",
+      "Given this limitation, I'd recommend a larger trial before making a final decision."
+    ],
+    "b2_argument_society_words.03": [
+      "I'd prioritise access to education and cultural activities for people on low incomes.",
+      "Preserving cultural heritage gives communities a way to understand their shared history.",
+      "I'd use public funding for accessible programmes and assess their environmental impact before expanding them."
+    ],
+    "b2_argument_collocations.03": [
+      "They raised a concern about accessibility for people using older devices.",
+      "We should address the issue by testing the service on those devices.",
+      "Once we've checked whether both options meet the requirements, we can reach a decision."
+    ],
+    "b2_argument_idioms.03": [
+      "Of course, bring it up. We haven't made a final decision yet.",
+      "We'll have to rule out that hall and work out another solution.",
+      "No, it's not set in stone. Let's make sure we're on the same page before confirming anything."
+    ],
+    "b2_argument_register_words.03": [
+      "Could you send me the file when you get a chance?",
+      "I would appreciate it if you could provide a copy by Friday.",
+      "Clear wording is more useful. The request should be polite, specific and easy to understand."
+    ],
+    "b2_argument_evidence_limits.03": [
+      "Sixteen of the twenty volunteers preferred online booking.",
+      "No. The sample is small and self-selected, so it may not represent the whole city.",
+      "A larger and more representative sample, including people who don't use online services."
+    ],
+    "b2_argument_essay.03": [
+      "I support hybrid work for roles that can be performed remotely, provided teams have reliable ways to coordinate.",
+      "It can reduce commuting time. For instance, employees who work from home twice a week may have more time for focused tasks.",
+      "Admittedly, remote work can make mentoring harder. I would keep scheduled office days for training and collaboration."
+    ],
+    "b2_argument_formal_complaint.03": [
+      "I booked a quiet room, but the room I received faced a busy street and was noisy at night.",
+      "I'd appreciate a quieter room tomorrow or a reasonable adjustment to the price for tonight.",
+      "The location was convenient, but the noise affected my stay. I'd recommend checking the room location before booking."
+    ],
+    "b2_argument_revision.03": [
+      "It overstates the evidence. Only fifteen of the twenty respondents rated it positively.",
+      "Fifteen of the twenty respondents gave positive ratings.",
+      "The initial feedback is encouraging, but we need to understand the remaining responses before deciding whether to expand."
+    ],
+    "b2_argument_politeness.03": [
+      "Would it be possible to move our meeting to Thursday? I have a conflicting appointment.",
+      "Would Thursday afternoon work for you, or would Friday be more convenient?",
+      "Yes, that works well. Thank you for being flexible; I'll update the invitation."
+    ],
+    "b2_argument_discussion_management.03": [
+      "If I understand correctly, both of you want a reliable service, but you disagree about the acceptable cost.",
+      "Could we hear the support team's view before deciding? They may know more about maintenance.",
+      "Let's compare the maintenance costs of both options and reconvene tomorrow before choosing."
+    ],
+    "b2_argument_mediate_views.03": [
+      "Students want evening classes because they work during the day, while teachers are concerned about their workload.",
+      "Both sides want classes that are accessible and sustainable, even though they disagree about the schedule.",
+      "Could we try one evening class a week and review attendance and staffing costs before adding more?"
+    ]
+  },
+  "transfers": [
+    {
+      "id": "b2.transfer.03.essay",
+      "kind": "writing",
+      "outcome": "en.b2.writing.01.o01",
+      "instruction": "Напиши на английском мини-эссе (100–130 слов, не более 1000 символов): позиция, обоснование, пример, контраргумент и вывод. Это сокращённая практика, а не полное экзаменационное эссе.",
+      "stimulus": "Should local libraries stay open later in the evening? Some residents work during the day; extra opening hours require more staff. Write a short argument for a local discussion.",
+      "criteria": [
+        {
+          "id": "position",
+          "label": "Сформулируй позицию.",
+          "rubric": "Ясно отвечает на вопрос, при необходимости задаёт условие."
+        },
+        {
+          "id": "argument",
+          "label": "Обоснуй и приведи пример.",
+          "rubric": "Развивает причину и конкретный правдоподобный пример; не выдумывает статистику."
+        },
+        {
+          "id": "counterargument",
+          "label": "Ответь на возражение.",
+          "rubric": "Признаёт затраты или нагрузку сотрудников и аргументированно отвечает."
+        },
+        {
+          "id": "conclusion",
+          "label": "Подведи итог.",
+          "rubric": "Делает логичный вывод, связанный с аргументами; регистр нейтральный."
+        }
+      ],
+      "review_tip": "Проверь, что вывод следует из аргументов и что возражение не проигнорировано."
+    },
+    {
+      "id": "b2.transfer.03.complaint",
+      "kind": "writing",
+      "outcome": "en.b2.writing.01.o02",
+      "instruction": "Напиши официальную жалобу на английском (80–110 слов, до 1000 символов). Сохрани факты и предложи конкретное решение.",
+      "stimulus": "You booked a workshop for Saturday at 10:00 and paid £40. The organiser moved it to Friday without asking you. You cannot attend on Friday. Write to the organiser.",
+      "criteria": [
+        {
+          "id": "facts",
+          "label": "Укажи факты.",
+          "rubric": "Сохраняет субботу 10:00, оплату £40, перенос на пятницу без согласования."
+        },
+        {
+          "id": "impact",
+          "label": "Объясни проблему.",
+          "rubric": "Сообщает о невозможности посещения в пятницу."
+        },
+        {
+          "id": "remedy",
+          "label": "Попроси решение.",
+          "rubric": "Просит подходящую альтернативу или возврат, без выдуманных правовых обещаний."
+        },
+        {
+          "id": "register",
+          "label": "Сохрани вежливый тон.",
+          "rubric": "Ясный формальный запрос без оскорблений, с подходящим завершением."
+        }
+      ],
+      "review_tip": "Проверь адресата, факты, требуемое решение и тон."
+    },
+    {
+      "id": "b2.transfer.03.revision",
+      "kind": "writing",
+      "outcome": "en.b2.writing.01.o04",
+      "instruction": "Отредактируй текст на английском для руководителя (до 1000 символов). После исправленного текста кратко объясни по-английски два важных изменения.",
+      "stimulus": "Draft: Everybody liked the new timetable. It's obviously the best option and we should change everything now. Facts: 18 of 25 survey respondents preferred it; there was no trial with evening staff.",
+      "criteria": [
+        {
+          "id": "facts",
+          "label": "Сохрани данные.",
+          "rubric": "Точно передаёт 18 из 25 участников опроса и их предпочтение, а не мнение всех."
+        },
+        {
+          "id": "limits",
+          "label": "Отрази ограничение.",
+          "rubric": "Указывает, что вечерний персонал не участвовал в испытании; не заявляет об установленном превосходстве."
+        },
+        {
+          "id": "logic",
+          "label": "Исправь вывод и регистр.",
+          "rubric": "Предлагает осторожный следующий шаг, нейтральную формулировку и логичную связь."
+        },
+        {
+          "id": "explanation",
+          "label": "Объясни изменения.",
+          "rubric": "Называет минимум два конкретных изменения смысла/логики/регистра."
+        }
+      ],
+      "review_tip": "Сравни каждое утверждение с данными, затем проверь регистр."
+    },
+    {
+      "id": "b2.transfer.03.mediation",
+      "kind": "writing",
+      "outcome": "en.b2.pragmatics.02.o02",
+      "instruction": "Напиши нейтральное резюме двух позиций на английском и предложи совместный следующий шаг (80–110 слов, до 1000 символов).",
+      "stimulus": "Group A: Saturday sessions help people who work weekdays. Group B: weekend sessions create extra childcare costs for instructors. Both want the course to remain affordable. No schedule has been agreed.",
+      "criteria": [
+        {
+          "id": "first_view",
+          "label": "Передай первую позицию.",
+          "rubric": "Сохраняет пользу субботы для работающих в будни."
+        },
+        {
+          "id": "second_view",
+          "label": "Передай вторую позицию.",
+          "rubric": "Сохраняет дополнительные расходы преподавателей на уход за детьми."
+        },
+        {
+          "id": "shared_goal",
+          "label": "Назови общую цель.",
+          "rubric": "Отмечает доступную стоимость без выдуманного согласия по расписанию."
+        },
+        {
+          "id": "next_step",
+          "label": "Предложи следующий шаг.",
+          "rubric": "Предлагает обсуждение реалистичных вариантов или ограниченный пилот, не объявляет решение принятым."
+        }
+      ],
+      "review_tip": "Отдели позиции сторон от собственного предложения."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "b2_public_transport_debate",
+      "title": "Городской транспорт и финансирование",
+      "intro": "Обсуди плюсы и риски бесплатного транспорта, учитывая доступность и расходы.",
+      "lessons": [
+        "b2_argument_argument",
+        "b2_argument_society_words",
+        "b2_argument_evidence_limits"
+      ],
+      "opening": "Would free public transport be worth the cost in a city like ours?",
+      "role": "Участник вымышленной городской дискуссии. Данных о стоимости и результатах нет. Проси основание, предлагай реалистичные возражения, не приписывай ученику позицию.",
+      "words": "public funding, access, evidence, if, even though, limitation"
+    },
+    {
+      "id": "b2_negotiate_room",
+      "title": "Договориться о времени и ресурсах",
+      "intro": "Выясни нужды сторон и согласуй выполнимый график без навязанного ответа.",
+      "lessons": [
+        "b2_argument_compromise",
+        "b2_argument_idioms",
+        "b2_argument_politeness"
+      ],
+      "opening": "Both teams need the same room on Friday. How can we make this work?",
+      "role": "У другой команды два непрерывных часа; время гибкое. Один зал доступен с 9 до 15. Уточняй нужды ученика, принимай разные выполнимые варианты, проверь согласие.",
+      "words": "rule out, work out, would it be possible, compromise, condition"
+    },
+    {
+      "id": "b2_edit_a_proposal",
+      "title": "Обсудить предложение и его стиль",
+      "intro": "Сравни формулировки и отредактируй аргумент для выбранного адресата.",
+      "lessons": [
+        "b2_argument_register_words",
+        "b2_argument_paragraph_links",
+        "b2_argument_revision"
+      ],
+      "opening": "Our draft says everyone loved the pilot, but only eighteen of twenty-five respondents preferred it. How would you revise it?",
+      "role": "Коллега-редактор. Данных больше нет. Проси объяснить изменения точности, логики, регистра, не навязывай дословную версию.",
+      "words": "however, limitation, respondent, provide, revise, claim"
+    },
+    {
+      "id": "b2_facilitate_meeting",
+      "title": "Вести сложное обсуждение",
+      "intro": "Представь, что участники не согласны по бюджету. Передай их позиции и предложи совместный шаг.",
+      "lessons": [
+        "b2_argument_discussion_management",
+        "b2_argument_mediate_views",
+        "b2_argument_compromise"
+      ],
+      "opening": "We agree that the service should be reliable, but we disagree about what we can afford. How should we proceed?",
+      "role": "Участник вымышленного обсуждения; другой участник обеспокоен стоимостью, точных цифр нет. Позволяй ученику задавать вопросы и подводить итоги, не объявляй согласие до его явного подтверждения.",
+      "words": "if I understand correctly, so far, concern, shared interest, next step"
+    }
+  ],
+  "limitations": [
+    "All choices and conversations are formative. Writing transfers are short (1000-character contract), not independent full-length assessment. No acoustic assessment or independent CEFR award."
+  ],
+  "route_sha256": "dfe898acb15eb31bcfa93d48c21e82b5a0b547041511002f427341e18a4b105d"
+}

@@ -8,6 +8,41 @@ class SessionControl(BaseException):
     def __init__(self,reason):
         self.reason=reason
 
+class ProtocolWriter:
+    """A closed UI pipe is a disconnect, not a lesson or model error.
+
+    Stop the session cooperatively and suppress only subsequent output to
+    this disconnected transport. Keep real serialization/I/O errors visible.
+    In particular, emitting final status during cleanup must never raise a
+    second BrokenPipeError or mask the original exception.
+    """
+    def __init__(self,stream):
+        self.stream=stream
+        self.disconnected=False
+        self._on_disconnect=None
+
+    def bind_disconnect(self,callback):
+        self._on_disconnect=callback
+        if self.disconnected:
+            callback()
+
+    def __call__(self,row):
+        if self.disconnected:
+            return
+        try:
+            print(json.dumps(row,ensure_ascii=False),file=self.stream,flush=True)
+        except BrokenPipeError:
+            self.disconnected=True
+            # Close the failed buffer too, so Python shutdown cannot retry
+            # flushing it and print an 'Exception ignored' traceback.
+            try:
+                self.stream.close()
+            except BrokenPipeError:
+                pass
+            if self._on_disconnect is not None:
+                self._on_disconnect()
+
+
 class DesktopPort:
     def __init__(self,source,emit,interrupt=lambda:None):
         self.source=source
@@ -42,8 +77,9 @@ class DesktopPort:
         action=msg.get("action")
         with self.lock:
             if action=="finish":
-                self.stopped=True
-                self.interrupt()
+                if not self.stopped:
+                    self.stopped=True
+                    self.interrupt()
                 return
             if action=="pause":
                 self.paused=True
@@ -68,6 +104,14 @@ class DesktopPort:
                 raise SessionControl("finished")
             if self.paused:
                 raise SessionControl("paused")
+    def wait_before_retry(self,seconds):
+        deadline=time.monotonic()+seconds
+        while True:
+            self.checkpoint()
+            remaining=deadline-time.monotonic()
+            if remaining<=0:
+                return
+            time.sleep(min(remaining,.05))
     def open_capture(self):
         with self.lock:
             if self.stopped:

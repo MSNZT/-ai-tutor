@@ -1,0 +1,1015 @@
+{
+  "schema_version": 3,
+  "route_id": "b1.experience.v1",
+  "level": "B1",
+  "phase": "b1.phase.01",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b1_perfect_process",
+      "title": "Present Perfect Continuous: процесс до настоящего",
+      "intro": "Начнём B1 с разговора о занятиях и работе, которые начались раньше и продолжаются сейчас или только что закончились.",
+      "goal": "Present Perfect Continuous: have/has been + глагол с -ing. Подчёркивает процесс, длительность или недавнее занятие, заметное по результату.",
+      "outcomes": [
+        "en.b1.grammar.01.o01",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Present Perfect Continuous помогает связать процесс в прошлом с настоящим. I’ve been studying English for six months — я учу английский уже полгода. Форма: have или has, затем been и глагол с окончанием -ing. Вопрос: How long have you been studying? Если важен завершённый результат, чаще нужен Present Perfect: I’ve finished three lessons. С глаголами состояния, например know, обычно используем Present Perfect: I've known her for years.",
+          "cue": "",
+          "stimulus": "I've been studying English for six months.\nI've finished three lessons.\nI've known her for years.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_perfect_process.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, если работа над проектом продолжается уже два часа.",
+          "cue": "",
+          "stimulus": "The project is not finished. I started two hours ago.",
+          "options": [
+            "I've been working on the project for two hours.",
+            "I worked on the project two hours ago.",
+            "I've finished the project."
+          ],
+          "accept": [
+            "I've been working on the project for two hours."
+          ],
+          "hint": "We're focusing on duration: have been working.",
+          "id": "b1_perfect_process.02"
+        },
+        {
+          "kind": "study",
+          "instruction": "В разговоре о занятиях полезно не только назвать срок, но и рассказать, что изменилось и что пока трудно. Например: I've been taking an evening course. It's getting easier, but I still need more speaking practice. А затем можно спросить собеседника о его опыте.",
+          "cue": "",
+          "stimulus": "How long have you been learning?\nWhat's getting easier?\nWhat about your experience?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_perfect_process.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски о занятии, которым занимаешься некоторое время. Расскажи о процессе и результатах, задай встречный вопрос.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "What have you been working on recently?",
+            "How long have you been doing that?",
+            "What has changed since you started?",
+            "I'm thinking about learning a language too. What would you suggest?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Разговорный клуб. Выбери язык, спорт, учёбу или вымышленное занятие. Собеседник тоже пробует изучать новый язык.",
+          "id": "b1_perfect_process.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_perfect_result",
+      "title": "Present Perfect или Present Perfect Continuous",
+      "intro": "Уточним, когда говорим о результате, а когда — о том, чем человек был занят.",
+      "goal": "Present Perfect часто выделяет результат или количество, Present Perfect Continuous — деятельность и длительность; иногда допустимы обе формы.",
+      "outcomes": [
+        "en.b1.grammar.01.o01",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Сравни: I've read three chapters — я прочитал три главы, важен результат. I've been reading all morning — я читаю всё утро, важен процесс. You're covered in paint. Have you been painting? — по нынешнему признаку спрашиваем о недавнем действии. Иногда возможны обе формы: I've lived here for ten years и I've been living here for ten years; выбор меняет оттенок, а не обязательно факт.",
+          "cue": "",
+          "stimulus": "I've sent five emails.\nI've been answering emails all morning.\nHave you been painting?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_perfect_result.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, в котором важно число отправленных писем.",
+          "cue": "",
+          "stimulus": "How many emails have you sent?",
+          "options": [
+            "I've been sending emails since nine.",
+            "I've sent five emails.",
+            "I send emails tomorrow."
+          ],
+          "accept": [
+            "I've sent five emails."
+          ],
+          "hint": "Количество завершённых действий — Present Perfect.",
+          "id": "b1_perfect_result.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски подготовку к учебному проекту. Различай то, над чем работаешь, и то, что уже сделал.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "How's the project going?",
+            "What have you finished so far?",
+            "What's taking the most time?",
+            "Would you like me to help with anything?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Групповой проект ещё не закончен. Ты можешь выбрать собственные детали.",
+          "id": "b1_perfect_result.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_past_perfect",
+      "title": "Past Perfect: что случилось раньше",
+      "intro": "Научимся ясно связывать события прошлого, когда одно произошло раньше другого.",
+      "goal": "Past Perfect: had + past participle. Показывает событие, предшествующее другой точке прошлого; не требуется в каждом последовательном рассказе.",
+      "outcomes": [
+        "en.b1.grammar.01.o02",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Past Perfect показывает, что одно событие уже произошло к другому моменту в прошлом. Когда я приехал, поезд уже ушёл: When I arrived, the train had already left. Форма: had и третья форма глагола, past participle. В отрицании — hadn't left. Если порядок ясен из then или after, часто достаточно Past Simple; Past Perfect особенно полезен, когда возвращаемся к более раннему событию.",
+          "cue": "",
+          "stimulus": "When I arrived, the train had already left.\nI couldn't open the door because I'd lost my key.\nI had never flown before that trip.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_past_perfect.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, которая ясно показывает причину проблемы.",
+          "cue": "",
+          "stimulus": "I arrived at the office. I realised my keys were still at home.",
+          "options": [
+            "I'd left my keys at home.",
+            "I'm leaving my keys at home.",
+            "I'll leave my keys at home."
+          ],
+          "accept": [
+            "I'd left my keys at home."
+          ],
+          "hint": "Ключи оставлены до момента, когда ты это понял.",
+          "id": "b1_past_perfect.02"
+        },
+        {
+          "kind": "study",
+          "instruction": "Связный рассказ строится вокруг событий, а не списка времён. Начни с контекста, объясни, что произошло, почему и что ты сделал. Например: I arrived at the station late. The train had already left, so I took a bus instead.",
+          "cue": "",
+          "stimulus": "Context → problem → earlier cause → action → result",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_past_perfect.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о случае, когда что-то пошло не по плану. Объясни, что случилось раньше и как ты решил проблему.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "Can you tell me what went wrong?",
+            "Why did that happen?",
+            "What did you do next?",
+            "How did it turn out?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Случай может быть вымышленным. Например, ты опоздал на встречу из-за того, что заранее перепутал время.",
+          "id": "b1_past_perfect.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_narrative_tenses",
+      "title": "Narrative tenses: связный рассказ",
+      "intro": "Объединим Past Simple, Past Continuous и Past Perfect, чтобы слушателю было легко следить за историей.",
+      "goal": "Past Continuous — фон, Past Simple — основные события, Past Perfect — предшествующее действие. Выбор зависит от смысла.",
+      "outcomes": [
+        "en.b1.grammar.01.o03",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Narrative tenses — времена, с помощью которых строим рассказ. Past Continuous задаёт фон: I was walking home. Past Simple сообщает событие: my phone rang. Past Perfect объясняет предысторию: I'd promised to call my friend. Не обязательно использовать все три времени в каждом рассказе. Важнее, чтобы слушатель понимал последовательность.",
+          "cue": "",
+          "stimulus": "I was walking home when my phone rang.\nI'd promised to call my friend earlier that day.\nI stopped and answered it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_narrative_tenses.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери продолжение, которое показывает событие на фоне другого действия.",
+          "cue": "",
+          "stimulus": "I was preparing dinner when…",
+          "options": [
+            "the lights went out.",
+            "the lights had been out before I was born.",
+            "the lights will go out tomorrow."
+          ],
+          "accept": [
+            "the lights went out."
+          ],
+          "hint": "Past Simple — событие, прерывающее фон.",
+          "id": "b1_narrative_tenses.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски историю о неожиданности. Сначала опиши обстоятельства, затем события, причину и итог.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "What were you doing when it happened?",
+            "What happened next?",
+            "Was there anything that had happened earlier that day?",
+            "How did you feel about the result?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Выбери реальную или вымышленную историю: неожиданная встреча, поездка, рабочий день или событие дома.",
+          "id": "b1_narrative_tenses.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_future_continuous",
+      "title": "Future Continuous: в процессе в будущем",
+      "intro": "Теперь поговорим о том, чем будем заняты в конкретное время завтра или на следующей неделе.",
+      "goal": "Future Continuous: will be + -ing. Действие в процессе в определённое будущее время; также подходит для нейтрального вопроса о планах.",
+      "outcomes": [
+        "en.b1.grammar.01.o04",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Future Continuous — действие, которое будет происходить в определённый момент будущего. This time tomorrow, I'll be flying to Madrid — завтра в это время я буду лететь в Мадрид. Форма: will be и глагол с -ing. Will you be using the meeting room at two? — нейтральный вопрос о том, будет ли человек занят. Сравни: I'll call you at two — обещание действия, I'll be talking to a client at two — процесс в это время.",
+          "cue": "",
+          "stimulus": "This time tomorrow, I'll be flying to Madrid.\nI'll call you at two.\nI'll be talking to a client at two.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_future_continuous.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, если встреча будет идти с двух до трёх.",
+          "cue": "",
+          "stimulus": "Can I call you at half past two?",
+          "options": [
+            "I'll be meeting a client then.",
+            "I've met a client then.",
+            "I met a client yesterday."
+          ],
+          "accept": [
+            "I'll be meeting a client then."
+          ],
+          "hint": "В 14:30 встреча будет в процессе.",
+          "id": "b1_future_continuous.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Договорись по-английски с коллегой о звонке. Объясни, чем будешь занят, и предложи другое время.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "Can we have a call at half past two tomorrow?",
+            "What will you be doing then?",
+            "I'm busy at four, but I'm free at half past four. How about you?",
+            "Great. What should we discuss on the call?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "У тебя занятие с 14:00 до 15:00, а в 16:00 можешь поговорить. Собеседник предлагает 14:30, затем сообщает новое ограничение.",
+          "id": "b1_future_continuous.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_tense_choice",
+      "title": "Выбор времени по смыслу",
+      "intro": "Попробуем выбирать времена без подсказки в названии упражнения. Будем исходить из того, что именно хотим сообщить.",
+      "goal": "Сначала определяй точку отсчёта и смысл: фон, завершённый результат, более раннее событие, продолжающийся процесс или будущее действие.",
+      "outcomes": [
+        "en.b1.grammar.01.o05",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Когда рассказываешь о событиях, не начинай с названия времени. Спроси себя: я говорю о законченном прошлом, о процессе, о результате к настоящему моменту или о том, что случилось раньше другого события? For и since могут встречаться и с Present Perfect, и с Present Perfect Continuous. Yesterday обычно отсылает к законченному прошлому, а by the time — к точке, к которой что-то произошло.",
+          "cue": "",
+          "stimulus": "I met her yesterday.\nI've known her since 2020.\nI've been waiting for twenty minutes.\nBy the time I arrived, she had left.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_tense_choice.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, подходящий к ситуации.",
+          "cue": "",
+          "stimulus": "You started waiting twenty minutes ago and are still waiting.",
+          "options": [
+            "I've been waiting for twenty minutes.",
+            "I waited yesterday.",
+            "I'll wait for twenty minutes tomorrow."
+          ],
+          "accept": [
+            "I've been waiting for twenty minutes."
+          ],
+          "hint": "Ожидание началось раньше и продолжается.",
+          "id": "b1_tense_choice.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери продолжение истории.",
+          "cue": "",
+          "stimulus": "When I got to the theatre, the performance had already started. I…",
+          "options": [
+            "went quietly to my seat.",
+            "will go there last night.",
+            "have been going there tomorrow."
+          ],
+          "accept": [
+            "went quietly to my seat."
+          ],
+          "hint": "Следующее законченное событие — Past Simple.",
+          "id": "b1_tense_choice.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о своём недавнем опыте, используя времена по смыслу. Не нужно перечислять грамматические правила.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "What happened recently that you remember well?",
+            "What had you done before it happened?",
+            "How has that experience affected you?",
+            "What are you planning to do next?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты можешь рассказать о занятии, поездке или проекте. Событие произошло в прошлом; некоторые последствия заметны сейчас.",
+          "id": "b1_tense_choice.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_used_to_forms",
+      "title": "Used to, be used to и get used to",
+      "intro": "Научимся различать прежнюю привычку, привычность ситуации и процесс привыкания.",
+      "goal": "Used to + verb — бывшая привычка; be used to + noun/-ing — привычно; get used to + noun/-ing — привыкать.",
+      "outcomes": [
+        "en.b1.grammar.02.o03",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Used to и be used to похожи, но означают разные вещи. I used to work from home — раньше я работал из дома, сейчас обычно нет. I'm used to working from home — я привык работать дома. I'm getting used to working in an office — я привыкаю к работе в офисе. После used to в значении прежней привычки идёт начальная форма глагола; после be/get used to — существительное или форма с -ing.",
+          "cue": "",
+          "stimulus": "I used to work from home.\nI'm used to working from home.\nI'm getting used to working in an office.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_used_to_forms.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, если человек недавно начал рано вставать и ещё привыкает.",
+          "cue": "",
+          "stimulus": "I started a new job last week. Getting up early is still difficult.",
+          "options": [
+            "I'm getting used to getting up early.",
+            "I used to get up early.",
+            "I'm used to getting up early."
+          ],
+          "accept": [
+            "I'm getting used to getting up early."
+          ],
+          "hint": "Getting used to означает процесс привыкания.",
+          "id": "b1_used_to_forms.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски изменения в привычках после переезда, новой работы или учёбы.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "Has your daily routine changed recently?",
+            "What did you use to do before that?",
+            "What are you used to now?",
+            "I'm still getting used to my new office. How did you deal with the change?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Выбери свою или вымышленную ситуацию. Собеседник недавно начал работать в новом офисе.",
+          "id": "b1_used_to_forms.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_participial_adjectives",
+      "title": "Participial adjectives: bored или boring",
+      "intro": "Поговорим об эмоциях и впечатлениях. Разберём прилагательные на -ed и -ing и предлоги, которые часто употребляются с ними.",
+      "goal": "-ed обычно описывает переживание человека, -ing — источник впечатления. Dependent prepositions: interested in, worried about, pleased with, good at.",
+      "outcomes": [
+        "en.b1.grammar.06.o05",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Participial adjectives — прилагательные, образованные от глаголов. The course is interesting — курс интересный, I'm interested in the course — мне интересен курс. The lecture was tiring — лекция утомительная, I was tired — я устал. Предлоги запоминаем вместе с прилагательным: interested in, worried about, pleased with, good at. После предлога можно поставить существительное или глагол на -ing: interested in learning.",
+          "cue": "",
+          "stimulus": "I'm interested in learning Spanish.\nThe lesson was interesting.\nI'm worried about the deadline.\nI'm pleased with the result.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_participial_adjectives.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, описывающую состояние ученика.",
+          "cue": "",
+          "stimulus": "The lecture was confusing, and I didn't understand the explanation.",
+          "options": [
+            "I was confused.",
+            "I was confusing.",
+            "I was interested about the explanation."
+          ],
+          "accept": [
+            "I was confused."
+          ],
+          "hint": "Confused — испытывающий замешательство.",
+          "id": "b1_participial_adjectives.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери подходящий предлог.",
+          "cue": "",
+          "stimulus": "I'm interested ___ applying for the course.",
+          "options": [
+            "at",
+            "in",
+            "about"
+          ],
+          "accept": [
+            "in"
+          ],
+          "hint": "Interested in — устойчивое сочетание.",
+          "id": "b1_participial_adjectives.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски курс или работу, которые произвели на тебя впечатление. Объясни своё отношение и спроси о впечатлении собеседника.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "How did you find the course?",
+            "Was there anything you were worried about?",
+            "What were you pleased with in the end?",
+            "I'm interested in taking it too. What would you like to know about my plans?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Знакомый выбирает курс. Ты можешь выдумать предыдущий опыт.",
+          "id": "b1_participial_adjectives.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_work_words",
+      "title": "Работа и профессиональный опыт",
+      "intro": "Поговорим о работе и поиске вакансии. Научимся объяснять, почему интересна должность, какой опыт уже есть и чему хочется научиться.",
+      "goal": "Apply for a job, relevant experience, meet a deadline, workload, give feedback и career path помогают описывать рабочие ситуации.",
+      "outcomes": [
+        "en.b1.lexis.01.o01",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Apply for a job — подать заявку на работу; job vacancy — открытая вакансия. Relevant experience — опыт, который подходит для этой должности. Meet a deadline — уложиться в срок, workload — рабочая нагрузка. Give feedback — давать обратную связь. Career path — карьерный путь. В разговоре о работе полезно приводить пример: I met a tight deadline because my colleague helped me.",
+          "cue": "",
+          "stimulus": "apply for a job / job vacancy / relevant experience\nmeet a deadline / workload / give feedback / career path",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_work_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение для завершения проекта вовремя.",
+          "cue": "",
+          "stimulus": "We finished the report before the agreed date.",
+          "options": [
+            "We met the deadline.",
+            "We applied for a job.",
+            "We missed the deadline."
+          ],
+          "accept": [
+            "We met the deadline."
+          ],
+          "hint": "Meet a deadline — уложиться в установленный срок.",
+          "id": "b1_work_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с коллегой о вакансии. Объясни, почему она интересна, какой опыт подходит и что ещё нужно выяснить.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "Why are you thinking about applying for this job?",
+            "What relevant experience do you have?",
+            "The workload can be quite high. How do you handle deadlines?",
+            "Is there anything you'd like to know before applying?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты рассматриваешь вымышленную вакансию. Собеседник знает, что работа предполагает командный проект и иногда высокую нагрузку.",
+          "id": "b1_work_words.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_study_relationships",
+      "title": "Учёба, отношения и совместная работа",
+      "intro": "Научимся обсуждать людей, с которыми работаем или учимся, а также поддерживать отношения.",
+      "goal": "Get along with, keep in touch, take part in, supportive, teamwork и keep a promise выражают отношения и совместную деятельность.",
+      "outcomes": [
+        "en.b1.lexis.01.o01",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Get along with — ладить с кем-то. Keep in touch — поддерживать связь. Take part in — участвовать в мероприятии. Supportive — готовый поддержать, teamwork — командная работа. Keep a promise — сдержать обещание. Get to know someone — познакомиться ближе. Например, I got to know my colleagues when I took part in a training session.",
+          "cue": "",
+          "stimulus": "get along with / keep in touch / take part in\nsupportive / teamwork / keep a promise / get to know",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_study_relationships.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение, если люди продолжают общаться после окончания курса.",
+          "cue": "",
+          "stimulus": "We still message each other every week.",
+          "options": [
+            "We keep in touch.",
+            "We meet a deadline.",
+            "We apply for a job."
+          ],
+          "accept": [
+            "We keep in touch."
+          ],
+          "hint": "Keep in touch — оставаться на связи.",
+          "id": "b1_study_relationships.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски опыт совместной учёбы или работы. Расскажи, что помогает команде, и как поддерживаешь отношения.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "What helps you get along with people in a new group?",
+            "Have you ever taken part in a team project?",
+            "What did you learn from working together?",
+            "I'm worried I won't make friends on my course. What would you suggest?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Собеседник недавно начал учиться в новой группе и пока никого хорошо не знает.",
+          "id": "b1_study_relationships.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_listening_sequence",
+      "title": "Аудирование: последовательность событий",
+      "intro": "Послушаем, как человек рассказывает о сложном дне. Важно понимать порядок событий, даже если рассказ начинается не с самого раннего события.",
+      "goal": "В рассказе ориентируйся на before, after, by the time, meanwhile и формы времён. Сначала пойми последовательность, затем детали.",
+      "outcomes": [
+        "en.b1.listening.02.o01",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В рассказе порядок предложений не всегда совпадает с порядком событий. By the time I got to work, my colleague had already called the client — коллега позвонил раньше, чем я приехал. Meanwhile сообщает, что другое действие происходило в это же время. После первого прослушивания попробуй назвать главное событие; после второго восстанови, что было до и после него.",
+          "cue": "",
+          "stimulus": "before / after / by the time / meanwhile\nраннее событие → основное событие → результат",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_listening_sequence.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай короткий учебный рассказ. Повтори его смысловую часть за мной.",
+          "cue": "By the time I got to work, my colleague had already called the client.",
+          "accept": [
+            "by the time i got to work my colleague had already called the client"
+          ],
+          "id": "b1_listening_sequence.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу и выбери, что произошло раньше.",
+          "cue": "By the time I got to work, my colleague had already called the client.",
+          "stimulus": "",
+          "options": [
+            "The colleague called the client.",
+            "The speaker arrived at work.",
+            "Both happened the next day."
+          ],
+          "accept": [
+            "The colleague called the client."
+          ],
+          "hint": "Had already called показывает действие до прибытия.",
+          "id": "b1_listening_sequence.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи по-английски учебную ситуацию своими словами. Добавь логическое продолжение, не меняя известные факты.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "What had happened before the person arrived at work?",
+            "Why might that have been useful?",
+            "What do you think happened next?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Коллега позвонил клиенту до приезда рассказчика на работу. Ты можешь придумать результат звонка и дальнейшие действия.",
+          "id": "b1_listening_sequence.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_reading_story",
+      "title": "Чтение: статья, рассказ и отзыв",
+      "intro": "На B1 текст становится длиннее. Потренируемся находить основную мысль, причину и отношение автора, не останавливаясь на каждом незнакомом слове.",
+      "goal": "Различай главную мысль, факты, причины и отношение автора. Не принимай собственное предположение за содержание текста.",
+      "outcomes": [
+        "en.b1.reading.01.o01",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При чтении связного текста сначала определи тему каждого абзаца. Затем найди, что изменилось, почему и как автор относится к результату. Слова although, however, eventually помогают проследить поворот истории. В отзыве отличай факт (The course lasted six weeks) от оценки (It was worth the effort).",
+          "cue": "",
+          "stimulus": "Fact: The course lasted six weeks.\nOpinion: It was worth the effort.\nContrast: Although it was difficult, I enjoyed it.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reading_story.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай рассказ и выбери главную мысль.",
+          "cue": "",
+          "stimulus": "Last autumn, Maya joined an evening photography course. She had expected to spend most of the time learning about cameras, but the teacher asked the group to take photos outside instead. At first, Maya found this frustrating because she didn't know how to use her camera properly. A classmate showed her a few simple settings, and she gradually became more confident. By the end of the course, she had created a small exhibition with her group. She still takes photos every weekend. Although the course was different from what she had expected, she is glad she joined.",
+          "options": [
+            "Maya gained confidence through practical work and help from others.",
+            "Maya left the course because she disliked taking photos.",
+            "The teacher only explained camera settings."
+          ],
+          "accept": [
+            "Maya gained confidence through practical work and help from others."
+          ],
+          "hint": "Изначальная трудность переросла в уверенность и результат.",
+          "id": "b1_reading_story.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай фрагмент отзыва и выбери, что является оценкой автора.",
+          "cue": "",
+          "stimulus": "The course lasted six weeks. We met twice a week. Although the tasks were challenging, the experience was worth the effort.",
+          "options": [
+            "The course lasted six weeks.",
+            "We met twice a week.",
+            "The experience was worth the effort."
+          ],
+          "accept": [
+            "The experience was worth the effort."
+          ],
+          "hint": "Worth the effort выражает отношение автора.",
+          "id": "b1_reading_story.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски, что произошло с Майей, почему её отношение изменилось и что можно вынести из истории.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "What did Maya expect from the course?",
+            "Why did she feel frustrated at first?",
+            "What helped her become more confident?",
+            "What do you think we can learn from her experience?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Майя ожидала теорию о камерах, но занималась практикой; одногруппник помог с настройками, группа создала выставку. Не добавляй вымышленные детали как факты текста.",
+          "id": "b1_reading_story.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_followup",
+      "title": "Уточняющие вопросы: развиваем разговор",
+      "intro": "Научимся поддерживать разговор не только общим And you?, но и вопросом, который связан с конкретной репликой собеседника.",
+      "goal": "Follow-up questions опираются на услышанные детали: What made you decide…?, How did that go?, What happened after that?",
+      "outcomes": [
+        "en.b1.pragmatics.01.o03",
+        "en.b1.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Follow-up question — уточняющий вопрос, который продолжает мысль собеседника. Если друг сказал I've changed jobs recently, можно спросить What made you decide to change jobs? Если он говорит о трудностях, спроси What was the hardest part? Сначала естественно отреагируй: That sounds challenging. Затем уточни причину, результат или деталь. Не задавай вопрос, на который человек только что ответил.",
+          "cue": "",
+          "stimulus": "I've changed jobs recently.\nReally? What made you decide to change jobs?\nThat sounds challenging. How did you deal with it?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_followup.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос, который действительно развивает реплику.",
+          "cue": "",
+          "stimulus": "I started an evening course because I wanted to change careers.",
+          "options": [
+            "What are you hoping to do after the course?",
+            "Why did you start a course?",
+            "What's your name?"
+          ],
+          "accept": [
+            "What are you hoping to do after the course?"
+          ],
+          "hint": "Причина уже названа; лучше уточнить следующий шаг.",
+          "id": "b1_followup.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поддержи разговор по-английски: реагируй на услышанное и задавай связанные вопросы, а не просто отвечай.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.2",
+          "cues": [
+            "I've recently changed jobs.",
+            "I wanted to work in a smaller team.",
+            "At first, I found it hard to get used to the new office.",
+            "One of my colleagues helped me settle in."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Собеседник сменил работу, ему было трудно привыкнуть к новому коллективу, затем нашёл поддержку. Уточняй новые детали.",
+          "id": "b1_followup.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_connected_speech",
+      "title": "Понятная спонтанная речь",
+      "intro": "Потренируемся говорить связно без готового текста. Паузы для поиска слова и естественная самокоррекция допустимы.",
+      "goal": "Строй ответ из мысли, причины, примера и итога. Речевой темп и произношение не оцениваются по одной расшифровке.",
+      "outcomes": [
+        "en.b1.phonology.02.o01",
+        "en.b1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Понятная речь не означает речь без пауз. Разделяй длинную мысль на небольшие смысловые группы. Начни с главного, затем поясни причину, приведи пример и сделай вывод. Если не хватает слова, попробуй объяснить его другими словами: It's a thing you use to… Если ошибся, можно спокойно исправиться: Sorry, I mean… Сейчас потренируем связность; акустическая оценка произношения требует отдельной проверки.",
+          "cue": "",
+          "stimulus": "Main point → reason → example → result\nLet me think for a moment.\nWhat I mean is…\nFor example…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_connected_speech.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу целиком, выделяя главную мысль.",
+          "cue": "What I mean is that practice matters more than speed.",
+          "accept": [
+            "what i mean is that practice matters more than speed"
+          ],
+          "id": "b1_connected_speech.02"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси знакомую фразу по-английски: «Я имею в виду, что практика важнее скорости». Не торопись.",
+          "cue": "",
+          "accept": [
+            "what i mean is that practice matters more than speed"
+          ],
+          "id": "b1_connected_speech.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Расскажи по-английски о недавнем решении. Постарайся дать связный ответ с причиной и примером; не обязательно говорить без пауз.",
+          "target": "en.b1.speaking.02.o01",
+          "task_id": "task.en.b1.speaking.02.o01.case.2",
+          "cues": [
+            "What's a decision you've made recently, and why?",
+            "Can you give me an example of how it has affected you?",
+            "Would you make the same decision again?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Выбери решение из учёбы, работы или обычной жизни. Не читай готовый текст. Можно остановиться, подумать и продолжить.",
+          "id": "b1_connected_speech.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_writing_story",
+      "title": "Письмо: история с логической последовательностью",
+      "intro": "Научимся писать короткую связную историю: читатель должен понимать, где всё началось, что изменилось и чем закончилось.",
+      "goal": "Для истории нужны контекст, событие, действия и итог; связки помогают читателю следить за порядком. Самостоятельное письмо — отдельное задание.",
+      "outcomes": [
+        "en.b1.writing.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В письменном рассказе начни с контекста, затем опиши переломный момент, действия и итог. At first, later, meanwhile, eventually связывают части истории. Не начинай каждое предложение с Then. Если объясняешь более раннее событие, Past Perfect помогает читателю не перепутать порядок. Например: I had booked the wrong date, so we couldn't get into the museum. Eventually, a member of staff helped us change the tickets.",
+          "cue": "",
+          "stimulus": "Last Saturday, we went to a museum.\nWhen we arrived, we realised I'd booked the wrong date.\nLuckily, a member of staff helped us change the tickets.\nIn the end, we had a great afternoon.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_writing_story.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери связное продолжение истории.",
+          "cue": "",
+          "stimulus": "I was on my way to an interview when my bus broke down.",
+          "options": [
+            "Luckily, I had left home early, so I took a taxi and arrived on time.",
+            "I will be travelling yesterday, and yesterday is tomorrow.",
+            "The interview had finished next week."
+          ],
+          "accept": [
+            "Luckily, I had left home early, so I took a taxi and arrived on time."
+          ],
+          "hint": "Продолжение объясняет причину и логический результат.",
+          "id": "b1_writing_story.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери лучший порядок частей рассказа.",
+          "cue": "",
+          "stimulus": "A: I thanked my colleague and finished the report.\nB: I was preparing a report when my computer stopped working.\nC: A colleague lent me a laptop.",
+          "options": [
+            "B → C → A",
+            "A → B → C",
+            "C → A → B"
+          ],
+          "accept": [
+            "B → C → A"
+          ],
+          "hint": "Сначала проблема, затем помощь, затем результат.",
+          "id": "b1_writing_story.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_conversation_club",
+      "title": "Самостоятельный многоходовый разговор",
+      "intro": "Проверим, как получается поддерживать беседу на знакомую тему: объяснять позицию, задавать вопросы и реагировать на изменения.",
+      "goal": "В многоходовом разговоре важны инициатива, связанный ответ, собственный пример, уточнение и реакция на новое условие. Это учебная репетиция, не аттестация.",
+      "outcomes": [
+        "en.b1.speaking.01.o01",
+        "en.b1.pragmatics.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В живой беседе не нужно ждать готового вопроса после каждой реплики. Можно сказать, что думаешь, объяснить почему, привести пример, затем спросить мнение партнёра. Если появляется новое условие, отреагируй на него: That might be difficult because… How about…? Соглашаться с собеседником необязательно.",
+          "cue": "",
+          "stimulus": "I think… because…\nFor example…\nThat might be difficult.\nWhat would you suggest instead?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_conversation_club.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери реакцию, которая учитывает новое ограничение.",
+          "cue": "",
+          "stimulus": "Let's meet on Friday. Actually, I won't finish work until seven.",
+          "options": [
+            "How about meeting at eight instead?",
+            "Friday is the day before Saturday.",
+            "Let's meet at six as planned."
+          ],
+          "accept": [
+            "How about meeting at eight instead?"
+          ],
+          "hint": "Предложение учитывает изменение времени.",
+          "id": "b1_conversation_club.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски идею совместной языковой практики. Предложи свой вариант, объясни причины, задай вопросы и договорись с собеседником.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "I've been thinking about starting a conversation group. What do you think?",
+            "I'd prefer to meet in person, but I can't pay for a room.",
+            "I'm not free on Wednesdays. Could we choose another day?",
+            "How would we help people who are nervous about speaking?",
+            "What could we do in our first meeting?",
+            "Shall we agree on a plan?"
+          ],
+          "closing": "Sounds like a good plan. Let's check the details.",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 6,
+          "max_turns": 6,
+          "role_context": "Вы с новым знакомым хотите организовать небольшую разговорную группу. Он может встречаться только вечером, не хочет платить за помещение, а в среду занят. Можно выбрать формат, день и место.",
+          "id": "b1_conversation_club.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Продолжи короткий разговор по-английски о новом проекте знакомого. Задай два связанных уточнения.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "I've been helping at a community centre recently.",
+            "We organise events for people who are new to the city."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами; можно уточнить вопрос.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Знакомый начал волонтёрский проект и хочет рассказать о нём.",
+          "id": "b1_conversation_club.04"
+        }
+      ]
+    }
+  ]
+}

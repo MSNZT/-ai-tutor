@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "classroom_smalltalk",
+      "title": "Разговор перед занятием",
+      "intro": "Привет! Попробуем поддержать разговор перед занятием.",
+      "goal": "Начать, поддержать и закончить знакомство",
+      "outcomes": [
+        "en.a0.speaking.02.o03"
+      ],
+      "steps": [
+        {
+          "id": "classroom_smalltalk.01",
+          "kind": "conversation",
+          "instruction": "Представь, что встретил нового одногруппника. Поздоровайся, ответь на его реплики, а в конце попрощайся. Говори по-английски своими словами.",
+          "target": "en.a0.speaking.02.o03",
+          "task_id": "task.en.a0.speaking.02.o03.case.1",
+          "cues": [
+            "Hello!",
+            "How are you?",
+            "Nice to meet you.",
+            "Have a nice day."
+          ],
+          "closing": "",
+          "hint": "Отвечай на каждую реплику по смыслу. Подходят короткие ответы.",
+          "min_turns": 4,
+          "max_turns": 4
+        }
+      ]
+    },
+    {
+      "id": "club_followup",
+      "title": "Встречный вопрос в клубе",
+      "intro": "Привет! Сегодня поменяемся ролями: ты задашь вопрос.",
+      "goal": "Самостоятельно запросить личную деталь и завершить обмен",
+      "outcomes": [
+        "en.a0.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "club_followup.01",
+          "kind": "conversation",
+          "instruction": "Ты разговариваешь с новым участником клуба. Он уже представился, но ты ещё не знаешь, из какой он страны. Спроси его об этом, выслушай ответ и попрощайся.",
+          "target": "en.a0.integration.01.o01",
+          "task_id": "task.en.a0.integration.01.o01.case.2",
+          "cues": [
+            "I'm Sam.",
+            "I'm from Germany. See you later!"
+          ],
+          "closing": "",
+          "hint": "Вспомни, как спрашивают, откуда человек, и как прощаются.",
+          "min_turns": 2,
+          "max_turns": 2
+        }
+      ]
+    },
+    {
+      "id": "clarify_location",
+      "title": "Не понял вопрос — продолжи разговор",
+      "intro": "Привет! Сегодня попробуем исправить недопонимание в разговоре.",
+      "goal": "Сообщить о непонимании и ответить после уточнения",
+      "outcomes": [
+        "en.a0.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "clarify_location.01",
+          "kind": "conversation",
+          "instruction": "Представь, что ты уже в классе, но не понял первый вопрос. Сначала сообщи собеседнику, что не понимаешь. После более простого вопроса ответь по смыслу. Используй английский.",
+          "target": "en.a0.speaking.02.o02",
+          "task_id": "task.en.a0.speaking.02.o02.case.2",
+          "cues": [
+            "Where are you?",
+            "Are you here?"
+          ],
+          "closing": "",
+          "hint": "Сначала скажи, что не понял, затем подтверди, что ты уже здесь.",
+          "min_turns": 2,
+          "max_turns": 2
+        }
+      ]
+    }
+  ]
+}

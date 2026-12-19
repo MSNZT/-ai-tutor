@@ -1,0 +1,1095 @@
+{
+  "schema_version": 3,
+  "route_id": "a2.services.v1",
+  "level": "A2",
+  "phase": "a2.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a2_hotel_words",
+      "title": "Жильё в поездке",
+      "intro": "Сегодня разберёмся, как выбрать жильё и спросить о номере. Поговорим о типах номеров, времени заселения и выезда.",
+      "goal": "Accommodation, book a room, single/twin/double room, check-in, check out of, private bathroom.",
+      "outcomes": [
+        "en.a2.lexis.01.o01",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_hotel_words.01",
+          "kind": "study",
+          "instruction": "Accommodation — жильё на время поездки. Book a room — забронировать номер. Single room обычно рассчитан на одного гостя, twin room имеет две отдельные кровати, double room — двуспальную. Private bathroom — собственная ванная. Check-in — заселение, check out of a hotel — выписаться из отеля.",
+          "cue": "",
+          "stimulus": "a single room — одноместный номер\na twin room — две отдельные кровати\na double room — двуспальная кровать\ncheck-in / check-out\nprivate bathroom",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_hotel_words.02",
+          "kind": "study",
+          "instruction": "Чтобы узнать условия, можно сказать I'd like to book a room — я хотел бы забронировать номер. Is there a room available? — есть свободный номер? What time is check-in? — во сколько заселение? Не обязательно сразу соглашаться на предложение.",
+          "cue": "",
+          "stimulus": "I'd like to book a room.\nDo you have a twin room available?\nWhat time is check-in?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_hotel_words.03",
+          "kind": "read_choice",
+          "instruction": "Выбери тип номера для двух друзей, которым нужны отдельные кровати.",
+          "cue": "",
+          "stimulus": "Two friends want separate beds.",
+          "options": [
+            "A double room.",
+            "A twin room.",
+            "A single room."
+          ],
+          "accept": [
+            "A twin room."
+          ],
+          "hint": "Twin room — номер с двумя отдельными кроватями."
+        },
+        {
+          "id": "a2_hotel_words.04",
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с администратором: назови даты, выбери тип номера и уточни заселение.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Good afternoon. How can I help you?",
+            "Would you prefer a double room or a twin room?",
+            "Certainly. Is there anything you'd like to know before booking?"
+          ],
+          "closing": "Check-in is after two, and it's seventy euros a night.",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Два друга, пятница–воскресенье, две отдельные кровати. Цена пока неизвестна. Ты звонишь в отель."
+        }
+      ]
+    },
+    {
+      "id": "a2_airport_words",
+      "title": "Аэропорт и посадка",
+      "intro": "Разберём слова, которые встречаются в аэропорту: от регистрации до выхода на посадку. Научимся спрашивать дорогу и уточнять место.",
+      "goal": "Departure, arrival, boarding pass, check-in desk, gate, luggage, carry-on bag, aisle/window seat.",
+      "outcomes": [
+        "en.a2.lexis.01.o01",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_airport_words.01",
+          "kind": "study",
+          "instruction": "Departure — отправление, arrival — прибытие. Check-in desk — стойка регистрации на рейс. Boarding pass — посадочный талон, gate — выход на посадку. Luggage — багаж, carry-on bag — ручная кладь. Aisle seat — место у прохода, window seat — у окна. Luggage обычно неисчисляемое: a piece of luggage, а не a luggage.",
+          "cue": "",
+          "stimulus": "Departures / Arrivals\nCheck-in desk\nBoarding pass\nGate 12\nCarry-on bag\nAisle seat / window seat",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_airport_words.02",
+          "kind": "read_choice",
+          "instruction": "Выбери подходящее выражение для места рядом с проходом.",
+          "cue": "",
+          "stimulus": "You would like to sit next to the aisle, not the window.",
+          "options": [
+            "A window seat.",
+            "An aisle seat.",
+            "A connecting flight."
+          ],
+          "accept": [
+            "An aisle seat."
+          ],
+          "hint": "Aisle seat — место у прохода; aisle произносится без звука s."
+        },
+        {
+          "id": "a2_airport_words.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски сотруднику аэропорта. Попроси место у прохода и уточни выход на посадку.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Hello. Where are you flying today?",
+            "Are you checking in any luggage?",
+            "Would you like a window seat or an aisle seat?"
+          ],
+          "closing": "Gate twelve. Have a good flight!",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты летишь в Лондон, у тебя один чемодан и ручная кладь. Хочешь место у прохода."
+        }
+      ]
+    },
+    {
+      "id": "a2_trip_words",
+      "title": "Маршрут и пересадки",
+      "intro": "Поговорим о билетах, прямых рейсах и пересадках. Будем уточнять важные детали маршрута, а не просто переводить слова.",
+      "goal": "Return ticket, connecting flight, direct flight, destination, terminal, baggage claim.",
+      "outcomes": [
+        "en.a2.lexis.01.o01",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_trip_words.01",
+          "kind": "study",
+          "instruction": "Return ticket в британском английском — билет туда и обратно, в американском часто говорят round-trip ticket. Direct flight — прямой рейс, connecting flight — стыковочный рейс. Destination — пункт назначения, terminal — терминал, baggage claim — зона выдачи багажа. Если нужно уточнить пересадку, спроси How long is the connection?",
+          "cue": "",
+          "stimulus": "return / round-trip ticket\ndirect flight / connecting flight\ndestination\nterminal\nbaggage claim",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_trip_words.02",
+          "kind": "read_choice",
+          "instruction": "Выбери билет, если человек хочет вернуться той же дорогой в воскресенье.",
+          "cue": "",
+          "stimulus": "You travel to Oxford on Friday and come back on Sunday.",
+          "options": [
+            "A one-way ticket.",
+            "A return ticket.",
+            "A boarding pass."
+          ],
+          "accept": [
+            "A return ticket."
+          ],
+          "hint": "Return ticket включает дорогу туда и обратно."
+        },
+        {
+          "id": "a2_trip_words.03",
+          "kind": "conversation",
+          "instruction": "Поговори по-английски в кассе. Уточни билет и время отправления.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Good morning. Where are you going?",
+            "Single or return?",
+            "There are several morning trains. What would you like to check?"
+          ],
+          "closing": "The nine o'clock train arrives at eleven. You can take that one.",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Едешь в Оксфорд в пятницу, возвращаешься в воскресенье. Хочешь приехать до полудня."
+        }
+      ]
+    },
+    {
+      "id": "a2_zero_condition",
+      "title": "Zero Conditional: правила и закономерности",
+      "intro": "Разберём условные предложения для правил, которые действуют обычно. Они часто встречаются в инструкциях и правилах услуг.",
+      "goal": "Zero Conditional: if + Present Simple, Present Simple. Описывает обычный результат, а не один конкретный будущий случай.",
+      "outcomes": [
+        "en.a2.grammar.02.o02",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_zero_condition.01",
+          "kind": "study",
+          "instruction": "If you lose your key card, you ask at reception — если теряешь карту-ключ, обращаешься на стойку регистрации. Это Zero Conditional, нулевой тип условных предложений. Он описывает обычное правило или результат: if и Present Simple в обеих частях. Можно менять порядок частей: You ask at reception if you lose your key card.",
+          "cue": "",
+          "stimulus": "If you heat water to 100°C at standard atmospheric pressure, it boils.\nIf guests need help, they ask at reception.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_zero_condition.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму для правила, которое действует каждый день.",
+          "cue": "",
+          "stimulus": "If the hotel is full, it ___ new reservations.",
+          "options": [
+            "doesn't accept",
+            "won't accepted",
+            "didn't accept"
+          ],
+          "accept": [
+            "doesn't accept"
+          ],
+          "hint": "Речь об общем правиле: Present Simple."
+        },
+        {
+          "id": "a2_zero_condition.03",
+          "kind": "conversation",
+          "instruction": "Объясни по-английски два правила гостиницы. Используй if и Present Simple.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "What do guests do if they lose their key card?",
+            "And what's the rule for breakfast?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Правила: если гость теряет ключ-карту, обращается к администратору. Если хочет завтрак, заказывает его накануне."
+        }
+      ]
+    },
+    {
+      "id": "a2_first_condition",
+      "title": "First Conditional: реальное условие",
+      "intro": "Теперь поговорим о возможных будущих событиях. First Conditional поможет объяснить, что сделаем при изменении планов.",
+      "goal": "First Conditional: if + Present Simple, will + начальная форма. Возможны can или повелительная форма в главной части.",
+      "outcomes": [
+        "en.a2.grammar.02.o03",
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_first_condition.01",
+          "kind": "study",
+          "instruction": "If it rains tomorrow, we'll take a taxi — если завтра пойдёт дождь, мы поедем на такси. Это First Conditional, первый тип условных предложений. После if в этом случае ставим Present Simple, хотя говорим о будущем. В другой части часто используем will и начальную форму. Можно сказать If it rains, we can take a taxi — если пойдёт дождь, можем поехать на такси.",
+          "cue": "",
+          "stimulus": "If it rains tomorrow, we'll take a taxi.\nIf we miss the bus, we'll call you.\nWe'll go by train if the tickets are cheap.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_first_condition.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму после if для возможного будущего события.",
+          "cue": "",
+          "stimulus": "If the bus ___ late tomorrow, we'll take the train.",
+          "options": [
+            "will be",
+            "is",
+            "was"
+          ],
+          "accept": [
+            "is"
+          ],
+          "hint": "После if в обычном First Conditional — Present Simple."
+        },
+        {
+          "id": "a2_first_condition.03",
+          "kind": "study",
+          "instruction": "В разговоре о планах сначала предложи вариант и объясни причину, затем выслушай ограничение. Например, Let's take the bus because it's cheaper. Если планы изменятся, предложи новый вариант: If it rains, we'll take a taxi.",
+          "cue": "",
+          "stimulus": "Let's take the bus because it's cheaper.\nIf it rains, we'll take a taxi.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Можно предложить свой вариант."
+        },
+        {
+          "id": "a2_first_condition.04",
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски запасной план поездки. Используй First Conditional, если условие ещё может исполниться.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "What will we do if it rains tomorrow?",
+            "And what if the museum tickets are too expensive?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Завтра едете в музей. Если будет дождь — такси; если билеты окажутся дорогими — бесплатная выставка."
+        }
+      ]
+    },
+    {
+      "id": "a2_permission",
+      "title": "Can и could: разрешение и способность",
+      "intro": "В поездках часто приходится спрашивать, что разрешено, и объяснять, что можешь сделать. Разберём два значения can и could.",
+      "goal": "Can/can't — способность или разрешение; could — прошлая общая способность либо вежливая просьба. После модального глагола — начальная форма без to.",
+      "outcomes": [
+        "en.a2.grammar.03.o03",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_permission.01",
+          "kind": "study",
+          "instruction": "I can swim — я умею плавать, Can I leave my bag here? — можно оставить сумку здесь? В первом случае can обозначает способность, во втором — просьбу о разрешении. Could I leave my bag here? звучит вежливее, а I could swim when I was six описывает общую способность в прошлом. После can и could не ставим to: can swim.",
+          "cue": "",
+          "stimulus": "Can I leave my luggage here?\nCould I use the Wi-Fi?\nYou can't smoke here.\nI could swim when I was six.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_permission.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вежливый вопрос о разрешении оставить багаж.",
+          "cue": "",
+          "stimulus": "You arrive before check-in and want to leave your bag.",
+          "options": [
+            "Could I leave my bag here?",
+            "I could leave my bag yesterday.",
+            "Can I to leave my bag here?"
+          ],
+          "accept": [
+            "Could I leave my bag here?"
+          ],
+          "hint": "Could I + начальная форма — вежливая просьба о разрешении."
+        },
+        {
+          "id": "a2_permission.03",
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с администратором: попроси разрешение оставить багаж и воспользоваться интернетом.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Your room isn't ready yet. Is there anything I can do for you?",
+            "Of course. Is there anything else?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Ты приехал раньше времени заселения. Нужно оставить багаж и подключиться к Wi-Fi."
+        }
+      ]
+    },
+    {
+      "id": "a2_able",
+      "title": "Be able to: возможность в разных временах",
+      "intro": "Can удобно для настоящего времени, но не во всех конструкциях подходит. Познакомимся с be able to, чтобы говорить о будущей возможности и конкретном результате в прошлом.",
+      "goal": "Be able to + начальная форма; will be able to, was/were able to. Для успешного единичного действия в прошлом часто естественно was able to.",
+      "outcomes": [
+        "en.a2.grammar.03.o04",
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_able.01",
+          "kind": "study",
+          "instruction": "I'll be able to check in after two — я смогу заселиться после двух. После will нельзя поставить can, поэтому используем be able to. I was able to find a room yesterday — вчера мне удалось найти номер. Для общей способности в прошлом естественно could, а для одного успешно выполненного действия часто выбираем was able to. В отрицании couldn't подходит и для конкретной ситуации.",
+          "cue": "",
+          "stimulus": "I'll be able to arrive at three.\nI was able to find a room.\nI couldn't change the booking.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_able.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму будущей возможности.",
+          "cue": "",
+          "stimulus": "Next week, I'll ___ travel again.",
+          "options": [
+            "can",
+            "be able to",
+            "able"
+          ],
+          "accept": [
+            "be able to"
+          ],
+          "hint": "После will нужно be able to, а затем начальная форма."
+        },
+        {
+          "id": "a2_able.03",
+          "kind": "conversation",
+          "instruction": "Договорись по-английски о времени встречи: объясни, когда сможешь приехать и что удалось сделать вчера.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "Were you able to change your ticket yesterday?",
+            "Will you be able to meet me at two tomorrow?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Ты смог вчера поменять билет. Завтра будешь свободен после трёх."
+        }
+      ]
+    },
+    {
+      "id": "a2_too_enough",
+      "title": "Too и enough: достаточно ли подходит вариант",
+      "intro": "Научимся объяснять, почему номер или поездка не подходят: слишком дорого, недостаточно времени или достаточно места.",
+      "goal": "Too + прилагательное; прилагательное + enough; enough + существительное.",
+      "outcomes": [
+        "en.a2.grammar.04.o02",
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_too_enough.01",
+          "kind": "study",
+          "instruction": "The room is too small — номер слишком маленький, то есть это проблема. The room isn't big enough — номер недостаточно большой. Enough после прилагательного: big enough, но перед существительным: enough space. Too expensive — слишком дорого, not cheap enough — недостаточно дёшево.",
+          "cue": "",
+          "stimulus": "too expensive / too small\nbig enough / cheap enough\nenough time / enough space",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_too_enough.02",
+          "kind": "read_choice",
+          "instruction": "Выбери выражение, если времени недостаточно.",
+          "cue": "",
+          "stimulus": "The train leaves in five minutes. We need fifteen minutes to reach the station.",
+          "options": [
+            "We have enough time.",
+            "We don't have enough time.",
+            "We have time enough for everything."
+          ],
+          "accept": [
+            "We don't have enough time."
+          ],
+          "hint": "Enough перед существительным time; don't have enough — недостаточно."
+        },
+        {
+          "id": "a2_too_enough.03",
+          "kind": "conversation",
+          "instruction": "Сравни по-английски два варианта и объясни, почему один не подходит. Используй too и enough.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "What do you think of room A?",
+            "Room B costs sixty euros and has two beds. Shall we choose it?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Бюджет 70 евро. Номер A стоит 100 евро. Номер B стоит 60, в нём достаточно места для двоих."
+        }
+      ]
+    },
+    {
+      "id": "a2_few_little",
+      "title": "A few, a little, few и little",
+      "intro": "В поездке приходится говорить, сколько осталось денег, времени или билетов. Научимся различать «немного, но есть» и «мало».",
+      "goal": "A few/few + исчисляемое во множественном числе; a little/little + неисчисляемое. Артикль a делает оценку более положительной.",
+      "outcomes": [
+        "en.a2.grammar.04.o03",
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_few_little.01",
+          "kind": "study",
+          "instruction": "We have a few minutes — у нас есть несколько минут. We have few minutes left — времени мало. Minutes можно посчитать, поэтому few. We have a little money — у нас есть немного денег. We have little money left — денег осталось мало. Money неисчисляемое, поэтому little. В обычной беседе вместо few/little часто говорят not many/not much.",
+          "cue": "",
+          "stimulus": "a few tickets / few tickets\na little time / little time\na little money / little money",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_few_little.02",
+          "kind": "read_choice",
+          "instruction": "Выбери выражение для небольшого, но имеющегося количества неисчисляемого money.",
+          "cue": "",
+          "stimulus": "We still have ___ money for a coffee.",
+          "options": [
+            "a few",
+            "a little",
+            "few"
+          ],
+          "accept": [
+            "a little"
+          ],
+          "hint": "Money неисчисляемое. A little — немного."
+        },
+        {
+          "id": "a2_few_little.03",
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски, что можно успеть перед отправлением. Объясни количество времени и билетов.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "Are there any tickets left?",
+            "Shall we go for a walk before the train?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Есть несколько свободных билетов. До поезда мало времени, на прогулку его не хватит."
+        }
+      ]
+    },
+    {
+      "id": "a2_all_each",
+      "title": "All, each, every и none",
+      "intro": "Разберём, как в инструкциях обозначают всех людей, каждого по отдельности и отсутствие подходящего варианта.",
+      "goal": "All + множественное/неисчисляемое; each/every + единственное; none of + группа; none = ни один/ничего.",
+      "outcomes": [
+        "en.a2.grammar.04.o04",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_all_each.01",
+          "kind": "study",
+          "instruction": "All passengers need a ticket — всем пассажирам нужен билет. Each passenger has a seat number — у каждого свой номер места. Every room has a bathroom — у каждого номера есть ванная. Each и every обычно стоят перед существительным в единственном числе. None of the rooms are available — ни один из этих номеров не свободен. С none of возможны разные согласования, поэтому важен контекст.",
+          "cue": "",
+          "stimulus": "all passengers\neach passenger\nevery room\nnone of the rooms",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_all_each.02",
+          "kind": "read_choice",
+          "instruction": "Выбери слово перед существительным в единственном числе.",
+          "cue": "",
+          "stimulus": "___ guest needs a key card.",
+          "options": [
+            "Every",
+            "All",
+            "None of"
+          ],
+          "accept": [
+            "Every"
+          ],
+          "hint": "Every guest — каждый гость, существительное в единственном числе."
+        },
+        {
+          "id": "a2_all_each.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски на вопросы путешественника по правилам гостиницы.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Does each guest need a key card?",
+            "Do all rooms have Wi-Fi?",
+            "Are any rooms available tonight?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Каждому гостю нужна карта-ключ. Все номера имеют Wi-Fi. Ни один номер не свободен сегодня."
+        }
+      ]
+    },
+    {
+      "id": "a2_phone_message",
+      "title": "Телефонное сообщение: зачем звонят",
+      "intro": "Научимся понимать цель телефонного сообщения. Сначала найдём ключевые слова в знакомых примерах, затем вернёмся к ним на слух.",
+      "goal": "Calling about, confirm, change, cancel, call back — сигналы цели звонка.",
+      "outcomes": [
+        "en.a2.listening.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_phone_message.01",
+          "kind": "study",
+          "instruction": "I'm calling about your booking — звоню по поводу бронирования. I'd like to confirm your reservation — хочу подтвердить бронирование. We need to change your appointment — нужно перенести запись. Please call us back — перезвоните нам. При первом прослушивании пойми цель, а затем обрати внимание на детали.",
+          "cue": "",
+          "stimulus": "confirm — подтвердить\nchange — изменить\ncancel — отменить\ncall back — перезвонить",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_phone_message.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори типичную фразу из сообщения об изменении записи.",
+          "cue": "We need to change your appointment.",
+          "accept": [
+            "we need to change your appointment"
+          ]
+        },
+        {
+          "id": "a2_phone_message.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори короткое сообщение о подтверждении бронирования.",
+          "cue": "I'm calling to confirm your reservation.",
+          "accept": [
+            "i'm calling to confirm your reservation"
+          ]
+        },
+        {
+          "id": "a2_phone_message.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу и выбери цель звонка.",
+          "cue": "We need to change your appointment.",
+          "stimulus": "",
+          "options": [
+            "Подтвердить бронирование.",
+            "Перенести запись.",
+            "Уточнить способ оплаты."
+          ],
+          "accept": [
+            "Перенести запись."
+          ],
+          "hint": "Change your appointment означает изменить время записи."
+        },
+        {
+          "id": "a2_phone_message.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай другую фразу и выбери, зачем звонят.",
+          "cue": "I'm calling to confirm your reservation.",
+          "stimulus": "",
+          "options": [
+            "Отменить поездку.",
+            "Сообщить о потерянной вещи.",
+            "Подтвердить бронирование."
+          ],
+          "accept": [
+            "Подтвердить бронирование."
+          ],
+          "hint": "Confirm your reservation — подтвердить бронирование."
+        }
+      ]
+    },
+    {
+      "id": "a2_phone_details",
+      "title": "Телефонное сообщение: время и место",
+      "intro": "Теперь потренируемся выделять даты, время и место. На слух особенно важно отличать прежние сведения от новых.",
+      "goal": "Listen for changed details: instead, moved to, not, at, on, room.",
+      "outcomes": [
+        "en.a2.listening.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_phone_details.01",
+          "kind": "study",
+          "instruction": "The appointment has moved to Thursday — запись перенесли на четверг. Come at half past ten instead — приходи в половине одиннадцатого вместо прежнего времени. Если слышишь not или instead, проверь, какое время отменили, а какое осталось действительным.",
+          "cue": "",
+          "stimulus": "moved to Thursday\nat half past ten instead\nnot at nine\nRoom 14",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_phone_details.02",
+          "kind": "model",
+          "instruction": "Произнеси знакомый пример сообщения с новым временем.",
+          "cue": "Your appointment is at half past ten, not at nine.",
+          "accept": [
+            "your appointment is at half past ten not at nine"
+          ]
+        },
+        {
+          "id": "a2_phone_details.03",
+          "kind": "model",
+          "instruction": "Повтори сообщение с новым местом встречи.",
+          "cue": "Please go to room fourteen instead of room forty.",
+          "accept": [
+            "please go to room fourteen instead of room forty"
+          ]
+        },
+        {
+          "id": "a2_phone_details.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое сообщение и выбери новое место.",
+          "cue": "Please go to room fourteen instead of room forty.",
+          "stimulus": "",
+          "options": [
+            "Кабинет 40.",
+            "Кабинет 14.",
+            "Кабинет 4."
+          ],
+          "accept": [
+            "Кабинет 14."
+          ],
+          "hint": "Fourteen — 14; instead of room forty — вместо кабинета 40."
+        },
+        {
+          "id": "a2_phone_details.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай сообщение и выбери действующее время записи.",
+          "cue": "Your appointment is at half past ten, not at nine.",
+          "stimulus": "",
+          "options": [
+            "9:00.",
+            "10:30.",
+            "10:00."
+          ],
+          "accept": [
+            "10:30."
+          ],
+          "hint": "Half past ten — 10:30, not at nine отменяет старое время."
+        }
+      ]
+    },
+    {
+      "id": "a2_service_audio",
+      "title": "На слух: условия услуги",
+      "intro": "Научимся понимать ответ сотрудника, когда в нём одновременно есть цена и условие. Будем выделять, что включено, а за что платят отдельно.",
+      "goal": "Included, extra, free, per night, deposit — основные сигналы условий услуги.",
+      "outcomes": [
+        "en.a2.listening.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_service_audio.01",
+          "kind": "study",
+          "instruction": "Breakfast is included — завтрак включён. Parking costs ten euros extra — парковка стоит дополнительно десять евро. The room is sixty euros per night — номер стоит шестьдесят евро за ночь. A deposit is required — требуется залог. Не путай основную цену и доплату.",
+          "cue": "",
+          "stimulus": "included / extra\nper night\na deposit",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_service_audio.02",
+          "kind": "model",
+          "instruction": "Повтори ответ сотрудника о включённом завтраке и платной парковке.",
+          "cue": "Breakfast is included, but parking costs ten euros extra.",
+          "accept": [
+            "breakfast is included but parking costs ten euros extra"
+          ]
+        },
+        {
+          "id": "a2_service_audio.03",
+          "kind": "model",
+          "instruction": "Произнеси ответ о времени выезда и бесплатном хранении багажа.",
+          "cue": "Check-out is at eleven, but you can leave your bags here for free.",
+          "accept": [
+            "check out is at eleven but you can leave your bags here for free"
+          ]
+        },
+        {
+          "id": "a2_service_audio.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомое сообщение и выбери верное условие выезда.",
+          "cue": "Check-out is at eleven, but you can leave your bags here for free.",
+          "stimulus": "",
+          "options": [
+            "Выезд в 11, багаж можно оставить бесплатно.",
+            "Выезд в 11, за хранение багажа платят.",
+            "Выезд в 12, багаж нельзя оставить."
+          ],
+          "accept": [
+            "Выезд в 11, багаж можно оставить бесплатно."
+          ],
+          "hint": "For free — бесплатно; check-out at eleven."
+        },
+        {
+          "id": "a2_service_audio.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай ответ сотрудника и выбери, за что нужно доплатить.",
+          "cue": "Breakfast is included, but parking costs ten euros extra.",
+          "stimulus": "",
+          "options": [
+            "За завтрак.",
+            "За парковку.",
+            "За выезд из номера."
+          ],
+          "accept": [
+            "За парковку."
+          ],
+          "hint": "Parking costs ten euros extra — доплата за парковку."
+        }
+      ]
+    },
+    {
+      "id": "a2_weak_forms",
+      "title": "Слабые формы и linking",
+      "intro": "В обычной речи знакомые слова могут звучать иначе, чем отдельно. Разберём слабые формы, звук schwa и соединение слов, чтобы легче понимать быстрые фразы.",
+      "goal": "Schwa /ə/ — безударный гласный; weak forms: to, for, can; linking — соединение звуков на границе слов.",
+      "outcomes": [
+        "en.a2.phonology.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_weak_forms.01",
+          "kind": "study",
+          "instruction": "В речи безударные слова часто произносятся слабее. Звук schwa — короткий нейтральный безударный гласный, на доске он обозначен символом. В to, for и can он часто появляется, когда слово не выделено. Linking — соединение звуков на границе слов: pick it up может звучать почти слитно. Не нужно намеренно проглатывать звуки: сначала научись узнавать целую фразу.",
+          "cue": "",
+          "stimulus": "schwa: /ə/\nto /tə/, for /fə(r)/, can /kən/ — возможные слабые формы\npick it up — linking\nCan I book a room?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_weak_forms.02",
+          "kind": "model",
+          "instruction": "Послушай и произнеси фразу целиком, не делая отдельной паузы после каждого слова.",
+          "cue": "Can I book a room?",
+          "accept": [
+            "can i book a room"
+          ]
+        },
+        {
+          "id": "a2_weak_forms.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори естественную фразу. Обрати внимание на связь pick и it.",
+          "cue": "I'll pick it up at the airport.",
+          "accept": [
+            "i'll pick it up at the airport"
+          ]
+        },
+        {
+          "id": "a2_weak_forms.04",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу целиком и выбери, какие слова прозвучали.",
+          "cue": "Can I book a room?",
+          "stimulus": "",
+          "options": [
+            "Can I book a room?",
+            "Can I look at a room?",
+            "Can I book a tour?"
+          ],
+          "accept": [
+            "Can I book a room?"
+          ],
+          "hint": "Can I book a room? — можно забронировать номер? В связной речи can часто безударное."
+        },
+        {
+          "id": "a2_weak_forms.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомую фразу и выбери её смысл.",
+          "cue": "I'll pick it up at the airport.",
+          "stimulus": "",
+          "options": [
+            "Я оставлю это в аэропорту.",
+            "Я заберу это в аэропорту.",
+            "Я куплю билет в аэропорту."
+          ],
+          "accept": [
+            "Я заберу это в аэропорту."
+          ],
+          "hint": "Pick it up — забрать; слова могут соединяться при произнесении."
+        }
+      ]
+    },
+    {
+      "id": "a2_clarify_needs",
+      "title": "Уточнить потребности другого человека",
+      "intro": "Прежде чем советовать, выясним, что нужно собеседнику: время, бюджет и особые условия. Так мы научимся передавать действительно полезную информацию.",
+      "goal": "Ask for relevant needs before recommending; clarify time, budget, accessibility and preferences.",
+      "outcomes": [
+        "en.a2.pragmatics.02.o02",
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_clarify_needs.01",
+          "kind": "study",
+          "instruction": "Если друг просит подобрать гостиницу, сначала уточни What dates do you need? — какие даты нужны? How much can you spend? — сколько можешь потратить? Do you need a twin room? — нужен номер с двумя кроватями? Если информация отсутствует, лучше спросить, чем предположить.",
+          "cue": "",
+          "stimulus": "What dates do you need?\nWhat's your budget?\nDo you need a twin room?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_clarify_needs.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вариант, который подходит другу, и не обещай неизвестную доступность.",
+          "cue": "",
+          "stimulus": "Friend: I'm free only after six. Concert: Saturday 15:00 or 20:00. Under 18: €10. Adult: €18. Your friend is 17.",
+          "options": [
+            "The three o'clock concert for eighteen euros.",
+            "The eight o'clock concert for ten euros; check ticket availability.",
+            "There are definitely free tickets at eight."
+          ],
+          "accept": [
+            "The eight o'clock concert for ten euros; check ticket availability."
+          ],
+          "hint": "Вечерний сеанс подходит по времени и возрасту. Наличие билетов неизвестно."
+        },
+        {
+          "id": "a2_clarify_needs.03",
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с другом, который просит подобрать жильё. Сначала выясни нужные условия, а затем предложи проверить вариант.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Could you help me find a place to stay?",
+            "From Friday to Sunday, for two nights.",
+            "Two people, and we can spend up to seventy euros a night."
+          ],
+          "closing": "Separate beds would be ideal. Thanks for your help.",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг едет на выходные. Ты ещё не знаешь его бюджет, количество гостей и нужные даты."
+        }
+      ]
+    },
+    {
+      "id": "a2_booking_call",
+      "title": "Бронирование по телефону",
+      "intro": "Соберём вопросы о стоимости, времени и отмене в одном разговоре. Здесь важно не только спросить, но и подтвердить, подходит ли вариант.",
+      "goal": "Ask availability, dates, rate, check-in and cancellation; confirm understood facts.",
+      "outcomes": [
+        "en.a2.speaking.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a2_booking_call.01",
+          "kind": "conversation",
+          "instruction": "Позвони по-английски в гостиницу. Запроси сведения о номере, цене, заселении и отмене. Затем подтверди решение.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Good afternoon, Riverside Hotel. How can I help you?",
+            "Yes, we have a room for two on those dates.",
+            "It's seventy euros per night.",
+            "You can check in after two in the afternoon.",
+            "Cancellation is free until Thursday. Does that work for you?"
+          ],
+          "closing": "Thank you for calling Riverside Hotel.",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 5,
+          "max_turns": 5,
+          "role_context": "Нужен номер для двоих на пятницу–воскресенье. Бюджет до 80 евро за ночь. Не знаешь цену, заселение и отмену."
+        }
+      ]
+    },
+    {
+      "id": "a2_negotiate_trip",
+      "title": "Договориться о поездке",
+      "intro": "Теперь будем не просто отвечать на вопросы, а предлагать варианты, учитывать ограничения собеседника и договариваться о конкретном плане.",
+      "goal": "Propose, compare, respond to a constraint, agree on time and transport.",
+      "outcomes": [
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_negotiate_trip.01",
+          "kind": "study",
+          "instruction": "How about taking the bus? — как насчёт автобуса? The train is faster, but it's more expensive — поезд быстрее, но дороже. What if we leave at twelve? — а если выедем в двенадцать? Договорённость считается понятной, когда оба знают время и транспорт: Let's take the bus at twelve.",
+          "cue": "",
+          "stimulus": "How about taking the bus?\nThe train is faster, but more expensive.\nWhat if we leave at twelve?\nSo, the bus at twelve?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_negotiate_trip.02",
+          "kind": "conversation",
+          "instruction": "Договорись по-английски с другом о поездке. Предложи транспорт, учти новое ограничение и подтверди конкретный план.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "How shall we get to the fair?",
+            "That sounds fine, but I'm not free until half past eleven.",
+            "That sounds possible. Can you confirm the time and transport?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ярмарка открыта 10:00–17:00. Автобус: 40 минут, 4 евро. Поезд: 20 минут, 9 евро. Выбери удобный вариант."
+        }
+      ]
+    },
+    {
+      "id": "a2_booking_email",
+      "title": "Письмо: запрос о бронировании",
+      "intro": "Перенесём телефонный разговор в письмо. Научимся кратко указать даты, нужный номер, вопросы и вежливое завершение.",
+      "goal": "Booking request: greeting, dates/guests, relevant questions, polite closing.",
+      "outcomes": [
+        "en.a2.writing.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_booking_email.01",
+          "kind": "study",
+          "instruction": "В письме незнакомому администратору можно начать с Hello или Dear Sir or Madam. I'd like to book a room for two from Friday to Sunday — понятно обозначает запрос. Could you tell me the price per night? — вежливый вопрос. Could you also confirm the check-in time? — дополнительное уточнение. В конце подойдёт Thank you или Kind regards.",
+          "cue": "",
+          "stimulus": "Hello,\nI'd like to book a twin room for two nights.\nCould you tell me the price per night?\nCould you also confirm the check-in time?\nThank you.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a2_booking_email.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вежливый вопрос о цене за ночь.",
+          "cue": "",
+          "stimulus": "You are writing to a hotel.",
+          "options": [
+            "Could you tell me the price per night?",
+            "You tell price now.",
+            "The price was yesterday."
+          ],
+          "accept": [
+            "Could you tell me the price per night?"
+          ],
+          "hint": "Could you tell me... — вежливый запрос."
+        },
+        {
+          "id": "a2_booking_email.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски вежливый вопрос «Во сколько мы можем заселиться?» с Can или Could.",
+          "cue": "",
+          "stimulus": "Вопрос в письме гостинице о времени заселения.",
+          "accept": [
+            "What time can we check in?",
+            "Could you tell me what time we can check in?",
+            "Can you tell me what time we can check in?"
+          ],
+          "hint": "В прямом вопросе can перед we; в косвенном — we can."
+        }
+      ]
+    },
+    {
+      "id": "a2_service_final",
+      "title": "Поездка: изменить бронирование",
+      "intro": "Завершим этап разговором об изменении планов. Нужно объяснить причину, выяснить новый вариант и подтвердить его, не теряя важные детали.",
+      "goal": "Combine booking vocabulary, conditionals, permission and agreement in a service interaction.",
+      "outcomes": [
+        "en.a2.speaking.01.o01",
+        "en.a2.speaking.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a2_service_final.01",
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, почему нужно изменить бронирование, и уточни новые условия.",
+          "target": "en.a2.speaking.01.o01",
+          "task_id": "task.en.a2.speaking.01.o01.case.1",
+          "cues": [
+            "Hello, how can I help you with your reservation?",
+            "We can change your arrival date to Saturday. What else do you need to know?",
+            "There is no extra charge, but Friday night is non-refundable. Is that acceptable?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Номер забронирован с пятницы по воскресенье. Рейс перенесли, поэтому приедешь в субботу. Нужно узнать, можно ли изменить даты и будет ли доплата."
+        },
+        {
+          "id": "a2_service_final.02",
+          "kind": "conversation",
+          "instruction": "Согласуй по-английски новый план с другом. Учитывай время прибытия и предложи решение.",
+          "target": "en.a2.speaking.02.o02",
+          "task_id": "task.en.a2.speaking.02.o02.case.1",
+          "cues": [
+            "We were going to meet at the museum at three. Can you still make it?",
+            "I could meet you at five, but the museum closes at six.",
+            "Okay. What time shall we meet, then?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. Если не понял вопрос, попроси пояснить.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вы приезжаете в субботу в 16:00. Друг хотел музей в 15:00. Музей открыт до 18:00; можно встретиться в 17:00 или перенести посещение на воскресенье."
+        }
+      ]
+    }
+  ]
+}

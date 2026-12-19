@@ -1,0 +1,1434 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "b2.sources.v1",
+  "phase": "b2.phase.02",
+  "skills": [
+    {
+      "id": "skill.b2.sources.lexis.01.o03",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.01.o03",
+      "label": "Обсудить психологию и технологии с точной лексикой",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.lexis.02.o01",
+      "kind": "phrase",
+      "outcome": "en.b2.lexis.02.o01",
+      "label": "Продуктивно образовать слово по модели",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.03.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.03.o01",
+      "label": "Построить reporting passive",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.03.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.03.o02",
+      "label": "Использовать passive with modals",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.03.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.03.o03",
+      "label": "Построить causative have/get",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.03.o04",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.03.o04",
+      "label": "Выбрать reporting verb по смыслу",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.04.o01",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.04.o01",
+      "label": "Использовать participle clauses без dangling modifier",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.04.o02",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.04.o02",
+      "label": "Сократить relative clause",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.04.o03",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.04.o03",
+      "label": "Употребить relative clause с предлогом",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.grammar.04.o04",
+      "kind": "construction",
+      "outcome": "en.b2.grammar.04.o04",
+      "label": "Выбрать продвинутый герундий/инфинитив по значению",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.listening.01.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.listening.01.o02",
+      "label": "Понять структуру лекции или доклада",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.listening.01.o03",
+      "kind": "pragmatic",
+      "outcome": "en.b2.listening.01.o03",
+      "label": "Определить позицию и основания аргумента",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.reading.01.o03",
+      "kind": "pragmatic",
+      "outcome": "en.b2.reading.01.o03",
+      "label": "Определить авторскую позицию",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.reading.02.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.reading.02.o01",
+      "label": "Сопоставить независимые источники",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.speaking.02.o02",
+      "kind": "pragmatic",
+      "outcome": "en.b2.speaking.02.o02",
+      "label": "Объяснить сложный вопрос собеседнику",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.writing.01.o03",
+      "kind": "pragmatic",
+      "outcome": "en.b2.writing.01.o03",
+      "label": "Написать отчёт с ясной структурой",
+      "requires": []
+    },
+    {
+      "id": "skill.b2.sources.pragmatics.02.o01",
+      "kind": "pragmatic",
+      "outcome": "en.b2.pragmatics.02.o01",
+      "label": "Синтезировать несколько источников без искажения",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "b2_explain_complex.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.speaking.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_explain_complex.02",
+      "mode": "written_reception",
+      "variants": {
+        "A backup is an independent recovery copy; syncing may copy deletions to other devices.": [
+          "skill.b2.sources.speaking.02.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_reporting_passive.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.03.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_reporting_passive.02",
+      "mode": "written_reception",
+      "variants": {
+        "The system is reported to have failed yesterday.": [
+          "skill.b2.sources.grammar.03.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_passive_modals.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.03.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_passive_modals.02",
+      "mode": "written_reception",
+      "variants": {
+        "The report must be reviewed before publication.": [
+          "skill.b2.sources.grammar.03.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_causative_service.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.03.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_causative_service.02",
+      "mode": "written_reception",
+      "variants": {
+        "We had the equipment checked yesterday.": [
+          "skill.b2.sources.grammar.03.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_reporting_verbs.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.03.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_reporting_verbs.02",
+      "mode": "written_reception",
+      "variants": {
+        "The researcher admitted making an error and suggested repeating the analysis.": [
+          "skill.b2.sources.grammar.03.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_participle_clauses.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.04.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_participle_clauses.02",
+      "mode": "written_reception",
+      "variants": {
+        "Having checked the figures, the analysts noticed an inconsistency.": [
+          "skill.b2.sources.grammar.04.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_reduced_relatives.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.04.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_reduced_relatives.02",
+      "mode": "written_reception",
+      "variants": {
+        "The documents submitted yesterday are being reviewed.": [
+          "skill.b2.sources.grammar.04.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_relative_prepositions.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.04.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_relative_prepositions.02",
+      "mode": "written_reception",
+      "variants": {
+        "The conditions under which the trial was conducted.": [
+          "skill.b2.sources.grammar.04.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_advanced_complements.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.grammar.04.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_advanced_complements.02",
+      "mode": "written_reception",
+      "variants": {
+        "She went on to explain the proposed solution.": [
+          "skill.b2.sources.grammar.04.o04"
+        ]
+      }
+    },
+    {
+      "step": "b2_psychology_evidence.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_psychology_evidence.02",
+      "mode": "written_reception",
+      "variants": {
+        "This is an example of confirmation bias.": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_technology_privacy.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_technology_privacy.02",
+      "mode": "written_reception",
+      "variants": {
+        "Data retention describes how long files are stored; access control determines who may access them.": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_technology_models.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_technology_models.02",
+      "mode": "written_reception",
+      "variants": {
+        "This is a false positive.": [
+          "skill.b2.sources.lexis.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_word_formation.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.lexis.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_word_formation.02",
+      "mode": "written_reception",
+      "variants": {
+        "reliability": [
+          "skill.b2.sources.lexis.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_word_formation.03",
+      "mode": "written_reception",
+      "variants": {
+        "overestimated": [
+          "skill.b2.sources.lexis.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_lecture_structure.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.listening.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_lecture_structure.02",
+      "mode": "spoken_production",
+      "variants": {
+        "first measure performance before training next test learners on a new task finally check what they remember several weeks later enjoyment matters but it cannot replace these measures": [
+          "skill.b2.sources.listening.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_lecture_structure.03",
+      "mode": "synthesized_listening",
+      "variants": {
+        "Measure starting performance, test a new task, then check retention later.": [
+          "skill.b2.sources.listening.01.o02"
+        ]
+      }
+    },
+    {
+      "step": "b2_listening_stance.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.listening.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_listening_stance.02",
+      "mode": "spoken_production",
+      "variants": {
+        "i accept that remote meetings save time my concern is that unfamiliar teams may struggle with complex decisions i'd keep routine updates online but reserve occasional in person sessions for difficult planning": [
+          "skill.b2.sources.listening.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_listening_stance.03",
+      "mode": "synthesized_listening",
+      "variants": {
+        "Keep routine updates online and use occasional in-person sessions for complex planning.": [
+          "skill.b2.sources.listening.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_author_stance.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.reading.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_author_stance.02",
+      "mode": "written_reception",
+      "variants": {
+        "The author supports faster routine processing but recommends retaining human support for unusual needs.": [
+          "skill.b2.sources.reading.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_compare_sources.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.reading.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_compare_sources.02",
+      "mode": "written_reception",
+      "variants": {
+        "The preference survey and project records measure different things and both have limitations.": [
+          "skill.b2.sources.reading.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_report_structure.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.writing.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_report_structure.02",
+      "mode": "written_reception",
+      "variants": {
+        "Thirty users completed the form independently; comparison with the previous version is still needed.": [
+          "skill.b2.sources.writing.01.o03"
+        ]
+      }
+    },
+    {
+      "step": "b2_faithful_synthesis.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.b2.sources.pragmatics.02.o01"
+        ]
+      }
+    },
+    {
+      "step": "b2_faithful_synthesis.02",
+      "mode": "written_reception",
+      "variants": {
+        "Seventy percent prefer the layout, but eight of twenty testers could not find settings; without a baseline, a direct comparison is not possible.": [
+          "skill.b2.sources.pragmatics.02.o01"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "b2_explain_complex.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Просто определяет резервную копию и её назначение.",
+        "retry_ru": "Объясни, от чего защищает отдельная копия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет распространение удаления или изменения при синхронизации.",
+        "retry_ru": "Покажи отличие синхронизации на примере.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Приводит понятный пример отдельной копии и восстановления.",
+        "retry_ru": "Назови пример с документом.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает пробное восстановление или проверку доступности и уточняет понимание.",
+        "retry_ru": "Предложи безопасную проверку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_reporting_passive.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт сообщение о вчерашнем сбое как сообщение, не факт.",
+        "retry_ru": "Назови содержание сообщения и его статус.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает report и confirmation.",
+        "retry_ru": "Уточни, что ещё не подтверждено.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает ясную атрибуцию и ограничение.",
+        "retry_ru": "Сформулируй осторожное сообщение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_passive_modals.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Называет удаление персональных данных и проверку цифр как обязательные действия.",
+        "retry_ru": "Назови два обязательных действия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Разрешает изменение черновика до публикации.",
+        "retry_ru": "Объясни, что разрешено.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает компетентного проверяющего без придуманного правила.",
+        "retry_ru": "Предложи, кто может помочь.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_causative_service.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает личное действие и организованную проверку.",
+        "retry_ru": "Объясни, кто будет проверять.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Называет отдельное действие и исполнителя или план.",
+        "retry_ru": "Объясни план работы с оформлением.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не выдаёт будущую проверку за выполненную.",
+        "retry_ru": "Уточни статус проверки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_reporting_verbs.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт признание ошибки.",
+        "retry_ru": "Используй уместный reporting verb.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Не превращает предложение повторить анализ в гарантию.",
+        "retry_ru": "Отдели предложение от обещания.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет признание, предложение и неподтверждённость результата.",
+        "retry_ru": "Собери нейтральный итог.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_participle_clauses.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Замечает несовпадение подразумеваемого субъекта и главного подлежащего.",
+        "retry_ru": "Объясни, кто должен выполнять review.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает исправленную конструкцию с человеком как субъектом или полную придаточную.",
+        "retry_ru": "Предложи исправление.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет, что ясная полная форма допустима и может быть предпочтительна.",
+        "retry_ru": "Скажи, когда полная форма лучше.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_reduced_relatives.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Предлагает естественное active reduced relative.",
+        "retry_ru": "Сократи активное описание.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает естественное passive reduced relative.",
+        "retry_ru": "Сократи пассивное описание.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Различает обязанность и описание фактического участия.",
+        "retry_ru": "Объясни, почему это не одно и то же.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_relative_prepositions.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Предлагает формальный вариант с with whom или нейтральный точный вариант.",
+        "retry_ru": "Назови подходящее относительное придаточное.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет, что предлог в конце естественнее в разговоре.",
+        "retry_ru": "Предложи разговорный вариант.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Формулирует корректную конструкцию с which и предлогом.",
+        "retry_ru": "Предложи вариант о проводившихся условиях.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_advanced_complements.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт переход к новому действию.",
+        "retry_ru": "Объясни, к чему он перешёл.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует или точно передаёт mean doing для следствия.",
+        "retry_ru": "Назови возможное следствие решения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Выражает необходимость проверки без ложного завершения.",
+        "retry_ru": "Скажи, что ещё нужно проверить.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_psychology_evidence.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Связывает объём информации с нагрузкой и ограниченной рабочей памятью.",
+        "retry_ru": "Объясни cognitive load без категорических выводов.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет confirmation bias с примером.",
+        "retry_ru": "Назови и объясни явление.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает конкретную проверяемую меру без диагностики.",
+        "retry_ru": "Предложи изменение и проверку.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_technology_privacy.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает шифрование и срок хранения.",
+        "retry_ru": "Объясни, почему это разные вещи.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет заданный срок 30 дней.",
+        "retry_ru": "Назови срок хранения без выдуманных деталей.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не обещает абсолютную безопасность; объясняет ограничения мер.",
+        "retry_ru": "Отдели снижение риска от гарантии.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_technology_models.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Объясняет false positive без выдуманной причины.",
+        "retry_ru": "Назови тип ошибки и ограничение знания.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Допускает гипотезу, не выдавая её за факт.",
+        "retry_ru": "Объясни возможную связь.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает проверку человеком или безопасный способ исправления.",
+        "retry_ru": "Объясни роль human oversight.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_word_formation.04": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Образует reliability и приводит контекст.",
+        "retry_ru": "Назови существительное и пример.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует misinterpret в контексте.",
+        "retry_ru": "Назови подходящий глагол.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует overestimate и объясняет направление ошибки.",
+        "retry_ru": "Объясни, что оценка была завышена.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_author_stance.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Не приписывает автору полный отказ от автоматизации.",
+        "retry_ru": "Объясни общую позицию.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт ограничение жёстких вариантов для необычных потребностей.",
+        "retry_ru": "Назови конкретную критику.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет рекомендацию о человеческой поддержке.",
+        "retry_ru": "Назови рекомендацию.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_compare_sources.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Отдельно называет предпочтение и сроки выполнения проектов.",
+        "retry_ru": "Назови два разных показателя.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет, что показатели могут сосуществовать.",
+        "retry_ru": "Объясни, почему это не противоречие.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Указывает добровольность опроса и отсутствие учёта сложности/две команды.",
+        "retry_ru": "Назови ограничения обоих источников.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает релевантные данные для сравнения и не обещает причинный вывод.",
+        "retry_ru": "Назови следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_report_structure.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Ясно формулирует цель оценки новой формы.",
+        "retry_ru": "Назови цель пилота.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сохраняет 30 из 40 и 10 запросов уточнения.",
+        "retry_ru": "Передай обе цифры.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не утверждает улучшение без сравнения.",
+        "retry_ru": "Объясни ограничение.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Предлагает сравнительную проверку и анализ затруднений.",
+        "retry_ru": "Сформулируй следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "b2_faithful_synthesis.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно передаёт 70 из 100 и предпочтение.",
+        "retry_ru": "Назови результат опроса.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Отличает опрос от отдельного теста 8 из 20.",
+        "retry_ru": "Назови результат отдельного теста.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Указывает отсутствие baseline и не утверждает улучшение.",
+        "retry_ru": "Объясни, чего не хватает для сравнения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_fourth",
+        "turn": 4,
+        "criterion": "Формулирует конкретный вопрос для проверки.",
+        "retry_ru": "Предложи вопрос о следующем этапе.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "b2_explain_complex": "Сегодня попробуем объяснить техническую идею так, чтобы собеседник понял её и мог задать осмысленный вопрос.",
+      "b2_reporting_passive": "Поговорим о новостях и отчётах: разберём две формы reporting passive и то, как они передают чужое утверждение.",
+      "b2_passive_modals": "Обсудим требования к работе с информацией и научимся формулировать их с помощью модальных глаголов в Passive Voice.",
+      "b2_causative_service": "На примере услуг отличим самостоятельное действие от ситуации, когда мы организуем работу другого человека.",
+      "b2_reporting_verbs": "Научимся пересказывать позицию источника точнее, не заменяя нейтральное сообщение обвинением или подтверждённым фактом.",
+      "b2_participle_clauses": "Посмотрим, как сокращать объяснения без потери смысла и без ошибки dangling modifier.",
+      "b2_reduced_relatives": "Разберём, как выразить описание человека, предмета или документа короче, сохранив смысл относительного придаточного.",
+      "b2_relative_prepositions": "Сравним разговорные и более формальные варианты относительных придаточных с предлогом.",
+      "b2_advanced_complements": "Разберём случаи, когда gerund и infinitive грамматически возможны, но передают разные события или намерения.",
+      "b2_psychology_evidence": "Обсудим, почему человеку бывает сложно обрабатывать информацию и как предвзятость влияет на интерпретацию данных.",
+      "b2_technology_privacy": "Разберём лексику, которая помогает объяснять пользователю, какие данные используются и какие меры защиты действительно предусмотрены.",
+      "b2_technology_models": "На простом примере разберём, почему результат алгоритма может быть ошибочным и зачем нужна дополнительная проверка.",
+      "b2_word_formation": "Потренируемся распознавать и образовывать слова по знакомым моделям, не предполагая, что любая приставка подходит к любому слову.",
+      "b2_lecture_structure": "Послушаем короткий учебный фрагмент доклада и разберём, как переходы показывают структуру аргумента.",
+      "b2_listening_stance": "Потренируемся понимать позицию человека, который признаёт один аргумент, но ограничивает общий вывод.",
+      "b2_author_stance": "Прочитаем небольшой текст об автоматизации и выясним, почему признание её пользы не равно безусловной поддержке.",
+      "b2_compare_sources": "Сопоставим опрос сотрудников и данные о сроках проектов, не делая выводов, которых ни один источник не подтверждает.",
+      "b2_report_structure": "Разберём структуру короткого отчёта руководителю, затем применим её в самостоятельном письменном задании после фазы.",
+      "b2_faithful_synthesis": "Научимся делать нейтральное резюме из нескольких источников так, чтобы адресат не перепутал результаты и выводы."
+    },
+    "summaries": {
+      "b2_explain_complex": "Define → concrete example → limitation → check understanding; точность без лишнего жаргона.",
+      "b2_reporting_passive": "It is reported that… / X is reported to…; to have + past participle для более раннего действия.",
+      "b2_passive_modals": "Modal + be + past participle: must be checked, can be changed, should be reviewed.",
+      "b2_causative_service": "Have/get + object + past participle; have someone do / get someone to do.",
+      "b2_reporting_verbs": "Reporting verbs: claim that/to, admit/deny -ing, suggest -ing/that, warn someone about/against.",
+      "b2_participle_clauses": "Present/past/perfect participle clauses; субъект должен быть логически связан с главным предложением.",
+      "b2_reduced_relatives": "Active relative → -ing; passive relative → past participle; сокращение не всегда сохраняет временные и модальные детали.",
+      "b2_relative_prepositions": "The person I spoke to / the person to whom I spoke; the conditions under which…; различие регистра.",
+      "b2_advanced_complements": "Regret doing/to inform; mean doing/to do; go on doing/to do; need doing/to do.",
+      "b2_psychology_evidence": "Confirmation bias, cognitive load, working memory, attention span, mental fatigue; объяснение без необоснованного диагноза.",
+      "b2_technology_privacy": "Reliability, privacy, user consent, data retention, encryption, access control, data breach.",
+      "b2_technology_models": "Algorithm, machine learning, training data, false positive, human oversight; точность и ограничения.",
+      "b2_word_formation": "Word formation: prefixes mis-, un-, in-, over-, under-; suffixes -ity, -ment, -tion; значение и часть речи.",
+      "b2_lecture_structure": "Lecture structure: problem → approach → evidence/example → implication; markers first, however, rather, to sum up.",
+      "b2_listening_stance": "Stance, concession, grounds, qualification; принятие одного аргумента не означает принятия всего тезиса.",
+      "b2_author_stance": "Author stance: concession, criticism, recommendation; preserve the strength of the claim.",
+      "b2_compare_sources": "Compare population, metric, timeframe, method and limitations; distinguish preference from performance.",
+      "b2_report_structure": "Report structure: purpose, findings, limitations, recommendations; precise figures and audience-aware tone.",
+      "b2_faithful_synthesis": "Attribute, combine, qualify; preserve denominators, limitations and unresolved questions."
+    },
+    "steps": {
+      "b2_explain_complex.01": {
+        "instruction": "Хорошее объяснение начинается с того, зачем собеседнику это знать. Затем дай простое определение, конкретный пример и важное ограничение. A backup is a separate copy that helps you recover lost data. Например, если файл случайно удалён, резервная копия может помочь его восстановить. Синхронизация сама по себе не обязательно защищает от удаления: изменение может распространиться на другие устройства. Вместо Do you understand? лучше спросить, что собеседник сделал бы в конкретной ситуации."
+      },
+      "b2_explain_complex.02": {
+        "instruction": "Выбери объяснение, понятное человеку без технической подготовки."
+      },
+      "b2_explain_complex.03": {
+        "instruction": "Объясни по-английски идею на примере, ответь на уточнение и проверь понимание."
+      },
+      "b2_reporting_passive.01": {
+        "instruction": "Reporting passive — пассивная конструкция для передачи чужого сообщения. It is reported that the service is improving и The service is reported to be improving передают одно сообщение двумя способами. Если сообщаемое действие произошло раньше, используем perfect infinitive: The service is reported to have failed yesterday. Важно сохранить источник и степень уверенности: reported не означает confirmed. Для конкретного источника часто яснее сказать According to the report… или The authors report that…"
+      },
+      "b2_reporting_passive.02": {
+        "instruction": "Выбери сообщение о прошлом событии, которое пока не подтверждено."
+      },
+      "b2_reporting_passive.03": {
+        "instruction": "Объясни по-английски, что известно и что пока сообщается со ссылкой на источник."
+      },
+      "b2_passive_modals.01": {
+        "instruction": "В passive with modals после модального глагола ставим be и третью форму глагола. The data must be checked — данные необходимо проверить. The settings can be changed — настройки можно изменить. The report should be reviewed — отчёт стоит проверить. Модальный глагол сохраняет значение: must выражает требование, should рекомендацию, may или can возможность или разрешение в зависимости от контекста. Если важно, кто отвечает за действие, назови исполнителя."
+      },
+      "b2_passive_modals.02": {
+        "instruction": "Выбери формулировку обязательного требования до публикации."
+      },
+      "b2_passive_modals.03": {
+        "instruction": "Объясни по-английски требования и отличи их от разрешений."
+      },
+      "b2_causative_service.01": {
+        "instruction": "Causative have/get помогает сказать, что кто-то выполняет действие для нас. I had my laptop repaired — мне отремонтировали ноутбук; сам я его не ремонтировал. We're getting the report checked — мы организуем проверку отчёта. Если называем исполнителя: I had a technician check the laptop или I got a technician to check it. Обрати внимание на to после get someone. Конструкция have something done может также описывать пережитое событие, например He had his bike stolen; это не означает, что он заказал кражу."
+      },
+      "b2_causative_service.02": {
+        "instruction": "Выбери фразу, из которой понятно, что проверку организовали, а выполнил её другой человек."
+      },
+      "b2_causative_service.03": {
+        "instruction": "Расскажи по-английски, как организовать проверку и кто за что отвечает."
+      },
+      "b2_reporting_verbs.01": {
+        "instruction": "Reporting verbs передают не только содержание, но и характер высказывания. Claim — утверждать, часто без независимого подтверждения; admit — признавать; deny — отрицать; suggest — предлагать или указывать на возможность. Сравни: She claimed that the data were accurate; She admitted making a mistake; She denied changing the results; She suggested checking the records. После suggest обычно подходит -ing или that-clause, а не suggest someone to do. Warn someone against doing something — предостерегать от действия. Не меняй глагол так, чтобы исказить позицию автора."
+      },
+      "b2_reporting_verbs.02": {
+        "instruction": "Выбери точный пересказ слов участника."
+      },
+      "b2_reporting_verbs.03": {
+        "instruction": "Передай по-английски слова исследователя и сохрани их статус."
+      },
+      "b2_participle_clauses.01": {
+        "instruction": "Participle clauses помогают компактно связать два обстоятельства. Looking at the figures, we noticed a discrepancy — рассматривая цифры, мы заметили расхождение. Given more time, the team could investigate further — при наличии времени команда могла бы продолжить проверку. Having checked the figures, we published the report — сначала проверили, затем опубликовали. В таких конструкциях обычно подразумеваемый субъект совпадает с субъектом главной части. Looking at the figures, the report seemed inaccurate — неудачно: отчёт сам не смотрел на цифры. Лучше Looking at the figures, we found the report inaccurate."
+      },
+      "b2_participle_clauses.02": {
+        "instruction": "Выбери предложение, где ясно, кто выполнял действие в начале фразы."
+      },
+      "b2_participle_clauses.03": {
+        "instruction": "Объясни по-английски проблему и предложи ясные варианты."
+      },
+      "b2_reduced_relatives.01": {
+        "instruction": "Reduced relative clauses сокращают некоторые относительные придаточные. People who are waiting outside → people waiting outside. Documents that were submitted yesterday → documents submitted yesterday. Активное описание часто принимает -ing, пассивное — past participle. Но нельзя механически заменять любую конструкцию: People who must attend содержит обязанность, people attending описывает участие, а не обязанность. Если важны время, условие или модальность, лучше оставить полную форму."
+      },
+      "b2_reduced_relatives.02": {
+        "instruction": "Выбери сокращение, которое сохраняет значение пассивной конструкции."
+      },
+      "b2_reduced_relatives.03": {
+        "instruction": "Объясни по-английски сокращение и проверь, сохраняет ли оно исходный смысл."
+      },
+      "b2_relative_prepositions.01": {
+        "instruction": "В relative clauses предлог может стоять в конце: The person I spoke to. Это естественно в разговоре и нейтральном письме. В более формальной речи возможен предлог перед whom или which: The person to whom I spoke; the conditions under which the experiment was conducted. После предлога не используем that: the conditions under that… неверно. В defining clause объектное относительное местоимение иногда опускают, но в non-defining clause с запятыми оно остаётся. Выбирай по ситуации, а не по сложности."
+      },
+      "b2_relative_prepositions.02": {
+        "instruction": "Выбери грамматически корректную формальную фразу для отчёта."
+      },
+      "b2_relative_prepositions.03": {
+        "instruction": "Предложи по-английски два естественных варианта и объясни различие регистра."
+      },
+      "b2_advanced_complements.01": {
+        "instruction": "Сравни продвинутые сочетания gerund и infinitive. I regret sharing the file — я сожалею, что поделился файлом. We regret to inform you — с сожалением сообщаем сейчас. This will mean working late — это повлечёт позднюю работу; I meant to call — я намеревался позвонить. She went on explaining — продолжила объяснение; she went on to explain the next issue — перешла к следующему объяснению. The report needs checking означает, что отчёт нужно проверить; I need to check it — мне нужно проверить его. Смотри, кто выполняет действие и что происходит по времени."
+      },
+      "b2_advanced_complements.02": {
+        "instruction": "Выбери фразу, которая обозначает переход к новой теме, а не продолжение прежней."
+      },
+      "b2_advanced_complements.03": {
+        "instruction": "Передай по-английски последовательность и необходимость действия."
+      },
+      "b2_psychology_evidence.01": {
+        "instruction": "Confirmation bias — предвзятость подтверждения: склонность искать или оценивать сведения в пользу уже имеющихся убеждений. Cognitive load — когнитивная нагрузка; working memory — рабочая память, которая удерживает и обрабатывает информацию на коротком промежутке. Attention span — продолжительность концентрации внимания; mental fatigue — умственное утомление. Эти выражения описывают явления, но сами по себе не позволяют диагностировать человека. The amount of information may increase cognitive load — объём информации может увеличить нагрузку."
+      },
+      "b2_psychology_evidence.02": {
+        "instruction": "Выбери корректное объяснение описанного поведения."
+      },
+      "b2_psychology_evidence.03": {
+        "instruction": "Объясни по-английски два психологических понятия на простых примерах."
+      },
+      "b2_technology_privacy.01": {
+        "instruction": "Reliability — надёжность системы; privacy — конфиденциальность или частная жизнь в зависимости от контекста. User consent — согласие пользователя; data retention — хранение данных в течение определённого срока. Encryption — шифрование, access control — управление доступом. Data breach — нарушение безопасности данных, например раскрытие информации неуполномоченному лицу. Не путай меры защиты с гарантией отсутствия риска: encryption can reduce some risks, but it does not eliminate every risk."
+      },
+      "b2_technology_privacy.02": {
+        "instruction": "Выбери объяснение, которое правильно различает два понятия."
+      },
+      "b2_technology_privacy.03": {
+        "instruction": "Объясни по-английски известные меры и не обещай полной безопасности."
+      },
+      "b2_technology_models.01": {
+        "instruction": "Algorithm — алгоритм; machine learning — машинное обучение, training data — обучающие данные. False positive — ложноположительный результат: система отмечает наличие признака, которого на самом деле нет. Например, обычное письмо ошибочно отмечено как спам. Human oversight — человеческий контроль или надзор. Не говори, что модель всегда понимает причину ошибки; лучше объясни, что известно о результате и какие проверки нужны. A false positive is not evidence that the sender did anything wrong."
+      },
+      "b2_technology_models.02": {
+        "instruction": "Выбери верное употребление false positive."
+      },
+      "b2_technology_models.03": {
+        "instruction": "Объясни по-английски ошибку алгоритма и предложи разумную проверку."
+      },
+      "b2_word_formation.01": {
+        "instruction": "Word formation позволяет связать слова одной семьи. Reliable — надёжный, reliability — надёжность, unreliable — ненадёжный. Assess — оценивать, assessment — оценивание; evaluate — оценивать, evaluation — оценивание. Misinterpret — неверно истолковать, overestimate — переоценить, underestimate — недооценить. Inaccurate — неточный, ineffective — неэффективный. Приставки не свободно взаимозаменяемы: unreliable, но inaccurate. Смотри на грамматическое место: после a need for обычно нужна именная группа, после is может быть прилагательное."
+      },
+      "b2_word_formation.02": {
+        "instruction": "Выбери подходящую форму по значению и части речи."
+      },
+      "b2_word_formation.03": {
+        "instruction": "Выбери слово, передающее завышенную оценку."
+      },
+      "b2_word_formation.04": {
+        "instruction": "Объясни по-английски значения и предложи естественные фразы."
+      },
+      "b2_lecture_structure.01": {
+        "instruction": "В докладе сначала попробуй понять общий вопрос, затем отмечай, для чего говорящий вводит каждый фрагмент. First может открывать этап, however — ограничение, for example — иллюстрацию, rather — уточнённую альтернативу, to sum up — итог. Переход не всегда выражен отдельным словом. Слушай смысловые связи и не принимай пример за основной вывод. Сейчас будет знакомый учебный пример, а новый фрагмент появится после фазы."
+      },
+      "b2_lecture_structure.02": {
+        "instruction": "Послушай и повтори весь учебный фрагмент, делая естественные паузы между смысловыми группами."
+      },
+      "b2_lecture_structure.03": {
+        "instruction": "Послушай знакомый фрагмент и выбери последовательность этапов оценки."
+      },
+      "b2_listening_stance.01": {
+        "instruction": "При аудировании аргумента отмечай отдельно тезис, основание, уступку и границу согласия. I accept that online meetings save time, but that doesn't make them suitable for every decision. Говорящий признаёт экономию времени, но не универсальность метода. May, probably, not necessarily и so far важны: они меняют силу утверждения. Сначала разберём знакомый пример, а затем проверим понимание на новом монологе в дополнительной практике."
+      },
+      "b2_listening_stance.02": {
+        "instruction": "Послушай и повтори весь учебный фрагмент, делая естественные паузы между смысловыми группами."
+      },
+      "b2_listening_stance.03": {
+        "instruction": "Послушай знакомый аргумент и выбери позицию говорящего с учётом уступки."
+      },
+      "b2_author_stance.01": {
+        "instruction": "Авторская позиция — не обязательно первое утверждение текста. Уступка признаёт часть аргумента, затем however, yet или rather than могут показать ограничение и рекомендацию. В пересказе сохраняй оба элемента: The author accepts X but argues Y. Не превращай осторожное should retain в требование полностью отказаться от технологии."
+      },
+      "b2_author_stance.02": {
+        "instruction": "Прочитай текст и выбери полное описание позиции автора."
+      },
+      "b2_author_stance.03": {
+        "instruction": "Передай по-английски позицию автора, уступку и рекомендацию."
+      },
+      "b2_compare_sources.01": {
+        "instruction": "При сравнении источников сначала установи, что именно каждый измеряет, кого охватывает и как собирались данные. Процент предпочтений сотрудников нельзя напрямую сравнить с процентом изменения сроков выполнения проекта. Оба показателя могут быть верны одновременно. Укажи ограничения: добровольный опрос может быть нерепрезентативным, а данные двух команд без учёта сложности задач не устанавливают причину изменения сроков."
+      },
+      "b2_compare_sources.02": {
+        "instruction": "Прочитай оба источника и выбери корректное сравнение."
+      },
+      "b2_compare_sources.03": {
+        "instruction": "Сопоставь источники по-английски и объясни ограничения."
+      },
+      "b2_report_structure.01": {
+        "instruction": "Отчёт начинается с цели: This report summarises the results of a pilot. Затем findings — наблюдаемые результаты, limitations — ограничения, recommendations — действия. Если 30 из 40 участников справились без помощи, так и напиши; не утверждай, что новый вариант лучше старого, если сравнения не было. Рекомендация должна следовать из данных: Compare the two versions using similar tasks. В учебном примере разберём структуру; самостоятельный текст будет отдельным заданием."
+      },
+      "b2_report_structure.02": {
+        "instruction": "Выбери подходящий итог для отчёта по указанным данным."
+      },
+      "b2_report_structure.03": {
+        "instruction": "Объясни результаты по-английски, назови ограничение и рекомендацию. Это устная подготовка, не оценка письменного отчёта."
+      },
+      "b2_faithful_synthesis.01": {
+        "instruction": "Mediation — передача и объяснение содержания другому человеку. При синтезе нескольких источников не складывай несопоставимые проценты. Укажи, откуда взята каждая цифра и что измеряли. Если 70 из 100 опрошенных предпочитают новый дизайн, а 8 из 20 тестировщиков не нашли настройки, это разные группы и задачи. Отсутствие базового сравнения ограничивает выводы. В конце сформулируй вопрос, который поможет принять решение. Не выдумывай консенсус или причинность."
+      },
+      "b2_faithful_synthesis.02": {
+        "instruction": "Выбери точный нейтральный синтез для команды."
+      },
+      "b2_faithful_synthesis.03": {
+        "instruction": "Устно объясни по-английски источники и их ограничения; самостоятельный письменный синтез будет отдельным заданием."
+      }
+    }
+  },
+  "fixtures": {
+    "b2_explain_complex.03": [
+      "A backup is a separate copy that lets you recover a file if the original is lost or damaged.",
+      "If you delete a file on one synced device, the deletion may be copied to the other device as well.",
+      "You could keep a separate dated copy of your important documents, so you can restore yesterday's version if today's file is damaged.",
+      "Try restoring a copy of a non-important test file. If you accidentally delete the original, which copy would you use?"
+    ],
+    "b2_reporting_passive.03": [
+      "The system is reported to have failed yesterday, but the investigation is still ongoing.",
+      "Not yet. We have a report of a failure, but no confirmed findings.",
+      "According to the initial report, the system may have failed yesterday. We'll need the investigation results to confirm what happened."
+    ],
+    "b2_passive_modals.03": [
+      "Personal data must be removed and the figures must be checked before publication.",
+      "Yes, the draft can be changed before publication.",
+      "The figures should be reviewed by someone who understands the original data."
+    ],
+    "b2_causative_service.03": [
+      "I'm going to have the terminology checked by a specialist.",
+      "We can get a colleague to check the formatting while the specialist reviews the terminology.",
+      "No. We're arranging the checks now; approval hasn't been given yet."
+    ],
+    "b2_reporting_verbs.03": [
+      "She admitted making an error in the first calculation.",
+      "No. She suggested repeating the analysis; she didn't guarantee the outcome.",
+      "The researcher acknowledged an error and recommended a new analysis. The final findings have not yet been confirmed."
+    ],
+    "b2_participle_clauses.03": [
+      "It sounds as if the conclusion reviewed the evidence, rather than the people who wrote it.",
+      "Having reviewed the evidence, we found the conclusion weak.",
+      "Yes. 'After we reviewed the evidence, we found the conclusion weak' is clear and avoids ambiguity."
+    ],
+    "b2_reduced_relatives.03": [
+      "Yes: 'participants waiting outside'.",
+      "You can write 'forms completed yesterday'.",
+      "No, that would lose the obligation. I'd keep 'participants who must attend' if attendance is mandatory."
+    ],
+    "b2_relative_prepositions.03": [
+      "You could write 'the colleague with whom I discussed the project'.",
+      "It's correct, but I'd usually say 'the colleague I discussed the project with' in conversation.",
+      "I'd describe 'the conditions under which the trial was conducted' and then list the actual conditions."
+    ],
+    "b2_advanced_complements.03": [
+      "No. After describing the problem, she went on to explain the proposed solution.",
+      "It would mean spending more time on testing.",
+      "Not yet. The report needs checking before we send it."
+    ],
+    "b2_psychology_evidence.03": [
+      "Long instructions may increase cognitive load because people have to hold and process more information at once.",
+      "That's confirmation bias: for example, reading only reviews that agree with what you already believe.",
+      "We could split the instructions into shorter steps and test whether users complete tasks with fewer errors."
+    ],
+    "b2_technology_privacy.03": [
+      "No. Encryption protects the contents, whereas data retention describes how long the files are stored.",
+      "The stated retention period is thirty days.",
+      "No. Encryption and access control reduce certain risks, but they cannot guarantee that no breach will ever occur."
+    ],
+    "b2_technology_models.03": [
+      "It looks like a false positive: the filter classified a legitimate message as spam. We don't know why it made that decision.",
+      "Possibly. Training data can influence what patterns a model learns, but we would need more evidence to identify the cause.",
+      "Users should be able to review flagged messages and correct mistakes; human oversight is useful when the decision matters."
+    ],
+    "b2_word_formation.04": [
+      "The noun is 'reliability', as in 'We need to assess the reliability of the data'.",
+      "You could say 'I misinterpreted the figures'.",
+      "We overestimated demand; our estimate was higher than the actual number of visitors."
+    ],
+    "b2_author_stance.03": [
+      "No. The author acknowledges that automation makes routine requests faster.",
+      "Users with unusual needs may struggle because the system replaces a conversation with rigid choices.",
+      "The organisation should retain a route to human support rather than abandoning automation altogether."
+    ],
+    "b2_compare_sources.03": [
+      "Source A measures employee preferences, while source B measures changes in project completion times.",
+      "Not necessarily. Employees may prefer remote work even if some projects take longer.",
+      "The survey was voluntary, and the project data cover only two teams without accounting for project complexity.",
+      "I'd compare similar projects across more teams and collect representative feedback from employees with different roles."
+    ],
+    "b2_report_structure.03": [
+      "The aim was to assess how easily users could complete the new form.",
+      "Thirty out of forty users completed the form independently; ten requested clarification.",
+      "Not yet, because we have no comparable data for the previous form.",
+      "We should compare both versions on similar tasks and investigate the points where users needed clarification."
+    ],
+    "b2_faithful_synthesis.03": [
+      "Seventy out of a hundred surveyed users preferred the new layout.",
+      "No. In a separate usability test, eight of twenty participants failed to find the settings.",
+      "We cannot establish overall improvement because no baseline was recorded.",
+      "How does the success rate for finding settings compare with the previous layout under similar conditions?"
+    ]
+  },
+  "transfers": [
+    {
+      "id": "b2.transfer.02.lecture",
+      "kind": "listening",
+      "outcome": "en.b2.listening.01.o02",
+      "instruction": "Послушай новый фрагмент доклада. Выбери последовательность предложенного анализа.",
+      "audio": "First, identify which residents cannot use the current service. Next, test a simpler form with that group. Finally, compare successful and unsuccessful attempts before expanding it. Faster processing is useful, but it is not the only measure of access.",
+      "options": [
+        "Identify excluded users, test a simpler form, then compare both successful and unsuccessful attempts.",
+        "Measure processing speed, expand immediately, then ask users for feedback.",
+        "Ask current users about satisfaction and replace all other measures."
+      ],
+      "answer": "Identify excluded users, test a simpler form, then compare both successful and unsuccessful attempts.",
+      "feedback": "Сначала определить исключённую группу, затем протестировать форму и сопоставить успешные и неуспешные попытки."
+    },
+    {
+      "id": "b2.transfer.02.stance",
+      "kind": "listening",
+      "outcome": "en.b2.listening.01.o03",
+      "instruction": "Послушай новый аргумент. Выбери позицию говорящего, включая то, что он признаёт.",
+      "audio": "The new scheduling tool has reduced routine administration, which is encouraging. My concern is that staff with unusual shifts may still need individual support. I would keep the tool, but review those cases before making it the only way to arrange shifts.",
+      "options": [
+        "Keep the tool while reviewing unusual shifts before making it the only option.",
+        "Remove the tool because it has not reduced administration.",
+        "Make the tool compulsory immediately because all staff benefit equally."
+      ],
+      "answer": "Keep the tool while reviewing unusual shifts before making it the only option.",
+      "feedback": "Говорящий признаёт экономию административной работы, но предлагает проверить случаи нестандартных смен до обязательного внедрения."
+    },
+    {
+      "id": "b2.transfer.02.report",
+      "kind": "writing",
+      "outcome": "en.b2.writing.01.o03",
+      "instruction": "Напиши краткий самостоятельный отчёт на английском (примерно 100–120 слов, не более 1000 символов). Укажи цель, результаты, ограничение и рекомендации. Это сокращённая учебная практика, а не полный экзаменационный отчёт.",
+      "stimulus": "Pilot: 50 visitors tried an online appointment form. 36 completed it independently, 9 asked for help, 5 abandoned it. No data from the old form were collected. Write a report for the service manager.",
+      "criteria": [
+        {
+          "id": "purpose",
+          "label": "Укажи цель.",
+          "rubric": "Определяет цель пилота: проверить использование новой формы записи."
+        },
+        {
+          "id": "findings",
+          "label": "Передай результаты.",
+          "rubric": "Точно сообщает 36 самостоятельных завершений, 9 запросов помощи, 5 отказов из 50; не объединяет группы неправомерно."
+        },
+        {
+          "id": "limitation",
+          "label": "Назови ограничение.",
+          "rubric": "Отмечает отсутствие данных старой формы; не утверждает сравнительное улучшение."
+        },
+        {
+          "id": "recommendation",
+          "label": "Предложи следующий шаг.",
+          "rubric": "Предлагает конкретную сравнительную проверку и/или выяснение причин затруднений; текст структурирован и уместен для руководителя."
+        }
+      ],
+      "review_tip": "Раздели findings, limitations и recommendations. Проверь числа и не выдавай предполагаемое улучшение за факт."
+    },
+    {
+      "id": "b2.transfer.02.synthesis",
+      "kind": "writing",
+      "outcome": "en.b2.pragmatics.02.o01",
+      "instruction": "Напиши нейтральное резюме на английском (80–110 слов, не более 1000 символов) и один вопрос для следующей проверки. Не смешивай источники и не придумывай причин.",
+      "stimulus": "Source A: 54/80 survey respondents prefer digital tickets. Source B: 6/15 visitors in a separate test could not retrieve a digital ticket without help. Source C: no comparison with paper tickets has been made. Write for the event organiser.",
+      "criteria": [
+        {
+          "id": "survey",
+          "label": "Передай опрос.",
+          "rubric": "Сохраняет 54 из 80, именно предпочтение цифровых билетов, с атрибуцией опросу."
+        },
+        {
+          "id": "test",
+          "label": "Передай отдельный тест.",
+          "rubric": "Сохраняет 6 из 15, невозможность получить билет без помощи, отделяет тест от опроса."
+        },
+        {
+          "id": "limits",
+          "label": "Сохрани ограничение.",
+          "rubric": "Отмечает отсутствие сравнения с бумажными билетами; не делает причинного или общего вывода об улучшении."
+        },
+        {
+          "id": "question",
+          "label": "Предложи вопрос.",
+          "rubric": "Формулирует конкретный вопрос для сравнительной проверки доступности или успешности получения билета; тон нейтральный."
+        }
+      ],
+      "review_tip": "Используй According to the survey и In a separate test; явно назови неизвестное и вопрос для проверки."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "b2_explain_technology",
+      "title": "Объяснить технологию без жаргона",
+      "intro": "Выбери знакомую технологию и объясни её человеку без технической подготовки. Можно уточнять вопросы и приводить аналогии.",
+      "lessons": [
+        "b2_explain_complex",
+        "b2_causative_service",
+        "b2_technology_models"
+      ],
+      "opening": "Could you explain how that technology works, as if I were completely new to it?",
+      "role": "Нетехнический знакомый. Проси понятный пример, задавай один естественный уточняющий вопрос, если нужно. Не выдумывай детали технологии, которую выбрал ученик. При необходимости уточни, что речь идёт о гипотезе.",
+      "words": "for example, in other words, backup, false positive, human oversight, limitation"
+    },
+    {
+      "id": "b2_privacy_discussion",
+      "title": "Конфиденциальность и надёжность сервиса",
+      "intro": "Обсудим вымышленное приложение: что известно о хранении данных, а что ещё нужно выяснить.",
+      "lessons": [
+        "b2_passive_modals",
+        "b2_technology_privacy",
+        "b2_technology_models"
+      ],
+      "opening": "Our fictional app stores encrypted files for thirty days. What would you want to know before using it?",
+      "role": "Разработчик вымышленного сервиса. Известно только: шифрование, 30 дней хранения, доступ ограничен. Механизм удаления и результаты аудита неизвестны. Не обещай абсолютной безопасности и не запрашивай реальные данные. Реагируй на вопросы и аргументы.",
+      "words": "user consent, data retention, encryption, access control, reliability, must be checked"
+    },
+    {
+      "id": "b2_media_analysis",
+      "title": "Разобрать спорный заголовок",
+      "intro": "Обсудим вымышленную новость и определим, где факт, сообщение источника и интерпретация.",
+      "lessons": [
+        "b2_reporting_passive",
+        "b2_reporting_verbs",
+        "b2_author_stance"
+      ],
+      "opening": "A headline claims that a new booking system is twice as effective. What exactly would you want to check?",
+      "role": "Собеседник. Вымышленный источник сообщил, что типовые заявки обрабатываются быстрее, но доступность для необычных запросов не измерялась. Других цифр нет. Сохраняй атрибуцию, не добавляй выдуманные доказательства.",
+      "words": "is reported to, claim, acknowledge, evidence, concession, misleading, limitation"
+    },
+    {
+      "id": "b2_sources_briefing",
+      "title": "Сравнить источники и дать рекомендацию",
+      "intro": "Представь, что нужно кратко объяснить руководителю, что показывают разные данные и какой следующий шаг разумен.",
+      "lessons": [
+        "b2_compare_sources",
+        "b2_report_structure",
+        "b2_faithful_synthesis"
+      ],
+      "opening": "We have a survey showing strong support for a new service, but a small usability test found problems. How would you brief the manager?",
+      "role": "Руководитель вымышленного проекта. Опрос: 60 из 90 предпочитают новый сервис. Отдельный тест: 5 из 12 не завершили задачу без помощи. Данных прежней версии нет. Проси объяснить отличия, не навязывай вывод, не выдавай отсутствие данных за доказательство.",
+      "words": "source, denominator, finding, limitation, recommendation, not directly comparable"
+    }
+  ],
+  "limitations": [
+    "Familiar synthesized monologues are formative listening only; unseen monologues are optional transfer. No multi-speaker reviewed audio or independent acoustic claim.",
+    "Writing and mediation choices are scaffolded; separate original writing transfer is required. The current 1000-character contract limits report length."
+  ],
+  "route_sha256": "736768f2ab5251f4578efcbe8e2f88405c9c1bdf6f02b9292f4ec4bbc187404b"
+}

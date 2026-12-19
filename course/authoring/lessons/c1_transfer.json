@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "level": "C1",
+  "phases": {
+    "c1.phase.01": [
+      {
+        "id": "c1.transfer.01.subtext",
+        "kind": "listening",
+        "outcome": "en.c1.listening.02.o01",
+        "instruction": "Послушай новое сообщение. Выбери наиболее обоснованное прочтение отношения и подразумеваемого действия. Ориентируйся на контекст и слова, не угадывай эмоцию.",
+        "audio": "That's helpful, another amendment to the programme. The printers have already produced two hundred copies, and the speakers have received the original timings. I'd prefer to establish which changes are essential before asking for a reprint.",
+        "options": [
+          "The speaker is certainly pleased and asks for an immediate reprint.",
+          "The speaker probably finds the amendment inconvenient and wants to establish essential changes before reprinting.",
+          "The speaker confirms that nothing has been printed."
+        ],
+        "answer": "The speaker probably finds the amendment inconvenient and wants to establish essential changes before reprinting.",
+        "feedback": "Говорящий, вероятно, считает изменение неудобным: уже напечатаны двести экземпляров, а выступающие получили расписание. Он хочет уточнить необходимые изменения до перепечатки. Эмоция не установлена."
+      },
+      {
+        "id": "c1.transfer.01.qualified_brief",
+        "kind": "writing",
+        "outcome": "en.c1.grammar.02.o01",
+        "instruction": "Напиши по-английски краткую записку руководителю (100–130 слов, не более 1000 символов). Отдели факт от возможной причины и прогноза; предложи следующий шаг.",
+        "stimulus": "After a new help page was published, support requests fell from 90 to 65 in one month. During the same period, the service had fewer users and changed its contact form. No comparison with a control group exists.",
+        "criteria": [
+          {
+            "id": "fact",
+            "label": "Сохрани наблюдаемые данные.",
+            "rubric": "Указывает снижение обращений с 90 до 65 за месяц без подмены показателя."
+          },
+          {
+            "id": "uncertainty",
+            "label": "Вырази степень уверенности.",
+            "rubric": "Использует уместное смягчение причинного вывода, учитывает меньшее число пользователей и изменение формы."
+          },
+          {
+            "id": "forecast",
+            "label": "Ограничь прогноз.",
+            "rubric": "Не заявляет, что эффект сохранится или страница доказанно вызвала снижение."
+          },
+          {
+            "id": "next_step",
+            "label": "Предложи проверку.",
+            "rubric": "Предлагает сравнение с подходящими данными или оценку обращений относительно числа пользователей."
+          }
+        ],
+        "review_tip": "Проверь, что числовые факты остались фактами, а объяснение и прогноз обозначены как неопределённые."
+      },
+      {
+        "id": "c1.transfer.01.reporting",
+        "kind": "writing",
+        "outcome": "en.c1.grammar.02.o02",
+        "instruction": "Напиши по-английски нейтральное сообщение о двух источниках (80–110 слов, до 1000 символов). Не приписывай ни одной стороне недоказанные намерения.",
+        "stimulus": "A provider says its new booking system handles all requests within a day. An independent review lists eight unresolved cases older than two days; it did not investigate why they were delayed.",
+        "criteria": [
+          {
+            "id": "attribution",
+            "label": "Укажи источники.",
+            "rubric": "Точно передаёт заявление поставщика и отдельно вывод независимой проверки."
+          },
+          {
+            "id": "distance",
+            "label": "Сохрани дистанцию от утверждений.",
+            "rubric": "Не выдаёт заявление поставщика за подтверждённый факт и не обвиняет его во лжи."
+          },
+          {
+            "id": "limitation",
+            "label": "Укажи ограничение.",
+            "rubric": "Сохраняет восемь случаев старше двух дней и неизвестность причин задержки."
+          },
+          {
+            "id": "next_step",
+            "label": "Предложи уточнение.",
+            "rubric": "Запрашивает объяснение расхождения или дополнительную проверку."
+          }
+        ],
+        "review_tip": "Проверь reporting verbs и не добавляй оценки, которых нет в источниках."
+      },
+      {
+        "id": "c1.transfer.01.implicit_reply",
+        "kind": "writing",
+        "outcome": "en.c1.pragmatics.01.o01",
+        "instruction": "Объясни по-английски вероятный подтекст сообщения и напиши нейтральный ответ, решающий проблему (до 1000 символов).",
+        "stimulus": "A colleague was given three different sets of instructions for a delivery. Message: Wonderful, yet another update. I'll hold off contacting the courier until someone confirms which address we're using.",
+        "criteria": [
+          {
+            "id": "interpretation",
+            "label": "Объясни вероятный подтекст.",
+            "rubric": "Указывает возможное недовольство повторными изменениями и сомнение в актуальности адреса, не выдавая это за установленную эмоцию."
+          },
+          {
+            "id": "evidence",
+            "label": "Назови признаки.",
+            "rubric": "Опирается на yet another update и намерение подождать с обращением к курьеру."
+          },
+          {
+            "id": "response",
+            "label": "Ответь конструктивно.",
+            "rubric": "Предлагает подтвердить адрес или согласовать срок подтверждения до обращения к курьеру; не приписывает эмоцию и не обвиняет коллегу."
+          }
+        ],
+        "review_tip": "Отдели вероятную интерпретацию от фактов и ответь на практическую потребность коллеги."
+      }
+    ],
+    "c1.phase.02": [
+      {
+        "id": "c1.transfer.02.implicit_link",
+        "kind": "listening",
+        "outcome": "en.c1.listening.02.o03",
+        "instruction": "Послушай новый фрагмент доклада. Выбери возможную связь двух наблюдений и сохрани ограничение причинного вывода.",
+        "audio": "The library's new booking tool reduced the time recorded for completed bookings. Meanwhile, staff reported more requests for help before booking began. Those requests were not included in the timing figures. We need to look at the entire journey before judging the change.",
+        "options": [
+          "The tool certainly caused all requests for help.",
+          "The recorded time improved for completed bookings, but difficulties before booking may be excluded; overall access remains unclear.",
+          "The library has established that no visitors needed help."
+        ],
+        "answer": "The recorded time improved for completed bookings, but difficulties before booking may be excluded; overall access remains unclear.",
+        "feedback": "Время завершённых записей сократилось, но обращения до начала записи не включались в измерение. Возможен пробел в оценке доступности; причинность и общий эффект не установлены."
+      },
+      {
+        "id": "c1.transfer.02.compare_methods",
+        "kind": "writing",
+        "outcome": "en.c1.reading.02.o01",
+        "instruction": "Напиши по-английски сравнительную заметку (90–120 слов, до 1000 символов): вклад каждого источника, ограничения и следующий вопрос.",
+        "stimulus": "A: A six-week randomised trial with 80 volunteers found higher attendance after flexible scheduling. No attendance after the trial was measured. B: Interviews with 15 former participants in another programme describe uncertainty about changing work shifts. Only people who stopped attending were interviewed.",
+        "criteria": [
+          {
+            "id": "methods",
+            "label": "Различи типы свидетельств.",
+            "rubric": "Сохраняет контролируемый дизайн, 80 добровольцев и шесть недель; интервью 15 выбывших из другой программы."
+          },
+          {
+            "id": "limitations",
+            "label": "Укажи ограничения.",
+            "rubric": "Отмечает отсутствие данных после испытания и выборку интервью; не делает универсальный вывод."
+          },
+          {
+            "id": "compatibility",
+            "label": "Объясни совместимость.",
+            "rubric": "Показывает, что гибкость может улучшать посещение и одновременно отдельные люди испытывают трудности, не приписывая причинность интервью."
+          },
+          {
+            "id": "next_question",
+            "label": "Предложи следующий вопрос.",
+            "rubric": "Предлагает проверить посещение после испытания и опыт разных участников."
+          }
+        ],
+        "review_tip": "Сравни вопросы, группы и горизонты, а не просто рейтинг источников."
+      },
+      {
+        "id": "c1.transfer.02.contradictory",
+        "kind": "writing",
+        "outcome": "en.c1.reading.02.o02",
+        "instruction": "Напиши по-английски синтез трёх источников (110–150 слов, до 1600 символов). Сохрани различия показателей, времени и групп.",
+        "word_range": [
+          110,
+          150
+        ],
+        "stimulus": "A: A station reports 20% more weekend entries after a fare change. B: Interviews with commuters describe higher weekday costs for some routes. C: A travel survey reports fewer car journeys but unchanged total weekday trips. The three sources cover different periods and populations.",
+        "criteria": [
+          {
+            "id": "fidelity",
+            "label": "Сохрани три источника.",
+            "rubric": "Точно передаёт +20% входов в выходные, опыт более дорогих поездок по некоторым маршрутам в будни, меньше поездок на машине и неизменное число поездок в будни."
+          },
+          {
+            "id": "differences",
+            "label": "Объясни расхождение.",
+            "rubric": "Различает временные периоды, показатели и группы, не суммирует числа."
+          },
+          {
+            "id": "synthesis",
+            "label": "Сформулируй общий вывод.",
+            "rubric": "Предлагает совместимое объяснение без утверждения установленного общего эффекта."
+          },
+          {
+            "id": "data",
+            "label": "Назови необходимые данные.",
+            "rubric": "Предлагает сопоставимые данные о поездках, стоимости и группах до принятия решения."
+          }
+        ],
+        "review_tip": "Сохрани источниковые различия в едином аргументе."
+      },
+      {
+        "id": "c1.transfer.02.full_report",
+        "kind": "writing",
+        "outcome": "en.c1.writing.01.o01",
+        "instruction": "Напиши полноценный отчёт на английском для правления (240–320 слов, до 4000 символов): цель, результаты, интерпретация, ограничения, рекомендация и критерии следующего этапа.",
+        "word_range": [
+          240,
+          320
+        ],
+        "stimulus": "A community education provider tested a new online practice platform with 72 volunteers. 54 said flexible access helped them practise; 21 reported difficulty getting feedback; these groups may overlap. The trial lasted four weeks and did not compare progress with the existing programme. The provider is considering replacing its current practice sessions.",
+        "criteria": [
+          {
+            "id": "findings",
+            "label": "Точно передай данные.",
+            "rubric": "Сохраняет 72 добровольца, 54 и 21, возможное пересечение, четыре недели; не выдаёт самоотчёт за измеренный рост навыка."
+          },
+          {
+            "id": "interpretation",
+            "label": "Оцени интерпретацию и ограничения.",
+            "rubric": "Отличает пользу гибкого доступа от качества обратной связи, отмечает отсутствие сравнительных данных и ограничения выборки/срока."
+          },
+          {
+            "id": "recommendation",
+            "label": "Предложи решение и критерии.",
+            "rubric": "Предлагает реалистичный вариант и измеримые критерии следующей проверки (сопоставимый прогресс, обратная связь, доступ), не заявляя доказанного превосходства."
+          },
+          {
+            "id": "organisation",
+            "label": "Структура, регистр и развитие.",
+            "rubric": "Развёрнутый отчёт с ясной целью, логичным переходом от данных к рекомендациям и профессиональным регистром. Развивает аргументацию, не ограничивается несколькими отдельными фразами."
+          }
+        ],
+        "review_tip": "Проверь, что отчёт отвечает на вопрос правления, сохраняет ограничения и позволяет понять, что именно следует делать."
+      },
+      {
+        "id": "c1.transfer.02.full_essay",
+        "kind": "writing",
+        "outcome": "en.c1.writing.01.o03",
+        "instruction": "Напиши аргументированное эссе на английском (260–330 слов, до 4000 символов). Определи критерии, развивай аргументы, представь сильное возражение и ответ, обозначь условие пересмотра позиции.",
+        "word_range": [
+          260,
+          330
+        ],
+        "stimulus": "Should employers make all internal productivity dashboards visible to employees? Consider accountability, privacy and possible incentives to optimise the indicators rather than the work. No empirical data are supplied.",
+        "criteria": [
+          {
+            "id": "position",
+            "label": "Определи критерии и тезис.",
+            "rubric": "Формулирует ясную позицию, объясняет критерии прозрачности, конфиденциальности или справедливого использования показателей."
+          },
+          {
+            "id": "development",
+            "label": "Развивай аргументы и примеры.",
+            "rubric": "Обосновывает позицию, использует правдоподобные гипотетические примеры и не выдумывает эмпирические данные."
+          },
+          {
+            "id": "counterargument",
+            "label": "Представь сильное возражение.",
+            "rubric": "Честно рассматривает существенное возражение и отвечает на него, сохраняя ограничение или компромисс."
+          },
+          {
+            "id": "coherence",
+            "label": "Связность, стиль и вывод.",
+            "rubric": "Развёрнутый логически связный текст, уместные переходы и регистр, вывод с условиями, при которых позиция изменилась бы."
+          }
+        ],
+        "review_tip": "Проверь, что каждый переход отражает реальное отношение между мыслями и вывод следует из аргументов."
+      },
+      {
+        "id": "c1.transfer.02.mediation",
+        "kind": "writing",
+        "outcome": "en.c1.pragmatics.02.o02",
+        "instruction": "Напиши нейтральное резюме на английском для руководителя (100–140 слов, до 1600 символов). Сохрани разные типы свидетельств и предложи следующий шаг.",
+        "word_range": [
+          100,
+          140
+        ],
+        "stimulus": "A: A controlled eight-week trial found that optional practice sessions increased task completion. B: Interviews with people who withdrew describe difficulty fitting sessions around work. C: Administrative records show increased bookings, but do not distinguish attendance from reservations. No later skill retention was measured.",
+        "criteria": [
+          {
+            "id": "source_status",
+            "label": "Сохрани статус источников.",
+            "rubric": "Различает контролируемый результат, самоотчёты выбывших и административные брони."
+          },
+          {
+            "id": "limitations",
+            "label": "Сохрани ограничения.",
+            "rubric": "Не приравнивает брони к посещению, выполнение задач к долгосрочному навыку или интервью к опыту всех."
+          },
+          {
+            "id": "synthesis",
+            "label": "Синтезируй для решения.",
+            "rubric": "Объединяет данные вокруг вопроса о полезности и доступности дополнительных занятий; не пересказывает механически и не утверждает доказанную причинность за пределами испытания."
+          },
+          {
+            "id": "next_step",
+            "label": "Предложи разумную проверку.",
+            "rubric": "Предлагает сравнить посещение, выполнение и удержание навыка и учитывать графики работы."
+          }
+        ],
+        "review_tip": "Резюме должно быть понятно руководителю и точно сохранять статус каждого источника."
+      }
+    ],
+    "c1.phase.03": [
+      {
+        "id": "c1.transfer.03.proposal",
+        "kind": "writing",
+        "outcome": "en.c1.writing.01.o02",
+        "instruction": "Напиши для управляющего совета предложение: обоснуй ограниченный пилот, ресурсы, показатели успеха и неопределённость спроса. 220–300 слов. До 4000 символов.",
+        "stimulus": "A community centre has 60 unused room-hours per week. A survey of 80 existing visitors found that 46 would consider evening workshops; non-visitors were not surveyed. The centre has funds for a six-week trial, but no additional permanent staff.",
+        "criteria": [
+          {
+            "id": "fidelity",
+            "label": "Сохрани исходные факты.",
+            "rubric": "Сохраняет все существенные факты и не обобщает опрос на всех жителей."
+          },
+          {
+            "id": "limitations",
+            "label": "Учти условия и ограничения.",
+            "rubric": "Предлагает реалистичный шестинедельный пилот с учётом персонала."
+          },
+          {
+            "id": "development",
+            "label": "Выполни задачу.",
+            "rubric": "Определяет измеримые критерии, включая спрос и ресурсную нагрузку."
+          },
+          {
+            "id": "organisation",
+            "label": "Проверь структуру и язык.",
+            "rubric": "Использует ясную структуру и подходящий деловой регистр."
+          }
+        ],
+        "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату.",
+        "word_range": [
+          220,
+          300
+        ]
+      },
+      {
+        "id": "c1.transfer.03.two_audiences",
+        "kind": "writing",
+        "outcome": "en.c1.writing.02.o01",
+        "instruction": "Напиши два сообщения по 70–100 слов: технической команде и пользователям сервиса. Сохрани одни факты и степень уверенности, изменяя только подачу. Всего 140–200 слов, до 4000 символов.",
+        "stimulus": "An update changed how draft bookings are cached. Some draft bookings have disappeared from the display, but server records remain available. The team is testing recovery steps; the time for full recovery is not confirmed.",
+        "criteria": [
+          {
+            "id": "fidelity",
+            "label": "Сохрани исходные факты.",
+            "rubric": "Оба текста передают сбой отображения и наличие серверных записей."
+          },
+          {
+            "id": "limitations",
+            "label": "Учти условия и ограничения.",
+            "rubric": "Не гарантирует восстановление и не придумывает срок."
+          },
+          {
+            "id": "development",
+            "label": "Выполни задачу.",
+            "rubric": "Технический текст сохраняет релевантные детали; пользовательский объясняет последствия понятным языком."
+          },
+          {
+            "id": "organisation",
+            "label": "Проверь структуру и язык.",
+            "rubric": "Два сообщения явно разделены."
+          }
+        ],
+        "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату.",
+        "word_range": [
+          140,
+          200
+        ]
+      },
+      {
+        "id": "c1.transfer.03.editing",
+        "kind": "writing",
+        "outcome": "en.c1.writing.02.o02",
+        "instruction": "Отредактируй фрагмент, сохранив подтверждённые факты, убрав необоснованный вывод, повтор и нарушение параллелизма. Кратко объясни два изменения по-английски.",
+        "stimulus": "The online form reduced average processing time among completed submissions, and this improvement was a very good improvement. However, the study excluded abandoned applications. This proves it is accessible to everyone, although that was not measured. The next step is reviewing abandoned applications and to interview applicants.",
+        "criteria": [
+          {
+            "id": "fidelity",
+            "label": "Сохрани исходные факты.",
+            "rubric": "Сохраняет улучшение времени только среди завершённых заявок."
+          },
+          {
+            "id": "limitations",
+            "label": "Учти условия и ограничения.",
+            "rubric": "Сохраняет исключение незавершённых заявок и отсутствие доказательства универсального доступа."
+          },
+          {
+            "id": "development",
+            "label": "Выполни задачу.",
+            "rubric": "Исправляет повтор и параллельность последнего предложения."
+          },
+          {
+            "id": "organisation",
+            "label": "Проверь структуру и язык.",
+            "rubric": "Объясняет изменения, не добавляя новых результатов."
+          }
+        ],
+        "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату."
+      }
+    ],
+    "c1.phase.04": [
+      {
+        "id": "c1.transfer.04.precision",
+        "kind": "writing",
+        "outcome": "en.c1.grammar.06.o01",
+        "instruction": "Напиши по-английски записку для руководителя (100–140 слов, до 1600 символов). Объясни, что произошло, чего теперь нельзя установить, и предложи действие. Выбирай конструкции самостоятельно; названия правил не подсказываются.",
+        "word_range": [
+          100,
+          140
+        ],
+        "stimulus": "Last year's volunteer records were incomplete. This year, 68 of 90 participants attended the final session; no earlier comparable rate is available. Participants reported that the revised schedule was helpful, but no controlled comparison was made. The director wants to claim that the revised schedule caused the higher attendance.",
+        "criteria": [
+          {
+            "id": "meaning",
+            "label": "Сохрани временную логику.",
+            "rubric": "Связывает прошлую неполноту записей с нынешней невозможностью сравнения; точно передаёт 68 из 90."
+          },
+          {
+            "id": "precision",
+            "label": "Сохрани степень уверенности.",
+            "rubric": "Не выводит причинность из самоотчётов и не утверждает рост без прошлой сопоставимой доли."
+          },
+          {
+            "id": "language",
+            "label": "Выбери точный язык.",
+            "rubric": "Уместно и грамматически корректно выражает время, условие и ограничения; не требует конкретной конструкции."
+          },
+          {
+            "id": "recommendation",
+            "label": "Предложи следующий шаг.",
+            "rubric": "Предлагает сопоставимое измерение и осторожную формулировку для директора."
+          }
+        ],
+        "review_tip": "Прочитай записку как руководитель: ясно ли, что известно, что неизвестно и почему?"
+      },
+      {
+        "id": "c1.transfer.04.self_edit",
+        "kind": "writing",
+        "outcome": "en.c1.grammar.06.o02",
+        "instruction": "Отредактируй текст и кратко объясни по-английски не менее двух исправлений (всего 90–140 слов, до 1600 символов). Найди ошибки самостоятельно; сохраняй исходные факты и профессиональный тон.",
+        "word_range": [
+          90,
+          140
+        ],
+        "stimulus": "Having compared the two schedules, a limited extension was recommended by the committee. The new arrangement aims to improve coverage, reducing overtime and the protection of service quality. Neither the interviews nor the survey establishes long-term outcomes, and the trial did not include staff on night shifts. These suggests the need for a broader review. The committee agreed to collect further evidence before permanent adoption.",
+        "criteria": [
+          {
+            "id": "structure",
+            "label": "Исправь структурные ошибки.",
+            "rubric": "Исправляет субъект вводного причастного оборота и параллельное перечисление трёх целей."
+          },
+          {
+            "id": "agreement",
+            "label": "Исправь согласование.",
+            "rubric": "Исправляет These suggests через естественную ясную отсылку или согласованную форму; не требует одного буквального варианта."
+          },
+          {
+            "id": "fidelity",
+            "label": "Сохрани смысл.",
+            "rubric": "Сохраняет ограниченное продление, отсутствие долгосрочных результатов, исключение ночных смен и дополнительную проверку перед постоянным принятием."
+          },
+          {
+            "id": "explanation",
+            "label": "Объясни редактуру.",
+            "rubric": "Ясно объясняет не менее двух существенных правок, не создаёт новых ошибок."
+          }
+        ],
+        "review_tip": "Сначала проверь, что результат передаёт исходный смысл, затем прочитай его для проверки согласования и структуры."
+      },
+      {
+        "id": "c1.transfer.04.source_synthesis",
+        "kind": "writing",
+        "outcome": "en.c1.integration.01.o01",
+        "instruction": "Напиши нейтральный синтез на английском для руководителя городской библиотеки (140–190 слов, до 4000 символов). Сопоставь все три источника, ограничения и вопрос следующего этапа.",
+        "word_range": [
+          140,
+          190
+        ],
+        "stimulus": "A: Over eight weeks, the library recorded 22% more digital reservations than in the preceding eight weeks. Completed loans were not tracked separately. B: A survey of 34 users of the telephone service found that 19 needed help navigating online accounts; digital-only users were not surveyed. C: Staff recorded fewer calls but did not record time spent assisting at the counter. The board is considering reducing telephone hours.",
+        "criteria": [
+          {
+            "id": "sources",
+            "label": "Сохрани три источника.",
+            "rubric": "Различает +22% бронирований, два восьминедельных периода, 19/34 опрошенных телефонных пользователей и число звонков; не приравнивает брони к выдачам."
+          },
+          {
+            "id": "limitations",
+            "label": "Сохрани ограничения.",
+            "rubric": "Указывает ограничение выборки и отсутствие полного учёта работы сотрудников."
+          },
+          {
+            "id": "synthesis",
+            "label": "Сопоставь результаты.",
+            "rubric": "Объясняет, почему рост бронирований и проблемы части пользователей совместимы; не утверждает доказанный эффект для всех."
+          },
+          {
+            "id": "next_step",
+            "label": "Предложи следующее действие.",
+            "rubric": "Связывает решение о часах телефонной поддержки с доступом, выдачами и общей нагрузкой."
+          }
+        ],
+        "review_tip": "Сохрани различия между показателями и не усредняй несопоставимые данные."
+      },
+      {
+        "id": "c1.transfer.04.final_report",
+        "kind": "writing",
+        "outcome": "en.c1.integration.01.o03",
+        "instruction": "Напиши развёрнутый отчёт на английском для совета профессионального учебного центра (260–330 слов, до 4000 символов). Представь задачу, синтез, ограничения, варианты, рекомендацию и конкретные критерии пересмотра решения.",
+        "word_range": [
+          260,
+          330
+        ],
+        "stimulus": "A: A survey of 200 existing trainees found that 138 favoured more self-paced study; people who had withdrawn were not contacted. B: A six-week pilot with 80 volunteers recorded 56 completed modules, but did not compare performance with instructor-led lessons or measure retention. C: Interviews with 12 instructors reported that some trainees asked for more feedback; the number of affected trainees was not recorded. The board is considering replacing half of instructor-led hours.",
+        "criteria": [
+          {
+            "id": "fidelity",
+            "label": "Точно передай факты.",
+            "rubric": "Сохраняет 138/200, исключение выбывших, 56/80, шесть недель, 12 интервью, отсутствие численности затронутых учеников и отсутствие измерения удержания."
+          },
+          {
+            "id": "integration",
+            "label": "Развивай общий аргумент.",
+            "rubric": "Сопоставляет предпочтение, выполнение модулей и качественные сообщения; не приравнивает их к доказанному росту знаний."
+          },
+          {
+            "id": "decision",
+            "label": "Обоснуй реалистичное решение.",
+            "rubric": "Сравнивает варианты и предлагает условную рекомендацию, включая критерии сопоставимого прогресса, обратной связи, удержания и доступа."
+          },
+          {
+            "id": "style",
+            "label": "Организация и язык.",
+            "rubric": "Связный развёрнутый отчёт для совета, уместные переходы и точный регистр; вывод следует из анализа."
+          }
+        ],
+        "review_tip": "Проверь, что рекомендация позволяет совету принять обоснованное решение и сохраняет ограничения всех источников."
+      }
+    ]
+  }
+}

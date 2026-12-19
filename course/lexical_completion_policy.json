@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "approved_project_target",
+  "language": "en",
+  "metric": "canonical_standalone_headwords_v1",
+  "cumulative_headword_targets": {
+    "A0": 300,
+    "A1": 1200,
+    "A2": 2100,
+    "B1": 3200,
+    "B2": 4000,
+    "C1": 5000
+  },
+  "b2_productive_headword_minimum": 2500,
+  "b2_productive_headword_aim": 3000,
+  "reference_priority": [
+    "NGSL 1.2 core general English",
+    "EFLLex local receptive level-frequency signal",
+    "original domain coverage and contrast review"
+  ],
+  "eligible_pos": [
+    "noun",
+    "verb",
+    "adjective",
+    "adverb",
+    "preposition",
+    "conjunction",
+    "pronoun",
+    "determiner",
+    "article",
+    "modal",
+    "auxiliary",
+    "particle",
+    "interjection",
+    "formula"
+  ],
+  "excluded_forms": [
+    "cv",
+    "gotcha"
+  ],
+  "aliases": {
+    "parents": "parent",
+    "stairs": "stair",
+    "shoes": "shoe",
+    "vegetables": "vegetable",
+    "socks": "sock",
+    "grapes": "grape",
+    "beans": "bean",
+    "gloves": "glove",
+    "degrees": "degree",
+    "settings": "setting",
+    "math": "maths",
+    "gray": "grey",
+    "center": "centre",
+    "neighbor": "neighbour",
+    "mold": "mould",
+    "apologize": "apologise",
+    "prioritize": "prioritise",
+    "personalized": "personalised",
+    "endeavor": "endeavour",
+    "whilst": "while"
+  },
+  "counting_note": "Distinct case-folded single-word lexical headwords, including hyphenated lexical words and explicitly taught function words; collapse only reviewed alias groups. Exclude numerical records, multiword expressions, contractions, and specified non-headword forms. Calendar words remain legitimate headwords; lexical plurals and derivations with distinct lexical use remain distinct. This is a conservative auditable headword proxy, not a fully POS-disambiguated linguistic lemmatization or word-family count.",
+  "completion_note": "B2 lexical draft gate: at least 4000 cumulative authored headwords, at least 2500 productive headwords, no missing introduction/review links, source-informed gap decisions and independent pedagogical review. C1: 5000 cumulative authored headwords plus the corresponding skill gates. Numerical threshold alone is neither mastery nor CEFR certification. No increase to the target without explicit project decision."
+}

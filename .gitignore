@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-qwen/
 venv/
 __pycache__/
 *.py[cod]
@@ -41,4 +42,11 @@ DerivedData/
 
 # IDE
 .idea/
-.vscode//ai_tutor_backup.zip
+.vscode/
+/ai_tutor_backup.zip
+
+# Mobile frontend build
+web-svelte/node_modules/
+web-svelte/dist/
+web-svelte/playwright-report/
+web-svelte/test-results/

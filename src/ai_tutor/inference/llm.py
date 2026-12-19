@@ -205,6 +205,9 @@ class LLM:
 
     def _extract(self, system, user, schema=None):
         tokens = fit_context(self.render, system, [], user, self.config.context_tokens)
+        self.last_prompt_tokens = len(tokens)
+        self.last_reused = 0
+        self.last_finish_reason = None
         # No conversation cache mutation. One extraction call per memory batch.
         processors = list(self.processors)
         if schema is not None:
@@ -216,6 +219,7 @@ class LLM:
                 max_tokens=1024, sampler=self.greedy, logits_processors=processors):
             parts.append(chunk.text or "")
             reason = chunk.finish_reason
+        self.last_finish_reason = reason
         if reason != "stop":
             raise ValueError(f"Structured extraction did not finish normally (finish_reason={reason!r})")
         return "".join(parts)

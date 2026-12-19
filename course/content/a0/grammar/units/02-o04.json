@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "В общем вопросе am/is/are ставится перед подлежащим. Короткий ответ повторяет подходящую форму be, отрицание может сокращаться."
+      "text": "Общий вопрос — это вопрос, на который можно ответить «да» или «нет». С глаголом to be ставим am, is или are перед подлежащим. В коротком ответе сохраняем подходящую форму to be, например Yes, I am или No, I'm not."
     },
     {
       "type": "form",
@@ -41,9 +41,9 @@
     {
       "id": "task.en.a0.grammar.02.o04.controlled",
       "phase": "controlled",
-      "format": "free_response",
+      "format": "transformation",
       "modality": "text",
-      "prompt": "Сделай вопрос из He is tired и ответь утвердительно.",
+      "prompt": "Перепиши He is tired в форме общего вопроса, затем напиши короткий утвердительный ответ.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Уточни, дома ли твои друзья, и ответь отрицательно за них.",
+      "prompt": "Напиши вопрос о том, дома ли твои друзья. Затем напиши от лица собеседника короткий отрицательный ответ.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "В кафе спроси, свободен ли стол. Напиши отрицательный короткий ответ сотрудника.",
+      "prompt": "Представь разговор в кафе. Спроси, свободен ли стол, затем напиши короткий отрицательный ответ сотрудника.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },

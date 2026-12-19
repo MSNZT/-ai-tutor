@@ -1,5 +1,6 @@
 import math
 from collections import deque
+from .interruption import interrupted
 import numpy as np
 from .vad import (SileroVAD, SAMPLE_RATE, FRAME_SIZE, FRAME_MS, PRE_ROLL_MS, END_SILENCE_MS, MIN_SPEECH_MS, MAX_RECORD_SECONDS, START_THRESHOLD, END_THRESHOLD, START_FRAMES)
 
@@ -14,6 +15,7 @@ class Microphone:
         self.device = device
         self.threshold = threshold
         self.debug = debug
+        self.last_speech_s = 0.
 
         self.vad = SileroVAD(model_path)
 
@@ -24,6 +26,7 @@ class Microphone:
 
     def record(self, *, wait_seconds=None):
         import sounddevice as sd
+        self.last_speech_s = 0.
         self.vad.reset()
 
         pre_roll = deque(
@@ -64,10 +67,16 @@ class Microphone:
         ) as stream:
 
             while True:
+                if interrupted():
+                    stream.abort()
+                    return None
                 data, overflowed = stream.read(
                     FRAME_SIZE
                 )
 
+                if interrupted():
+                    stream.abort()
+                    return None
                 if overflowed:
                     print("\nПереполнение аудиобуфера.")
                     return None
@@ -173,6 +182,7 @@ class Microphone:
             return None
 
         audio = np.concatenate(frames)
+        self.last_speech_s = speech_frames * FRAME_SIZE / SAMPLE_RATE
 
         if self.debug:
             print(

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "level": "A2",
+  "phases": {
+    "a2.phase.01": [
+      {
+        "id": "a2.oral.01.unexpected_weekend",
+        "kind": "speaking_open",
+        "outcome": "en.a2.speaking.01.o02",
+        "instruction": "Расскажи знакомому о выходных, когда планы изменились, и о том, что собираешься делать в следующие выходные. Можно выдумать историю.",
+        "stimulus": "Небольшой рассказ о прошлом и будущем; ответь связными фразами.",
+        "turns": [
+          "What were your plans last weekend, and what actually happened?",
+          "Why did your plans change? What did you do instead?",
+          "What are you going to do next weekend?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Прошлый план и события.",
+            "rubric": "Понятно различает запланированное и произошедшее; несколько связанных фраз."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Причина и альтернативное действие.",
+            "rubric": "Объясняет причину и действие вместо первоначального плана, сохраняет последовательность."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Планы на будущее.",
+            "rubric": "Передаёт реалистичный будущий план и хотя бы одну деталь."
+          }
+        ],
+        "review_tip": "Свяжи события словами first, then, because, so. Выбирай времена по тому, когда произошло действие."
+      }
+    ],
+    "a2.phase.02": [
+      {
+        "id": "a2.oral.02.community_class",
+        "kind": "speaking_open",
+        "outcome": "en.a2.speaking.01.o01",
+        "instruction": "Узнай условия записи на вечерний курс фотографии: время, стоимость и что нужно принести. Сообщи, когда можешь заниматься.",
+        "stimulus": "Курс проходит два раза в неделю. Остальные условия узнаешь у администратора.",
+        "turns": [
+          "Hello, are you interested in one of our courses?",
+          "The photography class is on Tuesdays and Thursdays at seven. It costs forty pounds a month. Does that work for you?",
+          "You can borrow a camera in class. Do you have any other questions?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Цель и вопрос об условиях.",
+            "rubric": "Называет курс фотографии и спрашивает о расписании или стоимости."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Реакция на условия.",
+            "rubric": "Отвечает по поводу расписания и цены, сообщает о своей доступности."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Уточнение подготовки.",
+            "rubric": "Спрашивает, что нужно принести или подготовить; уместно завершает обмен информацией."
+          }
+        ],
+        "review_tip": "Не просто перечисляй вопросы: реагируй на услышанные условия и уточняй то, чего ещё не знаешь."
+      },
+      {
+        "id": "a2.oral.02.shared_trip",
+        "kind": "speaking_open",
+        "outcome": "en.a2.speaking.02.o02",
+        "instruction": "С другом планируешь однодневную поездку. У тебя ограниченный бюджет и ты должен вернуться до семи вечера. Согласуйте план.",
+        "stimulus": "Варианты транспорта и время выбираешь сам.",
+        "turns": [
+          "I'd love to visit the coast this Sunday. How should we get there?",
+          "The train is convenient, but it might be expensive. What about the bus?",
+          "Okay, let's choose a plan. When should we leave and when should we come back?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Предложение и ограничение.",
+            "rubric": "Предлагает способ поездки и сообщает о бюджете или сроке возвращения."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Сравнение вариантов.",
+            "rubric": "Реагирует на предложение, сравнивает цену/удобство или предлагает иной вариант."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Согласованный план.",
+            "rubric": "Предлагает время выезда и возвращения, совместимое с ограничением до 19:00."
+          }
+        ],
+        "review_tip": "Сравни варианты, затем сформулируй конкретную договорённость с учётом времени."
+      }
+    ],
+    "a2.phase.03": [
+      {
+        "id": "a2.oral.03.broken_heating",
+        "kind": "speaking_open",
+        "outcome": "en.a2.speaking.02.o01",
+        "instruction": "Сообщи владельцу квартиры о проблеме с отоплением. Объясни, когда она началась, и договорись о решении.",
+        "stimulus": "Отопление не работает со вчерашнего вечера. Ты дома после пяти.",
+        "turns": [
+          "Hello, what's the problem in your flat?",
+          "I can send someone tomorrow morning. Will you be there?",
+          "All right, I'll check with the engineer. Is there anything else I should know?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Описание проблемы.",
+            "rubric": "Говорит, что отопление не работает, и сообщает, когда началось."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Альтернативное решение.",
+            "rubric": "Объясняет, что утром отсутствует, предлагает время после пяти или другой вариант."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Уточнение и завершение.",
+            "rubric": "Просит подтвердить визит или сообщает существенную дополнительную деталь; не заявляет, что время уже подтверждено."
+          }
+        ],
+        "review_tip": "Объясни проблему, ограничение и подходящее решение. Уточни, действительно ли договорённость подтверждена."
+      },
+      {
+        "id": "a2.oral.03.unknown_word",
+        "kind": "speaking_open",
+        "outcome": "en.a2.speaking.02.o03",
+        "instruction": "Ты в мастерской. Если незнакомо слово, попроси объяснить его простыми словами, затем проверь понимание и уточни, что делать дальше.",
+        "stimulus": "Не нужно угадывать значение слова. Реплики мастера будут появляться по одной.",
+        "turns": [
+          "Before you start, you'll need an adjustable wrench. Do you have one?",
+          "It's a tool for turning nuts and bolts. You can change how wide it opens. Does that help?",
+          "You can borrow one from the front desk. What will you do now?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Запрос объяснения.",
+            "rubric": "Просит объяснить, что такое adjustable wrench, или описать предмет простыми словами; допустима ясная просьба показать."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Перефразирование.",
+            "rubric": "Своими словами проверяет понимание: инструмент для гаек/болтов с изменяемой шириной, либо задаёт уместный уточняющий вопрос."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Следующее действие.",
+            "rubric": "Сообщает, что возьмёт инструмент на стойке, либо уточняет, где/как его получить."
+          }
+        ],
+        "review_tip": "Когда не знаешь слово, попроси объяснить, затем перескажи смысл своими словами."
+      }
+    ],
+    "a2.phase.04": [
+      {
+        "id": "a2.oral.04.changed_appointment",
+        "kind": "speaking_open",
+        "outcome": "en.a2.integration.01.o01",
+        "instruction": "Ты получил сообщение об изменении записи на приём. В новом разговоре уточни недостающие детали и договорись о подходящем времени.",
+        "stimulus": "В среду утром ты занят. Среда после обеда или четверг подходят. Реплики доступны и на слух, и на экране.",
+        "turns": [
+          "This is the health centre. We need to move your Wednesday appointment to eleven in the morning. Is that possible?",
+          "We have Thursday afternoon available, but at a different location. Would you prefer that?",
+          "It's at three, at our branch on Green Street. Can you confirm?"
+        ],
+        "criteria": [
+          {
+            "id": "first",
+            "turn": 1,
+            "label": "Понимание изменения и реакция.",
+            "rubric": "Реагирует на новое время, объясняет, что среда утром не подходит, просит альтернативу."
+          },
+          {
+            "id": "second",
+            "turn": 2,
+            "label": "Уточнение недостающей информации.",
+            "rubric": "Уточняет точное время и/или адрес, не угадывает его."
+          },
+          {
+            "id": "third",
+            "turn": 3,
+            "label": "Подтверждение условий.",
+            "rubric": "Подтверждает четверг в три на Green Street или уточняет остаточную деталь; сохраняет новый день, время и место."
+          }
+        ],
+        "review_tip": "В разговоре о записи повтори ключевые условия своими словами. Это устная часть интегрированного навыка; экранная реплика не является независимым тестом аудирования."
+      }
+    ]
+  }
+}

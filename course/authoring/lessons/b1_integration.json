@@ -1,0 +1,793 @@
+{
+  "schema_version": 3,
+  "route_id": "b1.integration.v1",
+  "level": "B1",
+  "phase": "b1.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b1_natural_reactions",
+      "title": "Естественные реакции в дружеском разговоре",
+      "intro": "Потренируемся реагировать на новости, предложения и небольшие проблемы так, как это обычно делают в неформальной беседе.",
+      "goal": "Fair enough, good point, that makes sense, I'm up for it, count me in, that's a shame и no rush — короткие реакции с разными функциями.",
+      "outcomes": [
+        "en.b1.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В дружеском разговоре не обязательно отвечать полным предложением. That's great — здорово. Good point — верное замечание. That makes sense — это логично. Fair enough — понимаю, разумно; ты признаёшь довод, даже если мнение не изменилось. I'm up for it и count me in — я готов поучаствовать. That's a shame — как жаль. No rush — не спеши. Выбирай реакцию по смыслу, а не только по переводу.",
+          "cue": "",
+          "stimulus": "That's great! / Good point. / That makes sense.\nFair enough. / I'm up for it. / Count me in!\nThat's a shame. / No rush.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_natural_reactions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественную реакцию на объяснение друга.",
+          "cue": "",
+          "stimulus": "I can't meet tonight because I have an exam tomorrow.",
+          "options": [
+            "Count me in!",
+            "Fair enough. Good luck with your exam.",
+            "That's great that you can't come."
+          ],
+          "accept": [
+            "Fair enough. Good luck with your exam."
+          ],
+          "hint": "Fair enough признаёт понятную причину.",
+          "id": "b1_natural_reactions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с другом о планах. Реагируй естественно и задавай связанные вопросы. Можно использовать нейтральные фразы вместо разговорных.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "I've found a new cafe near the station. Would you like to try it?",
+            "It's a small book cafe, but I can't make it on Friday. I've got an exam.",
+            "How about Saturday afternoon instead?",
+            "Three sounds good. I'll send you the address later."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Друг предлагает встречу, затем сообщает, что не может в пятницу из-за экзамена. Можно договориться на субботу.",
+          "review": true,
+          "id": "b1_natural_reactions.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_casual_tone",
+      "title": "Неформальные реакции: тон и уместность",
+      "intro": "Разберём выражения, которые могут звучать дружелюбно в одном контексте и резко или неуместно в другом.",
+      "goal": "My bad — неформальное извинение; no way — удивление или отказ; good for you зависит от тона. В серьёзной ситуации выбирай более ясную нейтральную фразу.",
+      "outcomes": [
+        "en.b1.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "My bad — моя ошибка, обычно в лёгкой неформальной ситуации. Not a big deal — ничего страшного, но не говори так, если человек серьёзно пострадал. No way может означать удивление («Да ладно!») или категорический отказ. Good for you — рад за тебя, но с другой интонацией может звучать саркастически. You've got this — у тебя получится. В ответ на плохую новость лучше выразить сочувствие, а не обесценивать проблему.",
+          "cue": "",
+          "stimulus": "My bad — Sorry, that was my mistake.\nNo way! — Really? / Absolutely not! (context)\nGood for you! / You've got this. / That's a shame.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_casual_tone.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери уместную реакцию, если друг говорит, что сильно переживает из-за экзамена.",
+          "cue": "",
+          "stimulus": "I'm really worried about tomorrow's exam.",
+          "options": [
+            "Not a big deal. Stop worrying.",
+            "You've got this. Is there anything I can help with?",
+            "My bad."
+          ],
+          "accept": [
+            "You've got this. Is there anything I can help with?"
+          ],
+          "hint": "Поддержка и предложение помощи лучше обесценивания.",
+          "id": "b1_casual_tone.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с другом, который нервничает перед выступлением. Поддержи его и не преуменьшай трудность.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "I'm really nervous about presenting tomorrow.",
+            "I keep forgetting what I want to say.",
+            "That would be great. Thanks for offering."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "У друга завтра презентация. Он волнуется; ты можешь предложить репетицию.",
+          "review": true,
+          "id": "b1_casual_tone.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reductions_everyday",
+      "title": "Разговорные сокращения: gotta, kinda, lemme, dunno",
+      "intro": "Научимся понимать быструю неформальную речь и её запись в переписке. Не будем превращать сленг в обязательное требование к твоей речи.",
+      "goal": "Gotta = have got to/have to, kinda = kind of, lemme = let me, dunno = don't know, sorta = sort of. Для нейтральной речи подходят полные формы.",
+      "outcomes": [
+        "en.b1.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В быстрой речи звуки могут соединяться и ослабляться. Gotta обычно передаёт have got to или have to: I've gotta go — мне нужно идти. Kinda — kind of, немного или вроде; sorta — sort of. Lemme — let me, dunno — don't know. Это способы записать разговорное звучание, а не обязательные формы. В рабочем письме используй have to, kind of, let me и don't know. На слух важнее понять смысл, чем воспроизвести сокращение.",
+          "cue": "",
+          "stimulus": "I've gotta go. → I have to go.\nIt's kinda difficult. → It's kind of difficult.\nLemme check. → Let me check.\nI dunno. → I don't know.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reductions_everyday.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери нейтральный пересказ сообщения.",
+          "cue": "",
+          "stimulus": "Dunno if I can make it. Lemme check.",
+          "options": [
+            "I don't know if I can come. Let me check.",
+            "I know I can come. Don't check.",
+            "I can't check, so I'm definitely coming."
+          ],
+          "accept": [
+            "I don't know if I can come. Let me check."
+          ],
+          "hint": "Dunno выражает неизвестность, lemme — let me.",
+          "id": "b1_reductions_everyday.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Продолжи по-английски переписку в виде устного разговора. Собеседник использует неформальные фразы; отвечай нейтрально и уточняй нужные детали.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "I've gotta finish something first. Dunno if I'll make it by six.",
+            "Lemme check. I should be done around seven.",
+            "Yeah, that works for me."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг не уверен, успеет ли на встречу. Его разговорные формулировки могут отличаться от учебных полных форм.",
+          "review": true,
+          "id": "b1_reductions_everyday.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reductions_modals",
+      "title": "Разговорные сокращения: coulda, shoulda, woulda",
+      "intro": "Продолжим распознавать сокращённые формы модальных глаголов. Они часто встречаются в историях и разговорах о прошлом.",
+      "goal": "Coulda/shoulda/woulda передают could have/should have/would have. Might've и must've — обычные contractions. В письме различай have и of.",
+      "outcomes": [
+        "en.b1.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Coulda, shoulda и woulda — неформальная запись could have, should have и would have. I shoulda called — мне следовало позвонить. We coulda left earlier — мы могли бы выйти раньше. В обычной записи используются should have или should've, но не should of. Might've и must've — сокращения might have и must have. Слушай, выражает ли фраза сожаление, возможность или предположение. Ты можешь отвечать обычной нейтральной формой.",
+          "cue": "",
+          "stimulus": "I shoulda called. → I should have called.\nWe coulda left earlier. → We could have left earlier.\nHe might've missed the bus.\nShe must've left.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reductions_modals.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери смысл фразы о прошлом.",
+          "cue": "",
+          "stimulus": "We shoulda checked the timetable before leaving.",
+          "options": [
+            "We should have checked the timetable before leaving.",
+            "We will check the timetable tomorrow.",
+            "We definitely checked the timetable."
+          ],
+          "accept": [
+            "We should have checked the timetable before leaving."
+          ],
+          "hint": "Shoulda означает should have, здесь сожаление о прошлом.",
+          "id": "b1_reductions_modals.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски случай с неудачной поездкой. Пойми разговорные сокращения партнёра, но используй те формы, которые удобны тебе.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "I shoulda checked the timetable. The train left ten minutes before I got there.",
+            "I coulda taken a bus, but I didn't know where the stop was.",
+            "What would you do next time?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг пропустил поезд. Он считает, что стоило проверить время заранее.",
+          "review": true,
+          "id": "b1_reductions_modals.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reductions_register",
+      "title": "Разговорные и региональные формы: понимать, не копировать",
+      "intro": "Разберём ещё несколько форм, которые можно услышать в фильмах, песнях и неформальной беседе. Они зависят от региона, стиля и ситуации.",
+      "goal": "Ain't, imma, tryna, outta, y'know, wouldja, couldja и whaddaya mean? — рецептивная лексика. Нейтральная речь и обычные сокращения остаются полноценными вариантами.",
+      "outcomes": [
+        "en.b1.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Ain't встречается в разных диалектах и неформальной речи: It ain't ready — It isn't ready; I ain't seen it — I haven't seen it. Imma часто означает I'm going to, tryna — trying to, outta — out of. Y'know — you know. Wouldja и couldja передают would you и could you; whaddaya mean? — What do you mean? Эти записи не описывают один обязательный акцент. Мы учимся узнавать смысл, а не имитировать чужую манеру речи. В нейтральном общении используй обычные формы.",
+          "cue": "",
+          "stimulus": "It ain't ready. → It isn't ready.\nImma call you. → I'm going to call you.\nI'm tryna fix it. → I'm trying to fix it.\nWe're outta time. → We're out of time.\nCouldja help? → Could you help?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reductions_register.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери нейтральное значение сообщения.",
+          "cue": "",
+          "stimulus": "I'm tryna fix it, but we're outta time.",
+          "options": [
+            "I'm trying to fix it, but we've run out of time.",
+            "I've fixed it and we have plenty of time.",
+            "I don't want to fix it because it's ready."
+          ],
+          "accept": [
+            "I'm trying to fix it, but we've run out of time."
+          ],
+          "hint": "Tryna — trying to, outta time — out of time.",
+          "id": "b1_reductions_register.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски с приятелем. Если не понял разговорную форму, переспроси обычным английским.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "I'm tryna finish the slides, but we're nearly outta time.",
+            "Exactly. Couldja check the last two slides?",
+            "Thanks. Imma send them now."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг пытается закончить проект и сообщает, что времени почти нет.",
+          "review": true,
+          "id": "b1_reductions_register.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_neutral_register",
+      "title": "Регистр речи: от дружеского сообщения к рабочему",
+      "intro": "Научимся передавать тот же смысл более нейтрально, когда пишем или говорим с коллегой, администратором или незнакомым человеком.",
+      "goal": "Register — выбор выражений по ситуации. Can't make it → won't be able to attend; my bad → sorry/apologise; I'll get back to you → I will respond when I have more information.",
+      "outcomes": [
+        "en.b1.lexis.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Register — регистр речи, то есть выбор формулировок с учётом отношений, ситуации и цели. Другу можно написать Can't make it, sorry. Администратору — Unfortunately, I won't be able to attend. My bad можно передать как Sorry, that was my mistake или I apologise for the error. Get back to you — связаться позже с ответом, let someone know — сообщить, confirm — подтвердить. As soon as possible означает как можно скорее, но не обещай конкретный срок, если его не знаешь.",
+          "cue": "",
+          "stimulus": "Can't make it. → Unfortunately, I won't be able to attend.\nMy bad. → Sorry, that was my mistake.\nI'll get back to you. → I'll respond when I have more information.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_neutral_register.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери нейтральное сообщение администратору, сохранив исходный смысл.",
+          "cue": "",
+          "stimulus": "Can't make it tomorrow. Can we move it? Lemme know.",
+          "options": [
+            "Unfortunately, I won't be able to attend tomorrow. Could we reschedule? Please let me know.",
+            "I apologise for cancelling the event permanently.",
+            "I'll attend tomorrow. Please confirm."
+          ],
+          "accept": [
+            "Unfortunately, I won't be able to attend tomorrow. Could we reschedule? Please let me know."
+          ],
+          "hint": "Сохраняются отсутствие, просьба о переносе и просьба сообщить ответ.",
+          "id": "b1_neutral_register.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Передай по-английски содержание неформального сообщения в нейтральном рабочем разговоре.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What's the update about the meeting?",
+            "Has your colleague suggested another time?",
+            "Has four been confirmed?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Коллега написал: 'Can't make it at two. My bad. Can we put it off till four? Lemme know.' Ты сообщаешь это руководителю; перенос ещё не согласован.",
+          "review": true,
+          "id": "b1_neutral_register.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_register_requests",
+      "title": "Регистр речи: уточнения, извинения и ответы",
+      "intro": "Продолжим формулировать рабочие просьбы и ответы. Вежливость не требует канцелярского языка или чрезмерно длинных фраз.",
+      "goal": "Apologise for, inconvenience, clarify, respond, enquiry, follow up, at your convenience и further details помогают выбрать уместный тон.",
+      "outcomes": [
+        "en.b1.lexis.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Apologise for — извиняться за что-то; inconvenience — неудобство. Could you clarify…? — не могли бы вы уточнить? Enquiry — запрос, обращение; в американском английском часто inquiry. Follow up — связаться повторно по вопросу. At your convenience — когда вам удобно; не используй эту фразу, если есть обязательный срок. Further details — дополнительные подробности. Для обычной рабочей переписки часто достаточно ясного Could you confirm the time?",
+          "cue": "",
+          "stimulus": "I apologise for the inconvenience.\nCould you clarify the deadline?\nI'll follow up tomorrow.\nPlease respond at your convenience.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_register_requests.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери вежливую просьбу, которая сохраняет обязательный срок.",
+          "cue": "",
+          "stimulus": "You need confirmation by Friday at noon.",
+          "options": [
+            "Could you confirm by Friday at noon, please?",
+            "Please respond at your convenience whenever you have time.",
+            "Confirm this immediately, no questions."
+          ],
+          "accept": [
+            "Could you confirm by Friday at noon, please?"
+          ],
+          "hint": "Вежливая просьба явно сохраняет срок.",
+          "id": "b1_register_requests.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски условия записи на семинар у администратора. Используй естественный нейтральный тон.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "I'm afraid the workshop has been postponed.",
+            "It will take place next Tuesday at ten.",
+            "Your original booking is still valid."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Администратор сообщил, что занятие перенесено; нужно выяснить новое время и требуется ли повторная регистрация.",
+          "review": true,
+          "id": "b1_register_requests.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_sentence_focus",
+      "title": "Sentence stress: смысловой фокус",
+      "intro": "Разберём, как выделение одного слова помогает исправлять недопонимание, даже если остальная фраза не меняется.",
+      "goal": "Sentence stress выделяет важную или противопоставляемую информацию. Текстовая разметка показывает намерение, но не подтверждает, как звучит ударение.",
+      "outcomes": [
+        "en.b1.phonology.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Sentence stress — фразовое ударение. Сравни: I ordered TEA — я заказал чай, а не кофе; I ORDERED tea — я заказал чай, а не приготовил его; I ordered tea with LEMON — с лимоном, а не с молоком. Здесь заглавные буквы на доске только показывают, что нужно выделить голосом. В реальной речи выделение может выражаться высотой, длительностью и интенсивностью. Не нужно произносить слово криком. Сейчас разберём смысл контраста; акустическую различимость проверяют отдельной записью.",
+          "cue": "",
+          "stimulus": "I ordered TEA. (not coffee)\nI ORDERED tea. (not made it)\nI ordered tea with LEMON. (not milk)",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_sentence_focus.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери слово, которое логично выделить голосом, если собеседник перепутал напиток.",
+          "cue": "",
+          "stimulus": "You ordered tea, not coffee. I ordered tea.",
+          "options": [
+            "tea",
+            "I",
+            "ordered"
+          ],
+          "accept": [
+            "tea"
+          ],
+          "hint": "Контраст касается напитка.",
+          "id": "b1_sentence_focus.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай фразу и повтори её, стараясь выделить слово tea. Это репетиция, не проверка ударения.",
+          "cue": "I ordered tea, not coffee.",
+          "accept": [
+            "i ordered tea not coffee"
+          ],
+          "id": "b1_sentence_focus.03"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси по-английски знакомое уточнение: «Я заказал чай, а не кофе». Выдели название напитка.",
+          "cue": "",
+          "accept": [
+            "i ordered tea not coffee"
+          ],
+          "id": "b1_sentence_focus.04"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Исправь по-английски два недопонимания в разговоре. Можно повторить нужное слово или пояснить его другими словами.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "You ordered coffee, right?",
+            "And you'd like milk with it?",
+            "Tea with lemon, then?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты заказал чай, не кофе, и хочешь лимон, не молоко.",
+          "review": true,
+          "id": "b1_sentence_focus.05"
+        }
+      ]
+    },
+    {
+      "id": "b1_thought_groups",
+      "title": "Thought groups: говорим смысловыми группами",
+      "intro": "Потренируемся произносить длинную мысль так, чтобы слушателю было легко удержать причину, основное событие и результат.",
+      "goal": "Thought groups — смысловые группы. Границы могут выражаться небольшой паузой, изменением высоты или удлинением; не нужно останавливаться после каждого слова.",
+      "outcomes": [
+        "en.b1.phonology.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Thought groups — смысловые группы в высказывании. Вместо того чтобы произносить каждое слово отдельно, объедини слова по смыслу: Although the train was late / we arrived before the meeting started. Первая группа задаёт трудность, вторая сообщает результат. Косая черта на доске — возможная граница, не обязательная длинная пауза. Допустимы разные естественные способы деления. Попробуй сказать несколько связанных мыслей, не ускоряясь ради беглости.",
+          "cue": "",
+          "stimulus": "Although the train was late / we arrived before the meeting started.\nWe missed the bus / so we took a taxi / and arrived on time.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_thought_groups.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественное деление фразы на две смысловые группы.",
+          "cue": "",
+          "stimulus": "Although the room was small, we managed to finish the meeting.",
+          "options": [
+            "Although the room was small / we managed to finish the meeting.",
+            "Although the / room was small we managed / to finish the meeting.",
+            "Although / the room / was / small / we / managed / to / finish / the meeting."
+          ],
+          "accept": [
+            "Although the room was small / we managed to finish the meeting."
+          ],
+          "hint": "Первая часть задаёт обстоятельство, вторая сообщает результат.",
+          "id": "b1_thought_groups.02"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори фразу целиком, отделяя первую мысль от результата.",
+          "cue": "Although the train was late, we arrived before the meeting started.",
+          "accept": [
+            "although the train was late we arrived before the meeting started"
+          ],
+          "id": "b1_thought_groups.03"
+        },
+        {
+          "kind": "recall",
+          "instruction": "Произнеси по-английски знакомую фразу: «Хотя поезд опоздал, мы приехали до начала встречи». Говори смысловыми группами.",
+          "cue": "",
+          "accept": [
+            "although the train was late we arrived before the meeting started"
+          ],
+          "id": "b1_thought_groups.04"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, почему изменился твой план. Постарайся связать обстоятельство, решение и результат.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Why did you have to change your plan?",
+            "What did you do instead?",
+            "How did it turn out?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленная ситуация: поезд опоздал; ты успел на встречу, потому что коллега помог организовать другой транспорт.",
+          "review": true,
+          "id": "b1_thought_groups.05"
+        }
+      ]
+    },
+    {
+      "id": "b1_intonation_meaning",
+      "title": "Intonation: вопрос, подтверждение и отношение",
+      "intro": "Научимся замечать, как контекст и интонация меняют смысл короткой реплики. Не будем делать категорических выводов о чувствах человека по одному звуку.",
+      "goal": "Rising intonation часто просит подтверждения; falling intonation часто завершает утверждение. Контекст важен, и возможны разные контуры.",
+      "outcomes": [
+        "en.b1.phonology.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Intonation — интонация, изменение высоты голоса в высказывании. You did? может звучать как удивлённый вопрос или просьба подтвердить услышанное. You did. может быть спокойным подтверждением. Восходящий контур часто связан с проверкой, нисходящий — с завершённым утверждением, но это не жёсткое правило. Интонация также может передавать интерес или сомнение. Не пытайся угадывать эмоцию без контекста: если не уверен, уточни смысл. На доске сравним намерения, а проверенные звуковые пары нужны для самостоятельной проверки слуха.",
+          "cue": "",
+          "stimulus": "You did? — checking / asking for confirmation\nYou did. — confirming\nReally? — interest, surprise or doubt depending on context",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_intonation_meaning.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, который подходит, если человек не уверен, правильно ли услышал время.",
+          "cue": "",
+          "stimulus": "You heard 'The meeting starts at six', but you're unsure.",
+          "options": [
+            "Just to check, did you say six?",
+            "I know the meeting starts at six.",
+            "The meeting ended yesterday."
+          ],
+          "accept": [
+            "Just to check, did you say six?"
+          ],
+          "hint": "Уточнение явно запрашивает подтверждение, не требует угадывать эмоцию.",
+          "id": "b1_intonation_meaning.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Продолжи по-английски разговор. Если интонация или смысл короткой реплики неясны, уточни намерение собеседника.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "They've moved the event to six.",
+            "Yes, six in the evening. Does that work for you?",
+            "Yes, nothing else has changed."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Друг говорит, что мероприятие перенесено. Ты не уверен, правильно ли понял новое время.",
+          "review": true,
+          "id": "b1_intonation_meaning.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_turn_taking",
+      "title": "Turn-taking: взять слово и дать ответить",
+      "intro": "Поговорим об очередности реплик в групповом обсуждении. Научимся вежливо добавить мысль, попросить закончить и вернуть слово другому человеку.",
+      "goal": "Turn-taking: Can I add something? / Let me finish this point. / What do you think? / Shall we get back to…? Управляем разговором без резкого перебивания.",
+      "outcomes": [
+        "en.b1.pragmatics.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Turn-taking — управление очередностью реплик. Чтобы добавить мысль, скажи Can I add something? Если собеседник увёл разговор в сторону, можно вежливо попросить закончить: Let me finish this point, then I'd like to hear your view. Чтобы передать слово: What do you think? или We haven't heard from Sam yet. Shall we get back to the main question? помогает вернуть обсуждение к теме. В голосовом режиме будем тренировать эти фразы на границе реплик, не имитируя физическое перебивание.",
+          "cue": "",
+          "stimulus": "Can I add something?\nLet me finish this point.\nI'd like to hear your view.\nShall we get back to the main question?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_turn_taking.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери вежливый способ закончить свою мысль, когда собеседник сменил тему.",
+          "cue": "",
+          "stimulus": "You haven't finished explaining why the location matters.",
+          "options": [
+            "Stop talking. You're wrong.",
+            "Let me finish this point, then I'd like to hear your view.",
+            "Fine, let's ignore the location completely."
+          ],
+          "accept": [
+            "Let me finish this point, then I'd like to hear your view."
+          ],
+          "hint": "Просьба завершить мысль сохраняет уважительный тон.",
+          "id": "b1_turn_taking.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски место встречи клуба. Попроси дать закончить мысль, затем пригласи собеседника ответить и верни разговор к выбору.",
+          "target": "en.b1.pragmatics.01.o01",
+          "task_id": "task.en.b1.pragmatics.01.o01.case.1",
+          "cues": [
+            "Before you finish, I think we should just pick the cheapest room.",
+            "All right, go ahead.",
+            "That's fair. We could look at the price again, though.",
+            "Good idea. Let's compare the two rooms."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Ты объясняешь важность доступности места, но собеседник постоянно возвращается к цене. Отвечай на границах реплик.",
+          "id": "b1_turn_taking.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Потренируйся по-английски приглашать другого участника высказаться и реагировать на его предложение.",
+          "target": "en.b1.pragmatics.01.o01",
+          "task_id": "task.en.b1.pragmatics.01.o01.case.2",
+          "cues": [
+            "I think everyone agrees with my plan.",
+            "Sam here. I'd prefer a smaller meeting because I'm short of time.",
+            "That would work for me."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "В условной групповой беседе собеседник говорит за большинство, а Сэм ещё не высказался. Можно обратиться к нему напрямую.",
+          "id": "b1_turn_taking.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_written_audio_update",
+      "title": "Два источника: письмо и устное обновление",
+      "intro": "Научимся объединять письменное сообщение и устное изменение плана. Важно сохранить детали, которые не менялись.",
+      "goal": "Разделяй original plan, updated details и unchanged information. Сначала прочитай письмо, затем сравни его с обновлением. Не додумывай неизвестные сведения.",
+      "outcomes": [
+        "en.b1.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Когда сначала получаешь письмо, а потом голосовое сообщение, не заменяй весь план новым сообщением. Выпиши, что было, что изменилось и что осталось прежним. Например: письмо сообщает о встрече в понедельник в 10:00, в комнате 4, нужно принести ноутбук. Устное обновление: We've moved it to Tuesday, same room and time. Получается вторник, 10:00, комната 4, ноутбук. Если о каком-то условии ничего не сказано, сохрани исходное или уточни, если оно критично.",
+          "cue": "",
+          "stimulus": "Original: Monday, 10:00, Room 4, bring a laptop.\nUpdate: Tuesday instead of Monday, same room and time.\nCurrent: Tuesday, 10:00, Room 4, bring a laptop.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_written_audio_update.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери актуальный план по двум учебным источникам. Здесь обновление дано текстом для разбора метода.",
+          "cue": "",
+          "stimulus": "Email: Thursday, 10:00, Room 6. Bring a laptop. Register by Tuesday.\nUpdate: The workshop will start at eleven instead. The room and registration deadline remain unchanged.",
+          "options": [
+            "Thursday, 11:00, Room 6; bring a laptop; register by Tuesday.",
+            "Tuesday, 11:00, Room 6; no laptop needed.",
+            "Thursday, 10:00, Room 11; register on Thursday."
+          ],
+          "accept": [
+            "Thursday, 11:00, Room 6; bring a laptop; register by Tuesday."
+          ],
+          "hint": "Изменилось только время начала, остальные условия сохраняются.",
+          "id": "b1_written_audio_update.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски детали обновлённого плана у организатора. Не придумывай изменение, которого не было.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "Do you have the updated workshop information?",
+            "Is there anything you're unsure about?",
+            "It finishes at one. Everything else is unchanged."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Учебный пример: семинар в четверг в 11:00, комната 6, ноутбук, регистрация до вторника. Нужно уточнить время окончания, которое не указано.",
+          "review": true,
+          "id": "b1_written_audio_update.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_integrated_decision",
+      "title": "Итог B1: обсуждаем альтернативы и договариваемся",
+      "intro": "Объединим разговорные навыки: сравним варианты, учтём новые условия, предложим компромисс и отделим принятое решение от ещё открытых вопросов.",
+      "goal": "Обсуждение → решение либо разногласие → самостоятельный итог. Сохраняй реальные ограничения; We agreed to… только для согласованного, We still need to check… для открытого.",
+      "outcomes": [
+        "en.b1.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В итоговом обсуждении сравни варианты по нескольким критериям: цена, время, доступность и предпочтения участников. Сформулируй свой вариант, объясни причины, выслушай возражение и при необходимости измени план. После разговора важно не перепутать согласованное и ещё открытое: We agreed to meet at the museum. We still need to check whether there are tickets. Если соглашения нет, так и скажи: We haven't agreed on the location yet.",
+          "cue": "",
+          "stimulus": "Option A / Option B → compare → discuss → decision\nWe agreed to…\nWe still need to check…\nWe haven't agreed on… yet.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_integrated_decision.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери итог, который не выдаёт открытый вопрос за решение.",
+          "cue": "",
+          "stimulus": "Two people agreed to meet on Sunday, but they haven't checked ticket availability.",
+          "options": [
+            "We agreed to meet on Sunday. We still need to check ticket availability.",
+            "We've booked tickets and confirmed every detail.",
+            "We haven't agreed on a day."
+          ],
+          "accept": [
+            "We agreed to meet on Sunday. We still need to check ticket availability."
+          ],
+          "hint": "Воскресенье согласовано, наличие билетов ещё неизвестно.",
+          "id": "b1_integrated_decision.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски план культурной встречи. Сравни два варианта, учти новое ограничение и согласуй следующий шаг. Не утверждай, что билеты куплены.",
+          "target": "en.b1.integration.01.o02",
+          "task_id": "task.en.b1.integration.01.o02.case.1",
+          "cues": [
+            "We could visit the museum or spend the afternoon in the park. What do you think?",
+            "The park is free, while the museum costs twelve euros. Is the price a problem?",
+            "Actually, I only have two hours that afternoon.",
+            "I'd be happy with the museum if everyone can afford it.",
+            "We don't know if tickets are available yet.",
+            "Shall we agree to check the tickets and ask the group today?"
+          ],
+          "closing": "Great. We'll check those details before making a final decision.",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 6,
+          "max_turns": 6,
+          "role_context": "Вымышленная встреча клуба. Музей стоит €12, внутри, примерно 2 часа; парк бесплатный, на улице, примерно 3 часа. Ты можешь выбрать вариант; у партнёра позже появится ограничение по времени. Наличие билетов в музей неизвестно.",
+          "id": "b1_integrated_decision.03"
+        }
+      ]
+    }
+  ]
+}

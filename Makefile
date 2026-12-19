@@ -1,10 +1,16 @@
-.PHONY: test chat call
+.PHONY: setup run test test-full test-web
+
+setup:
+	bash scripts/setup.sh
+
+run:
+	bash scripts/course_lan.sh
 
 test:
-	uv run --locked python -m unittest discover -s tests -v
+	.venv/bin/python scripts/validate_course_local.py --fast
 
-chat:
-	uv run --locked ai-tutor chat
+test-full:
+	.venv/bin/python scripts/validate_course_local.py --full
 
-call:
-	uv run --locked ai-tutor call
+test-web:
+	cd web-svelte && npm test

@@ -1,0 +1,218 @@
+{
+  "placement": {
+    "groups": [
+      {
+        "level": "A2",
+        "phase": "a2.phase.03",
+        "outcome_id": "en.a2.lexis.01.o02",
+        "items": [
+          {
+            "expression": "site",
+            "pos": "noun",
+            "meaning_ru": "веб-сайт",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a0.grammar.04.o01"
+            ]
+          },
+          {
+            "expression": "online",
+            "pos": "adjective",
+            "meaning_ru": "доступный через интернет",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a0.grammar.02.o02"
+            ]
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "phase": "b1.phase.03",
+        "outcome_id": "en.b1.lexis.01.o03",
+        "items": [
+          {
+            "expression": "discover",
+            "pos": "verb",
+            "meaning_ru": "обнаружить то, о чём раньше не знал",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a1.grammar.06.o02"
+            ]
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "phase": "b1.phase.03",
+        "outcome_id": "en.b1.lexis.02.o03",
+        "items": [
+          {
+            "expression": "realize",
+            "pos": "verb",
+            "meaning_ru": "осознать факт",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a1.grammar.06.o02"
+            ]
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "phase": "b1.phase.01",
+        "outcome_id": "en.b1.lexis.01.o01",
+        "items": [
+          {
+            "expression": "social",
+            "pos": "adjective",
+            "meaning_ru": "связанный с общением между людьми",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a0.grammar.02.o02"
+            ]
+          }
+        ]
+      },
+      {
+        "level": "B1",
+        "phase": "b1.phase.02",
+        "outcome_id": "en.b1.lexis.01.o02",
+        "items": [
+          {
+            "expression": "death",
+            "pos": "noun",
+            "meaning_ru": "смерть",
+            "learning_target": "productive_target",
+            "prerequisite_ids": [
+              "en.a1.grammar.03.o01"
+            ]
+          }
+        ]
+      }
+    ],
+    "deferred": [
+      {
+        "expression": "might",
+        "reason": "Базовая возможность уже прямо преподаётся в en.b1.grammar.04.o01. Проверить иные употребления отдельно; не дублировать этот смысл.",
+        "suggested_level": null
+      },
+      {
+        "expression": "such",
+        "reason": "Употребление such для выражения степени/результата уже преподаётся в en.b1.grammar.06.o01. Проверить значение типа и иные употребления отдельно.",
+        "suggested_level": null
+      }
+    ]
+  },
+  "original": {
+    "chunk": "d",
+    "phase": "generate",
+    "response": {
+      "packs": [
+        {
+          "level": "A2",
+          "phase": "a2.phase.03",
+          "outcome_id": "en.a2.lexis.01.o02",
+          "title": "Технологии: сайты и интернет",
+          "scene": "Ты помогаешь другу найти информацию в интернете. Нужно объяснить, что такое веб-сайт и что значит быть онлайн.",
+          "context": "My school has a new site, and I can use it online at home.",
+          "question": "Do you often use the internet? What sites do you visit?",
+          "items": [
+            {
+              "expression": "site",
+              "meaning_ru": "веб-сайт",
+              "pos": "noun",
+              "example": "The museum site has photos of the new exhibition.",
+              "cloze": "I found the information on the school ___.",
+              "recall": "My friend showed me a useful ___ about history."
+            },
+            {
+              "expression": "online",
+              "meaning_ru": "доступный через интернет",
+              "pos": "adjective",
+              "example": "You can buy the tickets online from this page.",
+              "cloze": "The library catalogue is ___ now.",
+              "recall": "I took an ___ course last summer."
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "phase": "b1.phase.03",
+          "outcome_id": "en.b1.lexis.01.o03",
+          "title": "Технологии, экология и культура",
+          "scene": "Ты обсуждаешь новости об открытиях в науке и технике. Нужно сказать, что ты обнаружил что-то новое.",
+          "context": "Scientists discover new ways to clean the ocean every year.",
+          "question": "What new technologies have you read about recently?",
+          "items": [
+            {
+              "expression": "discover",
+              "meaning_ru": "обнаружить то, о чём раньше не знал",
+              "pos": "verb",
+              "example": "I discovered a great cultural festival in my city.",
+              "cloze": "Last week, the team ___ a new kind of plant in the forest.",
+              "recall": "She ___ an old photo when she was cleaning the house."
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "phase": "b1.phase.03",
+          "outcome_id": "en.b1.lexis.02.o03",
+          "title": "Новости и объяснения: осознать",
+          "scene": "Ты читаешь новости и затем понимаешь, что раньше думал неправильно. Нужно объяснить, что ты осознал факт.",
+          "context": "After reading the article, I realize that the problem is more serious than I thought.",
+          "question": "What is something you realized recently?",
+          "items": [
+            {
+              "expression": "realize",
+              "meaning_ru": "осознать факт",
+              "pos": "verb",
+              "example": "I didn't realize how much energy the old machine used.",
+              "cloze": "When she checked the bill, she ___ that she had paid twice.",
+              "recall": "He ___ that the news report was wrong after he spoke to his friend."
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "phase": "b1.phase.01",
+          "outcome_id": "en.b1.lexis.01.o01",
+          "title": "Работа, учёба и отношения: общение",
+          "scene": "Ты говоришь о том, как люди общаются на работе или в учёбе. Нужно описать что-то, связанное с общением между людьми.",
+          "context": "At work, we have a social event every month to meet new colleagues.",
+          "question": "What social activities do you enjoy at school or work?",
+          "items": [
+            {
+              "expression": "social",
+              "meaning_ru": "связанный с общением между людьми",
+              "pos": "adjective",
+              "example": "She has many social contacts in the city.",
+              "cloze": "The club organizes ___ activities for new students.",
+              "recall": "We discussed the ___ side of the job during the interview."
+            }
+          ]
+        },
+        {
+          "level": "B1",
+          "phase": "b1.phase.02",
+          "outcome_id": "en.b1.lexis.01.o02",
+          "title": "Новости и проблемы: смерть",
+          "scene": "Ты читаешь новости или говоришь о важных событиях в жизни. Нужно назвать смерть как событие.",
+          "context": "The news reported the death of a famous writer.",
+          "question": "Why do people sometimes avoid talking about death?",
+          "items": [
+            {
+              "expression": "death",
+              "meaning_ru": "смерть",
+              "pos": "noun",
+              "example": "His death was a great loss for the whole country.",
+              "cloze": "The family was very sad after the ___ of their old dog.",
+              "recall": "The article explains the ___ of the ancient city."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

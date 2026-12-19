@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import os
 
@@ -24,6 +24,7 @@ class Config:
     model: str = "gemma-12b-q4"
     provider: str = "local"
     deepseek_model: str = "deepseek-flash"
+    deepseek_api_key: str | None = field(default=None, repr=False, compare=False)
     deepseek_budget_usd: str = "1.00"
     context_tokens: int = 4096
     max_tokens: int = 384
@@ -38,3 +39,8 @@ class Config:
     knowledge: Path = ROOT / "resources/knowledge"
     compile_tts: bool = True
     reference_cache: bool = True
+    tts_model: str = TTS_MODEL
+    tts_backend: str = 'vox'
+    tts_voice: str | None = None
+    tts_switch_pause: float = .32
+    stt_backend: str = 'whisper'

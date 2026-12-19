@@ -1,0 +1,1 @@
+<script lang="ts">let {done,total,label='Пройденные шаги'}:{done:number;total:number;label?:string}=$props();</script><progress max={Math.max(1,total)} value={done} aria-label={label}></progress>

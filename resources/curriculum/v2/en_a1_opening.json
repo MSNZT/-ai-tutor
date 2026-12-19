@@ -1,0 +1,3879 @@
+{
+  "version": 2,
+  "language": "en",
+  "goals": [
+    {
+      "id": "en.pilot.goal.routine-morning",
+      "level": "A1",
+      "session_id": "en.pilot.22",
+      "module_id": "en.a1.routine",
+      "prerequisites": [
+        "en.pilot.goal.occupation",
+        "en.pilot.goal.clock"
+      ],
+      "outcome": "Рассказать о своём утре",
+      "introduced_chunks": [
+        "wake up",
+        "get up",
+        "have breakfast"
+      ],
+      "independent_contexts": [
+        "Расскажи, что просыпаешься в семь и встаёшь в восемь.",
+        "Скажи, что завтракаешь в девять."
+      ],
+      "delayed_probe": "Расскажи, что встаёшь в шесть и завтракаешь в семь.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.routine-frequency",
+      "level": "A1",
+      "session_id": "en.pilot.22",
+      "module_id": "en.a1.routine",
+      "prerequisites": [
+        "en.pilot.goal.routine-morning"
+      ],
+      "outcome": "Говорить о частоте привычек",
+      "introduced_chunks": [
+        "every day",
+        "usually",
+        "sometimes",
+        "never"
+      ],
+      "independent_contexts": [
+        "Скажи, что обычно встаёшь в семь.",
+        "Скажи, что иногда завтракаешь в восемь."
+      ],
+      "delayed_probe": "Скажи, что никогда не встаёшь в шесть.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.routine-questions",
+      "level": "A1",
+      "session_id": "en.pilot.23",
+      "module_id": "en.a1.routine",
+      "prerequisites": [
+        "en.pilot.goal.routine-frequency"
+      ],
+      "outcome": "Спросить о распорядке",
+      "introduced_chunks": [
+        "What time do you get up?",
+        "Do you have breakfast every day?"
+      ],
+      "independent_contexts": [
+        "Спроси собеседника, во сколько он встаёт.",
+        "Спроси, завтракает ли он каждый день."
+      ],
+      "delayed_probe": "Ответь, что встаёшь в восемь.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.routine-negative",
+      "level": "A1",
+      "session_id": "en.pilot.23",
+      "module_id": "en.a1.routine",
+      "prerequisites": [
+        "en.pilot.goal.routine-questions"
+      ],
+      "outcome": "Описывать привычки и отрицания",
+      "introduced_chunks": [
+        "go to bed",
+        "I don’t work on Sunday."
+      ],
+      "independent_contexts": [
+        "Скажи, что не работаешь в воскресенье.",
+        "Скажи, что ложишься спать в десять."
+      ],
+      "delayed_probe": "Скажи, что не завтракаешь в семь.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.home-rooms",
+      "level": "A1",
+      "session_id": "en.pilot.24",
+      "module_id": "en.a1.home",
+      "prerequisites": [
+        "en.pilot.goal.object-name"
+      ],
+      "outcome": "Назвать комнаты и жильё",
+      "introduced_chunks": [
+        "flat",
+        "house",
+        "kitchen",
+        "bedroom",
+        "bathroom",
+        "living room"
+      ],
+      "independent_contexts": [
+        "Назови кухню и спальню.",
+        "Назови ванную и гостиную."
+      ],
+      "delayed_probe": "Скажи, что живёшь в квартире.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.home-exists",
+      "level": "A1",
+      "session_id": "en.pilot.24",
+      "module_id": "en.a1.home",
+      "prerequisites": [
+        "en.pilot.goal.home-rooms",
+        "en.pilot.goal.object-plural"
+      ],
+      "outcome": "Описывать, что есть в комнате",
+      "introduced_chunks": [
+        "There is …",
+        "There are …",
+        "in the bedroom"
+      ],
+      "independent_contexts": [
+        "Скажи, что на кухне есть телефон.",
+        "Скажи, что в спальне две книги."
+      ],
+      "delayed_probe": "Скажи, что в гостиной три сумки.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.home-position",
+      "level": "A1",
+      "session_id": "en.pilot.25",
+      "module_id": "en.a1.home",
+      "prerequisites": [
+        "en.pilot.goal.home-exists"
+      ],
+      "outcome": "Описать расположение вещей",
+      "introduced_chunks": [
+        "table",
+        "chair",
+        "on",
+        "under",
+        "next to",
+        "behind"
+      ],
+      "independent_contexts": [
+        "Скажи, что книга на столе, а сумка под стулом.",
+        "Скажи, что телефон рядом с книгой, а ручка за сумкой."
+      ],
+      "delayed_probe": "Скажи, что сумка рядом со стулом.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.home-questions",
+      "level": "A1",
+      "session_id": "en.pilot.25",
+      "module_id": "en.a1.home",
+      "prerequisites": [
+        "en.pilot.goal.home-position"
+      ],
+      "outcome": "Уточнить наличие и расположение",
+      "introduced_chunks": [
+        "Where is my phone?",
+        "Is there …?",
+        "Are there any …?",
+        "Yes, there is.",
+        "No, there isn’t."
+      ],
+      "independent_contexts": [
+        "Спроси, где твой телефон.",
+        "Спроси, есть ли стол на кухне."
+      ],
+      "delayed_probe": "Спроси, есть ли стулья.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.food-menu",
+      "level": "A1",
+      "session_id": "en.pilot.26",
+      "module_id": "en.a1.food",
+      "prerequisites": [
+        "en.pilot.goal.drink-names",
+        "en.pilot.goal.request-drink"
+      ],
+      "outcome": "Понять простое меню и уточнить наличие",
+      "introduced_chunks": [
+        "menu",
+        "soup",
+        "salad",
+        "chicken",
+        "rice",
+        "Do you have …?"
+      ],
+      "independent_contexts": [
+        "Спроси, есть ли суп и салат.",
+        "Спроси, есть ли курица и рис."
+      ],
+      "delayed_probe": "Спроси, есть ли суп.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.food-order",
+      "level": "A1",
+      "session_id": "en.pilot.26",
+      "module_id": "en.a1.food",
+      "prerequisites": [
+        "en.pilot.goal.food-menu"
+      ],
+      "outcome": "Заказать еду и напиток",
+      "introduced_chunks": [
+        "I’d like …",
+        "a glass of water",
+        "a cup of tea"
+      ],
+      "independent_contexts": [
+        "Закажи суп и чашку чая.",
+        "Закажи салат и стакан воды."
+      ],
+      "delayed_probe": "Закажи курицу и рис.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.food-without",
+      "level": "A1",
+      "session_id": "en.pilot.27",
+      "module_id": "en.a1.food",
+      "prerequisites": [
+        "en.pilot.goal.food-order"
+      ],
+      "outcome": "Уточнить состав и заказать без ингредиента",
+      "introduced_chunks": [
+        "Does it have …?",
+        "without …, please",
+        "Does the soup have chicken?"
+      ],
+      "independent_contexts": [
+        "Попроси чай без молока.",
+        "Спроси, есть ли курица в супе."
+      ],
+      "delayed_probe": "Попроси кофе без молока.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.food-bill",
+      "level": "A1",
+      "session_id": "en.pilot.27",
+      "module_id": "en.a1.food",
+      "prerequisites": [
+        "en.pilot.goal.food-order",
+        "en.pilot.goal.price"
+      ],
+      "outcome": "Попросить счёт и понять сумму",
+      "introduced_chunks": [
+        "bill",
+        "Can I have the bill, please?",
+        "pay",
+        "Can I pay?"
+      ],
+      "independent_contexts": [
+        "Попроси счёт.",
+        "Спроси, можно ли оплатить."
+      ],
+      "delayed_probe": "Попроси счёт в другом кафе.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.shop-size",
+      "level": "A1",
+      "session_id": "en.pilot.28",
+      "module_id": "en.a1.shopping",
+      "prerequisites": [
+        "en.pilot.goal.object-size",
+        "en.pilot.goal.price"
+      ],
+      "outcome": "Спросить размер и цвет товара",
+      "introduced_chunks": [
+        "shirt",
+        "shoes",
+        "size",
+        "Do you have this in …?",
+        "Do you have size …?"
+      ],
+      "independent_contexts": [
+        "Спроси, есть ли эта рубашка синего цвета.",
+        "Спроси, есть ли сороковой размер."
+      ],
+      "delayed_probe": "Спроси, есть ли чёрные туфли.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.shop-try",
+      "level": "A1",
+      "session_id": "en.pilot.28",
+      "module_id": "en.a1.shopping",
+      "prerequisites": [
+        "en.pilot.goal.shop-size"
+      ],
+      "outcome": "Попросить примерить товар",
+      "introduced_chunks": [
+        "try on",
+        "Can I try it on?",
+        "Can I try these on?",
+        "fitting room"
+      ],
+      "independent_contexts": [
+        "Попроси примерить рубашку.",
+        "Спроси, где примерочная."
+      ],
+      "delayed_probe": "Попроси примерить туфли.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.shop-choice",
+      "level": "A1",
+      "session_id": "en.pilot.29",
+      "module_id": "en.a1.shopping",
+      "prerequisites": [
+        "en.pilot.goal.shop-try",
+        "en.pilot.goal.price"
+      ],
+      "outcome": "Сравнить цены и выбрать товар",
+      "introduced_chunks": [
+        "cheap",
+        "expensive",
+        "cheaper",
+        "I’ll take this one.",
+        "I’ll take these."
+      ],
+      "independent_contexts": [
+        "Скажи, что синяя рубашка дешевле.",
+        "Скажи, что возьмёшь эту рубашку."
+      ],
+      "delayed_probe": "Скажи, что возьмёшь эти туфли.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.city-places",
+      "level": "A1",
+      "session_id": "en.pilot.30",
+      "module_id": "en.a1.city",
+      "prerequisites": [
+        "en.pilot.goal.home-position"
+      ],
+      "outcome": "Спросить, где находится нужное место",
+      "introduced_chunks": [
+        "station",
+        "shop",
+        "hotel",
+        "café",
+        "Excuse me",
+        "near",
+        "opposite"
+      ],
+      "independent_contexts": [
+        "Вежливо спроси, где станция.",
+        "Скажи, что магазин напротив кафе."
+      ],
+      "delayed_probe": "Спроси, где гостиница.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.city-directions",
+      "level": "A1",
+      "session_id": "en.pilot.30",
+      "module_id": "en.a1.city",
+      "prerequisites": [
+        "en.pilot.goal.city-places"
+      ],
+      "outcome": "Понимать и давать простые указания",
+      "introduced_chunks": [
+        "go straight",
+        "turn left",
+        "turn right",
+        "then"
+      ],
+      "independent_contexts": [
+        "Объясни: прямо, затем налево.",
+        "Объясни: направо у станции."
+      ],
+      "delayed_probe": "Объясни: прямо, затем направо.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.city-confirm",
+      "level": "A1",
+      "session_id": "en.pilot.31",
+      "module_id": "en.a1.city",
+      "prerequisites": [
+        "en.pilot.goal.city-directions",
+        "en.pilot.goal.repeat-request"
+      ],
+      "outcome": "Уточнить маршрут",
+      "introduced_chunks": [
+        "Is it far?",
+        "Left or right?",
+        "Can you say that again?",
+        "So, turn left?"
+      ],
+      "independent_contexts": [
+        "Спроси, далеко ли это.",
+        "Уточни, налево или направо."
+      ],
+      "delayed_probe": "Попроси повторить указание.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.transport-ticket",
+      "level": "A1",
+      "session_id": "en.pilot.32",
+      "module_id": "en.a1.transport",
+      "prerequisites": [
+        "en.pilot.goal.city-places",
+        "en.pilot.goal.price"
+      ],
+      "outcome": "Купить билет",
+      "introduced_chunks": [
+        "ticket",
+        "train",
+        "bus",
+        "single ticket",
+        "return ticket",
+        "A ticket to …, please."
+      ],
+      "independent_contexts": [
+        "Попроси билет в одну сторону до Берлина.",
+        "Попроси билет туда и обратно до Мадрида."
+      ],
+      "delayed_probe": "Попроси билет на автобус.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.transport-time",
+      "level": "A1",
+      "session_id": "en.pilot.32",
+      "module_id": "en.a1.transport",
+      "prerequisites": [
+        "en.pilot.goal.transport-ticket",
+        "en.pilot.goal.clock"
+      ],
+      "outcome": "Уточнить время отправления",
+      "introduced_chunks": [
+        "What time does the train leave?",
+        "The train leaves at …",
+        "What time does the bus leave?"
+      ],
+      "independent_contexts": [
+        "Спроси время отправления поезда.",
+        "Скажи, что автобус отправляется в половине седьмого."
+      ],
+      "delayed_probe": "Спроси время отправления автобуса.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.transport-platform",
+      "level": "A1",
+      "session_id": "en.pilot.33",
+      "module_id": "en.a1.transport",
+      "prerequisites": [
+        "en.pilot.goal.transport-time",
+        "en.pilot.goal.digits-6-10"
+      ],
+      "outcome": "Понять платформу и подтвердить маршрут",
+      "introduced_chunks": [
+        "platform",
+        "Which platform?",
+        "Is this the train to …?"
+      ],
+      "independent_contexts": [
+        "Спроси номер платформы.",
+        "Уточни, этот ли поезд до Берлина."
+      ],
+      "delayed_probe": "Скажи, что платформа семь, в девять.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-jobs",
+      "level": "A1",
+      "session_id": "en.pilot.34",
+      "module_id": "en.a1.work",
+      "prerequisites": [
+        "en.pilot.goal.routine-negative",
+        "en.pilot.goal.occupation-question"
+      ],
+      "outcome": "Рассказать о работе и учёбе",
+      "introduced_chunks": [
+        "job",
+        "office",
+        "teacher",
+        "doctor",
+        "I study English.",
+        "What do you do?"
+      ],
+      "independent_contexts": [
+        "Скажи, что работаешь в офисе.",
+        "Представь, что ты учитель и изучаешь английский."
+      ],
+      "delayed_probe": "Спроси собеседника, чем он занимается.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-schedule",
+      "level": "A1",
+      "session_id": "en.pilot.34",
+      "module_id": "en.a1.work",
+      "prerequisites": [
+        "en.pilot.goal.work-jobs",
+        "en.pilot.goal.routine-questions"
+      ],
+      "outcome": "Обсудить рабочий график",
+      "introduced_chunks": [
+        "start work",
+        "finish work",
+        "lesson",
+        "What time do you start work?"
+      ],
+      "independent_contexts": [
+        "Скажи, что работаешь с девяти до пяти.",
+        "Скажи, что урок начинается в десять."
+      ],
+      "delayed_probe": "Спроси, во сколько собеседник начинает работу.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.work-third-person",
+      "level": "A1",
+      "session_id": "en.pilot.35",
+      "module_id": "en.a1.work",
+      "prerequisites": [
+        "en.pilot.goal.work-schedule",
+        "en.pilot.goal.people-be"
+      ],
+      "outcome": "Говорить о привычках другого человека",
+      "introduced_chunks": [
+        "He works …",
+        "She studies …",
+        "Does she work …?",
+        "She doesn’t work …"
+      ],
+      "independent_contexts": [
+        "Скажи, что он работает в офисе.",
+        "Скажи, что она изучает английский и не работает в воскресенье."
+      ],
+      "delayed_probe": "Спроси, работает ли она в понедельник.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.leisure-activities",
+      "level": "A1",
+      "session_id": "en.pilot.36",
+      "module_id": "en.a1.leisure",
+      "prerequisites": [
+        "en.pilot.goal.routine-frequency",
+        "en.pilot.goal.likes"
+      ],
+      "outcome": "Обсуждать интересы",
+      "introduced_chunks": [
+        "read books",
+        "watch TV",
+        "play football",
+        "listen to music",
+        "I like …ing"
+      ],
+      "independent_contexts": [
+        "Скажи, что любишь читать книги.",
+        "Скажи, что играешь в футбол и слушаешь музыку."
+      ],
+      "delayed_probe": "Скажи, что любишь смотреть телевизор.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.leisure-can",
+      "level": "A1",
+      "session_id": "en.pilot.36",
+      "module_id": "en.a1.leisure",
+      "prerequisites": [
+        "en.pilot.goal.leisure-activities"
+      ],
+      "outcome": "Рассказать об умениях",
+      "introduced_chunks": [
+        "swim",
+        "cook",
+        "dance",
+        "I can …",
+        "I can’t …",
+        "Can you …?"
+      ],
+      "independent_contexts": [
+        "Скажи, что умеешь плавать, но не умеешь танцевать.",
+        "Спроси, умеет ли собеседник готовить."
+      ],
+      "delayed_probe": "Скажи, что умеешь готовить и танцевать.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.leisure-questions",
+      "level": "A1",
+      "session_id": "en.pilot.37",
+      "module_id": "en.a1.leisure",
+      "prerequisites": [
+        "en.pilot.goal.leisure-can",
+        "en.pilot.goal.leisure-activities"
+      ],
+      "outcome": "Поддержать разговор об увлечениях",
+      "introduced_chunks": [
+        "free time",
+        "What do you do in your free time?",
+        "How often …?",
+        "often",
+        "favourite"
+      ],
+      "independent_contexts": [
+        "Спроси, чем собеседник занимается в свободное время.",
+        "Спроси, как часто он играет в футбол."
+      ],
+      "delayed_probe": "Назови своё любимое занятие — плавание.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.past-be",
+      "level": "A1",
+      "session_id": "en.pilot.38",
+      "module_id": "en.a1.past",
+      "prerequisites": [
+        "en.pilot.goal.work-third-person",
+        "en.pilot.goal.clock"
+      ],
+      "outcome": "Рассказать, где был вчера",
+      "introduced_chunks": [
+        "yesterday",
+        "last night",
+        "was",
+        "were",
+        "wasn’t",
+        "Were you …?"
+      ],
+      "independent_contexts": [
+        "Скажи, что вчера был дома.",
+        "Скажи, что вчера вечером вы были на станции."
+      ],
+      "delayed_probe": "Спроси, был ли собеседник вчера на работе.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.past-regular",
+      "level": "A1",
+      "session_id": "en.pilot.38",
+      "module_id": "en.a1.past",
+      "prerequisites": [
+        "en.pilot.goal.past-be",
+        "en.pilot.goal.leisure-activities"
+      ],
+      "outcome": "Рассказать о завершённых действиях",
+      "introduced_chunks": [
+        "worked",
+        "watched",
+        "played",
+        "visited a friend"
+      ],
+      "independent_contexts": [
+        "Скажи, что вчера работал и смотрел телевизор.",
+        "Скажи, что играл в футбол и навестил друга."
+      ],
+      "delayed_probe": "Скажи, что вчера вечером смотрел телевизор.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.past-irregular",
+      "level": "A1",
+      "session_id": "en.pilot.39",
+      "module_id": "en.a1.past",
+      "prerequisites": [
+        "en.pilot.goal.past-regular",
+        "en.pilot.goal.food-order",
+        "en.pilot.goal.city-places"
+      ],
+      "outcome": "Использовать частые неправильные глаголы",
+      "introduced_chunks": [
+        "went",
+        "had",
+        "saw",
+        "ate",
+        "bought"
+      ],
+      "independent_contexts": [
+        "Скажи, что вчера ходил в кафе и пил чай.",
+        "Скажи, что видел друга и купил билет."
+      ],
+      "delayed_probe": "Скажи, что съел суп и пошёл домой.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.past-questions",
+      "level": "A1",
+      "session_id": "en.pilot.39",
+      "module_id": "en.a1.past",
+      "prerequisites": [
+        "en.pilot.goal.past-irregular"
+      ],
+      "outcome": "Спросить о прошлом и ответить",
+      "introduced_chunks": [
+        "Did you …?",
+        "What did you do yesterday?",
+        "I didn’t …"
+      ],
+      "independent_contexts": [
+        "Спроси, ходил ли собеседник вчера на работу.",
+        "Скажи, что не купил билет."
+      ],
+      "delayed_probe": "Спроси, что собеседник делал вчера.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.past-story",
+      "level": "A1",
+      "session_id": "en.pilot.40",
+      "module_id": "en.a1.past",
+      "prerequisites": [
+        "en.pilot.goal.past-questions"
+      ],
+      "outcome": "Связно рассказать о вчерашнем дне",
+      "introduced_chunks": [
+        "first",
+        "after that",
+        "have lunch",
+        "went home"
+      ],
+      "independent_contexts": [
+        "Расскажи: сначала пошёл на работу, затем пообедал, потом пошёл домой.",
+        "Расскажи: купил билет, затем пошёл в кафе."
+      ],
+      "delayed_probe": "Расскажи: встретил друга, затем пошёл домой.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.plans-going-to",
+      "level": "A1",
+      "session_id": "en.pilot.41",
+      "module_id": "en.a1.plans",
+      "prerequisites": [
+        "en.pilot.goal.leisure-activities",
+        "en.pilot.goal.past-questions"
+      ],
+      "outcome": "Рассказать о намерениях",
+      "introduced_chunks": [
+        "I’m going to …",
+        "What are you going to do tomorrow?",
+        "next week"
+      ],
+      "independent_contexts": [
+        "Скажи, что собираешься готовить завтра.",
+        "Скажи, что она собирается играть в футбол на следующей неделе."
+      ],
+      "delayed_probe": "Спроси, что собеседник собирается делать завтра.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.plans-invite",
+      "level": "A1",
+      "session_id": "en.pilot.41",
+      "module_id": "en.a1.plans",
+      "prerequisites": [
+        "en.pilot.goal.plans-going-to",
+        "en.pilot.goal.appointment"
+      ],
+      "outcome": "Пригласить и договориться",
+      "introduced_chunks": [
+        "Let’s meet …",
+        "Are you free …?",
+        "Would you like to …?",
+        "Sounds good."
+      ],
+      "independent_contexts": [
+        "Предложи встретиться завтра в шесть.",
+        "Спроси, свободен ли собеседник в пятницу."
+      ],
+      "delayed_probe": "Пригласи собеседника в кафе.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.plans-change",
+      "level": "A1",
+      "session_id": "en.pilot.42",
+      "module_id": "en.a1.plans",
+      "prerequisites": [
+        "en.pilot.goal.plans-invite"
+      ],
+      "outcome": "Изменить время встречи",
+      "introduced_chunks": [
+        "busy",
+        "instead",
+        "Can we meet … instead?",
+        "I’m meeting …",
+        "See you then."
+      ],
+      "independent_contexts": [
+        "Скажи, что занят в пятницу, предложи субботу.",
+        "Скажи, что встречаешься с другом в три."
+      ],
+      "delayed_probe": "Предложи перенести встречу на шесть.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.health-symptoms",
+      "level": "A1",
+      "session_id": "en.pilot.43",
+      "module_id": "en.a1.health",
+      "prerequisites": [
+        "en.pilot.goal.need",
+        "en.pilot.goal.occupation-question"
+      ],
+      "outcome": "Описать простое недомогание",
+      "introduced_chunks": [
+        "headache",
+        "sore throat",
+        "tired",
+        "sick",
+        "My back hurts.",
+        "I feel …"
+      ],
+      "independent_contexts": [
+        "Скажи, что болит голова и ты устал.",
+        "Скажи, что болит горло."
+      ],
+      "delayed_probe": "Скажи, что болит спина.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.health-questions",
+      "level": "A1",
+      "session_id": "en.pilot.43",
+      "module_id": "en.a1.health",
+      "prerequisites": [
+        "en.pilot.goal.health-symptoms",
+        "en.pilot.goal.request-help"
+      ],
+      "outcome": "Понять вопросы о самочувствии",
+      "introduced_chunks": [
+        "How do you feel?",
+        "What’s the matter?",
+        "since yesterday",
+        "I don’t feel well."
+      ],
+      "independent_contexts": [
+        "Спроси, как себя чувствует собеседник.",
+        "Ответь, что болит голова."
+      ],
+      "delayed_probe": "Скажи, что плохо себя чувствуешь.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.health-appointment",
+      "level": "A1",
+      "session_id": "en.pilot.44",
+      "module_id": "en.a1.health",
+      "prerequisites": [
+        "en.pilot.goal.health-questions",
+        "en.pilot.goal.plans-invite"
+      ],
+      "outcome": "Записаться на приём и понять простую инструкцию",
+      "introduced_chunks": [
+        "appointment",
+        "I’d like an appointment with a doctor.",
+        "Is Monday at ten okay?",
+        "You should rest."
+      ],
+      "independent_contexts": [
+        "Попроси записать тебя к врачу.",
+        "Подтверди понедельник в десять."
+      ],
+      "delayed_probe": "Спроси, можно ли в пятницу в девять.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    },
+    {
+      "id": "en.pilot.goal.daily-repair",
+      "level": "A1",
+      "session_id": "en.pilot.45",
+      "module_id": "en.a1.daily",
+      "prerequisites": [
+        "en.pilot.goal.food-without",
+        "en.pilot.goal.shop-choice",
+        "en.pilot.goal.transport-platform",
+        "en.pilot.goal.work-third-person",
+        "en.pilot.goal.past-story",
+        "en.pilot.goal.plans-change",
+        "en.pilot.goal.health-appointment"
+      ],
+      "outcome": "Справляться с изменением бытовой ситуации",
+      "introduced_chunks": [
+        "Did you say …?",
+        "another train",
+        "Can I have … instead?"
+      ],
+      "independent_contexts": [
+        "Супа нет. Попроси вместо него салат.",
+        "Поезд отправляется в десять. Уточни, правильно ли услышал время."
+      ],
+      "delayed_probe": "В пятницу собеседник занят. Предложи субботу.",
+      "evidence": {
+        "listening": {
+          "required_distinct_contexts": 2
+        },
+        "speaking": {
+          "required_distinct_contexts": 2
+        }
+      },
+      "status": "authored_design_requires_audio_and_pedagogical_review"
+    }
+  ],
+  "material": {
+    "en.pilot.goal.routine-morning": {
+      "model": "I wake up at seven — Я просыпаюсь в семь. I get up at eight — Я встаю в восемь. I have breakfast at nine — Я завтракаю в девять. Для привычек используем Present Simple.",
+      "board": "wake up — просыпаться / get up — вставать / have breakfast — завтракать",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I wake up at seven and get up at eight.",
+          "answer": "Understands: wakes at 7 and gets up at 8. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have breakfast at nine.",
+          "answer": "Understands: has breakfast at 9. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I get up at six and have breakfast at seven.",
+          "answer": "Understands: gets up at 6 and has breakfast at 7. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Расскажи, что просыпаешься в семь и встаёшь в восемь.",
+          "audio": "",
+          "answer": "Communicates waking at 7 and getting up at 8."
+        },
+        {
+          "scene": "Скажи, что завтракаешь в девять.",
+          "audio": "",
+          "answer": "Communicates breakfast at 9."
+        },
+        {
+          "scene": "Расскажи, что встаёшь в шесть и завтракаешь в семь.",
+          "audio": "",
+          "answer": "Communicates getting up at 6 and breakfast at 7."
+        }
+      ]
+    },
+    "en.pilot.goal.routine-frequency": {
+      "model": "Every day — каждый день. Usually — обычно. Sometimes — иногда. Never — никогда. I usually get up at seven. I sometimes have breakfast at eight. I never get up at six.",
+      "board": "every day — каждый день / usually — обычно / sometimes — иногда / never — никогда",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I usually get up at seven.",
+          "answer": "Understands: usually gets up at 7. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I sometimes have breakfast at eight.",
+          "answer": "Understands: sometimes has breakfast at 8. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I never get up at six.",
+          "answer": "Understands: never gets up at 6. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что обычно встаёшь в семь.",
+          "audio": "",
+          "answer": "Communicates usually getting up at 7."
+        },
+        {
+          "scene": "Скажи, что иногда завтракаешь в восемь.",
+          "audio": "",
+          "answer": "Communicates sometimes having breakfast at 8."
+        },
+        {
+          "scene": "Скажи, что никогда не встаёшь в шесть.",
+          "audio": "",
+          "answer": "Communicates never getting up at 6."
+        }
+      ]
+    },
+    "en.pilot.goal.routine-questions": {
+      "model": "What time do you get up? — Во сколько ты встаёшь? Do you have breakfast every day? — Ты завтракаешь каждый день? Yes, I do. No, I don’t. С do задаём вопрос о привычке, а основной глагол не меняем.",
+      "board": "What time do you get up? — Во сколько ты встаёшь? / Do you have breakfast every day? — Ты завтракаешь каждый день?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What time do you get up?",
+          "answer": "Understands: asks time of getting up. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Do you have breakfast every day?",
+          "answer": "Understands: asks whether breakfast is daily. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What time do you have breakfast?",
+          "answer": "Understands: asks time of breakfast. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси собеседника, во сколько он встаёт.",
+          "audio": "",
+          "answer": "Asks time of getting up."
+        },
+        {
+          "scene": "Спроси, завтракает ли он каждый день.",
+          "audio": "",
+          "answer": "Asks if breakfast is daily."
+        },
+        {
+          "scene": "Ответь, что встаёшь в восемь.",
+          "audio": "What time do you get up?",
+          "answer": "Communicates getting up at 8."
+        }
+      ]
+    },
+    "en.pilot.goal.routine-negative": {
+      "model": "I work every day — Я работаю каждый день. I don’t work on Sunday — Я не работаю в воскресенье. I go to bed at ten — Я ложусь спать в десять. Don’t — отрицание с I.",
+      "board": "go to bed — ложиться спать / I don’t work on Sunday. — Я не работаю в воскресенье.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I don’t work on Sunday.",
+          "answer": "Understands: does not work Sunday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I go to bed at ten.",
+          "answer": "Understands: goes to bed at 10. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I don’t have breakfast at seven.",
+          "answer": "Understands: does not have breakfast at 7. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что не работаешь в воскресенье.",
+          "audio": "",
+          "answer": "Communicates not working Sunday."
+        },
+        {
+          "scene": "Скажи, что ложишься спать в десять.",
+          "audio": "",
+          "answer": "Communicates bedtime at 10."
+        },
+        {
+          "scene": "Скажи, что не завтракаешь в семь.",
+          "audio": "",
+          "answer": "Communicates not having breakfast at 7."
+        }
+      ]
+    },
+    "en.pilot.goal.home-rooms": {
+      "model": "I live in a flat — Я живу в квартире. A house — дом. A kitchen — кухня. A bedroom — спальня. A bathroom — ванная. A living room — гостиная.",
+      "board": "flat — квартира / house — дом / kitchen — кухня / bedroom — спальня / bathroom — ванная / living room — гостиная",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A kitchen and a bedroom.",
+          "answer": "Understands: kitchen and bedroom. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A bathroom and a living room.",
+          "answer": "Understands: bathroom and living room. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I live in a house.",
+          "answer": "Understands: lives in a house. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Назови кухню и спальню.",
+          "audio": "",
+          "answer": "Names kitchen and bedroom."
+        },
+        {
+          "scene": "Назови ванную и гостиную.",
+          "audio": "",
+          "answer": "Names bathroom and living room."
+        },
+        {
+          "scene": "Скажи, что живёшь в квартире.",
+          "audio": "",
+          "answer": "Communicates living in a flat."
+        }
+      ]
+    },
+    "en.pilot.goal.home-exists": {
+      "model": "There is a book in the bedroom — В спальне есть книга. There are two pens in the living room — В гостиной есть две ручки. There is — один предмет, there are — несколько.",
+      "board": "There is … — Есть … (один предмет) / There are … — Есть … (несколько предметов) / in the bedroom — в спальне",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "There is a phone in the kitchen.",
+          "answer": "Understands: phone in kitchen. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "There are two books in the bedroom.",
+          "answer": "Understands: two books in bedroom. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "There are three bags in the living room.",
+          "answer": "Understands: three bags in living room. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что на кухне есть телефон.",
+          "audio": "",
+          "answer": "Communicates phone in kitchen."
+        },
+        {
+          "scene": "Скажи, что в спальне две книги.",
+          "audio": "",
+          "answer": "Communicates two books in bedroom."
+        },
+        {
+          "scene": "Скажи, что в гостиной три сумки.",
+          "audio": "",
+          "answer": "Communicates three bags in living room."
+        }
+      ]
+    },
+    "en.pilot.goal.home-position": {
+      "model": "A table — стол. A chair — стул. On — на, under — под, next to — рядом с, behind — за. The book is on the table. The bag is under the chair.",
+      "board": "table — стол / chair — стул / on — на / under — под / next to — рядом с / behind — за",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The book is on the table. The bag is under the chair.",
+          "answer": "Understands: book on table and bag under chair. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The phone is next to the book. The pen is behind the bag.",
+          "answer": "Understands: phone next to book and pen behind bag. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The bag is next to the chair.",
+          "answer": "Understands: bag next to chair. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что книга на столе, а сумка под стулом.",
+          "audio": "",
+          "answer": "Communicates both locations."
+        },
+        {
+          "scene": "Скажи, что телефон рядом с книгой, а ручка за сумкой.",
+          "audio": "",
+          "answer": "Communicates both locations."
+        },
+        {
+          "scene": "Скажи, что сумка рядом со стулом.",
+          "audio": "",
+          "answer": "Communicates bag next to chair."
+        }
+      ]
+    },
+    "en.pilot.goal.home-questions": {
+      "model": "Where is my phone? — Где мой телефон? Is there a table in the kitchen? — Есть ли стол на кухне? Yes, there is. No, there isn’t. Are there any chairs? — Есть ли стулья?",
+      "board": "Where is my phone? — Где мой телефон? / Is there …? — Есть ли …? / Are there any …? — Есть ли … (несколько)? / Yes, there is. — Да, есть. / No, there isn’t. — Нет.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Where is my phone?",
+          "answer": "Understands: asks phone location. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Is there a table in the kitchen?",
+          "answer": "Understands: asks about table in kitchen. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Are there any chairs?",
+          "answer": "Understands: asks if chairs exist. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, где твой телефон.",
+          "audio": "",
+          "answer": "Asks where phone is."
+        },
+        {
+          "scene": "Спроси, есть ли стол на кухне.",
+          "audio": "",
+          "answer": "Asks if table exists in kitchen."
+        },
+        {
+          "scene": "Спроси, есть ли стулья.",
+          "audio": "",
+          "answer": "Asks if chairs exist."
+        }
+      ]
+    },
+    "en.pilot.goal.food-menu": {
+      "model": "A menu — меню. Soup — суп, salad — салат, chicken — курица, rice — рис. Do you have soup? — У вас есть суп? Yes, we do. No, we don’t.",
+      "board": "menu — меню / soup — суп / salad — салат / chicken — курица / rice — рис / Do you have …? — У вас есть …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We have soup and salad.",
+          "answer": "Understands: soup and salad are available. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We have chicken and rice.",
+          "answer": "Understands: chicken and rice are available. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "No, we don’t have soup.",
+          "answer": "Understands: soup is unavailable. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, есть ли суп и салат.",
+          "audio": "",
+          "answer": "Asks availability of soup and salad."
+        },
+        {
+          "scene": "Спроси, есть ли курица и рис.",
+          "audio": "",
+          "answer": "Asks availability of chicken and rice."
+        },
+        {
+          "scene": "Спроси, есть ли суп.",
+          "audio": "",
+          "answer": "Asks availability of soup."
+        }
+      ]
+    },
+    "en.pilot.goal.food-order": {
+      "model": "I’d like some soup — Я хотел бы суп. A glass of water — стакан воды. A cup of tea — чашка чая. Can I have a salad and a glass of water, please? — Можно салат и стакан воды?",
+      "board": "I’d like … — Я хотел бы … / a glass of water — стакан воды / a cup of tea — чашка чая",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’d like some soup and a cup of tea.",
+          "answer": "Understands: order of soup and tea. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I have a salad and a glass of water, please?",
+          "answer": "Understands: order of salad and water. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’d like chicken and rice.",
+          "answer": "Understands: order of chicken and rice. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Закажи суп и чашку чая.",
+          "audio": "",
+          "answer": "Orders soup and tea politely."
+        },
+        {
+          "scene": "Закажи салат и стакан воды.",
+          "audio": "",
+          "answer": "Orders salad and water politely."
+        },
+        {
+          "scene": "Закажи курицу и рис.",
+          "audio": "",
+          "answer": "Orders chicken and rice politely."
+        }
+      ]
+    },
+    "en.pilot.goal.food-without": {
+      "model": "Does it have milk? — В этом есть молоко? Without milk, please — Без молока, пожалуйста. Does the soup have chicken? — В супе есть курица? No, it doesn’t. Можно попросить изменить заказ.",
+      "board": "Does it have …? — В этом есть …? / without …, please — без …, пожалуйста / Does the soup have chicken? — В супе есть курица?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Tea without milk, please.",
+          "answer": "Understands: tea without milk. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Does the soup have chicken?",
+          "answer": "Understands: question about chicken in soup. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Coffee without milk, please.",
+          "answer": "Understands: coffee without milk. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Попроси чай без молока.",
+          "audio": "",
+          "answer": "Requests tea without milk."
+        },
+        {
+          "scene": "Спроси, есть ли курица в супе.",
+          "audio": "",
+          "answer": "Asks whether soup contains chicken."
+        },
+        {
+          "scene": "Попроси кофе без молока.",
+          "audio": "",
+          "answer": "Requests coffee without milk."
+        }
+      ]
+    },
+    "en.pilot.goal.food-bill": {
+      "model": "The bill — счёт. Can I have the bill, please? — Можно счёт, пожалуйста? That’s twelve euros — С вас двенадцать евро. Pay — платить. Can I pay? — Можно оплатить?",
+      "board": "bill — счёт / Can I have the bill, please? — Можно счёт, пожалуйста? / pay — платить / Can I pay? — Можно оплатить?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "That’s twelve euros.",
+          "answer": "Understands: total 12 euros. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I have the bill, please?",
+          "answer": "Understands: request for bill. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "That’s eighteen euros.",
+          "answer": "Understands: total 18 euros. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Попроси счёт.",
+          "audio": "",
+          "answer": "Requests bill politely."
+        },
+        {
+          "scene": "Спроси, можно ли оплатить.",
+          "audio": "",
+          "answer": "Asks to pay."
+        },
+        {
+          "scene": "Попроси счёт в другом кафе.",
+          "audio": "",
+          "answer": "Requests bill politely."
+        }
+      ]
+    },
+    "en.pilot.goal.shop-size": {
+      "model": "A shirt — рубашка. Shoes — обувь, туфли. Size — размер. Do you have this in blue? — Есть такое синее? Do you have size forty? — Есть сороковой размер? These shoes — эти туфли.",
+      "board": "shirt — рубашка / shoes — обувь / туфли / size — размер / Do you have this in …? — Есть это в цвете …? / Do you have size …? — Есть размер …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We have a blue shirt.",
+          "answer": "Understands: blue shirt available. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We have size forty.",
+          "answer": "Understands: size 40 available. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We have black shoes in size forty-two.",
+          "answer": "Understands: black shoes size 42. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, есть ли эта рубашка синего цвета.",
+          "audio": "",
+          "answer": "Asks availability in blue."
+        },
+        {
+          "scene": "Спроси, есть ли сороковой размер.",
+          "audio": "",
+          "answer": "Asks availability of size 40."
+        },
+        {
+          "scene": "Спроси, есть ли чёрные туфли.",
+          "audio": "",
+          "answer": "Asks for black shoes."
+        }
+      ]
+    },
+    "en.pilot.goal.shop-try": {
+      "model": "Can I try it on? — Можно примерить? Can I try these on? — Можно примерить эти? The fitting room — примерочная. Where is the fitting room? — Где примерочная?",
+      "board": "try on — примерять / Can I try it on? — Можно примерить это? / Can I try these on? — Можно примерить эти? / fitting room — примерочная",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I try it on?",
+          "answer": "Understands: request to try one item. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Where is the fitting room?",
+          "answer": "Understands: question where fitting room is. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can I try these on?",
+          "answer": "Understands: request to try plural items. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Попроси примерить рубашку.",
+          "audio": "",
+          "answer": "Asks to try on a shirt."
+        },
+        {
+          "scene": "Спроси, где примерочная.",
+          "audio": "",
+          "answer": "Asks where fitting room is."
+        },
+        {
+          "scene": "Попроси примерить туфли.",
+          "audio": "",
+          "answer": "Asks to try on shoes."
+        }
+      ]
+    },
+    "en.pilot.goal.shop-choice": {
+      "model": "Cheap — недорогой. Expensive — дорогой. Cheaper — дешевле. This shirt is cheaper — Эта рубашка дешевле. I’ll take this one — Я возьму эту. I’ll take these — Я возьму эти.",
+      "board": "cheap — недорогой / expensive — дорогой / cheaper — дешевле / I’ll take this one. — Я возьму это. / I’ll take these. — Я возьму эти.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The blue shirt is ten euros. The black shirt is twenty euros.",
+          "answer": "Understands: blue 10 euros black 20 euros. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "This one is cheaper.",
+          "answer": "Understands: this item is cheaper. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’ll take these.",
+          "answer": "Understands: speaker chooses plural items. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что синяя рубашка дешевле.",
+          "audio": "",
+          "answer": "Communicates blue shirt is cheaper."
+        },
+        {
+          "scene": "Скажи, что возьмёшь эту рубашку.",
+          "audio": "",
+          "answer": "Chooses this shirt."
+        },
+        {
+          "scene": "Скажи, что возьмёшь эти туфли.",
+          "audio": "",
+          "answer": "Chooses these shoes."
+        }
+      ]
+    },
+    "en.pilot.goal.city-places": {
+      "model": "A station — станция. A shop — магазин. A hotel — гостиница. A café — кафе. Excuse me, where is the station? — Извините, где станция? Near — рядом, opposite — напротив.",
+      "board": "station — станция / shop — магазин / hotel — гостиница / café — кафе / Excuse me — Извините / near — рядом / opposite — напротив",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The station is near the hotel.",
+          "answer": "Understands: station near hotel. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The shop is opposite the café.",
+          "answer": "Understands: shop opposite café. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The café is near the station.",
+          "answer": "Understands: café near station. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Вежливо спроси, где станция.",
+          "audio": "",
+          "answer": "Politely asks station location."
+        },
+        {
+          "scene": "Скажи, что магазин напротив кафе.",
+          "audio": "",
+          "answer": "Communicates shop opposite café."
+        },
+        {
+          "scene": "Спроси, где гостиница.",
+          "audio": "",
+          "answer": "Asks hotel location."
+        }
+      ]
+    },
+    "en.pilot.goal.city-directions": {
+      "model": "Go straight — Идите прямо. Turn left — Поверните налево. Turn right — Поверните направо. Then — затем. At the station — у станции. Go straight, then turn left.",
+      "board": "go straight — идти прямо / turn left — повернуть налево / turn right — повернуть направо / then — затем",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Go straight, then turn left.",
+          "answer": "Understands: straight then left. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Turn right at the station.",
+          "answer": "Understands: right at station. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Go straight, then turn right.",
+          "answer": "Understands: straight then right. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Объясни: прямо, затем налево.",
+          "audio": "",
+          "answer": "Gives directions straight then left."
+        },
+        {
+          "scene": "Объясни: направо у станции.",
+          "audio": "",
+          "answer": "Gives direction right at station."
+        },
+        {
+          "scene": "Объясни: прямо, затем направо.",
+          "audio": "",
+          "answer": "Gives directions straight then right."
+        }
+      ]
+    },
+    "en.pilot.goal.city-confirm": {
+      "model": "Is it far? — Это далеко? No, it’s near — Нет, рядом. Left or right? — Налево или направо? Can you say that again? — Можешь повторить? So, turn left? — То есть налево?",
+      "board": "Is it far? — Это далеко? / Left or right? — Налево или направо? / Can you say that again? — Можешь повторить? / So, turn left? — То есть налево?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "No, it’s near the station.",
+          "answer": "Understands: near station. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Turn left, not right.",
+          "answer": "Understands: left not right. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Go straight, then turn right.",
+          "answer": "Understands: straight then right. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, далеко ли это.",
+          "audio": "",
+          "answer": "Asks whether destination is far."
+        },
+        {
+          "scene": "Уточни, налево или направо.",
+          "audio": "",
+          "answer": "Asks left or right."
+        },
+        {
+          "scene": "Попроси повторить указание.",
+          "audio": "",
+          "answer": "Requests repetition politely."
+        }
+      ]
+    },
+    "en.pilot.goal.transport-ticket": {
+      "model": "A ticket — билет. A train — поезд. A bus — автобус. A single ticket — билет в одну сторону. A return ticket — билет туда и обратно. A ticket to Berlin, please.",
+      "board": "ticket — билет / train — поезд / bus — автобус / single ticket — билет в одну сторону / return ticket — билет туда и обратно / A ticket to …, please. — Билет до …, пожалуйста.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A single ticket to Berlin is ten euros.",
+          "answer": "Understands: single Berlin 10 euros. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A return ticket to Madrid is twenty euros.",
+          "answer": "Understands: return Madrid 20 euros. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "A bus ticket is five euros.",
+          "answer": "Understands: bus ticket 5 euros. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Попроси билет в одну сторону до Берлина.",
+          "audio": "",
+          "answer": "Requests single ticket to Berlin."
+        },
+        {
+          "scene": "Попроси билет туда и обратно до Мадрида.",
+          "audio": "",
+          "answer": "Requests return ticket to Madrid."
+        },
+        {
+          "scene": "Попроси билет на автобус.",
+          "audio": "",
+          "answer": "Requests bus ticket."
+        }
+      ]
+    },
+    "en.pilot.goal.transport-time": {
+      "model": "What time does the train leave? — Во сколько отправляется поезд? The train leaves at nine — Поезд отправляется в девять. The bus leaves at half past six. Leave здесь означает отправляться.",
+      "board": "What time does the train leave? — Во сколько отправляется поезд? / The train leaves at … — Поезд отправляется в … / What time does the bus leave? — Во сколько отправляется автобус?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train leaves at nine.",
+          "answer": "Understands: train leaves 9:00. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The bus leaves at half past six.",
+          "answer": "Understands: bus leaves 6:30. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train leaves at ten thirty.",
+          "answer": "Understands: train leaves 10:30. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси время отправления поезда.",
+          "audio": "",
+          "answer": "Asks train departure time."
+        },
+        {
+          "scene": "Скажи, что автобус отправляется в половине седьмого.",
+          "audio": "",
+          "answer": "Communicates bus departure 6:30."
+        },
+        {
+          "scene": "Спроси время отправления автобуса.",
+          "audio": "",
+          "answer": "Asks bus departure time."
+        }
+      ]
+    },
+    "en.pilot.goal.transport-platform": {
+      "model": "Platform — платформа. Which platform? — Какая платформа? Platform three — третья платформа. Is this the train to Berlin? — Это поезд до Берлина? Yes, it is. No, it isn’t.",
+      "board": "platform — платформа / Which platform? — Какая платформа? / Is this the train to …? — Это поезд до …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train to Berlin leaves from platform three.",
+          "answer": "Understands: Berlin train platform 3. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train to Madrid leaves from platform five.",
+          "answer": "Understands: Madrid train platform 5. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Platform seven, at nine.",
+          "answer": "Understands: platform 7 at 9. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси номер платформы.",
+          "audio": "",
+          "answer": "Asks platform number."
+        },
+        {
+          "scene": "Уточни, этот ли поезд до Берлина.",
+          "audio": "",
+          "answer": "Asks if train goes to Berlin."
+        },
+        {
+          "scene": "Скажи, что платформа семь, в девять.",
+          "audio": "",
+          "answer": "Communicates platform 7 and time 9."
+        }
+      ]
+    },
+    "en.pilot.goal.work-jobs": {
+      "model": "A job — работа. An office — офис. A teacher — учитель. A doctor — врач. I work in an office. I study English. What do you do? — Чем занимаешься?",
+      "board": "job — работа / office — офис / teacher — учитель / doctor — врач / I study English. — Я изучаю английский. / What do you do? — Чем занимаешься?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I work in an office.",
+          "answer": "Understands: works in office. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’m a teacher. I study English.",
+          "answer": "Understands: teacher studying English. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What do you do?",
+          "answer": "Understands: asks occupation. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что работаешь в офисе.",
+          "audio": "What do you do?",
+          "answer": "Communicates working in an office."
+        },
+        {
+          "scene": "Представь, что ты учитель и изучаешь английский.",
+          "audio": "",
+          "answer": "Communicates being a teacher and studying English."
+        },
+        {
+          "scene": "Спроси собеседника, чем он занимается.",
+          "audio": "",
+          "answer": "Asks occupation."
+        }
+      ]
+    },
+    "en.pilot.goal.work-schedule": {
+      "model": "Start — начинать, finish — заканчивать. A lesson — урок. I start work at nine and finish at five. What time do you start work? My lesson starts at ten.",
+      "board": "start work — начинать работу / finish work — заканчивать работу / lesson — урок / What time do you start work? — Во сколько ты начинаешь работу?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I start work at nine and finish at five.",
+          "answer": "Understands: starts 9 finishes 5. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My lesson starts at ten.",
+          "answer": "Understands: lesson starts 10. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I start work at eight and finish at four.",
+          "answer": "Understands: starts 8 finishes 4. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что работаешь с девяти до пяти.",
+          "audio": "",
+          "answer": "Communicates start 9 and finish 5."
+        },
+        {
+          "scene": "Скажи, что урок начинается в десять.",
+          "audio": "",
+          "answer": "Communicates lesson starts at 10."
+        },
+        {
+          "scene": "Спроси, во сколько собеседник начинает работу.",
+          "audio": "",
+          "answer": "Asks start time."
+        }
+      ]
+    },
+    "en.pilot.goal.work-third-person": {
+      "model": "He works in an office. She studies English. С he/she в Present Simple обычно добавляем -s или -es, study → studies. Does she work on Monday? She doesn’t work on Sunday. После does/doesn’t используем work, не works.",
+      "board": "He works … — Он работает … / She studies … — Она учится / изучает … / Does she work …? — Она работает …? / She doesn’t work … — Она не работает …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "He works in an office.",
+          "answer": "Understands: he works in office. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "She studies English and doesn’t work on Sunday.",
+          "answer": "Understands: she studies English and doesn't work Sunday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Does she work on Monday?",
+          "answer": "Understands: asks whether she works Monday. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что он работает в офисе.",
+          "audio": "",
+          "answer": "Describes his work in an office; minor errors noted separately."
+        },
+        {
+          "scene": "Скажи, что она изучает английский и не работает в воскресенье.",
+          "audio": "",
+          "answer": "Communicates both facts about her."
+        },
+        {
+          "scene": "Спроси, работает ли она в понедельник.",
+          "audio": "",
+          "answer": "Asks whether she works Monday."
+        }
+      ]
+    },
+    "en.pilot.goal.leisure-activities": {
+      "model": "Read — читать, play — играть, watch — смотреть, listen to music — слушать музыку. I read books. I watch TV. I play football. I like listening to music. После like можно использовать -ing.",
+      "board": "read books — читать книги / watch TV — смотреть телевизор / play football — играть в футбол / listen to music — слушать музыку / I like …ing — Мне нравится …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I like reading books.",
+          "answer": "Understands: likes reading books. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I play football and listen to music.",
+          "answer": "Understands: plays football and listens to music. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I like watching TV.",
+          "answer": "Understands: likes watching TV. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что любишь читать книги.",
+          "audio": "",
+          "answer": "Communicates liking reading."
+        },
+        {
+          "scene": "Скажи, что играешь в футбол и слушаешь музыку.",
+          "audio": "",
+          "answer": "Communicates both activities."
+        },
+        {
+          "scene": "Скажи, что любишь смотреть телевизор.",
+          "audio": "",
+          "answer": "Communicates liking watching TV."
+        }
+      ]
+    },
+    "en.pilot.goal.leisure-can": {
+      "model": "I can swim — Я умею плавать. I can cook — Я умею готовить. I can’t dance — Я не умею танцевать. Can you swim? Yes, I can. No, I can’t. После can глагол без to.",
+      "board": "swim — плавать / cook — готовить / dance — танцевать / I can … — Я умею … / I can’t … — Я не умею … / Can you …? — Ты умеешь …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I can swim, but I can’t dance.",
+          "answer": "Understands: can swim cannot dance. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can you cook?",
+          "answer": "Understands: asks ability to cook. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I can cook and dance.",
+          "answer": "Understands: can cook and dance. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что умеешь плавать, но не умеешь танцевать.",
+          "audio": "",
+          "answer": "Communicates both abilities."
+        },
+        {
+          "scene": "Спроси, умеет ли собеседник готовить.",
+          "audio": "",
+          "answer": "Asks ability to cook."
+        },
+        {
+          "scene": "Скажи, что умеешь готовить и танцевать.",
+          "audio": "",
+          "answer": "Communicates both abilities."
+        }
+      ]
+    },
+    "en.pilot.goal.leisure-questions": {
+      "model": "What do you do in your free time? — Чем занимаешься в свободное время? Do you like reading? How often do you play football? — Как часто играешь в футбол? Often — часто. My favourite activity is swimming.",
+      "board": "free time — свободное время / What do you do in your free time? — Чем занимаешься в свободное время? / How often …? — Как часто …? / often — часто / favourite — любимый",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What do you do in your free time?",
+          "answer": "Understands: asks free time activities. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "How often do you play football?",
+          "answer": "Understands: asks frequency of football. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My favourite activity is swimming.",
+          "answer": "Understands: favourite activity swimming. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, чем собеседник занимается в свободное время.",
+          "audio": "",
+          "answer": "Asks free time activities."
+        },
+        {
+          "scene": "Спроси, как часто он играет в футбол.",
+          "audio": "",
+          "answer": "Asks frequency of football."
+        },
+        {
+          "scene": "Назови своё любимое занятие — плавание.",
+          "audio": "",
+          "answer": "Communicates favourite activity swimming."
+        }
+      ]
+    },
+    "en.pilot.goal.past-be": {
+      "model": "Yesterday — вчера. Last night — вчера вечером / ночью. I was at home. He was at work. We were at the station. I wasn’t at home. Were you at work? Was/were — прошедшее время be.",
+      "board": "yesterday — вчера / last night — вчера вечером / ночью / was — был / была / were — были / wasn’t — не был / не была / Were you …? — Ты был …?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I was at home yesterday.",
+          "answer": "Understands: was home yesterday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "We were at the station last night.",
+          "answer": "Understands: were at station last night. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Were you at work yesterday?",
+          "answer": "Understands: asks if at work yesterday. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что вчера был дома.",
+          "audio": "",
+          "answer": "Communicates was home yesterday."
+        },
+        {
+          "scene": "Скажи, что вчера вечером вы были на станции.",
+          "audio": "",
+          "answer": "Communicates were at station last night."
+        },
+        {
+          "scene": "Спроси, был ли собеседник вчера на работе.",
+          "audio": "",
+          "answer": "Asks past location."
+        }
+      ]
+    },
+    "en.pilot.goal.past-regular": {
+      "model": "Yesterday I worked in an office. I watched TV. I played football. I visited a friend. Для правильных глаголов в прошлом обычно добавляем -ed. Послушай worked, watched, played.",
+      "board": "worked — работал / watched — смотрел / played — играл / visited a friend — навестил друга",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Yesterday I worked and watched TV.",
+          "answer": "Understands: worked and watched TV. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I played football and visited a friend.",
+          "answer": "Understands: played football visited friend. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I watched TV last night.",
+          "answer": "Understands: watched TV last night. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что вчера работал и смотрел телевизор.",
+          "audio": "",
+          "answer": "Communicates both past actions."
+        },
+        {
+          "scene": "Скажи, что играл в футбол и навестил друга.",
+          "audio": "",
+          "answer": "Communicates both past actions."
+        },
+        {
+          "scene": "Скажи, что вчера вечером смотрел телевизор.",
+          "audio": "",
+          "answer": "Communicates past TV watching."
+        }
+      ]
+    },
+    "en.pilot.goal.past-irregular": {
+      "model": "Go — went, have — had, see — saw, eat — ate, buy — bought. Yesterday I went to a café. I had tea and ate soup. I saw a friend. I bought a ticket.",
+      "board": "went — ходил / ездил / had — имел / ел / пил / saw — видел / ate — ел / bought — купил",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I went to a café and had tea.",
+          "answer": "Understands: went cafe had tea. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I saw a friend and bought a ticket.",
+          "answer": "Understands: saw friend bought ticket. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I ate soup and went home.",
+          "answer": "Understands: ate soup went home. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что вчера ходил в кафе и пил чай.",
+          "audio": "",
+          "answer": "Communicates both past actions."
+        },
+        {
+          "scene": "Скажи, что видел друга и купил билет.",
+          "audio": "",
+          "answer": "Communicates both past actions."
+        },
+        {
+          "scene": "Скажи, что съел суп и пошёл домой.",
+          "audio": "",
+          "answer": "Communicates both past actions."
+        }
+      ]
+    },
+    "en.pilot.goal.past-questions": {
+      "model": "Did you go to a café yesterday? — Ты ходил вчера в кафе? What did you do yesterday? — Что делал вчера? I didn’t go to work. После did/didn’t используем go, не went.",
+      "board": "Did you …? — Ты … в прошлом? / What did you do yesterday? — Что делал вчера? / I didn’t … — Я не … в прошлом",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Did you go to work yesterday?",
+          "answer": "Understands: asks if went to work yesterday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I didn’t buy a ticket.",
+          "answer": "Understands: did not buy ticket. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What did you do yesterday?",
+          "answer": "Understands: asks yesterday activities. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, ходил ли собеседник вчера на работу.",
+          "audio": "",
+          "answer": "Asks if went to work yesterday."
+        },
+        {
+          "scene": "Скажи, что не купил билет.",
+          "audio": "",
+          "answer": "Communicates not buying ticket."
+        },
+        {
+          "scene": "Спроси, что собеседник делал вчера.",
+          "audio": "",
+          "answer": "Asks yesterday activities."
+        }
+      ]
+    },
+    "en.pilot.goal.past-story": {
+      "model": "First — сначала. Then — затем. After that — после этого. First I went to work. Then I had lunch. After that I went home. Lunch — обед. В рассказе меняем события, а не только отдельные предложения.",
+      "board": "first — сначала / after that — после этого / have lunch — обедать / went home — пошёл домой",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "First I went to work. Then I had lunch. After that I went home.",
+          "answer": "Understands: work then lunch then home. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "First I bought a ticket. Then I went to a café.",
+          "answer": "Understands: ticket then café. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I saw a friend and then went home.",
+          "answer": "Understands: saw friend then home. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Расскажи: сначала пошёл на работу, затем пообедал, потом пошёл домой.",
+          "audio": "",
+          "answer": "Narrates all three past actions in order."
+        },
+        {
+          "scene": "Расскажи: купил билет, затем пошёл в кафе.",
+          "audio": "",
+          "answer": "Narrates both past actions in order."
+        },
+        {
+          "scene": "Расскажи: встретил друга, затем пошёл домой.",
+          "audio": "",
+          "answer": "Narrates both past actions in order."
+        }
+      ]
+    },
+    "en.pilot.goal.plans-going-to": {
+      "model": "I’m going to cook tomorrow — Я собираюсь готовить завтра. She’s going to play football. What are you going to do tomorrow? Going to + глагол выражает намерение.",
+      "board": "I’m going to … — Я собираюсь … / What are you going to do tomorrow? — Что собираешься делать завтра? / next week — на следующей неделе",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’m going to cook tomorrow.",
+          "answer": "Understands: plans to cook tomorrow. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "She’s going to play football next week.",
+          "answer": "Understands: she plans football next week. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "What are you going to do tomorrow?",
+          "answer": "Understands: asks tomorrow plans. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что собираешься готовить завтра.",
+          "audio": "",
+          "answer": "Communicates tomorrow cooking plan."
+        },
+        {
+          "scene": "Скажи, что она собирается играть в футбол на следующей неделе.",
+          "audio": "",
+          "answer": "Communicates her football plan next week."
+        },
+        {
+          "scene": "Спроси, что собеседник собирается делать завтра.",
+          "audio": "",
+          "answer": "Asks tomorrow plans."
+        }
+      ]
+    },
+    "en.pilot.goal.plans-invite": {
+      "model": "Let’s meet tomorrow — Давай встретимся завтра. Are you free on Friday? — Ты свободен в пятницу? Would you like to go to a café? — Хочешь пойти в кафе? Sounds good — Отлично, договорились.",
+      "board": "Let’s meet … — Давай встретимся … / Are you free …? — Ты свободен …? / Would you like to …? — Хочешь …? / Sounds good. — Отлично.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Let’s meet tomorrow at six.",
+          "answer": "Understands: meet tomorrow at 6. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Are you free on Friday?",
+          "answer": "Understands: asks availability Friday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Would you like to go to a café?",
+          "answer": "Understands: invitation to café. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Предложи встретиться завтра в шесть.",
+          "audio": "",
+          "answer": "Suggests meeting tomorrow at 6."
+        },
+        {
+          "scene": "Спроси, свободен ли собеседник в пятницу.",
+          "audio": "",
+          "answer": "Asks availability Friday."
+        },
+        {
+          "scene": "Пригласи собеседника в кафе.",
+          "audio": "",
+          "answer": "Invites to café."
+        }
+      ]
+    },
+    "en.pilot.goal.plans-change": {
+      "model": "Sorry, I’m busy on Friday — Извини, в пятницу я занят. Can we meet on Saturday instead? — Можем встретиться вместо этого в субботу? I’m meeting a friend at three — Я встречаюсь с другом в три. Okay, see you then.",
+      "board": "busy — занятый / instead — вместо этого / Can we meet … instead? — Можем встретиться … вместо этого? / I’m meeting … — Я встречаюсь … / See you then. — Тогда увидимся.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Sorry, I’m busy on Friday. Can we meet on Saturday instead?",
+          "answer": "Understands: busy Friday proposes Saturday. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I’m meeting a friend at three.",
+          "answer": "Understands: meeting friend at 3. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Can we meet at six instead?",
+          "answer": "Understands: proposes 6 instead. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что занят в пятницу, предложи субботу.",
+          "audio": "",
+          "answer": "Declines Friday and proposes Saturday."
+        },
+        {
+          "scene": "Скажи, что встречаешься с другом в три.",
+          "audio": "",
+          "answer": "Communicates arrangement at 3."
+        },
+        {
+          "scene": "Предложи перенести встречу на шесть.",
+          "audio": "",
+          "answer": "Proposes six instead."
+        }
+      ]
+    },
+    "en.pilot.goal.health-symptoms": {
+      "model": "I have a headache — У меня болит голова. I have a sore throat — У меня болит горло. I feel tired — Я чувствую усталость. I feel sick — Мне плохо. My back hurts — У меня болит спина.",
+      "board": "headache — головная боль / sore throat — боль в горле / tired — уставший / sick — больной / плохо себя чувствующий / My back hurts. — У меня болит спина. / I feel … — Я чувствую …",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have a headache and feel tired.",
+          "answer": "Understands: headache and tiredness. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I have a sore throat.",
+          "answer": "Understands: sore throat. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "My back hurts.",
+          "answer": "Understands: back pain. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Скажи, что болит голова и ты устал.",
+          "audio": "",
+          "answer": "Communicates both symptoms."
+        },
+        {
+          "scene": "Скажи, что болит горло.",
+          "audio": "",
+          "answer": "Communicates sore throat."
+        },
+        {
+          "scene": "Скажи, что болит спина.",
+          "audio": "",
+          "answer": "Communicates back pain."
+        }
+      ]
+    },
+    "en.pilot.goal.health-questions": {
+      "model": "How do you feel? — Как себя чувствуешь? What’s the matter? — Что случилось? Do you have a headache? — Болит голова? Since yesterday — Со вчера. I don’t feel well — Я плохо себя чувствую.",
+      "board": "How do you feel? — Как себя чувствуешь? / What’s the matter? — Что случилось? / since yesterday — со вчера / I don’t feel well. — Я плохо себя чувствую.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "How do you feel?",
+          "answer": "Understands: asks wellbeing. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Do you have a headache?",
+          "answer": "Understands: asks headache. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "I don’t feel well. I have a headache.",
+          "answer": "Understands: unwell with headache. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Спроси, как себя чувствует собеседник.",
+          "audio": "",
+          "answer": "Asks wellbeing."
+        },
+        {
+          "scene": "Ответь, что болит голова.",
+          "audio": "Do you have a headache?",
+          "answer": "Affirms headache."
+        },
+        {
+          "scene": "Скажи, что плохо себя чувствуешь.",
+          "audio": "",
+          "answer": "Communicates feeling unwell."
+        }
+      ]
+    },
+    "en.pilot.goal.health-appointment": {
+      "model": "An appointment — запись на приём. I’d like an appointment with a doctor — Я хотел бы записаться к врачу. Is Monday at ten okay? — Понедельник в десять подходит? You should rest — Вам стоит отдохнуть. Это учебные фразы, не медицинская консультация.",
+      "board": "appointment — запись на приём / I’d like an appointment with a doctor. — Я хотел бы записаться к врачу. / Is Monday at ten okay? — Понедельник в десять подходит? / You should rest. — Вам стоит отдохнуть.",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Is Monday at ten okay?",
+          "answer": "Understands: offers Monday 10. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "You should rest.",
+          "answer": "Understands: suggests rest. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Your appointment is on Friday at nine.",
+          "answer": "Understands: appointment Friday 9. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Попроси записать тебя к врачу.",
+          "audio": "",
+          "answer": "Requests doctor appointment."
+        },
+        {
+          "scene": "Подтверди понедельник в десять.",
+          "audio": "Is Monday at ten okay?",
+          "answer": "Confirms Monday 10."
+        },
+        {
+          "scene": "Спроси, можно ли в пятницу в девять.",
+          "audio": "",
+          "answer": "Asks availability Friday 9."
+        }
+      ]
+    },
+    "en.pilot.goal.daily-repair": {
+      "model": "Если планы меняются, уточни услышанное: Sorry, did you say Friday? — Простите, вы сказали пятница? Is there another train? — Есть другой поезд? Can I have tea instead? — Можно вместо этого чай? Это уже знакомые конструкции в новых комбинациях.",
+      "board": "Did you say …? — Вы сказали …? / another train — другой поезд / Can I have … instead? — Можно мне … вместо этого?",
+      "listening": [
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "No soup today. We have salad.",
+          "answer": "Understands: soup unavailable salad available. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "The train leaves at ten, not nine.",
+          "answer": "Understands: train at 10 not 9. Accept equivalent wording."
+        },
+        {
+          "scene": "Послушай и передай смысл. Можно по-русски.",
+          "audio": "Sorry, I’m busy on Friday. Can we meet on Saturday?",
+          "answer": "Understands: Friday unavailable Saturday proposed. Accept equivalent wording."
+        }
+      ],
+      "speaking": [
+        {
+          "scene": "Супа нет. Попроси вместо него салат.",
+          "audio": "",
+          "answer": "Requests salad instead."
+        },
+        {
+          "scene": "Поезд отправляется в десять. Уточни, правильно ли услышал время.",
+          "audio": "",
+          "answer": "Checks departure time 10."
+        },
+        {
+          "scene": "В пятницу собеседник занят. Предложи субботу.",
+          "audio": "",
+          "answer": "Proposes Saturday."
+        }
+      ]
+    }
+  },
+  "vocabulary": {
+    "routine-morning": [
+      [
+        "wake up",
+        "просыпаться"
+      ],
+      [
+        "get up",
+        "вставать"
+      ],
+      [
+        "have breakfast",
+        "завтракать"
+      ]
+    ],
+    "routine-frequency": [
+      [
+        "every day",
+        "каждый день"
+      ],
+      [
+        "usually",
+        "обычно"
+      ],
+      [
+        "sometimes",
+        "иногда"
+      ],
+      [
+        "never",
+        "никогда"
+      ]
+    ],
+    "routine-questions": [
+      [
+        "What time do you get up?",
+        "Во сколько ты встаёшь?"
+      ],
+      [
+        "Do you have breakfast every day?",
+        "Ты завтракаешь каждый день?"
+      ]
+    ],
+    "routine-negative": [
+      [
+        "go to bed",
+        "ложиться спать"
+      ],
+      [
+        "I don’t work on Sunday.",
+        "Я не работаю в воскресенье."
+      ]
+    ],
+    "home-rooms": [
+      [
+        "flat",
+        "квартира"
+      ],
+      [
+        "house",
+        "дом"
+      ],
+      [
+        "kitchen",
+        "кухня"
+      ],
+      [
+        "bedroom",
+        "спальня"
+      ],
+      [
+        "bathroom",
+        "ванная"
+      ],
+      [
+        "living room",
+        "гостиная"
+      ]
+    ],
+    "home-exists": [
+      [
+        "There is …",
+        "Есть … (один предмет)"
+      ],
+      [
+        "There are …",
+        "Есть … (несколько предметов)"
+      ],
+      [
+        "in the bedroom",
+        "в спальне"
+      ]
+    ],
+    "home-position": [
+      [
+        "table",
+        "стол"
+      ],
+      [
+        "chair",
+        "стул"
+      ],
+      [
+        "on",
+        "на"
+      ],
+      [
+        "under",
+        "под"
+      ],
+      [
+        "next to",
+        "рядом с"
+      ],
+      [
+        "behind",
+        "за"
+      ]
+    ],
+    "home-questions": [
+      [
+        "Where is my phone?",
+        "Где мой телефон?"
+      ],
+      [
+        "Is there …?",
+        "Есть ли …?"
+      ],
+      [
+        "Are there any …?",
+        "Есть ли … (несколько)?"
+      ],
+      [
+        "Yes, there is.",
+        "Да, есть."
+      ],
+      [
+        "No, there isn’t.",
+        "Нет."
+      ]
+    ],
+    "food-menu": [
+      [
+        "menu",
+        "меню"
+      ],
+      [
+        "soup",
+        "суп"
+      ],
+      [
+        "salad",
+        "салат"
+      ],
+      [
+        "chicken",
+        "курица"
+      ],
+      [
+        "rice",
+        "рис"
+      ],
+      [
+        "Do you have …?",
+        "У вас есть …?"
+      ]
+    ],
+    "food-order": [
+      [
+        "I’d like …",
+        "Я хотел бы …"
+      ],
+      [
+        "a glass of water",
+        "стакан воды"
+      ],
+      [
+        "a cup of tea",
+        "чашка чая"
+      ]
+    ],
+    "food-without": [
+      [
+        "Does it have …?",
+        "В этом есть …?"
+      ],
+      [
+        "without …, please",
+        "без …, пожалуйста"
+      ],
+      [
+        "Does the soup have chicken?",
+        "В супе есть курица?"
+      ]
+    ],
+    "food-bill": [
+      [
+        "bill",
+        "счёт"
+      ],
+      [
+        "Can I have the bill, please?",
+        "Можно счёт, пожалуйста?"
+      ],
+      [
+        "pay",
+        "платить"
+      ],
+      [
+        "Can I pay?",
+        "Можно оплатить?"
+      ]
+    ],
+    "shop-size": [
+      [
+        "shirt",
+        "рубашка"
+      ],
+      [
+        "shoes",
+        "обувь / туфли"
+      ],
+      [
+        "size",
+        "размер"
+      ],
+      [
+        "Do you have this in …?",
+        "Есть это в цвете …?"
+      ],
+      [
+        "Do you have size …?",
+        "Есть размер …?"
+      ]
+    ],
+    "shop-try": [
+      [
+        "try on",
+        "примерять"
+      ],
+      [
+        "Can I try it on?",
+        "Можно примерить это?"
+      ],
+      [
+        "Can I try these on?",
+        "Можно примерить эти?"
+      ],
+      [
+        "fitting room",
+        "примерочная"
+      ]
+    ],
+    "shop-choice": [
+      [
+        "cheap",
+        "недорогой"
+      ],
+      [
+        "expensive",
+        "дорогой"
+      ],
+      [
+        "cheaper",
+        "дешевле"
+      ],
+      [
+        "I’ll take this one.",
+        "Я возьму это."
+      ],
+      [
+        "I’ll take these.",
+        "Я возьму эти."
+      ]
+    ],
+    "city-places": [
+      [
+        "station",
+        "станция"
+      ],
+      [
+        "shop",
+        "магазин"
+      ],
+      [
+        "hotel",
+        "гостиница"
+      ],
+      [
+        "café",
+        "кафе"
+      ],
+      [
+        "Excuse me",
+        "Извините"
+      ],
+      [
+        "near",
+        "рядом"
+      ],
+      [
+        "opposite",
+        "напротив"
+      ]
+    ],
+    "city-directions": [
+      [
+        "go straight",
+        "идти прямо"
+      ],
+      [
+        "turn left",
+        "повернуть налево"
+      ],
+      [
+        "turn right",
+        "повернуть направо"
+      ],
+      [
+        "then",
+        "затем"
+      ]
+    ],
+    "city-confirm": [
+      [
+        "Is it far?",
+        "Это далеко?"
+      ],
+      [
+        "Left or right?",
+        "Налево или направо?"
+      ],
+      [
+        "Can you say that again?",
+        "Можешь повторить?"
+      ],
+      [
+        "So, turn left?",
+        "То есть налево?"
+      ]
+    ],
+    "transport-ticket": [
+      [
+        "ticket",
+        "билет"
+      ],
+      [
+        "train",
+        "поезд"
+      ],
+      [
+        "bus",
+        "автобус"
+      ],
+      [
+        "single ticket",
+        "билет в одну сторону"
+      ],
+      [
+        "return ticket",
+        "билет туда и обратно"
+      ],
+      [
+        "A ticket to …, please.",
+        "Билет до …, пожалуйста."
+      ]
+    ],
+    "transport-time": [
+      [
+        "What time does the train leave?",
+        "Во сколько отправляется поезд?"
+      ],
+      [
+        "The train leaves at …",
+        "Поезд отправляется в …"
+      ],
+      [
+        "What time does the bus leave?",
+        "Во сколько отправляется автобус?"
+      ]
+    ],
+    "transport-platform": [
+      [
+        "platform",
+        "платформа"
+      ],
+      [
+        "Which platform?",
+        "Какая платформа?"
+      ],
+      [
+        "Is this the train to …?",
+        "Это поезд до …?"
+      ]
+    ],
+    "work-jobs": [
+      [
+        "job",
+        "работа"
+      ],
+      [
+        "office",
+        "офис"
+      ],
+      [
+        "teacher",
+        "учитель"
+      ],
+      [
+        "doctor",
+        "врач"
+      ],
+      [
+        "I study English.",
+        "Я изучаю английский."
+      ],
+      [
+        "What do you do?",
+        "Чем занимаешься?"
+      ]
+    ],
+    "work-schedule": [
+      [
+        "start work",
+        "начинать работу"
+      ],
+      [
+        "finish work",
+        "заканчивать работу"
+      ],
+      [
+        "lesson",
+        "урок"
+      ],
+      [
+        "What time do you start work?",
+        "Во сколько ты начинаешь работу?"
+      ]
+    ],
+    "work-third-person": [
+      [
+        "He works …",
+        "Он работает …"
+      ],
+      [
+        "She studies …",
+        "Она учится / изучает …"
+      ],
+      [
+        "Does she work …?",
+        "Она работает …?"
+      ],
+      [
+        "She doesn’t work …",
+        "Она не работает …"
+      ]
+    ],
+    "leisure-activities": [
+      [
+        "read books",
+        "читать книги"
+      ],
+      [
+        "watch TV",
+        "смотреть телевизор"
+      ],
+      [
+        "play football",
+        "играть в футбол"
+      ],
+      [
+        "listen to music",
+        "слушать музыку"
+      ],
+      [
+        "I like …ing",
+        "Мне нравится …"
+      ]
+    ],
+    "leisure-can": [
+      [
+        "swim",
+        "плавать"
+      ],
+      [
+        "cook",
+        "готовить"
+      ],
+      [
+        "dance",
+        "танцевать"
+      ],
+      [
+        "I can …",
+        "Я умею …"
+      ],
+      [
+        "I can’t …",
+        "Я не умею …"
+      ],
+      [
+        "Can you …?",
+        "Ты умеешь …?"
+      ]
+    ],
+    "leisure-questions": [
+      [
+        "free time",
+        "свободное время"
+      ],
+      [
+        "What do you do in your free time?",
+        "Чем занимаешься в свободное время?"
+      ],
+      [
+        "How often …?",
+        "Как часто …?"
+      ],
+      [
+        "often",
+        "часто"
+      ],
+      [
+        "favourite",
+        "любимый"
+      ]
+    ],
+    "past-be": [
+      [
+        "yesterday",
+        "вчера"
+      ],
+      [
+        "last night",
+        "вчера вечером / ночью"
+      ],
+      [
+        "was",
+        "был / была"
+      ],
+      [
+        "were",
+        "были"
+      ],
+      [
+        "wasn’t",
+        "не был / не была"
+      ],
+      [
+        "Were you …?",
+        "Ты был …?"
+      ]
+    ],
+    "past-regular": [
+      [
+        "worked",
+        "работал"
+      ],
+      [
+        "watched",
+        "смотрел"
+      ],
+      [
+        "played",
+        "играл"
+      ],
+      [
+        "visited a friend",
+        "навестил друга"
+      ]
+    ],
+    "past-irregular": [
+      [
+        "went",
+        "ходил / ездил"
+      ],
+      [
+        "had",
+        "имел / ел / пил"
+      ],
+      [
+        "saw",
+        "видел"
+      ],
+      [
+        "ate",
+        "ел"
+      ],
+      [
+        "bought",
+        "купил"
+      ]
+    ],
+    "past-questions": [
+      [
+        "Did you …?",
+        "Ты … в прошлом?"
+      ],
+      [
+        "What did you do yesterday?",
+        "Что делал вчера?"
+      ],
+      [
+        "I didn’t …",
+        "Я не … в прошлом"
+      ]
+    ],
+    "past-story": [
+      [
+        "first",
+        "сначала"
+      ],
+      [
+        "after that",
+        "после этого"
+      ],
+      [
+        "have lunch",
+        "обедать"
+      ],
+      [
+        "went home",
+        "пошёл домой"
+      ]
+    ],
+    "plans-going-to": [
+      [
+        "I’m going to …",
+        "Я собираюсь …"
+      ],
+      [
+        "What are you going to do tomorrow?",
+        "Что собираешься делать завтра?"
+      ],
+      [
+        "next week",
+        "на следующей неделе"
+      ]
+    ],
+    "plans-invite": [
+      [
+        "Let’s meet …",
+        "Давай встретимся …"
+      ],
+      [
+        "Are you free …?",
+        "Ты свободен …?"
+      ],
+      [
+        "Would you like to …?",
+        "Хочешь …?"
+      ],
+      [
+        "Sounds good.",
+        "Отлично."
+      ]
+    ],
+    "plans-change": [
+      [
+        "busy",
+        "занятый"
+      ],
+      [
+        "instead",
+        "вместо этого"
+      ],
+      [
+        "Can we meet … instead?",
+        "Можем встретиться … вместо этого?"
+      ],
+      [
+        "I’m meeting …",
+        "Я встречаюсь …"
+      ],
+      [
+        "See you then.",
+        "Тогда увидимся."
+      ]
+    ],
+    "health-symptoms": [
+      [
+        "headache",
+        "головная боль"
+      ],
+      [
+        "sore throat",
+        "боль в горле"
+      ],
+      [
+        "tired",
+        "уставший"
+      ],
+      [
+        "sick",
+        "больной / плохо себя чувствующий"
+      ],
+      [
+        "My back hurts.",
+        "У меня болит спина."
+      ],
+      [
+        "I feel …",
+        "Я чувствую …"
+      ]
+    ],
+    "health-questions": [
+      [
+        "How do you feel?",
+        "Как себя чувствуешь?"
+      ],
+      [
+        "What’s the matter?",
+        "Что случилось?"
+      ],
+      [
+        "since yesterday",
+        "со вчера"
+      ],
+      [
+        "I don’t feel well.",
+        "Я плохо себя чувствую."
+      ]
+    ],
+    "health-appointment": [
+      [
+        "appointment",
+        "запись на приём"
+      ],
+      [
+        "I’d like an appointment with a doctor.",
+        "Я хотел бы записаться к врачу."
+      ],
+      [
+        "Is Monday at ten okay?",
+        "Понедельник в десять подходит?"
+      ],
+      [
+        "You should rest.",
+        "Вам стоит отдохнуть."
+      ]
+    ],
+    "daily-repair": [
+      [
+        "Did you say …?",
+        "Вы сказали …?"
+      ],
+      [
+        "another train",
+        "другой поезд"
+      ],
+      [
+        "Can I have … instead?",
+        "Можно мне … вместо этого?"
+      ]
+    ]
+  },
+  "marathons": [
+    {
+      "id": "en.pilot.marathon.05",
+      "level_ceiling": "A1",
+      "scenario": "Распорядок, работа и увлечения",
+      "language_policy": "Supported immersion; English prompts from confirmed goals; Russian rescue; no new topics.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.routine-morning",
+        "en.pilot.goal.routine-questions",
+        "en.pilot.goal.routine-frequency",
+        "en.pilot.goal.work-jobs",
+        "en.pilot.goal.work-schedule",
+        "en.pilot.goal.leisure-activities",
+        "en.pilot.goal.leisure-questions",
+        "en.pilot.goal.greet",
+        "en.pilot.goal.farewell"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.routine-morning",
+        "en.pilot.goal.routine-questions",
+        "en.pilot.goal.routine-frequency",
+        "en.pilot.goal.work-jobs",
+        "en.pilot.goal.work-schedule",
+        "en.pilot.goal.leisure-activities",
+        "en.pilot.goal.leisure-questions",
+        "en.pilot.goal.greet",
+        "en.pilot.goal.farewell"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        10
+      ],
+      "feedback": "Record observed difficulties; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.06",
+      "level_ceiling": "A1",
+      "scenario": "Кафе и покупки",
+      "language_policy": "Supported immersion; English prompts from confirmed goals; Russian rescue; no new topics.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.food-menu",
+        "en.pilot.goal.food-order",
+        "en.pilot.goal.food-without",
+        "en.pilot.goal.food-bill",
+        "en.pilot.goal.shop-size",
+        "en.pilot.goal.shop-try",
+        "en.pilot.goal.shop-choice",
+        "en.pilot.goal.price",
+        "en.pilot.goal.thanks"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.food-menu",
+        "en.pilot.goal.food-order",
+        "en.pilot.goal.food-without",
+        "en.pilot.goal.food-bill",
+        "en.pilot.goal.shop-size",
+        "en.pilot.goal.shop-try",
+        "en.pilot.goal.shop-choice",
+        "en.pilot.goal.price",
+        "en.pilot.goal.thanks"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        10
+      ],
+      "feedback": "Record observed difficulties; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.07",
+      "level_ceiling": "A1",
+      "scenario": "Город и транспорт",
+      "language_policy": "Supported immersion; English prompts from confirmed goals; Russian rescue; no new topics.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.city-places",
+        "en.pilot.goal.city-directions",
+        "en.pilot.goal.city-confirm",
+        "en.pilot.goal.transport-ticket",
+        "en.pilot.goal.transport-time",
+        "en.pilot.goal.transport-platform",
+        "en.pilot.goal.thanks"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.city-places",
+        "en.pilot.goal.city-directions",
+        "en.pilot.goal.city-confirm",
+        "en.pilot.goal.transport-ticket",
+        "en.pilot.goal.transport-time",
+        "en.pilot.goal.transport-platform",
+        "en.pilot.goal.thanks"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        10
+      ],
+      "feedback": "Record observed difficulties; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.08",
+      "level_ceiling": "A1",
+      "scenario": "Вчерашний день и планы",
+      "language_policy": "Supported immersion; English prompts from confirmed goals; Russian rescue; no new topics.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.past-be",
+        "en.pilot.goal.past-regular",
+        "en.pilot.goal.past-irregular",
+        "en.pilot.goal.past-questions",
+        "en.pilot.goal.past-story",
+        "en.pilot.goal.plans-going-to",
+        "en.pilot.goal.plans-invite",
+        "en.pilot.goal.plans-change",
+        "en.pilot.goal.greet",
+        "en.pilot.goal.farewell"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.past-be",
+        "en.pilot.goal.past-regular",
+        "en.pilot.goal.past-irregular",
+        "en.pilot.goal.past-questions",
+        "en.pilot.goal.past-story",
+        "en.pilot.goal.plans-going-to",
+        "en.pilot.goal.plans-invite",
+        "en.pilot.goal.plans-change",
+        "en.pilot.goal.greet",
+        "en.pilot.goal.farewell"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        10
+      ],
+      "feedback": "Record observed difficulties; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    },
+    {
+      "id": "en.pilot.marathon.09",
+      "level_ceiling": "A1",
+      "scenario": "Самочувствие и запись на приём",
+      "language_policy": "Supported immersion; English prompts from confirmed goals; Russian rescue; no new topics.",
+      "mode_options": [
+        "speaking_marathon",
+        "listening_marathon",
+        "immersion_marathon"
+      ],
+      "required_for_speaking": [
+        "en.pilot.goal.health-symptoms",
+        "en.pilot.goal.health-questions",
+        "en.pilot.goal.health-appointment",
+        "en.pilot.goal.thanks"
+      ],
+      "required_for_listening": [
+        "en.pilot.goal.health-symptoms",
+        "en.pilot.goal.health-questions",
+        "en.pilot.goal.health-appointment",
+        "en.pilot.goal.thanks"
+      ],
+      "optional_if_independently_demonstrated": [],
+      "duration_minutes": [
+        5,
+        10
+      ],
+      "feedback": "Record observed difficulties; defer minor corrections.",
+      "completion": "Communicative evidence, not duration."
+    }
+  ],
+  "marathon_plans": {
+    "en.pilot.marathon.05": [
+      [
+        "greet",
+        "Hi!",
+        "Suitable greeting.",
+        ""
+      ],
+      [
+        "routine-questions",
+        "What time do you get up?",
+        "Communicates morning time.",
+        ""
+      ],
+      [
+        "routine-frequency",
+        "Do you have breakfast every day?",
+        "Answers about frequency.",
+        ""
+      ],
+      [
+        "work-jobs",
+        "What do you do?",
+        "Describes work or study.",
+        ""
+      ],
+      [
+        "work-schedule",
+        "What time do you start work?",
+        "Communicates start time.",
+        ""
+      ],
+      [
+        "leisure-questions",
+        "What do you do in your free time?",
+        "Describes a familiar activity.",
+        ""
+      ],
+      [
+        "farewell",
+        "Bye!",
+        "Suitable farewell.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.06": [
+      [
+        "food-menu",
+        "",
+        "Asks availability of soup or salad.",
+        "Yes, we have soup and salad."
+      ],
+      [
+        "food-order",
+        "",
+        "Orders familiar food and drink.",
+        ""
+      ],
+      [
+        "food-without",
+        "",
+        "Requests a drink without milk.",
+        ""
+      ],
+      [
+        "food-bill",
+        "",
+        "Requests bill.",
+        "That’s twelve euros."
+      ],
+      [
+        "shop-size",
+        "",
+        "Asks size or colour of familiar item.",
+        "We have size forty."
+      ],
+      [
+        "shop-try",
+        "",
+        "Asks to try on a familiar item.",
+        ""
+      ],
+      [
+        "shop-choice",
+        "",
+        "Chooses a familiar item.",
+        ""
+      ],
+      [
+        "thanks",
+        "",
+        "Expresses thanks.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.07": [
+      [
+        "city-places",
+        "",
+        "Asks station location.",
+        "Go straight, then turn left."
+      ],
+      [
+        "city-confirm",
+        "",
+        "Confirms left or requests repetition.",
+        "Turn left."
+      ],
+      [
+        "transport-ticket",
+        "",
+        "Requests a familiar ticket.",
+        ""
+      ],
+      [
+        "transport-time",
+        "",
+        "Asks departure time.",
+        "The train leaves at nine."
+      ],
+      [
+        "transport-platform",
+        "",
+        "Asks platform.",
+        "Platform three."
+      ],
+      [
+        "thanks",
+        "",
+        "Expresses thanks.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.08": [
+      [
+        "greet",
+        "Hi!",
+        "Suitable greeting.",
+        ""
+      ],
+      [
+        "past-questions",
+        "What did you do yesterday?",
+        "Describes a familiar past action.",
+        ""
+      ],
+      [
+        "past-story",
+        "",
+        "Narrates two or more familiar past actions.",
+        ""
+      ],
+      [
+        "plans-going-to",
+        "What are you going to do tomorrow?",
+        "Communicates a future intention.",
+        ""
+      ],
+      [
+        "plans-invite",
+        "",
+        "Suggests meeting or going to café.",
+        "Sorry, I’m busy on Friday."
+      ],
+      [
+        "plans-change",
+        "",
+        "Proposes alternative day or time.",
+        "Sounds good."
+      ],
+      [
+        "farewell",
+        "Bye!",
+        "Suitable farewell.",
+        ""
+      ]
+    ],
+    "en.pilot.marathon.09": [
+      [
+        "health-questions",
+        "How do you feel?",
+        "Communicates a fictional symptom.",
+        ""
+      ],
+      [
+        "health-symptoms",
+        "",
+        "Describes a familiar fictional symptom.",
+        ""
+      ],
+      [
+        "health-appointment",
+        "",
+        "Requests doctor appointment.",
+        "Is Monday at ten okay?"
+      ],
+      [
+        "health-appointment",
+        "Is Monday at ten okay?",
+        "Confirms or asks alternative time.",
+        ""
+      ],
+      [
+        "thanks",
+        "",
+        "Expresses thanks.",
+        ""
+      ]
+    ]
+  },
+  "marathon_cues": {
+    "food-menu": "Узнай, есть ли суп или салат.",
+    "food-order": "Закажи знакомую еду и напиток.",
+    "food-without": "Попроси напиток без молока.",
+    "food-bill": "Попроси счёт.",
+    "shop-size": "Уточни размер или цвет.",
+    "shop-try": "Попроси примерить вещь.",
+    "shop-choice": "Выбери вещь.",
+    "thanks": "Поблагодари.",
+    "city-places": "Спроси, где станция.",
+    "city-confirm": "Уточни указание.",
+    "transport-ticket": "Попроси билет.",
+    "transport-time": "Уточни время отправления.",
+    "transport-platform": "Уточни платформу.",
+    "past-story": "Продолжи рассказ о вчерашнем дне.",
+    "plans-invite": "Предложи встретиться.",
+    "plans-change": "Предложи другой день.",
+    "health-symptoms": "Расскажи о вымышленном симптоме.",
+    "health-appointment": "Попроси записать к врачу."
+  }
+}

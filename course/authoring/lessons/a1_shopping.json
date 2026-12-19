@@ -1,0 +1,919 @@
+{
+  "schema_version": 3,
+  "route_id": "a1.shopping.v1",
+  "level": "A1",
+  "phase": "a1.phase.02",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a1_shop_food",
+      "title": "Еда и покупки",
+      "intro": "Начнём с обычного похода в магазин. Разберём названия продуктов и одежды, а потом попробуем спросить о нужной вещи.",
+      "goal": "Назвать продукты и предметы одежды",
+      "outcomes": [
+        "en.a1.lexis.01.o02",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_food.01",
+          "kind": "study",
+          "instruction": "Bread — хлеб, milk — молоко, cheese — сыр, apples — яблоки. Shirt — рубашка, jacket — куртка, shoes — обувь или туфли. Посмотри на короткие фразы, которые пригодятся в магазине.",
+          "cue": "",
+          "stimulus": "bread / milk / cheese / apples\nshirt / jacket / shoes\nDo you have any bread? — У вас есть хлеб?\nI'm looking for a jacket. — Я ищу куртку.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_food.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, с которой можно попросить показать куртку.",
+          "cue": "",
+          "stimulus": "Ты в магазине одежды.",
+          "options": [
+            "I'm looking for a jacket.",
+            "I'm looking for bread.",
+            "I'm looking for shoes."
+          ],
+          "accept": [
+            "I'm looking for a jacket."
+          ],
+          "hint": "Jacket — куртка."
+        },
+        {
+          "id": "a1_shop_food.03",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски: сначала назови продукт, который ищешь в продуктовом отделе, затем — предмет одежды, который хотел бы купить.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "What food are you looking for?",
+            "And what clothes do you need?"
+          ],
+          "closing": "",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Продуктовый отдел и отдел одежды. Выбери продукт и предмет одежды."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_articles",
+      "title": "Артикли в магазине",
+      "intro": "В магазине можно попросить любую сумку или указать на конкретную. Разберём неопределённый артикль a или an, определённый артикль the и случаи, когда артикль не нужен.",
+      "goal": "Выбрать a, an, the или отсутствие артикля",
+      "outcomes": [
+        "en.a1.grammar.03.o01",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_articles.01",
+          "kind": "study",
+          "instruction": "A bag — одна сумка, не уточняем какая. An apple — одно яблоко: an ставим перед гласным звуком. The bag — конкретная сумка, о которой уже говорили. Когда говорим о вещах в общем, можно сказать I like apples или I like cheese без артикля.",
+          "cue": "",
+          "stimulus": "I need a bag. The bag is blue.\nI'd like an apple.\nI like apples. I like cheese.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_articles.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу, если просишь любое яблоко.",
+          "cue": "",
+          "stimulus": "«Я хотел бы яблоко».",
+          "options": [
+            "I'd like a apple.",
+            "I'd like an apple.",
+            "I'd like apple."
+          ],
+          "accept": [
+            "I'd like an apple."
+          ],
+          "hint": "Apple начинается с гласного звука."
+        },
+        {
+          "id": "a1_shop_articles.03",
+          "kind": "read_choice",
+          "instruction": "Теперь речь о конкретной сумке, которую продавец уже показал. Выбери фразу.",
+          "cue": "",
+          "stimulus": "«Сумка синяя».",
+          "options": [
+            "A bag is blue.",
+            "Bag is blue.",
+            "The bag is blue."
+          ],
+          "accept": [
+            "The bag is blue."
+          ],
+          "hint": "Мы оба знаем, о какой сумке речь, поэтому нужен the."
+        },
+        {
+          "id": "a1_shop_articles.04",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу о том, что любишь яблоки вообще.",
+          "cue": "",
+          "stimulus": "«Я люблю яблоки».",
+          "options": [
+            "I like apples.",
+            "I like an apples.",
+            "I like a apples."
+          ],
+          "accept": [
+            "I like apples."
+          ],
+          "hint": "Во множественном числе, когда говорим в общем, a/an не употребляется."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_count",
+      "title": "Исчисляемые и неисчисляемые существительные",
+      "intro": "Почему можно сказать two apples, но обычно нельзя two breads? Разберём исчисляемые и неисчисляемые существительные. Это поможет правильно говорить о продуктах и количестве.",
+      "goal": "Различать предметы и вещества и выражать порции",
+      "outcomes": [
+        "en.a1.grammar.03.o02",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_count.01",
+          "kind": "study",
+          "instruction": "Apple — исчисляемое существительное: an apple, two apples. Bread и water в значении продукта и жидкости обычно неисчисляемые. Если нужно назвать порцию, скажи a loaf of bread — буханка хлеба, a bottle of water — бутылка воды.",
+          "cue": "",
+          "stimulus": "one apple / two apples\nsome bread / a loaf of bread\nsome water / two bottles of water",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_count.02",
+          "kind": "read_choice",
+          "instruction": "Выбери, как попросить две бутылки воды.",
+          "cue": "",
+          "stimulus": "«Две бутылки воды».",
+          "options": [
+            "two water bottle",
+            "two bottles of water",
+            "two bottle of waters"
+          ],
+          "accept": [
+            "two bottles of water"
+          ],
+          "hint": "Считаем бутылки, поэтому множественное число у bottles."
+        },
+        {
+          "id": "a1_shop_count.03",
+          "kind": "read_choice",
+          "instruction": "Выбери обычную форму, если речь просто о хлебе, без указания порции.",
+          "cue": "",
+          "stimulus": "«Немного хлеба».",
+          "options": [
+            "a bread",
+            "some bread",
+            "some breads"
+          ],
+          "accept": [
+            "some bread"
+          ],
+          "hint": "Bread в этом значении неисчисляемое."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_some_any",
+      "title": "Some и any",
+      "intro": "Теперь разберём some и any. Эти слова помогают сказать, что чего-то немного или какое-то количество, не называя точное число.",
+      "goal": "Запросить наличие и назвать неопределённое количество",
+      "outcomes": [
+        "en.a1.grammar.03.o03",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_some_any.01",
+          "kind": "study",
+          "instruction": "В утвердительном предложении часто используем some: I have some milk. В нейтральном вопросе и отрицании обычно any: Do you have any milk? We don't have any milk. В просьбе или предложении, когда рассчитываем на положительный ответ, тоже естественно some.",
+          "cue": "",
+          "stimulus": "I have some apples.\nDo you have any apples?\nWe don't have any apples.\nWould you like some tea?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_some_any.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос о том, есть ли в магазине молоко.",
+          "cue": "",
+          "stimulus": "«У вас есть молоко?»",
+          "options": [
+            "Do you have any milk?",
+            "Do you have a milk?",
+            "Do you have any milks?"
+          ],
+          "accept": [
+            "Do you have any milk?"
+          ],
+          "hint": "В нейтральном вопросе подходит any."
+        },
+        {
+          "id": "a1_shop_some_any.03",
+          "kind": "read_choice",
+          "instruction": "Выбери обычную вежливую фразу, которой предлагают чай.",
+          "cue": "",
+          "stimulus": "«Хотите чаю?»",
+          "options": [
+            "Would you like a tea some?",
+            "Would you like some tea?",
+            "Would you like many tea?"
+          ],
+          "accept": [
+            "Would you like some tea?"
+          ],
+          "hint": "В предложении угощения естественно some."
+        },
+        {
+          "id": "a1_shop_some_any.04",
+          "kind": "conversation",
+          "instruction": "Представь, что ты составляешь список покупок. Ответь по-английски: сначала скажи, какие продукты у тебя есть дома, используя some. Затем спроси, есть ли у меня яйца, используя any.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "What food do you have at home?",
+            "Ask me if I have eggs."
+          ],
+          "closing": "Yes, I do.",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Список покупок: продукты дома и наличие яиц у собеседника."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_quantities",
+      "title": "Сколько продуктов нужно",
+      "intro": "Мы уже различаем исчисляемые и неисчисляемые существительные. Теперь научимся спрашивать, сколько чего нужно, с помощью how many и how much.",
+      "goal": "Выбирать how much, how many, a lot of и количества",
+      "outcomes": [
+        "en.a1.grammar.03.o04",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_quantities.01",
+          "kind": "study",
+          "instruction": "How many apples? — Сколько яблок? How much rice? — Сколько риса? A lot of apples и a lot of rice означают большое количество. А если спрашиваем цену, используем How much is it? — Сколько это стоит?",
+          "cue": "",
+          "stimulus": "How many eggs do we need?\nHow much milk do we need?\na lot of eggs / a lot of milk\nHow much is it?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_quantities.02",
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос о количестве яиц.",
+          "cue": "",
+          "stimulus": "«Сколько яиц нам нужно?»",
+          "options": [
+            "How much eggs do we need?",
+            "How many eggs do we need?",
+            "How many egg do we need?"
+          ],
+          "accept": [
+            "How many eggs do we need?"
+          ],
+          "hint": "Eggs можно посчитать, поэтому how many."
+        },
+        {
+          "id": "a1_shop_quantities.03",
+          "kind": "read_choice",
+          "instruction": "Выбери вопрос о количестве риса.",
+          "cue": "",
+          "stimulus": "«Сколько риса нам нужно?»",
+          "options": [
+            "How many rice do we need?",
+            "How much rices do we need?",
+            "How much rice do we need?"
+          ],
+          "accept": [
+            "How much rice do we need?"
+          ],
+          "hint": "Rice в этом значении неисчисляемое."
+        },
+        {
+          "id": "a1_shop_quantities.04",
+          "kind": "conversation",
+          "instruction": "Мы готовим обед. Спроси меня по-английски, сколько помидоров нам нужно и сколько воды. Используй how many и how much.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "Ask me how many tomatoes we need.",
+            "Two tomatoes. Now ask me about water."
+          ],
+          "closing": "One litre.",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Обед. Уточни количество помидоров и воды."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_prices",
+      "title": "Цены, время и погода",
+      "intro": "Перед покупками полезно понять цену, время работы магазина и даже погоду. Разберём эти три группы выражений на простых примерах.",
+      "goal": "Понимать цены, часы работы и прогноз",
+      "outcomes": [
+        "en.a1.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_prices.01",
+          "kind": "study",
+          "instruction": "Five pounds — пять фунтов. Fifty pence — пятьдесят пенсов. The shop opens at nine — магазин открывается в девять. Если говорят It's rainy, значит на улице дождливо; It's cold — холодно.",
+          "cue": "",
+          "stimulus": "£5 = five pounds\n50p = fifty pence\nOpen at 9:00 / close at 6:00\nsunny — солнечно; rainy — дождливо; cold — холодно",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_prices.02",
+          "kind": "read_choice",
+          "instruction": "Посмотри на ценник и выбери стоимость товара.",
+          "cue": "",
+          "stimulus": "£4.50",
+          "options": [
+            "Четыре фунта пятьдесят пенсов",
+            "Четыре фунта пять пенсов",
+            "Пять фунтов сорок пенсов"
+          ],
+          "accept": [
+            "Четыре фунта пятьдесят пенсов"
+          ],
+          "hint": "Число после точки означает пенсы."
+        },
+        {
+          "id": "a1_shop_prices.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай объявление и выбери время открытия магазина.",
+          "cue": "",
+          "stimulus": "We open at ten.",
+          "options": [
+            "В девять",
+            "В десять",
+            "В двенадцать"
+          ],
+          "accept": [
+            "В десять"
+          ],
+          "hint": "Ten — десять."
+        },
+        {
+          "id": "a1_shop_prices.04",
+          "kind": "read_choice",
+          "instruction": "Выбери подходящий перевод.",
+          "cue": "",
+          "stimulus": "It's cold and rainy today.",
+          "options": [
+            "Сегодня тепло и солнечно.",
+            "Сегодня холодно и дождливо.",
+            "Сегодня холодно и солнечно."
+          ],
+          "accept": [
+            "Сегодня холодно и дождливо."
+          ],
+          "hint": "Cold — холодно, rainy — дождливо."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_requests",
+      "title": "Can и could в просьбах",
+      "intro": "Разберём модальные глаголы can и could. Can помогает сказать, что умеешь делать, попросить разрешение или обратиться с просьбой. Could часто звучит мягче в просьбе.",
+      "goal": "Различать способность, разрешение и вежливую просьбу",
+      "outcomes": [
+        "en.a1.grammar.05.o01",
+        "en.a1.pragmatics.01.o01",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_requests.01",
+          "kind": "study",
+          "instruction": "I can cook — я умею готовить. Can I try this on? — Можно примерить это? Could you help me, please? — Не могли бы вы мне помочь? После модальных глаголов can и could ставим начальную форму без to.",
+          "cue": "",
+          "stimulus": "I can cook.\nCan I try this on?\nCould you help me, please?\nThanks! / Sorry!",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_requests.02",
+          "kind": "read_choice",
+          "instruction": "Выбери грамматически правильную просьбу продавцу.",
+          "cue": "",
+          "stimulus": "«Не могли бы вы мне помочь?»",
+          "options": [
+            "Could you to help me?",
+            "Could you help me, please?",
+            "Could you helps me?"
+          ],
+          "accept": [
+            "Could you help me, please?"
+          ],
+          "hint": "После could нужна начальная форма help без to."
+        },
+        {
+          "id": "a1_shop_requests.03",
+          "kind": "conversation",
+          "instruction": "Ты в магазине одежды. По-английски спроси разрешение примерить вещь с помощью can. Затем вежливо попроси продавца помочь, используя could.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "Would you like to try it on?",
+            "Of course. Do you need any help?"
+          ],
+          "closing": "Certainly.",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Магазин одежды. Нужно примерить вещь и обратиться за помощью."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_preferences",
+      "title": "Would like и like + -ing",
+      "intro": "Когда заказываем еду, удобно сказать I'd like — я хотел бы. А если рассказываем, что обычно нравится делать, пригодится like с формой глагола на -ing. Сравним эти конструкции.",
+      "goal": "Различать конкретное желание и общую склонность",
+      "outcomes": [
+        "en.a1.grammar.05.o02",
+        "en.a1.speaking.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_preferences.01",
+          "kind": "study",
+          "instruction": "I'd like some tea — я хотел бы чаю. I'd like to try this cake — я хотел бы попробовать этот торт. I like cooking — мне нравится готовить. I'd — сокращение от I would. Если хочешь объяснить причину, добавь because, то есть «потому что»: I like cooking because it's fun.",
+          "cue": "",
+          "stimulus": "I'd like some soup.\nI'd like to try the cake.\nI like cooking. I like eating fruit.\nI like cooking because it's fun.\nWhat do you like doing?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_preferences.02",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу для конкретного заказа супа.",
+          "cue": "",
+          "stimulus": "«Я хотел бы супа».",
+          "options": [
+            "I like cooking soup.",
+            "I'd like some soup.",
+            "I'd like cooking soup."
+          ],
+          "accept": [
+            "I'd like some soup."
+          ],
+          "hint": "I'd like + название блюда подходит для заказа."
+        },
+        {
+          "id": "a1_shop_preferences.03",
+          "kind": "read_choice",
+          "instruction": "Выбери фразу о том, что тебе нравится готовить вообще.",
+          "cue": "",
+          "stimulus": "«Мне нравится готовить».",
+          "options": [
+            "I like cooking.",
+            "I'd like cook.",
+            "I like to cooking."
+          ],
+          "accept": [
+            "I like cooking."
+          ],
+          "hint": "После like можно употребить форму cooking."
+        },
+        {
+          "id": "a1_shop_preferences.04",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски на два вопроса. Сначала расскажи, какое занятие, связанное с едой, тебе нравится и почему. Используй like с формой глагола на -ing и because для причины. Затем скажи, что хотел бы заказать, с помощью would like. В конце сам спроси, что предпочитает собеседник.",
+          "target": "en.a1.speaking.01.o02",
+          "task_id": "task.en.a1.speaking.01.o02.case.1",
+          "cues": [
+            "What do you like doing in the kitchen, and why?",
+            "What would you like to order now?",
+            "I haven't decided yet."
+          ],
+          "closing": "I think I'd like some tea.",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Любимое занятие на кухне, причина, заказ сейчас и предпочтение собеседника."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_polite",
+      "title": "Вежливое общение",
+      "intro": "Одно и то же желание можно выразить по-разному. Потренируемся обращаться к продавцу, благодарить за помощь и извиняться, если что-то перепутали.",
+      "goal": "Попросить, поблагодарить и извиниться",
+      "outcomes": [
+        "en.a1.pragmatics.01.o01",
+        "en.a1.speaking.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_polite.01",
+          "kind": "study",
+          "instruction": "Excuse me — извините, когда обращаемся за вниманием. Sorry — простите, когда допустили ошибку. Could you help me, please? — вежливая просьба. Thank you — спасибо.",
+          "cue": "",
+          "stimulus": "Excuse me, could you help me?\nThank you very much.\nSorry, I meant the blue one.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_polite.02",
+          "kind": "read_choice",
+          "instruction": "Продавец стоит рядом, но ещё не заметил тебя. Выбери естественное начало разговора.",
+          "cue": "",
+          "stimulus": "Нужно привлечь внимание.",
+          "options": [
+            "Excuse me.",
+            "You're welcome.",
+            "Goodbye."
+          ],
+          "accept": [
+            "Excuse me."
+          ],
+          "hint": "Excuse me подходит, когда привлекаем внимание."
+        },
+        {
+          "id": "a1_shop_polite.03",
+          "kind": "conversation",
+          "instruction": "Представь, что тебе нужна зелёная рубашка, но сначала ты случайно просишь синюю. В разговоре по-английски вежливо попроси показать синюю рубашку, затем извинись за путаницу, уточни цвет и поблагодари.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "Hello. How can I help?",
+            "Here's the blue shirt.",
+            "No problem. Here's the green one."
+          ],
+          "closing": "You're welcome.",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Нужна зелёная рубашка. Сначала по ошибке просишь синюю."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_numbers_audio",
+      "title": "На слух: цена, дата и время",
+      "intro": "Теперь потренируем слух: цена, дата и время звучат в коротких сообщениях. Сначала послушаем образцы, затем нужно будет выбрать услышанное значение.",
+      "goal": "Узнать конкретные данные на слух",
+      "outcomes": [
+        "en.a1.listening.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_numbers_audio.01",
+          "kind": "study",
+          "instruction": "В цене слушаем фунты и пенсы. В дате — месяц и порядковое число, во времени — часы и минуты. Например, May the sixth — шестое мая, half past nine — половина десятого.",
+          "cue": "",
+          "stimulus": "£7.20 — seven pounds twenty\n6 May — May the sixth\n9:30 — half past nine",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_numbers_audio.02",
+          "kind": "model",
+          "instruction": "Послушай образец и повтори фразу по-английски.",
+          "cue": "It's seven pounds twenty.",
+          "accept": [
+            "it's seven pounds twenty"
+          ]
+        },
+        {
+          "id": "a1_shop_numbers_audio.04",
+          "kind": "model",
+          "instruction": "Послушай образец и повтори фразу по-английски.",
+          "cue": "The sale starts on May the sixth.",
+          "accept": [
+            "the sale starts on may the sixth"
+          ]
+        },
+        {
+          "id": "a1_shop_numbers_audio.06",
+          "kind": "model",
+          "instruction": "Послушай образец и повтори фразу по-английски.",
+          "cue": "The shop opens at half past nine.",
+          "accept": [
+            "the shop opens at half past nine"
+          ]
+        },
+        {
+          "id": "a1_shop_numbers_audio.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери дату начала распродажи.",
+          "cue": "The sale starts on May the sixth.",
+          "stimulus": "",
+          "options": [
+            "6 мая",
+            "16 мая",
+            "6 марта"
+          ],
+          "accept": [
+            "6 мая"
+          ],
+          "hint": "Сосредоточься на числе и словах рядом с ним."
+        },
+        {
+          "id": "a1_shop_numbers_audio.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери время открытия.",
+          "cue": "The shop opens at half past nine.",
+          "stimulus": "",
+          "options": [
+            "9:15",
+            "9:30",
+            "10:30"
+          ],
+          "accept": [
+            "9:30"
+          ],
+          "hint": "Сосредоточься на числе и словах рядом с ним."
+        },
+        {
+          "id": "a1_shop_numbers_audio.03",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери цену.",
+          "cue": "It's seven pounds twenty.",
+          "stimulus": "",
+          "options": [
+            "£7.02",
+            "£7.20",
+            "£7.12"
+          ],
+          "accept": [
+            "£7.20"
+          ],
+          "hint": "Сосредоточься на числе и словах рядом с ним."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_menu",
+      "title": "Чтение меню и объявлений",
+      "intro": "В меню и объявлениях не обязательно переводить каждое слово. Научимся быстро находить нужную информацию: название блюда, цену и время работы.",
+      "goal": "Найти цену, состав блюда и часы работы",
+      "outcomes": [
+        "en.a1.reading.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_menu.01",
+          "kind": "study",
+          "instruction": "Посмотри, как устроено небольшое меню. Soup — суп, sandwich — сэндвич, tea — чай. Served until two означает, что блюдо подают до двух.",
+          "cue": "",
+          "stimulus": "LUNCH MENU\nTomato soup £4\nCheese sandwich £5\nTea £2\nLunch served until 2 pm.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_menu.02",
+          "kind": "read_choice",
+          "instruction": "Найди цену сэндвича в новом меню и выбери правильный вариант.",
+          "cue": "",
+          "stimulus": "Chicken soup £5\nEgg sandwich £4\nCoffee £3",
+          "options": [
+            "£3",
+            "£4",
+            "£5"
+          ],
+          "accept": [
+            "£4"
+          ],
+          "hint": "Найди строку Egg sandwich."
+        },
+        {
+          "id": "a1_shop_menu.03",
+          "kind": "read_choice",
+          "instruction": "Прочитай объявление и выбери время, до которого открыта пекарня в субботу.",
+          "cue": "",
+          "stimulus": "BAKERY\nMon–Fri: 8 am–6 pm\nSaturday: 9 am–3 pm\nSunday: closed",
+          "options": [
+            "15:00",
+            "18:00",
+            "09:00"
+          ],
+          "accept": [
+            "15:00"
+          ],
+          "hint": "Посмотри строку Saturday и время после тире."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_cafe_audio",
+      "title": "На слух: разговор в кафе",
+      "intro": "Заказ в кафе обычно состоит из нескольких коротких реплик. Потренируемся различать, что заказали, что уточнил официант и сколько нужно заплатить.",
+      "goal": "Понять заказ, уточнение и итоговую сумму",
+      "outcomes": [
+        "en.a1.listening.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_cafe_audio.01",
+          "kind": "study",
+          "instruction": "Anything else? — Что-нибудь ещё? Eat in or take away? — Здесь или с собой? That's six pounds — С вас шесть фунтов.",
+          "cue": "",
+          "stimulus": "I'd like a sandwich.\nAnything else?\nEat in or take away?\nThat's six pounds.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_cafe_audio.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую реплику.",
+          "cue": "I'd like a cheese sandwich and a tea.",
+          "accept": [
+            "i'd like a cheese sandwich and a tea"
+          ]
+        },
+        {
+          "id": "a1_shop_cafe_audio.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую реплику.",
+          "cue": "Eat in or take away?",
+          "accept": [
+            "eat in or take away"
+          ]
+        },
+        {
+          "id": "a1_shop_cafe_audio.06",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую реплику.",
+          "cue": "That's eight pounds fifty.",
+          "accept": [
+            "that's eight pounds fifty"
+          ]
+        },
+        {
+          "id": "a1_shop_cafe_audio.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай реплику и выбери, что уточняет сотрудник.",
+          "cue": "Eat in or take away?",
+          "stimulus": "",
+          "options": [
+            "Спрашивают цену",
+            "Спрашивают, здесь или с собой",
+            "Спрашивают, нужен ли сахар"
+          ],
+          "accept": [
+            "Спрашивают, здесь или с собой"
+          ],
+          "hint": "Выдели ключевые слова, не пытайся переводить всё подряд."
+        },
+        {
+          "id": "a1_shop_cafe_audio.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай реплику и выбери итоговую сумму.",
+          "cue": "That's eight pounds fifty.",
+          "stimulus": "",
+          "options": [
+            "£8.05",
+            "£5.80",
+            "£8.50"
+          ],
+          "accept": [
+            "£8.50"
+          ],
+          "hint": "Выдели ключевые слова, не пытайся переводить всё подряд."
+        },
+        {
+          "id": "a1_shop_cafe_audio.03",
+          "kind": "listen_choice",
+          "instruction": "Послушай реплику и выбери, что заказал посетитель.",
+          "cue": "I'd like a cheese sandwich and a tea.",
+          "stimulus": "",
+          "options": [
+            "Сэндвич с сыром и чай",
+            "Суп и чай",
+            "Сэндвич с сыром и кофе"
+          ],
+          "accept": [
+            "Сэндвич с сыром и чай"
+          ],
+          "hint": "Выдели ключевые слова, не пытайся переводить всё подряд."
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_order",
+      "title": "Самостоятельный заказ в кафе",
+      "intro": "Теперь соберём знакомые конструкции в один разговор. Ты посетитель кафе, а я сотрудник. Выбери заказ сам, уточни детали и закончи разговор вежливо.",
+      "goal": "Сделать заказ и уточнить детали",
+      "outcomes": [
+        "en.a1.speaking.02.o01",
+        "en.a1.speaking.01.o02",
+        "en.a1.pragmatics.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_order.01",
+          "kind": "study",
+          "instruction": "Посмотри на меню. В этой ситуации хочешь сэндвич, но будь готов выбрать другое блюдо, если его не окажется. Можно сказать I'd like a sandwich, please. Если официант предлагает замену, выбери её сам.",
+          "cue": "",
+          "stimulus": "Soup £5\nSalad £5\nSandwich £6\nTea £2\nCoffee £2",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_order.02",
+          "kind": "conversation",
+          "instruction": "Закажи по-английски сэндвич. Если его нет, выбери суп или салат, затем чай или кофе. Уточни общую стоимость и скажи, здесь ты будешь есть или возьмёшь заказ с собой.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "Hello! What would you like to eat?",
+            "Sorry, we're out of sandwiches. We have soup or salad.",
+            "And what would you like to drink?",
+            "Sure. Anything else?",
+            "That's seven pounds. Eat in or take away?"
+          ],
+          "closing": "Thank you!",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 5,
+          "max_turns": 5,
+          "role_context": "MENU\nSandwich £6\nSoup £5\nSalad £5\nTea £2\nCoffee £2"
+        }
+      ]
+    },
+    {
+      "id": "a1_shop_transfer",
+      "title": "Самостоятельная покупка",
+      "intro": "Последняя ситуация — магазин одежды. Здесь нет обязательной грамматической формы: используй подходящие выражения сам. Главное — объяснить продавцу, что нужно, уточнить цену и принять решение.",
+      "goal": "Купить товар и уточнить размер, цену и выбор",
+      "outcomes": [
+        "en.a1.speaking.02.o01",
+        "en.a1.lexis.01.o02",
+        "en.a1.pragmatics.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_shop_transfer.01",
+          "kind": "study",
+          "instruction": "Size — размер, small — маленький, medium — средний, large — большой. How much is it? — Сколько это стоит? I'll take it — Я возьму это. No, thanks — Нет, спасибо.",
+          "cue": "",
+          "stimulus": "Jacket £30\nSizes: S / M / L\nCan I try it on?\nI'll take it. / No, thanks.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_shop_transfer.02",
+          "kind": "conversation",
+          "instruction": "Представь, что хочешь купить куртку. В разговоре по-английски назови вещь, уточни размер, спроси цену и реши, будешь ли покупать.",
+          "target": "en.a1.speaking.02.o01",
+          "task_id": "task.en.a1.speaking.02.o01.case.1",
+          "cues": [
+            "Hello! What are you looking for?",
+            "What size do you need?",
+            "We have that size. Do you have any questions?",
+            "It's thirty pounds. Would you like it?"
+          ],
+          "closing": "Thank you!",
+          "hint": "Ответь по смыслу. Можно использовать свои слова.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Jacket\nSizes: S / M / L\nPrice: ask the assistant"
+        }
+      ]
+    }
+  ]
+}

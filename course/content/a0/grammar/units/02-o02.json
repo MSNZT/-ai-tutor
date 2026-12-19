@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "Be связывает человека или предмет с профессией, состоянием или местом. Перед одной профессией обычно a/an; перед прилагательным артикль не нужен."
+      "text": "С помощью глагола to be можно сказать, кто человек, как он себя чувствует или где находится. Перед исчисляемым названием профессии в единственном числе обычно нужен a или an: She's a doctor. Если после to be стоит только прилагательное, артикль не нужен: She's tired."
     },
     {
       "type": "form",
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "correction",
       "modality": "text",
-      "prompt": "Исправь: She a teacher. He is a hungry.",
+      "prompt": "Исправь грамматические ошибки в обоих предложениях: She a teacher. He is a hungry.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Сообщи, что ты устал и находишься дома.",
+      "prompt": "Напиши по-английски, что ты устал и сейчас дома.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Представь себя: ты студент, тебе холодно, ты в кафе. Напиши три короткие фразы.",
+      "prompt": "Представь, что ты студент, тебе холодно и ты находишься в кафе. Напиши об этом три коротких английских предложения.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Скажи, что он учитель.",
+      "prompt": "Напиши по-английски, что он учитель.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

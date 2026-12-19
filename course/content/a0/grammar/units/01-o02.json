@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "I — говорящий; you — один или несколько собеседников; he/she — человек; it — предмет или ситуация; we — мы; they — они. I всегда с большой буквы."
+      "text": "Личные местоимения помогают говорить о людях и предметах, не повторяя их названия. I — «я», you — «ты» или «вы», he — «он», she — «она», it обычно обозначает один предмет, we — «мы», they — «они». Местоимение I всегда пишется с заглавной буквы."
     },
     {
       "type": "form",
@@ -43,7 +43,7 @@
       "phase": "controlled",
       "format": "transformation",
       "modality": "text",
-      "prompt": "Замени a bag местоимением: A bag is here.",
+      "prompt": "Замени подлежащее A bag личным местоимением и перепиши всё предложение: A bag is here.",
       "assistance": "allowed_recorded",
       "evidence_candidate": "controlled_production"
     },
@@ -52,7 +52,7 @@
       "phase": "contrast",
       "format": "transformation",
       "modality": "text",
-      "prompt": "Замени подлежащее: The cups are clean.",
+      "prompt": "Замени подлежащее The cups личным местоимением и перепиши всё предложение: The cups are clean.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Представь себя и друга как «мы».",
+      "prompt": "Напиши английское личное местоимение для себя и друга: «мы».",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -70,7 +70,7 @@
       "phase": "application",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Ты обращаешься сразу к двум друзьям. Каким одним местоимением заменишь их имена в обращении?",
+      "prompt": "Ты говоришь сразу с двумя друзьями. Какое английское личное местоимение используешь, обращаясь к ним?",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "transformation",
       "modality": "text",
-      "prompt": "Замени Tom and Mia одним местоимением.",
+      "prompt": "Замени Tom and Mia одним английским личным местоимением.",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

@@ -1,0 +1,1104 @@
+{
+  "schema_version": 3,
+  "route_id": "a1.events.v1",
+  "level": "A1",
+  "phase": "a1.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "a1_events_past_be",
+      "title": "Прошедшее время глагола to be",
+      "intro": "Начнём говорить о вчерашнем дне. В Past Simple, то есть простом прошедшем времени, глагол to be принимает формы was и were.",
+      "goal": "Was используется с I, he, she, it; were — с you, we, they. В отрицании — wasn't/weren't, в вопросе was/were перед подлежащим.",
+      "outcomes": [
+        "en.a1.grammar.06.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_past_be.01",
+          "kind": "study",
+          "instruction": "I am tired — я устал сейчас. I was tired yesterday — я был уставшим вчера. We are at home — мы дома сейчас. We were at home yesterday — мы были дома вчера. В вопросе меняем порядок: Were you at home?",
+          "cue": "",
+          "stimulus": "I was at home.\nShe wasn't at work.\nWe were at the cinema.\nWere you there?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_past_be.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму to be в прошедшем времени.",
+          "cue": "",
+          "stimulus": "They ___ at the cinema yesterday.",
+          "options": [
+            "was",
+            "were",
+            "are"
+          ],
+          "accept": [
+            "were"
+          ],
+          "hint": "С they используем were."
+        },
+        {
+          "id": "a1_events_past_be.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски вопрос «Ты был дома вчера?»",
+          "cue": "",
+          "stimulus": "«Ты был дома вчера?»",
+          "accept": [
+            "Were you at home yesterday?",
+            "Were you home yesterday?"
+          ],
+          "hint": "Were ставим перед you."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_regular",
+      "title": "Past Simple: правильные глаголы",
+      "intro": "Теперь научимся рассказывать о завершённых действиях в прошлом. У правильных глаголов в утвердительном Past Simple обычно появляется окончание -ed.",
+      "goal": "К правильным глаголам в Past Simple прибавляем -ed, после e — только -d; после согласной и y получаем -ied. В некоторых коротких глаголах удваивается согласная: stop → stopped.",
+      "outcomes": [
+        "en.a1.grammar.06.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_regular.01",
+          "kind": "study",
+          "instruction": "Work — работать, worked — работал. Visit — посещать, visited — посетил. Like заканчивается на e, поэтому liked. Study — studied: после согласной y меняется на i. Stop — stopped: последняя согласная удваивается.",
+          "cue": "",
+          "stimulus": "work → worked\nvisit → visited\nlike → liked\nstudy → studied\nstop → stopped",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_regular.02",
+          "kind": "read_choice",
+          "instruction": "Выбери форму прошедшего времени.",
+          "cue": "",
+          "stimulus": "I ___ my friend yesterday. (visit)",
+          "options": [
+            "visits",
+            "visited",
+            "visit"
+          ],
+          "accept": [
+            "visited"
+          ],
+          "hint": "Visit — правильный глагол, добавляем -ed."
+        },
+        {
+          "id": "a1_events_regular.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Она училась вчера». Используй study в Past Simple.",
+          "cue": "",
+          "stimulus": "«Она училась вчера».",
+          "accept": [
+            "She studied yesterday."
+          ],
+          "hint": "Study → studied."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_irregular",
+      "title": "Частотные неправильные глаголы",
+      "intro": "Не все глаголы образуют прошедшее время с -ed. Познакомимся с несколькими частотными неправильными глаголами, которые понадобятся в рассказе о событиях.",
+      "goal": "Go → went, have → had, see → saw, buy → bought, get → got, eat → ate, take → took, come → came, make → made, do → did. Эти формы лучше запоминать в коротких фразах.",
+      "outcomes": [
+        "en.a1.grammar.06.o02",
+        "en.a1.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_irregular.01",
+          "kind": "study",
+          "instruction": "Go меняется на went, have — на had, see — на saw. Buy — bought, get — got, eat — ate. Take — took, come — came, make — made, do — did. Ещё одно полезное слово для рассказа о встрече: meet — met. Эти формы используются, когда говорим о завершённых действиях в прошлом.",
+          "cue": "",
+          "stimulus": "I went to the park.\nWe had lunch.\nShe saw a film.\nHe bought a ticket.\nI got home at six.\nThey ate pizza.\nWe took a bus.\nHe came home.\nI made tea.\nShe did her homework.\nI met a friend.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_irregular.02",
+          "kind": "read_choice",
+          "instruction": "Выбери прошедшую форму глагола go.",
+          "cue": "",
+          "stimulus": "We ___ to the museum yesterday.",
+          "options": [
+            "goed",
+            "went",
+            "go"
+          ],
+          "accept": [
+            "went"
+          ],
+          "hint": "Go — неправильный глагол: went."
+        },
+        {
+          "id": "a1_events_irregular.03",
+          "kind": "read_choice",
+          "instruction": "Выбери форму глагола buy в Past Simple.",
+          "cue": "",
+          "stimulus": "She ___ a new bag last week.",
+          "options": [
+            "buyed",
+            "bought",
+            "buys"
+          ],
+          "accept": [
+            "bought"
+          ],
+          "hint": "Buy → bought."
+        },
+        {
+          "id": "a1_events_irregular.04",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Я пообедал в кафе». Используй have lunch в Past Simple.",
+          "cue": "",
+          "stimulus": "«Я пообедал в кафе».",
+          "accept": [
+            "I had lunch at a café.",
+            "I had lunch at a cafe.",
+            "I had lunch in a café.",
+            "I had lunch in a cafe."
+          ],
+          "hint": "Have → had."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_past_questions",
+      "title": "Вопросы и отрицания с did",
+      "intro": "Уже можем рассказывать о прошлом. Теперь научимся спрашивать о событиях и говорить, что чего-то не произошло. Для обычных глаголов в Past Simple нужен вспомогательный did.",
+      "goal": "Did + подлежащее + начальная форма — вопрос; didn't + начальная форма — отрицание. Did уже выражает прошедшее время, поэтому после него не ставим went или worked.",
+      "outcomes": [
+        "en.a1.grammar.06.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_past_questions.01",
+          "kind": "study",
+          "instruction": "You went to the park — ты ходил в парк. Did you go to the park? — Ты ходил в парк? I didn't go to the park — я не ходил в парк. После did и didn't смысловой глагол остаётся в начальной форме. Для was/were сохраняем собственные вопросы и отрицания.",
+          "cue": "",
+          "stimulus": "Did she work yesterday?\nShe didn't work yesterday.\nDid you see the film?\nI didn't see the film.\nWas she at home?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_past_questions.02",
+          "kind": "read_choice",
+          "instruction": "Выбери грамматически правильный вопрос.",
+          "cue": "",
+          "stimulus": "«Ты видел фильм?»",
+          "options": [
+            "Did you saw the film?",
+            "Did you see the film?",
+            "Were you see the film?"
+          ],
+          "accept": [
+            "Did you see the film?"
+          ],
+          "hint": "После did используем see, не saw."
+        },
+        {
+          "id": "a1_events_past_questions.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Я не покупал билет вчера». Используй didn't.",
+          "cue": "",
+          "stimulus": "«Я не покупал билет вчера».",
+          "accept": [
+            "I didn't buy a ticket yesterday.",
+            "I did not buy a ticket yesterday."
+          ],
+          "hint": "После didn't употребляется buy, не bought."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_lost_property",
+      "title": "Разговор о потерянной вещи",
+      "intro": "Представь, что вчера ты потерял сумку в поезде. В бюро находок нужно объяснить, что произошло, и узнать, нашли ли её. Здесь Past Simple нужен для реального общения.",
+      "goal": "Когда рассказываешь о потере, назови вещь, время и место. Вопросы о прошлом строятся с did, а описание состояния — с was или were. В обычном разговоре короткий ответ тоже может быть уместен.",
+      "outcomes": [
+        "en.a1.integration.01.o01",
+        "en.a1.grammar.06.o02",
+        "en.a1.grammar.06.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_lost_property.01",
+          "kind": "study",
+          "instruction": "Lost property — потерянные вещи или бюро находок. Lose — потерять, lost — потерял. Leave — оставить, left — оставил. Find — найти, found — нашёл. Если сотрудник спрашивает Where did you last see it?, он хочет узнать, где ты видел вещь в последний раз.",
+          "cue": "",
+          "stimulus": "Ситуация: вчера вечером ехал на поезде.\nВещь: чёрная сумка (black bag).\nПоследний раз видел её в вагоне (on the train).\nВнутри был блокнот (notebook).\nlost / left / found",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на ситуацию и знакомые выражения. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_events_lost_property.02",
+          "kind": "conversation",
+          "instruction": "Разыграй по-английски разговор в бюро находок. Объясни, что потерял, ответь на уточняющие вопросы и спроси, нашли ли сумку. Старайся использовать Past Simple, но отвечай естественно.",
+          "target": "en.a1.integration.01.o01",
+          "task_id": "task.en.a1.integration.01.o01.case.1",
+          "cues": [
+            "Good morning. How can I help you?",
+            "Where did you last see it?",
+            "What was inside the bag?",
+            "Thank you. Is there anything else you'd like to know?"
+          ],
+          "closing": "We've found a black bag with a notebook. Could you come to the office?",
+          "hint": "Ты можешь ответить коротко или полным предложением. Используй сведения из ситуации.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Вчера вечером: поезд.\nПотерял чёрную сумку (black bag).\nПоследний раз видел её в вагоне (on the train).\nВнутри был блокнот (notebook)."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_link",
+      "title": "Связки and, but, because",
+      "intro": "Чтобы рассказ звучал связно, не обязательно использовать длинные предложения. Разберём союзы and, but и because: добавление, противопоставление и причину.",
+      "goal": "And соединяет сведения, but противопоставляет их, because вводит причину. После because можно назвать причину полным простым предложением.",
+      "outcomes": [
+        "en.a1.grammar.06.o05"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_link.01",
+          "kind": "study",
+          "instruction": "I went to the park and I met a friend — два связанных события. I wanted to go out, but it was cold — противопоставление. I stayed at home because I was tired — причина. Because означает «потому что».",
+          "cue": "",
+          "stimulus": "I bought a ticket and took a bus.\nI wanted to go out, but it rained.\nI stayed at home because I was tired.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_link.02",
+          "kind": "read_choice",
+          "instruction": "Выбери союз, который вводит причину.",
+          "cue": "",
+          "stimulus": "I stayed at home ___ I was ill.",
+          "options": [
+            "but",
+            "because",
+            "and"
+          ],
+          "accept": [
+            "because"
+          ],
+          "hint": "Because вводит причину."
+        },
+        {
+          "id": "a1_events_link.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски фразу «Я хотел пойти в парк, но шёл дождь». Используй but.",
+          "cue": "",
+          "stimulus": "«Я хотел пойти в парк, но шёл дождь».",
+          "accept": [
+            "I wanted to go to the park, but it rained.",
+            "I wanted to go to the park but it rained."
+          ],
+          "hint": "Соедини два простых предложения с but."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_change_plans",
+      "title": "Объяснить, почему не получилось прийти",
+      "intro": "Иногда приходится объяснять, почему пропустил встречу, и договариваться о новой. Потренируемся соединять события и причину с помощью because.",
+      "goal": "Чтобы объяснить произошедшее, используй Past Simple и назови причину. Затем предложи конкретное новое время. Вежливое извинение помогает сохранить дружелюбный тон.",
+      "outcomes": [
+        "en.a1.integration.01.o01",
+        "en.a1.grammar.06.o02",
+        "en.a1.grammar.06.o03",
+        "en.a1.grammar.06.o05"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_change_plans.01",
+          "kind": "study",
+          "instruction": "Miss an appointment — пропустить встречу или запись. The bus didn't come — автобус не приехал. I'm sorry I missed our meeting — извини, что пропустил встречу. Can we meet tomorrow instead? — можем встретиться завтра вместо этого?",
+          "cue": "",
+          "stimulus": "Ты пропустил встречу вчера в 5 вечера.\nАвтобус не приехал.\nСегодня свободен после 6 вечера.\nСобеседнику подходит 7 вечера.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на ситуацию и знакомые выражения. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_events_change_plans.02",
+          "kind": "conversation",
+          "instruction": "Ответь по-английски на вопросы друга. Извинись за пропущенную встречу, объясни причину, предложи новое время и подтверди договорённость.",
+          "target": "en.a1.integration.01.o01",
+          "task_id": "task.en.a1.integration.01.o01.case.1",
+          "cues": [
+            "Hi! I waited for you yesterday. What happened?",
+            "Oh, I see. What time are you free today?",
+            "I'm free at seven. Does that work for you?"
+          ],
+          "closing": "Great, see you at seven!",
+          "hint": "Уместны короткие фразы. Если объясняешь причину полным предложением, можешь использовать because.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вчера пропустил встречу в 17:00: автобус не приехал.\nСегодня свободен после 18:00."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_endings_s",
+      "title": "Как звучат окончания -s и -es",
+      "intro": "В написании окончания третьего лица и множественного числа похожи, но звучат по-разному. Разберём три варианта: глухой, звонкий и дополнительный слог.",
+      "goal": "После глухого несвистящего звука окончание звучит как /s/, после звонкого — /z/, после шипящих и свистящих — /ɪz/. Ориентируйся на звук, а не только на букву.",
+      "outcomes": [
+        "en.a1.phonology.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_endings_s.01",
+          "kind": "study",
+          "instruction": "В works слышится глухой звук /s/, в plays — звонкий /z/, а в watches появляется дополнительный слог /ɪz/. То же правило действует для множественного числа: books, bags, buses.",
+          "cue": "",
+          "stimulus": "works /s/ — plays /z/ — watches /ɪz/\nbooks /s/ — bags /z/ — buses /ɪz/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_endings_s.02",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "works",
+          "accept": [
+            "works"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.03",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "plays",
+          "accept": [
+            "plays"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.04",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "watches",
+          "accept": [
+            "watches"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.05",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "books",
+          "accept": [
+            "books"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.06",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "bags",
+          "accept": [
+            "bags"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.07",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски, обращая внимание на окончание.",
+          "cue": "buses",
+          "accept": [
+            "buses"
+          ]
+        },
+        {
+          "id": "a1_events_endings_s.08",
+          "kind": "read_choice",
+          "instruction": "Выбери слово с дополнительным слогом в окончании.",
+          "cue": "",
+          "stimulus": "works / plays / watches",
+          "options": [
+            "works",
+            "plays",
+            "watches"
+          ],
+          "accept": [
+            "watches"
+          ],
+          "hint": "После звука /tʃ/ добавляется слог /ɪz/."
+        },
+        {
+          "id": "a1_events_endings_s.09",
+          "kind": "recall",
+          "instruction": "Скажи по-английски «автобусы», произнеси дополнительный слог окончания.",
+          "cue": "",
+          "accept": [
+            "buses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_events_endings_ed",
+      "title": "Как звучит окончание -ed",
+      "intro": "У правильных глаголов Past Simple тоже три варианта произношения окончания -ed. Послушаем, как оно звучит в знакомых словах.",
+      "goal": "После глухого звука, кроме /t/, окончание звучит как /t/; после звонкого, кроме /d/, как /d/; после /t/ или /d/ — как /ɪd/.",
+      "outcomes": [
+        "en.a1.phonology.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_endings_ed.01",
+          "kind": "study",
+          "instruction": "Worked заканчивается звуком /t/, played — звуком /d/, wanted — дополнительным слогом /ɪd/. В visited тоже появляется слог /ɪd/. Не нужно произносить отдельное «эд» после каждого глагола.",
+          "cue": "",
+          "stimulus": "worked /t/ — played /d/ — wanted /ɪd/\nwatched /t/ — cleaned /d/ — visited /ɪd/",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_endings_ed.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "worked",
+          "accept": [
+            "worked"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "played",
+          "accept": [
+            "played"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "wanted",
+          "accept": [
+            "wanted"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.05",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "watched",
+          "accept": [
+            "watched"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.06",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "cleaned",
+          "accept": [
+            "cleaned"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.07",
+          "kind": "model",
+          "instruction": "Послушай и повтори по-английски. Постарайся произнести окончание без лишнего слога, если его нет в образце.",
+          "cue": "visited",
+          "accept": [
+            "visited"
+          ]
+        },
+        {
+          "id": "a1_events_endings_ed.08",
+          "kind": "read_choice",
+          "instruction": "Выбери слово, в котором -ed образует дополнительный слог.",
+          "cue": "",
+          "stimulus": "worked / played / wanted",
+          "options": [
+            "worked",
+            "played",
+            "wanted"
+          ],
+          "accept": [
+            "wanted"
+          ],
+          "hint": "После /t/ и /d/ появляется дополнительный слог."
+        },
+        {
+          "id": "a1_events_endings_ed.09",
+          "kind": "recall",
+          "instruction": "Скажи по-английски прошедшую форму visit, произнеси окончание.",
+          "cue": "",
+          "accept": [
+            "visited"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_events_sounds",
+      "title": "Контрасты звуков в новых словах",
+      "intro": "Вернёмся к различиям английских звуков. Послушаем пары ship и sheep, west и vest, thin и sin. Один звук меняет смысл слова.",
+      "goal": "/ɪ/ и /iː/ отличаются качеством и обычно длительностью; /w/ произносится с округлёнными губами, /v/ — с нижней губой у верхних зубов; /θ/ — с языком у зубов, /s/ — без такого положения.",
+      "outcomes": [
+        "en.a1.phonology.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_sounds.01",
+          "kind": "study",
+          "instruction": "Ship — корабль, sheep — овца. West — запад, vest — жилет. Thin — тонкий, sin — грех. У /w/ губы округляются, у /v/ нижняя губа касается верхних зубов. В /θ/ кончик языка находится у зубов и воздух проходит между ними.",
+          "cue": "",
+          "stimulus": "ship / sheep\nwest / vest\nthin / sin",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_sounds.02",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "ship",
+          "accept": [
+            "ship"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.03",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "sheep",
+          "accept": [
+            "sheep"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.04",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "west",
+          "accept": [
+            "west"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.05",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "vest",
+          "accept": [
+            "vest"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.06",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "thin",
+          "accept": [
+            "thin"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.07",
+          "kind": "model",
+          "instruction": "Послушай слово и повтори по-английски. Обрати внимание на выделенный звуковой контраст.",
+          "cue": "sin",
+          "accept": [
+            "sin"
+          ]
+        },
+        {
+          "id": "a1_events_sounds.08",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери услышанное слово.",
+          "cue": "vest",
+          "stimulus": "",
+          "options": [
+            "west",
+            "vest"
+          ],
+          "accept": [
+            "vest"
+          ],
+          "hint": "Слушай начальный звук."
+        },
+        {
+          "id": "a1_events_sounds.09",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери услышанное слово.",
+          "cue": "sheep",
+          "stimulus": "",
+          "options": [
+            "ship",
+            "sheep"
+          ],
+          "accept": [
+            "sheep"
+          ],
+          "hint": "Обрати внимание на гласный звук."
+        },
+        {
+          "id": "a1_events_sounds.10",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери услышанное слово.",
+          "cue": "thin",
+          "stimulus": "",
+          "options": [
+            "thin",
+            "sin"
+          ],
+          "accept": [
+            "thin"
+          ],
+          "hint": "Обрати внимание на начальный согласный."
+        },
+        {
+          "id": "a1_events_sounds.11",
+          "kind": "recall",
+          "instruction": "Скажи по-английски «запад». Постарайся начать слово со звука /w/.",
+          "cue": "",
+          "accept": [
+            "west"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1_events_new_question",
+      "title": "Понимание бытовых вопросов",
+      "intro": "В обычном разговоре нам задают вопросы о прошлом и ближайших планах. Послушаем знакомые типы вопросов, а потом потренируемся отвечать по смыслу.",
+      "goal": "Did you…? спрашивает о завершённом действии, Where did…? — о месте, What are you going to do? — о плане. Сначала пойми, о чём спрашивают, затем ответь.",
+      "outcomes": [
+        "en.a1.listening.02.o03",
+        "en.a1.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_new_question.01",
+          "kind": "study",
+          "instruction": "В вопросе Did you go out yesterday? слышим did и yesterday — это вопрос о прошлом. Where did you go? просит назвать место. What are you going to do tomorrow? спрашивает о плане.",
+          "cue": "",
+          "stimulus": "Did you go out yesterday?\nWhere did you go?\nWhat are you going to do tomorrow?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_new_question.02",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "Did you go out yesterday?",
+          "accept": [
+            "did you go out yesterday"
+          ]
+        },
+        {
+          "id": "a1_events_new_question.03",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "Where did you go?",
+          "accept": [
+            "where did you go"
+          ]
+        },
+        {
+          "id": "a1_events_new_question.04",
+          "kind": "model",
+          "instruction": "Послушай и повтори английскую фразу.",
+          "cue": "What are you going to do tomorrow?",
+          "accept": [
+            "what are you going to do tomorrow"
+          ]
+        },
+        {
+          "id": "a1_events_new_question.05",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери подходящий ответ на вопрос.",
+          "cue": "What are you going to do tomorrow?",
+          "stimulus": "",
+          "options": [
+            "I'm going to visit a friend.",
+            "I was at home yesterday.",
+            "Yes, I did."
+          ],
+          "accept": [
+            "I'm going to visit a friend."
+          ],
+          "hint": "Tomorrow и going to указывают на план."
+        },
+        {
+          "id": "a1_events_new_question.06",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери подходящий ответ на вопрос.",
+          "cue": "Where did you go?",
+          "stimulus": "",
+          "options": [
+            "At seven.",
+            "I'm tired.",
+            "I went to the library."
+          ],
+          "accept": [
+            "I went to the library."
+          ],
+          "hint": "Where спрашивает о месте."
+        },
+        {
+          "id": "a1_events_new_question.07",
+          "kind": "listen_choice",
+          "instruction": "Послушай и выбери подходящий ответ на вопрос.",
+          "cue": "Did you go out yesterday?",
+          "stimulus": "",
+          "options": [
+            "Tomorrow.",
+            "Yes, I did.",
+            "At the station."
+          ],
+          "accept": [
+            "Yes, I did."
+          ],
+          "hint": "Did you…? — общий вопрос о прошлом."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_gist",
+      "title": "Главная мысль короткого текста",
+      "intro": "Попробуем читать небольшие истории без перевода каждого слова. Сначала определим, о ком текст и что в нём произошло.",
+      "goal": "Главная мысль — о чём текст в целом, а не отдельная цифра или слово. Прочитай текст целиком и выбери наиболее общее точное описание.",
+      "outcomes": [
+        "en.a1.reading.02.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_gist.01",
+          "kind": "study",
+          "instruction": "Если в тексте есть yesterday, went, met и had lunch, скорее всего, речь о событиях прошлого. Сначала пойми, что произошло, потом уточняй детали.",
+          "cue": "",
+          "stimulus": "Yesterday Tom went to the park. He met his friend and they had lunch together.\nГлавная мысль: Том провёл время с другом.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_gist.02",
+          "kind": "read_choice",
+          "instruction": "Выбери главную мысль нового текста.",
+          "cue": "",
+          "stimulus": "Last Saturday, Mia took a train to York. She visited a museum and walked around the city. She came home in the evening.",
+          "options": [
+            "Миа ездила на работу.",
+            "Миа провела день в другом городе.",
+            "Миа купила новый дом."
+          ],
+          "accept": [
+            "Миа провела день в другом городе."
+          ],
+          "hint": "Собери общий смысл всех предложений."
+        },
+        {
+          "id": "a1_events_gist.03",
+          "kind": "read_choice",
+          "instruction": "Выбери главную мысль ещё одного текста.",
+          "cue": "",
+          "stimulus": "Ben wanted to play football, but it rained. He stayed at home and watched a film with his sister.",
+          "options": [
+            "Бен изменил планы из-за погоды.",
+            "Бен учился в школе.",
+            "Бен купил футбольный билет."
+          ],
+          "accept": [
+            "Бен изменил планы из-за погоды."
+          ],
+          "hint": "Обрати внимание на but и причину изменения."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_details",
+      "title": "Детали в новом тексте",
+      "intro": "После общего понимания текста полезно проверить нужные детали. Будем искать ответы на вопросы о месте, времени и причине, опираясь на сам текст.",
+      "goal": "Сначала прочитай вопрос, затем найди в тексте соответствующую деталь. Не подставляй информацию из предыдущего рассказа.",
+      "outcomes": [
+        "en.a1.reading.02.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_details.01",
+          "kind": "study",
+          "instruction": "Who — кто, where — где, when — когда, why — почему. Если спрашивают время, ищи часы или день; если причину — слова because и соседние предложения.",
+          "cue": "",
+          "stimulus": "Anna was late because the bus didn't come.\nWhy was Anna late? — Because the bus didn't come.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_details.02",
+          "kind": "read_choice",
+          "instruction": "Выбери место, куда пошёл Лео.",
+          "cue": "",
+          "stimulus": "On Sunday Leo went to the library at ten. He bought a sandwich at a café at twelve. He went home at two.\nWhere did Leo go at ten?",
+          "options": [
+            "To the café",
+            "To the library",
+            "Home"
+          ],
+          "accept": [
+            "To the library"
+          ],
+          "hint": "Найди событие рядом с at ten."
+        },
+        {
+          "id": "a1_events_details.03",
+          "kind": "read_choice",
+          "instruction": "Выбери причину, по которой Нора осталась дома.",
+          "cue": "",
+          "stimulus": "Nora wanted to go shopping on Tuesday, but she was ill. She stayed at home and read a book.\nWhy did Nora stay at home?",
+          "options": [
+            "Because she was ill.",
+            "Because the shop was closed.",
+            "Because she had no money."
+          ],
+          "accept": [
+            "Because she was ill."
+          ],
+          "hint": "Не добавляй причину, которой нет в тексте."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_write_past",
+      "title": "Письменно рассказать о вчерашнем дне",
+      "intro": "Теперь соберём небольшую историю из нескольких событий. Past Simple помогает описать, что произошло, а first, then и after that — показать последовательность.",
+      "goal": "Для короткого рассказа назови время, затем два-три события в порядке, в котором они произошли. First, then и after that делают последовательность яснее.",
+      "outcomes": [
+        "en.a1.writing.01.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_write_past.01",
+          "kind": "study",
+          "instruction": "First — сначала, then — затем, after that — после этого. В письменном рассказе начни с yesterday или last Saturday и используй Past Simple.",
+          "cue": "",
+          "stimulus": "Yesterday I went to the park. Then I met a friend. After that, we had lunch.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_write_past.02",
+          "kind": "write",
+          "instruction": "Напиши по-английски первое предложение рассказа: «Вчера я ходил в библиотеку».",
+          "cue": "",
+          "stimulus": "«Вчера я ходил в библиотеку».",
+          "accept": [
+            "Yesterday I went to the library.",
+            "I went to the library yesterday."
+          ],
+          "hint": "Go → went; yesterday можно поставить в начало или конец."
+        },
+        {
+          "id": "a1_events_write_past.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски второе предложение: «Затем я встретил друга». Используй then и met.",
+          "cue": "",
+          "stimulus": "«Затем я встретил друга».",
+          "accept": [
+            "Then I met a friend.",
+            "Then, I met a friend."
+          ],
+          "hint": "Meet → met."
+        },
+        {
+          "id": "a1_events_write_past.04",
+          "kind": "write",
+          "instruction": "Напиши по-английски третье предложение: «После этого мы пообедали».",
+          "cue": "",
+          "stimulus": "«После этого мы пообедали».",
+          "accept": [
+            "After that, we had lunch.",
+            "After that we had lunch."
+          ],
+          "hint": "Have → had. Не забудь закончить предложение точкой."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_task",
+      "title": "Новая бытовая задача: выбрать рюкзак",
+      "intro": "Проверим, как знакомые вопросы работают в другой ситуации. Нужно купить рюкзак подходящего размера и не выйти за пределы бюджета. Составляй фразы самостоятельно.",
+      "goal": "Уточни наличие, размер, цвет и цену. Если нужного товара нет, выбери подходящую замену. В конце подтверди покупку; не соглашайся на неподходящий вариант.",
+      "outcomes": [
+        "en.a1.integration.01.o01"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_task.01",
+          "kind": "study",
+          "instruction": "Твой бюджет — 30 фунтов. Нужен маленький рюкзак. Ты хотел синий, но можешь выбрать другой цвет. Вопросы о наличии, размере и цене составь сам.",
+          "cue": "",
+          "stimulus": "Budget £30\nSmall backpack\nPreferred colour: blue\nOther colours are possible.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_task.02",
+          "kind": "conversation",
+          "instruction": "По-английски реши задачу в магазине. Спроси о маленьком синем рюкзаке, уточни цвет доступной замены, размер и цену. Купи только подходящий рюкзак не дороже 30 фунтов.",
+          "target": "en.a1.integration.01.o01",
+          "task_id": "task.en.a1.integration.01.o01.case.1",
+          "cues": [
+            "Hello! Can I help you?",
+            "Sorry, the blue backpack is sold out. We have another one.",
+            "It's green. Anything else?",
+            "Yes, it's a small backpack.",
+            "It's twenty-five pounds. Would you like it?"
+          ],
+          "closing": "Here you are. Thank you!",
+          "hint": "Отвечай по смыслу. Можно использовать свои слова.",
+          "min_turns": 5,
+          "max_turns": 5,
+          "role_context": "Budget £30\nSmall backpack\nPreferred colour: blue\nOther colours are possible."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_return",
+      "title": "Вернуть или обменять покупку",
+      "intro": "Мы уже умеем покупать вещи. Теперь другая ситуация: ты купил куртку вчера, но она оказалась слишком маленькой. Нужно объяснить проблему и договориться об обмене или возврате.",
+      "goal": "В магазине полезно назвать покупку, дату и проблему, затем уточнить, можно ли обменять товар. Receipt — чек, exchange — обмен, refund — возврат денег.",
+      "outcomes": [
+        "en.a1.integration.01.o01",
+        "en.a1.grammar.06.o02",
+        "en.a1.grammar.06.o03"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_return.01",
+          "kind": "study",
+          "instruction": "Receipt — чек. Exchange — обменять или обмен. Refund — возврат денег. I bought it yesterday — я купил это вчера. It's too small — вещь слишком маленькая. Can I exchange it? — могу ли я её обменять?",
+          "cue": "",
+          "stimulus": "Куртка, купленная вчера.\nРазмер S слишком маленький.\nНужен M; чек с собой.\nЕсли M нет, хочешь возврат денег.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на ситуацию и знакомые выражения. Если что-то непонятно, спроси."
+        },
+        {
+          "id": "a1_events_return.02",
+          "kind": "conversation",
+          "instruction": "Реши проблему по-английски. Объясни продавцу, что купил и когда. Сообщи, что размер не подходит, ответь про чек и попроси обмен на M. Если его нет, попроси возврат денег.",
+          "target": "en.a1.integration.01.o01",
+          "task_id": "task.en.a1.integration.01.o01.case.1",
+          "cues": [
+            "Hello! How can I help you?",
+            "What's the problem with the jacket?",
+            "Do you have the receipt?",
+            "Thank you. Would you like an exchange or a refund?",
+            "I'm sorry, we don't have a medium in stock."
+          ],
+          "closing": "Of course. I'll process the refund.",
+          "hint": "Не нужно повторять готовую фразу. Главное — решить задачу и понятно сообщить детали.",
+          "min_turns": 5,
+          "max_turns": 5,
+          "role_context": "Куртка, купленная вчера.\nРазмер S слишком маленький.\nНужен M; чек с собой.\nЕсли M нет, хочешь возврат денег."
+        }
+      ]
+    },
+    {
+      "id": "a1_events_message_transfer",
+      "title": "Незнакомое сообщение и ответ",
+      "intro": "В завершение прочитаем новое сообщение и составим ответ. Важно не переписать его целиком, а ответить на просьбу и уточнить нужную деталь.",
+      "goal": "Ответь на существенные вопросы: какое время выбираешь, что принесёшь, что нужно уточнить. В этом уроке сначала тренируем отдельные предложения; свободный цельный ответ оценивается отдельно в банке заданий.",
+      "outcomes": [
+        "en.a1.integration.01.o02"
+      ],
+      "steps": [
+        {
+          "id": "a1_events_message_transfer.01",
+          "kind": "study",
+          "instruction": "Когда друг предлагает два времени, можно выбрать одно: Five works for me — пять мне подходит. I'll bring my notebook — я принесу блокнот. Where exactly shall we meet? — где именно встретимся?",
+          "cue": "",
+          "stimulus": "Hi! Can we meet at four or five at the library? Please bring your notebook.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если правило непонятно, спроси."
+        },
+        {
+          "id": "a1_events_message_transfer.02",
+          "kind": "read_choice",
+          "instruction": "Выбери ответ, который учитывает время и просьбу.",
+          "cue": "",
+          "stimulus": "Hi Sam! Can we meet at ten or eleven on Sunday? Please bring your charger.",
+          "options": [
+            "Sunday at eleven works for me. I'll bring my charger.",
+            "See you on Monday at nine.",
+            "I'll bring my notebook at five."
+          ],
+          "accept": [
+            "Sunday at eleven works for me. I'll bring my charger."
+          ],
+          "hint": "Выбери одно предложенное время и подтверди charger."
+        },
+        {
+          "id": "a1_events_message_transfer.03",
+          "kind": "write",
+          "instruction": "Напиши по-английски предложение «Одиннадцать мне подходит». Используй works for me.",
+          "cue": "",
+          "stimulus": "Can we meet at ten or eleven?",
+          "accept": [
+            "Eleven works for me.",
+            "11 works for me."
+          ],
+          "hint": "Назови одно из предложенных времён."
+        },
+        {
+          "id": "a1_events_message_transfer.04",
+          "kind": "write",
+          "instruction": "Напиши по-английски вопрос «Где именно встретимся?» Используй Where exactly.",
+          "cue": "",
+          "stimulus": "Let's meet on Sunday at eleven.",
+          "accept": [
+            "Where exactly shall we meet?",
+            "Where exactly should we meet?",
+            "Where exactly are we meeting?"
+          ],
+          "hint": "Уточни место встречи, а не повторяй время."
+        }
+      ]
+    }
+  ]
+}

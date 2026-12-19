@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "meaning",
-      "text": "What спрашивает о вещи или информации. What's — сокращение what is. Вопрос об имени: What's your name? Ответ My name is... или I'm..."
+      "text": "What — вопросительное слово, которое обычно означает «что». Чтобы спросить имя, используем вопрос What's your name? Здесь what's — сокращение от what is. Ответить можно My name is... или I'm..., добавив имя."
     },
     {
       "type": "form",
@@ -61,7 +61,7 @@
       "phase": "transfer",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Узнай имя женщины у собеседника.",
+      "prompt": "Напиши вопрос собеседнику: «Как её зовут?»",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     },
@@ -79,7 +79,7 @@
       "phase": "retention",
       "format": "free_response",
       "modality": "text",
-      "prompt": "Спроси имя мужчины.",
+      "prompt": "Напиши по-английски вопрос «Как его зовут?»",
       "assistance": "none",
       "evidence_candidate": "delayed_recall"
     }

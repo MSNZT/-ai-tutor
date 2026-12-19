@@ -1,0 +1,1654 @@
+{
+  "schema_version": 1,
+  "status": "registered_formative",
+  "route_id": "c1.interaction.v1",
+  "phase": "c1.phase.03",
+  "skills": [
+    {
+      "id": "skill.c1.interaction.metaphor",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.02.o02",
+      "label": "Идиомы и метафоры",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.false_friends",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.02.o03",
+      "label": "Ложные друзья переводчика",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.regional_register",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.03.o01",
+      "label": "Регистр и региональные варианты",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.slang",
+      "kind": "phrase",
+      "outcome": "en.c1.lexis.03.o02",
+      "label": "Сленг и уместность",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.phrasal",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.05.o01",
+      "label": "Сложные фразовые конструкции",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.syntax_register",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.05.o02",
+      "label": "Синтаксис и регистр",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.cohesion",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.05.o03",
+      "label": "Discourse markers и когезия",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.ambiguity",
+      "kind": "construction",
+      "outcome": "en.c1.grammar.05.o04",
+      "label": "Двусмысленность и параллелизм",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.multilateral",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.01.o03",
+      "label": "Многостороннее обсуждение",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.implicature",
+      "kind": "pragmatic",
+      "outcome": "en.c1.listening.02.o02",
+      "label": "Импликатура и смена регистра",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.style_effect",
+      "kind": "pragmatic",
+      "outcome": "en.c1.reading.01.o03",
+      "label": "Эффект стилистического средства",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.repair",
+      "kind": "pragmatic",
+      "outcome": "en.c1.speaking.01.o02",
+      "label": "Уточнение и переформулирование",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.discussion",
+      "kind": "pragmatic",
+      "outcome": "en.c1.speaking.02.o03",
+      "label": "Управление многоходовой дискуссией",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.proposal",
+      "kind": "pragmatic",
+      "outcome": "en.c1.writing.01.o02",
+      "label": "Предложение и обзор для аудитории",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.two_audiences",
+      "kind": "pragmatic",
+      "outcome": "en.c1.writing.02.o01",
+      "label": "Один материал для двух аудиторий",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.editing",
+      "kind": "pragmatic",
+      "outcome": "en.c1.writing.02.o02",
+      "label": "Редактирование сложного текста",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.diplomacy",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.01.o02",
+      "label": "Дипломатичное несогласие",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.cultural_context",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.01.o03",
+      "label": "Социальный и культурный контекст",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.conflict",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.02.o01",
+      "label": "Медиация конфликтующих позиций",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.facilitation",
+      "kind": "pragmatic",
+      "outcome": "en.c1.pragmatics.02.o03",
+      "label": "Фасилитация разных точек зрения",
+      "requires": []
+    },
+    {
+      "id": "skill.c1.interaction.intonation",
+      "kind": "phonology",
+      "outcome": "en.c1.phonology.01.o02",
+      "label": "Интонация в сложном взаимодействии",
+      "requires": []
+    }
+  ],
+  "links": [
+    {
+      "step": "c1_interaction_01.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.metaphor"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_01.02",
+      "mode": "written_reception",
+      "variants": {
+        "The original idea had little prospect of success; the revised version is attracting support.": [
+          "skill.c1.interaction.metaphor"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_02.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.false_friends"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_02.02",
+      "mode": "written_reception",
+      "variants": {
+        "The real cost is unknown, but the estimate of hours is precise.": [
+          "skill.c1.interaction.false_friends"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_03.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.regional_register"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_03.02",
+      "mode": "written_reception",
+      "variants": {
+        "I'll be unavailable next week on approved leave.": [
+          "skill.c1.interaction.regional_register"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_04.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.slang"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_04.02",
+      "mode": "written_reception",
+      "variants": {
+        "The conclusion goes beyond the evidence.": [
+          "skill.c1.interaction.slang"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_05.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.phrasal"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_05.02",
+      "mode": "written_reception",
+      "variants": {
+        "They put the vote off and are looking into the complaint.": [
+          "skill.c1.interaction.phrasal"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_06.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.syntax_register"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_06.02",
+      "mode": "written_reception",
+      "variants": {
+        "Approval is pending until we receive the signed form.": [
+          "skill.c1.interaction.syntax_register"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_07.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.cohesion"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_07.02",
+      "mode": "written_reception",
+      "variants": {
+        "Nevertheless, its reliability has not been tested.": [
+          "skill.c1.interaction.cohesion"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_08.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.ambiguity"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_08.02",
+      "mode": "written_reception",
+      "variants": {
+        "The policy aims to improve access, reduce costs and protect privacy.": [
+          "skill.c1.interaction.ambiguity"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_09.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.multilateral"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_09.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.multilateral"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_10.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.implicature"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_10.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.implicature"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_11.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.style_effect"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_11.02",
+      "mode": "written_reception",
+      "variants": {
+        "The contrasting experiences challenge the claim of universal access.": [
+          "skill.c1.interaction.style_effect"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_12.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.repair"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_12.02",
+      "mode": "written_reception",
+      "variants": {
+        "The findings justify further testing, not immediate rollout.": [
+          "skill.c1.interaction.repair"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_13.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.discussion"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_13.02",
+      "mode": "written_reception",
+      "variants": {
+        "We've heard the cost concerns. Could we examine accessibility before deciding?": [
+          "skill.c1.interaction.discussion"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_14.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.proposal"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_14.02",
+      "mode": "written_reception",
+      "variants": {
+        "Run a four-week trial subject to a staffing plan; track attendance and unmet demand.": [
+          "skill.c1.interaction.proposal"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_15.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.two_audiences"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_15.02",
+      "mode": "written_reception",
+      "variants": {
+        "Some users may be unable to sign in. We're testing a fix and have found no evidence of data loss so far.": [
+          "skill.c1.interaction.two_audiences"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_16.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.editing"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_16.02",
+      "mode": "written_reception",
+      "variants": {
+        "Recorded completion rates improved, but long-term outcomes were not measured.": [
+          "skill.c1.interaction.editing"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_17.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.diplomacy"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_17.02",
+      "mode": "written_reception",
+      "variants": {
+        "I see the case for reducing duplication; my concern is access for people who cannot use the online channel.": [
+          "skill.c1.interaction.diplomacy"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_18.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.cultural_context"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_18.02",
+      "mode": "written_reception",
+      "variants": {
+        "Could you send the figures by 3 p.m.? We need them for today's submission. Let me know if that is difficult.": [
+          "skill.c1.interaction.cultural_context"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_19.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.conflict"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_19.02",
+      "mode": "written_reception",
+      "variants": {
+        "Both want reliable service; operations prioritises predictable coverage, while staff seek flexibility for caring commitments.": [
+          "skill.c1.interaction.conflict"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_20.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.facilitation"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_20.02",
+      "mode": "written_reception",
+      "variants": {
+        "Let's hear the remaining perspective, then compare options against the agreed criteria, including access.": [
+          "skill.c1.interaction.facilitation"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_21.01",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.intonation"
+        ]
+      }
+    },
+    {
+      "step": "c1_interaction_21.02",
+      "mode": "written_reception",
+      "variants": {
+        "continue": [
+          "skill.c1.interaction.intonation"
+        ]
+      }
+    }
+  ],
+  "conversations": {
+    "c1_interaction_01.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Объясняет оба образа без буквального перевода.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Объясняет оба образа без буквального перевода.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт значение нейтрально и сохраняет группу.",
+        "retry_ru": "Уточни ответ: Передаёт значение нейтрально и сохраняет группу.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не преувеличивает масштаб поддержки.",
+        "retry_ru": "Заверши мысль: Не преувеличивает масштаб поддержки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_02.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает реальную стоимость и актуальность.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Различает реальную стоимость и актуальность.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Использует relevant, not actual.",
+        "retry_ru": "Уточни ответ: Использует relevant, not actual.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Верно объясняет положительное значение invaluable.",
+        "retry_ru": "Заверши мысль: Верно объясняет положительное значение invaluable.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_03.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт отсутствие естественным разговорным языком.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Передаёт отсутствие естественным разговорным языком.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Уточняет состав категории PTO.",
+        "retry_ru": "Уточни ответ: Уточняет состав категории PTO.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не приравнивает разные юридические категории без проверки.",
+        "retry_ru": "Заверши мысль: Не приравнивает разные юридические категории без проверки.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_04.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Передаёт сомнение нейтрально и без обвинения.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Передаёт сомнение нейтрально и без обвинения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Объясняет риск обесценивания жалобы.",
+        "retry_ru": "Уточни ответ: Объясняет риск обесценивания жалобы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Признаёт затруднение и предлагает конкретное действие.",
+        "retry_ru": "Заверши мысль: Признаёт затруднение и предлагает конкретное действие.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_05.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Корректный порядок put it off.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Корректный порядок put it off.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт оба факта с look into.",
+        "retry_ru": "Уточни ответ: Передаёт оба факта с look into.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Корректный порядок look into it.",
+        "retry_ru": "Заверши мысль: Корректный порядок look into it.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_06.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Естественная разговорная формулировка.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Естественная разговорная формулировка.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Называет finance team и условие получения формы.",
+        "retry_ru": "Уточни ответ: Называет finance team и условие получения формы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Обосновывает регистр без утверждения, что формальность всегда лучше.",
+        "retry_ru": "Заверши мысль: Обосновывает регистр без утверждения, что формальность всегда лучше.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_07.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Выражает уступку и логичный следующий шаг.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Выражает уступку и логичный следующий шаг.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сопоставляет альтернативы и сохраняет оговорку.",
+        "retry_ru": "Уточни ответ: Сопоставляет альтернативы и сохраняет оговорку.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет отсутствие причинной связи.",
+        "retry_ru": "Заверши мысль: Объясняет отсутствие причинной связи.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_08.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Ясно указывает, что жалобу подал помощник.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Ясно указывает, что жалобу подал помощник.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Запрашивает недостающую информацию вместо угадывания.",
+        "retry_ru": "Уточни ответ: Запрашивает недостающую информацию вместо угадывания.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Использует три параллельных конструкции, сохраняет три цели.",
+        "retry_ru": "Заверши мысль: Использует три параллельных конструкции, сохраняет три цели.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_09.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Различает все три позиции.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Различает все три позиции.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт только согласованное действие и нерешённые вопросы.",
+        "retry_ru": "Уточни ответ: Передаёт только согласованное действие и нерешённые вопросы.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уточняет транспортное ограничение.",
+        "retry_ru": "Заверши мысль: Уточняет транспортное ограничение.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_10.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Проверяет импликатуру уточнением.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Проверяет импликатуру уточнением.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Передаёт рекомендацию и причину.",
+        "retry_ru": "Уточни ответ: Передаёт рекомендацию и причину.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не превращает осторожное сомнение в категорический отказ.",
+        "retry_ru": "Заверши мысль: Не превращает осторожное сомнение в категорический отказ.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_11.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Называет средства и связывает их с эффектом.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Называет средства и связывает их с эффектом.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает необходимые данные, не выдумывает числа.",
+        "retry_ru": "Уточни ответ: Предлагает необходимые данные, не выдумывает числа.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Объясняет метафору в контексте.",
+        "retry_ru": "Заверши мысль: Объясняет метафору в контексте.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_12.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Исправляет интерпретацию без обвинения.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Исправляет интерпретацию без обвинения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Переформулирует сравнение и возвращается к теме.",
+        "retry_ru": "Уточни ответ: Переформулирует сравнение и возвращается к теме.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Разъясняет степень уверенности.",
+        "retry_ru": "Заверши мысль: Разъясняет степень уверенности.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_13.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Учитывает цену и доступность.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Учитывает цену и доступность.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает сбор недостающих данных.",
+        "retry_ru": "Уточни ответ: Предлагает сбор недостающих данных.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Приглашает участника без давления и фиксирует следующий шаг.",
+        "retry_ru": "Заверши мысль: Приглашает участника без давления и фиксирует следующий шаг.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_14.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Называет проблему и адресата.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Называет проблему и адресата.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает реалистичный пилот и критерии.",
+        "retry_ru": "Уточни ответ: Предлагает реалистичный пилот и критерии.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Обозначает временное ограничение данных.",
+        "retry_ru": "Заверши мысль: Обозначает временное ограничение данных.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_15.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Сохраняет технические факты и тест отката.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Сохраняет технические факты и тест отката.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Сообщает последствия без избыточного жаргона.",
+        "retry_ru": "Уточни ответ: Сообщает последствия без избыточного жаргона.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Не превращает отсутствие доказательств в гарантию.",
+        "retry_ru": "Заверши мысль: Не превращает отсутствие доказательств в гарантию.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_16.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Удаляет повтор и неясную отсылку.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Удаляет повтор и неясную отсылку.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Различает отсутствие измерения и отрицательный результат.",
+        "retry_ru": "Уточни ответ: Различает отсутствие измерения и отрицательный результат.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет ограничение независимо от желаемого тона.",
+        "retry_ru": "Заверши мысль: Сохраняет ограничение независимо от желаемого тона.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_17.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Признаёт довод и формулирует проблему доступа.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Признаёт довод и формулирует проблему доступа.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает компромисс с проверкой.",
+        "retry_ru": "Уточни ответ: Предлагает компромисс с проверкой.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Называет критерии, учитывает обе стороны.",
+        "retry_ru": "Заверши мысль: Называет критерии, учитывает обе стороны.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_18.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Ясный вежливый запрос со сроком и причиной.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Ясный вежливый запрос со сроком и причиной.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Выясняет альтернативу при невозможности соблюсти срок.",
+        "retry_ru": "Уточни ответ: Выясняет альтернативу при невозможности соблюсти срок.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Уточняет предпочтение без стереотипов.",
+        "retry_ru": "Заверши мысль: Уточняет предпочтение без стереотипов.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_19.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Точно передаёт потребности обеих сторон.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Точно передаёт потребности обеих сторон.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Предлагает вариант без ложного согласия.",
+        "retry_ru": "Уточни ответ: Предлагает вариант без ложного согласия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Предлагает общие проверяемые критерии.",
+        "retry_ru": "Заверши мысль: Предлагает общие проверяемые критерии.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_20.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Приглашает менее активного участника без принуждения.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Приглашает менее активного участника без принуждения.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Не выдумывает решение, фиксирует действия.",
+        "retry_ru": "Уточни ответ: Не выдумывает решение, фиксирует действия.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Включает конкретное возражение в критерии.",
+        "retry_ru": "Заверши мысль: Включает конкретное возражение в критерии.",
+        "fact": "",
+        "check": ""
+      }
+    ],
+    "c1_interaction_21.03": [
+      {
+        "id": "answer_first",
+        "turn": 1,
+        "criterion": "Репетирует явный смысловой контраст; не присваивать акустический балл.",
+        "retry_ru": "Попробуй ещё раз с учётом ситуации: Репетирует явный смысловой контраст; не присваивать акустический балл.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_second",
+        "turn": 2,
+        "criterion": "Называет намеренный контраст, а не измеренный результат.",
+        "retry_ru": "Уточни ответ: Называет намеренный контраст, а не измеренный результат.",
+        "fact": "",
+        "check": ""
+      },
+      {
+        "id": "answer_third",
+        "turn": 3,
+        "criterion": "Сохраняет вежливое уточнение; тон не оценивается по тексту.",
+        "retry_ru": "Заверши мысль: Сохраняет вежливое уточнение; тон не оценивается по тексту.",
+        "fact": "",
+        "check": ""
+      }
+    ]
+  },
+  "presentation": {
+    "intros": {
+      "c1_interaction_01": "Сегодня разберём, как понимать образную речь и сохранять её смысл в более нейтральной формулировке.",
+      "c1_interaction_02": "Посмотрим, почему похожие на русские слова иногда меняют смысл профессионального сообщения.",
+      "c1_interaction_03": "Сравним привычные варианты английского и выберем понятные выражения для международной команды.",
+      "c1_interaction_04": "Разберём неформальные реакции, которые могут передавать сомнение или раздражение без прямого возражения.",
+      "c1_interaction_05": "Потренируемся употреблять фразовые глаголы и ставить местоимения на правильное место.",
+      "c1_interaction_06": "Скажем одну мысль двумя способами: в разговоре с коллегой и в официальном письме.",
+      "c1_interaction_07": "Научимся выбирать переходы, которые действительно показывают связь между мыслями.",
+      "c1_interaction_08": "Посмотрим, как неоднозначность и непараллельные конструкции могут мешать пониманию даже грамматически сложного текста.",
+      "c1_interaction_09": "Подготовимся следить за обсуждением, где разные участники согласны с целью, но не с предложенным решением.",
+      "c1_interaction_10": "Разберём, как вежливый намёк отличается от прямого отказа, и как меняется тон разговора.",
+      "c1_interaction_11": "Прочитаем небольшой публицистический фрагмент и разберём, как его форма помогает автору выразить позицию.",
+      "c1_interaction_12": "Потренируемся исправлять недопонимание прямо в разговоре, не начиная всю мысль сначала.",
+      "c1_interaction_13": "Попробуем направлять обсуждение к понятному решению и вовлекать участников, которые ещё не высказались.",
+      "c1_interaction_14": "Разберём, как подготовить предложение, которое поможет адресату принять решение.",
+      "c1_interaction_15": "Потренируемся объяснять одни и те же факты специалисту и обычному пользователю.",
+      "c1_interaction_16": "Отредактируем текст в два прохода: сначала проверим смысл, затем улучшим язык.",
+      "c1_interaction_17": "Научимся оспаривать позицию, не обесценивая собеседника и не замалчивая важную проблему.",
+      "c1_interaction_18": "Поговорим о степени прямоты, сроках и вежливости без предположений о человеке по его национальности.",
+      "c1_interaction_19": "Попробуем помочь сторонам услышать друг друга, отделяя заявленные решения от потребностей.",
+      "c1_interaction_20": "Научимся вести обсуждение так, чтобы различия оставались видны, а решение не принадлежало только самому активному участнику.",
+      "c1_interaction_21": "Разберём, как выделение слов и мелодика фразы меняют оттенок высказывания; звучание пока не оцениваем автоматически."
+    },
+    "summaries": {
+      "c1_interaction_01": "Идиома или метафора не требует буквального перевода. Сохраняй смысл, область утверждения и уместность образа для адресата.",
+      "c1_interaction_02": "Ложные друзья могут искажать даже знакомую мысль. Проверяй actual, accurate, relevant и invaluable в полном контексте.",
+      "c1_interaction_03": "Региональные варианты и регистр зависят от ситуации; близкие по смыслу слова не всегда обозначают одинаковые категории.",
+      "c1_interaction_04": "Разговорные реакции передают отношение, но не всегда буквально. Учитывай контекст и последствия для собеседника.",
+      "c1_interaction_05": "У separable phrasal verbs местоимение стоит перед частицей. У сочетаний с предлогом, например look into, порядок другой.",
+      "c1_interaction_06": "Синтаксис выбирают по цели и отношениям. Формальность не должна затруднять понимание или скрывать ответственность.",
+      "c1_interaction_07": "Discourse markers показывают действительные логические связи. Уступка, причина и сопоставление — разные отношения.",
+      "c1_interaction_08": "Parallelism помогает сопоставлять однородные идеи; неоднозначную отсылку нужно уточнить, а не додумывать.",
+      "c1_interaction_09": "Различили позиции, условия и следующий шаг в письменном диалоге. Настоящее многоголосое аудирование пока остаётся отдельной задачей.",
+      "c1_interaction_10": "Импликатура зависит от контекста: сомнение не равно отказу. Сегодня разобрали письменную реплику; восприятие на слух проверим отдельно.",
+      "c1_interaction_11": "Стилистическое средство полезно анализировать через конкретный фрагмент и эффект для читателя, не приписывая автору недоказанное намерение.",
+      "c1_interaction_12": "Переформулирование и уточнение позволяют вернуть разговор к исходной мысли и исправить недопонимание без лишней конфронтации.",
+      "c1_interaction_13": "В сложной дискуссии полезно выделить критерии, собрать разные позиции и зафиксировать только действительно согласованный следующий шаг.",
+      "c1_interaction_14": "Proposal должен вести к решению, а review — к обоснованной оценке. Устный план подготовит к самостоятельному письменному заданию.",
+      "c1_interaction_15": "Два адресата могут нуждаться в разной подаче, но факты, существенные ограничения и степень уверенности должны остаться прежними.",
+      "c1_interaction_16": "При редактировании сначала сохраняй смысл, затем улучшай структуру и язык. Отсутствие измерения не означает отрицательный результат.",
+      "c1_interaction_17": "Дипломатичное несогласие признаёт существенный аргумент и прямо обозначает возражение. Компромисс требует проверки.",
+      "c1_interaction_18": "Уместность определяется отношениями, целью и конкретной ситуацией, а не предположениями о национальности собеседника.",
+      "c1_interaction_19": "Медиация сохраняет позиции и потребности каждой стороны. Предложенный компромисс не означает достигнутого согласия.",
+      "c1_interaction_20": "Фасилитатор помогает участникам услышать друг друга и договориться о критериях, не присваивая себе право решать за всех.",
+      "c1_interaction_21": "Интонация и фразовое ударение меняют смысловой контраст. Мы репетировали формулировки; фактическое звучание пока не оценивали."
+    },
+    "steps": {
+      "c1_interaction_01.01": {
+        "instruction": "Metaphor — перенос значения, idiom — устойчивое выражение. Gain traction значит получать поддержку, а не физически двигаться. В отчёте можно сказать attract increasing support."
+      },
+      "c1_interaction_01.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_01.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_02.01": {
+        "instruction": "False friends — слова, сходные по форме, но разные по значению. Actual — фактический, accurate — точный, relevant — относящийся к вопросу. Invaluable означает исключительно ценный."
+      },
+      "c1_interaction_02.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_02.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_03.01": {
+        "instruction": "Register — выбор выражений по ситуации и жанру. Annual leave часто употребляется в британском английском, vacation — в американском. Paid time off может быть более широкой категорией; в официальном документе проверяй определение."
+      },
+      "c1_interaction_03.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_03.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_04.01": {
+        "instruction": "Slang — неформальная лексика. That's a bit of a stretch выражает сомнение в слишком смелом выводе. No big deal может успокаивать, но иногда обесценивает серьёзную жалобу. Учитывай контекст, а не только перевод."
+      },
+      "c1_interaction_04.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_04.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_05.01": {
+        "instruction": "Phrasal verbs — глаголы с частицами. У separable phrasal verbs местоимение ставится между глаголом и частицей: put it off. Сочетания с предлогом устроены иначе: look into it, не look it into."
+      },
+      "c1_interaction_05.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_05.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_06.01": {
+        "instruction": "Register-sensitive syntax — выбор синтаксиса по ситуации. В разговоре естественны сокращения и прямое называние участников; в официальном письме возможен пассив. Не скрывай ответственного, когда его имя важно."
+      },
+      "c1_interaction_06.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_06.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_07.01": {
+        "instruction": "Discourse markers показывают связь мыслей: nevertheless — уступка, consequently — следствие, by contrast — сопоставление. Cohesion — языковая связность, coherence — логическая цельность. Не используй therefore без обоснованного следствия."
+      },
+      "c1_interaction_07.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_07.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_08.01": {
+        "instruction": "Ambiguity — неоднозначность; parallelism — одинаковое грамматическое строение однородных элементов. Например: to reduce costs, improve access and maintain quality. Если исходный смысл неизвестен, уточни его, а не угадывай."
+      },
+      "c1_interaction_08.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_08.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_09.01": {
+        "instruction": "Отмечай, кто предложил вариант, кто согласился с условием, кто возразил и что действительно решено. Согласие с целью не означает согласия с методом. Здесь пока письменная подготовка; аудио требует реально разных голосов."
+      },
+      "c1_interaction_09.02": {
+        "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения."
+      },
+      "c1_interaction_09.03": {
+        "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики."
+      },
+      "c1_interaction_10.01": {
+        "instruction": "Implicature — дополнительный смысл, который выводится из ситуации. We may want to revisit that deadline может быть мягкой рекомендацией пересмотреть срок. Смена регистра не обязательно означает смену позиции. Письменная практика не заменяет проверку на слух."
+      },
+      "c1_interaction_10.02": {
+        "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения."
+      },
+      "c1_interaction_10.03": {
+        "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики."
+      },
+      "c1_interaction_11.01": {
+        "instruction": "Antithesis — противопоставление, parallelism — повтор сходной структуры, rhetorical question — вопрос для воздействия на читателя. Назови средство, покажи фрагмент и объясни его эффект. Не выдавай предполагаемое намерение за доказанный факт."
+      },
+      "c1_interaction_11.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_11.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_12.01": {
+        "instruction": "Repair strategies — способы восстановления понимания: What I mean is…, Let me put that another way…, Do you mean X or Y? Уточняй конкретный фрагмент и возвращайся к исходному вопросу."
+      },
+      "c1_interaction_12.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_12.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_13.01": {
+        "instruction": "Floor management — управление очередностью реплик; signposting — обозначение этапов; summarising — подведение итогов. Уточни вопрос, признай возражение, запроси мнение менее активного участника, зафиксируй решение или следующий шаг."
+      },
+      "c1_interaction_13.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_13.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_14.01": {
+        "instruction": "Proposal — документ, предлагающий действие. Укажи потребность, решение, ресурсы, ограничения и критерии успеха. Review — обоснованная оценка существующего решения. Для руководителя важны последствия и решение; для специалиста — реализация."
+      },
+      "c1_interaction_14.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_14.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_15.01": {
+        "instruction": "Audience adaptation — изменение глубины, тона и формы без искажения фактов. Инженеру можно сообщить техническую причину, пользователю — последствия и действие. Не скрывай существенный риск и не усиливай уверенность."
+      },
+      "c1_interaction_15.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_15.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_16.01": {
+        "instruction": "Editing — содержательное и языковое редактирование; proofreading — финальная проверка опечаток. Сначала выдели утверждения и ограничения, затем устрани повторы и неясные отсылки. Не превращай осторожный вывод в категоричный."
+      },
+      "c1_interaction_16.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_16.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_17.01": {
+        "instruction": "Diplomatic disagreement — несогласие с аргументом без ненужной конфронтации. Признай существенный довод: I can see why that matters. Затем конкретное возражение: My concern is that… Предложи способ разрешить разногласие."
+      },
+      "c1_interaction_17.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_17.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_18.01": {
+        "instruction": "Pragmatic appropriateness — уместность для отношений, цели и контекста. В срочной просьбе полезны ясный срок и причина. Не угадывай предпочтения по национальности: уточняй местные нормы и ориентируйся на реакцию собеседника."
+      },
+      "c1_interaction_18.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_18.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_19.01": {
+        "instruction": "Mediation — передача и согласование смыслов. Отделяй position (заявленный вариант) от interest (потребность). Перефразируй позиции нейтрально, проверь понимание, выдели общую цель, предложи варианты. Не объявляй согласие до его подтверждения."
+      },
+      "c1_interaction_19.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_19.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_20.01": {
+        "instruction": "Facilitation — помощь группе в организации обсуждения. Обозначь общий вопрос, дай участникам высказаться, собери варианты и критерии. Уточни, что согласовано и что нет; не подменяй фасилитацию собственным решением."
+      },
+      "c1_interaction_20.02": {
+        "instruction": "Прочитай ситуацию и выбери формулировку, которая точнее всего передаёт смысл."
+      },
+      "c1_interaction_20.03": {
+        "instruction": "Обсуди ситуацию по-английски. Отвечай своими словами, учитывая контекст и реплики собеседника."
+      },
+      "c1_interaction_21.01": {
+        "instruction": "Intonation — изменение высоты тона и мелодики фразы; prominence — выделение значимого слова. Сравни I didn't say we should CANCEL it и I didn't say WE should cancel it. Текстовая запись не доказывает, как прозвучала реплика. Это репетиция."
+      },
+      "c1_interaction_21.02": {
+        "instruction": "Разберём письменный пример. Это подготовка, а не проверка восприятия на слух или произношения."
+      },
+      "c1_interaction_21.03": {
+        "instruction": "Обсуди письменный пример по-английски. Это репетиция, без автоматической оценки акустики."
+      }
+    }
+  },
+  "fixtures": {
+    "c1_interaction_01.03": [
+      "The first idea was unlikely to succeed, whereas the new one is attracting support among small suppliers.",
+      "The revised proposal is receiving increasing support from small suppliers; wider support remains unclear.",
+      "Two small suppliers have endorsed it; that's limited evidence of support."
+    ],
+    "c1_interaction_02.03": [
+      "Actual refers to the real cost, rather than a forecast.",
+      "The report is relevant to our decision.",
+      "It's praise: invaluable means extremely useful or valuable."
+    ],
+    "c1_interaction_03.03": [
+      "I'm off next week; could you cover Monday's meeting?",
+      "I'd check whether it includes sick leave and other absences.",
+      "Not necessarily. The categories may cover different kinds of leave."
+    ],
+    "c1_interaction_04.03": [
+      "The findings do not establish long-term success.",
+      "It could suggest we're dismissing the problem rather than acknowledging it.",
+      "I'm sorry the delay caused difficulties. Let me check what we can do to resolve it."
+    ],
+    "c1_interaction_05.03": [
+      "They've put it off while the complaint is examined.",
+      "The vote is on hold, and the committee is looking into the complaint.",
+      "The committee is looking into it."
+    ],
+    "c1_interaction_06.03": [
+      "We can't approve it until we get the signed form.",
+      "The finance team will review the request for approval once it receives the signed form.",
+      "I'd use the direct version because it's clear and suits colleagues who know the context."
+    ],
+    "c1_interaction_07.03": [
+      "The process is cheaper; nevertheless, its reliability is untested. We should run a reliability trial.",
+      "By contrast, the existing process has proven reliable, although it is more expensive.",
+      "No. Lower operating costs do not explain why reliability remains untested."
+    ],
+    "c1_interaction_08.03": [
+      "The manager spoke to the assistant who had submitted the complaint.",
+      "Who submitted the complaint: the assistant or someone else?",
+      "The policy aims to improve access, reduce costs and protect privacy. All three aims use parallel verb phrases."
+    ],
+    "c1_interaction_09.03": [
+      "The chair proposes longer hours, finance requires unchanged staffing costs, and the access lead identifies a transport barrier.",
+      "They will cost a pilot; neither the extension nor a transport solution has been approved.",
+      "Which groups would still struggle to reach the venue, and at what times?"
+    ],
+    "c1_interaction_10.03": [
+      "Am I right in thinking you'd prefer us to review the schedule before confirming it?",
+      "The manager recommends reassessing the date in light of the outstanding checks.",
+      "No. It expresses concern and calls for a review, rather than ruling the date out."
+    ],
+    "c1_interaction_11.03": [
+      "The parallel clauses contrast inclusion and exclusion, while the rhetorical question challenges the promise.",
+      "We would need access and usage data, including unsuccessful attempts.",
+      "It suggests exclusion from a service, rather than a literal door closing."
+    ],
+    "c1_interaction_12.03": [
+      "Not quite. I'm recommending further testing, rather than full rollout.",
+      "We need to compare the pilot with the existing approach under similar conditions before deciding.",
+      "The initial results are encouraging, but they do not justify a permanent decision yet."
+    ],
+    "c1_interaction_13.03": [
+      "Cost is a reason to explore the upgrade, but accessibility is also a requirement.",
+      "Let's collect accessibility evidence and compare it with cost before committing.",
+      "Would you like to add anything? We'll compare costs and collect accessibility evidence before making a decision."
+    ],
+    "c1_interaction_14.03": [
+      "Students may lack evening study space, and the board needs a feasible response.",
+      "I'd propose a four-week trial and track attendance, unmet demand, staffing hours and operational problems.",
+      "Four weeks may not capture demand across the academic year, so permanent expansion should depend on further evidence."
+    ],
+    "c1_interaction_15.03": [
+      "Intermittent authentication failures followed a configuration change; we're testing a rollback. No data loss has been detected so far.",
+      "Some people are having trouble signing in. We're testing a fix and have not found evidence of data loss so far.",
+      "The fix is not confirmed, and current evidence does not guarantee that data loss is impossible."
+    ],
+    "c1_interaction_16.03": [
+      "Recorded completion rates improved during the trial, but long-term outcomes were not assessed.",
+      "The original provides no evidence about long-term improvement either way.",
+      "We must retain the limitation that long-term outcomes were not measured."
+    ],
+    "c1_interaction_17.03": [
+      "I see why volume matters, but we should account for people who cannot use that channel.",
+      "I'd retain an accessible alternative during a trial and review actual demand and cost.",
+      "I'd compare demand, costs, accessibility and the consequences for people who cannot use online support."
+    ],
+    "c1_interaction_18.03": [
+      "Could you send the figures by 3 p.m. for today's submission? Please let me know if that's difficult.",
+      "Thanks for letting me know. Could we use provisional figures or agree on another way to meet the deadline?",
+      "For urgent requests, would you prefer a message, a call or another channel?"
+    ],
+    "c1_interaction_19.03": [
+      "Operations needs predictable coverage, while staff representatives want room for caring commitments.",
+      "One option is core coverage with flexible shifts around it. Would both sides be willing to explore that?",
+      "Reliable coverage alongside measurable flexibility for caring commitments, with both groups agreeing on the criteria."
+    ],
+    "c1_interaction_20.03": [
+      "Would you like to share a view or suggest a criterion we have missed?",
+      "No option has been approved. We'll document the alternatives, collect the missing access information and reconvene.",
+      "Could we include transport access explicitly as a criterion and identify which groups might be affected?"
+    ],
+    "c1_interaction_21.03": [
+      "I suggested POSTPONING it, not CANCELLING it.",
+      "I intended to emphasise postponing and cancelling because those are the actions being contrasted.",
+      "Just to clarify, I was suggesting that we postpone the trial rather than cancel it altogether."
+    ]
+  },
+  "transfers": [
+    {
+      "id": "c1.transfer.03.proposal",
+      "kind": "writing",
+      "outcome": "en.c1.writing.01.o02",
+      "instruction": "Напиши для управляющего совета предложение: обоснуй ограниченный пилот, ресурсы, показатели успеха и неопределённость спроса. 220–300 слов. До 4000 символов.",
+      "stimulus": "A community centre has 60 unused room-hours per week. A survey of 80 existing visitors found that 46 would consider evening workshops; non-visitors were not surveyed. The centre has funds for a six-week trial, but no additional permanent staff.",
+      "criteria": [
+        {
+          "id": "fidelity",
+          "label": "Сохрани исходные факты.",
+          "rubric": "Сохраняет все существенные факты и не обобщает опрос на всех жителей."
+        },
+        {
+          "id": "limitations",
+          "label": "Учти условия и ограничения.",
+          "rubric": "Предлагает реалистичный шестинедельный пилот с учётом персонала."
+        },
+        {
+          "id": "development",
+          "label": "Выполни задачу.",
+          "rubric": "Определяет измеримые критерии, включая спрос и ресурсную нагрузку."
+        },
+        {
+          "id": "organisation",
+          "label": "Проверь структуру и язык.",
+          "rubric": "Использует ясную структуру и подходящий деловой регистр."
+        }
+      ],
+      "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату.",
+      "word_range": [
+        220,
+        300
+      ]
+    },
+    {
+      "id": "c1.transfer.03.two_audiences",
+      "kind": "writing",
+      "outcome": "en.c1.writing.02.o01",
+      "instruction": "Напиши два сообщения по 70–100 слов: технической команде и пользователям сервиса. Сохрани одни факты и степень уверенности, изменяя только подачу. Всего 140–200 слов, до 4000 символов.",
+      "stimulus": "An update changed how draft bookings are cached. Some draft bookings have disappeared from the display, but server records remain available. The team is testing recovery steps; the time for full recovery is not confirmed.",
+      "criteria": [
+        {
+          "id": "fidelity",
+          "label": "Сохрани исходные факты.",
+          "rubric": "Оба текста передают сбой отображения и наличие серверных записей."
+        },
+        {
+          "id": "limitations",
+          "label": "Учти условия и ограничения.",
+          "rubric": "Не гарантирует восстановление и не придумывает срок."
+        },
+        {
+          "id": "development",
+          "label": "Выполни задачу.",
+          "rubric": "Технический текст сохраняет релевантные детали; пользовательский объясняет последствия понятным языком."
+        },
+        {
+          "id": "organisation",
+          "label": "Проверь структуру и язык.",
+          "rubric": "Два сообщения явно разделены."
+        }
+      ],
+      "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату.",
+      "word_range": [
+        140,
+        200
+      ]
+    },
+    {
+      "id": "c1.transfer.03.editing",
+      "kind": "writing",
+      "outcome": "en.c1.writing.02.o02",
+      "instruction": "Отредактируй фрагмент, сохранив подтверждённые факты, убрав необоснованный вывод, повтор и нарушение параллелизма. Кратко объясни два изменения по-английски.",
+      "stimulus": "The online form reduced average processing time among completed submissions, and this improvement was a very good improvement. However, the study excluded abandoned applications. This proves it is accessible to everyone, although that was not measured. The next step is reviewing abandoned applications and to interview applicants.",
+      "criteria": [
+        {
+          "id": "fidelity",
+          "label": "Сохрани исходные факты.",
+          "rubric": "Сохраняет улучшение времени только среди завершённых заявок."
+        },
+        {
+          "id": "limitations",
+          "label": "Учти условия и ограничения.",
+          "rubric": "Сохраняет исключение незавершённых заявок и отсутствие доказательства универсального доступа."
+        },
+        {
+          "id": "development",
+          "label": "Выполни задачу.",
+          "rubric": "Исправляет повтор и параллельность последнего предложения."
+        },
+        {
+          "id": "organisation",
+          "label": "Проверь структуру и язык.",
+          "rubric": "Объясняет изменения, не добавляя новых результатов."
+        }
+      ],
+      "review_tip": "Проверь, что исходный смысл сохранён, а язык и структура подходят адресату."
+    }
+  ],
+  "adaptive_topics": [
+    {
+      "id": "c1_access_budget",
+      "title": "Согласовать доступность и бюджет",
+      "intro": "Сопоставь критерии и предложи следующий шаг.",
+      "lessons": [
+        "c1_interaction_13",
+        "c1_interaction_20"
+      ],
+      "opening": "We can afford only one improvement this quarter. How should we choose?",
+      "role": "Участник рабочей группы; учитывай стоимость, доступность и отсутствие окончательных данных. Задавай новые вопросы на основе ответа.",
+      "words": "criteria, trade-off, accessibility, feasible"
+    },
+    {
+      "id": "c1_schedule_mediation",
+      "title": "Разрешить конфликт о графике",
+      "intro": "Помоги сторонам найти проверяемый компромисс.",
+      "lessons": [
+        "c1_interaction_19",
+        "c1_interaction_17"
+      ],
+      "opening": "Our team needs predictable coverage, but several colleagues need more flexibility. Where should we start?",
+      "role": "Представитель одной стороны; не соглашайся автоматически, уточняй условия компромисса.",
+      "words": "coverage, compromise, flexibility, mediation"
+    },
+    {
+      "id": "c1_audience_adaptation",
+      "title": "Объяснить сложное изменение разным людям",
+      "intro": "Объясни сложный материал с учётом адресата.",
+      "lessons": [
+        "c1_interaction_15",
+        "c1_interaction_06"
+      ],
+      "opening": "The technical explanation is correct, but our customers still don't understand what's happening. Can you help?",
+      "role": "Коллега, уточняющий детали и аудиторию; не придумывай отсутствующие факты.",
+      "words": "clarify, audience, register, caveat"
+    },
+    {
+      "id": "c1_repair_tone",
+      "title": "Уточнить смысл и тон",
+      "intro": "Устрани недопонимание, не теряя нить разговора.",
+      "lessons": [
+        "c1_interaction_12",
+        "c1_interaction_04"
+      ],
+      "opening": "I thought you were saying the whole plan should be abandoned. Have I understood you correctly?",
+      "role": "Собеседник, который иногда неправильно понимает подразумеваемый смысл; принимай естественные уточнения.",
+      "words": "what I mean, let me rephrase, implication, concern"
+    }
+  ],
+  "audio_drafts": [
+    {
+      "id": "multilateral",
+      "outcome": "en.c1.listening.01.o03",
+      "status": "awaiting_distinct_reviewed_voices",
+      "segments": [
+        {
+          "speaker": "chair",
+          "text": "We have enough funding for one additional evening session each week. I'd like to decide where it would be most useful."
+        },
+        {
+          "speaker": "access",
+          "text": "The northern branch has strong demand, but the last bus leaves before nine. A late session there could exclude people without cars."
+        },
+        {
+          "speaker": "finance",
+          "text": "We could fund an earlier session without overtime. Moving staff to the northern branch would still need a separate cost estimate."
+        },
+        {
+          "speaker": "chair",
+          "text": "Let's compare earlier sessions at both branches before committing. Could you collect transport and staffing figures by Friday?"
+        }
+      ],
+      "criteria": [
+        "Отдельно передаёт предложение, транспортное ограничение и финансовую оговорку.",
+        "Фиксирует сравнение вариантов и запрос данных; не утверждает, что место выбрано."
+      ]
+    },
+    {
+      "id": "intonation",
+      "outcome": "en.c1.phonology.01.o02",
+      "status": "awaiting_reviewed_prosody",
+      "segments": [
+        {
+          "speaker": "speaker",
+          "text": "I didn't say we should cancel it.",
+          "prominence": "cancel"
+        },
+        {
+          "speaker": "speaker",
+          "text": "I didn't say we should cancel it.",
+          "prominence": "we"
+        }
+      ],
+      "criteria": [
+        "После проверки записей различает слышимый контраст и его возможные интерпретации.",
+        "Для собственной речи требуется независимая оценка фактической акустики; транскрипция не доказательство."
+      ]
+    },
+    {
+      "id": "register_listening",
+      "outcome": "en.c1.listening.02.o02",
+      "kind": "listening_draft",
+      "audio": "Well, that's quite a timetable. To be clear, we have not yet received the independent safety review. I would advise against confirming the opening date until we have considered its findings.",
+      "instruction": "Послушай новую реплику. Определи, какая позиция скрывается за первой фразой и как говорящий формулирует её официально.",
+      "options": [
+        "The opening date is confirmed.",
+        "The speaker questions the timetable and advises waiting for the review before confirming the date.",
+        "The speaker has permanently cancelled the opening."
+      ],
+      "answer": "The speaker questions the timetable and advises waiting for the review before confirming the date.",
+      "status": "awaiting_reviewed_audio"
+    }
+  ],
+  "preparation_only": [
+    "en.c1.listening.01.o03",
+    "en.c1.listening.02.o02",
+    "en.c1.phonology.01.o02"
+  ],
+  "limitations": [
+    "No direct acoustic or multi-speaker assessment. Written implicature is preparation only.",
+    "Written-choice application does not establish independent production. Written transfer is optional formative practice.",
+    "All fixed conversations assess only confirmed utterance content, not acoustics."
+  ],
+  "route_sha256": "e12da2fb1c4f5f831f8a7232a0833700d01e3713231ffa08071c9959b95a01cb"
+}

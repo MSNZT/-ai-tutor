@@ -1,0 +1,1483 @@
+{
+  "schema_version": 3,
+  "route_id": "b1.arguments.v1",
+  "level": "B1",
+  "phase": "b1.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "b1_passive",
+      "title": "Passive voice: действие важнее исполнителя",
+      "intro": "Начнём с пассивного залога. Он особенно полезен в новостях, инструкциях и сообщениях о том, что изменилось.",
+      "goal": "Present Simple Passive: am/is/are + past participle; Past Simple Passive: was/were + past participle. Исполнитель с by нужен только если он важен.",
+      "outcomes": [
+        "en.b1.grammar.03.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Passive voice — страдательный залог. В активном залоге The team checks the equipment — команда проверяет оборудование. В пассивном Equipment is checked every morning — оборудование проверяют каждое утро. В центре внимания объект действия. В Present Simple используем am, is или are и третью форму глагола; в Past Simple — was или were и третью форму. The bridge was opened last year — мост открыли в прошлом году. Исполнителя с by добавляем, только если он важен.",
+          "cue": "",
+          "stimulus": "The team checks the equipment. → The equipment is checked.\nThey opened the bridge last year. → The bridge was opened last year.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_passive.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери сообщение о том, что музей открыли в прошлом году.",
+          "cue": "",
+          "stimulus": "The museum opened to visitors last year. Focus on the museum.",
+          "options": [
+            "The museum was opened last year.",
+            "The museum is opened last year.",
+            "The museum was opening by last year."
+          ],
+          "accept": [
+            "The museum was opened last year."
+          ],
+          "hint": "Past Simple Passive: was opened.",
+          "id": "b1_passive.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, как работает вымышленная выставка, а затем расскажи, что изменилось недавно.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What happens to the exhibits every morning?",
+            "When did the exhibition open?",
+            "What changed last week?",
+            "Why might that be useful?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Работы проверяют каждый день. Выставку открыли в мае. На прошлой неделе установили новые указатели. Собеседник интересуется доступностью.",
+          "review": true,
+          "id": "b1_passive.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reported_statements",
+      "title": "Reported speech: передаём утверждение",
+      "intro": "Научимся передавать чужие слова, не цитируя их дословно. Обратим внимание на то, кто говорил и когда.",
+      "goal": "Reported speech: say (that), tell someone (that); при прошедшем reporting verb часто происходит backshift, но актуальные факты могут сохранять время.",
+      "outcomes": [
+        "en.b1.grammar.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Reported speech — косвенная речь. Anna said, 'I'm busy' можно передать как Anna said she was busy. Если передаём слова позже, настоящее время часто сдвигается в прошлое: am → was, work → worked, will → would. Это называется backshift — сдвиг времён. Местоимения и указатели времени меняются по ситуации: my может стать her, tomorrow — the next day. Tell требует адресата: She told me she was busy. Say не требует адресата. Если факт всё ещё актуален, исходное время иногда сохраняется.",
+          "cue": "",
+          "stimulus": "Anna said she was busy.\nShe told me she would call the next day.\nHe said the shop is open on Sundays. (условие всё ещё актуально)",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reported_statements.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественную передачу слов, сказанных вчера.",
+          "cue": "",
+          "stimulus": "Yesterday Anna said, “I'll send the report tomorrow.” Today you're telling a colleague.",
+          "options": [
+            "Anna said she would send the report today.",
+            "Anna told she will send my report yesterday.",
+            "Anna said I sent the report yesterday."
+          ],
+          "accept": [
+            "Anna said she would send the report today."
+          ],
+          "hint": "Вчерашнее tomorrow сегодня становится today; she would send.",
+          "id": "b1_reported_statements.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Передай по-английски сообщение коллеги другому участнику. Не изменяй известные детали.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "What did Mia say about her plans?",
+            "When did she say she'd send the draft?",
+            "Do we know whether she's finished it already?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вчера Мия сказала: 'I'm working from home tomorrow. I'll send the draft by four.' Сегодня ты говоришь с коллегой.",
+          "review": true,
+          "id": "b1_reported_statements.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reported_questions",
+      "title": "Reported questions and requests",
+      "intro": "Продолжим косвенную речь: передадим вопросы и просьбы, сохраняя их смысл, а не исходный порядок слов.",
+      "goal": "Reported questions: asked + question word/if + прямой порядок слов. Requests: asked/told someone to do/not to do.",
+      "outcomes": [
+        "en.b1.grammar.03.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Косвенный вопрос отличается от прямого порядком слов. 'Where do you live?' — She asked where I lived, не where did I live. Для вопроса без вопросительного слова используем if или whether: He asked if I was free. Просьба 'Please send the file' становится She asked me to send the file. 'Don't share it yet' — She asked me not to share it yet. Выбирай местоимения и время по ситуации, а не заменяй каждое слово механически.",
+          "cue": "",
+          "stimulus": "She asked where I lived.\nHe asked if I was free.\nShe asked me to send the file.\nShe asked me not to share it yet.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reported_questions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери правильную передачу вопроса.",
+          "cue": "",
+          "stimulus": "He asked, “Where does the workshop take place?”",
+          "options": [
+            "He asked where the workshop took place.",
+            "He asked where did the workshop take place.",
+            "He asked where does the workshop take place."
+          ],
+          "accept": [
+            "He asked where the workshop took place."
+          ],
+          "hint": "В косвенном вопросе подлежащее стоит перед сказуемым.",
+          "id": "b1_reported_questions.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери передачу просьбы не отправлять файл.",
+          "cue": "",
+          "stimulus": "Mia said to me, “Please don't send the file yet.”",
+          "options": [
+            "Mia asked me not to send the file yet.",
+            "Mia asked me don't send the file yet.",
+            "Mia said me not send the file."
+          ],
+          "accept": [
+            "Mia asked me not to send the file yet."
+          ],
+          "hint": "Asked me not to + infinitive.",
+          "id": "b1_reported_questions.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи по-английски вопросы и просьбу организатора.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "What did the organiser want to know first?",
+            "Did they ask anything about the time?",
+            "Was there anything you had to bring?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Организатор спросил: 'Are you coming on Friday?', 'What time can you arrive?' и попросил: 'Please bring your ID.' Передай сведения другу.",
+          "review": true,
+          "id": "b1_reported_questions.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_indirect_questions",
+      "title": "Indirect questions: вежливо запрашиваем информацию",
+      "intro": "Научимся задавать более мягкие вопросы незнакомому человеку или сотруднику. Внутри такого вопроса порядок слов отличается от прямого.",
+      "goal": "Could you tell me where…? / Do you know if…? Внутри косвенного вопроса — прямой порядок слов, без do/does/did.",
+      "outcomes": [
+        "en.b1.grammar.03.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Indirect questions — косвенные вопросы. Вместо Where is the entrance? можно спросить Could you tell me where the entrance is? Внутри второй части подлежащее перед глаголом: where the entrance is. Если прямой вопрос начинается с do или does, вспомогательный глагол внутри исчезает: Do you know when the museum opens? Для yes/no используем if или whether: Could you tell me if tickets are available? Вопросительный знак зависит от всей фразы: I wonder where it is — утверждение.",
+          "cue": "",
+          "stimulus": "Where is the entrance? → Could you tell me where the entrance is?\nDo you know when the museum opens?\nCould you tell me if tickets are available?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_indirect_questions.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери вежливый вопрос с правильным порядком слов.",
+          "cue": "",
+          "stimulus": "You want to know when the exhibition closes.",
+          "options": [
+            "Could you tell me when the exhibition closes?",
+            "Could you tell me when does the exhibition close?",
+            "Could you tell me when closes the exhibition?"
+          ],
+          "accept": [
+            "Could you tell me when the exhibition closes?"
+          ],
+          "hint": "When the exhibition closes — прямой порядок внутри косвенного вопроса.",
+          "id": "b1_indirect_questions.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Уточни по-английски детали посещения выставки. Задавай вопросы, связанные с ответами сотрудника.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "Hello! How can I help you?",
+            "It closes at six, and the last admission is at five thirty.",
+            "Yes, there are tickets for four o'clock."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Сотрудник культурного центра знает время, стоимость и наличие мест. Не нужно придумывать эти детали заранее.",
+          "review": true,
+          "id": "b1_indirect_questions.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_question_tags",
+      "title": "Question tags: короткое уточнение в конце",
+      "intro": "Разберём короткие вопросы вроде isn't it? и don't you?, которые помогают проверить предположение или поддержать разговор.",
+      "goal": "Обычно положительная основа + отрицательный tag, отрицательная основа + положительный. Вспомогательный глагол и местоимение соответствуют основе.",
+      "outcomes": [
+        "en.b1.grammar.03.o04"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Question tag — короткий вопрос в конце высказывания: It's open, isn't it? Обычно после положительной фразы идёт отрицательный tag, после отрицательной — положительный: You haven't booked it, have you? Выбирай вспомогательный глагол по основной части: She works here, doesn't she? They left, didn't they? I'm late, aren't I? Восходящая интонация часто показывает настоящий вопрос, нисходящая — ожидание согласия. Это не абсолютное правило; нейтральный прямой вопрос тоже подходит.",
+          "cue": "",
+          "stimulus": "It's open, isn't it?\nYou haven't booked it, have you?\nShe works here, doesn't she?\nI'm late, aren't I?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_question_tags.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери короткое уточнение.",
+          "cue": "",
+          "stimulus": "The event starts at six, ___?",
+          "options": [
+            "doesn't it",
+            "isn't it",
+            "does it"
+          ],
+          "accept": [
+            "doesn't it"
+          ],
+          "hint": "Starts — Present Simple, поэтому doesn't it.",
+          "id": "b1_question_tags.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери tag после отрицательной фразы.",
+          "cue": "",
+          "stimulus": "You haven't sent the email, ___?",
+          "options": [
+            "have you",
+            "haven't you",
+            "do you"
+          ],
+          "accept": [
+            "have you"
+          ],
+          "hint": "Отрицательная основа с have → положительное have you.",
+          "id": "b1_question_tags.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Проверь по-английски две детали встречи с другом. Можно использовать question tags или прямые вопросы.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "I'm looking forward to our visit.",
+            "Yes, Friday at four.",
+            "Actually, I've already bought it."
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Ты думаешь, что встреча в пятницу и что друг ещё не купил билет. Нужно это проверить.",
+          "review": true,
+          "id": "b1_question_tags.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_relative_clauses",
+      "title": "Defining и non-defining relative clauses",
+      "intro": "Научимся уточнять, о каком человеке или предмете говорим, и добавлять необязательную информацию.",
+      "goal": "Defining clause определяет, о ком или о чём речь; non-defining добавляет сведения и выделяется запятыми. В non-defining не используем that.",
+      "outcomes": [
+        "en.b1.grammar.05.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Relative clause — придаточное определительное. The book that I borrowed is fascinating: that I borrowed помогает понять, о какой книге речь. Это defining relative clause, запятые не нужны. My brother, who lives in Leeds, is visiting us: who lives in Leeds добавляет сведения о уже известном человеке. Это non-defining relative clause, выделяем его запятыми. В нём используем who, which, whose, where по смыслу, но не that. В defining можно опустить местоимение, если оно дополнение: the book I borrowed.",
+          "cue": "",
+          "stimulus": "The book (that) I borrowed is fascinating.\nMy brother, who lives in Leeds, is visiting us.\nThe gallery, which opened in May, is free.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_relative_clauses.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери предложение, где дополнительная информация о единственной названной галерее выделена правильно.",
+          "cue": "",
+          "stimulus": "The City Gallery opened in May. It is free.",
+          "options": [
+            "The City Gallery, which opened in May, is free.",
+            "The City Gallery, that opened in May, is free.",
+            "The City Gallery which opened in May, is free."
+          ],
+          "accept": [
+            "The City Gallery, which opened in May, is free."
+          ],
+          "hint": "Название уже определяет галерею; используем which и две запятые.",
+          "id": "b1_relative_clauses.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, какие вещи или места ты рекомендуешь посетить, и добавь полезные сведения.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "Which gallery would you recommend?",
+            "Is there anything else worth visiting?",
+            "Why should we go there?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленный город: галерея у реки бесплатная, а музей рядом со станцией недавно обновили. Можно описать их через уточняющие придаточные.",
+          "review": true,
+          "id": "b1_relative_clauses.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_concession",
+      "title": "Although и despite: уступка",
+      "intro": "Поговорим о ситуациях, когда результат оказался неожиданным вопреки трудности. Научимся строить уступку с although и despite.",
+      "goal": "Although + подлежащее и сказуемое; despite/in spite of + существительное или -ing; despite the fact that + предложение.",
+      "outcomes": [
+        "en.b1.grammar.06.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Concession — уступка: признаём обстоятельство, которое могло помешать, но результат оказался другим. Although it was raining, we went out. После although — целое предложение. Despite the rain, we went out. После despite — существительное или форма с -ing: Despite feeling tired, she finished the task. In spite of работает так же. Можно сказать despite the fact that it was raining, но не despite it was raining. В обычной речи не нужно сочетать although и but для одной связи.",
+          "cue": "",
+          "stimulus": "Although it was raining, we went out.\nDespite the rain, we went out.\nDespite feeling tired, she finished the task.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_concession.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери правильную форму для уступки с despite.",
+          "cue": "",
+          "stimulus": "___ the high price, the course was useful.",
+          "options": [
+            "Despite",
+            "Although",
+            "Despite of"
+          ],
+          "accept": [
+            "Despite"
+          ],
+          "hint": "Despite + noun phrase.",
+          "id": "b1_concession.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски курс, который был полезным несмотря на недостатки.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "How was the course overall?",
+            "Was the schedule difficult?",
+            "Would you recommend it?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленный курс стоил дороже ожидаемого и занятия проходили поздно, но преподаватель давал полезные советы.",
+          "review": true,
+          "id": "b1_concession.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_linking_arguments",
+      "title": "Because, therefore, however: связываем аргументы",
+      "intro": "Научимся связывать причины, выводы и противопоставления. Это помогает слушателю и читателю следить за мыслью.",
+      "goal": "Because вводит причину, so/therefore — результат, however — контраст; because of + существительное. Не смешивай причину и следствие.",
+      "outcomes": [
+        "en.b1.grammar.06.o04"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Linking words — слова и выражения, которые связывают мысли. Because объясняет причину: We stayed home because it was raining. Because of — причина в форме существительного: because of the rain. So вводит результат: It was raining, so we stayed home. Therefore — более формальная связка вывода. However показывает контраст: The app is useful. However, it is expensive. В письме however часто выделяется запятой; это не союз but. Не вставляй связку только ради сложного звучания.",
+          "cue": "",
+          "stimulus": "Cause: because / because of\nResult: so / therefore\nContrast: but / however",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_linking_arguments.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери связку, которая показывает контраст.",
+          "cue": "",
+          "stimulus": "The new system saves time. ___, it is difficult to learn.",
+          "options": [
+            "However",
+            "Therefore",
+            "Because of"
+          ],
+          "accept": [
+            "However"
+          ],
+          "hint": "Вторая мысль ограничивает положительную оценку.",
+          "id": "b1_linking_arguments.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски плюсы и минусы цифрового инструмента для команды.",
+          "target": "en.b1.pragmatics.01.o02",
+          "task_id": "task.en.b1.pragmatics.01.o02.case.1",
+          "cues": [
+            "I think everyone should start using the new tool tomorrow.",
+            "We don't have much time for training.",
+            "Why would that be better?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Собеседник хочет перейти на новый инструмент. Он экономит время, но требует обучения и стоит дороже.",
+          "review": true,
+          "id": "b1_linking_arguments.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_technology_words",
+      "title": "Технологии: возможности и ограничения",
+      "intro": "Поговорим о цифровых инструментах, удобстве, приватности и проблемах с устройствами. Сосредоточимся на смысле, а не на технических деталях.",
+      "goal": "Digital tool, software update, user-friendly, online privacy, back up и technical issue помогают обсуждать полезность и ограничения технологий.",
+      "outcomes": [
+        "en.b1.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Digital tool — цифровой инструмент, device — устройство, software update — обновление программы. User-friendly — удобный для пользователя, user interface — интерфейс. Online privacy — приватность в интернете. Back up files — создавать резервные копии файлов. Technical issue — техническая проблема. В разговоре о сервисе важно объяснить, чем именно он удобен, и какие ограничения заметил.",
+          "cue": "",
+          "stimulus": "digital tool / device / software update / user-friendly\nuser interface / online privacy / back up / technical issue",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_technology_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери описание программы, которой легко пользоваться.",
+          "cue": "",
+          "stimulus": "The menus are clear, and new users can find everything quickly.",
+          "options": [
+            "It's user-friendly.",
+            "It's an endangered species.",
+            "It's a cultural event."
+          ],
+          "accept": [
+            "It's user-friendly."
+          ],
+          "hint": "User-friendly — удобный для пользователя.",
+          "id": "b1_technology_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, какой цифровой инструмент был бы полезен для учёбы, какие у него плюсы и ограничения.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What kind of digital tool would you recommend?",
+            "What makes it user-friendly?",
+            "Is there anything users should be careful about?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Выбери вымышленное или знакомое приложение. Не раскрывай реальные пароли, данные или содержимое аккаунтов.",
+          "review": true,
+          "id": "b1_technology_words.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_environment_words",
+      "title": "Экология: обсуждаем реальные действия",
+      "intro": "Научимся обсуждать потребление энергии, отходы и транспорт. Будем объяснять, какое изменение считаем полезным и почему.",
+      "goal": "Reduce waste, recycle, energy use, renewable energy, pollution, public transport и protect the environment — лексика экологических тем.",
+      "outcomes": [
+        "en.b1.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Reduce waste — сокращать количество отходов, recycle — перерабатывать отходы. Energy use — потребление энергии, renewable energy — возобновляемая энергия. Pollution — загрязнение, air pollution — загрязнение воздуха. Protect the environment — защищать окружающую среду. Wildlife — дикая природа, endangered species — виды под угрозой исчезновения. Public transport — общественный транспорт. Не нужно преувеличивать эффект одной меры: It could help reduce waste — это может помочь уменьшить отходы.",
+          "cue": "",
+          "stimulus": "reduce waste / recycle / energy use / renewable energy\npollution / air pollution / wildlife / public transport",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_environment_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение о сокращении количества выбрасываемых вещей.",
+          "cue": "",
+          "stimulus": "The school is trying to throw away less food.",
+          "options": [
+            "The school wants to reduce waste.",
+            "The school wants to raise funds.",
+            "The school wants to update software."
+          ],
+          "accept": [
+            "The school wants to reduce waste."
+          ],
+          "hint": "Reduce waste — уменьшать количество отходов.",
+          "id": "b1_environment_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски одно возможное экологическое улучшение для учебного центра.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What could our centre do to reduce waste?",
+            "Why might that help?",
+            "Some people might forget their cups. What then?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленный учебный центр хочет уменьшить отходы. Можно предложить многоразовые кружки, сортировку или другое действие.",
+          "review": true,
+          "id": "b1_environment_words.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_culture_words",
+      "title": "Культура: рассказываем о мероприятиях",
+      "intro": "Поговорим о выставках, живых выступлениях и культурном наследии. Научимся давать обоснованные рекомендации.",
+      "goal": "Cultural heritage, exhibition, art gallery, live performance, audience, raise funds и worth watching помогают обсуждать культурные события.",
+      "outcomes": [
+        "en.b1.lexis.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Cultural heritage — культурное наследие, historical site — историческое место, art gallery — художественная галерея, exhibition — выставка. Live performance — живое выступление, audience — зрители или слушатели. Raise funds — собирать средства. Worth watching — стоит посмотреть; после worth используем -ing: worth visiting, worth seeing. Можно сказать The exhibition is worth visiting because it tells the story of the town.",
+          "cue": "",
+          "stimulus": "cultural heritage / historical site / art gallery / exhibition\nlive performance / audience / raise funds / worth watching",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_culture_words.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери выражение для выступления, которое происходит перед зрителями прямо сейчас.",
+          "cue": "",
+          "stimulus": "A band is playing on stage in front of an audience.",
+          "options": [
+            "a live performance",
+            "a software update",
+            "a reliable source"
+          ],
+          "accept": [
+            "a live performance"
+          ],
+          "hint": "Live performance — живое выступление.",
+          "id": "b1_culture_words.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Предложи по-английски культурное мероприятие на выходные. Объясни, почему оно интересно.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What would you like to visit this weekend?",
+            "Why is it worth visiting?",
+            "What if we have only an hour?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Вымышленный город предлагает бесплатную выставку истории района и платный концерт. Собеседник хочет выбрать одно.",
+          "review": true,
+          "id": "b1_culture_words.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_word_partners",
+      "title": "Collocations и word families: естественные сочетания",
+      "intro": "Продолжим учить слова вместе с их обычными партнёрами. Это помогает формулировать мысль точнее и естественнее.",
+      "goal": "Make progress, make an effort, take responsibility, take action, reach an agreement. Responsible / responsibility / responsible for — семейство слов и управление.",
+      "outcomes": [
+        "en.b1.lexis.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Collocation — естественное сочетание слов: make progress — добиваться прогресса, make an effort — приложить усилия, take action — принять меры, reach an agreement — достичь соглашения. Take responsibility — брать ответственность. Word family — семейство однокоренных слов: responsibility — ответственность, responsible — ответственный; be responsible for something — отвечать за что-то. Важно запоминать и форму, и сочетание: responsible for, а не responsible of.",
+          "cue": "",
+          "stimulus": "make progress / make an effort / take action\nreach an agreement / take responsibility\nresponsibility / responsible / responsible for",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_word_partners.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественное сочетание.",
+          "cue": "",
+          "stimulus": "The team needs to ___ responsibility for the decision.",
+          "options": [
+            "take",
+            "make",
+            "do"
+          ],
+          "accept": [
+            "take"
+          ],
+          "hint": "Take responsibility — взять на себя ответственность.",
+          "id": "b1_word_partners.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери форму, подходящую после is.",
+          "cue": "",
+          "stimulus": "Mia is ___ for the training programme.",
+          "options": [
+            "responsible",
+            "responsibility",
+            "responsibly for"
+          ],
+          "accept": [
+            "responsible"
+          ],
+          "hint": "Be responsible for — отвечать за.",
+          "id": "b1_word_partners.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски, как распределить ответственность в проекте и добиться прогресса.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What should we do to make progress this week?",
+            "Which part could you take responsibility for?",
+            "How can we check whether the plan is working?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Два человека готовят небольшое мероприятие. Нужно назначить ответственных за место, программу и связь с участниками.",
+          "review": true,
+          "id": "b1_word_partners.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_near_synonyms",
+      "title": "Близкие слова: job/work, say/tell, learn/teach",
+      "intro": "Разберём слова, которые могут переводиться похоже, но используются в разных сочетаниях. Не будем учить их как полностью взаимозаменяемые.",
+      "goal": "Job — должность, work — деятельность; say something / tell someone something; learn — учиться, teach — обучать; remind someone / remember something.",
+      "outcomes": [
+        "en.b1.lexis.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Job — конкретная должность: a new job. Work — работа как деятельность, обычно неисчисляемое: a lot of work. Say something — сказать что-то; tell someone something — сообщить кому-то. Learn — узнавать или осваивать, teach — обучать. Remember — помнить самому; remind someone — напоминать кому-то: Remind me to call her. Сравни также journey — путь, процесс перемещения, и trip — поездка как событие.",
+          "cue": "",
+          "stimulus": "a job / a lot of work\nsay something / tell someone something\nlearn a skill / teach someone\nremember / remind",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_near_synonyms.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери естественную фразу.",
+          "cue": "",
+          "stimulus": "You want a friend to help you not forget the meeting.",
+          "options": [
+            "Could you remind me about the meeting?",
+            "Could you remember me about the meeting?",
+            "Could you learn me about the meeting?"
+          ],
+          "accept": [
+            "Could you remind me about the meeting?"
+          ],
+          "hint": "Remind me — напомни мне.",
+          "id": "b1_near_synonyms.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери правильное сочетание.",
+          "cue": "",
+          "stimulus": "I have ___ to finish before lunch.",
+          "options": [
+            "a lot of work",
+            "many works",
+            "a work"
+          ],
+          "accept": [
+            "a lot of work"
+          ],
+          "hint": "Work в значении деятельности обычно неисчисляемое.",
+          "id": "b1_near_synonyms.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Поговори по-английски о работе и освоении навыков. Используй слова по смыслу, не перечисляя их.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "Have you ever had to learn something new for a job or course?",
+            "Did anyone teach you?",
+            "What would you tell someone who's just starting?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Знакомый начал новую работу и учится пользоваться программой. Расскажи о похожем реальном или вымышленном опыте.",
+          "review": true,
+          "id": "b1_near_synonyms.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_near_synonyms_more",
+      "title": "Близкие слова: raise/rise, avoid/prevent, hope/expect",
+      "intro": "Продолжим различать смысл и грамматическое поведение похожих слов. Это особенно важно в новостях и объяснениях.",
+      "goal": "Raise требует объект, rise — изменение само по себе. Avoid — избегать, prevent — предотвращать; hope — надеяться, expect — ожидать.",
+      "outcomes": [
+        "en.b1.lexis.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Raise — поднимать что-то: They raised the price. Rise — подниматься: Prices rose. Avoid — избегать ситуации или действия: avoid wasting time. Prevent — предотвращать результат: prevent accidents, prevent people from entering. Hope — надеяться на желательный результат; expect — ожидать, считать вероятным. I hope the bus arrives soon, but I expect it to be late. Hear — слышать, listen to — направлять внимание на звук.",
+          "cue": "",
+          "stimulus": "raise the price / prices rise\navoid a problem / prevent a problem\nhope for the best / expect a delay\nhear / listen to",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_near_synonyms_more.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери глагол, если цены увеличились сами как результат изменения.",
+          "cue": "",
+          "stimulus": "Ticket prices ___ last month.",
+          "options": [
+            "rose",
+            "raised",
+            "avoided"
+          ],
+          "accept": [
+            "rose"
+          ],
+          "hint": "Rise → rose, не требует дополнения.",
+          "id": "b1_near_synonyms_more.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери слово для желаемого, но не гарантированного результата.",
+          "cue": "",
+          "stimulus": "I ___ the weather will be good, but the forecast is uncertain.",
+          "options": [
+            "hope",
+            "prevent",
+            "raise"
+          ],
+          "accept": [
+            "hope"
+          ],
+          "hint": "Hope выражает надежду.",
+          "id": "b1_near_synonyms_more.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски вымышленное сообщение о росте цен и план на выходные.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What happened to the ticket prices?",
+            "Do you think there'll be a discount?",
+            "How could we avoid spending too much?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Цены на билеты выросли, но организатор пока не сообщил, будет ли скидка.",
+          "review": true,
+          "id": "b1_near_synonyms_more.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_listen_gist",
+      "title": "Аудирование: главная мысль интервью",
+      "intro": "Потренируемся понимать, о чём в целом говорит человек, даже если некоторые слова незнакомы. Детали будем уточнять после основной мысли.",
+      "goal": "Первое прослушивание — тема и главная мысль; второе — ключевые причины и примеры. Не превращай каждое слово в отдельное упражнение.",
+      "outcomes": [
+        "en.b1.listening.01.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Gist — основная мысль услышанного. В интервью говорящий может сначала описать проблему, затем объяснить решение и привести пример. Слушай, какая мысль объединяет эти детали. Не останавливайся на каждом незнакомом слове. Слова mainly, the point is, what matters помогают услышать акцент, но главную мысль определяет весь смысл.",
+          "cue": "",
+          "stimulus": "Topic → main point → supporting reason\nThe main point is…\nThe speaker explains why…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_listen_gist.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай короткий учебный пример и повтори его по смысловым группам.",
+          "cue": "We started a repair cafe because people were throwing away useful things. Now volunteers help visitors fix them.",
+          "accept": [
+            "we started a repair cafe because people were throwing away useful things now volunteers help visitors fix them"
+          ],
+          "id": "b1_listen_gist.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомый пример и выбери главную мысль.",
+          "cue": "We started a repair cafe because people were throwing away useful things. Now volunteers help visitors fix them.",
+          "stimulus": "",
+          "options": [
+            "Volunteers help people repair things instead of throwing them away.",
+            "The cafe sells expensive new devices.",
+            "The volunteers stopped repairing things."
+          ],
+          "accept": [
+            "Volunteers help people repair things instead of throwing them away."
+          ],
+          "hint": "Причина создания и деятельность кафе образуют одну главную мысль.",
+          "id": "b1_listen_gist.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Кратко передай по-английски главную мысль примера и задай вопрос о проекте.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "What was the main point of the interview?",
+            "What would you like to find out about it?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "В ремонтном кафе волонтёры помогают посетителям чинить вещи. Друг спрашивает об услышанном.",
+          "review": true,
+          "id": "b1_listen_gist.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_listen_opinion",
+      "title": "Аудирование: мнение и намерение говорящего",
+      "intro": "Научимся различать положительную оценку, сомнение и предложение, даже если человек не говорит прямо I disagree.",
+      "goal": "Слушай оговорки, contrast markers и глаголы намерения. I see the benefit, but… выражает смешанную оценку; I'd suggest… — предложение.",
+      "outcomes": [
+        "en.b1.listening.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Мнение говорящего не всегда сводится к yes или no. I can see the benefits, but I'm not convinced yet — человек признаёт плюсы, но пока не уверен. I'd suggest trying it with a smaller group first — предложение, а не приказ. Обрати внимание на but, although, I'm not sure, I'd rather. Сначала определяй отношение, затем то, что человек хочет сделать.",
+          "cue": "",
+          "stimulus": "positive / negative / mixed opinion\nsuggestion / request / intention\nI'm not convinced yet.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_listen_opinion.01"
+        },
+        {
+          "kind": "model",
+          "instruction": "Послушай и повтори пример с оговоркой.",
+          "cue": "I like the idea, but I'm not convinced we should spend that much. I'd suggest a smaller trial first.",
+          "accept": [
+            "i like the idea but i'm not convinced we should spend that much i'd suggest a smaller trial first"
+          ],
+          "id": "b1_listen_opinion.02"
+        },
+        {
+          "kind": "listen_choice",
+          "instruction": "Послушай знакомый пример и выбери намерение говорящего.",
+          "cue": "I like the idea, but I'm not convinced we should spend that much. I'd suggest a smaller trial first.",
+          "stimulus": "",
+          "options": [
+            "Try the idea on a smaller scale before spending more.",
+            "Reject the idea completely.",
+            "Spend the full budget immediately."
+          ],
+          "accept": [
+            "Try the idea on a smaller scale before spending more."
+          ],
+          "hint": "Он поддерживает идею, но предлагает ограниченный пробный вариант.",
+          "id": "b1_listen_opinion.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски услышанное мнение и предложи собственный вариант.",
+          "target": "en.b1.pragmatics.01.o02",
+          "task_id": "task.en.b1.pragmatics.01.o02.case.1",
+          "cues": [
+            "Do you think the speaker is against the idea?",
+            "What would you suggest?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "Собеседник считает идею полезной, но сомневается в расходах и предлагает небольшой пробный запуск.",
+          "review": true,
+          "id": "b1_listen_opinion.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_fact_opinion",
+      "title": "Чтение: факт, мнение и сообщение источника",
+      "intro": "Научимся отличать проверяемое утверждение от оценки и не превращать чужое мнение в установленный факт.",
+      "goal": "Факт можно проверять; мнение содержит оценку. Атрибуция The report says… / Some participants felt… сохраняет источник утверждения.",
+      "outcomes": [
+        "en.b1.reading.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Fact — утверждение, которое можно проверить; opinion — оценка или позиция. The library opened at nine — проверяемое утверждение. It's the best library in town — мнение. Но даже проверяемое утверждение в тексте не обязательно доказано. Если источник сообщает, что Some visitors said it was too crowded, пересказывай именно их мнение, а не утверждай The library is too crowded. Слова according to the report и some participants felt помогают сохранить атрибуцию.",
+          "cue": "",
+          "stimulus": "Reported fact: The centre opened in May.\nOpinion: It is the best centre in town.\nAttributed opinion: Some visitors said it was too crowded.",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_fact_opinion.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай сообщение и выбери мнение участников, а не проверяемую деталь.",
+          "cue": "",
+          "stimulus": "The centre opened in May. It received 200 visitors in its first week. Some visitors described the entrance as confusing.",
+          "options": [
+            "Some visitors thought the entrance was confusing.",
+            "The centre opened in May.",
+            "It received 200 visitors."
+          ],
+          "accept": [
+            "Some visitors thought the entrance was confusing."
+          ],
+          "hint": "Confusing — оценка посетителей.",
+          "id": "b1_fact_opinion.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи по-английски вымышленную заметку, отделив числа от мнения.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "What does the report say happened in May?",
+            "Does the report prove that the entrance is confusing?",
+            "What would you ask to learn more?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Центр открылся в мае; в первую неделю пришли 200 посетителей; некоторые назвали вход неудобным.",
+          "review": true,
+          "id": "b1_fact_opinion.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_reading_arguments",
+      "title": "Чтение: тезис, причины и контраргумент",
+      "intro": "Разберём короткий аргументированный текст. Выделим, какую позицию автор защищает и чем её обосновывает.",
+      "goal": "Claim — тезис; reason — причина; example/evidence — пример или подтверждение; counterargument — возражение. Не путай аргументы разных сторон.",
+      "outcomes": [
+        "en.b1.reading.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В аргументированном тексте claim — позиция, reason — причина, evidence или example — подтверждение или пример. Counterargument — возражение. Автор может признать недостаток, но сохранить позицию: Although the plan is expensive, it could save time in the long run. Найди, что автор предлагает, почему и на какое возражение отвечает.",
+          "cue": "",
+          "stimulus": "Claim → reason → example\nCounterargument → response",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reading_arguments.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери основное предложение автора.",
+          "cue": "",
+          "stimulus": "Our community centre should offer one online class each week. Some people cannot travel to the centre after work, and an online option would make it easier for them to take part. Last month, six learners missed an evening class because of transport problems. Critics argue that online classes make discussion less natural. I agree that face-to-face practice matters, so I would keep most sessions in person and add just one online session.",
+          "options": [
+            "Add one online class while keeping most sessions in person.",
+            "Replace every class with online lessons.",
+            "Stop offering evening classes."
+          ],
+          "accept": [
+            "Add one online class while keeping most sessions in person."
+          ],
+          "hint": "Автор предлагает один онлайн-урок, а не полный переход.",
+          "id": "b1_reading_arguments.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери возражение, которое автор признаёт.",
+          "cue": "",
+          "stimulus": "Our community centre should offer one online class each week. Some people cannot travel to the centre after work, and an online option would make it easier for them to take part. Last month, six learners missed an evening class because of transport problems. Critics argue that online classes make discussion less natural. I agree that face-to-face practice matters, so I would keep most sessions in person and add just one online session.",
+          "options": [
+            "Online discussion may feel less natural.",
+            "Six learners missed a class.",
+            "Some people have transport problems."
+          ],
+          "accept": [
+            "Online discussion may feel less natural."
+          ],
+          "hint": "Это позиция критиков, на которую автор отвечает.",
+          "id": "b1_reading_arguments.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски предложение из текста. Объясни, с чем согласен, и предложи свой вариант.",
+          "target": "en.b1.pragmatics.01.o02",
+          "task_id": "task.en.b1.pragmatics.01.o02.case.1",
+          "cues": [
+            "Why does the writer want an online option?",
+            "What is the main objection?",
+            "Would you support the proposal?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Автор предлагает один онлайн-урок в неделю; аргумент — трудности с транспортом, возражение — менее естественная дискуссия.",
+          "review": true,
+          "id": "b1_reading_arguments.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_reading_inference",
+      "title": "Чтение: обоснованный вывод",
+      "intro": "Научимся делать вывод из деталей текста, но не приписывать автору то, чего он не говорил.",
+      "goal": "Inference — вывод на основе признаков. Отделяй what the text says от what we can reasonably infer; оставляй неизвестное неизвестным.",
+      "outcomes": [
+        "en.b1.reading.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Inference — вывод, который мы делаем на основе текста, хотя он не сформулирован прямо. Если автор пишет, что три раза перенёс поездку из-за работы и теперь ищет ближайшие даты, можно предположить, что время для него важно. Нельзя утверждать, что он не любит путешествовать. Проверяй вывод вопросом: какая фраза текста его поддерживает? Используй probably, seems, suggests, если уверенность ограничена.",
+          "cue": "",
+          "stimulus": "Explicit information → supporting clue → reasonable inference\nThe text suggests…\nWe cannot tell whether…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_reading_inference.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай текст и выбери наиболее обоснованный вывод.",
+          "cue": "",
+          "stimulus": "Leah had planned to join the Saturday workshop. On Friday, her manager asked her to cover an extra shift. Leah immediately emailed the organiser to ask about another date. She said she had been looking forward to the workshop for weeks.",
+          "options": [
+            "Leah is probably still interested in the workshop.",
+            "Leah dislikes her manager.",
+            "Leah has already received a refund."
+          ],
+          "accept": [
+            "Leah is probably still interested in the workshop."
+          ],
+          "hint": "Она просит другую дату и ждала семинар несколько недель.",
+          "id": "b1_reading_inference.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, какой вывод можно сделать о Лее, и что остаётся неизвестным.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "What can we reasonably infer about Leah?",
+            "What detail supports that?",
+            "Do we know whether she got another place?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "Лея не может прийти на семинар из-за рабочей смены; попросила другую дату.",
+          "review": true,
+          "id": "b1_reading_inference.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_context_clues",
+      "title": "Чтение: значение незнакомого слова по контексту",
+      "intro": "Потренируемся угадывать приблизительный смысл слова по соседним фразам, а затем проверять, подходит ли догадка.",
+      "goal": "Context clues: определение, пример, противопоставление, следствие и знакомая часть слова. Догадка — рабочая гипотеза, не точное словарное определение.",
+      "outcomes": [
+        "en.b1.reading.02.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Context clues — подсказки в контексте. Иногда слово объясняется примером: reusable containers, such as cups that can be used again. Иногда помогает контраст: unlike the old system, the new one is straightforward. Если после слова описан результат, попробуй понять его роль. Не нужно сразу знать точный перевод: достаточно приблизительного значения, чтобы понять текст. Затем можно проверить словарь, особенно если слово важно.",
+          "cue": "",
+          "stimulus": "Definition / example / contrast / result\nUnlike… / such as… / which means…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_context_clues.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай фрагмент и выбери приблизительное значение слова scarce.",
+          "cue": "",
+          "stimulus": "During the dry summer, water became scarce. Residents were asked to use less because there wasn't enough for everyone.",
+          "options": [
+            "limited or difficult to obtain",
+            "extremely hot",
+            "very clean"
+          ],
+          "accept": [
+            "limited or difficult to obtain"
+          ],
+          "hint": "There wasn't enough — подсказка о нехватке.",
+          "id": "b1_context_clues.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери значение слова straightforward по контрасту.",
+          "cue": "",
+          "stimulus": "Unlike the old booking system, which had many confusing steps, the new one is straightforward.",
+          "options": [
+            "easy to understand or use",
+            "expensive to operate",
+            "available only at weekends"
+          ],
+          "accept": [
+            "easy to understand or use"
+          ],
+          "hint": "Контраст с confusing steps указывает на простоту.",
+          "id": "b1_context_clues.03"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Объясни по-английски, как ты догадался о значении слова из примера.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "What do you think scarce means here?",
+            "What helped you work that out?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 2,
+          "max_turns": 2,
+          "role_context": "В тексте сказано: water became scarce; there wasn't enough for everyone. Собеседник не знает слово scarce.",
+          "review": true,
+          "id": "b1_context_clues.04"
+        }
+      ]
+    },
+    {
+      "id": "b1_relay_summary",
+      "title": "Пересказ: главное для другого человека",
+      "intro": "Научимся передавать существенные сведения своими словами, учитывая, что именно нужно знать новому адресату.",
+      "goal": "Summarising — сокращённый пересказ. Сохраняй цель, сроки, действия и исключения; не копируй лишние детали.",
+      "outcomes": [
+        "en.b1.pragmatics.02.o01"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Summarising — краткий пересказ. Сначала определи, для кого передаёшь информацию. Новому участнику важны время, место, что взять и что делать при изменении плана. Не обязательно повторять предложения дословно: Please arrive no later than 9:45 можно передать как Be there by 9:45. Но не превращай просьбу в необязательный совет и не теряй исключения.",
+          "cue": "",
+          "stimulus": "Who needs the information?\nWhat must they know or do?\nWhich details can be omitted?",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_relay_summary.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Прочитай сообщение и выбери пересказ, сохраняющий существенные условия.",
+          "cue": "",
+          "stimulus": "The volunteers will meet at the side entrance at 9:45 on Saturday. Bring a reusable water bottle. Gloves will be provided. If you cannot come, message the organiser by Friday evening. The event finishes at noon.",
+          "options": [
+            "Meet at the side entrance at 9:45 Saturday. Bring a reusable water bottle; gloves are provided. Message the organiser by Friday evening if you can't come. Finish at noon.",
+            "Come Saturday morning. Bring gloves. No need to contact anyone if you can't come.",
+            "Meet at the main entrance at noon. Bring a bottle."
+          ],
+          "accept": [
+            "Meet at the side entrance at 9:45 Saturday. Bring a reusable water bottle; gloves are provided. Message the organiser by Friday evening if you can't come. Finish at noon."
+          ],
+          "hint": "Сохраняются место, срок, действие и условие.",
+          "id": "b1_relay_summary.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Передай по-английски существенные сведения новому волонтёру своими словами.",
+          "target": "en.b1.speaking.01.o01",
+          "task_id": "task.en.b1.speaking.01.o01.case.1",
+          "cues": [
+            "I'm new to the group. When and where should I meet everyone?",
+            "Do I need to bring anything?",
+            "What if I can't make it?",
+            "When does it finish?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 4,
+          "max_turns": 4,
+          "role_context": "Встреча в субботу в 9:45 у бокового входа; взять многоразовую бутылку воды; перчатки дадут; при невозможности прийти написать до пятницы вечером; конец в полдень.",
+          "review": true,
+          "id": "b1_relay_summary.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_faithful_summary",
+      "title": "Пересказ: сохранить степень уверенности",
+      "intro": "Разберём, как передавать сведения нейтрально, не усиливая вывод и не добавляя факты от себя.",
+      "goal": "Attribution и hedging сохраняют источник и степень уверенности: reported, said, may, suggests. Не заменяй preliminary result на proof.",
+      "outcomes": [
+        "en.b1.pragmatics.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "При пересказе сохраняй не только тему, но и степень уверенности. The organisers said the trial may have helped — организаторы сказали, что пробный запуск, возможно, помог. Это не The trial proved effective — запуск доказал эффективность. Если в сообщении есть числа, передай их точно. Если результат неизвестен, скажи The report doesn't say… Не превращай мнение нескольких людей в мнение всех.",
+          "cue": "",
+          "stimulus": "The report says…\nSome participants said…\nIt may have helped.\nThe report doesn't say whether…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_faithful_summary.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери нейтральный пересказ без добавления неподтверждённых сведений.",
+          "cue": "",
+          "stimulus": "Twenty people tried the new booking tool. Twelve said it was easier to use than the old one. The organisers said the trial may have reduced waiting times, but they have not measured them yet.",
+          "options": [
+            "Twelve of twenty users found the tool easier. The organisers think waiting times may have fallen, but they haven't measured them.",
+            "The trial proved waiting times were cut and everyone preferred the new tool.",
+            "Twelve people stopped using the tool because waiting times rose."
+          ],
+          "accept": [
+            "Twelve of twenty users found the tool easier. The organisers think waiting times may have fallen, but they haven't measured them."
+          ],
+          "hint": "Сохраняем число, мнение, предположение и отсутствие измерений.",
+          "id": "b1_faithful_summary.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Перескажи по-английски вымышленный отчёт коллеге, сохраняя известные числа и неопределённость.",
+          "target": "en.b1.pragmatics.01.o03",
+          "task_id": "task.en.b1.pragmatics.01.o03.case.1",
+          "cues": [
+            "How many people tried the tool, and what did they think?",
+            "So did it definitely reduce waiting times?",
+            "What should we check before deciding to use it?"
+          ],
+          "closing": "",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 3,
+          "max_turns": 3,
+          "role_context": "20 человек попробовали инструмент. 12 считают его удобнее. Организаторы предполагают уменьшение ожидания, но время не измеряли.",
+          "review": true,
+          "id": "b1_faithful_summary.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_opinion_review",
+      "title": "Письмо: обзор с аргументированным мнением",
+      "intro": "Научимся писать короткий обзор или статью, где есть ясная позиция, причины, пример и вывод.",
+      "goal": "Opinion text: introduction → position → supporting reasons/examples → limitation or counterargument → conclusion. Связки служат смыслу.",
+      "outcomes": [
+        "en.b1.writing.01.o03"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "В обзоре или статье сначала обозначь тему и свою позицию. Затем объясни причины и добавь конкретный пример. Можно признать недостаток: Although the course was expensive, it was worth the money because… В конце сделай вывод или рекомендацию. Не обязательно начинать каждый абзац с Firstly, Secondly. Выбирай связку, которая отражает реальное отношение между мыслями.",
+          "cue": "",
+          "stimulus": "Topic and position\nReason + example\nLimitation or alternative\nConclusion",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_opinion_review.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери абзац, который обосновывает мнение конкретным примером.",
+          "cue": "",
+          "stimulus": "Topic: a community language club.",
+          "options": [
+            "I recommend the club because everyone gets a chance to speak. For example, we practise in pairs before the group discussion.",
+            "The club is good. It is very good. I like it.",
+            "The club opened on Tuesday. My phone is new."
+          ],
+          "accept": [
+            "I recommend the club because everyone gets a chance to speak. For example, we practise in pairs before the group discussion."
+          ],
+          "hint": "Позиция поддержана причиной и примером.",
+          "id": "b1_opinion_review.02"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери подходящий вывод после обсуждения плюсов и минусов онлайн-курса.",
+          "cue": "",
+          "stimulus": "The course is flexible and affordable, but it offers little speaking practice.",
+          "options": [
+            "Overall, I'd recommend it for self-study, provided learners also practise speaking elsewhere.",
+            "Overall, there are no limitations at all.",
+            "To conclude, the course is a museum."
+          ],
+          "accept": [
+            "Overall, I'd recommend it for self-study, provided learners also practise speaking elsewhere."
+          ],
+          "hint": "Вывод учитывает и преимущество, и ограничение.",
+          "id": "b1_opinion_review.03"
+        }
+      ]
+    },
+    {
+      "id": "b1_argument_exchange",
+      "title": "Итоговая беседа: аргументы и пересказ источника",
+      "intro": "Объединим аргументацию, пересказ и вежливые уточнения. Сначала передадим содержание вымышленного сообщения, затем обсудим собственную позицию.",
+      "goal": "Сначала передай сведения источника, сохрани ограничения, затем отдели свою оценку, приведи причину, ответь на возражение и согласуй следующий шаг.",
+      "outcomes": [
+        "en.b1.pragmatics.02.o02"
+      ],
+      "steps": [
+        {
+          "kind": "study",
+          "instruction": "Если обсуждаешь материал с другим человеком, отдели три вещи: что сообщает источник, какой вывод разумно сделать и что думаешь лично. The report says… — сообщение источника; This suggests… — осторожный вывод; In my view… — собственная позиция. Если появилось новое условие, измени предложение, а не исходные факты.",
+          "cue": "",
+          "stimulus": "According to the report…\nThis suggests…\nIn my view…\nHowever, we still don't know…",
+          "accept": [
+            "continue"
+          ],
+          "hint": "Посмотри на примеры. Если что-то непонятно, спроси.",
+          "id": "b1_argument_exchange.01"
+        },
+        {
+          "kind": "read_choice",
+          "instruction": "Выбери формулировку, которая отличает мнение от сведений источника.",
+          "cue": "",
+          "stimulus": "A survey of 30 learners found that 18 preferred an evening class. No weekend classes were tested.",
+          "options": [
+            "The survey says 18 preferred evenings. In my view, we should also test a weekend class.",
+            "The survey proved everyone prefers weekends.",
+            "All learners chose evenings and rejected weekends."
+          ],
+          "accept": [
+            "The survey says 18 preferred evenings. In my view, we should also test a weekend class."
+          ],
+          "hint": "Числа сохранены; предложение о выходных — мнение.",
+          "id": "b1_argument_exchange.02"
+        },
+        {
+          "kind": "conversation",
+          "instruction": "Обсуди по-английски предложение нового расписания. Передай данные, объясни свою позицию, отреагируй на возражение и предложи следующий шаг.",
+          "target": "en.b1.speaking.02.o02",
+          "task_id": "task.en.b1.speaking.02.o02.case.1",
+          "cues": [
+            "What did the survey find?",
+            "Does that mean weekend classes wouldn't work?",
+            "What schedule would you suggest and why?",
+            "We only have one teacher available in the evenings.",
+            "Wouldn't a weekend trial be too much work?",
+            "What should we agree to do first?"
+          ],
+          "closing": "That sounds like a sensible next step.",
+          "hint": "Отвечай своими словами. При необходимости уточни вопрос.",
+          "min_turns": 6,
+          "max_turns": 6,
+          "role_context": "В вымышленном опросе 30 учеников, 18 предпочитают вечер. Выходные не тестировали. Комната доступна два вечера в неделю. Позже выяснится, что преподаватель может вести только один вечер.",
+          "review": true,
+          "id": "b1_argument_exchange.03"
+        }
+      ]
+    }
+  ]
+}

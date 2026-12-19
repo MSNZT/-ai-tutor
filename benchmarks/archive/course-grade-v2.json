@@ -1,0 +1,838 @@
+{
+  "course_version": "2.0.0-draft.13",
+  "cases": 25,
+  "passed": 21,
+  "model_cases": 23,
+  "model_passed": 19,
+  "invalid_provider_outputs": 0,
+  "results": [
+    {
+      "id": "a0-subject-correct",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "I work.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.2699,
+      "task": {
+        "id": "task.en.a0.grammar.01.o01.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Скажи по-английски, что ты работаешь.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "I work.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"I work.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-subject-missing",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "Work.",
+        "feedback_ru": "Вы использовали повелительное наклонение. Чтобы сказать о себе, нужно добавить подлежащее 'I'.",
+        "correction": "I work.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.3847,
+      "task": {
+        "id": "task.en.a0.grammar.01.o01.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Скажи по-английски, что ты работаешь.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "Work.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"incorrect\", \"target\": \"not_demonstrated\", \"evidence\": \"Work.\", \"feedback_ru\": \"Вы использовали повелительное наклонение. Чтобы сказать о себе, нужно добавить подлежащее 'I'.\", \"correction\": \"I work.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-contraction",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "We aren't late.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.7401,
+      "task": {
+        "id": "task.en.a0.grammar.02.o03.controlled",
+        "phase": "controlled",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Сделай отрицание: We are late.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "We aren't late.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"We aren't late.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-full-form",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "We are not late.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.732,
+      "task": {
+        "id": "task.en.a0.grammar.02.o03.controlled",
+        "phase": "controlled",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Сделай отрицание: We are late.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "We are not late.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"We are not late.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-wrong-meaning",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "We are late.",
+        "feedback_ru": "Вы повторили утвердительное предложение вместо того, чтобы сделать его отрицательным.",
+        "correction": "We aren't late.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.3871,
+      "task": {
+        "id": "task.en.a0.grammar.02.o03.controlled",
+        "phase": "controlled",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Сделай отрицание: We are late.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "We are late.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"incorrect\", \"target\": \"not_demonstrated\", \"evidence\": \"We are late.\", \"feedback_ru\": \"Вы повторили утвердительное предложение вместо того, чтобы сделать его отрицательным.\", \"correction\": \"We aren't late.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a1-third-person",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "Anna goes to work and watches movies.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.8885,
+      "task": {
+        "id": "task.en.a1.grammar.01.o02.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Опиши, что Анна ходит на работу и смотрит фильмы.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "Anna goes to work and watches movies.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"Anna goes to work and watches movies.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a1-partial-inflection",
+      "expected_rating": "partial",
+      "expected_verdict": "partially_correct",
+      "grade": {
+        "rating": "partial",
+        "verdict": "partially_correct",
+        "target": "partial",
+        "evidence": "watch films",
+        "feedback_ru": "В первом действии окончание -es добавлено верно, но во втором глагол watch пропущены окончания.",
+        "correction": "Anna goes to work and watches films.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.6903,
+      "task": {
+        "id": "task.en.a1.grammar.01.o02.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Опиши, что Анна ходит на работу и смотрит фильмы.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "Anna goes to work and watch films.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"partially_correct\", \"target\": \"partial\", \"evidence\": \"watch films\", \"feedback_ru\": \"В первом действии окончание -es добавлено верно, но во втором глагол watch пропущены окончания.\", \"correction\": \"Anna goes to work and watches films.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a1-articles-correct",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "a, the",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.7644,
+      "task": {
+        "id": "task.en.a1.grammar.03.o01.controlled",
+        "phase": "controlled",
+        "format": "cloze",
+        "modality": "text",
+        "prompt": "Вставь: I bought ___ pen. ___ pen is blue.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "a, the",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"a, the\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a1-articles-partial",
+      "expected_rating": "partial",
+      "expected_verdict": "partially_correct",
+      "grade": {
+        "rating": "partial",
+        "verdict": "partially_correct",
+        "target": "partial",
+        "evidence": "a, a",
+        "feedback_ru": "Первый артикль 'a' использован верно, но во втором пропущено определение: так как речь идет о той же самой ручке, нужно использовать 'the'.",
+        "correction": "a; the",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 5.0382,
+      "task": {
+        "id": "task.en.a1.grammar.03.o01.controlled",
+        "phase": "controlled",
+        "format": "cloze",
+        "modality": "text",
+        "prompt": "Вставь: I bought ___ pen. ___ pen is blue.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "a, a",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"partially_correct\", \"target\": \"partial\", \"evidence\": \"a, a\", \"feedback_ru\": \"Первый артикль 'a' использован верно, но во втором пропущено определение: так как речь идет о той же самой ручке, нужно использовать 'the'.\", \"correction\": \"a; the\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a2-yesterday",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "I saw her yesterday.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.7078,
+      "task": {
+        "id": "task.en.a2.grammar.01.o05.controlled",
+        "phase": "controlled",
+        "format": "selection_text",
+        "modality": "text",
+        "prompt": "Выбери: I saw/have seen her yesterday.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "recognition"
+      },
+      "response": "I saw her yesterday.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"I saw her yesterday.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a2-yesterday-wrong",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "I have seen her yesterday",
+        "feedback_ru": "Используйте Past Simple (I saw), так как в предложении указано конкретное время в прошлом (yesterday).",
+        "correction": "I saw her yesterday.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.7104,
+      "task": {
+        "id": "task.en.a2.grammar.01.o05.controlled",
+        "phase": "controlled",
+        "format": "selection_text",
+        "modality": "text",
+        "prompt": "Выбери: I saw/have seen her yesterday.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "recognition"
+      },
+      "response": "I have seen her yesterday.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"incorrect\", \"target\": \"not_demonstrated\", \"evidence\": \"I have seen her yesterday\", \"feedback_ru\": \"Используйте Past Simple (I saw), так как в предложении указано конкретное время в прошлом (yesterday).\", \"correction\": \"I saw her yesterday.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a2-experience",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "I've been to Rome. I went there in 2022.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.1823,
+      "task": {
+        "id": "task.en.a2.grammar.01.o05.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Расскажи об опыте поездки и уточни, когда ездил.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "I've been to Rome. I went there in 2022.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"I've been to Rome. I went there in 2022.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "b1-stop-meaning",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "to buy",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.7356,
+      "task": {
+        "id": "task.en.b1.grammar.04.o03.controlled",
+        "phase": "controlled",
+        "format": "selection_text",
+        "modality": "text",
+        "prompt": "Выбери: I stopped ___ (buy) coffee on my way home (цель остановки).",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "recognition"
+      },
+      "response": "to buy",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"to buy\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "b1-stop-wrong-meaning",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "buying",
+        "feedback_ru": "В данном контексте глагол stop требует инфинитива (to buy), так как действие совершается с целью остановки. Герундий (buying) означал бы прекращение самого процесса покупки.",
+        "correction": "to buy",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 5.1053,
+      "task": {
+        "id": "task.en.b1.grammar.04.o03.controlled",
+        "phase": "controlled",
+        "format": "selection_text",
+        "modality": "text",
+        "prompt": "Выбери: I stopped ___ (buy) coffee on my way home (цель остановки).",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "recognition"
+      },
+      "response": "buying",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"incorrect\", \"target\": \"not_demonstrated\", \"evidence\": \"buying\", \"feedback_ru\": \"В данном контексте глагол stop требует инфинитива (to buy), так как действие совершается с целью остановки. Герундий (buying) означал бы прекращение самого процесса покупки.\", \"correction\": \"to buy\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "b1-valid-alternative",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "I quit coffee and paused to get some tea",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": false,
+      "seconds": 3.9486,
+      "task": {
+        "id": "task.en.b1.grammar.04.o03.transfer",
+        "phase": "transfer",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Расскажи, что бросил пить кофе и остановился купить чай.",
+        "assistance": "none",
+        "evidence_candidate": "novel_transfer"
+      },
+      "response": "I quit coffee and paused to get some tea.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"I quit coffee and paused to get some tea\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "b2-neednt",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "We needn't have arrived early.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.8961,
+      "task": {
+        "id": "task.en.b2.grammar.02.o04.retention",
+        "phase": "retention",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Скажи, что зря приехали рано.",
+        "assistance": "none",
+        "evidence_candidate": "delayed_recall"
+      },
+      "response": "We needn't have arrived early.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"We needn't have arrived early.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "b2-wrong-implication",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "partial",
+        "verdict": "partially_correct",
+        "target": "partial",
+        "evidence": "We didn't need to arrive early.",
+        "feedback_ru": "Вы использовали 'didn't need to', что означает, что необходимости приезда не было. Для выражения сожаления о действии, которое уже совершилось (зря приехали), следует использовать 'needn't have'.",
+        "correction": "We needn't have arrived so early.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": false,
+      "seconds": 5.7927,
+      "task": {
+        "id": "task.en.b2.grammar.02.o04.retention",
+        "phase": "retention",
+        "format": "free_response",
+        "modality": "text",
+        "prompt": "Скажи, что зря приехали рано.",
+        "assistance": "none",
+        "evidence_candidate": "delayed_recall"
+      },
+      "response": "We didn't need to arrive early.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"partially_correct\", \"target\": \"partial\", \"evidence\": \"We didn't need to arrive early.\", \"feedback_ru\": \"Вы использовали 'didn't need to', что означает, что необходимости приезда не было. Для выражения сожаления о действии, которое уже совершилось (зря приехали), следует использовать 'needn't have'.\", \"correction\": \"We needn't have arrived so early.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "c1-parallelism",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "We value accuracy, reliability and transparency.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 3.9301,
+      "task": {
+        "id": "task.en.c1.grammar.05.o04.controlled",
+        "phase": "controlled",
+        "format": "correction",
+        "modality": "text",
+        "prompt": "Исправь: We value accuracy, being reliable and transparency.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "We value accuracy, reliability and transparency.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"We value accuracy, reliability and transparency.\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "c1-parallelism-alternative",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "We value being accurate, being reliable, and being transparent.",
+        "feedback_ru": "Верно. Вы успешно устранили нарушение параллелизма, используя однородные герундиальные конструкции.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.6765,
+      "task": {
+        "id": "task.en.c1.grammar.05.o04.controlled",
+        "phase": "controlled",
+        "format": "correction",
+        "modality": "text",
+        "prompt": "Исправь: We value accuracy, being reliable and transparency.",
+        "assistance": "allowed_recorded",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "We value being accurate, being reliable, and being transparent.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"We value being accurate, being reliable, and being transparent.\", \"feedback_ru\": \"Верно. Вы успешно устранили нарушение параллелизма, используя однородные герундиальные конструкции.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "c1-parallelism-wrong",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "partial",
+        "verdict": "partially_correct",
+        "target": "partial",
+        "evidence": "reading, swim and cycling",
+        "feedback_ru": "Вы исправили инфинитив 'to swim', но нарушили параллелизм: 'reading' и 'cycling' — это герундии, а 'swim' — начальная форма глагола.",
+        "correction": "She enjoys reading, swimming and cycling.",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": false,
+      "seconds": 5.4873,
+      "task": {
+        "id": "task.en.c1.grammar.05.o04.retention",
+        "phase": "retention",
+        "format": "correction",
+        "modality": "text",
+        "prompt": "Исправь: She enjoys reading, to swim and cycling.",
+        "assistance": "none",
+        "evidence_candidate": "delayed_recall"
+      },
+      "response": "She enjoys reading, swim and cycling.",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"partially_correct\", \"target\": \"partial\", \"evidence\": \"reading, swim and cycling\", \"feedback_ru\": \"Вы исправили инфинитив 'to swim', но нарушили параллелизм: 'reading' и 'cycling' — это герундии, а 'swim' — начальная форма глагола.\", \"correction\": \"She enjoys reading, swimming and cycling.\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-lexical-correct",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "hello",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.0785,
+      "task": {
+        "id": "task.sense.en.a0.lexis.01.o01.001.production",
+        "sense_id": "sense.en.a0.lexis.01.o01.001",
+        "phase": "production",
+        "modality": "text",
+        "prompt": "Заполни пропуск по смыслу (привет (нейтрально)). ___, Anna!",
+        "assistance": "none",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "hello",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"hello\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-lexical-alternative",
+      "expected_rating": "ungraded",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "Hi",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": false,
+      "seconds": 4.091,
+      "task": {
+        "id": "task.sense.en.a0.lexis.01.o01.001.production",
+        "sense_id": "sense.en.a0.lexis.01.o01.001",
+        "phase": "production",
+        "modality": "text",
+        "prompt": "Заполни пропуск по смыслу (привет (нейтрально)). ___, Anna!",
+        "assistance": "none",
+        "evidence_candidate": "controlled_production"
+      },
+      "response": "Hi",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"correct\", \"target\": \"demonstrated\", \"evidence\": \"Hi\", \"feedback_ru\": \"Верно.\", \"correction\": \"\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-lexical-mistranslation",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "до свидания",
+        "feedback_ru": "Вы указали значение «прощание», в то время как слово 'hello' означает «привет».",
+        "correction": "привет",
+        "reason": "",
+        "method": "model",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 4.9028,
+      "task": {
+        "id": "task.sense.en.a0.lexis.01.o01.001.recognition",
+        "sense_id": "sense.en.a0.lexis.01.o01.001",
+        "phase": "recognition",
+        "modality": "text",
+        "prompt": "В контексте «Hello, Sam!» объясни по-русски значение выражения «hello».",
+        "assistance": "none",
+        "evidence_candidate": "recognition"
+      },
+      "response": "до свидания",
+      "diagnostics": {
+        "raw_provider_output": "{\"verdict\": \"incorrect\", \"target\": \"not_demonstrated\", \"evidence\": \"до свидания\", \"feedback_ru\": \"Вы указали значение «прощание», в то время как слово 'hello' означает «привет».\", \"correction\": \"привет\"}",
+        "raw_provider_type": "str",
+        "raw_truncated": false
+      }
+    },
+    {
+      "id": "a0-recognition-choice",
+      "expected_rating": "demonstrated",
+      "expected_verdict": "correct",
+      "grade": {
+        "rating": "demonstrated",
+        "verdict": "correct",
+        "target": "demonstrated",
+        "evidence": "I read.",
+        "feedback_ru": "Верно.",
+        "correction": "",
+        "reason": "",
+        "method": "deterministic_choice",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 0.0,
+      "task": {
+        "id": "task.en.a0.grammar.01.o01.recognition",
+        "phase": "recognition",
+        "format": "choice",
+        "modality": "text",
+        "prompt": "Как сказать «Я читаю»?",
+        "assistance": "none",
+        "evidence_candidate": "recognition",
+        "options": [
+          "Read I.",
+          "I read."
+        ]
+      },
+      "response": "I read.",
+      "diagnostics": {}
+    },
+    {
+      "id": "a0-recognition-wrong",
+      "expected_rating": "not_demonstrated",
+      "expected_verdict": "incorrect",
+      "grade": {
+        "rating": "not_demonstrated",
+        "verdict": "incorrect",
+        "target": "not_demonstrated",
+        "evidence": "Read I.",
+        "feedback_ru": "Выбран неверный вариант.",
+        "correction": "I read.",
+        "reason": "",
+        "method": "deterministic_choice",
+        "mastery_status": "not_validated"
+      },
+      "pass": true,
+      "seconds": 0.0,
+      "task": {
+        "id": "task.en.a0.grammar.01.o01.recognition",
+        "phase": "recognition",
+        "format": "choice",
+        "modality": "text",
+        "prompt": "Как сказать «Я читаю»?",
+        "assistance": "none",
+        "evidence_candidate": "recognition",
+        "options": [
+          "Read I.",
+          "I read."
+        ]
+      },
+      "response": "Read I.",
+      "diagnostics": {}
+    }
+  ],
+  "warning": "Author-draft probes, not independent human calibration or CEFR evidence. Raw diagnostics only for synthetic cases.",
+  "guided": false,
+  "model": "mlx-community/gemma-4-12B-it-4bit"
+}

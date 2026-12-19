@@ -138,7 +138,55 @@
       "expression": "a little",
       "meaning_ru": "немного",
       "pos": "phrase",
-      "example": "I speak English a little.",
+      "example": "I speak a little English.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.012",
+      "expression": "clearly",
+      "meaning_ru": "ясно, отчётливо",
+      "pos": "adverb",
+      "example": "Please speak clearly.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.013",
+      "expression": "quickly",
+      "meaning_ru": "быстро",
+      "pos": "adverb",
+      "example": "Don't speak quickly.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.014",
+      "expression": "simply",
+      "meaning_ru": "просто",
+      "pos": "adverb",
+      "example": "Say it simply.",
+      "register": "neutral_or_context_dependent",
+      "region": "unspecified",
+      "learning_target": "productive_target",
+      "pronunciation_status": "not_reviewed",
+      "provenance": "original_project_draft"
+    },
+    {
+      "id": "sense.en.a0.lexis.01.o03.015",
+      "expression": "carefully",
+      "meaning_ru": "внимательно, осторожно",
+      "pos": "adverb",
+      "example": "Listen carefully.",
       "register": "neutral_or_context_dependent",
       "region": "unspecified",
       "learning_target": "productive_target",
@@ -179,7 +227,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.002",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (повторить). Can you ___ that?",
+      "prompt": "Заполни пропуск по смыслу (повторить). I didn't hear the word. Can you ___ it?",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -215,7 +263,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.004",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (медленно). Please read it ___.",
+      "prompt": "Заполни пропуск по смыслу (медленно). I can't follow. Please read it ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -233,7 +281,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.005",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (ещё раз). Please read it ___.",
+      "prompt": "Заполни пропуск по смыслу (ещё раз). I missed the first part. Please read it ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -251,7 +299,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.006",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (громче). Please speak ___.",
+      "prompt": "Заполни пропуск по смыслу (громче). I can't hear you. Please speak ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -269,7 +317,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.007",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (ещё один раз). Say it ___.",
+      "prompt": "Заполни пропуск по смыслу (ещё один раз (три слова)). Say it ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -305,7 +353,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.009",
       "phase": "production",
       "modality": "text",
-      "prompt": "Заполни пропуск по смыслу (я не понимаю). Can you repeat that? ___.",
+      "prompt": "Заполни пропуск по смыслу (я не понимаю). This word is new to me. ___.",
       "assistance": "none",
       "evidence_candidate": "controlled_production"
     },
@@ -332,7 +380,7 @@
       "sense_id": "sense.en.a0.lexis.01.o03.011",
       "phase": "recognition",
       "modality": "text",
-      "prompt": "В контексте «I speak English a little.» объясни по-русски значение выражения «a little».",
+      "prompt": "В контексте «I speak a little English.» объясни по-русски значение выражения «a little».",
       "assistance": "none",
       "evidence_candidate": "recognition"
     },
@@ -346,11 +394,83 @@
       "evidence_candidate": "controlled_production"
     },
     {
+      "id": "task.sense.en.a0.lexis.01.o03.012.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.012",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Please speak clearly.» объясни по-русски значение выражения «clearly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.012.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.012",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (ясно, отчётливо). Say it more ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.013.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.013",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Don't speak quickly.» объясни по-русски значение выражения «quickly».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.013.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.013",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (быстро). He reads very ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.014.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.014",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Say it simply.» объясни по-русски значение выражения «simply».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.014.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.014",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (просто). Can you explain it ___?",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.015.recognition",
+      "sense_id": "sense.en.a0.lexis.01.o03.015",
+      "phase": "recognition",
+      "modality": "text",
+      "prompt": "В контексте «Listen carefully.» объясни по-русски значение выражения «carefully».",
+      "assistance": "none",
+      "evidence_candidate": "recognition"
+    },
+    {
+      "id": "task.sense.en.a0.lexis.01.o03.015.production",
+      "sense_id": "sense.en.a0.lexis.01.o03.015",
+      "phase": "production",
+      "modality": "text",
+      "prompt": "Заполни пропуск по смыслу (внимательно, осторожно). Read the word ___.",
+      "assistance": "none",
+      "evidence_candidate": "controlled_production"
+    },
+    {
       "id": "task.en.a0.lexis.01.o03.lexical_transfer",
       "sense_id": null,
       "phase": "transfer",
       "modality": "text",
-      "prompt": "Ты не расслышал имя и хочешь, чтобы человек говорил медленнее.",
+      "prompt": "Ты не расслышал имя и хочешь, чтобы человек говорил медленнее. Напиши две короткие просьбы по-английски.",
       "assistance": "none",
       "evidence_candidate": "novel_transfer"
     }
