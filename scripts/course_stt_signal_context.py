@@ -123,7 +123,7 @@ def decode_all(audio, decode, rotate=0):
     return rows, signal, activity, flat, len(cache)
 
 
-def load_decoder():
+def load_decoder(model=None):
     import mlx.core as mx
     from mlx_audio.stt.utils import load_model
     from huggingface_hub import snapshot_download
@@ -134,7 +134,8 @@ def load_decoder():
     if path.name != REVISION:
         raise RuntimeError("Не совпадает ревизия Qwen")
     started = time.perf_counter()
-    model = load_model(str(path))
+    if model is None:
+        model = load_model(str(path))
     meta = dict(model=REPO, revision=REVISION, versions=versions,
                 load_ms=round((time.perf_counter() - started) * 1000), model_loads=1)
     # Не игнорировать prompt silently, если у установленного API нет аргумента.

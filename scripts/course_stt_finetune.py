@@ -113,7 +113,7 @@ def pcm_wave(path, pcm):
         w.writeframes(pcm)
 
 
-def prepare(archive, cv6, audit, output):
+def prepare(archive, cv6, audit, output, *, limit=32, speaker_cap=2):
     refs = read_json(cv6 / "references.json")
     en_test = {r["source_file"] for r in refs if r.get("language") == "en"
                and r.get("source") == "common_voice_spontaneous_6.0"}
@@ -176,16 +176,16 @@ def prepare(archive, cv6, audit, output):
                 stats["excluded_id"] += 1
                 continue
             eligible.append(r)
-        # 32 коротких кандидата, до двух на исходную группу; декодируем в порядке tar.
+        # Ограничиваем вклад диктора, декодируем в порядке tar.
         eligible.sort(key=lambda r: (r["seconds"] > 3.5, len(r["text"].split()) > 4,
                                     sha((SEED + r["name"]).encode())))
         chosen, per_client = [], Counter()
         for r in eligible:
-            if per_client[r["client"]] >= 2:
+            if per_client[r["client"]] >= speaker_cap:
                 continue
             per_client[r["client"]] += 1
             chosen.append(r)
-            if len(chosen) == 32:
+            if len(chosen) == limit:
                 break
         accepted = []
         seen = set()
