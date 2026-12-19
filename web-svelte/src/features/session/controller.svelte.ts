@@ -32,8 +32,13 @@ export class SessionController {
   }
   cancelCapture(){this.audio.stopCapture()}
   async sendRecording(){
-    const rec=await this.audio.take();if(!rec||rec.generation!==this.generation||this.request?.id!==rec.id)return;
-    const r=this.request,epoch=this.epoch;this.request=null;
+    const rec=await this.audio.take();
+    // Capture the active request after the asynchronous audio flush.
+    // Both the id and generation must still match; a paused/expired request
+    // must not be sent or restored from a stale recording.
+    const r=this.request,epoch=this.epoch;
+    if(!rec||!r||rec.generation!==this.generation||r.id!==rec.id)return;
+    this.request=null;
     try{const data=pcm16(rec);if(data.byteLength<3200){this.restore(r,epoch);this.hooks.error('Запись слишком короткая. Удерживай микрофон и попробуй снова.');return}
       await this.hooks.api.send('/api/voice?id='+rec.id+'&generation='+rec.generation,{method:'POST',body:data,headers:{'Content-Type':'application/octet-stream'}})
     }catch(e){this.hooks.error(message(e));this.restore(r,epoch)}

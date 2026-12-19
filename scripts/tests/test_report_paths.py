@@ -18,11 +18,11 @@ class ReportPathTests(unittest.TestCase):
 
     def test_source_path_rejected_and_external_allowed(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "project"
+            root = Path(tmp).resolve() / "project"
             with patch.object(report_paths, "ROOT", root), patch.object(report_paths, "REPORTS", root / "reports"):
                 report = root / "reports" / "result.json"
                 self.assertEqual(report_paths.resolve_report_path(report), report)
-                external = Path(tmp) / "external.json"
+                external = Path(tmp).resolve() / "external.json"
                 self.assertEqual(report_paths.resolve_report_path(external), external)
                 for bad in (root, root / "course" / "audit.json", root / "reports" / ".." / "README.md"):
                     with self.assertRaises(ValueError):

@@ -1,7 +1,11 @@
 <script lang="ts">
+import {untrack} from 'svelte';
 import type {Request} from '../../shared/protocol';import type {SessionController} from './controller.svelte.js';import {replyOptions,createLessonDraft} from './presentation.js';import Icon from '../../shared/Icon.svelte';
 let {session,request,draft,questions}:{session:SessionController;request:Request;draft:ReturnType<typeof createLessonDraft>;questions:ReturnType<typeof createLessonDraft>}=$props();
-let value=$state(draft.read(session.generation,request,session.writingTask));let question=$state(questions.read(session.generation,request));let mode=$derived(replyOptions(request,session.replyMode));let busy=$derived(session.controlPending||session.recording);
+// Lesson.svelte keys this component by generation and request ID.
+// Restore each new request's draft once; do not overwrite typing on status changes.
+let value=$state(untrack(()=>draft.read(session.generation,request,session.writingTask)));
+let question=$state(untrack(()=>questions.read(session.generation,request)));let mode=$derived(replyOptions(request,session.replyMode));let busy=$derived(session.controlPending||session.recording);
 const labels:Record<string,string>={continue:'Продолжить',answer:'Отправить',skip:'Пропустить',replay:'Повторить аудио',question:'Спросить голосом',question_text:'Спросить текстом',confirm:'Подтвердить',discard:'Перезаписать',defer:'Отложить до конца урока',accept_model:'Продолжить без повтора',written_rehearsal:'Ответить текстом',stop:'Закончить',talk:'Поговорить',retry:'Повторить',retry_request:'Повторить запрос',more:'Подробнее',dictate:'Ответить голосом'};
 let confirming=$derived(request.kind==='confirm');let inputNeeded=$derived(confirming||(['answer','guided_answer'].includes(request.kind)&&!session.options.length));let choices=$derived(['answer','guided_answer','free_topic'].includes(request.kind)&&session.options.length>0&&request.actions.includes('answer'));
 let actions=$derived(request.actions.filter(a=>!(a==='answer'&&session.options.length)&&!(request.actions.includes('question_text')&&['question','question_text'].includes(a))));
