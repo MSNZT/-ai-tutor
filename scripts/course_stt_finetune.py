@@ -34,6 +34,7 @@ LAST_LAYERS = 8
 TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj")
 MAX_SECONDS = 8
 STEPS = 2
+ADAPTER_FORMAT = "ai-tutor-mlx-lora-v1"
 
 
 def sha(data):
@@ -230,6 +231,45 @@ def prepare(archive, cv6, audit, output):
     print(f"CV6 EN: {counts}; подготовлено {len(accepted)}, для smoke: {len(selected)}", flush=True)
 
 
+def validate_prepared(output, cv6):
+    """Повторный smoke на уже подготовленной локальной панели, без чтения tar."""
+    summary = read_json(output / "data-summary.json")
+    previous = read_json(output / "share.json")
+    if (previous.get("revision") != REVISION or previous.get("purpose") != "engineering_smoke"
+            or previous.get("status") not in {"blocked", "prepared_only", "incomplete"}
+            or previous.get("data") != summary):
+        raise ValueError("Нет незавершённого ранее подготовленного smoke")
+    if summary.get("archive_sha256") != read_json(cv6 / "sources.json").get("en", {}).get("sha256"):
+        raise ValueError("Источник ранее подготовленного CV6 изменён")
+    rows = read_json(output / "train.LOCAL.json")
+    smoke = read_json(output / "smoke.LOCAL.json")
+    if not 4 <= len(rows) <= 32 or len(rows) != summary.get("prepared") or len(smoke) != 4:
+        raise ValueError("Некорректный размер подготовленного smoke")
+    by_id, digests = {}, set()
+    for row in rows:
+        path = Path(row["audio"]).resolve()
+        expected_id = "train-cv6-en-" + sha(row["source_file"].encode())[:18]
+        if (row["id"] != expected_id or row["id"] in by_id or row["sha256"] in digests
+                or row["split"] != "train" or row["language"] != "en"
+                or row["source"] != "common_voice_spontaneous_6.0" or row["license"] != "CC0-1.0"
+                or not usable_en(row["text"]) or not row["group"]
+                or path != (output / "audio" / (expected_id + ".wav")).resolve()):
+            raise ValueError("Нарушена подготовленная train-панель")
+        with wave.open(str(path), "rb") as w:
+            if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, RATE):
+                raise ValueError("Неверный формат подготовленного WAV")
+            pcm = w.readframes(w.getnframes())
+        if (sha(pcm) != row["sha256"] or not .25 <= len(pcm) / (2 * RATE) <= MAX_SECONDS
+                or len(pcm) / (2 * RATE) != row["seconds"]):
+            raise ValueError("Подготовленное аудио изменилось")
+        by_id[row["id"]] = row
+        digests.add(row["sha256"])
+    if (any(by_id.get(r["id"]) != r for r in smoke)
+            or len({r["group"] for r in smoke}) != 4):
+        raise ValueError("Smoke больше не соответствует четырём train-дикторам")
+    return summary
+
+
 def answer_tokens(prompt_ids, target_ids):
     """Causal LM: логит последнего токена prompt предсказывает первый токен target."""
     if not prompt_ids or len(target_ids) < 2:
@@ -259,12 +299,45 @@ def acquire_model():
     return model, versions
 
 
-def inject(model):
+def native_lora_class():
+    """LoRA без MLX-LM: базовая линейная проекция остаётся в исходном формате."""
     import mlx.core as mx
     import mlx.nn as nn
-    from mlx.utils import tree_flatten
-    from mlx_lm.tuner.lora import LoRALinear
 
+    class NativeLoRALinear(nn.Module):
+        def __init__(self, base, rank=RANK):
+            super().__init__()
+            if not isinstance(base, (nn.Linear, nn.QuantizedLinear)):
+                raise RuntimeError("Неизвестный тип проекции Qwen")
+            out_dim, in_dim = base.weight.shape
+            if isinstance(base, nn.QuantizedLinear):
+                # Сжатые uint32 веса: scale на группу исходных входных признаков.
+                in_dim = base.scales.shape[-1] * base.group_size
+                if base.weight.shape[-1] * 32 != in_dim * base.bits:
+                    raise RuntimeError("Несовместимая упаковка quantized linear")
+            self.linear = base
+            bound = 1. / math.sqrt(in_dim)
+            self.lora_a = mx.random.uniform(low=-bound, high=bound,
+                                            shape=(in_dim, rank), dtype=mx.float32)
+            self.lora_b = mx.zeros((rank, out_dim), dtype=mx.float32)
+            self._enabled = True
+
+        def __call__(self, x):
+            y = self.linear(x)
+            if not self._enabled:
+                return y
+            # FP32 небольшая trainable ветвь; исходные веса не деквантуем.
+            delta = (x.astype(mx.float32) @ self.lora_a) @ self.lora_b
+            return y + delta.astype(y.dtype)
+
+    return NativeLoRALinear
+
+
+def inject(model):
+    import mlx.core as mx
+    from mlx.utils import tree_flatten
+
+    adapter_class = native_lora_class()
     layers = model.model.layers
     if len(layers) < LAST_LAYERS:
         raise RuntimeError("Не найдены слои декодера Qwen")
@@ -273,10 +346,7 @@ def inject(model):
     for layer in layers[-LAST_LAYERS:]:
         for name in TARGETS:
             base = getattr(layer.self_attn, name)
-            if not isinstance(base, (nn.Linear, nn.QuantizedLinear)):
-                raise RuntimeError("Неизвестный тип проекции Qwen")
-            adapter = LoRALinear.from_base(base, r=RANK, dropout=0., scale=1.)
-            setattr(layer.self_attn, name, adapter)
+            setattr(layer.self_attn, name, adapter_class(base))
             replaced += 1
     model.freeze()
     for layer in layers[-LAST_LAYERS:]:
@@ -287,6 +357,12 @@ def inject(model):
         raise RuntimeError("Не удалось заморозить базовые веса")
     mx.eval(params)
     return params
+
+
+def set_adapter_enabled(model, enabled):
+    for layer in model.model.layers[-LAST_LAYERS:]:
+        for name in TARGETS:
+            getattr(layer.self_attn, name)._enabled = enabled
 
 
 def make_example(model, row):
@@ -398,15 +474,23 @@ def train(output):
     if changed == 0:
         raise RuntimeError("Оптимизатор не изменил ни одного LoRA B")
     model.eval()
+    # Отключение на том же объекте обязано восстановить baseline; это
+    # техническая проверка обратимости для будущих языковых адаптеров.
+    set_adapter_enabled(model, False)
+    disabled_loss = float(loss_fn(model, example).item())
+    set_adapter_enabled(model, True)
+    if not math.isfinite(disabled_loss) or abs(disabled_loss - base_loss) > .01:
+        raise RuntimeError("Отключение LoRA не вернуло исходный loss")
     saved_loss = float(loss_fn(model, example).item())
     if not math.isfinite(saved_loss):
         raise RuntimeError("Не конечный loss после LoRA")
     dst = output / "adapters.safetensors"
     mx.save_safetensors(str(dst), final)
     write_json(output / "train-result.json", dict(revision=REVISION, versions=versions,
-              mlx_lm=importlib.metadata.version("mlx-lm"), rank=RANK, last_layers=LAST_LAYERS,
+              adapter_format=ADAPTER_FORMAT, rank=RANK, last_layers=LAST_LAYERS,
               targets=list(TARGETS), scale=1., learning_rate=3e-5, steps=STEPS, losses=losses,
-              base_loss=base_loss, zero_adapter_loss=zero_loss, saved_loss=saved_loss,
+              base_loss=base_loss, zero_adapter_loss=zero_loss, disabled_adapter_loss=disabled_loss,
+              saved_loss=saved_loss,
               forward_max_difference=forward_error, changed_lora_b=changed,
               tensors=len(final), trainable_parameters=sum(v.size for v in final.values()),
               adapter_sha256=sha(dst.read_bytes()), seconds=round(time.monotonic()-started, 3), **usage(mx)))
@@ -418,7 +502,9 @@ def reload_adapter(output):
 
     meta = read_json(output / "train-result.json")
     dst = output / "adapters.safetensors"
-    if meta["revision"] != REVISION or sha(dst.read_bytes()) != meta["adapter_sha256"]:
+    if (meta["revision"] != REVISION or meta.get("adapter_format") != ADAPTER_FORMAT
+            or meta.get("rank") != RANK or meta.get("last_layers") != LAST_LAYERS
+            or meta.get("targets") != list(TARGETS) or sha(dst.read_bytes()) != meta["adapter_sha256"]):
         raise RuntimeError("Адаптер не соответствует smoke")
     model, versions = acquire_model()
     params = inject(model)
@@ -454,21 +540,32 @@ def main():
     p.add_argument("--audit", type=Path, default=AUDIT)
     p.add_argument("--output", type=Path)
     p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--resume", action="store_true", help="Повторить обучение на ранее подготовленных WAV; нужен --output")
     p.add_argument("--phase", choices=("train", "reload"), help=argparse.SUPPRESS)
     a = p.parse_args()
+    if a.resume and (not a.output or a.prepare_only or a.phase):
+        p.error("--resume требует --output и несовместим с --prepare-only/--phase")
     output = resolve_report_path(a.output or new_report_path("stt-finetune", ""))
     if a.phase:
         if not output.is_dir() or not (output / "smoke.LOCAL.json").is_file():
             raise SystemExit("Нет подготовленного набора smoke")
         (train if a.phase == "train" else reload_adapter)(output)
         return
-    output.mkdir(parents=True, exist_ok=False)
+    # При неверном --resume не перезаписываем прежние отчёты.
+    prepared = validate_prepared(output, a.cv6.expanduser()) if a.resume else None
+    if not a.resume:
+        output.mkdir(parents=True, exist_ok=False)
     print("Отчёты:", output, flush=True)
     report = {"revision": REVISION, "product_switch": False, "purpose": "engineering_smoke",
               "status": "incomplete"}
     try:
-        prepare(a.archive.expanduser(), a.cv6.expanduser(), a.audit.expanduser(), output)
-        report["data"] = read_json(output / "data-summary.json")
+        if prepared is None:
+            prepare(a.archive.expanduser(), a.cv6.expanduser(), a.audit.expanduser(), output)
+            report["data"] = read_json(output / "data-summary.json")
+        else:
+            report["data"] = prepared
+            report["reused_prepared"] = True
+            print("Повторно использованы проверенные WAV:", prepared["prepared"], flush=True)
         if a.prepare_only:
             report["status"] = "prepared_only"
             return
