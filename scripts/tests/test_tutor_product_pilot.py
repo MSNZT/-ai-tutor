@@ -90,6 +90,99 @@ class TutorPilotTests(unittest.TestCase):
         self.assertEqual(lesson.review_mismatch(response,{"text":"Hello there","transcript_reviewed":False}),"Hello there")
         lesson.host.port.ask.assert_called_once()
 
+    def _speech_recovery_lesson(self):
+        plan,original=fixture()
+        step={**original,"cue":"I am Sam.","accept":["i am sam"],
+              "instruction":"Послушай и повтори."}
+        lesson={"id":"greet","title":"Знакомство","goal":"Представиться","steps":[step]}
+        plan.steps[step["id"]]=(lesson,step)
+        plan.lessons=[lesson]
+        runtime=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
+        runtime.planner=SimpleNamespace(plan=plan,phonetic_memory=Mock(),adaptation=Mock(),
+                                        pedagogical_memory=Mock(),observe=Mock(return_value=True))
+        runtime.planner.phonetic_memory.reminder.return_value=None
+        runtime.planner.pedagogical_memory.load.return_value={}
+        runtime.tutor_context=TutorContext()
+        runtime.host=Mock()
+        runtime.host.level="A0"
+        runtime.host.assisted=False
+        runtime.step_presentation={}
+        runtime.phonetic_reminders=set()
+        runtime.prompt=Mock()
+        runtime.acoustic_feedback=Mock(return_value="")
+        runtime.complete_step=Mock(return_value=True)
+        return runtime,lesson,step
+
+    def test_unreviewed_order_and_missing_capture_share_retry_budget(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        runtime.capture=Mock(side_effect=[
+            {"text":"Am I Sam?","confirmed":True,"transcript_reviewed":False},
+            None,
+            {"text":"M I Sam","confirmed":True,"transcript_reviewed":False},
+        ])
+        self.assertFalse(runtime.step(lesson,step))
+        self.assertEqual(runtime.capture.call_count,3)
+        runtime.prompt.assert_called_once_with(step)
+        runtime.host.port.ask.assert_not_called()
+        runtime.host.evaluate.assert_not_called()
+        runtime.planner.observe.assert_not_called()
+        runtime.planner.adaptation.note.assert_not_called()
+        runtime.planner.pedagogical_memory.save.assert_not_called()
+        runtime.complete_step.assert_not_called()
+        self.assertFalse(runtime.tutor_context.assisted)
+        self.assertEqual(runtime.tutor_context.attempts,0)
+        self.assertEqual(runtime.tutor_context.failed_attempts,0)
+        self.assertEqual(runtime.tutor_context.turns,[])
+        runtime.host.speak.assert_called_once_with("Не удалось расслышать. Повтори, пожалуйста.")
+
+    def test_success_after_asr_recovery_remains_unassisted(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        runtime.capture=Mock(side_effect=[
+            {"text":"M I Sam","confirmed":True,"transcript_reviewed":False},
+            {"text":"I am Sam.","confirmed":True,"transcript_reviewed":False},
+        ])
+        with patch("course.guided_desktop.success_feedback",return_value="Верно!"):
+            self.assertTrue(runtime.step(lesson,step))
+        runtime.planner.observe.assert_called_once_with(step["id"],transcript="I am Sam.",
+            confirmed=True,assisted=False,transcript_reviewed=False,queue_reply=True)
+        runtime.planner.adaptation.note.assert_not_called()
+        self.assertEqual(runtime.tutor_context.attempts,1)
+        self.assertEqual(runtime.tutor_context.failed_attempts,0)
+        self.assertEqual(runtime.tutor_context.turns,[{"role":"learner","text":"I am Sam."}])
+
+    def test_reviewed_word_order_mismatch_is_actual_learning_signal(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        runtime.host.provider=SimpleNamespace(evaluate=None)
+        runtime.planner.pedagogical_memory.relevant_history.return_value={}
+        runtime.capture=Mock(side_effect=[
+            {"text":"Am I Sam?","confirmed":True,"transcript_reviewed":True},
+            {"text":"I am Sam.","confirmed":True,"transcript_reviewed":True},
+        ])
+        with patch("course.guided_desktop.success_feedback",return_value="Верно!"):
+            self.assertTrue(runtime.step(lesson,step))
+        runtime.planner.adaptation.note.assert_called_once_with(step["id"],"verified_mismatch",
+            confirmed=True,response="Am I Sam?",transcript_reviewed=True)
+        runtime.planner.observe.assert_called_once_with(step["id"],transcript="I am Sam.",
+            confirmed=True,assisted=True,transcript_reviewed=True,queue_reply=True)
+        self.assertEqual(runtime.tutor_context.failed_attempts,1)
+        self.assertIn("В этой фразе важен порядок слов. Послушай образец ещё раз.",
+                      [c.args[0] for c in runtime.host.speak.call_args_list])
+
+    def test_retry_does_not_absorb_questions_forms_or_confirmed_answers(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        for text in ("I am Sam.","I'm Sam.","Как это перевести?", "Не помню",
+                     "Why do we use am?", "Повтори аудио", "Skip"):
+            with self.subTest(text=text):
+                self.assertFalse(runtime.unreviewed_imitation_retry(step,
+                    {"text":text,"transcript_reviewed":False}))
+        self.assertFalse(runtime.unreviewed_imitation_retry(step,
+            {"text":"Am I Sam?","transcript_reviewed":True}))
+        self.assertFalse(runtime.unreviewed_imitation_retry({**step,"kind":"respond"},
+            {"text":"Am I Sam?","transcript_reviewed":False}))
+        runtime.tutor_context.clarifying_question="Что непонятно?"
+        self.assertFalse(runtime.unreviewed_imitation_retry(step,
+            {"text":"M I Sam","transcript_reviewed":False}))
+
     def test_language_question_uses_provider_and_audible_model(self):
         plan,step=fixture()
         provider=Mock(return_value=json.dumps({"reply":"Можно сказать Hello. Hi — более неформальное приветствие.","next_action":"resume"},ensure_ascii=False))

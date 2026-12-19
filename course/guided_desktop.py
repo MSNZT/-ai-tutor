@@ -553,6 +553,45 @@ class GuidedDesktopLesson:
                 self.play_hidden(step)
         return self.pending("Сделаем паузу. Этот шаг сохранён.")
 
+    def unreviewed_imitation_retry(self,step,sample):
+        """A provisional short imitation is not a verified learner error.
+
+        This is a pedagogical decision, never an ASR confidence estimate.
+        Keep real questions, navigation, exact matches and form variants
+        on their existing routes. No expected text reaches the recognizer.
+        """
+        if (sample.get("transcript_reviewed") is not False or step["kind"]!="model"
+                or spelling_task(step) or self.tutor_context.practice_model
+                or self.tutor_context.clarifying_question):
+            return False
+        text=sample["text"]
+        if (self.planner.plan.matches(step,text) or equivalent_model(step,text)
+                or input_issue(text) or russian_turn(text) or plain_help(text)
+                or explicit_language_question(text) or speech_intent(text)!="answer"):
+            return False
+        return (reordered_imitation(step,text) or
+                (short_model_phrase(step["cue"]) and short_model_phrase(text)))
+
+    def recover_capture(self,misses,*,imitation=False):
+        """Bound consecutive capture failures without grading or replaying a model.
+
+        Speak outside TutorContext: a transport/ASR problem is not an
+        explanation, mistake, help request, or turn about course material.
+        """
+        if imitation:
+            self.host.event("short_model_asr","ungraded",repeated=misses>1)
+        if misses>=3:
+            return self.pending("Не удалось надёжно распознать ответ. Эта запись не оценена.")
+        message=("Не удалось расслышать. Повтори, пожалуйста." if misses==1 else
+                 "Можешь попробовать ещё раз или спросить меня об этой фразе.")
+        if imitation:
+            self.host.speak(message)
+        else:
+            # Empty input can also be cancellation at the existing transport
+            # boundary. Do not start unsolicited audio in that case.
+            self.host.emit("notice",text="Не удалось распознать ответ. Можно повторить или задать вопрос.")
+        return True
+
     def review_mismatch(self,step,sample,*,plan=None,review=False):
         """Review the actual ASR output, never suggest an expected transcript."""
         plan=self.planner.plan if plan is None else plan
@@ -741,7 +780,7 @@ class GuidedDesktopLesson:
         self.prompt(step)
         # Historical counters guide explanation; retry budgets are per visit.
         unsuccessful=0
-        empty=0
+        capture_misses=0
         questions=0
         spelling_misses=0
         short_model_misses=0
@@ -751,24 +790,25 @@ class GuidedDesktopLesson:
             h.port.checkpoint()
             sample=self.capture(step,interactive=True)
             if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str) or not sample["text"].strip():
-                empty+=1
-                if empty>=3:
-                    return self.pending("Не удалось распознать ответ. Можно попробовать ещё раз или сохранить задание на потом.")
-                h.emit("notice",text="Не удалось распознать ответ. Попробуй ещё раз.")
+                capture_misses+=1
+                if not self.recover_capture(capture_misses):
+                    return False
                 continue
-            empty=0
             if sample.get("input_mode")=="question":
+                capture_misses=0
                 self.support_question(lesson,step,sample["text"],
                                       dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
                                       reviewed_help=True)
                 continue
             if (h.level=="A0" and explicit_language_question(sample["text"]) and not self.planner.plan.matches(step,sample["text"])
                     and not role_language_intent(step,sample["text"])):
+                capture_misses=0
                 self.support_question(lesson,step,sample["text"],
                     dialogue_cue=step["cue"] if step["kind"] in ("model","respond","personal") else "",
                     reviewed_help=sample.get("input_mode")=="written" or sample.get("transcript_reviewed") is True)
                 continue
             if sample.get("input_mode")=="written":
+                capture_misses=0
                 text=sample["text"]
                 issue=input_issue(text)
                 if issue and not self.planner.plan.matches(step,text):
@@ -809,9 +849,20 @@ class GuidedDesktopLesson:
                 # become speech credit through a provider verdict.
                 h.emit("notice",text="Этот вариант пока не подтверждён. Попробуй знакомую формулировку, ответь голосом или объясни своими словами, что вызывает трудность.")
                 continue
+            # Handle known ambiguous imitation shapes before counters,
+            # history, semantic evaluation or transcript confirmation.
+            if self.unreviewed_imitation_retry(step,sample):
+                capture_misses+=1
+                if not self.recover_capture(capture_misses,imitation=True):
+                    return False
+                continue
             text=self.review_mismatch(step,sample)
             if text is None:
+                # The learner explicitly discarded a displayed transcript.
+                # This is not a failed answer or a reason to interrupt them.
+                capture_misses=0
                 continue
+            capture_misses=0
             issue=input_issue(text)
             if issue and not self.planner.plan.matches(step,text):
                 self.scope_notice(issue)
@@ -954,11 +1005,16 @@ class GuidedDesktopLesson:
                 # The model is already presented. Explain the difference in
                 # word order without converting an ASR guess into a grade.
                 short_model_misses+=1
+                if sample.get("transcript_reviewed") is True:
+                    self.tutor_context.failed_attempts+=1
+                    self.planner.adaptation.note(step["id"],"verified_mismatch",confirmed=True,
+                                                 response=text,transcript_reviewed=True)
                 self.mark_assisted()
-                h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
+                if sample.get("transcript_reviewed") is not True:
+                    h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
                 if short_model_misses>=3:
                     return self.pending("Можно повторить образец ещё раз или продолжить позже без оценки этой записи.")
-                guidance="В этой фразе важен порядок слов: "+step["cue"]
+                guidance="В этой фразе важен порядок слов. Послушай образец ещё раз."
                 if callable(getattr(h.provider,"evaluate",None)):
                     try:
                         decision=decide(h.evaluate,lesson=lesson,step=step,text=text,
@@ -971,17 +1027,25 @@ class GuidedDesktopLesson:
                     except Exception:
                         pass
                 self.say(("Если я правильно расслышал: " if sample.get("transcript_reviewed") is False else "")+guidance)
-                self.say(step["cue"])
+                # The provider may already include the spoken model.
+                if step["cue"].strip(" .!?").casefold() not in guidance.casefold():
+                    self.say(step["cue"])
                 continue
             if (step["kind"]=="model" and route=="semantic" and intent=="answer"
                     and not russian_turn(text) and not self.tutor_context.clarifying_question
                     and short_model_phrase(step["cue"]) and short_model_phrase(text)):
                 short_model_misses+=1
-                h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
-                if short_model_misses>=3:
-                    return self.pending("Не удалось уверенно проверить повторение. Можно ещё раз послушать пример или продолжить без проверки произношения.")
+                if sample.get("transcript_reviewed") is True:
+                    self.tutor_context.failed_attempts+=1
+                    self.planner.adaptation.note(step["id"],"verified_mismatch",confirmed=True,
+                                                 response=text,transcript_reviewed=True)
+                else:
+                    h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
                 self.mark_assisted()
-                self.say("Распознавание не совпало с образцом. Это ещё не означает ошибку произношения. Послушай пример и повтори.")
+                if short_model_misses>=3:
+                    return self.pending("Можно ещё раз послушать образец или продолжить без проверки произношения.")
+                self.say("Сейчас повторим именно эту фразу." if sample.get("transcript_reviewed") is True else
+                         "Не удалось уверенно сверить повторение. Послушай пример ещё раз.")
                 self.say(step["cue"])
                 continue
             # One semantic tutor decision for nonmatching answers and
