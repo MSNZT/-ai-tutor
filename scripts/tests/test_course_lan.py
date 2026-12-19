@@ -119,15 +119,13 @@ class NetworkTests(unittest.TestCase):
         self.status(401,"/api/dashboard",token=None)
         self.status(401,"/ui/other.json",token=None)
 
-    def test_explicit_voice_language_bound_to_pcm_not_answer(self):
+    def test_legacy_client_language_parameter_cannot_select_decoder(self):
         self.worker.emit({"event":"request","kind":"remote_capture","id":9,
                           "actions":["upload","discard"],"max_seconds":2})
         pcm=b"\x04\x00"*1600
-        self.status(400,"/api/voice?id=9&generation=1&language_mode=es",pcm)
-        self.assertEqual(self.worker.process.stdin.getvalue(),"")
         self.assertTrue(json.loads(self.request("/api/voice?id=9&generation=1&language_mode=en",pcm))["ok"])
         sent=json.loads(self.worker.process.stdin.getvalue())
-        self.assertRegex(sent["text"],r"^[a-f0-9]{32}\.en\.pcm$")
+        self.assertRegex(sent["text"],r"^[a-f0-9]{32}\.pcm$")
         self.assertEqual((Path(self.temp.name)/sent["text"]).read_bytes(),pcm)
 
     def test_typed_reply_requires_explicit_request_capability(self):
@@ -228,17 +226,6 @@ class ShutdownTests(unittest.TestCase):
             self.assertFalse(Path(spool.name).exists())
 
 class RemoteTests(unittest.TestCase):
-    def test_remote_language_mode_and_capture_cleanup(self):
-        class Port:
-            def ask(self,*args,**kwargs):return "upload","a"*32+".en.pcm"
-        with tempfile.TemporaryDirectory() as d:
-            path=Path(d)/("a"*32+".en.pcm")
-            path.write_bytes(b"\x01\x00"*100)
-            result=RemoteAudio(Port(),d,2).capture()
-            self.assertEqual(result["language_mode"],"en")
-            self.assertEqual(len(result["pcm"]),100)
-            self.assertFalse(path.exists())
-
     def test_typed_reply_does_not_open_pcm(self):
         class Port:
             def ask(self,kind,actions,**payload):

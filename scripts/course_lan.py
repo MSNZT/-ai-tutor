@@ -199,7 +199,7 @@ class Worker:
             self.request=None
             self.last_seen=time.monotonic()
 
-    def upload(self,token,raw,*,generation=None,language_mode="auto"):
+    def upload(self,token,raw,*,generation=None):
         with self.condition:
             self._require_generation(generation)
             request=self.request
@@ -207,9 +207,7 @@ class Worker:
                 raise ValueError("Запись больше не ожидается.")
             if not 0<len(raw)<=min(MAX_PCM,request["max_seconds"]*32000) or len(raw)%2:
                 raise ValueError("Invalid PCM size")
-            if language_mode not in ("auto","en","ru"):
-                raise ValueError("Некорректный язык записи.")
-            name=secrets.token_hex(16)+("" if language_mode=="auto" else "."+language_mode)+".pcm"
+            name=secrets.token_hex(16)+".pcm"
             path=Path(self.spool.name)/name
             with path.open("xb") as f:f.write(raw)
             try:self._send({"action":"upload","id":token,"text":name})
@@ -400,9 +398,7 @@ class Handler(BaseHTTPRequestHandler):
                     if not isinstance(msg,dict) or set(msg)!={"answers"}:raise ValueError("Некорректная проверка уровня.")
                     return self.reply(200,recommend(msg["answers"]))
                 if path=="/api/voice":
-                    modes=params.get("language_mode",["auto"])
-                    if len(modes)!=1:raise ValueError("Некорректный язык записи.")
-                    w.upload(int(params["id"][0]),self.body(MAX_PCM),generation=int(params["generation"][0]),language_mode=modes[0]);return self.reply(200,{"ok":True})
+                    w.upload(int(params["id"][0]),self.body(MAX_PCM),generation=int(params["generation"][0]));return self.reply(200,{"ok":True})
                 if path=="/api/vocabulary":
                     msg=strict_json(self.body(65536))
                     if not isinstance(msg,dict) or set(msg)-{"action","profile_id","card_id","rating"}:raise ValueError("Invalid vocabulary request")

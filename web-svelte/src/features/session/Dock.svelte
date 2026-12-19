@@ -17,10 +17,7 @@ onMount(()=>{hold=bindHoldMic(mic,{manual:()=>prefs.manual_send,recording:()=>se
 </script>
 <footer class="lesson-dock" hidden={compact} aria-label="Запись голоса">
 <div class="record-controls">
-  <div class="record-side">{#if locked}<button class="dock-cancel" disabled={session.sending} onclick={()=>hold?.cancel()}>Отмена</button>{:else if session.recording&&prefs.manual_send}<span class:armed={gesture==='cancel'}>↓ Отмена</span>{:else if ready&&!session.sending}
-    <select class="capture-language" bind:value={session.captureLanguage} aria-label="Язык распознавания" title="Авто — русский и английский; EN — английская речь; RU — русская речь">
-      <option value="auto">Авто</option><option value="en">EN</option><option value="ru">RU</option>
-    </select>{/if}</div>
+  <div class="record-side">{#if locked}<button class="dock-cancel" disabled={session.sending} onclick={()=>hold?.cancel()}>Отмена</button>{:else if session.recording&&prefs.manual_send}<span class:armed={gesture==='cancel'}>↓ Отмена</span>{/if}</div>
   <button bind:this={mic} class:recording={session.recording} class:cancel-armed={gesture==='cancel'} class="dock-mic" aria-label={locked?'Отправить запись':caption} disabled={!ready||session.sending}><Icon name={locked?'send':'mic'} size={28}/></button>
   <div class="record-side">{#if locked}<span class="lock-status"><Icon name="lock" size={17}/> Закреплена</span>{:else if session.recording&&prefs.manual_send}<span>↑ Закрепить</span>{/if}</div>
 </div>
