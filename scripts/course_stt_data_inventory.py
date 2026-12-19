@@ -55,9 +55,9 @@ def classify(text, lang):
     return category, " ".join(w.casefold().replace("’", "'") for w in words)
 
 
-def fetch(cache, key):
-    url = BASE + FILES[key]
-    path = cache / Path(FILES[key]).name
+def fetch(cache, key, *, files=FILES):
+    url = BASE + files[key]
+    path = cache / Path(files[key]).name
     if not path.exists():
         tmp = path.with_suffix(path.suffix + ".part")
         print(f"Метаданные: {url}", flush=True)
