@@ -10,7 +10,7 @@ import secrets
 from time import perf_counter
 import wave
 
-NAME=re.compile(r"[a-f0-9]{32}\.(?:wav|pcm)\Z")
+NAME=re.compile(r"[a-f0-9]{32}(?:\.(en|ru))?\.pcm\Z")
 
 class RemoteAudio:
     def __init__(self,port,spool,limit,auto_send=False,silence_ms=2500):
@@ -30,7 +30,8 @@ class RemoteAudio:
             return {"input_mode":"written" if action=="answer_text" else "question","text":name.strip(),"confirmed":True}
         if action!="upload":return None
         import numpy as np
-        if not NAME.fullmatch(name) or not name.endswith(".pcm"):
+        match=NAME.fullmatch(name)
+        if not match:
             raise ValueError("Invalid remote capture name")
         path=self.spool/name
         if path.is_symlink():raise ValueError("Invalid remote capture path")
@@ -38,7 +39,8 @@ class RemoteAudio:
             raw=path.read_bytes()
             if not 0<len(raw)<=self.limit*32000 or len(raw)%2:
                 raise ValueError("Invalid remote PCM length")
-            return np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768.0
+            audio=np.frombuffer(raw,dtype="<i2").astype(np.float32)/32768.0
+            return {"pcm":audio,"language_mode":match[1]} if match[1] else audio
         finally:path.unlink(missing_ok=True)
 
     def play_wav(self,raw):

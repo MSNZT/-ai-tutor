@@ -124,6 +124,7 @@ class VoiceBranchIO:
         # PCM in memory. Confirm uncertain transcription, don't fake acoustic
         # evidence from a corrected transcript.
         self.capture_status="silence"
+        language_mode="auto"
         from ai_tutor.audio.processing import pcm16
         if self.remote_capture is not None:
             remote=self.remote_capture
@@ -134,6 +135,10 @@ class VoiceBranchIO:
                 # discard and typed questions. Completed audio stays cached.
                 if getattr(self,"resident_client",None) is not None:
                     self.io.cancel_warm()
+            if isinstance(raw,dict) and set(raw)=={"pcm","language_mode"}:
+                language_mode=raw["language_mode"]
+                if language_mode not in ("en","ru"):return None
+                raw=raw["pcm"]
             if isinstance(raw,dict):
                 mode=raw.get("input_mode")
                 if not ((mode=="written" and allow_text) or (mode=="question" and allow_question)):
@@ -169,16 +174,28 @@ class VoiceBranchIO:
         self.capture_status="unrecognized"
         from course_qwen_runtime import STTBackendError
         try:
-            result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
+            if language_mode=="auto":
+                result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en"))
+            elif getattr(self,"stt_backend","whisper-current") in ("qwen","whisper-auto"):
+                result=self.measure("stt",lambda:self.io.stt.recognize(raw,"en",language_mode=language_mode))
+            else:
+                # The explicitly configured legacy backend uses its normal
+                # public language attribute. Never replace the transcription.
+                recognizer=self.io.stt
+                previous=recognizer.language
+                try:
+                    recognizer.language=language_mode
+                    result=self.measure("stt",lambda:recognizer.transcribe(raw))
+                finally:recognizer.language=previous
         except STTBackendError:
             self.capture_status="technical_error"
             self.write("Распознавание временно недоступно; попытка остаётся открытой.")
             return None
         legacy=getattr(self,"stt_backend","whisper-current")=="whisper-current"
-        if legacy and self.guided_short:
+        if legacy and language_mode=="auto" and self.guided_short:
             from course.short_transcript import short_english_candidate
             result=short_english_candidate(self.io.stt,raw,result,self.measure)
-        if legacy and self.guided_spelling:
+        if legacy and language_mode=="auto" and self.guided_spelling:
             from course.short_transcript import spelling_candidate
             result=spelling_candidate(self.io.stt,raw,result,self.measure)
         text=result.text.strip() if result is not None else ""
@@ -190,7 +207,7 @@ class VoiceBranchIO:
                 self.write("Не удалось выполнить повтор распознавания. Попробуй ещё раз.")
             elif getattr(self.io.stt,"last_decode_status",None)=="unsupported_script":
                 self.capture_status="unsupported_script"
-                self.write("Не удалось разобрать речь на русском или английском. Попробуй ещё раз.")
+                self.write("Не удалось уверенно разобрать речь. Если говорил по-английски, выбери EN у микрофона и повтори.")
             else:
                 self.write("Не удалось распознать речь; попробуй ещё раз.")
             return None

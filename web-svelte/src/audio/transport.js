@@ -21,14 +21,14 @@ export function createAudio(onChange,onError){
   }
   function stopPlayback(){if(playSource){try{playSource.onended=null;playSource.stop()}catch{}playSource=null}}
   function release(){stopCapture();stopPlayback();if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
-  function start(r,generation,manual,onLimit){
+  function start(r,generation,manual,onLimit,languageMode="auto"){
     if(recording||!micStream)return false;
     stopPlayback();
     try{
       micStream.getTracks().forEach(t=>t.enabled=true);
       source=audioContext.createMediaStreamSource(micStream);worklet=new AudioWorkletNode(audioContext,"pcm-capture");mutedGain=audioContext.createGain();mutedGain.gain.value=0;
       source.connect(worklet);worklet.connect(mutedGain);mutedGain.connect(audioContext.destination);
-      const rec={id:r.id,generation,parts:[],frames:0,speech:false,lastVoice:0,rate:audioContext.sampleRate,max:r.max_seconds};recording=rec;
+      const rec={id:r.id,generation,languageMode,parts:[],frames:0,speech:false,lastVoice:0,rate:audioContext.sampleRate,max:r.max_seconds};recording=rec;
       worklet.port.onmessage=e=>{
         if(recording!==rec)return;
         if(e.data==="flushed"){rec.flushDone?.();return}

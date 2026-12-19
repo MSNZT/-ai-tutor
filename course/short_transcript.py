@@ -134,3 +134,19 @@ def short_model_phrase(text):
     word=r"[A-Za-z]+(?:['’-][A-Za-z]+)*"
     value=text.strip()
     return bool(re.fullmatch(word+r"(?:[,;]?\s+"+word+r"){0,2}[.!]?",value))
+
+def reordered_imitation(step,text):
+    """Same taught words in a different order, not an acoustic diagnosis.
+
+    Only an imitation with a displayed/spoken model is eligible. A different
+    lexical answer, question in an open task or partial phrase is not matched.
+    """
+    import re
+    from collections import Counter
+    if step.get("kind")!="model":return False
+    def tokens(value):
+        return re.findall(r"[a-z]+(?:'[a-z]+)?",value.lower().replace("’","'"))
+    heard=tokens(text)
+    model=tokens(step.get("cue",""))
+    if not 2<=len(heard)<=7 or re.search(r"[а-яё]",text,re.I):return False
+    return heard!=model and Counter(heard)==Counter(model)

@@ -103,6 +103,24 @@ class FreeTalkLogicTests(unittest.TestCase):
         self.assertIn("Hey",d.respond("Как ещё можно поздороваться?",lambda *args:'{"reply":"Можно сказать Hey.","action":"help"}').notice)
         self.assertEqual(d.count,0)
 
+    def test_cafe_adaptive_role_and_specific_clarification(self):
+        d=AdaptiveDialogueA0(topic("cafe"),{})
+        self.assertEqual(d.start().spoken,("What would you like?",))
+        self.assertEqual(d.respond("Tea please",lambda *args:'{"keys":["cafe_give"],"action":"continue"}').spoken,("Here you are.",))
+        self.assertEqual(d.respond("How much is it?",lambda *args:'{"keys":["five_pounds"],"action":"continue"}').spoken,("Five pounds.",))
+        help_turn=d.respond("ta?",lambda *args:'{"keys":[],"action":"clarify","help_ru":"Если я правильно расслышал, уточни, пожалуйста, что хочешь заказать."}')
+        self.assertIn("уточни",help_turn.notice)
+        self.assertEqual(d.count,2)
+        self.assertFalse(help_turn.finished)
+
+    def test_model_reordering_is_not_a_lexical_or_open_task_match(self):
+        from short_transcript import reordered_imitation
+        step={"kind":"model","cue":"I am Sam."}
+        self.assertTrue(reordered_imitation(step,"Am I Sam?"))
+        self.assertFalse(reordered_imitation(step,"I am Alex."))
+        self.assertFalse(reordered_imitation(step,"I am Sam."))
+        self.assertFalse(reordered_imitation({**step,"kind":"personal"},"Am I Sam?"))
+
     def test_explicit_english_metalinguistic_questions(self):
         from guided_tutor import explicit_language_question
         self.assertTrue(explicit_language_question("What does Hello mean?"))

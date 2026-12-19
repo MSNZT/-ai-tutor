@@ -5,7 +5,7 @@ no translation before modeling, no advance from silence or STT uncertainty.
 """
 if __package__:
     from .lesson_planner import input_mode,spoken_equivalent
-    from .short_transcript import spelling_task,short_model_phrase
+    from .short_transcript import spelling_task,short_model_phrase,reordered_imitation
     from .guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent,explicit_language_question
     from .desktop_protocol import SessionControl
     from .tutor_scope import input_issue,possible_dialogue_request
@@ -13,7 +13,7 @@ if __package__:
     from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 else:
     from lesson_planner import input_mode,spoken_equivalent
-    from short_transcript import spelling_task,short_model_phrase
+    from short_transcript import spelling_task,short_model_phrase,reordered_imitation
     from guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent,explicit_language_question
     from desktop_protocol import SessionControl
     from tutor_scope import input_issue,possible_dialogue_request
@@ -567,6 +567,8 @@ class GuidedDesktopLesson:
             # Questions/control in Russian are non-grading turns. Do not
             # force confirmation simply because the student used Russian.
             return sample["text"]
+        if not review and reordered_imitation(step,sample["text"]):
+            return sample["text"]
         if (not review and step["kind"]=="model" and not spelling_task(step)
                 and short_model_phrase(step["cue"]) and short_model_phrase(sample["text"])
                 and speech_intent(sample["text"])=="answer"):
@@ -947,6 +949,30 @@ class GuidedDesktopLesson:
             # A short imitation mismatch is not acoustic evidence. Keep
             # questions, navigation and help above; never turn a transcript
             # into an alleged mispronounced sound. Word pairs are included.
+            if (route=="semantic" and not self.tutor_context.clarifying_question
+                    and reordered_imitation(step,text)):
+                # The model is already presented. Explain the difference in
+                # word order without converting an ASR guess into a grade.
+                short_model_misses+=1
+                self.mark_assisted()
+                h.event("short_model_asr","ungraded",repeated=short_model_misses>1)
+                if short_model_misses>=3:
+                    return self.pending("Можно повторить образец ещё раз или продолжить позже без оценки этой записи.")
+                guidance="В этой фразе важен порядок слов: "+step["cue"]
+                if callable(getattr(h.provider,"evaluate",None)):
+                    try:
+                        decision=decide(h.evaluate,lesson=lesson,step=step,text=text,
+                                        history=self.tutor_context.turns,level=h.level,context=self.tutor_context)
+                        if (decision and decision["action"] in ("correct","help")
+                                and not decision.get("scope_redirect") and not decision.get("scope_defer")):
+                            guidance=decision["reply"]
+                    except SessionControl:
+                        raise
+                    except Exception:
+                        pass
+                self.say(("Если я правильно расслышал: " if sample.get("transcript_reviewed") is False else "")+guidance)
+                self.say(step["cue"])
+                continue
             if (step["kind"]=="model" and route=="semantic" and intent=="answer"
                     and not russian_turn(text) and not self.tutor_context.clarifying_question
                     and short_model_phrase(step["cue"]) and short_model_phrase(text)):

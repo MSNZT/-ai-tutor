@@ -259,7 +259,7 @@ def main():
                 def write(self,text):
                     if text.startswith("Фонемная подсказка"):
                         emit({"event":"phoneme","text":text})
-                    elif text.startswith(("Неуверенное распознавание","Распознавание временно недоступно")):
+                    elif text.startswith(("Неуверенное распознавание","Распознавание временно недоступно","Не удалось уверенно разобрать речь")):
                         emit({"event":"notice","text":text})
                 def transcript(self,text,automatic):
                     self.last_text=text
@@ -300,7 +300,7 @@ def main():
             stack.callback(io.close)
             lesson=DesktopLesson(session,provider,io,port,profile=profile,level=args.level,phase=phase,report=report,play=play_wav,hands_free=True,tutor_voice=args.tts_voice)
             lesson.replay_lesson=args.replay_lesson
-            lesson.free_followup=args.level=="A0" and not args.free_talk and not args.replay_lesson
+            lesson.free_followup=not args.free_talk and not args.replay_lesson
             if args.free_talk:
                 from course.free_talk_desktop import FreeTalkDesktop
                 FreeTalkDesktop(lesson).run()

@@ -1,7 +1,8 @@
 """Resident, offline Qwen STT subprocess, independent of the tutor/TTS venv.
 
-Only actual mono 16 kHz audio and an opaque sequence number cross the pipe.
-No answer key, hotwords, forced language, user database or cloud credentials.
+Only mono 16 kHz audio, an opaque sequence number and optionally an explicitly
+selected language profile cross the pipe. No answer key, hotwords, task, user
+database or cloud credentials.
 The worker uses the pinned configuration selected by the public STT benchmark.
 """
 import base64
@@ -30,8 +31,45 @@ MAX_REQUEST = ((MAX_BYTES + 2) // 3) * 4 + 1024
 MAX_REPLY = 65536
 MAX_TEXT = 16000
 # The paired RU/EN policy audit showed truncation with the old 128-token cap.
-# This is a ceiling, not a required output length; neutral first, mask only for unsupported scripts.
+# This is a ceiling, not a required output length; neutral first in Auto, with bounded language-recovery policy.
 MAX_GENERATION_TOKENS = 2048
+LANGUAGE_MODES = ("auto","en","ru")
+LANGUAGE_NAMES = {"en":"English","ru":"Russian"}
+PROFILE_LABELS = {"english","russian","en","ru"}
+MAX_CROSS_SCRIPT_SECONDS = 3.5
+
+def writing_scripts(text):
+    return {unicodedata.name(c,"").split(" ",1)[0] for c in unicodedata.normalize("NFC",text)
+            if unicodedata.category(c).startswith("L")}
+
+def outside_profile(reported):
+    label=str(reported or "").strip().casefold()
+    return bool(label and label not in PROFILE_LABELS)
+
+def retry_profile(text,reported,duration):
+    """Audio-derived policy only; never compare a hypothesis to an answer.
+    Real bilingual questions stay bilingual. Do not retry an empty decode.
+    A foreign language tag counts even for Latin/Cyrillic text.
+    """
+    if not text.strip():return None
+    if not supported_course_script(text) or outside_profile(reported):return "auto"
+    label=str(reported or "").strip().casefold()
+    scripts=writing_scripts(text)
+    if duration<=MAX_CROSS_SCRIPT_SECONDS:
+        if label in ("en","english") and scripts=={"CYRILLIC"}:return "en"
+        if label in ("ru","russian") and scripts=={"LATIN"}:return "ru"
+    return None
+
+def admissible_candidate(text,reported,mode):
+    if (not isinstance(text,str) or not text.strip() or len(text)>MAX_TEXT
+            or "\x00" in text or not supported_course_script(text) or outside_profile(reported)):
+        return False
+    if mode=="auto":return True
+    scripts=writing_scripts(text)
+    label=str(reported or "").strip().casefold()
+    return (not label or label in (mode,LANGUAGE_NAMES[mode].casefold())) and scripts<={
+        "LATIN" if mode=="en" else "CYRILLIC"}
+
 
 class STTBackendError(RuntimeError):
     """Technical failure, never an incorrect learner answer."""
@@ -55,7 +93,7 @@ def supported_course_script(text):
     Latin/Cyrillic is a script boundary, not a language classifier. Never
     transliterate or invent the target if the neutral decode is unusable.
     """
-    return all(not unicodedata.category(c).startswith("L")
+    return "\ufffd" not in text and all(not unicodedata.category(c).startswith("L")
                or unicodedata.name(c, "").startswith(("LATIN ", "CYRILLIC "))
                for c in unicodedata.normalize("NFC", text))
 
@@ -198,8 +236,9 @@ class QwenSTT:
             self.close()
             raise
 
-    def recognize(self, audio, target):
+    def recognize(self, audio, target, *, language_mode="auto"):
         import numpy as np
+        if language_mode not in LANGUAGE_MODES:raise ValueError("Invalid STT language mode")
         self.last_decode_status = "unrecognized"
         self.check()
         x = np.asarray(audio, dtype=np.float32)
@@ -216,7 +255,9 @@ class QwenSTT:
             self.seq += 1
             rid = self.seq
             deadline = time.monotonic() + self.timeout
-            self._send({"id":rid,"pcm":base64.b64encode(pcm.tobytes()).decode("ascii")}, deadline)
+            request={"id":rid,"pcm":base64.b64encode(pcm.tobytes()).decode("ascii")}
+            if language_mode!="auto":request["language_mode"]=language_mode
+            self._send(request, deadline)
             msg = self._read(deadline)
             if msg.get("id") != rid or msg.get("event") != "result":
                 raise STTBackendError("Qwen decode failed: "+str(msg.get("error","invalid reply"))[:100])
@@ -225,8 +266,11 @@ class QwenSTT:
                 raise STTBackendError("Invalid STT text")
             text = text.strip()
             if not text:
+                status=msg.get("mask_retry")
+                if status=="error":self.last_decode_status="mask_error"
+                elif status=="rejected":self.last_decode_status="unsupported_script"
                 return None
-            if not supported_course_script(text):
+            if not admissible_candidate(text,msg.get("language"),language_mode):
                 self.last_decode_status = "mask_error" if msg.get("mask_retry")=="error" else "unsupported_script"
                 return None
             self.last_decode_status = "recognized"
@@ -234,7 +278,8 @@ class QwenSTT:
             return Transcript(text,language,len(x)/RATE,time.perf_counter()-started,False,
                               {"backend":"qwen-pad","language_source":source,
                                "model_revision":REVISION,"confidence_calibrated":False,
-                               "mask_recovered":msg.get("mask_retry")=="recovered"})
+                               "mask_recovered":msg.get("mask_retry")=="recovered",
+                               "language_mode":language_mode,"decode_profile":msg.get("decode_profile","neutral")})
         except (BrokenPipeError, OSError, ValueError) as exc:
             self.close()
             raise STTBackendError("Qwen transport failure") from exc
@@ -247,10 +292,11 @@ class WhisperAuto:
     def __init__(self, recognizer):
         self.recognizer = recognizer
 
-    def recognize(self, audio, target):
+    def recognize(self, audio, target, *, language_mode="auto"):
+        if language_mode not in LANGUAGE_MODES:raise ValueError("Invalid STT language mode")
         previous = self.recognizer.language
         try:
-            self.recognizer.language = None
+            self.recognizer.language = None if language_mode=="auto" else language_mode
             result = self.recognizer.transcribe(audio)
         finally:
             self.recognizer.language = previous
@@ -281,8 +327,16 @@ def worker_main():
                 raise RuntimeError("Pinned revision mismatch")
             model = load_model(str(path))
             use_mask=os.environ.get("AI_TUTOR_QWEN_MASK","1")=="1"
-            spec=None
-            cache={}
+            profiles={}
+            def decode_masked(audio,kwargs,mode):
+                from qwen_language_mask import MaskSpec,install_sampler
+                if mode not in profiles:
+                    languages=tuple(LANGUAGE_NAMES.values()) if mode=="auto" else (LANGUAGE_NAMES[mode],)
+                    profiles[mode]=(MaskSpec(model._tokenizer,model._eos_token_ids(),languages),{})
+                spec,cache=profiles[mode]
+                mx.random.seed(42)
+                with install_sampler(model,mx,spec,"header-script",cache):
+                    return model.generate(audio,**kwargs)
             send({"event":"ready","revision":REVISION,"versions":installed})
         except Exception as exc:
             send({"event":"error","error":type(exc).__name__})
@@ -297,7 +351,9 @@ def worker_main():
             try:
                 request = json.loads(line)
                 rid = request.get("id")
-                if type(rid) is not int or set(request)!={"id","pcm"}:
+                mode=request.get("language_mode","auto")
+                if (type(rid) is not int or set(request)-{"id","pcm","language_mode"}
+                        or "pcm" not in request or mode not in LANGUAGE_MODES):
                     raise ValueError("Invalid request")
                 pcm = base64.b64decode(request["pcm"], validate=True)
                 if not 0<len(pcm)<=MAX_BYTES or len(pcm)%2:
@@ -307,44 +363,57 @@ def worker_main():
                 # Same neutral settings and PCM as in the paired audit.
                 kwargs=dict(language=None,temperature=0.0,top_p=1.0,top_k=0,
                             max_tokens=MAX_GENERATION_TOKENS,verbose=False)
-                mx.random.seed(42)
-                result=model.generate(audio,**kwargs)
-                text=result.text
+                mask_retry=None
+                profile="neutral"
+                result=None
+                if mode!="auto":
+                    # One explicitly selected language, using the same weights.
+                    # Header-only forcing is insufficient: mask body script too.
+                    try:
+                        result=decode_masked(audio,kwargs,mode)
+                        profile=mode
+                    except Exception:
+                        mask_retry="error"
+                else:
+                    mx.random.seed(42)
+                    result=model.generate(audio,**kwargs)
+                text=getattr(result,"text","")
                 if not isinstance(text,str) or len(text)>MAX_TEXT or "\x00" in text:
                     raise ValueError("Invalid model output")
-                mask_retry=None
-                # One retry, only for actual foreign script. Never force
-                # output from empty/silent audio, change a valid decode, or
-                # use the current exercise/expected answer as a selector.
-                if use_mask and text.strip() and not supported_course_script(text):
+                reported=getattr(result,"language",None)
+                retry=retry_profile(text,reported,len(pcm)/(2*RATE)) if mode=="auto" and use_mask else None
+                if retry is not None:
                     try:
-                        from qwen_language_mask import MaskSpec,install_sampler
-                        if spec is None:
-                            spec=MaskSpec(model._tokenizer,model._eos_token_ids())
-                        mx.random.seed(42)
-                        with install_sampler(model,mx,spec,"header-script",cache):
-                            candidate=model.generate(audio,**kwargs)
+                        candidate=decode_masked(audio,kwargs,retry)
                         recovered=candidate.text
-                        if (isinstance(recovered,str) and recovered.strip() and
-                                len(recovered)<=MAX_TEXT and "\x00" not in recovered and supported_course_script(recovered)):
-                            result,text=candidate,recovered
+                        candidate_language=getattr(candidate,"language",None)
+                        # Avoid losing one part of an already recognizable mixed
+                        # RU/EN turn merely to fit language metadata.
+                        mixed=writing_scripts(text)=={"LATIN","CYRILLIC"}
+                        preserves_mix=not mixed or writing_scripts(recovered)=={"LATIN","CYRILLIC"}
+                        if admissible_candidate(recovered,candidate_language,retry) and preserves_mix:
+                            result,text,reported=candidate,recovered,candidate_language
+                            profile=retry
                             mask_retry="recovered"
                         else:
+                            text=""
                             mask_retry="rejected"
                     except Exception:
-                        # Failure must not break future normal recognition.
+                        text=""
                         mask_retry="error"
-                reported=getattr(result,"language",None)
+                if text.strip() and not admissible_candidate(text,reported,mode):
+                    text=""
+                    mask_retry=mask_retry or "rejected"
                 msg={"event":"result","id":rid,"text":text,
                      "language":reported if isinstance(reported,str) else None}
-                if mask_retry is not None:
-                    msg["mask_retry"]=mask_retry
+                if mask_retry is not None:msg["mask_retry"]=mask_retry
+                if profile!="neutral":msg["decode_profile"]=profile
                 send(msg)
             except Exception as exc:
                 send({"event":"error","id":rid,"error":type(exc).__name__})
     return 0
 
-def smoke(paths):
+def smoke(paths,*,modes=("auto",)):
     import wave
     import numpy as np
     backend=QwenSTT()
@@ -355,9 +424,11 @@ def smoke(paths):
                 if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,RATE):
                     raise ValueError("Expected mono PCM16 16 kHz WAV")
                 audio=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2").astype(np.float32)/32768.
-            result=backend.recognize(audio,"en")
-            print(Path(path).name, repr(result.text if result else ""), 
-                  round(result.processing_time*1000) if result else None, "ms")
+            for mode in modes:
+                result=backend.recognize(audio,"en",language_mode=mode)
+                print(Path(path).name, mode, repr(result.text if result else ""),
+                      round(result.processing_time*1000) if result else None, "ms",
+                      result.diagnostics if result else backend.last_decode_status)
         return 0
     finally:
         backend.close()
@@ -367,4 +438,6 @@ if __name__=="__main__":
         raise SystemExit(worker_main())
     if len(sys.argv)>2 and sys.argv[1]=="--smoke":
         raise SystemExit(smoke(sys.argv[2:]))
-    raise SystemExit("Usage: course_qwen_runtime.py --smoke AUDIO.wav [AUDIO.wav ...]")
+    if len(sys.argv)>2 and sys.argv[1]=="--compare":
+        raise SystemExit(smoke(sys.argv[2:],modes=LANGUAGE_MODES))
+    raise SystemExit("Usage: course_qwen_runtime.py --smoke|--compare AUDIO.wav [AUDIO.wav ...]")

@@ -6,6 +6,7 @@ type Hooks={api:ApiClient;preferences:()=>Preferences;error:(message:string)=>vo
 export class SessionController {
   running=$state(false);replaying=$state(false);starting=$state(false);controlPending=$state(false);
   recording=$state(false);sending=$state(false);phase=$state('off');
+  captureLanguage=$state<"auto"|"en"|"ru">("auto");
   request=$state.raw<Request|null>(null);generation=$state(0);
   lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);
   feedback=$state('');notice=$state('');currentTutor=$state('');currentLearner=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
@@ -22,13 +23,13 @@ export class SessionController {
       await this.audio.prepare();
       const result=await this.hooks.api.json<{generation:number}>('/api/start',{method:'POST',body:{...this.hooks.preferences(),mode,profile_id:profile,level,...replay}});
       this.replaying=mode==='replay';this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.phase='loading';this.request=null;
-      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
+      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.captureLanguage='auto';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
       void this.poll(++this.pollId)
     }catch(e){this.audio.release();throw e}finally{this.starting=false}
   }
   capture(){
     const r=this.request;if(!this.running||this.controlPending||this.phase==='paused'||!r||r.kind!=='remote_capture'||replyOptions(r,this.replyMode).mode==='text'||this.recording)return false;
-    return this.audio.start(r,this.generation,this.hooks.preferences().manual_send,()=>void this.sendRecording())
+    return this.audio.start(r,this.generation,this.hooks.preferences().manual_send,()=>void this.sendRecording(),this.captureLanguage)
   }
   cancelCapture(){this.audio.stopCapture()}
   async sendRecording(){
@@ -40,7 +41,7 @@ export class SessionController {
     if(!rec||!r||rec.generation!==this.generation||r.id!==rec.id)return;
     this.request=null;
     try{const data=pcm16(rec);if(data.byteLength<3200){this.restore(r,epoch);this.hooks.error('Запись слишком короткая. Удерживай микрофон и попробуй снова.');return}
-      await this.hooks.api.send('/api/voice?id='+rec.id+'&generation='+rec.generation,{method:'POST',body:data,headers:{'Content-Type':'application/octet-stream'}})
+      await this.hooks.api.send('/api/voice?id='+rec.id+'&generation='+rec.generation+'&language_mode='+encodeURIComponent(rec.languageMode),{method:'POST',body:data,headers:{'Content-Type':'application/octet-stream'}})
     }catch(e){this.hooks.error(message(e));this.restore(r,epoch)}
   }
   private restore(r:Request,epoch:number){if(this.running&&!this.request&&this.epoch===epoch)this.request=r}

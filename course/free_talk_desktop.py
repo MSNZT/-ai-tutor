@@ -179,7 +179,10 @@ class FreeTalkDesktop:
     def offer_after_lesson(self,lesson_id):
         """One optional conversation after a matching, completed lesson."""
         choices={"meet":"introduction","age":"personal",
-                 "thanks_and_sorry":"request","meet_again":"wellbeing"}
+                 "thanks_and_sorry":"request","meet_again":"wellbeing",
+                 "yesno":"identity_check","bridge_preferences":"preferences","core_when":"meeting_day",
+                 "core_room":"room_objects","core_colours":"object_colours","bridge_cafe":"cafe",
+                 "core_people":"people","core_help":"repair"}
         target=choices.get(lesson_id)
         if self.host.level=="A0" and target is None:return False
         lesson=next((l for l in self.planner.plan.lessons if l["id"]==lesson_id),None)
@@ -189,7 +192,7 @@ class FreeTalkDesktop:
         topic=next((t for t in topics if (t.id==target if self.host.level=="A0" else t.lessons[-1]==lesson_id)),None)
         if topic is None:return False
         h=self.host
-        h.emit("notice",text="Хочешь применить знакомые фразы в коротком разговоре без оценок?")
+        h.emit("notice",text="Хочешь попробовать знакомые фразы в новой ситуации: «"+topic.title+"»? Это разговор без оценки.")
         h.status("thinking")
         action,_=self._safe(lambda:h.port.ask("free_followup",("talk","stop")))
         if action!="talk":return False

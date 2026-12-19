@@ -68,6 +68,19 @@ class MaskTests(unittest.TestCase):
             self.assertEqual(s.stage,"end")
             self.assertEqual(s(logits(6,7,0)),0)
 
+    def test_single_language_profile_disallows_other_header_and_script(self):
+        spec=MaskSpec(Tokenizer(),{0},("English",))
+        self.assertNotIn(7,spec.body)
+        self.assertIn(6,spec.body)
+        sampler=MaskSampler(MX,spec,script_mask=True,cache={})
+        for token in (1,):sampler(logits(token))
+        self.assertEqual(sampler(logits(3,10,2)),2)
+        sampler(logits(5))
+        self.assertEqual(sampler(logits(7,6)),6)
+        silent=MaskSampler(MX,spec,script_mask=True,cache={})
+        silent(logits(1));self.assertEqual(silent(logits(4,2)),4)
+        silent(logits(5));self.assertEqual(silent(logits(6,0)),0)
+
     def test_profile_extension_reuses_latin(self):
         extended=MaskSpec(Tokenizer(),{0},("English","Spanish"))
         self.assertEqual(extended.scripts,{"LATIN"})

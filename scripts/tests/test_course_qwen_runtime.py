@@ -70,7 +70,7 @@ class WorkerPolicyTests(unittest.TestCase):
                                  "language":"russian"})
         self.assertEqual(error,{"event":"error","id":2,"error":"ValueError"})
 
-    def test_selective_mask_preserves_neutral_and_retries_only_foreign_script(self):
+    def test_selective_mask_preserves_neutral_and_retries_foreign_script(self):
         from contextlib import nullcontext
         payload=base64.b64encode(np.array([1,-1]*8000,dtype="<i2").tobytes()).decode()
         requests=[{"id":i,"pcm":payload} for i in range(1,5)]
@@ -100,6 +100,42 @@ class WorkerPolicyTests(unittest.TestCase):
         masks.assert_called_once()
         loader.assert_called_once()
         self.assertTrue(all(call.kwargs["language"] is None for call in generate.call_args_list))
+
+    def test_profiles_foreign_latin_cross_script_and_manual_en(self):
+        from contextlib import nullcontext
+        payload=base64.b64encode(np.array([1,-1]*8000,dtype="<i2").tobytes()).decode()
+        requests=[{"id":i,"pcm":payload,**({"language_mode":"en"} if i in (5,6) else {})}
+                  for i in range(1,8)]
+        stdin=SimpleNamespace(buffer=io.BytesIO(b"".join(json.dumps(r).encode()+b"\n" for r in requests)))
+        stdout=io.StringIO()
+        generate=Mock(side_effect=[SimpleNamespace(text=t,language=lang) for t,lang in [
+            ("Hola","Spanish"),("Am I Sam?","English"),
+            ("ам ай","English"),("Am I","English"),
+            ("Can you repeat, только медленнее?","Russian"),
+            ("да","Russian"),
+            ("Am I Sam?","English"),("ам","Russian"),
+            ("","None")]])
+        loader=Mock(return_value=SimpleNamespace(generate=generate,_tokenizer=object(),_eos_token_ids=lambda:[1]))
+        mx=SimpleNamespace(random=SimpleNamespace(seed=Mock()))
+        masks=Mock(return_value=nullcontext())
+        specs=Mock(side_effect=[object(),object()])
+        fake_modules={"mlx":SimpleNamespace(core=mx),"mlx.core":mx,
+                      "mlx_audio":SimpleNamespace(),"mlx_audio.stt":SimpleNamespace(),
+                      "mlx_audio.stt.utils":SimpleNamespace(load_model=loader),
+                      "huggingface_hub":SimpleNamespace(snapshot_download=Mock(return_value="/cache/"+REVISION)),
+                      "qwen_language_mask":SimpleNamespace(MaskSpec=specs,install_sampler=masks)}
+        with patch.dict(sys.modules,fake_modules),patch.dict(os.environ,{"AI_TUTOR_QWEN_MASK":"1"}), \
+                patch("importlib.metadata.version",side_effect=VERSIONS.__getitem__), \
+                patch("sys.stdin",stdin),patch("sys.stdout",stdout):
+            self.assertEqual(worker_main(),0)
+        rows=[json.loads(line) for line in stdout.getvalue().splitlines()][1:]
+        self.assertEqual([r["text"] for r in rows],["Am I Sam?","Am I","Can you repeat, только медленнее?","да","Am I Sam?","",""])
+        self.assertEqual([c.args[2] for c in specs.call_args_list],[("English","Russian"),("English",)])
+        self.assertEqual(masks.call_count,4)
+        self.assertEqual(generate.call_count,9)
+        self.assertEqual(rows[1]["decode_profile"],"en")
+        self.assertEqual(rows[5]["mask_retry"],"rejected")
+        loader.assert_called_once()
 
     def test_selecting_qwen_does_not_initialize_eager_parakeet(self):
         @dataclass(frozen=True)
@@ -168,14 +204,20 @@ class QwenBridgeTests(unittest.TestCase):
         self.assertEqual(language_hint("café","English"),("en","model"))
         self.assertEqual(language_hint("привет",None),("ru","script"))
 
-    def test_foreign_label_remains_unverified_without_changing_text(self):
+    def test_foreign_label_is_not_submitted_as_english(self):
         self.worker.write_text(FAKE.replace("Can you repeat, только медленнее?", "Hola").replace(
             '"text":"Hola"', '"text":"Hola","language":"Spanish"'))
-        result=self.client.recognize(self.audio,"en")
-        self.assertEqual(result.text,"Hola")
-        self.assertEqual(result.language,"und")
+        self.assertIsNone(self.client.recognize(self.audio,"en"))
+        self.assertEqual(self.client.last_decode_status,"unsupported_script")
+
+    def test_explicit_mode_on_wire_has_no_answer_or_task(self):
+        self.worker.write_text(FAKE.replace('assert set(r)=={"id","pcm"}',
+            'assert set(r)=={"id","pcm","language_mode"} and r["language_mode"]=="en"').replace(
+            'Can you repeat, только медленнее?', 'Am I Sam?'))
+        result=self.client.recognize(self.audio,"en",language_mode="en")
+        self.assertEqual(result.text,"Am I Sam?")
+        self.assertEqual(result.diagnostics["language_mode"],"en")
         self.assertFalse(result.auto_acceptable)
-        self.assertEqual(result.diagnostics["language_source"],"outside_profile")
 
     def test_flat_input_never_starts_worker(self):
         self.assertIsNone(self.client.recognize(np.zeros(16000),"en"))
