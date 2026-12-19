@@ -187,11 +187,131 @@ def serve(host,port,cert,key,output):
         except KeyboardInterrupt:pass
     print(f"Сохранено {len(refs)} записей. --live {output}",flush=True)
 
+def validate_capture_probe(value):
+    """Только явный whitelist чисел и флагов; ни deviceId, ни аудио, ни текст."""
+    def exact(obj, keys):
+        if not isinstance(obj, dict) or set(obj) != set(keys):
+            raise ValueError("Некорректная структура измерений")
+
+    def integer(v, low, high, nullable=False):
+        if nullable and v is None:
+            return
+        if type(v) is not int or not low <= v <= high:
+            raise ValueError("Некорректное числовое измерение")
+
+    def track(t):
+        exact(t, ("autoGainControl", "echoCancellation", "noiseSuppression", "sampleRate", "channelCount"))
+        for k in ("autoGainControl", "echoCancellation", "noiseSuppression"):
+            if t[k] is not None and type(t[k]) is not bool:
+                raise ValueError("Некорректный флаг микрофона")
+        integer(t["sampleRate"], 8000, 384000, True)
+        integer(t["channelCount"], 1, 32, True)
+
+    exact(value, ("initial", "measurements"))
+    initial = value["initial"]
+    exact(initial, ("prepare_ms", "context_sample_rate", "track"))
+    integer(initial["prepare_ms"], 0, 3600000)
+    integer(initial["context_sample_rate"], 8000, 384000)
+    track(initial["track"])
+    rows = value["measurements"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 3:
+        raise ValueError("Требуется 1–3 прослушанные записи")
+    for row in rows:
+        exact(row, ("track", "graph_ms", "first_chunk_ms", "first_nonzero_ms",
+                    "frames", "flush_ok", "beginning_audible"))
+        track(row["track"])
+        for k in ("graph_ms", "first_chunk_ms"):
+            integer(row[k], 0, 60000)
+        integer(row["first_nonzero_ms"], 0, 60000, True)
+        integer(row["frames"], 1, 10 * initial["context_sample_rate"])
+        if type(row["flush_ok"]) is not bool or type(row["beginning_audible"]) is not bool:
+            raise ValueError("Сначала прослушай запись и оцени начало")
+    return value
+
+
+def serve_probe(host, port, cert, key, output):
+    """Устройство проверяется напрямую; аудио никогда не отправляется с телефона."""
+    if output.exists():
+        raise ValueError("Создай новый каталог диагностики; существующий не перезаписывается.")
+    output.mkdir(parents=True, mode=0o700)
+    token = secrets.token_urlsafe(24)
+    prefix = "/" + token + "/"
+    page = (ROOT / "scripts/stt_capture_probe.html").read_bytes()
+    worklet = (ROOT / "web-svelte/public/pcm-worklet.js").read_bytes()
+    done = False
+
+    class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(15)
+            super().setup()
+
+        def log_message(self, *args):
+            pass
+
+        def reply(self, status, data, mime="text/plain; charset=utf-8"):
+            if isinstance(data, str):
+                data = data.encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'self'; frame-ancestors 'none'")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            if self.path == prefix:
+                self.reply(200, page, "text/html; charset=utf-8")
+            elif self.path == prefix + "worklet.js":
+                self.reply(200, worklet, "application/javascript")
+            else:
+                self.reply(404, "Не найдено")
+
+        def do_POST(self):
+            nonlocal done
+            if (done or self.path != prefix + "probe" or
+                    self.headers.get("Origin") != f"https://{host}:{port}"):
+                return self.reply(403, "Нет доступа")
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+                if not 1 <= n <= 8192 or self.headers.get_content_type() != "application/json":
+                    raise ValueError("Некорректный отчёт")
+                raw = self.rfile.read(n)
+                if len(raw) != n:
+                    raise ValueError("Неполный отчёт")
+                value = validate_capture_probe(json.loads(raw))
+                dump(output / "capture.json", dict(**value,
+                     limits=["Первые PCM-чанки измеряются на UI thread; это не точное время ADC.",
+                             "Первый ненулевой блок может быть фоном, не началом речи.",
+                             "Оценка сохранности начала субъективна; аудио не отправлялось."]))
+                done = True
+                self.reply(200, "OK")
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                self.reply(400, str(exc)[:160])
+
+    with HTTPServer((host, port), Handler) as server:
+        server.timeout = 5
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(cert, key)
+        server.socket = context.wrap_socket(server.socket, server_side=True)
+        print(f"Открой на телефоне в том же Wi-Fi:\nhttps://{host}:{port}{prefix}", flush=True)
+        print("На Mac сохраняются только численные параметры захвата. Ctrl+C — выход.", flush=True)
+        try:
+            while not done:
+                server.handle_request()
+        except KeyboardInterrupt:
+            pass
+    if done:
+        print("Передай:", output / "capture.json", flush=True)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--host")
     p.add_argument("--port",type=int,default=8444)
-    p.add_argument("--output",type=Path,default=REPORTS/"stt-phone-panel-v1")
+    p.add_argument("--output",type=Path)
+    p.add_argument("--capture-probe",action="store_true",help="Только настройки/тайминги микрофона, без отправки звука")
     a=p.parse_args()
     if not 1024<=a.port<=65535:p.error("Порт должен быть в диапазоне 1024–65535")
     host=a.host
@@ -202,5 +322,6 @@ def main():
         p.error("Укажи Wi-Fi IPv4 Mac, не публичный адрес")
     cert=ROOT/"data/lan-tls"/f"lan-{host}.pem";key=ROOT/"data/lan-tls"/f"lan-{host}-key.pem"
     if not cert.is_file() or not key.is_file():p.error("Сначала запусти обычное приложение, чтобы подготовить доверенный сертификат LAN.")
-    serve(host,a.port,cert,key,resolve_report_path(a.output))
+    output=resolve_report_path(a.output or REPORTS/("stt-capture-probe-v1" if a.capture_probe else "stt-phone-panel-v1"))
+    (serve_probe if a.capture_probe else serve)(host,a.port,cert,key,output)
 if __name__=="__main__":main()
