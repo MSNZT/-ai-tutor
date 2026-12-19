@@ -17,85 +17,52 @@ button:disabled{opacity:.5} pre{white-space:pre-wrap;overflow-wrap:anywhere;font
 </div>
 <button id="save" disabled>Сохранить только измерения на Mac</button>
 <p id="status" role="status"></p><pre id="result"></pre>
-<script>
+<script type="module">
+import {createAudio,pcm16} from "./transport.js";
 const $=id=>document.getElementById(id);
-let ctx, stream, source, worklet, muted, rec, url, initial, measurements=[], saved=false;
-const keys=["autoGainControl","echoCancellation","noiseSuppression","sampleRate","channelCount"];
-function settings(){
-  const raw=stream.getAudioTracks()[0].getSettings(), safe={};
-  for(const key of keys){let x=raw[key];safe[key]=(typeof x==="boolean"||typeof x==="number")?x:null}
-  return safe
-}
-function show(){ $("result").textContent=JSON.stringify({initial,measurements},null,2) }
-function disableTracks(){if(stream)stream.getTracks().forEach(t=>t.enabled=false)}
-function cleanup(){
-  if(source){source.disconnect();source=null}
-  if(worklet){worklet.port.onmessage=null;worklet.disconnect();worklet=null}
-  if(muted){muted.disconnect();muted=null}disableTracks()
-}
-function release(){
-  cleanup();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  if(url){URL.revokeObjectURL(url);url=null}
-}
+let url, initial, measurements=[], saved=false, stopping=false;
+const audio=createAudio(()=>{},message=>{$("status").textContent=message},{workletUrl:"worklet.js"});
+function show(){$("result").textContent=JSON.stringify({initial,measurements},null,2)}
+function release(){audio.release();if(url){URL.revokeObjectURL(url);url=null}}
 window.addEventListener("pagehide",release);
 $("prepare").onclick=async()=>{
   $("prepare").disabled=true;
   try{
-    const begin=performance.now();ctx=new AudioContext();
-    const resume=ctx.resume().then(()=>null,e=>e);
-    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
-    disableTracks();const failure=await resume;if(failure)throw failure;
-    await ctx.audioWorklet.addModule("worklet.js");
-    initial={prepare_ms:Math.round(performance.now()-begin),context_sample_rate:ctx.sampleRate,track:settings()};
+    const begin=performance.now();
+    await audio.prepare();
+    initial={prepare_ms:Math.round(performance.now()-begin),context_sample_rate:audio.sampleRate(),track:audio.captureSettings()};
     $("start").disabled=false;$("status").textContent="Готов к записи.";show()
-  }catch(e){release();$("prepare").disabled=false;$("status").textContent="Микрофон недоступен: "+e.name}
+  }catch(e){release();$("prepare").disabled=false;$("status").textContent="Микрофон недоступен: "+e.message}
 };
 $("start").onclick=()=>{
-  if(rec||saved)return;
+  if(audio.recording()||saved||stopping)return;
   $("start").disabled=true;$("save").disabled=true;$("review").hidden=true;$("play").hidden=true;
   if(url){URL.revokeObjectURL(url);url=null}
-  try{
-    const begin=performance.now();
-    stream.getTracks().forEach(t=>t.enabled=true);
-    source=ctx.createMediaStreamSource(stream);worklet=new AudioWorkletNode(ctx,"pcm-capture");
-    muted=ctx.createGain();muted.gain.value=0;
-    rec={begin,track:settings(),first_chunk_ms:null,first_nonzero_ms:null,frames:0,parts:[],ending:false};
-    const r=rec;
-    worklet.port.onmessage=e=>{
-      if(rec!==r)return;
-      if(e.data==="flushed"){r.flushDone?.();return}
-      const data=e.data, now=performance.now();
-      if(r.first_chunk_ms===null)r.first_chunk_ms=Math.round(now-r.begin);
-      let sq=0;for(let i=0;i<data.length;i++)sq+=data[i]*data[i];
-      if(r.first_nonzero_ms===null&&Math.sqrt(sq/data.length)>.0001)r.first_nonzero_ms=Math.round(now-r.begin);
-      r.parts.push(data);r.frames+=data.length;
-      if(r.frames>=ctx.sampleRate*5&&!r.ending)void stop()
-    };
-    source.connect(worklet);worklet.connect(muted);muted.connect(ctx.destination);
-    r.graph_ms=Math.round(performance.now()-begin);
+  // Тот же транспорт и ручной режим, что в Svelte. Граф уже подготовлен.
+  if(audio.start({id:measurements.length+1,max_seconds:5,auto_send:false,silence_ms:0},1,true,()=>void stop())){
     $("status").textContent="Говори";$("stop").disabled=false
-  }catch(e){cleanup();rec=null;$("status").textContent="Не удалось начать: "+e.name;$("start").disabled=false}
+  }else $("start").disabled=false;
 };
-function wav16(r){
-  const n=Math.floor(r.frames*16000/ctx.sampleRate),ratio=ctx.sampleRate/16000;
-  const all=new Float32Array(r.frames);let offset=0;for(const p of r.parts){all.set(p,offset);offset+=p.length}
-  const out=new ArrayBuffer(44+n*2),v=new DataView(out);
+function wav16(rec){
+  const pcm=pcm16(rec),out=new ArrayBuffer(44+pcm.byteLength),v=new DataView(out);
   const put=(i,s)=>{for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))};
-  put(0,"RIFF");v.setUint32(4,36+n*2,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);
-  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);
-  v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,n*2,true);
-  for(let i=0;i<n;i++){let b=Math.floor(i*ratio),e=Math.max(b+1,Math.floor((i+1)*ratio)),sum=0;for(let j=b;j<e;j++)sum+=all[j];v.setInt16(44+2*i,Math.round(Math.max(-1,Math.min(1,sum/(e-b)))*32767),true)}
+  put(0,"RIFF");v.setUint32(4,36+pcm.byteLength,true);put(8,"WAVE");put(12,"fmt ");v.setUint32(16,16,true);
+  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);
+  v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);put(36,"data");v.setUint32(40,pcm.byteLength,true);
+  new Uint8Array(out,44).set(new Uint8Array(pcm));
   return new Blob([out],{type:"audio/wav"})
 }
 async function stop(){
-  const r=rec;if(!r||r.ending)return;r.ending=true;$("stop").disabled=true;
-  let flushed=false;
-  await new Promise(resolve=>{let timer=setTimeout(resolve,150);r.flushDone=()=>{flushed=true;clearTimeout(timer);resolve()};worklet.port.postMessage("flush")});
-  cleanup();rec=null;
-  if(!r.frames){$("status").textContent="Не получено аудио. Повтори.";$("start").disabled=false;return}
+  if(!audio.recording()||stopping)return;
+  stopping=true;$("stop").disabled=true;
+  let r;
+  try{r=await audio.take()}finally{stopping=false}
+  if(!r||!r.frames){
+    $("status").textContent="Не получено полное аудио. Повтори.";$("start").disabled=false;return
+  }
   url=URL.createObjectURL(wav16(r));$("play").src=url;$("play").hidden=false;
-  measurements.push({track:r.track,graph_ms:r.graph_ms,first_chunk_ms:r.first_chunk_ms,
-                     first_nonzero_ms:r.first_nonzero_ms,frames:r.frames,flush_ok:flushed,beginning_audible:null});
+  measurements.push({track:r.track,graph_ms:r.graphMs,first_chunk_ms:r.firstChunkMs,
+                     first_nonzero_ms:r.firstNonzeroMs,frames:r.frames,flush_ok:r.flushOk,beginning_audible:null});
   $("status").textContent="Прослушай запись.";show()
 }
 $("stop").onclick=stop;

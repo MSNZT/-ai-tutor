@@ -237,6 +237,7 @@ def serve_probe(host, port, cert, key, output):
     token = secrets.token_urlsafe(24)
     prefix = "/" + token + "/"
     page = (ROOT / "scripts/stt_capture_probe.html").read_bytes()
+    transport = (ROOT / "web-svelte/src/audio/transport.js").read_bytes()
     worklet = (ROOT / "web-svelte/public/pcm-worklet.js").read_bytes()
     done = False
 
@@ -265,6 +266,8 @@ def serve_probe(host, port, cert, key, output):
                 self.reply(200, page, "text/html; charset=utf-8")
             elif self.path == prefix + "worklet.js":
                 self.reply(200, worklet, "application/javascript")
+            elif self.path == prefix + "transport.js":
+                self.reply(200, transport, "application/javascript")
             else:
                 self.reply(404, "Не найдено")
 
@@ -282,7 +285,9 @@ def serve_probe(host, port, cert, key, output):
                     raise ValueError("Неполный отчёт")
                 value = validate_capture_probe(json.loads(raw))
                 dump(output / "capture.json", dict(**value,
-                     limits=["Первые PCM-чанки измеряются на UI thread; это не точное время ADC.",
+                     limits=["Использован тот же transport.js, что в Svelte, но без жестов и серверного урока.",
+                             "graph_ms — время запуска уже готового графа, не создание нового.",
+                             "Первые PCM-чанки измеряются на UI thread; это не точное время ADC.",
                              "Первый ненулевой блок может быть фоном, не началом речи.",
                              "Оценка сохранности начала субъективна; аудио не отправлялось."]))
                 done = True
@@ -322,6 +327,6 @@ def main():
         p.error("Укажи Wi-Fi IPv4 Mac, не публичный адрес")
     cert=ROOT/"data/lan-tls"/f"lan-{host}.pem";key=ROOT/"data/lan-tls"/f"lan-{host}-key.pem"
     if not cert.is_file() or not key.is_file():p.error("Сначала запусти обычное приложение, чтобы подготовить доверенный сертификат LAN.")
-    output=resolve_report_path(a.output or REPORTS/("stt-capture-probe-v1" if a.capture_probe else "stt-phone-panel-v1"))
+    output=resolve_report_path(a.output or REPORTS/("stt-capture-probe-v2" if a.capture_probe else "stt-phone-panel-v1"))
     (serve_probe if a.capture_probe else serve)(host,a.port,cert,key,output)
 if __name__=="__main__":main()
