@@ -104,6 +104,14 @@ def role_language_intent(step,text):
     return any(speech_intent(example)==intent for example in step.get("accept",()))
 
 
+def explicit_language_question(text):
+    """Metalinguistic English questions are assistance, not graded replies."""
+    value=text.strip().lower().replace("’","'")
+    return bool(re.match(r"^(?:what does .+ mean\b|how (?:do i|can i|to) (?:say|pronounce|spell)\b|"
+                         r"what is the meaning of\b|what(?:'s| is) the difference between\b|"
+                         r"why (?:do|does) (?:we|you) use\b)",value))
+
+
 def plain_help(text):
     """Only self-contained, unambiguous requests; don't strip a question."""
     if __package__:

@@ -148,7 +148,7 @@ class CourseSession:
             for table in ("guided_contextual_recall","guided_lexical_catchup_offers","guided_lexical_pack_results","guided_transfer_results","guided_adaptive_reviews","guided_difficulties","guided_reduced_steps","guided_pedagogy_state","guided_review_assistance","guided_dialogue_learning","guided_acoustic_cues"):
                 if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
                     db.execute("DELETE FROM "+table+" WHERE profile=?",(profile,))
-            for table in ("ui_vocab_reviews","ui_vocab_pending","ui_pronunciation_practice","ui_pronunciation_pending","ui_pronunciation_settings","ui_profile_facts"):
+            for table in ("ui_vocab_reviews","ui_vocab_pending","ui_vocab_deferred","ui_pronunciation_practice","ui_pronunciation_pending","ui_pronunciation_settings","ui_profile_facts"):
                 if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
                     db.execute("DELETE FROM "+table+" WHERE profile=?",(profile,))
             if remove_ui_profile:

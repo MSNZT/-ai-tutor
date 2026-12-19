@@ -6,7 +6,7 @@ no translation before modeling, no advance from silence or STT uncertainty.
 if __package__:
     from .lesson_planner import input_mode,spoken_equivalent
     from .short_transcript import spelling_task,short_model_phrase
-    from .guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent
+    from .guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent,explicit_language_question
     from .desktop_protocol import SessionControl
     from .tutor_scope import input_issue,possible_dialogue_request
     from .desktop_lesson import speech_intent,help_kind,russian_turn
@@ -14,7 +14,7 @@ if __package__:
 else:
     from lesson_planner import input_mode,spoken_equivalent
     from short_transcript import spelling_task,short_model_phrase
-    from guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent
+    from guided_tutor import equivalent_model,form_focused,decide,TutorContext,route_turn,plain_help,practice_examples,practice_matches,contextual_support,flexible_response,role_language_intent,explicit_language_question
     from desktop_protocol import SessionControl
     from tutor_scope import input_issue,possible_dialogue_request
     from desktop_lesson import speech_intent,help_kind,russian_turn
@@ -643,6 +643,10 @@ class GuidedDesktopLesson:
                 if sample.get("input_mode")=="question":
                     self.support_question(lesson,step,sample["text"],dialogue_cue=cue,dialogue_turn=index+1,reviewed_help=True)
                     continue
+                if explicit_language_question(sample["text"]):
+                    self.support_question(lesson,step,sample["text"],dialogue_cue=cue,dialogue_turn=index+1,
+                                          reviewed_help=sample.get("transcript_reviewed") is True)
+                    continue
                 # Open responses have no exact matcher; review any automatic
                 # transcript before submitting it to the rubric judge.
                 text=self.review_mismatch(step,sample)
@@ -753,6 +757,12 @@ class GuidedDesktopLesson:
                 self.support_question(lesson,step,sample["text"],
                                       dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
                                       reviewed_help=True)
+                continue
+            if (explicit_language_question(sample["text"]) and not self.planner.plan.matches(step,sample["text"])
+                    and not role_language_intent(step,sample["text"])):
+                self.support_question(lesson,step,sample["text"],
+                    dialogue_cue=step["cue"] if step["kind"] in ("model","respond","personal") else "",
+                    reviewed_help=sample.get("input_mode")=="written" or sample.get("transcript_reviewed") is True)
                 continue
             if sample.get("input_mode")=="written":
                 text=sample["text"]

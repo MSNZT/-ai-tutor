@@ -4,12 +4,12 @@ Conversations do not write learning history. Only explicit lexical pack
 acknowledgements use the separate exposure store.
 """
 if __package__:
-    from .free_talk import Dialogue,available
+    from .free_talk import Dialogue,AdaptiveDialogueA0,available
     from .desktop_protocol import SessionControl
     from .guided_lexical_packs import LIBRARY_TITLE,library_groups,load_all_packs
     from .guided_lexical_desktop import run_pack
 else:
-    from free_talk import Dialogue,available
+    from free_talk import Dialogue,AdaptiveDialogueA0,available
     from desktop_protocol import SessionControl
     from guided_lexical_packs import LIBRARY_TITLE,library_groups,load_all_packs
     from guided_lexical_desktop import run_pack
@@ -106,14 +106,9 @@ class FreeTalkDesktop:
         if not sample or sample.get("confirmed") is not True or not isinstance(sample.get("text"),str):
             return None
         text=sample["text"].strip()
-        if sample.get("input_mode")=="written":
-            return text if text and len(text)<=1000 else None
-        if sample.get("transcript_reviewed") is not True:
-            h.status("confirming")
-            action,text=h.port.ask("confirm",("confirm","discard"),text=text)
-            if action!="confirm":return None
-            text=text.strip()
-        return text if text and len(text)<=1000 else None
+        # This is ungraded dialogue. Use the ASR hypothesis as conversation,
+        # not verified evidence; memory writes still require actual review.
+        return (text, sample.get("input_mode")=="written" or sample.get("transcript_reviewed") is True) if text and len(text)<=1000 else None
 
     def _deliver(self,turn):
         h=self.host
@@ -125,14 +120,14 @@ class FreeTalkDesktop:
 
     def _evaluate(self,system,user,schema):
         # Optional semantic routing must not interrupt practice with a
-        # provider-error dialog. No raw audio, no unconfirmed transcript.
+        # provider-error dialog. No raw audio; ASR hypotheses are ungraded.
         h=self.host
         import json
         if __package__:
             from .profile_memory import selected_facts,FACT_CONTEXT_RULE
         else:
             from profile_memory import selected_facts,FACT_CONTEXT_RULE
-        # A0's narrow intent classifier must not be personalized. Optional
+        # A narrow intent classifier must not be personalized. Optional
         # generative dialogue may use relevant consented facts, never scores.
         payload=json.loads(user)
         if isinstance(payload,dict) and "history" in payload and "learner" in payload:
@@ -156,23 +151,24 @@ class FreeTalkDesktop:
                 from free_talk_a1 import DialogueA1,DialogueA2,DialogueB1,DialogueB2,DialogueC1
             dialogue={"A1":DialogueA1,"A2":DialogueA2,"B1":DialogueB1,"B2":DialogueB2,"C1":DialogueC1}[h.level](topic)
         else:
-            dialogue=Dialogue(topic,answers)
+            dialogue=Dialogue(topic,answers) if topic.id=="greetings" else AdaptiveDialogueA0(topic,answers)
         self._deliver(dialogue.start())
         empty=0
         # Bound silence, repeated help and unrecognized/off-topic turns.
         for _ in range(22 if h.level=="C1" else 20 if h.level=="B2" else 18 if h.level=="B1" else 14):
-            text=self._safe(self._capture)
-            if text is None:
+            captured=self._safe(self._capture)
+            if captured is None:
                 empty+=1
                 if empty>=3:break
                 h.emit("notice",text="Не удалось расслышать ответ. Можно повторить или завершить разговор.")
                 continue
             empty=0
+            text,reviewed=captured
             if __package__:
                 from .profile_memory import memory_turn
             else:
                 from profile_memory import memory_turn
-            personal_reply=self._safe(lambda:memory_turn(h,text,reviewed=True))
+            personal_reply=self._safe(lambda:memory_turn(h,text,reviewed=reviewed))
             if personal_reply is not None:
                 self._safe(lambda:h.speak(personal_reply))
                 continue
@@ -182,15 +178,15 @@ class FreeTalkDesktop:
 
     def offer_after_lesson(self,lesson_id):
         """One optional conversation after a matching, completed lesson."""
-        choices={"greetings":"greetings","meet":"introduction","age":"personal",
+        choices={"meet":"introduction","age":"personal",
                  "thanks_and_sorry":"request","meet_again":"wellbeing"}
         target=choices.get(lesson_id)
-        if target is None:return False
+        if self.host.level=="A0" and target is None:return False
         lesson=next((l for l in self.planner.plan.lessons if l["id"]==lesson_id),None)
         if lesson is None or not {s["id"] for s in lesson["steps"]}<=self.planner.completed():
             return False
         topics,answers=available(self.planner)
-        topic=next((t for t in topics if t.id==target),None)
+        topic=next((t for t in topics if (t.id==target if self.host.level=="A0" else t.lessons[-1]==lesson_id)),None)
         if topic is None:return False
         h=self.host
         h.emit("notice",text="Хочешь применить знакомые фразы в коротком разговоре без оценок?")

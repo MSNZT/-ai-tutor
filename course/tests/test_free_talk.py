@@ -7,7 +7,7 @@ from datetime import datetime,timezone
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from free_talk import TOPICS,PHRASES,Dialogue,available,recognized_act,classify
+from free_talk import TOPICS,PHRASES,Dialogue,AdaptiveDialogueA0,available,recognized_act,classify
 from free_talk_desktop import FreeTalkDesktop
 from course_session import CourseSession
 from desktop_lesson import DesktopLesson
@@ -81,6 +81,35 @@ class FreeTalkLogicTests(unittest.TestCase):
         self.assertEqual(t.spoken,("I'm Sam.","Bye!"))
         self.assertTrue(t.finished)
 
+    def test_adaptive_dialogue_uses_known_phrases_and_keeps_help_separate(self):
+        d=AdaptiveDialogueA0(topic("introduction"),{"name":"name"})
+        self.assertEqual(d.start().spoken,("Hi!",))
+        self.assertFalse(d.respond("Hi",lambda *args:'{"keys":["bye"],"action":"finish"}').spoken)
+        self.assertFalse(d.respond("Hi",lambda *args:'{"keys":["ask_age"],"action":"continue"}').spoken)
+        self.assertEqual(d.count,0)
+        def choose(system,user,schema):
+            payload=json.loads(user)
+            self.assertIn("ask_name",payload["available_phrases"])
+            self.assertNotIn("ask_age",payload["available_phrases"])
+            return '{"keys":["ask_name"],"action":"continue"}'
+        self.assertEqual(d.respond("Hello",choose).spoken,("What's your name?",))
+        self.assertIn("Hey",d.respond("Как ещё поздороваться?",lambda *args:'{"reply":"Можно сказать Hey — это новое неформальное приветствие.","action":"help"}').notice)
+        self.assertEqual(d.count,1)
+        self.assertEqual(d.respond("I'm Alex",lambda *args:'{"keys":["meet"],"action":"continue"}').spoken,("Nice to meet you.",))
+
+    def test_greetings_language_question_not_translation_of_last_line(self):
+        d=Dialogue(topic("greetings"),{})
+        d.start()
+        self.assertIn("Hey",d.respond("Как ещё можно поздороваться?",lambda *args:'{"reply":"Можно сказать Hey.","action":"help"}').notice)
+        self.assertEqual(d.count,0)
+
+    def test_explicit_english_metalinguistic_questions(self):
+        from guided_tutor import explicit_language_question
+        self.assertTrue(explicit_language_question("What does Hello mean?"))
+        self.assertTrue(explicit_language_question("How can I pronounce it?"))
+        self.assertFalse(explicit_language_question("How old are you?"))
+        self.assertFalse(explicit_language_question("What is your name?"))
+
 class FreeTalkRuntimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -115,7 +144,7 @@ class FreeTalkRuntimeTests(unittest.TestCase):
         class IO:
             def __init__(self):self.responses=["Hi"]
             def speak(self,text):pass
-            def capture(self):return {"text":self.responses.pop(0),"confirmed":True,"transcript_reviewed":True}
+            def capture(self):return {"text":self.responses.pop(0),"confirmed":True,"transcript_reviewed":False}
             def close(self):pass
         class Provider:
             reviewer="local:fixture"
@@ -124,6 +153,7 @@ class FreeTalkRuntimeTests(unittest.TestCase):
         def emit(event):
             events.append(event)
             if event["event"]=="request":
+                if event["kind"]=="confirm":raise AssertionError("Ungraded rehearsal does not require confirmation")
                 if event["kind"]=="start":port.receive({"id":event["id"],"action":"start"})
                 elif event["kind"]=="free_topic":
                     port.receive({"id":event["id"],"action":"answer","text":"Приветствие и прощание"})
@@ -136,7 +166,7 @@ class FreeTalkRuntimeTests(unittest.TestCase):
         self.assertTrue(any(e.get("reason")=="free_talk_complete" for e in events))
         self.assertFalse(any(e["event"]=="guided_progress" for e in events))
 
-    def test_followup_only_after_completed_matching_lesson_and_decline(self):
+    def test_no_redundant_followup_after_greetings(self):
         p=self.teach_greetings()
         events=[]
         class IO:
@@ -161,5 +191,5 @@ class FreeTalkRuntimeTests(unittest.TestCase):
         self.assertFalse(free.offer_after_lesson("name"))
         self.assertEqual(events,[])
         self.assertFalse(free.offer_after_lesson("greetings"))
-        self.assertTrue(any(e.get("kind")=="free_followup" for e in events))
+        self.assertEqual(events,[])
         self.assertEqual(p.history_snapshot(),before)

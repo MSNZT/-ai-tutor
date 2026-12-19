@@ -1,1 +1,26 @@
-<script lang="ts">import type {AppModel} from '../../app.svelte.js';let {app}:{app:AppModel}=$props();let card=$derived(app.review?.card);const ratings=[['again','Не помню'],['hard','Трудно'],['good','Помню'],['easy','Легко']];</script><h1>Повторение без ИИ</h1><p>Самостоятельная оценка, не результат экзамена.</p><button onclick={()=>app.navigate('words')}>К словарю</button>{#if app.review?.due!==undefined}<p>К повторению: {app.review.due}</p>{/if}{#if app.review}<section class="card"><p>{app.review.message}</p></section>{/if}{#if card}<section class="card"><h2>{card.prompt}</h2>{#if card.revealed}<h3>{card.answer}</h3>{#each ratings as [r,t]}<button class="wide" disabled={app.busy} onclick={()=>app.reviewAction('rate',card?.id,r)}>{t}</button>{/each}{:else}<button class="primary wide" disabled={app.busy} onclick={()=>app.reviewAction('reveal',card?.id)}>Показать ответ</button>{/if}<button class="wide" disabled={app.busy} onclick={()=>app.reviewAction('skip',card?.id)}>Отложить</button></section>{:else}<button class="primary wide" disabled={app.busy} onclick={()=>app.reviewAction('next')}>Следующая карточка</button>{/if}
+<script lang="ts">
+import type {AppModel} from '../../app.svelte.js';
+let {app}:{app:AppModel}=$props();
+let card=$derived(app.review?.card);
+let nextDue=$derived(app.review?.next_due_at?new Date(app.review.next_due_at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'');
+</script>
+<div class="review-layout">
+<div class="review-toolbar"><button class="text-button" onclick={()=>app.navigate('words')}>‹ Словарь</button>{#if app.review?.due!==undefined}<small>К повторению: {app.review.due}</small>{/if}</div>
+<h1>Повторение слов</h1>
+{#if app.review?.last_review}<p class="review-previous"><strong>{app.review.last_review.expression}</strong> — {app.review.last_review.translation}</p>{/if}
+{#if card}
+<section class="card review-card">
+  <small>{card.direction==='recognition'?'Вспомни перевод':'Вспомни по-английски'}</small>
+  <h2>{card.prompt}</h2>
+  {#if card.revealed}<div class="review-answer">{card.answer}</div>{/if}
+  <div class="review-actions">
+    <button class="primary" disabled={app.busy} onclick={()=>app.reviewAction('rate',card?.id,'good')}>Помню</button>
+    <button disabled={app.busy} onclick={()=>app.reviewAction('rate',card?.id,'again')}>Не помню</button>
+    {#if !card.revealed}<button class="review-reveal" disabled={app.busy} onclick={()=>app.reviewAction('reveal',card?.id)}>{card.direction==='recognition'?'Показать перевод':'Показать английский вариант'}</button>{/if}
+  </div>
+  <button class="review-skip" disabled={app.busy} onclick={()=>app.reviewAction('skip',card?.id)}>Отложить на 10 минут</button>
+</section>
+{:else}
+<section class="card review-card"><h2>Пока всё</h2><p>{app.review?.message||'Нет карточек к повторению.'}{#if nextDue} Следующее повторение: {nextDue}.{/if}</p><button class="primary" disabled={app.busy} onclick={()=>app.reviewAction('next')}>Обновить очередь</button></section>
+{/if}
+</div>

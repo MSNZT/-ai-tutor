@@ -47,3 +47,25 @@ test("автоматический режим переключает",()=>{
 test("доступность: click без pointer",()=>{
  const f=fixture();f.fire("click",{detail:0});f.fire("click",{detail:0});assert.deepEqual(f.calls,["start","send"]);
 });
+test("свайп вверх закрепляет: отпускание и click не отправляют",()=>{
+ const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:30});f.fire("pointerup",{clientY:30});f.fire("click");
+ assert.deepEqual(f.calls,["start"]);
+ f.fire("pointerdown",{clientY:100});f.fire("pointerup",{clientY:100});f.fire("click");
+ assert.deepEqual(f.calls,["start","send"]);
+});
+test("свайп вниз отменяет вместо отправки",()=>{
+ const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:135});f.fire("pointerup",{clientY:135});f.fire("click");
+ assert.deepEqual(f.calls,["start","cancel"]);
+});
+test("возврат пальца к кнопке снимает отмену",()=>{
+ const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:135});f.fire("pointermove",{clientY:100});f.fire("pointerup",{clientY:100});f.fire("click");
+ assert.deepEqual(f.calls,["start","send"]);
+});
+test("закреплённую запись можно отменить отдельно",()=>{
+ const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:30});f.fire("pointerup",{clientY:30});f.fire("click");f.c.cancel();
+ assert.deepEqual(f.calls,["start","cancel"]);
+});
+test("прерывание жеста закрепления отменяет запись",()=>{
+ const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:30});f.fire("pointercancel");f.fire("pointerup",{clientY:30});
+ assert.deepEqual(f.calls,["start","cancel"]);
+});
