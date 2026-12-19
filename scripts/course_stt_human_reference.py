@@ -47,29 +47,60 @@ MAX_AUDIO_BYTES = 2 * 1024 * 1024
 def read_skills(path):
     """Формат официального экспорта: язык, уровень, username, описание.
     Уровень 5 = Native level, а не проверенное происхождение диктора.
+    Описание может содержать экранированные переводы строк и табуляции.
+    Оно не используется для классификации и не трактуется как новая запись.
     """
     profiles = defaultdict(dict)
+    stats = Counter()
     with tarfile.open(path, "r:bz2") as archive:
         members = [m for m in archive if m.isfile() and m.name.endswith((".csv", ".tsv"))]
         if len(members) != 1 or members[0].size > 100 * 1024 * 1024:
             raise ValueError("Неожиданный формат user_languages")
         with archive.extractfile(members[0]) as raw:
-            for line in io.TextIOWrapper(raw, encoding="utf-8-sig"):
-                fields = line.rstrip("\r\n").split("\t", 3)
-                if len(fields) != 4:
-                    raise ValueError("Неожиданная строка user_languages")
-                lang, level, username, _ = fields
+            start = None
+            # MySQL TSV: нечётное число обратных слешей перед LF означает
+            # продолжение поля; чётное — экранированный литеральный слеш.
+            # Читаем только по LF, чтобы CR внутри описания не разрывал запись.
+            for line in io.TextIOWrapper(raw, encoding="utf-8-sig", newline="\n"):
+                body = line.rstrip("\r\n")
+                if start is None:
+                    start = body
+                else:
+                    stats["continuation_lines"] += 1
+                slashes = len(body) - len(body.rstrip("\\"))
+                if line.endswith("\n") and slashes % 2:
+                    continue
+                fields = start.split("\t", 3)
+                start = None
+                stats["logical_rows"] += 1
+                if len(fields) < 3:
+                    stats["malformed_rows"] += 1
+                    continue
+                # Последнее необязательное поле может быть пустым/отсутствовать.
+                lang, level, username = fields[:3]
                 if lang not in ("eng", "rus") or not username or username == "\\N":
+                    continue
+                # Не пытаться присвоить уровень по испорченному имени.
+                if "\\" in username or any(c.isspace() for c in username):
+                    stats["invalid_target_username"] += 1
                     continue
                 if level not in tuple(str(i) for i in range(6)):
                     # Неизвестный/пустой уровень не даёт права считать носителем.
+                    stats["unknown_target_level"] += 1
                     continue
                 u = username.casefold()
                 value = int(level)
                 # Конфликтующие декларации исключаем, не выбираем максимальную.
                 prev = profiles[u].get(lang, value)
                 profiles[u][lang] = value if prev == value else None
-    return profiles
+                stats["valid_target_rows"] += 1
+            if start is not None:
+                # Архив закончился посреди экранированного описания.
+                stats["incomplete_records"] += 1
+    stats["target_accounts"] = len(profiles)
+    for lang in ("eng", "rus"):
+        stats[f"{lang}_native_level_accounts"] = sum(p.get(lang) == 5 for p in profiles.values())
+    return profiles, dict(stats)
 
 
 def classify_group(text, lang, levels):
@@ -151,7 +182,10 @@ def select(candidates):
 
 
 def collect(paths):
-    profiles = read_skills(paths["skills"])
+    profiles, skills_metadata = read_skills(paths["skills"])
+    print("Языковые уровни:", skills_metadata, flush=True)
+    if not profiles:
+        raise ValueError("В user_languages нет читаемых уровней EN/RU; проверь формат экспорта")
     audio, licensing = audio_index(paths["audio"])
     candidates = defaultdict(list)
     for lang in ("eng", "rus"):
@@ -177,7 +211,7 @@ def collect(paths):
                         speaker_self_report=dict(eng=levels.get("eng"),rus=levels.get("rus")),
                         audio_url=f"https://tatoeba.org/audio/download/{aid}"))
     rows, coverage = select(candidates)
-    return rows, coverage, licensing
+    return rows, coverage, licensing, skills_metadata
 
 
 def manifest_for(out):
@@ -200,9 +234,9 @@ def manifest_for(out):
         if not (cache/name).exists() and (prior/name).is_file():
             shutil.copyfile(prior/name,cache/name)
         paths[key],sources[key]=fetch(cache,key,files=EXPORTS)
-    rows,coverage,licensing=collect(paths)
+    rows,coverage,licensing,skills_metadata=collect(paths)
     data=dict(schema="tatoeba-human-reference-v1",sources=sources,
-              licensing=licensing,coverage=coverage,rows=rows)
+              licensing=licensing,skills_metadata=skills_metadata,coverage=coverage,rows=rows)
     atomic(manifest,data)
     return data
 
@@ -338,7 +372,8 @@ def run(out):
         atomic(out/"share.json",dict(protocol=data["schema"],complete=complete,
             model_revision=REVISION,versions=VERSIONS,mask=os.environ.get("AI_TUTOR_QWEN_MASK","1"),
             manifest_sha256=file_sha(out/"manifest.LOCAL.json"),sources=data["sources"],
-            coverage=data["coverage"],audio_prepare_failures=failed,selected=len(data["rows"]),
+            coverage=data["coverage"],skills_metadata=data.get("skills_metadata"),
+            audio_prepare_failures=failed,selected=len(data["rows"]),
             prepared=total,processed=len(public),metrics=summary(public),rows=public,
             evaluated_account_groups={k:len(v) for k,v in actual_accounts.items()},
             native_verified=False,reference_type="read_sentence_prompt",

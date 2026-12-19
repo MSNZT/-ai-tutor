@@ -1,14 +1,52 @@
 """Проверки правил отбора без сети, моделей и аудиофайлов."""
+import io
 import sys
+import tarfile
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
-from course_stt_human_reference import classify_group, select, validated_audio_id, QUOTAS
+from course_stt_human_reference import classify_group, select, validated_audio_id, read_skills, QUOTAS
 
 
 class HumanReferenceTests(unittest.TestCase):
+    def test_mysql_multiline_details_are_not_profiles(self):
+        # Экранированный LF, табуляция в описании, пустое описание,
+        # литеральный обратный слеш в конце, конфликт и NULL.
+        data = (
+            "eng\t5\talice\tfirst line\\\n"
+            "eng\t5\tfake\tlooks like a row\\\n"
+            "end\twith tabs\n"
+            "rus\t5\tbob\t\n"
+            "eng\t2\tbob\n"
+            "eng\t5\tcarol\tliteral slash\\\\\n"
+            "eng\t5\tdan\t\n"
+            "eng\t2\tdan\t\n"
+            "eng\t5\t\\N\t\n"
+            "eng\t\\N\tunknown\t\n"
+            "bad line\n"
+            "eng\t5\teof\tunfinished\\\n"
+        ).encode("utf-8")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "user_languages.tar.bz2"
+            with tarfile.open(path, "w:bz2") as archive:
+                member = tarfile.TarInfo("user_languages.csv")
+                member.size = len(data)
+                archive.addfile(member, io.BytesIO(data))
+            profiles, stats = read_skills(path)
+        self.assertEqual(profiles, {
+            "alice": {"eng": 5}, "bob": {"rus": 5, "eng": 2},
+            "carol": {"eng": 5}, "dan": {"eng": None},
+        })
+        self.assertEqual(stats["continuation_lines"], 2)
+        self.assertEqual(stats["malformed_rows"], 1)
+        self.assertEqual(stats["unknown_target_level"], 1)
+        self.assertEqual(stats["incomplete_records"], 1)
+        self.assertEqual(stats["eng_native_level_accounts"], 2)
+        self.assertEqual(stats["rus_native_level_accounts"], 1)
+
     def test_native_level_is_audio_author_metadata(self):
         self.assertEqual(classify_group("Am I late?","eng",{"eng":5}),"en_native_level/am_i")
         self.assertEqual(classify_group("I am late.","eng",{"eng":5}),"en_native_level/i_am")
