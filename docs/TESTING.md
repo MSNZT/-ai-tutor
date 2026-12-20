@@ -570,3 +570,17 @@ bash scripts/run_stt_codeswitch_training.sh --allow-noncommercial
 До прохождения фильтра никаких изменений в runtime. Даже положительный результат требует отдельной приёмки живого диалога и проверки лицензирования. При прерывании повторить команду: кеш HF, локальная панель и завершённые эпохи/контрольные журналы повторно используются, незавершённая эпоха начинается заново. При изменении кода или состава нужен новый `--output reports/stt-codeswitch-adapter-v2`. Отправить только `reports/stt-codeswitch-adapter-v1/share.json` (включая диагностический статус при остановке). WAV, веса и `*.LOCAL.json` остаются на Mac. Тесты агент не запускал; модель-независимые регрессии — `python -m unittest discover -s scripts/tests -p 'test_course_stt_codeswitch_training.py'`.
 
 Атрибуция корпуса: Yan et al., *CS-FLEURS: A Massively Multilingual and Code-Switched Speech Dataset* (2025).
+
+### 24. Парное сравнение Groq Whisper на озвученных VoxCPM2 репликах
+
+36 фраз из ручного микрофонного теста владельца: 12 EN, 5 RU, 19 mixed. Синтез существующей VoxCPM2 4-bit (Puck, 7 шагов, CFG 2), 16 кГц PCM16, без новой записи пользователя, с манифестом и SHA WAV. Модель загружается один раз, WAV переиспользуются при повторных запусках. На одном звуке Groq Large-v3 сравнивается без промпта и с исходным смешанным промптом владельца (72 запроса); `--model both` добавляет Turbo (144 запроса всего). Язык не форсируется, эталон не передаётся, ключ вводится скрыто при отсутствии переменной GROQ_API_KEY. В Groq отправляются только эти синтетические WAV, не голосовой референс и не записи ученика.
+
+```bash
+cd ~/projects/ai-tutor
+git pull --ff-only
+bash scripts/run_stt_groq_synthetic.sh
+# Дополнительно Turbo на тех же WAV (зачтённые запросы не повторяются):
+bash scripts/run_stt_groq_synthetic.sh --model both
+```
+
+Используется прежнее окружение VoxCPM2 и Python с уже установленным SDK Groq; при необходимости `AI_TUTOR_GROQ_PYTHON=/путь/к/python`, `AI_TUTOR_VOX_PYTHON=/путь/к/python`, `AI_TUTOR_GROQ_PROXY=http://127.0.0.1:10809`. Отправить `reports/stt-groq-synthetic-v1/share.json`. При прерывании повторить команду; сохраняется каждый успешный ответ. Метрики относительно текста синтеза, который может отличаться от реально произнесённого TTS, не доказывают качество живой речи. p50/p95 успешного запроса отдельно от wall p95 с ожиданием лимита. Рабочий ASR не меняется. Регрессии без API: `python -m unittest discover -s scripts/tests -p 'test_course_stt_groq_synthetic.py'`. Агент их не запускал.
