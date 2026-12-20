@@ -9,6 +9,7 @@ import json
 import math
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import unicodedata
 
 import course_stt_switchlingua_inventory as inv
@@ -21,12 +22,13 @@ from course_qwen_smoke import read_audio
 from report_paths import REPORTS, resolve_report_path
 
 ft, pilot, audit = cs.ft, cs.pilot, cs.audit
-OUT = REPORTS / "stt-switchlingua-adapter-v1"
+OUT = REPORTS / "stt-switchlingua-adapter-v2"
 REV = "004d29c4285ff505dfef251dc52293b32935e757"
 CSV_SHA = "e9d3a7465ab4f265f3ca5e776251fb227d81ca93d5a9c9a7c15af357f8fd60c8"
 INDEX_SHA = "1328d577adc1f8ad60ef3c7abe1da6334b40e75dac18d5c3e6702da7db6c74d8"
 MIN_MIXED = 100
-MAX_SECONDS = 12
+MAX_SECONDS = 40
+MAX_SEQUENCE_TOKENS = 768
 DEV_COUNT = 48
 TEST_MIN = 80
 SEED = "switchlingua-ru-en-lora-20261220-v1"
@@ -150,23 +152,84 @@ def blocked_data(old, external, control):
     return texts, hashes
 
 
-def materialize(row, audio):
+def cached_source(remote):
     from huggingface_hub import hf_hub_download
-    import numpy as np
-    payload = Path(hf_hub_download(inv.REPO, row["remote"], repo_type="dataset",
-                                  revision=REV, token=True)).read_bytes()
-    pcm = ft.encode_pcm(payload, MAX_SECONDS)
+    from huggingface_hub.errors import LocalEntryNotFoundError
+    kwargs = dict(repo_type="dataset", revision=REV, token=True)
+    try:
+        return Path(hf_hub_download(inv.REPO, remote, local_files_only=True, **kwargs)), True
+    except LocalEntryNotFoundError:
+        return Path(hf_hub_download(inv.REPO, remote, **kwargs)), False
+
+
+def decode_source(path):
+    # M4A/MP4 может требовать seek: pipe:0 с исходным контейнером
+    # способен дать короткий/неполный PCM. Читаем сам файл из HF cache.
+    # Лимит + запас нужен для отбраковки, а не для обрезания примера.
+    return subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),
+         "-vn", "-map", "0:a:0", "-t", str(MAX_SECONDS+.1),
+         "-ac", "1", "-ar", str(ft.RATE), "-f", "s16le", "pipe:1"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=60).stdout
+
+
+def source_seconds(path):
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a:0",
+             "-show_entries", "stream=duration", "-of", "default=nw=1:nk=1", str(path)],
+            capture_output=True, text=True, check=True, timeout=15)
+        seconds = float(r.stdout.strip())
+        return seconds if math.isfinite(seconds) and seconds > 0 else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def pcm_rejection(pcm, duration):
     seconds = len(pcm)/(2*ft.RATE)
-    # Не обрезаем длинные реплики: ffmpeg декодирует с запасом, затем исключаем.
-    if len(pcm) % 2 or not .5 <= seconds <= MAX_SECONDS:
-        return None, "duration"
+    if len(pcm) % 2:
+        return "invalid_pcm"
+    if seconds < .5:
+        return "too_short"
+    if seconds > MAX_SECONDS or (duration is not None and duration > MAX_SECONDS+.1):
+        return "too_long"
+    if duration is not None and abs(seconds-duration) > .75:
+        return "duration_mismatch"
+    return None
+
+
+def materialize(row, audio):
+    import numpy as np
+    path, cached = cached_source(row["remote"])
+    duration = source_seconds(path)
+    stat = {"cache_hit": cached, "source_seconds": duration, "decoded_seconds": None}
+    try:
+        pcm = decode_source(path)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None, "decode_error", stat
+    seconds = len(pcm)/(2*ft.RATE)
+    stat["decoded_seconds"] = seconds
+    reason = pcm_rejection(pcm, duration)
+    if reason:
+        return None, reason, stat
     samples = np.frombuffer(pcm, dtype="<i2").astype(np.int32)
     if np.ptp(samples) < 100:
-        return None, "flat"
+        return None, "flat", stat
     uid = "sl-" + rank(row["remote"])[:24]
     dst = audio/(uid+".wav")
     ft.pcm_wave(dst, pcm)
-    return dict(row, id=uid, audio=str(dst), sha256=ft.sha(pcm), seconds=seconds), None
+    return dict(row, id=uid, audio=str(dst), sha256=ft.sha(pcm), seconds=seconds,
+                sequence_budget=MAX_SEQUENCE_TOKENS), None, stat
+
+
+def duration_summary(values):
+    values = sorted(x for x in values if x is not None)
+    bins = {f"{lo:g}-{hi:g}": sum(lo <= x < hi for x in values)
+            for lo, hi in zip((0, .5, 1, 3.5, 8, 12, 20, 30), (.5, 1, 3.5, 8, 12, 20, 30, 40))}
+    bins["40+"] = sum(x >= 40 for x in values)
+    return dict(n=len(values), min=round(values[0],3) if values else None,
+                median=round((values[(len(values)-1)//2]+values[len(values)//2])/2,3) if values else None,
+                max=round(values[-1],3) if values else None, buckets=bins)
 
 
 def select_mono(rows, count, excluded, blocked):
@@ -233,18 +296,29 @@ def prepare(args, out, excluded, blocked):
         filtered.append(r)
     audio = out/"audio"
     audio.mkdir(exist_ok=True)
-    mixed = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for i, (row, reason) in enumerate(pool.map(lambda r:materialize(r,audio),filtered),1):
-            if row is None:
-                skipped[reason] += 1
-            elif row["sha256"] in used_pcm:
-                skipped["duplicate_or_control_pcm"] += 1
-            else:
-                used_pcm.add(row["sha256"])
-                mixed.append(row)
-            if i%25==0 or i==len(filtered):
-                print(f"PCM {i}/{len(filtered)}; mixed пригодных по формату: {len(mixed)}",flush=True)
+    mixed, stats, rejected = [], [], Counter()
+    try:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for i, (row, reason, stat) in enumerate(pool.map(lambda r:materialize(r,audio),filtered),1):
+                stats.append(stat)
+                if row is None:
+                    rejected[reason] += 1
+                elif row["sha256"] in used_pcm:
+                    rejected["duplicate_or_control_pcm"] += 1
+                else:
+                    used_pcm.add(row["sha256"])
+                    mixed.append(row)
+                if i%25==0 or i==len(filtered):
+                    print(f"PCM {i}/{len(filtered)}; пригодных: {len(mixed)}; отказы: {dict(rejected)}",flush=True)
+    finally:
+        skipped.update(rejected)
+        atomic(out/"prepare-attempt.json", dict(
+            candidates=len(filtered), processed=len(stats), accepted=len(mixed),
+            cache_hits=sum(s["cache_hit"] for s in stats), rejected=dict(rejected),
+            skipped=dict(skipped), max_seconds=MAX_SECONDS,
+            source_duration=duration_summary([s["source_seconds"] for s in stats]),
+            decoded_duration=duration_summary([s["decoded_seconds"] for s in stats]),
+            accepted_duration=duration_summary([r["seconds"] for r in mixed])))
     if len(mixed) < MIN_MIXED:
         raise ValueError(f"Мало пригодных смешанных записей: {len(mixed)} (<{MIN_MIXED})")
     mono = select_mono(get(args.mono_panel),len(mixed),used_texts,used_pcm)
@@ -264,7 +338,9 @@ def validate_rows(rows, excluded, blocked):
         if r["language"]=="mixed":
             if (r["source"]!=inv.REPO or r["revision"]!=REV or r["label_kind"]!="read_script_unverified"
                     or r["speaker"] is not None or not r["remote"].startswith("Russian/")
-                    or text_label(r["text"])!=r["text"]):
+                    or text_label(r["text"])!=r["text"]
+                    or r.get("sequence_budget")!=MAX_SEQUENCE_TOKENS
+                    or not .5<=r["seconds"]<=MAX_SECONDS):
                 raise ValueError("Нарушена идентичность SwitchLingua")
         elif (r["source"],r["language"]) not in {("google/fleurs","ru"),("common_voice_spontaneous_6.0","en")}:
             raise ValueError("Неизвестный моноязычный источник")
@@ -328,11 +404,42 @@ def evaluate(model,decode,rows,path,identity):
     return result
 
 
+def preflight_training(model, rows, out, report):
+    # Проверяем реальный prompt и число audio/text токенов до первого
+    # обновления LoRA. Нарушение контракта модели не маскируем как длину.
+    eligible, rejected, lengths = [], Counter(), []
+    for i, row in enumerate(rows,1):
+        try:
+            _, _, _, _, ids, _, _ = ft.example_layout(model, row)
+        except ft.TrainingSequenceTooLong:
+            rejected[row["language"]] += 1
+        else:
+            eligible.append(row)
+            lengths.append(len(ids))
+        if i%50==0 or i==len(rows):
+            print(f"Проверка токенов {i}/{len(rows)}; отказы: {dict(rejected)}",flush=True)
+    mixed = [r for r in eligible if r["language"]=="mixed"]
+    en = [r for r in eligible if r["language"]=="en"]
+    ru = [r for r in eligible if r["language"]=="ru"]
+    n = min(len(en),len(ru),len(mixed)//2,128)
+    effective = mixed+en[:n]+ru[:n]
+    report["token_preflight"] = dict(rejected_length=dict(rejected),
+        effective=dict(Counter(r["language"] for r in effective)),
+        max_sequence=max(lengths,default=0), mixed_budget=MAX_SEQUENCE_TOKENS)
+    atomic(out/"share.json",report)
+    if len(mixed)<MIN_MIXED or n<max(32,len(mixed)//4):
+        raise ValueError("Недостаточно полных примеров после проверки окна Qwen")
+    atomic(out/"effective-train.LOCAL.json",effective)
+    return effective,file_sha(out/"effective-train.LOCAL.json")
+
+
 def train(args,out,rows,dev,test,jobs,identity,report):
     import mlx.core as mx
     model,_ = ft.acquire_model()
+    rows, effective_sha = preflight_training(model,rows,out,report)
+    identity = dict(prepared=identity,effective=effective_sha)
     ft.inject(model)
-    example = ft.make_example(model,rows[0])
+    example = ft.make_example(model,max(rows,key=lambda r:r["seconds"]))
     ft.set_adapter_enabled(model,False)
     base = float(ft.loss_fn(model,example).item())
     ft.set_adapter_enabled(model,True)
@@ -409,7 +516,7 @@ def main():
     import fcntl
     with (out/"research.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        report=dict(protocol="switchlingua-adapter-v1",status="incomplete",phase=args.phase,
+        report=dict(protocol="switchlingua-adapter-v2",status="incomplete",phase=args.phase,
                     product_switch=False,license=inv.LICENSE,training_label_kind="read_script_unverified",
                     speaker_disjoint_verified=False,external_previously_inspected=True)
         try:
@@ -448,6 +555,8 @@ def main():
             report.update(status="blocked",error_type=type(exc).__name__)
             raise
         finally:
+            if (out/"prepare-attempt.json").exists():
+                report["preparation_attempt"]=get(out/"prepare-attempt.json")
             atomic(out/"share.json",report)
             print("Для передачи только:",out/"share.json",flush=True)
 

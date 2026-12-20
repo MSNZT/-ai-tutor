@@ -2,6 +2,7 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch, Mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import course_stt_switchlingua_adapter as sl
 
@@ -49,3 +50,32 @@ class SwitchLinguaAdapterTests(unittest.TestCase):
         self.assertEqual((len(dev),len(test)),(48,80))
         self.assertTrue({sl.key(r["text"]) for r in dev}.isdisjoint(sl.key(r["text"]) for r in test))
         self.assertEqual(sl.split_external(list(reversed(rows))),(dev,test))
+
+    def test_seekable_m4a_input(self):
+        source=Path("/cache/audio.m4a")
+        with patch.object(sl.subprocess,"run",return_value=Mock(stdout=b"pcm")) as run:
+            self.assertEqual(sl.decode_source(source),b"pcm")
+        cmd=run.call_args.args[0]
+        self.assertEqual(cmd[cmd.index("-i")+1],str(source))
+        self.assertIn("-xerror",cmd)
+        self.assertNotIn("input",run.call_args.kwargs)
+
+    def test_full_pcm_duration_not_truncated(self):
+        pcm=lambda seconds: bytes(int(seconds*sl.ft.RATE)*2)
+        self.assertEqual(sl.pcm_rejection(pcm(.1),None),"too_short")
+        self.assertIsNone(sl.pcm_rejection(pcm(15),15))
+        self.assertEqual(sl.pcm_rejection(pcm(40.1),41),"too_long")
+        self.assertEqual(sl.pcm_rejection(pcm(4),10),"duration_mismatch")
+        self.assertEqual(sl.pcm_rejection(b"x",None),"invalid_pcm")
+
+    def test_duration_summary_and_token_limit(self):
+        stats=sl.duration_summary([None,1,13,40.1])
+        self.assertEqual((stats["n"],stats["median"],stats["buckets"]["40+"]),(3,13,1))
+        sl.ft.check_sequence_length({},448)
+        with self.assertRaises(sl.ft.TrainingSequenceTooLong):
+            sl.ft.check_sequence_length({},449)
+        sl.ft.check_sequence_length({"sequence_budget":768},768)
+        with self.assertRaises(sl.ft.TrainingSequenceTooLong):
+            sl.ft.check_sequence_length({"sequence_budget":768},769)
+        with self.assertRaises(ValueError):
+            sl.ft.check_sequence_length({"sequence_budget":1000},1)

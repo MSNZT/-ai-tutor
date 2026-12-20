@@ -365,8 +365,19 @@ def set_adapter_enabled(model, enabled):
             getattr(layer.self_attn, name)._enabled = enabled
 
 
-def make_example(model, row):
-    import mlx.core as mx
+class TrainingSequenceTooLong(RuntimeError):
+    """Полная реплика не помещается в ограниченное окно обучения."""
+
+
+def check_sequence_length(row, length):
+    budget = row.get("sequence_budget", 448)
+    if type(budget) is not int or not 1<=budget<=768:
+        raise ValueError("Недопустимый бюджет токенов обучения")
+    if length > budget:
+        raise TrainingSequenceTooLong(f"Окно обучения: {length} > {budget}")
+
+
+def example_layout(model, row):
     import numpy as np
     from course_qwen_smoke import read_audio
 
@@ -385,8 +396,15 @@ def make_example(model, row):
     if len(eos) != 1 or int(eos[0]) not in model._eos_token_ids():
         raise RuntimeError("Неожиданный токен конца реплики Qwen")
     ids, start, labels = answer_tokens(prefix, list(target) + list(eos))
-    if int(n_audio) <= 0 or len(ids) > 448 or sum(t == model.config.audio_token_id for t in ids) != int(n_audio):
+    if int(n_audio) <= 0 or sum(t == model.config.audio_token_id for t in ids) != int(n_audio):
         raise RuntimeError("Несовместимое количество аудио-токенов")
+    check_sequence_length(row, len(ids))
+    return audio, features, mask, n_audio, ids, start, labels
+
+
+def make_example(model, row):
+    import mlx.core as mx
+    audio, features, mask, n_audio, ids, start, labels = example_layout(model,row)
     ids_mx = mx.array([ids], dtype=mx.int32)
     # Энкодер и embedding заморожены, вычисляем их вне backward. Шаблон
     # автоязыка совпадает с нейтральным inference: язык есть только в label.
