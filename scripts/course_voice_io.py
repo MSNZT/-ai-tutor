@@ -182,7 +182,8 @@ class VoiceBranchIO:
             from course.short_transcript import spelling_candidate
             result=spelling_candidate(self.io.stt,raw,result,self.measure)
         text=result.text.strip() if result is not None else ""
-        if not text:
+        if not text or not any(c.isalnum() for c in text):
+            # Punctuation-only/noise output carries no lexical evidence.
             # There is no transcript to confirm or edit. Keep the same task
             # open, without an extra confirmation dialog or learner penalty.
             if getattr(self.io.stt,"last_decode_status",None)=="mask_error":

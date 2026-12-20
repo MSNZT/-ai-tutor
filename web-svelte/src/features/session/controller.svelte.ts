@@ -2,6 +2,7 @@ import type {Request, TutorEvent, SessionStatus, Progress, Outcome, ReplyMode, P
 import {createAudio,pcm16} from '../../audio/transport.js';
 import {lessonProgress,lessonSummary,replyOptions,createLessonDraft} from './presentation.js';
 import type {ApiClient} from '../../shared/api';
+import {eventRetryDelay} from './poll-retry.js';
 type Hooks={api:ApiClient;preferences:()=>Preferences;error:(message:string)=>void;ended:(outcome:Outcome)=>void};
 export class SessionController {
   running=$state(false);replaying=$state(false);starting=$state(false);controlPending=$state(false);
@@ -87,9 +88,21 @@ export class SessionController {
   }
   private async poll(id:number){
     this.abort?.abort();const abort=new AbortController();this.abort=abort;
-    while(id===this.pollId&&this.running){
-      try{const data=await this.hooks.api.json<{reset?:boolean;running:boolean;events:TutorEvent[]}>('/api/events?generation='+this.generation+'&after='+this.after,{signal:abort.signal});
-        if(id!==this.pollId||abort.signal.aborted)return;if(data.reset){this.finish('connection_lost');return}
+    let failures=0;
+    while(id===this.pollId&&this.running&&!abort.signal.aborted){
+      let data:{reset?:boolean;running:boolean;events:TutorEvent[]};
+      try{
+        data=await this.hooks.api.json<typeof data>('/api/events?generation='+this.generation+'&after='+this.after,{signal:abort.signal});
+      }catch(e){
+        if(id!==this.pollId||abort.signal.aborted||!this.running)return;
+        const delay=eventRetryDelay(e,failures);
+        if(delay!==null){failures++;await new Promise<void>(resolve=>setTimeout(resolve,delay));continue}
+        this.finish('connection_lost');return
+      }
+      failures=0;
+      if(id!==this.pollId||abort.signal.aborted||!this.running)return;
+      try{
+        if(data.reset){this.finish('connection_lost');return}
         for(const e of data.events){if(e.seq<=this.after)continue;this.after=e.seq;this.handle(e);if(!this.running)return}
         if(!data.running){this.finish(this.summaryReason);return}
       }catch(e){if(id===this.pollId&&!abort.signal.aborted&&this.running)this.finish('connection_lost');return}

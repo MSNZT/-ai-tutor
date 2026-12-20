@@ -74,6 +74,35 @@ class BetaReport:
         finally:
             self.event(stage,status,task_id=task_id,provider=provider,
                        duration_ms=round((time.monotonic()-start)*1000))
+    def record_capture_signal(self,pcm):
+        """Passive scalar diagnostics of the actual 16 kHz PCM entering ASR.
+
+        Not a VAD, confidence score or filter. No waveform, transcript,
+        device identifiers, target, or inferred language is stored.
+        """
+        if self.closed:
+            raise ValueError("Report closed")
+        row={"type":"capture_signal","elapsed_ms":round((time.monotonic()-self.start)*1000),
+             "received":bool(pcm)}
+        if pcm:
+            if not isinstance(pcm,bytes) or len(pcm)%2 or len(pcm)>120*32000:
+                raise ValueError("Invalid diagnostic PCM")
+            import numpy as np
+            x=np.frombuffer(pcm,dtype="<i2").astype(np.float64)/32768.
+            def rms(a):
+                return round(float(np.sqrt(np.mean(a*a))),6)
+            frame=320
+            usable=len(x)//frame*frame
+            edges=x[:min(1600,len(x))],x[-min(1600,len(x)):]
+            block_rms=np.sqrt(np.mean(x[:usable].reshape(-1,frame)**2,axis=1)) if usable else None
+            row.update(samples=len(x),duration_ms=round(len(x)/16),
+                       rms=rms(x),head_rms=rms(edges[0]),tail_rms=rms(edges[1]),
+                       rms_p85=round(float(np.quantile(block_rms,.85)),6) if usable else rms(x),
+                       peak=round(float(np.max(np.abs(x))),6),
+                       clipped_samples=int(np.count_nonzero(np.abs(x)>=.999)),
+                       flat=bool(x.min()==x.max()))
+        self._write(row)
+
     def record_usage(self,request_counts,usage):
         """Transport counts and known billed-token usage; never log raw provider data."""
         if self.closed:

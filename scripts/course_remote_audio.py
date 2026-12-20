@@ -22,8 +22,11 @@ class RemoteAudio:
 
     def capture(self,*,allow_text=False,allow_question=False):
         actions=("upload","discard")+(("answer_text",) if allow_text else ())+(("question_text",) if allow_question else ())
+        # max_seconds limits the actual PCM, not time spent thinking.
+        # The LAN worker already expires inactive clients via its heartbeat;
+        # connected learners must not lose a turn before pressing the mic.
         action,name=self.port.ask("remote_capture",actions,
-            timeout=self.limit+30,max_seconds=self.limit,auto_send=self.auto_send,silence_ms=self.silence_ms)
+            max_seconds=self.limit,auto_send=self.auto_send,silence_ms=self.silence_ms)
         if action in ("answer_text","question_text"):
             if action not in actions or not isinstance(name,str) or not name.strip() or len(name)>1000:
                 return None

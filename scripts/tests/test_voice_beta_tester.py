@@ -220,6 +220,32 @@ class VoiceBetaTests(unittest.TestCase):
             self.assertNotIn("learner.sqlite",z.namelist())
         self.assertEqual((self.root/"learner.sqlite").read_bytes(),b"private-db")
 
+    def test_capture_signal_diagnostics_do_not_retain_audio_or_grade(self):
+        from types import SimpleNamespace
+        from course.beta_report import BetaReport
+        import struct
+        course=SimpleNamespace(package=SimpleNamespace(root=self.root/"course"),
+                               trajectory={"A0":{}},version="fixture",manifest_hash="fixture")
+        path=self.root/"signal.jsonl"
+        report=BetaReport(path,course,"A0",None,db=self.root/"learner.sqlite")
+        try:
+            report.record_capture_signal(None)
+            report.record_capture_signal(struct.pack("<h",0)*1600+struct.pack("<h",16384)*1600)
+        finally:
+            report.close()
+        missing,signal=[json.loads(line) for line in path.read_text().splitlines()][1:]
+        self.assertFalse(missing["received"])
+        self.assertTrue(signal["received"])
+        self.assertEqual(signal["samples"],3200)
+        self.assertEqual(signal["duration_ms"],200)
+        self.assertEqual(signal["head_rms"],0)
+        self.assertEqual(signal["tail_rms"],.5)
+        self.assertEqual(signal["peak"],.5)
+        self.assertFalse(signal["flat"])
+        self.assertEqual(signal["clipped_samples"],0)
+        self.assertEqual(set(signal),{"type","elapsed_ms","received","samples","duration_ms",
+                         "rms","head_rms","tail_rms","rms_p85","peak","clipped_samples","flat"})
+
     def test_short_model_asr_uses_real_report_contract(self):
         from types import SimpleNamespace
         from course.beta_report import BetaReport

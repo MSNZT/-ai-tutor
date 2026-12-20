@@ -183,6 +183,52 @@ class TutorPilotTests(unittest.TestCase):
         self.assertFalse(runtime.unreviewed_imitation_retry(step,
             {"text":"M I Sam","transcript_reviewed":False}))
 
+    def test_ambiguous_mixed_asr_does_not_invent_help_or_grade(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        runtime.host.provider=SimpleNamespace(evaluate=True,reviewer="local:test")
+        runtime.host.evaluate.return_value=json.dumps({"reply":"","next_action":"unclear_capture"})
+        runtime.planner.pedagogical_memory.relevant_history.return_value={}
+        runtime.capture=Mock(side_effect=[
+            {"text":"Эм ай Sam","confirmed":True,"transcript_reviewed":False},
+            None,
+            {"text":"Ай эм Sam","confirmed":True,"transcript_reviewed":False},
+        ])
+        with patch("course.profile_memory.memory_turn",return_value=None), \
+                patch("course.profile_memory.selected_facts",return_value=()):
+            self.assertFalse(runtime.step(lesson,step))
+        self.assertEqual(runtime.capture.call_count,3)
+        self.assertEqual(runtime.host.evaluate.call_count,2)
+        for args in runtime.host.evaluate.call_args_list:
+            payload=json.loads(args.args[1])
+            self.assertTrue(payload["provisional_speech"])
+            self.assertFalse(payload["model_hint_available"])
+        runtime.planner.observe.assert_not_called()
+        runtime.planner.adaptation.note.assert_not_called()
+        runtime.planner.pedagogical_memory.save.assert_not_called()
+        runtime.host.port.ask.assert_not_called()
+        self.assertEqual(runtime.tutor_context.help_turns,0)
+        self.assertEqual(runtime.tutor_context.attempts,0)
+        self.assertEqual(runtime.tutor_context.failed_attempts,0)
+        self.assertFalse(runtime.tutor_context.assisted)
+        self.assertEqual(runtime.tutor_context.turns,[])
+
+    def test_provisional_speech_can_still_be_a_real_question(self):
+        _,step=fixture()
+        lesson={"title":"Приветствие","goal":"Поздороваться"}
+        context=TutorContext()
+        provider=Mock(return_value=json.dumps({"reply":"Можно сказать Hello. Это нейтральное приветствие.",
+                                               "next_action":"resume"},ensure_ascii=False))
+        result=contextual_support(provider,lesson=lesson,step=step,question="Можно сказать Hello?",
+                                  context=context,provisional_speech=True)
+        self.assertIn("Hello",result["reply"])
+        self.assertNotIn("unclear_capture",result)
+        provider.return_value=json.dumps({"reply":"","next_action":"model_hint"})
+        self.assertTrue(contextual_support(provider,lesson=lesson,step=step,question="Эм ай",
+                        context=context,provisional_speech=True)["support_unavailable"])
+        provider.return_value=json.dumps({"reply":"","next_action":"unclear_capture"})
+        self.assertTrue(contextual_support(provider,lesson=lesson,step=step,question="Что означает Hi?",
+                        context=context)["support_unavailable"])
+
     def test_language_question_uses_provider_and_audible_model(self):
         plan,step=fixture()
         provider=Mock(return_value=json.dumps({"reply":"Можно сказать Hello. Hi — более неформальное приветствие.","next_action":"resume"},ensure_ascii=False))

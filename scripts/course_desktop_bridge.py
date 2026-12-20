@@ -224,6 +224,15 @@ def main():
                 Report=TracedBetaReport
             report=Report(path,session.practice.course,args.level,phase,db=db)
             stack.callback(report.close)
+            if remote is not None and beta_dir is None:
+                # The ordinary local report gets scalar signal observations
+                # only. No raw audio retention, no added model call, no
+                # interference with recognition if optional diagnostics fail.
+                def capture_observer(pcm):
+                    try:
+                        report.record_capture_signal(pcm)
+                    except Exception:
+                        pass
             def write_usage():
                 report.record_usage(provider.request_counts(),provider.usage())
             stack.callback(write_usage)

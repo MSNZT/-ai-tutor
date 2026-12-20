@@ -46,12 +46,22 @@ class VoiceRepairTests(unittest.TestCase):
         io.read=lambda _:self.fail("Unexpected confirmation")
         return io
 
-    def test_empty_asr_does_not_open_confirmation(self):
-        for text in ("","   "):
+    def test_empty_or_nonlexical_asr_does_not_open_confirmation(self):
+        for text in ("","   ",".","?!","…","🎵"):
             io=self.voice(text)
             with patch.dict(sys.modules,modules()):
                 self.assertIsNone(io.capture())
             self.assertEqual(io.capture_status,"unrecognized")
+
+    def test_single_letter_and_digit_are_not_dropped(self):
+        for text in ("I","7","Я"):
+            io=self.voice(text)
+            io.on_transcript=lambda *_:None
+            io.read=lambda _:""
+            with patch.dict(sys.modules,modules()):
+                sample=io.capture()
+            self.assertEqual(sample["text"],text)
+            self.assertEqual(io.capture_status,"recognized")
 
     def test_nonempty_manual_edit_remains_available(self):
         io=self.voice("Helo")

@@ -226,6 +226,17 @@ class ShutdownTests(unittest.TestCase):
             self.assertFalse(Path(spool.name).exists())
 
 class RemoteTests(unittest.TestCase):
+    def test_capture_limit_is_not_a_thinking_deadline(self):
+        case=self
+        class Port:
+            def ask(self,kind,actions,**payload):
+                case.assertEqual(kind,"remote_capture")
+                case.assertNotIn("timeout",payload)
+                case.assertEqual(payload["max_seconds"],2)
+                return "discard",""
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(RemoteAudio(Port(),d,2).capture())
+
     def test_typed_reply_does_not_open_pcm(self):
         class Port:
             def ask(self,kind,actions,**payload):

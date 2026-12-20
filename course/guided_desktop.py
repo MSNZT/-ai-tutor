@@ -411,8 +411,13 @@ class GuidedDesktopLesson:
         self.host.emit("notice",text=text)
         self.host.speak(text)
 
-    def support_question(self,lesson,step,text,*,dialogue_cue="",dialogue_turn=None,reviewed_help=False):
-        """A separate help turn never counts as a submitted exercise answer."""
+    def support_question(self,lesson,step,text,*,dialogue_cue="",dialogue_turn=None,reviewed_help=False,provisional_speech=False):
+        """A separate help turn never counts as a submitted exercise answer.
+
+        None denotes an ambiguous automatic capture, not a help turn. The
+        caller retains its ungraded retry budget; confirmed/typed questions
+        never require this extra classification.
+        """
         h=self.host
         issue=input_issue(text)
         if issue:
@@ -448,7 +453,11 @@ class GuidedDesktopLesson:
         facts=selected_facts(getattr(h,"session",None),getattr(h,"profile",None),text,getattr(h.provider,"reviewer",None)) \
             if step["kind"] not in ("listen_choice","dictation") and not self.replay else ()
         result=contextual_support(evaluate,lesson=lesson,step=step,question=text,
-                                  context=self.tutor_context,level=h.level,dialogue_cue=dialogue_cue,personal_facts=facts)
+                                  context=self.tutor_context,level=h.level,dialogue_cue=dialogue_cue,personal_facts=facts,
+                                  provisional_speech=provisional_speech)
+        if provisional_speech and (result.get("unclear_capture") or result.get("support_unavailable")):
+            self.tutor_context.help_turns-=1
+            return None
         if result.get("model_hint") and input_mode(step)=="speech" and step["kind"]!="conversation":
             self.mark_assisted()
             if reviewed_help:
@@ -717,7 +726,16 @@ class GuidedDesktopLesson:
                     "i don't understand","i do not understand","sorry i don't understand",
                     "sorry i do not understand")
                 if not role_answer and (russian or (intent=="help" and h.level=="A0") or possible_dialogue_request(text)):
-                    self.support_question(lesson,step,text,dialogue_cue=cue,dialogue_turn=index+1)
+                    # A Cyrillic ASR hypothesis may be an English answer in
+                    # transliteration. Ask the same support provider to
+                    # distinguish unclear input from an actual question.
+                    provisional=(sample.get("transcript_reviewed") is False
+                                 and russian and intent=="answer")
+                    answer=self.support_question(lesson,step,text,dialogue_cue=cue,dialogue_turn=index+1,
+                        reviewed_help=sample.get("transcript_reviewed") is True,
+                        provisional_speech=provisional)
+                    if answer is None:
+                        h.emit("notice",text="Не удалось понять реплику. Повтори или задай вопрос текстом.")
                     continue
                 if resumable:
                     self.planner.save_dialogue_turn(step["id"],index,cue=cue,text=text,confirmed=True,
@@ -862,9 +880,9 @@ class GuidedDesktopLesson:
                 # This is not a failed answer or a reason to interrupt them.
                 capture_misses=0
                 continue
-            capture_misses=0
             issue=input_issue(text)
             if issue and not self.planner.plan.matches(step,text):
+                capture_misses=0
                 self.scope_notice(issue)
                 continue
             # For RU/EN study, Russian off-task speech is a tutor turn,
@@ -874,10 +892,19 @@ class GuidedDesktopLesson:
             if (russian_turn(text) and not self.planner.plan.matches(step,text)
                     and speech_intent(text) not in ("skip","replay","continue")
                     and not plain_help(text)):
-                self.support_question(lesson,step,text,
+                provisional=(sample.get("transcript_reviewed") is False and speech_intent(text)=="answer")
+                answer=self.support_question(lesson,step,text,
                     dialogue_cue=step["cue"] if step["kind"] in ("model","respond","personal") else "",
-                    reviewed_help=sample.get("transcript_reviewed") is not False)
+                    reviewed_help=sample.get("transcript_reviewed") is not False,
+                    provisional_speech=provisional)
+                if answer is None:
+                    capture_misses+=1
+                    if not self.recover_capture(capture_misses,imitation=step["kind"]=="model"):
+                        return False
+                else:
+                    capture_misses=0
                 continue
+            capture_misses=0
             self.tutor_context.attempts+=1
             route=route_turn(self.planner.plan,step,text,self.tutor_context)
             if route in ("local_help","semantic","practice_semantic"):
