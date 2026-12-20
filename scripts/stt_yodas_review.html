@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит речи RU / EN</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f6;--surface:#fff;--text:#20242a;--muted:#646975;--line:#dde0e5;--primary:#354bba;--positive:#187343;--negative:#a53436}
+@media(prefers-color-scheme:dark){:root{--bg:#15171c;--surface:#20232b;--text:#f0f1f3;--muted:#b0b4be;--line:#393e49;--primary:#aebdff;--positive:#77d6a0;--negative:#ff9f9f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(720px,100%);margin:auto;padding:24px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h1{font-size:clamp(22px,4vw,27px);margin:0;font-weight:650}p{margin:0}
+#progress{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}progress{width:100%;height:8px;display:block;accent-color:var(--primary);margin:0 0 24px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,26px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:14px}.status{font-size:14px;color:var(--muted);min-height:1.5em}
+audio{display:block;width:100%;height:52px;margin:18px 0}
+#caption{font-size:20px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;margin:8px 0 18px}
+textarea{width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);background:var(--bg);font:inherit;margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:12px 14px;min-height:44px;font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}
+#accept{color:var(--positive);border-color:var(--positive);font-weight:650}#edit{color:var(--primary);border-color:var(--primary)}#reject{color:var(--negative)}
+#saveEdit{font-weight:650;color:var(--positive);border-color:var(--positive);margin-top:8px}
+nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}nav button{min-width:100px}
+#note{margin-top:16px;font-size:14px;color:var(--muted)}
+#error{color:var(--negative);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Проверка записей</h1><p id="progress">Загрузка…</p></header>
+<progress id="bar" value="0" max="1" aria-label="Проверено"></progress>
+<article id="card" hidden>
+  <div class="row"><p class="meta" id="meta"></p><p class="status" id="decision"></p></div>
+  <audio id="audio" controls preload="metadata"></audio>
+  <p class="status" id="listenStatus" aria-live="polite">Прослушай запись до конца.</p>
+  <div id="transcript" hidden>
+    <p class="meta">Субтитры источника</p>
+    <p id="caption"></p>
+  </div>
+  <p id="error" role="alert"></p>
+  <div class="actions">
+    <button id="accept" disabled>Принять</button>
+    <button id="edit" disabled>Исправить текст</button>
+    <button id="unclear" disabled>Неразборчиво</button>
+    <button id="reject" disabled>Отклонить</button>
+  </div>
+  <div id="editor" hidden>
+    <label for="correction">Дословная транскрипция, без исправления грамматики</label>
+    <textarea id="correction" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+    <button id="saveEdit">Сохранить исправление</button>
+    <button id="cancelEdit">Отмена</button>
+  </div>
+</article>
+<nav id="nav" hidden><button id="prev">← Назад</button><button id="pending">Непроверенные</button><button id="next">Далее →</button></nav>
+<p id="note">Записи и решения остаются на Mac. Прими только разборчивую речь с одним говорящим, если субтитры дословно совпадают со звуком. Акцент и грамматические ошибки сохраняем. Если нет RU/EN-переключения, есть наложение голосов или неверно вырезано начало/окончание, отклони запись. Пропущенные и неразборчивые записи не допускаются к обучению.</p>
+<p id="empty" role="status" hidden></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let rows=[], decisions={}, token='', index=0, listened=false, busy=false, loading=true;
+const audio=$('audio');
+const actions=['accept','edit','unclear','reject'];
+const kinds={short_insert:'Короткая EN-вставка',phrase_insert:'EN-фраза',en_first:'EN в начале'};
+const names={accept:'Принято',edit:'Исправлено',unclear:'Неразборчиво',reject:'Отклонено'};
+function sync(){
+ const r=rows[index];
+ const reviewed=Object.keys(decisions).length;
+ $('progress').textContent=reviewed+' / '+rows.length;
+ $('bar').max=rows.length||1;$('bar').value=reviewed;
+ if(!r)return;
+ $('meta').textContent=(index+1)+' из '+rows.length+' · '+r.seconds.toFixed(1)+' с · '+kinds[r.kind];
+ $('decision').textContent=decisions[r.id]?names[decisions[r.id].action]:'Не проверено';
+ $('listenStatus').textContent=listened?'Сравни услышанное с субтитрами.':'Прослушай запись до конца.';
+ $('transcript').hidden=!listened;
+ for(const id of actions)$(id).disabled=!listened||busy;
+ $('saveEdit').disabled=!listened||busy;
+ $('cancelEdit').disabled=busy;
+ $('prev').disabled=index===0||busy;
+ $('next').disabled=index===rows.length-1||busy;
+ $('pending').disabled=reviewed===rows.length||busy;
+}
+function show(i){
+ if(busy||i<0||i>=rows.length)return;
+ index=i;listened=false;
+ $('editor').hidden=true;$('error').textContent='';
+ const r=rows[i];
+ audio.pause();audio.src='/audio/'+encodeURIComponent(r.id);
+ $('caption').textContent=r.text;
+ $('correction').value=decisions[r.id]?.action==='edit'?decisions[r.id].text:r.text;
+ audio.load();sync();
+}
+function pending(){
+ if(busy)return;
+ const i=rows.findIndex((r,j)=>j>index&&!decisions[r.id]);
+ const j=i<0?rows.findIndex(r=>!decisions[r.id]):i;
+ if(j>=0)show(j);
+}
+audio.addEventListener('ended',()=>{if(!rows[index])return;listened=true;sync()});
+audio.addEventListener('error',()=>{$('error').textContent='Не удалось воспроизвести запись. Проверь файл и сервер.'});
+async function save(action){
+ if(!listened||busy||!rows[index])return;
+ const r=rows[index];busy=true;$('error').textContent='';sync();
+ const body={id:r.id,token,action,listened:true,wav_sha256:r.wav_sha256,text:action==='edit'?$('correction').value:r.text};
+ try{
+  const res=await fetch('/api/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const reply=await res.json();
+  if(!res.ok||!reply.ok)throw Error(reply.error||'Не удалось сохранить решение');
+  decisions[r.id]=body;
+  busy=false;
+  $('editor').hidden=true;
+  const next=rows.findIndex((t,j)=>j>index&&!decisions[t.id]);
+  const first=next<0?rows.findIndex(t=>!decisions[t.id]):next;
+  if(first>=0)show(first);else{$('listenStatus').textContent='Все записи проверены.';sync();$('listenStatus').textContent='Все записи проверены. Решения сохранены.';}
+ }catch(e){busy=false;$('error').textContent=e.message;sync()}
+}
+$('accept').onclick=()=>save('accept');$('edit').onclick=()=>{$('editor').hidden=false;$('correction').focus()};
+$('saveEdit').onclick=()=>save('edit');$('cancelEdit').onclick=()=>{$('editor').hidden=true};
+$('reject').onclick=()=>save('reject');$('unclear').onclick=()=>save('unclear');
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pending').onclick=pending;
+document.addEventListener('keydown',e=>{
+ if(loading||busy||!rows.length||/INPUT|TEXTAREA|BUTTON|AUDIO/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'){e.preventDefault();if(audio.paused)audio.play().catch(()=>{});else audio.pause()}
+ else if(e.key==='ArrowRight')show(index+1);
+ else if(e.key==='ArrowLeft')show(index-1);
+});
+(async()=>{try{
+ const res=await fetch('/api/panel');if(!res.ok)throw Error('Не удалось получить панель');
+ const data=await res.json();rows=data.rows;decisions=data.decisions;token=data.token;loading=false;
+ if(!rows.length){$('empty').textContent='Нет подготовленных записей.';$('empty').hidden=false;return;}
+ $('card').hidden=false;$('nav').hidden=false;
+ const first=rows.findIndex(r=>!decisions[r.id]);show(first<0?0:first);
+ }catch(e){$('empty').textContent=e.message;$('empty').hidden=false;}})();
+</script>
+</body>
+</html>
