@@ -35,7 +35,13 @@ nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}nav butto
 <progress id="bar" value="0" max="1" aria-label="Проверено"></progress>
 <article id="card" hidden>
   <div class="row"><p class="meta" id="meta"></p><p class="status" id="decision"></p></div>
+  <p class="meta" id="primaryLabel" hidden>Расширенный фрагмент (оцениваем его)</p>
   <audio id="audio" controls preload="metadata"></audio>
+  <div id="comparison" hidden>
+    <p class="meta" id="comparisonLabel"></p>
+    <audio id="original" controls preload="none"></audio>
+    <p class="meta" id="edge"></p>
+  </div>
   <p class="status" id="listenStatus" aria-live="polite">Прослушай запись до конца.</p>
   <div id="transcript" hidden>
     <p class="meta">Субтитры источника</p>
@@ -47,6 +53,7 @@ nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}nav butto
     <button id="edit" disabled>Исправить текст</button>
     <button id="unclear" disabled>Неразборчиво</button>
     <button id="reject" disabled>Отклонить</button>
+    <button id="clipped" disabled>Обрезано слово</button>
   </div>
   <div id="editor" hidden>
     <label for="correction">Дословная транскрипция, без исправления грамматики</label>
@@ -56,17 +63,17 @@ nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}nav butto
   </div>
 </article>
 <nav id="nav" hidden><button id="prev">← Назад</button><button id="pending">Непроверенные</button><button id="next">Далее →</button></nav>
-<p id="note">Записи и решения остаются на Mac. Прими только разборчивую речь с одним говорящим, если субтитры дословно совпадают со звуком. Акцент и грамматические ошибки сохраняем. Если нет RU/EN-переключения, есть наложение голосов или неверно вырезано начало/окончание, отклони запись. Пропущенные и неразборчивые записи не допускаются к обучению.</p>
+<p id="note">Записи и решения остаются на Mac. Прими только разборчивую речь с одним говорящим, если субтитры дословно совпадают со звуком. Акцент и грамматические ошибки сохраняем. Если нет RU/EN-переключения, есть наложение голосов или неверно вырезано начало/окончание, отклони запись. Если показана пара, оценивай расширенный фрагмент; исходная нарезка только для сравнения. Если добавились целые слова, исправь текст дословно. Если хотя бы одно слово обрезано, отметь «Обрезано слово». Пропущенные и неразборчивые записи не допускаются к обучению.</p>
 <p id="empty" role="status" hidden></p>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 let rows=[], decisions={}, token='', index=0, listened=false, busy=false, loading=true;
-const audio=$('audio');
-const actions=['accept','edit','unclear','reject'];
+const audio=$('audio'), original=$('original');
+const actions=['accept','edit','unclear','reject','clipped'];
 const kinds={short_insert:'Короткая EN-вставка',phrase_insert:'EN-фраза',en_first:'EN в начале'};
-const names={accept:'Принято',edit:'Исправлено',unclear:'Неразборчиво',reject:'Отклонено'};
+const names={accept:'Принято',edit:'Исправлено',unclear:'Неразборчиво',reject:'Отклонено',clipped:'Обрезано слово'};
 function sync(){
  const r=rows[index];
  const reviewed=Object.keys(decisions).length;
@@ -89,7 +96,16 @@ function show(i){
  index=i;listened=false;
  $('editor').hidden=true;$('error').textContent='';
  const r=rows[i];
- audio.pause();audio.src='/audio/'+encodeURIComponent(r.id);
+ audio.pause();original.pause();audio.src='/audio/'+encodeURIComponent(r.id);
+ const paired=Boolean(r.comparison_label);
+ $('comparison').hidden=!paired;$('primaryLabel').hidden=!paired;
+ if(paired){
+  original.src='/comparison/'+encodeURIComponent(r.id);
+  $('comparisonLabel').textContent=r.comparison_label;
+  const edges={quiet_edges_detected:'VAD: тихие края обнаружены',speech_or_uncertain_edge:'VAD: речь или неопределённые края',not_checked_by_vad:'Без VAD'};
+  $('edge').textContent='Реальный запас: '+r.margin_left_ms+' / '+r.margin_right_ms+' мс · '+(edges[r.edge_status]||'');
+ }else original.removeAttribute('src');
+ original.load();
  $('caption').textContent=r.text;
  $('correction').value=decisions[r.id]?.action==='edit'?decisions[r.id].text:r.text;
  audio.load();sync();
@@ -100,6 +116,8 @@ function pending(){
  const j=i<0?rows.findIndex(r=>!decisions[r.id]):i;
  if(j>=0)show(j);
 }
+audio.addEventListener('play',()=>original.pause());
+original.addEventListener('play',()=>audio.pause());
 audio.addEventListener('ended',()=>{if(!rows[index])return;listened=true;sync()});
 audio.addEventListener('error',()=>{$('error').textContent='Не удалось воспроизвести запись. Проверь файл и сервер.'});
 async function save(action){
@@ -120,7 +138,7 @@ async function save(action){
 }
 $('accept').onclick=()=>save('accept');$('edit').onclick=()=>{$('editor').hidden=false;$('correction').focus()};
 $('saveEdit').onclick=()=>save('edit');$('cancelEdit').onclick=()=>{$('editor').hidden=true};
-$('reject').onclick=()=>save('reject');$('unclear').onclick=()=>save('unclear');
+$('reject').onclick=()=>save('reject');$('clipped').onclick=()=>save('clipped');$('unclear').onclick=()=>save('unclear');
 $('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);$('pending').onclick=pending;
 document.addEventListener('keydown',e=>{
  if(loading||busy||!rows.length||/INPUT|TEXTAREA|BUTTON|AUDIO/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;

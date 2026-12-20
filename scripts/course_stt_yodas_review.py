@@ -431,7 +431,7 @@ def prepare(out, report):
 
 def validate_decision(row, decision):
     action = decision.get("action")
-    if action not in ("accept","edit","reject","unclear"):
+    if action not in ("accept","edit","reject","unclear","clipped"):
         raise ValueError("Неизвестное решение")
     if decision.get("wav_sha256") != row["wav_sha256"]:
         raise ValueError("Не совпадает версия аудио")
@@ -467,7 +467,7 @@ def export_reviews(out, panel, decisions):
             seen_text.add(key)
             approved.append(dict(row, text=check["text"], kind=mixed_kind(check["text"]),
                                  label_kind="human_reviewed", review=d))
-    atomic(out/"approved.LOCAL.json",dict(schema=SCHEMA,
+    atomic(out/"approved.LOCAL.json",dict(schema=panel.get("schema",SCHEMA),
            panel_sha256=file_sha(out/"panel.LOCAL.json"), rows=approved, training_ready=False))
     report = get(out/"share.json") if (out/"share.json").exists() else {}
     report.update(status="review_in_progress" if len(decisions)<len(panel["rows"]) else "review_complete",
@@ -475,12 +475,16 @@ def export_reviews(out, panel, decisions):
                   review_decisions=dict(rejected), approved_video_groups=len({r["group"] for r in approved}),
                   approved_kinds=dict(Counter(r["kind"] for r in approved)), training_ready=False,
                   attribution_verified_per_source=False)
+    if any("prior_index" in r for r in panel["rows"]):
+        prior_rows=[r for r in panel["rows"] if r.get("prior_index") is not None]
+        report["prior_pair_decisions"]=dict(Counter(decisions[r["id"]]["action"] for r in prior_rows if r["id"] in decisions))
+        report["approved_prior_pairs"]=sum(r.get("prior_index") is not None for r in approved)
     atomic(out/"share.json",report)
 
 
-def review(out, port):
+def review(out, port, schema=SCHEMA):
     panel = get(out/"panel.LOCAL.json")
-    if panel["schema"] != SCHEMA or panel["scan_sha256"] != file_sha(out/"scan.LOCAL.json"):
+    if panel["schema"] != schema or panel["scan_sha256"] != file_sha(out/"scan.LOCAL.json"):
         raise ValueError("Панель не совпадает с закреплённым планом")
     rows = {r["id"]:r for r in panel["rows"]}
     if len(rows) != len(panel["rows"]):
@@ -489,6 +493,10 @@ def review(out, port):
         p = (out/r["audio"]).resolve()
         if not p.is_relative_to(out/"audio") or file_sha(p)!=r["wav_sha256"]:
             raise ValueError("Аудио изменилось после подготовки")
+        if r.get("comparison_audio"):
+            p = (out/r["comparison_audio"]).resolve()
+            if not p.is_relative_to(out/"audio") or file_sha(p)!=r["comparison_sha256"]:
+                raise ValueError("Аудио сравнения изменилось после подготовки")
     decision_path = out/"decisions.LOCAL.json"
     panel_sha = file_sha(out/"panel.LOCAL.json")
     state = get(decision_path) if decision_path.exists() else dict(panel_sha256=panel_sha, decisions={})
@@ -522,11 +530,15 @@ def review(out, port):
             if self.path == "/":
                 self.reply(html,"text/html; charset=utf-8")
             elif self.path == "/api/panel":
-                self.json(dict(token=token,rows=[{k:r[k] for k in ("id","text","kind","seconds","tutor","wav_sha256")} for r in panel["rows"]],
+                self.json(dict(token=token,rows=[{k:r[k] for k in ("id","text","kind","seconds","tutor","wav_sha256","comparison_label","edge_status","margin_left_ms","margin_right_ms") if k in r} for r in panel["rows"]],
                                decisions=state["decisions"]))
-            elif self.path.startswith("/audio/") and self.path[7:] in rows:
-                r = rows[self.path[7:]]
-                body = (out/r["audio"]).read_bytes()
+            elif (self.path.startswith("/audio/") or self.path.startswith("/comparison/")) and self.path.rsplit("/",1)[-1] in rows:
+                r = rows[self.path.rsplit("/",1)[-1]]
+                field = "comparison_audio" if self.path.startswith("/comparison/") else "audio"
+                if field not in r:
+                    self.send_error(404)
+                    return
+                body = (out/r[field]).read_bytes()
                 range_header=self.headers.get("Range")
                 if range_header:
                     m=re.fullmatch(r"bytes=(\d*)-(\d*)",range_header)
