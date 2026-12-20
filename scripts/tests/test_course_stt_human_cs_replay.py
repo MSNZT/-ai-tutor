@@ -22,3 +22,22 @@ class HumanReplayTests(unittest.TestCase):
     def test_human_split(self):
         self.assertEqual(replay.ROOT,"read/test")
         self.assertEqual(replay.cs.LICENSE,"CC-BY-NC-4.0")
+
+
+    def test_same_context_and_restored_global(self):
+        before=replay.audit.CONTEXT
+        calls=[]
+        def fake(pcm,use_context):
+            calls.append((pcm,use_context,replay.audit.CONTEXT if use_context else None))
+            return "ок"
+        self.assertEqual(replay.decode_qwen_prompt(fake, "pcm", "qwen-neutral"),"ок")
+        self.assertEqual(replay.decode_qwen_prompt(fake, "pcm", "qwen-mixed-prompt"),"ок")
+        self.assertEqual(calls,[("pcm",False,None),("pcm",True,replay.PROMPTS["mixed-prompt"])])
+        self.assertEqual(replay.audit.CONTEXT,before)
+
+    def test_previous_panel_can_resume(self):
+        old=replay.source_identity()
+        old["code"][Path(replay.__file__).name]=replay.PREVIOUS_PANEL_CODE_SHA
+        self.assertTrue(replay.compatible_panel_identity(old))
+        old["revision"]="different"
+        self.assertFalse(replay.compatible_panel_identity(old))

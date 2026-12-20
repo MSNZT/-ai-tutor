@@ -21,7 +21,9 @@ from report_paths import REPORTS, resolve_report_path
 OUT = REPORTS/"stt-human-cs-replay-v1"
 ROOT = "read/test"
 COUNT = 128
-ARMS = ("whisper-neutral","whisper-mixed-prompt","qwen-neutral")
+ARMS = ("whisper-neutral","whisper-mixed-prompt","qwen-neutral","qwen-mixed-prompt")
+# Изменён только eval, а не отбор или PCM-конверсия предыдущей версии.
+PREVIOUS_PANEL_CODE_SHA = "f309d0d8cfd50c32bae4e53214a098bdfe3d63b23a46cb7a5fc04641d8259e3d"
 
 
 def source_identity():
@@ -81,10 +83,32 @@ def freeze(out):
     return panel(out)
 
 
+def compatible_panel_identity(actual):
+    expected=source_identity()
+    if actual==expected:
+        return True
+    expected["code"][Path(__file__).name]=PREVIOUS_PANEL_CODE_SHA
+    return actual==expected
+
+
+def decode_qwen_prompt(qdecode, pcm, mode):
+    if mode not in ("qwen-neutral","qwen-mixed-prompt"):
+        raise ValueError("Неизвестный режим Qwen")
+    # Только в последовательном изолированном eval-процессе. Старый
+    # audit.load_decoder читает CONTEXT непосредственно при вызове.
+    # Не менять исходник аудита и не инвалидировать прежние отчёты.
+    previous=audit.CONTEXT
+    try:
+        audit.CONTEXT=PROMPTS["mixed-prompt"]
+        return qdecode(pcm,mode=="qwen-mixed-prompt")
+    finally:
+        audit.CONTEXT=previous
+
+
 def panel(out):
     file=out/"panel.LOCAL.json"
     data=get(file)
-    if data["identity"]!=source_identity():
+    if not compatible_panel_identity(data["identity"]):
         raise ValueError("Изменены данные/код: задай новый --output")
     rows=data["rows"]
     if not cs.MINIMUM["test"]<=len(rows)<=COUNT:
@@ -121,19 +145,30 @@ def evaluate(out,phase,rows,sha):
         fingerprint=dict(manifest=sha,meta=meta,settings=SETTINGS,prompts=PROMPTS)
     else:
         import numpy as np
-        fingerprint=dict(manifest=sha,model=audit.REPO,revision=audit.REVISION,versions=audit.VERSIONS)
-        modes=("qwen-neutral",)
+        previous_fingerprint=dict(manifest=sha,model=audit.REPO,revision=audit.REVISION,versions=audit.VERSIONS)
+        fingerprint=dict(**previous_fingerprint,prompts=PROMPTS,
+                         decoder_sha256=file_sha(Path(audit.__file__)))
+        modes=("qwen-neutral","qwen-mixed-prompt")
         qdecode,_,_=audit.load_decoder()
 
         def decode(pcm,mode):
             pcm,flat=production_pcm(pcm)
             if flat:
                 return dict(text="",output="",ms=0.,retry=0,error=None)
-            return qdecode(np.pad(pcm,(1600,1600)),False)
+            return decode_qwen_prompt(qdecode,np.pad(pcm,(1600,1600)),mode)
 
     state=get(path) if path.exists() else dict(fingerprint=fingerprint,results={})
     if state["fingerprint"]!=fingerprint:
-        raise ValueError("Изменён checkpoint или панель")
+        # Из прежнего протокола переносится только реально завершённый
+        # neutral. Любое другое расхождение требует нового каталога.
+        if (phase=="qwen" and state["fingerprint"]==previous_fingerprint
+                and all(r["arm"]=="qwen-neutral" and key==r["id"]+":qwen-neutral"
+                        and r["id"] in {x["id"] for x in rows}
+                        for key,r in state["results"].items())):
+            state["fingerprint"]=fingerprint
+            atomic(path,state)
+        else:
+            raise ValueError("Изменён checkpoint или панель")
     if all(r["id"]+":"+a in state["results"] for r in rows for a in modes):
         return
     if phase=="whisper":
@@ -183,12 +218,12 @@ def summarize(out,rows,sha):
     groups={"all":common,"short_english_insert":{i for i in common if arms[ARMS[0]][i]["en_words"]<=2}}
     result={name:{a:metrics([arms[a][i] for i in sorted(ids)]) for a in ARMS} for name,ids in groups.items()}
     paired={}
-    for left,right in ((ARMS[0],ARMS[1]),(ARMS[2],ARMS[1])):
+    for left,right in ((ARMS[0],ARMS[1]),(ARMS[2],ARMS[3]),(ARMS[2],ARMS[1]),(ARMS[3],ARMS[1])):
         paired[left+" vs "+right]=dict(
             gains=sum(not arms[left][i]["exact"] and arms[right][i]["exact"] for i in common),
             losses=sum(arms[left][i]["exact"] and not arms[right][i]["exact"] for i in common),
             oracle=sum(arms[left][i]["exact"] or arms[right][i]["exact"] for i in common))
-    report=dict(protocol="human-cs-fleurs-read-v1",dataset=source_identity(),manifest_sha256=sha,
+    report=dict(protocol="human-cs-fleurs-read-v1",dataset=get(out/"panel.LOCAL.json")["identity"],manifest_sha256=sha,
                 n=len(rows),speakers=len({r["speaker"] for r in rows}),counts={a:len(arms.get(a,{})) for a in ARMS},
                 complete=len(common)==len(rows),meta=meta,paired=paired,metrics=result,
                 note="Read speech, не спонтанная речь. После использования для выбора режима это development benchmark, не финальный holdout.",
