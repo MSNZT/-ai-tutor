@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
-# Используем прежнюю среду Whisper; один процесс MLX на модель.
+# Отдельная среда Whisper, один процесс MLX на модель.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHON="${AI_TUTOR_WHISPER_PYTHON:-$HOME/ai-tutor-validation/stt-bench/envs/mlx-audio/bin/python}"
+PYTHON="${AI_TUTOR_WHISPER_PYTHON:-}"
+if [[ -z "$PYTHON" ]]; then
+  for candidate in "$ROOT/.venv-whisper/bin/python" "$HOME/ai-tutor-validation/stt-bench/envs/mlx-audio/bin/python"; do
+    if [[ -x "$candidate" ]] && "$candidate" -c 'from importlib.metadata import version; version("mlx-whisper")' >/dev/null 2>&1; then
+      PYTHON="$candidate"; break
+    fi
+  done
+fi
 if [[ ! -x "$PYTHON" ]]; then
-  echo "Не найдено прежнее окружение Whisper. Укажи AI_TUTOR_WHISPER_PYTHON." >&2
+  echo "Не найдено окружение с mlx-whisper. См. docs/TESTING.md §17 или укажи AI_TUTOR_WHISPER_PYTHON." >&2
   exit 1
 fi
 umask 077
