@@ -41,7 +41,10 @@ class SignalContextTests(unittest.TestCase):
         def decode(audio, use_context):
             calls.append((float(np.max(np.abs(audio))), use_context))
             return dummy(audio, use_context)
-        rows, _, _, _, count = decode_all(pulse(.15, .95, .15, .004), decode)
+        # 0.006 peak даёт RMS ~0.0042: ниже целевого уровня,
+        # но выше порога надёжной активности 0.003 после PCM16.
+        rows, _, activity, _, count = decode_all(pulse(.15, .95, .15, .006), decode)
+        self.assertTrue(activity["reliable"])
         self.assertGreater(rows["gain-only"]["gain"], 1.)
         self.assertLessEqual(rows["gain-only"]["gain"], 3.)
         self.assertEqual(rows["gain-only"]["pad_left"], 1600)
@@ -58,6 +61,14 @@ class SignalContextTests(unittest.TestCase):
         self.assertTrue(flat)
         self.assertEqual(count, 0)
         self.assertTrue(all(r["output"] == "" for r in rows.values()))
+
+    def test_below_reliable_activity_floor_no_gain(self):
+        # 0.004 peak синусоиды даёт RMS < 0.003, несмотря на тихие края.
+        rows, _, activity, flat, _ = decode_all(pulse(.15, .95, .15, .004), dummy)
+        self.assertFalse(flat)
+        self.assertFalse(activity["reliable"])
+        self.assertEqual(rows["gain-only"]["gain"], 1.)
+        self.assertEqual(rows["combined"]["gain"], 1.)
 
     def test_stationary_background_no_gain(self):
         audio = (.004 * np.sin(2 * np.pi * 240 * np.arange(16000) / 16000)).astype(np.float32)

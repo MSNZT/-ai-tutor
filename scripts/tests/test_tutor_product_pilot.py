@@ -185,7 +185,7 @@ class TutorPilotTests(unittest.TestCase):
 
     def test_ambiguous_mixed_asr_does_not_invent_help_or_grade(self):
         runtime,lesson,step=self._speech_recovery_lesson()
-        runtime.host.provider=SimpleNamespace(evaluate=True,reviewer="local:test")
+        runtime.host.provider=SimpleNamespace(evaluate=Mock(),reviewer="local:test")
         runtime.host.evaluate.return_value=json.dumps({"reply":"","next_action":"unclear_capture"})
         runtime.planner.pedagogical_memory.relevant_history.return_value={}
         runtime.capture=Mock(side_effect=[
