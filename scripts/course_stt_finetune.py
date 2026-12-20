@@ -96,11 +96,11 @@ def usable_en(text):
             and all(ord(c) < 128 or c in "’‘“”–—…" for c in text))
 
 
-def encode_pcm(payload):
+def encode_pcm(payload, max_seconds=MAX_SECONDS):
     # Декодируем не больше заданного окна + запас; длинный текст не обрезаем.
     result = subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-i", "pipe:0", "-vn", "-map", "0:a:0",
-         "-t", str(MAX_SECONDS + .1), "-ac", "1", "-ar", str(RATE), "-f", "s16le", "pipe:1"],
+         "-t", str(max_seconds + .1), "-ac", "1", "-ar", str(RATE), "-f", "s16le", "pipe:1"],
         input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=30)
     return result.stdout
 
@@ -370,13 +370,16 @@ def make_example(model, row):
     import numpy as np
     from course_qwen_smoke import read_audio
 
-    if row["split"] != "train" or row["language"] not in ("en", "ru"):
-        raise ValueError("Недопустимый пример smoke")
+    if row["split"] != "train" or row["language"] not in ("en", "ru", "mixed"):
+        raise ValueError("Недопустимый пример обучения")
+    language = row.get("matrix_language") if row["language"] == "mixed" else row["language"]
+    if language not in ("en", "ru"):
+        raise ValueError("Не задан матричный язык смешанной разметки")
     audio = np.pad(read_audio(Path(row["audio"]), row["sha256"]), (1600, 1600))
     features, mask, n_audio = model._preprocess_audio(audio)
     prefix = np.asarray(model._build_prompt(int(n_audio), language=None, system_prompt=None)).reshape(-1).tolist()
     tokenizer = model._tokenizer
-    lang = {"en": "English", "ru": "Russian"}[row["language"]]
+    lang = {"en": "English", "ru": "Russian"}[language]
     target = tokenizer.encode(f"language {lang}<asr_text>" + row["text"], add_special_tokens=False)
     eos = tokenizer.encode("<|im_end|>", add_special_tokens=False)
     if len(eos) != 1 or int(eos[0]) not in model._eos_token_ids():
