@@ -151,11 +151,16 @@
         {
           "id": "one_object.07",
           "kind": "recall",
-          "instruction": "Представь, что я показываю предмет для письма. Обозначь его целой знакомой фразой.",
+          "instruction": "Потренируем предложение с it. Я показываю на яблоко. Скажи по-английски «Это яблоко».",
           "cue": "",
           "accept": [
-            "it is a pen"
-          ]
+            "it is an apple"
+          ],
+          "composition": {
+            "rule": "referent",
+            "frame": "one_object.05",
+            "source": "one_object.04"
+          }
         }
       ]
     },
@@ -224,11 +229,16 @@
         {
           "id": "colours.06",
           "kind": "recall",
-          "instruction": "На столе лежат две ручки. Назови красную.",
+          "instruction": "Перед тобой несколько книг разных цветов. Назови одну красную книгу по-английски, с артиклем.",
           "cue": "",
           "accept": [
-            "a red pen"
-          ]
+            "a red book"
+          ],
+          "composition": {
+            "rule": "coloured_noun",
+            "frame": "colours.03",
+            "source": "one_object.02"
+          }
         }
       ]
     },
@@ -278,11 +288,16 @@
         {
           "id": "several_objects.04",
           "kind": "recall",
-          "instruction": "В классе тебе дали две ручки. Как назвать это количество?",
+          "instruction": "В кафе тебе принесли две кружки. Назови по-английски количество и предмет: «две кружки».",
           "cue": "",
           "accept": [
-            "two pens"
-          ]
+            "two cups"
+          ],
+          "composition": {
+            "rule": "regular_plural",
+            "frame": "several_objects.01",
+            "source": "nearby_objects.03"
+          }
         }
       ]
     },
@@ -350,11 +365,16 @@
         {
           "id": "pointing.06",
           "kind": "recall",
-          "instruction": "У тебя на столе несколько ручек. Как сказать «эти ручки»?",
+          "instruction": "На столе перед тобой несколько книг. Как по-английски сказать «эти книги»?",
           "cue": "",
           "accept": [
-            "these pens"
-          ]
+            "these books"
+          ],
+          "composition": {
+            "rule": "demonstrative",
+            "frame": "pointing.03",
+            "source": "several_objects.02"
+          }
         }
       ]
     },
@@ -450,11 +470,16 @@
         {
           "id": "whose_objects.09",
           "kind": "recall",
-          "instruction": "Книга принадлежит твоему собеседнику. Обратись к нему и скажи «твоя книга».",
+          "instruction": "Ты нашёл ручку собеседника. Обратись к нему и скажи по-английски «твоя ручка».",
           "cue": "",
           "accept": [
-            "your book"
-          ]
+            "your pen"
+          ],
+          "composition": {
+            "rule": "possessive",
+            "frame": "whose_objects.05",
+            "source": "one_object.01"
+          }
         }
       ]
     },
@@ -512,11 +537,16 @@
         {
           "id": "have_like.05",
           "kind": "recall",
-          "instruction": "На столе лежит твоя ручка. Сообщи, что она у тебя есть.",
+          "instruction": "Ты пришёл на занятие с книгой. Скажи по-английски «У меня есть книга».",
           "cue": "",
           "accept": [
-            "i have a pen"
-          ]
+            "i have a book"
+          ],
+          "composition": {
+            "rule": "noun_object",
+            "frame": "have_like.01",
+            "source": "one_object.02"
+          }
         }
       ]
     },
@@ -599,11 +629,16 @@
         {
           "id": "needs_requests.08",
           "kind": "recall",
-          "instruction": "Перед контрольной тебе нужно писать, но ручки нет. Как скажешь, что она тебе нужна?",
+          "instruction": "На занятии выяснилось, что у тебя нет книги. Скажи по-английски «Мне нужна книга».",
           "cue": "",
           "accept": [
-            "i need a pen"
-          ]
+            "i need a book"
+          ],
+          "composition": {
+            "rule": "noun_object",
+            "frame": "needs_requests.02",
+            "source": "one_object.02"
+          }
         }
       ]
     },

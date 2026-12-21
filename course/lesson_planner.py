@@ -465,6 +465,12 @@ class LessonPlan:
         # Preserve the actual surface when both a full and a contracted
         # answer are authored. Other accepted equivalents use the same skill.
         surface=spoken_normalize(text)
+        # Только в авторском утверждении об одном предмете It's a/an X
+        # эквивалентно It is a/an X. Не разворачиваем it's глобально:
+        # в других контекстах это может быть it has.
+        if (step.get("composition", {}).get("rule")=="referent"
+                and surface.startswith("it's ")):
+            value="it is "+surface[5:]
         if surface in step["accept"]:
             return surface
         matched=next((answer for answer in step["accept"] if canonical(answer)==value),None)

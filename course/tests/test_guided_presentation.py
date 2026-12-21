@@ -66,6 +66,50 @@ class PresentationTests(unittest.TestCase):
         self.assertNotEqual(plan.steps["yesno.05"][1]["cue"], plan.steps["yesno.06"][1]["cue"])
         self.assertEqual(plan.steps["yesno.06"][1]["accept"], ["no"])
 
+    def test_object_transfer_uses_known_words_but_not_echoes(self):
+        from guided_composition import validate_composition
+        from guided_composition_reviews import load_reviews
+        from guided_tutor import form_focused, flexible_response
+        from guided_presentation import load_step_presentation, presented_step
+        plan=next(p for p in self.plans if p.route_id=="a0.objects.v1")
+        patches=load_step_presentation(ROOT)
+        bank=load_reviews(plan,self.course.guided_skills,ROOT)
+        examples={
+            "one_object.07":("It is an apple","It is a apple","It is a book"),
+            "colours.06":("A red book","A book red","A blue book"),
+            "several_objects.04":("Two cups","Two cup","Two doors"),
+            "pointing.06":("These books","This books","These cups"),
+            "whose_objects.09":("Your pen","My pen","Your cup"),
+            "have_like.05":("I have a book","I have book","I have an apple"),
+            "needs_requests.08":("I need a book","I need book","I need an apple"),
+        }
+        for sid,(correct,wrong,alternative) in examples.items():
+            with self.subTest(step=sid):
+                step=plan.steps[sid][1]
+                prior=list(plan.prior_models)
+                for key,(_,other) in plan.steps.items():
+                    if key==sid:
+                        break
+                    if other["kind"]=="model":
+                        prior.append(other)
+                variant=bank[(plan.route_id,sid)]["step"]
+                for exercise,response in ((step,correct),(variant,alternative)):
+                    self.assertEqual(exercise["cue"],"")
+                    self.assertEqual(validate_composition(exercise,prior),response.casefold())
+                    self.assertTrue(plan.matches(exercise,response))
+                    self.assertTrue(form_focused(exercise))
+                    self.assertFalse(flexible_response(exercise))
+                    self.assertNotIn(response.casefold(),presented_step(patches,exercise)["instruction"].casefold())
+                self.assertFalse(plan.matches(step,wrong))
+                self.assertFalse(plan.matches(step,alternative))
+                self.assertFalse(plan.matches(variant,correct))
+                with self.assertRaises(ValueError):
+                    validate_composition(dict(step,composition=dict(step["composition"],source=sid)),prior)
+        referent=plan.steps["one_object.07"][1]
+        self.assertTrue(plan.matches(referent,"It's an apple"))
+        self.assertTrue(plan.matches(bank[(plan.route_id,"one_object.07")]["step"],"It's a book"))
+        self.assertFalse(plan.matches(referent,"It's a apple"))
+
     def test_greeting_listening_non_alternating_and_neutral_retry(self):
         from guided_presentation import load_step_presentation, presented_step
         plan = self.plans[0]

@@ -454,7 +454,7 @@
       "id": "skill.a0.objects.referential_it",
       "kind": "construction",
       "outcome": "en.a0.grammar.04.o01",
-      "label": "Сказать It is a pen о предмете, на который уже указали",
+      "label": "Сказать It is + артикль и название предмета, на который указали",
       "requires": [
         "skill.a0.article.a_consonant"
       ]
@@ -480,7 +480,7 @@
       "id": "skill.a0.objects.regular_plural",
       "kind": "construction",
       "outcome": "en.a0.grammar.04.o02",
-      "label": "Передать множественное число знакомых pen и book окончанием -s",
+      "label": "Передать множественное число знакомых предметов окончанием -s",
       "requires": [
         "sense.en.a0.lexis.03.o01.011",
         "sense.en.a0.lexis.03.o01.010"
@@ -5962,7 +5962,7 @@
     },
     {
       "route": "a0.objects.v1",
-      "digest": "2a261635a312e727c1713dce8758107f553c6afc232465fb8b49d30e2933631c",
+      "digest": "b7608502723920ca767248f24cd989fc2450af6244cb7be6c58f6c431d51311f",
       "links": [
         {
           "step": "nearby_objects.05",
@@ -6059,12 +6059,13 @@
           "step": "one_object.07",
           "mode": "spoken_production",
           "variants": {
-            "it is a pen": [
+            "it is an apple": [
               "skill.a0.objects.referential_it"
             ]
           },
           "context": [
-            "sense.en.a0.lexis.03.o01.011"
+            "skill.a0.objects.apple",
+            "sense.en.a0.lexis.03.o01.010"
           ]
         },
         {
@@ -6112,13 +6113,14 @@
           "step": "colours.06",
           "mode": "spoken_production",
           "variants": {
-            "a red pen": [
+            "a red book": [
               "skill.a0.objects.colour_before_noun"
             ]
           },
           "context": [
             "sense.en.a0.lexis.03.o01.005",
-            "sense.en.a0.lexis.03.o01.011",
+            "sense.en.a0.lexis.03.o01.004",
+            "sense.en.a0.lexis.03.o01.010",
             "skill.a0.article.a_consonant"
           ]
         },
@@ -6156,10 +6158,14 @@
           "step": "several_objects.04",
           "mode": "spoken_production",
           "variants": {
-            "two pens": [
+            "two cups": [
               "skill.a0.objects.regular_plural"
             ]
-          }
+          },
+          "context": [
+            "sense.en.a0.lexis.03.o01.022",
+            "sense.en.a0.lexis.03.o01.020"
+          ]
         },
         {
           "step": "pointing.01",
@@ -6214,10 +6220,14 @@
           "step": "pointing.06",
           "mode": "spoken_production",
           "variants": {
-            "these pens": [
+            "these books": [
               "skill.a0.pointing.these"
             ]
-          }
+          },
+          "context": [
+            "sense.en.a0.lexis.03.o01.010",
+            "sense.en.a0.lexis.03.o01.022"
+          ]
         },
         {
           "step": "whose_objects.04",
@@ -6279,10 +6289,14 @@
           "step": "whose_objects.09",
           "mode": "spoken_production",
           "variants": {
-            "your book": [
+            "your pen": [
               "skill.a0.owner.your"
             ]
-          }
+          },
+          "context": [
+            "sense.en.a0.lexis.03.o01.011",
+            "sense.en.a0.lexis.03.o01.022"
+          ]
         },
         {
           "step": "have_like.01",
@@ -6330,12 +6344,13 @@
           "step": "have_like.05",
           "mode": "spoken_production",
           "variants": {
-            "i have a pen": [
+            "i have a book": [
               "skill.a0.availability.i_have"
             ]
           },
           "context": [
-            "sense.en.a0.lexis.03.o01.011"
+            "sense.en.a0.lexis.03.o01.010",
+            "skill.a0.objects.apple"
           ]
         },
         {
@@ -6420,12 +6435,13 @@
           "step": "needs_requests.08",
           "mode": "spoken_production",
           "variants": {
-            "i need a pen": [
+            "i need a book": [
               "skill.a0.needs.i_need"
             ]
           },
           "context": [
-            "sense.en.a0.lexis.03.o01.011"
+            "sense.en.a0.lexis.03.o01.010",
+            "skill.a0.objects.apple"
           ]
         },
         {
@@ -7585,7 +7601,7 @@
     },
     {
       "route": "a0.exchange.v1",
-      "digest": "e03e605d81aa2442e1a9fc56fae3f2314853e9d65e6b0395039a43f2f7f2d8c2",
+      "digest": "83ae39a8958261af948449c2e432710cd29ecea9f74862ec283b465d9c4af178",
       "links": [
         {
           "step": "thanks_and_sorry.06",

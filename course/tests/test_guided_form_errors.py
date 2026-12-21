@@ -10,7 +10,8 @@ from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
-from guided_form_errors import SCHEMA,classify,record_in,record_success_in,public
+from guided_form_errors import SCHEMA,classify,record_in,record_success_in,public,categories,feedback
+from guided_composition import validate_composition
 from guided_composition_reviews import load_reviews
 
 
@@ -23,12 +24,20 @@ class FormMemoryTests(unittest.TestCase):
         # Real authoring steps, lightweight bindings: test the same composition
         # validator as runtime without constructing the full A0–C1 package.
         Binding=namedtuple("Binding","mode evidence variants fingerprint")
-        bindings={sid:Binding("spoken_production","application",
-                              {step["accept"][0]:("skill."+sid,)},"binding."+sid)
-                  for sid,(_,step) in cls.steps.items() if step.get("composition")}
-        cls.contract=SimpleNamespace(bindings={cls.route:bindings})
+        def bind(steps):
+            return {sid:Binding("spoken_production","application",
+                                {step["accept"][0]:("skill."+sid,)},"binding."+sid)
+                    for sid,(_,step) in steps.items() if step.get("composition")}
+        bindings=bind(cls.steps)
+        objects=json.loads((ROOT/"authoring/lessons/a0_objects.json").read_bytes())
+        cls.object_steps={step["id"]:(lesson,step) for lesson in objects["lessons"] for step in lesson["steps"]}
+        cls.object_route=objects["route_id"]
+        cls.contract=SimpleNamespace(bindings={cls.route:bindings,cls.object_route:bind(cls.object_steps)})
         cls.plan=SimpleNamespace(route_id=cls.route,steps=cls.steps,prior_models=[],previous=None)
-        cls.bank=load_reviews(cls.plan,cls.contract,ROOT)
+        cls.object_plan=SimpleNamespace(route_id=cls.object_route,steps=cls.object_steps,
+                                        prior_models=[step for _,step in cls.steps.values() if step["kind"]=="model"],
+                                        previous=cls.plan)
+        cls.bank=load_reviews(cls.object_plan,cls.contract,ROOT)
         cls.owner=cls.steps["people.08"][1]
         cls.binding=bindings["people.08"]
         cls.variant=cls.bank[(cls.route,"people.08")]["step"]
@@ -55,12 +64,14 @@ class FormMemoryTests(unittest.TestCase):
                             (profile,channel)).fetchone()
         return public(row) if row else None
 
-    def test_four_authored_variants_use_new_phrases_and_same_skill(self):
-        self.assertEqual(len(self.bank),4)
-        for (_,sid),entry in self.bank.items():
+    def test_eleven_authored_variants_use_new_phrases_and_same_skill(self):
+        self.assertEqual(len(self.bank),11)
+        for (route,sid),entry in self.bank.items():
             step,binding=entry["step"],entry["binding"]
-            source=self.contract.bindings[self.route][sid]
-            self.assertNotEqual(step["accept"],self.steps[sid][1]["accept"])
+            source=self.contract.bindings[route][sid]
+            owner=self.steps[sid][1] if route==self.route else self.object_steps[sid][1]
+            self.assertNotEqual(step["accept"],owner["accept"])
+            self.assertEqual(categories(step),categories(owner))
             self.assertEqual(step["cue"],"")
             self.assertEqual(set(binding.variants.values()),set(source.variants.values()))
             self.assertNotEqual(binding.fingerprint,source.fingerprint)
@@ -81,6 +92,67 @@ class FormMemoryTests(unittest.TestCase):
         ):
             with self.subTest(step=sid,text=text):
                 self.assertEqual(classify(self.steps[sid][1],text),wanted)
+
+    def test_object_forms_detect_only_exact_contrasts(self):
+        examples=(
+            ("one_object.07","It is a apple","article"),
+            ("one_object.07","It's apple","article"),
+            ("one_object.07","It an apple","missing_be"),
+            ("one_object.07","It are an apple","be_agreement"),
+            ("one_object.07","It's an apple",None),
+            ("one_object.07","Is it an apple?",None),
+            ("one_object.07","It is a pear",None),
+            ("colours.06","Red book","article"),
+            ("colours.06","A book red","word_order"),
+            ("colours.06","A blue book",None),
+            ("several_objects.04","Two cup","plural_s"),
+            ("pointing.06","This books","demonstrative"),
+            ("pointing.06","These book","plural_s"),
+            ("pointing.06","This book",None),
+            ("whose_objects.09","My pen","possessive"),
+            ("whose_objects.09","Your pencil",None),
+            ("have_like.05","I have book","article"),
+            ("needs_requests.08","I like a book",None),
+            ("needs_requests.08","I need book или notebook",None),
+        )
+        for sid,text,wanted in examples:
+            with self.subTest(step=sid,text=text):
+                step=self.object_steps[sid][1]
+                self.assertEqual(classify(step,text),wanted)
+                if wanted:
+                    explanation=feedback(wanted,step)
+                    self.assertTrue(explanation)
+                    self.assertNotIn(step["accept"][0],explanation.casefold())
+
+    def test_plural_requires_multiple_examples_and_prior_noun(self):
+        owner=self.object_steps["several_objects.04"][1]
+        prior=[]
+        for sid,(_,step) in self.object_steps.items():
+            if sid==owner["id"]:
+                break
+            if step["kind"]=="model":
+                prior.append(step)
+        self.assertEqual(validate_composition(owner,prior),"two cups")
+        for missing in ("nearby_objects.03","several_objects.02"):
+            with self.assertRaises(ValueError):
+                validate_composition(owner,[step for step in prior if step["id"]!=missing])
+
+    def test_article_transfer_does_not_promote_assisted_answer(self):
+        sid="one_object.07"
+        owner=self.object_steps[sid][1]
+        binding=self.contract.bindings[self.object_route][sid]
+        variant=self.bank[(self.object_route,sid)]["step"]
+        self.assertTrue(record_in(self.db,"p",self.object_route,owner,binding,owner,
+                                  "It is a apple","speech_reviewed",self.at(1)))
+        for assisted,reviewed,status in (
+            (True,True,"needs_review"),
+            (False,False,"transfer_provisional"),
+            (False,True,"transfer_verified"),
+        ):
+            record_success_in(self.db,"p",self.object_route,owner,binding,variant,
+                              "speech_reviewed",self.at(2),assisted=assisted,reviewed=reviewed)
+            self.assertEqual(self.state()["status"],status)
+        self.assertFalse(self.state()["independent_mastery"])
 
     def test_repair_transfer_and_recurrence_have_separate_evidence(self):
         self.assertTrue(self.error(self.owner,"She read"))

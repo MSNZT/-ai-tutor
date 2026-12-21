@@ -52,6 +52,97 @@
         "frame": "be.05",
         "source": "be.08"
       }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "one_object.07",
+      "instruction": "Я показываю на книгу. Используй конструкцию с it и скажи по-английски «Это книга».",
+      "accept": [
+        "it is a book"
+      ],
+      "composition": {
+        "rule": "referent",
+        "frame": "one_object.05",
+        "source": "one_object.02"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "colours.06",
+      "instruction": "На полке книги разных цветов. Назови одну синюю книгу по-английски, с артиклем.",
+      "accept": [
+        "a blue book"
+      ],
+      "composition": {
+        "rule": "coloured_noun",
+        "frame": "colours.04",
+        "source": "one_object.02"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "several_objects.04",
+      "instruction": "В коридоре две двери. Назови по-английски количество и предмет: «две двери».",
+      "accept": [
+        "two doors"
+      ],
+      "composition": {
+        "rule": "regular_plural",
+        "frame": "several_objects.02",
+        "source": "nearby_objects.04"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "pointing.06",
+      "instruction": "Рядом с тобой несколько кружек. Назови их по-английски: «эти кружки».",
+      "accept": [
+        "these cups"
+      ],
+      "composition": {
+        "rule": "demonstrative",
+        "frame": "pointing.03",
+        "source": "nearby_objects.03"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "whose_objects.09",
+      "instruction": "Собеседник ищет свою кружку. Укажи на неё и скажи по-английски «твоя кружка».",
+      "accept": [
+        "your cup"
+      ],
+      "composition": {
+        "rule": "possessive",
+        "frame": "whose_objects.05",
+        "source": "nearby_objects.03"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "have_like.05",
+      "instruction": "Ты взял с собой яблоко. Скажи по-английски «У меня есть яблоко».",
+      "accept": [
+        "i have an apple"
+      ],
+      "composition": {
+        "rule": "noun_object",
+        "frame": "have_like.01",
+        "source": "one_object.04"
+      }
+    },
+    {
+      "route": "a0.objects.v1",
+      "source": "needs_requests.08",
+      "instruction": "Для перекуса тебе нужно яблоко. Скажи по-английски «Мне нужно яблоко».",
+      "accept": [
+        "i need an apple"
+      ],
+      "composition": {
+        "rule": "noun_object",
+        "frame": "needs_requests.02",
+        "source": "one_object.04"
+      }
     }
   ]
 }

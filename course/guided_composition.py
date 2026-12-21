@@ -19,6 +19,62 @@ def _regular(verb):
             and re.search(r"[^aeiou]y$", verb) is None)
 
 
+
+# Закрытая область правила -s первого блока A0: знакомые исчисляемые
+# предметы без исключений в написании. Для новых слов расширять контракт
+# вместе с авторами, а не угадывать часть речи по английской строке.
+_COUNT_NOUNS = frozenset({"pen", "book", "cup", "door", "apple"})
+_REGULAR_PLURALS = _COUNT_NOUNS
+
+
+def _noun(parts):
+    if len(parts) == 1 and parts[0] in _COUNT_NOUNS:
+        return parts[0]
+    if (len(parts) == 2 and parts[1] in _COUNT_NOUNS
+            and parts[0] == ("an" if parts[1] == "apple" else "a")):
+        return parts[1]
+    if len(parts) == 2 and parts[0] == "two" and parts[1].endswith("s"):
+        base = parts[1][:-1]
+        if base in _REGULAR_PLURALS:
+            return base
+    return None
+
+
+def _object_answer(rule, frame, source, models):
+    noun = _noun(source)
+    if noun is None:
+        return None
+    if rule == "referent" and len(frame) == 4 and frame[:2] == ["it", "is"]:
+        if _noun(frame[2:]) and len(source) == 2 and source[0] in ("a", "an"):
+            return " ".join(frame[:2] + source)
+    if rule == "coloured_noun" and len(frame) == 3:
+        if (frame[0] == "a" and frame[1] in ("red", "blue")
+                and frame[2] in _COUNT_NOUNS and len(source) == 2
+                and source[0] in ("a", "an")):
+            # Артикль относится к первому звуку всей именной группы:
+            # a red book, a blue pen, даже a red apple.
+            return " ".join(frame[:2] + [noun])
+    if rule == "possessive" and len(frame) == 2:
+        if frame[0] in ("my", "your", "his", "her") and frame[1] in _COUNT_NOUNS:
+            return frame[0] + " " + noun
+    if rule == "noun_object" and len(frame) == 4:
+        if (frame[0] == "i" and frame[1] in ("have", "need")
+                and _noun(frame[2:]) and len(source) == 2 and source[0] in ("a", "an")):
+            return " ".join(frame[:2] + source)
+    if rule in ("regular_plural", "demonstrative") and noun in _REGULAR_PLURALS:
+        # Нужны два ранее предъявленных образца суффикса -s, а не один
+        # случайный пример. Источник целевого существительного также предъявлен.
+        examples = {parts[1][:-1] for value in models.values()
+                    if len(parts := value.split()) == 2 and parts[0] == "two"
+                    and parts[1].endswith("s") and parts[1][:-1] in _REGULAR_PLURALS}
+        if (len(examples) >= 2 and len(frame) == 2
+                and frame[1].endswith("s") and frame[1][:-1] in examples
+                and (rule == "regular_plural" and frame[0] == "two"
+                     or rule == "demonstrative" and frame[0] in ("these", "those"))):
+            return frame[0] + " " + noun + "s"
+    return None
+
+
 def validate_composition(step, prior_models):
     contract = step.get("composition")
     if (step.get("kind") != "recall" or step.get("cue") != ""
@@ -61,6 +117,8 @@ def validate_composition(step, prior_models):
         if (frame[0] in _AGREEMENT and _AGREEMENT[frame[0]] == frame[1]
                 and source[0] in _AGREEMENT and _AGREEMENT[source[0]] == source[1]):
             answer = " ".join(frame[:2] + source[2:])
+    elif rule in ("referent", "coloured_noun", "possessive", "noun_object", "regular_plural", "demonstrative"):
+        answer = _object_answer(rule, frame, source, models)
     if answer is None or step.get("accept") != [answer] or answer in models.values():
         raise ValueError("Composition must derive a new exact response from prior models")
     return answer

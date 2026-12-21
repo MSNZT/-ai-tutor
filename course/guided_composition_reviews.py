@@ -62,6 +62,9 @@ def load_reviews(plan,contract,root):
                 or owner["accept"]==step["accept"]
                 or (before[0]=="action" and before[1][0]!=after[1][0])
                 or (before[0]=="state" and before[1][1]!=after[1][1])
+                or (before[0]=="noun_object" and before[1][:2]!=after[1][:2])
+                or (before[0] in ("referent","possessive","regular_plural","demonstrative")
+                    and before[1][0]!=after[1][0])
                 or step["id"] in owner_plan.steps):
             raise ValueError("Review must exercise the same construction in a new phrase")
         # Contract and source binding are both pinned. A variant cannot acquire
