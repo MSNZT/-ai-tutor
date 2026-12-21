@@ -22,7 +22,9 @@ FORM_FOCUS=frozenset({"name.03","name_questions.03","be_negative.04",
                       "repair_meaning.01"})
 
 def form_focused(step):
-    return bool(step.get("strict_form") or step["id"] in FORM_FOCUS)
+    # Новый грамматический перенос проверяет именно изученную конструкцию:
+    # семантическая догадка LLM не может заменить неверную форму глагола.
+    return bool(step.get("strict_form") or step.get("composition") or step["id"] in FORM_FOCUS)
 
 def _forms(text):
     v=spoken_equivalent(text)

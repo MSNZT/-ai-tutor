@@ -47,7 +47,7 @@ def load_policy(root):
 def eligible_target(plan, step, binding):
     return (step["kind"] in ("recall", "respond") and binding is not None
             and binding.evidence == "application" and binding.mode == "spoken_production"
-            and not binding.context and not step.get("reply")
+            and not binding.context and not step.get("reply") and not step.get("composition")
             and not plan.reply_corrections.get(step["id"]))
 
 

@@ -16,6 +16,68 @@ class PresentationTests(unittest.TestCase):
         cls.plans=[LessonPlan(cls.course,*key) for key in route_registry(cls.course)]
         cls.copy=load_presentation(ROOT)
 
+    def test_foundation_transfer_is_not_echo_or_semantic_guess(self):
+        from guided_composition import validate_composition
+        from guided_tutor import form_focused, flexible_response
+        from guided_presentation import load_step_presentation, presented_step
+        from guided_reduction_policy import load_policy
+        plan = self.plans[0]
+        patches = load_step_presentation(ROOT)
+        examples = {
+            "actions.07": ("I like water", "I like tea"),
+            "people.07": ("We read", "We work"),
+            "people.08": ("She reads", "She read"),
+            "be.09": ("They are tired", "They is tired"),
+        }
+        for sid, (correct, wrong) in examples.items():
+            with self.subTest(step=sid):
+                step = plan.steps[sid][1]
+                prior = []
+                for key, (_, other) in plan.steps.items():
+                    if key == sid:
+                        break
+                    if other["kind"] == "model":
+                        prior.append(other)
+                self.assertEqual(step["cue"], "")
+                self.assertEqual(validate_composition(step, prior), step["accept"][0])
+                self.assertTrue(plan.matches(step, correct))
+                self.assertFalse(plan.matches(step, wrong))
+                self.assertTrue(form_focused(step))
+                self.assertFalse(flexible_response(step))
+                self.assertNotIn((plan.route_id, sid), load_policy(ROOT))
+                self.assertNotIn(correct.casefold(), presented_step(patches, step)["instruction"].casefold())
+                for invalid in (
+                    dict(step, accept=["i am an astronaut"]),
+                    dict(step, cue=correct),
+                    dict(step, composition=dict(step["composition"], source="be.10")),
+                    dict(step, composition=dict(step["composition"], source=sid)),
+                    dict(step, composition=dict(step["composition"], rule="free")),
+                ):
+                    with self.assertRaises(ValueError):
+                        validate_composition(invalid, prior)
+        self.assertTrue(plan.matches(plan.steps["be.09"][1], "They're tired"))
+        for sid in ("greetings.05", "name.07", "meet.08", "polite.08"):
+            step = plan.steps[sid][1]
+            self.assertEqual(step["kind"], "recall")
+            self.assertEqual(step["cue"], "")
+        self.assertTrue(plan.matches(plan.steps["actions.05"][1], "I drink water"))
+        self.assertTrue(plan.matches(plan.steps["polite.06"][1], "Good afternoon"))
+        self.assertNotIn((plan.route_id, "polite.06"), load_policy(ROOT))
+        self.assertNotEqual(plan.steps["yesno.05"][1]["cue"], plan.steps["yesno.06"][1]["cue"])
+        self.assertEqual(plan.steps["yesno.06"][1]["accept"], ["no"])
+
+    def test_greeting_listening_non_alternating_and_neutral_retry(self):
+        from guided_presentation import load_step_presentation, presented_step
+        plan = self.plans[0]
+        patches = load_step_presentation(ROOT)
+        steps = [presented_step(patches, plan.steps[f"hear_greetings.{n:02d}"][1])
+                 for n in range(2, 6)]
+        self.assertEqual([s["accept"][0] for s in steps],
+                         ["Встречается", "Встречается", "Прощается", "Прощается"])
+        self.assertEqual(len({s["cue"] for s in steps}), 4)
+        self.assertEqual(len({s["hint"] for s in steps}), 1)
+        self.assertTrue(all(not s["stimulus"] for s in steps))
+
     def test_typed_boards_link_only_visible_authored_material(self):
         from guided_boards import load_boards,check_boards,board_for_step,public_visual,public_assembly
         from guided_presentation import load_step_presentation,presented_step

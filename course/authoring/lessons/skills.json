@@ -137,7 +137,7 @@
       "id": "skill.a0.subject.we_work",
       "kind": "construction",
       "outcome": "en.a0.grammar.01.o02",
-      "label": "Подлежащее we (мы) в примере с work",
+      "label": "Подлежащее we (мы) + форма смыслового глагола в Present Simple",
       "requires": []
     },
     {
@@ -158,7 +158,7 @@
       "id": "skill.a0.subject.she_work",
       "kind": "construction",
       "outcome": "en.a0.grammar.01.o02",
-      "label": "Подлежащее she (она) в примере с work",
+      "label": "Согласование с she: третье лицо единственного числа в Present Simple",
       "requires": []
     },
     {
@@ -3555,7 +3555,7 @@
   "routes": [
     {
       "route": "a0.foundation.v1",
-      "digest": "2bdc8639740b03cd6cc799a7fb6b99c7bea89f545cf255cd2fefd6068f8be0f9",
+      "digest": "c19cf715b84b03cbac92a256185e0d80c33c7fb4e0b45b4a65737adf3d084ff4",
       "links": [
         {
           "step": "greetings.01",
@@ -3862,7 +3862,7 @@
           "step": "actions.05",
           "mode": "spoken_production",
           "variants": {
-            "i read": [
+            "i drink water": [
               "skill.a0.subject.i_action"
             ]
           }
@@ -3880,7 +3880,7 @@
           "step": "actions.07",
           "mode": "spoken_production",
           "variants": {
-            "i like tea": [
+            "i like water": [
               "skill.a0.subject.i_action"
             ]
           }
@@ -3943,7 +3943,7 @@
           "step": "people.07",
           "mode": "spoken_production",
           "variants": {
-            "we work": [
+            "we read": [
               "skill.a0.subject.we_work"
             ]
           }
@@ -3952,7 +3952,7 @@
           "step": "people.08",
           "mode": "spoken_production",
           "variants": {
-            "she works": [
+            "she reads": [
               "skill.a0.subject.she_work"
             ]
           }
@@ -4033,7 +4033,7 @@
           "step": "be.09",
           "mode": "spoken_production",
           "variants": {
-            "we are here": [
+            "they are tired": [
               "skill.a0.be.are_state"
             ]
           }
@@ -4069,13 +4069,8 @@
           "step": "polite.06",
           "mode": "spoken_production",
           "variants": {
-            "hello": [
-              "sense.en.a0.lexis.01.o01.001",
-              "skill.a0.greet.reply"
-            ],
-            "hi": [
-              "sense.en.a0.lexis.01.o01.002",
-              "skill.a0.greet.reply"
+            "good afternoon": [
+              "sense.en.a0.lexis.01.o01.005"
             ]
           }
         },
@@ -4120,8 +4115,8 @@
           "step": "hear_greetings.03",
           "mode": "synthesized_listening",
           "variants": {
-            "Прощается": [
-              "skill.a0.supp.hear_greetings.leaving"
+            "Встречается": [
+              "skill.a0.supp.hear_greetings.meeting"
             ]
           }
         },
@@ -4129,8 +4124,8 @@
           "step": "hear_greetings.04",
           "mode": "synthesized_listening",
           "variants": {
-            "Встречается": [
-              "skill.a0.supp.hear_greetings.meeting"
+            "Прощается": [
+              "skill.a0.supp.hear_greetings.leaving"
             ]
           }
         },
@@ -4186,7 +4181,7 @@
     },
     {
       "route": "a0.personal.v1",
-      "digest": "e810df15d3ea975d8d6ff8ecae83cf85c217b7b082a3fc7451a78aa6d17a65ee",
+      "digest": "e81f7a64ae941703104c47781379c088a981a25da67c1c3fa760cb43381d1b29",
       "links": [
         {
           "step": "name_questions.01",
@@ -5967,7 +5962,7 @@
     },
     {
       "route": "a0.objects.v1",
-      "digest": "46f957a94312f5ddb139776b12bd535b811c03bf4b405eeff00a57db1bcffc9f",
+      "digest": "2a261635a312e727c1713dce8758107f553c6afc232465fb8b49d30e2933631c",
       "links": [
         {
           "step": "nearby_objects.05",
@@ -7590,7 +7585,7 @@
     },
     {
       "route": "a0.exchange.v1",
-      "digest": "07a33e8dfb8305ba3f77107f6f37b1166d3197eb1cbc8f042c841f25aba2861a",
+      "digest": "e03e605d81aa2442e1a9fc56fae3f2314853e9d65e6b0395039a43f2f7f2d8c2",
       "links": [
         {
           "step": "thanks_and_sorry.06",

@@ -80,6 +80,10 @@ class ReductionPolicyTests(unittest.TestCase):
             with self.subTest(kind=kind), self.assertRaises(ValueError):
                 validate_policy(rules, [self.first, self.second], self.bindings)
         self.second.steps["warmup"][1]["kind"] = "respond"
+        self.second.steps["warmup"][1]["composition"] = {"rule": "action"}
+        with self.assertRaises(ValueError):
+            validate_policy(rules, [self.first, self.second], self.bindings)
+        del self.second.steps["warmup"][1]["composition"]
         self.bindings[self.second.route_id]["warmup"] = binding(context=("new.context",))
         with self.assertRaises(ValueError):
             validate_policy(rules, [self.first, self.second], self.bindings)

@@ -303,6 +303,10 @@ class LessonPlan:
                     fields.add("reply")
                     if step.get("kind")=="model" or not isinstance(step["reply"],str) or not step["reply"].strip():
                         raise ValueError("Invalid authored dialogue reply")
+                if "composition" in step:
+                    fields.add("composition")
+                    if self.level!="A0" or step.get("kind")!="recall":
+                        raise ValueError("Composition requires an A0 recall step")
                 if set(step)!=fields or step["id"] in self.steps or not step["id"].startswith(lesson["id"]+"."):
                     raise ValueError("Invalid guided step")
                 kind=step["kind"]
@@ -328,6 +332,12 @@ class LessonPlan:
                         example=step["example"]
                         if not isinstance(example,str) or example not in known or not any(example.startswith(prefix+" ") for prefix in accept):
                             raise ValueError("Personal step must reference a complete previously modeled example")
+                elif "composition" in step:
+                    if __package__:
+                        from .guided_composition import validate_composition
+                    else:
+                        from guided_composition import validate_composition
+                    validate_composition(step,self.models)
                 elif not set(accept)<=known:
                     raise ValueError("Unintroduced expression in retrieval")
                 if kind=="respond" and not step["cue"]:
