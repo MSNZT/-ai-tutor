@@ -76,6 +76,33 @@ def learning_summary(exposed,states,now):
         modes.append({"id":mode,"title":title,**counts})
     return {"introduced_skills":len(exposed),"modes":modes,"mastery_status":"not_validated"}
 
+def select_review_candidate(state):
+    """Prefer a context different from the latest actual application or review.
+
+    An unresolved authored form-transfer episode has precedence. A bank
+    review can affect timing but does not identify a guided exercise. All
+    candidates have already been checked for exposure, skill and modality.
+    """
+    source=state["source"]
+    candidates=state["candidates"]
+    def context(record):
+        s=record["step"]
+        return (s["kind"],s["instruction"],s.get("cue",""),s.get("stimulus",""))
+
+    last=next((r for r in reversed(state["attempts"])
+               if r.get("exercise_route") and r.get("exercise_step")),None)
+    last_key=(last["exercise_route"],last["exercise_step"]) if last else None
+    recent=next((r for r in candidates if r["key"]==last_key),None)
+    latest=source
+    if recent is not None and parse(last["completed_at"] or last["presented_at"])>=parse(source["observation"]["observed_at"]):
+        latest=recent
+    gap=state.get("form_gap")
+    return min(candidates,key=lambda r:(gap is not None and r["key"]!=gap,
+                                        context(r)==context(latest),
+                                        r["key"]==last_key,
+                                        context(r)==context(source),-r["order"]))
+
+
 class GuidedAdaptation:
     def __init__(self,planner):
         self.planner=planner
@@ -445,26 +472,13 @@ class GuidedAdaptation:
         for key,state in states.items():
             source=state["source"]
             reason,when=state["reason"],state["when"]
-            attempts=state["attempts"]
             if not state["candidates"]:
                 continue
             if urgent_only and reason=="scheduled":
                 continue
             if when>now:
                 continue
-            # Prefer a different already practiced context; otherwise revisit
-            # the same exact task. Stable tie-breaks allow reproducible tests.
-            def context(r):
-                step=r["step"]
-                return (step["kind"],step["instruction"],step.get("cue",""),step.get("stimulus",""))
-            used=state["candidates"]
-            if attempts:
-                last_exercise=attempts[-1].get("exercise_step")
-            else:
-                last_exercise=None
-            chosen=min(used,key=lambda r:(bool(state.get("form_gap")) and r["key"]!=state["form_gap"],
-                                           context(r)==context(source),
-                                           r["step"]["id"]==last_exercise,-r["order"]))
+            chosen=select_review_candidate(state)
             due.append((REASONS.index(reason),when,key,source,chosen,reason))
         return min(due,key=lambda x:x[:3]) if due else None
 

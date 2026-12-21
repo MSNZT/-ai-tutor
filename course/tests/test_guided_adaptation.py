@@ -14,6 +14,57 @@ from multimodal_practice import MultimodalPracticeStore
 from lesson_planner import LessonPlanner
 from voice_practice import FORMATIVE_CAPABILITIES
 
+class ReviewCandidateTests(unittest.TestCase):
+    def record(self,step_id,context,order,day=1,route="a0.sample.v1"):
+        return {"key":(route,step_id),
+                "step":{"id":step_id,"kind":"recall","instruction":context,"cue":""},
+                "order":order,
+                "observation":{"observed_at":datetime(2026,1,day,tzinfo=timezone.utc).isoformat()}}
+
+    def attempt(self,record,day):
+        at=datetime(2026,1,day,tzinfo=timezone.utc).isoformat()
+        return {"exercise_route":record["key"][0],"exercise_step":record["key"][1],
+                "presented_at":at,"completed_at":at,"result":"recalled"}
+
+    def test_rotates_across_successive_delayed_reviews(self):
+        from guided_adaptation import select_review_candidate
+        a=self.record("a","first context",0)
+        b=self.record("b","other context",1)
+        state={"source":b,"candidates":[a,b],"attempts":[]}
+        self.assertEqual(select_review_candidate(state),a)
+        state["attempts"]=[self.attempt(a,2)]
+        self.assertEqual(select_review_candidate(state),b)
+        state["attempts"].append(self.attempt(b,5))
+        self.assertEqual(select_review_candidate(state),a)
+
+    def test_recent_main_application_and_duplicate_contexts(self):
+        from guided_adaptation import select_review_candidate
+        a=self.record("a","first context",0)
+        b=self.record("b","other context",1,day=4)
+        duplicate=self.record("duplicate","first context",2)
+        state={"source":b,"candidates":[a,b,duplicate],"attempts":[self.attempt(a,2)]}
+        # A newer main application is the actual latest context.
+        self.assertNotEqual(select_review_candidate(state)["key"],b["key"])
+        state["attempts"]=[self.attempt(a,5)]
+        # A different ID with the identical context is not a new example.
+        self.assertEqual(select_review_candidate(state),b)
+        # A bank row has no exercise identity and cannot erase the last
+        # reviewed context; scheduling still accounts for it elsewhere.
+        state["attempts"].append({"task_id":"bank","presented_at":"2026-01-06T00:00:00+00:00",
+                                  "completed_at":"2026-01-06T00:00:00+00:00"})
+        self.assertEqual(select_review_candidate(state),b)
+
+    def test_form_gap_priority_and_single_candidate(self):
+        from guided_adaptation import select_review_candidate
+        a=self.record("a","first context",0)
+        b=self.record("b","other context",1)
+        state={"source":b,"candidates":[a,b],"attempts":[self.attempt(a,2)],"form_gap":a["key"]}
+        self.assertEqual(select_review_candidate(state),a)
+        state["form_gap"]=None
+        state["candidates"]=[a]
+        self.assertEqual(select_review_candidate(state),a)
+
+
 class GuidedAdaptationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

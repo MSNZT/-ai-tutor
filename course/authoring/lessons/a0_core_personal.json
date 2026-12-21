@@ -42,95 +42,47 @@
           ]
         },
         {
+          "id": "core_contact.05",
+          "kind": "read_choice",
+          "instruction": "Прочитай название поля анкеты и выбери вид данных.",
+          "cue": "",
+          "stimulus": "Address: ___",
+          "options": [
+            "электронная почта",
+            "номер телефона",
+            "адрес"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Вспомни значение выделенного знакомого выражения."
+        },
+        {
           "id": "core_contact.04",
           "kind": "read_choice",
-          "instruction": "Что просят указать в этой строке?",
+          "instruction": "Прочитай название поля анкеты и выбери вид данных.",
           "cue": "",
           "stimulus": "CONTACT\nPhone number: ___",
           "options": [
             "номер телефона",
             "адрес",
-            "электронную почту"
+            "электронная почта"
           ],
           "accept": [
             "номер телефона"
-          ],
-          "hint": "Вспомни значение выделенного знакомого выражения."
-        },
-        {
-          "id": "core_contact.05",
-          "kind": "read_choice",
-          "instruction": "Какие данные нужны в этой строке?",
-          "cue": "",
-          "stimulus": "Address: ___",
-          "options": [
-            "адрес",
-            "номер телефона",
-            "имя"
-          ],
-          "accept": [
-            "адрес"
           ],
           "hint": "Вспомни значение выделенного знакомого выражения."
         },
         {
           "id": "core_contact.06",
           "kind": "read_choice",
-          "instruction": "Куда нужно вписать данные для письма? Что означает эта строка?",
+          "instruction": "Прочитай название поля анкеты и выбери вид данных.",
           "cue": "",
           "stimulus": "Email address: ___",
           "options": [
-            "электронная почта",
-            "номер телефона",
-            "почтовый адрес"
-          ],
-          "accept": [
-            "электронная почта"
-          ],
-          "hint": "Вспомни значение выделенного знакомого выражения."
-        },
-        {
-          "id": "core_contact.07",
-          "kind": "read_choice",
-          "instruction": "Ты хочешь оставить номер, чтобы тебе позвонили. Что означает выделенная строка?",
-          "cue": "",
-          "stimulus": "Name: Ben\nPhone number: 47281",
-          "options": [
-            "номер телефона",
-            "имя",
-            "город"
-          ],
-          "accept": [
-            "номер телефона"
-          ],
-          "hint": "Вспомни значение выделенного знакомого выражения."
-        },
-        {
-          "id": "core_contact.08",
-          "kind": "read_choice",
-          "instruction": "Это данные гостя. Что обозначает последняя строка?",
-          "cue": "",
-          "stimulus": "Name: Mia\nAddress: 4 Park Street",
-          "options": [
             "адрес",
-            "возраст",
-            "страна"
-          ],
-          "accept": [
-            "адрес"
-          ],
-          "hint": "Вспомни значение выделенного знакомого выражения."
-        },
-        {
-          "id": "core_contact.09",
-          "kind": "read_choice",
-          "instruction": "В анкете просят данные для связи. Что означает поле?",
-          "cue": "",
-          "stimulus": "Email address: anna@example.com",
-          "options": [
             "электронная почта",
-            "имя",
-            "страна"
+            "номер телефона"
           ],
           "accept": [
             "электронная почта"
@@ -165,6 +117,70 @@
           ]
         },
         {
+          "id": "core_contact.hear_word_address",
+          "kind": "listen_choice",
+          "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
+          "cue": "Address",
+          "stimulus": "",
+          "options": [
+            "адрес",
+            "электронную почту",
+            "номер телефона"
+          ],
+          "accept": [
+            "адрес"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.07",
+          "kind": "read_choice",
+          "instruction": "На экране две анкеты. Найди номер телефона Мии и выбери его.",
+          "cue": "",
+          "stimulus": "Name: Ben\nPhone number: 47281\nAddress: 4 Park Street\n\nName: Mia\nAddress: 10 King Street\nPhone number: 59124",
+          "options": [
+            "47281",
+            "10 King Street",
+            "59124"
+          ],
+          "accept": [
+            "59124"
+          ],
+          "hint": "Найди имя Mia, затем поле с номером телефона в её анкете."
+        },
+        {
+          "id": "core_contact.hear_phrase_email_address",
+          "kind": "listen_choice",
+          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
+          "cue": "Your email address, please.",
+          "stimulus": "",
+          "options": [
+            "электронную почту",
+            "адрес",
+            "номер телефона"
+          ],
+          "accept": [
+            "электронную почту"
+          ],
+          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
+        },
+        {
+          "id": "core_contact.08",
+          "kind": "read_choice",
+          "instruction": "Посмотри анкеты двух гостей. Найди адрес Сэма и выбери его.",
+          "cue": "",
+          "stimulus": "Name: Sam\nAddress: 10 King Street\nPhone number: 47281\n\nName: Mia\nPhone number: 59124\nAddress: 4 Park Street",
+          "options": [
+            "10 King Street",
+            "4 Park Street",
+            "47281"
+          ],
+          "accept": [
+            "10 King Street"
+          ],
+          "hint": "Найди имя Sam и поле с адресом именно этого человека."
+        },
+        {
           "id": "core_contact.hear_word_phone_number",
           "kind": "listen_choice",
           "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
@@ -172,8 +188,8 @@
           "stimulus": "",
           "options": [
             "адрес",
-            "номер телефона",
-            "электронную почту"
+            "электронную почту",
+            "номер телефона"
           ],
           "accept": [
             "номер телефона"
@@ -181,18 +197,34 @@
           "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
         },
         {
-          "id": "core_contact.hear_word_address",
-          "kind": "listen_choice",
-          "instruction": "На стойке регистрации называют поле. Послушай и выбери, какие данные нужны.",
-          "cue": "Address",
-          "stimulus": "",
+          "id": "core_contact.09",
+          "kind": "read_choice",
+          "instruction": "Ты хочешь написать Бену. Посмотри анкеты и выбери адрес его электронной почты.",
+          "cue": "",
+          "stimulus": "Name: Mia\nEmail address: mia@example.com\nAddress: 4 Park Street\n\nName: Ben\nAddress: 10 King Street\nEmail address: ben@example.com",
           "options": [
-            "номер телефона",
-            "адрес",
-            "имя"
+            "mia@example.com",
+            "ben@example.com",
+            "10 King Street"
           ],
           "accept": [
+            "ben@example.com"
+          ],
+          "hint": "Посмотри на имя Ben и найди строку электронной почты в его анкете."
+        },
+        {
+          "id": "core_contact.hear_phrase_phone_number",
+          "kind": "listen_choice",
+          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
+          "cue": "Your phone number, please.",
+          "stimulus": "",
+          "options": [
+            "электронную почту",
+            "номер телефона",
             "адрес"
+          ],
+          "accept": [
+            "номер телефона"
           ],
           "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
         },
@@ -203,28 +235,12 @@
           "cue": "Email address",
           "stimulus": "",
           "options": [
-            "почтовый адрес",
-            "электронную почту",
-            "номер телефона"
-          ],
-          "accept": [
-            "электронную почту"
-          ],
-          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
-        },
-        {
-          "id": "core_contact.hear_phrase_phone_number",
-          "kind": "listen_choice",
-          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
-          "cue": "Your phone number, please.",
-          "stimulus": "",
-          "options": [
             "номер телефона",
             "электронную почту",
             "адрес"
           ],
           "accept": [
-            "номер телефона"
+            "электронную почту"
           ],
           "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
         },
@@ -235,28 +251,12 @@
           "cue": "Your address, please.",
           "stimulus": "",
           "options": [
-            "адрес",
-            "имя",
-            "номер телефона"
+            "электронную почту",
+            "номер телефона",
+            "адрес"
           ],
           "accept": [
             "адрес"
-          ],
-          "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
-        },
-        {
-          "id": "core_contact.hear_phrase_email_address",
-          "kind": "listen_choice",
-          "instruction": "Сотрудник вежливо просит данные. Послушай и выбери, какие именно.",
-          "cue": "Your email address, please.",
-          "stimulus": "",
-          "options": [
-            "электронную почту",
-            "номер телефона",
-            "почтовый адрес"
-          ],
-          "accept": [
-            "электронную почту"
           ],
           "hint": "Прислушайся к знакомому слову. При необходимости послушай ещё раз."
         }
@@ -318,21 +318,21 @@
           ]
         },
         {
+          "id": "core_when.06",
+          "kind": "respond",
+          "instruction": "Собеседник предлагает два дня. Сегодня не получится, а завтра ты свободен. Ответь коротко по-английски.",
+          "cue": "Today or tomorrow?",
+          "accept": [
+            "tomorrow"
+          ]
+        },
+        {
           "id": "core_when.05",
           "kind": "respond",
           "instruction": "Друг предлагает выбрать день встречи. Ты можешь сегодня. Ответь по-английски.",
           "cue": "Today or tomorrow?",
           "accept": [
             "today"
-          ]
-        },
-        {
-          "id": "core_when.06",
-          "kind": "respond",
-          "instruction": "Собеседник предлагает два дня. Сегодня не получается, ты можешь завтра. Ответь коротко.",
-          "cue": "Today or tomorrow?",
-          "accept": [
-            "tomorrow"
           ]
         }
       ]

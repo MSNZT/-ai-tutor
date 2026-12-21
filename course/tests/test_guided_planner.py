@@ -1463,7 +1463,7 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertNotEqual(p.plan.previous.content_digest,p.plan.previous.compatibility_content_digest)
         original_chain=hashlib.sha256((p.plan.previous.compatibility_content_digest+":"+p.plan.digest).encode("ascii")).hexdigest()
         expected=hashlib.sha256(original_chain.encode("ascii")+b"\\0"+raw).hexdigest()
-        self.assertEqual(expected,"eef7217071809ed4b48badf9be4edaf86bea60a0c67bd193c0ba677bdc6d32f7")
+        self.assertEqual(expected,"7f33c1659cc8d4e299f339d948429057100de212c5d7c357ad3afcc655d8a161")
         self.assertEqual(p.plan.step_digest("hear_th.01"),expected)
         self.assertNotEqual(p.plan.step_digest("recognize_actions.01"),expected)
         while p.next()["step"]["id"]!="recognize_actions.01":
@@ -1897,6 +1897,32 @@ class GuidedPlannerTests(unittest.TestCase):
                 plan.validate_board_step(step,lesson,plan.known,plan.known_letters)
                 previous=(name,country)
         self.assertEqual(len(seen),4)
+
+    def test_a0_early_listening_contrasts_do_not_hint_by_position(self):
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.03")
+        for lesson_id in ("word_sound","hear_th","hear_w_v","hear_vowels","th_pair"):
+            owner=plan.previous if lesson_id=="word_sound" else plan
+            steps=[s for _,s in owner.steps.values()
+                   if s["id"].startswith(lesson_id+".") and s["kind"]=="listen_choice"]
+            with self.subTest(lesson=lesson_id):
+                self.assertEqual(len(steps),2)
+                self.assertEqual(set(steps[0]["options"]),set(steps[1]["options"]))
+                self.assertEqual({s["options"].index(s["accept"][0]) for s in steps},{0,1})
+                for s in steps:
+                    self.assertEqual(s["stimulus"],"")
+                    self.assertTrue(owner.matches(s,s["accept"][0]))
+                    wrong=next(x for x in s["options"] if x!=s["accept"][0])
+                    self.assertFalse(owner.matches(s,wrong))
+        steps=[s for _,s in plan.previous.steps.values()
+               if s["id"].startswith("hear_cardinals.") and s["kind"]=="listen_choice"]
+        opposite={"13":"30","30":"13","15":"50","50":"15","17":"70","70":"17"}
+        self.assertEqual({s["accept"][0] for s in steps},set(opposite))
+        self.assertEqual({s["options"].index(s["accept"][0]) for s in steps},{0,1,2,3})
+        for s in steps:
+            answer=s["accept"][0]
+            self.assertEqual(len(s["options"]),4)
+            self.assertIn(opposite[answer],s["options"])
+            self.assertFalse(plan.previous.matches(s,opposite[answer]))
 
     def test_a0_listening_choices_compare_content_without_context_answer(self):
         from guided_presentation import load_step_presentation,presented_step
