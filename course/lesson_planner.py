@@ -782,6 +782,8 @@ class LessonPlanner:
         db.execute("INSERT INTO guided_step_observations VALUES (?,?,?,?,?,?,?,?,?)",
                    (self.profile,self.plan.route_id,digest,step_id,now,source,observation,
                     int(assisted),None if transcript_reviewed is None else int(transcript_reviewed)))
+        self.adaptation.record_form_completion_in(db,step_id,source=source,assisted=assisted,
+                                                 transcript_reviewed=transcript_reviewed)
         if queue_reply and self._reply_text(self.plan,step_id):
             db.execute("INSERT INTO guided_pending_reply VALUES (?,?,?,?)",
                        (self.profile,self.plan.route_id,step_id,digest))

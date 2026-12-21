@@ -9,9 +9,11 @@ from datetime import timedelta
 if __package__:
     from .learning import iso
     from .guided_vocab_signals import recent_ratings,context_summary,DIRECTIONS
+    from .guided_form_errors import categories,public as public_form_error
 else:
     from learning import iso
     from guided_vocab_signals import recent_ratings,context_summary,DIRECTIONS
+    from guided_form_errors import categories,public as public_form_error
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS guided_pedagogy_state(
@@ -210,9 +212,56 @@ class GuidedPedagogicalMemory:
                 current_targets=current_targets[:4]+current_targets[-8:]
             available=16-len(current_targets)
             review_targets=other_targets[-available:]+current_targets
-        return {"current_activity":current,"current_lesson_activities":same,
+        result={"current_activity":current,"current_lesson_activities":same,
                 "previous_activities":selected,"previous_lessons":summaries[-8:],
                 "review_targets":review_targets}
+        # Free talk has no current step; expose a small set of real patterns.
+        # Guided help refreshes the error context separately per teacher turn.
+        if step_id is None:
+            errors=self.form_error_context(None)
+            if errors:
+                result["form_errors"]=errors
+        return result
+
+    def form_error_context(self,step_id):
+        """Current-lesson and related unresolved forms, without old utterances."""
+        p=self.planner
+        lesson,step=p.plan.steps[step_id] if step_id is not None else (None,None)
+        current_categories=categories(step) if step else set()
+        binding=p.skill_bindings.get(step_id)
+        current_skills=set.intersection(*(set(v) for v in binding.variants.values())) if binding and binding.variants else set()
+        now=iso(self.store._now())
+        cutoff=iso(self.store._now()-timedelta(days=30))
+        candidates=[]
+        with self.store._connection() as db:
+            db.execute("BEGIN")
+            if step_id is not None:
+                p._pending_step(db,step_id)
+            else:
+                p._state(db)
+            for plan in p.adaptation._plans():
+                for raw in p.adaptation.form_errors_in(db,plan):
+                    if not cutoff<=raw["last_at"]<=now:
+                        continue
+                    sid=raw["step_id"]
+                    prior_lesson,prior_step=plan.steps[sid]
+                    same=bool(lesson and plan.route_id==p.plan.route_id and prior_lesson["id"]==lesson["id"])
+                    prior_binding=p.store.course.guided_skills.bindings[plan.route_id][sid]
+                    prior_skills=set.intersection(*(set(v) for v in prior_binding.variants.values()))
+                    related=bool(current_skills&prior_skills or raw["category"] in current_categories)
+                    if step_id is not None and not (same or related and not raw["transfer_at"]):
+                        continue
+                    if step_id is None and raw["transfer_at"]:
+                        continue
+                    item=public_form_error(raw)
+                    item["lesson"]=prior_lesson["title"]
+                    item["current"]=plan.route_id==p.plan.route_id and sid==step_id
+                    # Dates are local reporting fields, not necessary in a
+                    # model's pedagogy payload.
+                    for field in ("last_at","repair_at","transfer_at","independent_mastery"):
+                        item.pop(field,None)
+                    candidates.append((item["current"],same,not bool(raw["transfer_at"]),raw["last_at"],sid,item))
+        return [r[-1] for r in sorted(candidates,key=lambda r:r[:-1],reverse=True)[:6]]
 
     def dialogue_history(self, step_id, turn):
         """Hints for support on the current dialogue turn, never for grading.

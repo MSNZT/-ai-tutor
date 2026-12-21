@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "route": "a0.foundation.v1",
+      "source": "actions.07",
+      "instruction": "Представь, что сейчас пьёшь чай. Скажи по-английски «Я пью чай».",
+      "accept": [
+        "i drink tea"
+      ],
+      "composition": {
+        "rule": "object",
+        "frame": "actions.03",
+        "source": "actions.04"
+      }
+    },
+    {
+      "route": "a0.foundation.v1",
+      "source": "people.07",
+      "instruction": "Вы с другом пьёте воду. Скажи по-английски «Мы пьём воду».",
+      "accept": [
+        "we drink water"
+      ],
+      "composition": {
+        "rule": "action",
+        "frame": "people.03",
+        "source": "actions.03"
+      }
+    },
+    {
+      "route": "a0.foundation.v1",
+      "source": "people.08",
+      "instruction": "Расскажи о женщине, которая любит чай: «Она любит чай».",
+      "accept": [
+        "she likes tea"
+      ],
+      "composition": {
+        "rule": "action",
+        "frame": "people.06",
+        "source": "actions.04"
+      }
+    },
+    {
+      "route": "a0.foundation.v1",
+      "source": "be.09",
+      "instruction": "Представь, что ты и твой друг устали. Скажи по-английски «Мы устали».",
+      "accept": [
+        "we are tired"
+      ],
+      "composition": {
+        "rule": "state",
+        "frame": "be.05",
+        "source": "be.08"
+      }
+    }
+  ]
+}

@@ -9,12 +9,16 @@ if __package__:
     from .learning import REVIEW_DAYS, iso, parse
     from .lesson_planner import input_mode
     from .guided_review import RETENTION_LESSON
-    from .guided_review_schedule import REASONS, schedule_review
+    from .guided_review_schedule import REASONS, schedule_review, RECOVERY_DELAY, RECOVERY_RETRY_DELAY
+    from .guided_composition_reviews import load_reviews
+    from .guided_form_errors import SCHEMA as FORM_ERROR_SCHEMA, categories, record_in, record_success_in, public as public_form_error
 else:
     from learning import REVIEW_DAYS, iso, parse
     from lesson_planner import input_mode
     from guided_review import RETENTION_LESSON
-    from guided_review_schedule import REASONS, schedule_review
+    from guided_review_schedule import REASONS, schedule_review, RECOVERY_DELAY, RECOVERY_RETRY_DELAY
+    from guided_composition_reviews import load_reviews
+    from guided_form_errors import SCHEMA as FORM_ERROR_SCHEMA, categories, record_in, record_success_in, public as public_form_error
 
 KINDS=frozenset({"recall","respond","personal","number","read_choice","listen_choice","write","dictation"})
 MODES=frozenset({"spoken_production","written_reception","written_production","synthesized_listening"})
@@ -49,7 +53,7 @@ CREATE TABLE IF NOT EXISTS guided_review_assistance(
  route_hash TEXT NOT NULL, exercise_hash TEXT NOT NULL,
  PRIMARY KEY(profile,route_id,lesson_id)
 );
-"""
+"""+FORM_ERROR_SCHEMA
 
 LEARNING_MODES=(("spoken_production","Речь"),("synthesized_listening","Аудирование"),
                 ("written_reception","Чтение"),("written_production","Письмо"))
@@ -77,6 +81,7 @@ class GuidedAdaptation:
         self.planner=planner
         self.store=planner.store
         self.contract=self.store.course.guided_skills
+        self.form_reviews=load_reviews(planner.plan,self.contract,self.store.course.package.root)
 
     @staticmethod
     def _supported(step,binding):
@@ -118,7 +123,53 @@ class GuidedAdaptation:
                        "verified_mismatch_count=verified_mismatch_count+excluded.verified_mismatch_count,"
                        "board_mismatch_count=board_mismatch_count+excluded.board_mismatch_count",
                        (*key,binding.fingerprint,iso(self.store._now()),*counts))
+            if reason=="verified_mismatch":
+                record_in(db,self.planner.profile,self.planner.plan.route_id,step,binding,step,
+                          response,"speech_reviewed",iso(self.store._now()))
             return True
+
+    def note_written_form(self,step_id,response,*,confirmed=False):
+        """Typed rehearsal identifies a form contrast, not an oral error."""
+        if confirmed is not True:
+            return False
+        with self.store._transaction() as db:
+            step=self.planner._pending_step(db,step_id)
+            binding=self.planner.skill_bindings.get(step_id)
+            if (not self._supported(step,binding) or not self.planner.can_rehearse_in_writing(step)
+                    or not isinstance(response,str) or len(response)>1000
+                    or self.planner.plan.matches(step,response)):
+                return False
+            return record_in(db,self.planner.profile,self.planner.plan.route_id,step,binding,step,
+                             response,"written_rehearsal",iso(self.store._now()))
+
+    def record_form_completion_in(self,db,step_id,*,source,assisted,transcript_reviewed):
+        step=self.planner.plan.steps[step_id][1]
+        binding=self.planner.skill_bindings.get(step_id)
+        if not binding or not categories(step) or source not in ("speech","written"):
+            return
+        channel="speech_reviewed" if source=="speech" else "written_rehearsal"
+        record_success_in(db,self.planner.profile,self.planner.plan.route_id,step,binding,step,
+                          channel,iso(self.store._now()),assisted=assisted,
+                          reviewed=source=="written" or transcript_reviewed is True)
+
+    def form_errors_in(self,db,plan):
+        bindings=self.contract.bindings.get(plan.route_id,{})
+        rows=[]
+        for row in db.execute("SELECT * FROM guided_form_errors WHERE profile=? AND route_id=?",
+                              (self.planner.profile,plan.route_id)):
+            sid=row["step_id"]
+            binding=bindings.get(sid)
+            if (sid not in plan.steps or not binding or binding.fingerprint!=row["binding_hash"]
+                    or row["category"] not in categories(plan.steps[sid][1])):
+                raise ValueError("Form error binding changed; explicit migration required")
+            rows.append(dict(row))
+        return rows
+
+    def form_error_snapshot(self):
+        with self.store._connection() as db:
+            db.execute("BEGIN")
+            return [public_form_error(row) for row in sorted(self.form_errors_in(db,self.planner.plan),
+                    key=lambda r:(r["last_at"],r["step_id"],r["category"],r["channel"]))]
 
     @staticmethod
     def request_skills(binding):
@@ -226,6 +277,18 @@ class GuidedAdaptation:
                 applications.append(record)
         return observed,exposed,applications
 
+    def _variant_records(self,observed):
+        variants={}
+        for owner_key,variant in self.form_reviews.items():
+            owner=observed.get(owner_key)
+            if owner is None:
+                continue
+            key=(owner_key[0],variant["step"]["id"])
+            variants[key]={**owner,"key":key,"step":variant["step"],"binding":variant["binding"],
+                           "review_owner":variant["owner"],"owner_binding":owner["binding"],
+                           "review_lesson":variant["lesson"]}
+        return variants
+
     def _usable(self,record,exposed):
         step,binding=record["step"],record["binding"]
         mode=input_mode(step)
@@ -251,8 +314,14 @@ class GuidedAdaptation:
 
     def _history(self,db):
         history={}
-        for row in db.execute("SELECT skill_id,mode,exercise_step,presented_at,completed_at,result,transcript_reviewed FROM guided_adaptive_reviews "
+        variants={(route,value["step"]["id"]):value for (route,_),value in self.form_reviews.items()}
+        chain={p.route_id for p in self._plans()}
+        for row in db.execute("SELECT skill_id,mode,source_route,source_step,exercise_route,exercise_step,exercise_hash,presented_at,completed_at,result,transcript_reviewed FROM guided_adaptive_reviews "
                               "WHERE profile=? ORDER BY presented_at,rowid",(self.planner.profile,)):
+            if row["exercise_route"] in chain and row["exercise_step"].endswith(".review"):
+                variant=variants.get((row["exercise_route"],row["exercise_step"]))
+                if variant is None or variant["binding"].fingerprint!=row["exercise_hash"]:
+                    raise ValueError("Composition review contract changed; explicit migration required")
             if row["skill_id"] not in self.contract.skills or row["mode"] not in MODES:
                 raise ValueError("Unknown adaptive history skill or mode")
             history.setdefault((row["skill_id"],row["mode"]),[]).append(dict(row))
@@ -291,6 +360,29 @@ class GuidedAdaptation:
                 common=set.intersection(*(set(v) for v in binding.variants.values()))
                 for skill in common:
                     candidates.setdefault((skill,binding.mode),[]).append(record)
+        variants=self._variant_records(observed)
+        for record in variants.values():
+            if self._usable(record,exposed):
+                for skill in set.intersection(*(set(v) for v in record["binding"].variants.values())):
+                    candidates.setdefault((skill,record["binding"].mode),[]).append(record)
+        # A verified form error is not resolved by a correct answer to the
+        # identical task. Prefer a different authored combination, if one is
+        # available. Typed rehearsal stays separate from verified oral error.
+        form_gaps={}
+        for plan in self._plans():
+            for row in self.form_errors_in(db,plan):
+                source_key=(plan.route_id,row["step_id"])
+                source=observed.get(source_key)
+                variant=variants.get((source_key[0],source_key[1]+".review"))
+                if (row["channel"]!="speech_reviewed" or row["transfer_at"] or source is None
+                        or variant is None or not self._usable(variant,exposed)
+                        or parse(row["last_at"])>now):
+                    continue
+                for skill in source["skills"]:
+                    key=(skill,source["binding"].mode)
+                    prior=form_gaps.get(key)
+                    if prior is None or (row["last_at"],source_key)>(prior[0]["last_at"],prior[1]["key"]):
+                        form_gaps[key]=(row,source,source if row["last_exercise"]==variant["step"]["id"] else variant)
         history=self._history(db)
         requested=self.request_signals(db,now)
         states={}
@@ -322,8 +414,20 @@ class GuidedAdaptation:
                     signal="scheduled"
                 events.append((parse(row["completed_at"] or row["presented_at"]),"review",signal,verified))
             reason,when=schedule_review(events,REVIEW_DAYS)
+            form_gap=form_gaps.get(key)
+            if form_gap is not None:
+                episode,source,variant=form_gap
+                reason="verified_mismatch"
+                when=parse(episode["last_at"])+RECOVERY_DELAY
+                # Do not nag after skip, an unreviewed ASR match, or another
+                # unsuccessful attempt. Keep the existing one-opening budget.
+                related=[parse(r["completed_at"]) for r in attempts if r["completed_at"]
+                         and (r.get("source_route"),r.get("source_step"))==source["key"]]
+                if related:
+                    when=max(when,max(related)+RECOVERY_RETRY_DELAY)
             states[key]={"source":source,"candidates":candidates.get(key,[]),
                          "attempts":attempts,"reason":reason,"when":when,
+                         "form_gap":form_gap[2]["key"] if form_gap else None,
                          "verified":any(event[3] for event in events)}
         return exposed,states
 
@@ -358,7 +462,8 @@ class GuidedAdaptation:
                 last_exercise=attempts[-1].get("exercise_step")
             else:
                 last_exercise=None
-            chosen=min(used,key=lambda r:(context(r)==context(source),
+            chosen=min(used,key=lambda r:(bool(state.get("form_gap")) and r["key"]!=state["form_gap"],
+                                           context(r)==context(source),
                                            r["step"]["id"]==last_exercise,-r["order"]))
             due.append((REASONS.index(reason),when,key,source,chosen,reason))
         return min(due,key=lambda x:x[:3]) if due else None
@@ -380,7 +485,8 @@ class GuidedAdaptation:
             raise ValueError("Adaptive review opening changed; explicit migration required")
         records,exposed,_=self._inventory(db)
         source=records.get((row["source_route"],row["source_step"]))
-        exercise=records.get((row["exercise_route"],row["exercise_step"]))
+        exercise_key=(row["exercise_route"],row["exercise_step"])
+        exercise=records.get(exercise_key) or self._variant_records(records).get(exercise_key)
         if (source is None or exercise is None or source["binding"].fingerprint!=row["source_hash"]
                 or exercise["binding"].fingerprint!=row["exercise_hash"]
                 or source["binding"].mode!=row["mode"] or exercise["binding"].mode!=row["mode"]
@@ -435,7 +541,10 @@ class GuidedAdaptation:
             exercise=self._validate_row(db,row)
             if self._public(row,exercise)!=card:
                 raise ValueError("Adaptive review card changed")
-            return exercise["plan"],exercise["plan"].steps[exercise["step"]["id"]][0],exercise["step"]
+            lesson=exercise.get("review_lesson")
+            if lesson is None:
+                lesson=exercise["plan"].steps[exercise["step"]["id"]][0]
+            return exercise["plan"],lesson,exercise["step"]
 
     def exercise(self,card):
         return self.exercise_context(card)[2]
@@ -501,6 +610,15 @@ class GuidedAdaptation:
                        "WHERE profile=? AND route_id=? AND lesson_id=?",
                        (iso(now),result,None if transcript_reviewed is None else int(transcript_reviewed),
                         self.planner.profile,self.planner.plan.route_id,lesson))
+            owner=exercise.get("review_owner",step)
+            binding=exercise.get("owner_binding",exercise["binding"])
+            if mode=="speech" and result=="needs_review" and transcript_reviewed is True:
+                record_in(db,self.planner.profile,plan.route_id,owner,binding,step,answer,
+                          "speech_reviewed",iso(now))
+            elif mode=="speech" and result in ("recalled","recalled_assisted"):
+                record_success_in(db,self.planner.profile,plan.route_id,owner,binding,step,
+                                  "speech_reviewed",iso(now),assisted=result=="recalled_assisted",
+                                  reviewed=transcript_reviewed is True)
             db.execute("DELETE FROM guided_review_assistance WHERE profile=? AND route_id=? AND lesson_id=?",key)
             return result
 

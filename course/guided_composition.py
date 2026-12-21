@@ -14,7 +14,7 @@ def _regular(verb):
     # Разрешаем только простой случай добавления s. Irregular verbs, -es
     # и -ies требуют отдельного явно преподанного правила.
     return (re.fullmatch(r"[a-z]+", verb) is not None
-            and verb not in {"be", "have", "do", "go", "say"}
+            and verb not in {"be", "am", "is", "are", "have", "do", "go", "say", "can", "may", "will", "must"}
             and not verb.endswith(("s", "x", "z", "ch", "sh", "o"))
             and re.search(r"[^aeiou]y$", verb) is None)
 
@@ -40,7 +40,7 @@ def validate_composition(step, prior_models):
         if (frame[0] == source[0] == "i" and frame[1] != source[1]
                 and frame[1] not in {"am", "can"} and source[1] not in {"am", "can"}):
             answer = " ".join(frame[:2] + source[2:])
-    elif rule == "action" and len(frame) == len(source) == 2:
+    elif rule == "action" and len(frame) == 2 and len(source) in (2, 3):
         subject, demonstrated = frame
         base = source[1]
         if source[0] == "i" and subject in _AGREEMENT and subject != "i":
@@ -55,7 +55,7 @@ def validate_composition(step, prior_models):
                 if not _regular(verb) or not _regular(base):
                     continue
                 if demonstrated == verb + ("s" if third else ""):
-                    answer = subject + " " + base + ("s" if third else "")
+                    answer = " ".join([subject, base + ("s" if third else ""), *source[2:]])
                     break
     elif rule == "state" and len(frame) == len(source) == 3:
         if (frame[0] in _AGREEMENT and _AGREEMENT[frame[0]] == frame[1]

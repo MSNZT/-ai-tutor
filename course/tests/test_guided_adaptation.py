@@ -54,6 +54,117 @@ class GuidedAdaptationTests(unittest.TestCase):
         self.now+=timedelta(days=1)
         return p.adaptation.offer("name",urgent_only=True)
 
+    def complete_until(self,target):
+        for _ in range(100):
+            step=self.p.next()["step"]
+            if step["id"]==target:
+                return
+            answer=step["accept"][0]
+            if step["kind"]=="personal":
+                answer+=" Alex"
+            self.assertTrue(self.p.observe(step["id"],transcript=answer,confirmed=True,
+                                           transcript_reviewed=True),step["id"])
+        self.fail("Target step not reached: "+target)
+
+    def form_gap(self):
+        self.complete_until("people.08")
+        p=self.p
+        self.assertFalse(p.adaptation.note("people.08","verified_mismatch",confirmed=True,
+                                           response="She read",transcript_reviewed=False))
+        self.assertEqual(p.adaptation.form_error_snapshot(),[])
+        self.assertTrue(p.adaptation.note("people.08","verified_mismatch",confirmed=True,
+                                          response="She read",transcript_reviewed=True))
+        self.assertTrue(p.adaptation.note_written_form("people.08","She read",confirmed=True))
+        memory=p.pedagogical_memory.form_error_context("people.08")
+        self.assertEqual({r["category"] for r in memory},{"third_person_s"})
+        self.assertNotIn("She read",str(memory))
+        self.assertTrue(p.observe("people.08",transcript="She reads",confirmed=True,
+                                  assisted=True,transcript_reviewed=True))
+        rows={r["channel"]:r for r in p.adaptation.form_error_snapshot()}
+        self.assertEqual(rows["speech_reviewed"]["status"],"corrected_with_help")
+        self.assertEqual(rows["written_rehearsal"]["status"],"needs_review")
+        self.now+=timedelta(minutes=11)
+        card=p.adaptation.offer("be",urgent_only=True)
+        self.assertIsNotNone(card)
+        self.assertEqual(card["reason"],"verified_mismatch")
+        self.assertEqual(p.adaptation.exercise(card)["id"],"people.08.review")
+        self.assertEqual(p.adaptation.exercise(card)["accept"],["she likes tea"])
+        self.assertNotIn("accept",card)
+        return card
+
+    def test_form_repair_and_independent_transfer_are_different(self):
+        card=self.form_gap()
+        p=self.planner()
+        self.assertEqual(p.adaptation.offer("be"),card)
+        before=p.completed()
+        self.assertEqual(p.adaptation.resolve(card,answer="She likes tea",confirmed=True,
+                                               transcript_reviewed=False),"recalled")
+        rows={r["channel"]:r for r in p.adaptation.form_error_snapshot()}
+        self.assertEqual(rows["speech_reviewed"]["status"],"transfer_provisional")
+        self.assertEqual(rows["written_rehearsal"]["status"],"needs_review")
+        self.assertEqual(before,p.completed())
+        self.complete_until("polite.01")
+        self.now+=timedelta(days=1,minutes=1)
+        card=p.adaptation.offer("polite",urgent_only=True)
+        self.assertIsNotNone(card)
+        self.assertEqual(p.adaptation.exercise(card)["id"],"people.08.review")
+        self.assertEqual(p.adaptation.resolve(card,answer="She likes tea",confirmed=True,
+                                             transcript_reviewed=True),"recalled")
+        rows={r["channel"]:r for r in p.adaptation.form_error_snapshot()}
+        self.assertEqual(rows["speech_reviewed"]["status"],"transfer_verified")
+        self.assertFalse(rows["speech_reviewed"]["independent_mastery"])
+        self.assertEqual(rows["written_rehearsal"]["status"],"needs_review")
+
+    def test_variant_error_requires_a_different_phrase_again(self):
+        card=self.form_gap()
+        p=self.p
+        self.assertEqual(p.adaptation.resolve(card,answer="She like tea",confirmed=True,
+                                             transcript_reviewed=True),"needs_review")
+        self.complete_until("polite.01")
+        self.now+=timedelta(days=1,minutes=1)
+        card=p.adaptation.offer("polite",urgent_only=True)
+        self.assertIsNotNone(card)
+        self.assertEqual(p.adaptation.exercise(card)["id"],"people.08")
+        self.assertTrue(p.adaptation.mark_assisted(card))
+        self.assertEqual(p.adaptation.resolve(card,answer="She reads",confirmed=True,
+                                             transcript_reviewed=True),"recalled_assisted")
+        row=next(r for r in p.adaptation.form_error_snapshot() if r["channel"]=="speech_reviewed")
+        self.assertEqual(row["occurrences"],2)
+        self.assertEqual(row["status"],"needs_review")
+
+    def test_composition_review_bank_rejects_future_models(self):
+        import json
+        from guided_composition_reviews import load_reviews
+        path=ROOT/"authoring"/"lessons"/"composition_reviews.json"
+        data=json.loads(path.read_bytes())
+        self.assertEqual(len(load_reviews(self.p.plan,self.p.adaptation.contract,ROOT)),4)
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            out=root/"authoring"/"lessons"/path.name
+            out.parent.mkdir(parents=True)
+            data["reviews"][0]["composition"]["source"]="be.08"
+            out.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_reviews(self.p.plan,self.p.adaptation.contract,root)
+
+    def test_classifier_does_not_infer_from_asr_or_general_language(self):
+        from guided_form_errors import classify
+        steps=self.p.plan.steps
+        for sid,answer,category in (
+            ("people.08","She read","third_person_s"),
+            ("people.07","We reads","base_verb"),
+            ("be.09","They is tired","be_agreement"),
+            ("be.09","They tired","missing_be"),
+            ("actions.07","I water like","word_order"),
+            ("people.08","She read?",None),
+            ("people.08","She read или reads",None),
+            ("people.08","She read books",None),
+            ("people.08","She reads",None),
+            ("actions.06","Work I",None),
+        ):
+            with self.subTest(sid=sid,answer=answer):
+                self.assertEqual(classify(steps[sid][1],answer),category)
+
     def test_explicit_difficulty_not_asr_error_and_no_text_retention(self):
         p=self.p
         for sid,answer in (("greetings.01","Hello"),("greetings.02","Hi")):

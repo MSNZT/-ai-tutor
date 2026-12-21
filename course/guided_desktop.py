@@ -11,6 +11,7 @@ if __package__:
     from .tutor_scope import input_issue,possible_dialogue_request
     from .desktop_lesson import speech_intent,help_kind,russian_turn
     from .guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
+    from .guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
     from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 else:
     from lesson_planner import input_mode,spoken_equivalent
@@ -20,6 +21,7 @@ else:
     from tutor_scope import input_issue,possible_dialogue_request
     from desktop_lesson import speech_intent,help_kind,russian_turn
     from guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
+    from guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
     from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 
 class GuidedDesktopLesson:
@@ -70,14 +72,21 @@ class GuidedDesktopLesson:
 
     def ensure_learning(self,step_id):
         # Exact answers and navigation do not need a history query.
+        memory=self.planner.pedagogical_memory
         if not self.learning_loaded:
-            memory=self.planner.pedagogical_memory
             self.tutor_context.prior_learning=memory.relevant_history(step_id)
             history=memory.lesson_history(step_id)
             self.tutor_context.lesson_history=history if isinstance(history,dict) else {}
             if self.replay:
                 self.tutor_context.lesson_history.pop("review_targets",None)
             self.learning_loaded=True
+        # The student may have made a verified error after the previous
+        # question on this same step. Keep that compact evidence fresh.
+        errors=memory.form_error_context(step_id)
+        if isinstance(errors,list) and errors:
+            self.tutor_context.prior_learning["form_errors"]=errors
+        else:
+            self.tutor_context.prior_learning.pop("form_errors",None)
 
     def remember_context(self):
         context=self.tutor_context
@@ -212,6 +221,9 @@ class GuidedDesktopLesson:
                         break
                     result=adaptation.resolve(card,answer=text,confirmed=True,
                                               transcript_reviewed=sample.get("transcript_reviewed"))
+                    if result=="needs_review" and sample.get("transcript_reviewed") is True:
+                        category=classify_form_error(step,text)
+                        explanation=form_error_feedback(category,step) if category else ""
                     break
                 else:
                     result=adaptation.resolve(card,unavailable=True)
@@ -923,6 +935,17 @@ class GuidedDesktopLesson:
                 if self.planner.observe_written_rehearsal(step["id"],text,assisted=self.tutor_context.assisted):
                     self.tutor_context.add("learner",text)
                     return self.complete_step(step,success_feedback(self.planner.plan,step,text,assisted=self.tutor_context.assisted,written=True))
+                category=classify_form_error(step,text)
+                if category and self.planner.adaptation.note_written_form(step["id"],text,confirmed=True):
+                    self.tutor_context.add("learner",text)
+                    self.tutor_context.failed_attempts+=1
+                    self.mark_assisted()
+                    correction=form_error_feedback(category,step,again=self.tutor_context.failed_attempts>1)
+                    h.emit("notice",text=correction)
+                    self.say(correction)
+                    if self.tutor_context.failed_attempts>=3:
+                        return self.pending("Шаг сохранён. Вернёмся к этой конструкции позже.")
+                    continue
                 # Unmatched text can be a question, a request for help, a
                 # valid alternative or an error. Interpret it semantically,
                 # just as speech, without manufacturing oral evidence.
@@ -1085,6 +1108,43 @@ class GuidedDesktopLesson:
                     self.prompt(step)
                 else:
                     self.scaffold(step,forgot=request_kind=="memory")
+                continue
+            # Only a genuinely reviewed, exact grammatical contrast takes
+            # this deterministic path. No guessing a word from an ASR error.
+            category=(classify_form_error(step,text) if route=="semantic" and intent=="answer"
+                      and not self.tutor_context.clarifying_question and sample.get("transcript_reviewed") is True
+                      else None)
+            if category:
+                unsuccessful+=1
+                self.tutor_context.failed_attempts+=1
+                self.planner.adaptation.note(step["id"],"verified_mismatch",confirmed=True,
+                                             response=text,transcript_reviewed=True)
+                self.mark_assisted()
+                self.tutor_context.add("learner",text)
+                self.ensure_learning(step["id"])
+                correction=form_error_feedback(category,step,again=self.tutor_context.failed_attempts>1)
+                # First contrast has a precise local correction. When it
+                # recurs, DeepSeek can explain differently using actual
+                # observations; it cannot change the form check.
+                if (self.tutor_context.failed_attempts>1 and callable(getattr(h.provider,"evaluate",None))):
+                    try:
+                        decision=decide(h.evaluate,lesson=lesson,step=step,text=text,
+                                        history=self.tutor_context.turns,level=h.level,context=self.tutor_context,
+                                        examples=practice_examples(self.planner.plan,step))
+                        if (decision and decision["action"] in ("correct","help")
+                                and not decision.get("scope_redirect") and not decision.get("scope_defer")):
+                            self.teaching_move(step,decision)
+                            if unsuccessful>=3 and not self.tutor_context.practice_model:
+                                return self.pending("Шаг сохранён. Вернёмся к этой конструкции позже.")
+                            continue
+                    except SessionControl:
+                        raise
+                    except Exception:
+                        pass
+                h.emit("notice",text=correction)
+                self.say(correction)
+                if unsuccessful>=3:
+                    return self.pending("Шаг сохранён. Вернёмся к этой конструкции позже.")
                 continue
             # Spelling is a closed form task. A transcript mismatch may
             # be an ASR failure; do not treat it as a language deficit.

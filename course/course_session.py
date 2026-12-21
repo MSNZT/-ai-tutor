@@ -52,6 +52,7 @@ class CourseSession:
         result["guided_transfer"]=[]
         result["guided_adaptive_reviews"]=[]
         result["guided_difficulties"]=[]
+        result["guided_form_errors"]=[]
         result["guided_reduced_steps"]=[]
         if (self.practice.course.package.root/"authoring"/"lessons"/"index.json").is_file():
             if __package__:
@@ -89,6 +90,7 @@ class CourseSession:
                         result["guided_transfer"].extend(GuidedTransfer(planner).snapshot())
                     result["guided_adaptive_reviews"].extend(planner.adaptation.snapshot())
                     result["guided_difficulties"].extend(planner.adaptation.difficulty_snapshot())
+                    result["guided_form_errors"].extend(planner.adaptation.form_error_snapshot())
                     result["guided_reduced_steps"].extend(planner.reduction.snapshot())
                     lexical=GuidedLexicalPacks(planner,packs)
                     result["guided_lexical_packs"].extend(lexical.snapshot())
@@ -145,7 +147,7 @@ class CourseSession:
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='guided_bank_reviews'").fetchone():
                 db.execute("DELETE FROM guided_bank_reviews WHERE profile=?",(profile,))
 
-            for table in ("guided_contextual_recall","guided_lexical_catchup_offers","guided_lexical_pack_results","guided_transfer_results","guided_adaptive_reviews","guided_difficulties","guided_requested_reviews","guided_reduced_steps","guided_pedagogy_state","guided_review_assistance","guided_dialogue_learning","guided_acoustic_cues"):
+            for table in ("guided_contextual_recall","guided_lexical_catchup_offers","guided_lexical_pack_results","guided_transfer_results","guided_adaptive_reviews","guided_difficulties","guided_requested_reviews","guided_reduced_steps","guided_pedagogy_state","guided_review_assistance","guided_dialogue_learning","guided_acoustic_cues","guided_form_errors"):
                 if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
                     db.execute("DELETE FROM "+table+" WHERE profile=?",(profile,))
             for table in ("ui_vocab_reviews","ui_vocab_pending","ui_vocab_deferred","ui_pronunciation_practice","ui_pronunciation_pending","ui_pronunciation_settings","ui_profile_facts"):
