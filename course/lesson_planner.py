@@ -471,6 +471,14 @@ class LessonPlan:
         if (step.get("composition", {}).get("rule")=="referent"
                 and surface.startswith("it's ")):
             value="it is "+surface[5:]
+        # В целевых утверждениях о профессии и отрицании he/she's
+        # перед известным дополнением означает is. Не обобщаем на he has
+        # и не засчитываем другую форму в задании на конкретное сокращение.
+        if (not step.get("strict_form")
+                and step.get("composition", {}).get("rule") in ("negative_be","occupation")):
+            for pronoun in ("he","she"):
+                if surface.startswith(pronoun+"'s "):
+                    value=pronoun+" is "+surface[len(pronoun)+3:]
         if surface in step["accept"]:
             return surface
         matched=next((answer for answer in step["accept"] if canonical(answer)==value),None)

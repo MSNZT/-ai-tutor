@@ -29,14 +29,22 @@ class FormMemoryTests(unittest.TestCase):
                                 {step["accept"][0]:("skill."+sid,)},"binding."+sid)
                     for sid,(_,step) in steps.items() if step.get("composition")}
         bindings=bind(cls.steps)
+        personal=json.loads((ROOT/"authoring/lessons/a0_personal.json").read_bytes())
+        cls.personal_steps={step["id"]:(lesson,step) for lesson in personal["lessons"] for step in lesson["steps"]}
+        cls.personal_route=personal["route_id"]
         objects=json.loads((ROOT/"authoring/lessons/a0_objects.json").read_bytes())
         cls.object_steps={step["id"]:(lesson,step) for lesson in objects["lessons"] for step in lesson["steps"]}
         cls.object_route=objects["route_id"]
-        cls.contract=SimpleNamespace(bindings={cls.route:bindings,cls.object_route:bind(cls.object_steps)})
+        cls.contract=SimpleNamespace(bindings={cls.route:bindings,cls.personal_route:bind(cls.personal_steps),
+                                               cls.object_route:bind(cls.object_steps)})
         cls.plan=SimpleNamespace(route_id=cls.route,steps=cls.steps,prior_models=[],previous=None)
+        foundation_models=[step for _,step in cls.steps.values() if step["kind"]=="model"]
+        cls.personal_plan=SimpleNamespace(route_id=cls.personal_route,steps=cls.personal_steps,
+                                          prior_models=foundation_models,previous=cls.plan)
         cls.object_plan=SimpleNamespace(route_id=cls.object_route,steps=cls.object_steps,
-                                        prior_models=[step for _,step in cls.steps.values() if step["kind"]=="model"],
-                                        previous=cls.plan)
+                                        prior_models=foundation_models+[step for _,step in cls.personal_steps.values()
+                                                                      if step["kind"]=="model"],
+                                        previous=cls.personal_plan)
         cls.bank=load_reviews(cls.object_plan,cls.contract,ROOT)
         cls.owner=cls.steps["people.08"][1]
         cls.binding=bindings["people.08"]
@@ -64,12 +72,14 @@ class FormMemoryTests(unittest.TestCase):
                             (profile,channel)).fetchone()
         return public(row) if row else None
 
-    def test_eleven_authored_variants_use_new_phrases_and_same_skill(self):
-        self.assertEqual(len(self.bank),11)
+    def test_sixteen_authored_variants_use_new_phrases_and_same_skill(self):
+        self.assertEqual(len(self.bank),16)
+        plans={p.route_id:p for p in (self.plan,self.personal_plan,self.object_plan)}
         for (route,sid),entry in self.bank.items():
             step,binding=entry["step"],entry["binding"]
             source=self.contract.bindings[route][sid]
-            owner=self.steps[sid][1] if route==self.route else self.object_steps[sid][1]
+            owner=plans[route].steps[sid][1]
+            self.assertEqual(bool(step.get("strict_form")),bool(owner.get("strict_form")))
             self.assertNotEqual(step["accept"],owner["accept"])
             self.assertEqual(categories(step),categories(owner))
             self.assertEqual(step["cue"],"")
@@ -92,6 +102,59 @@ class FormMemoryTests(unittest.TestCase):
         ):
             with self.subTest(step=sid,text=text):
                 self.assertEqual(classify(self.steps[sid][1],text),wanted)
+
+    def test_personal_form_errors_preserve_meaning_and_grammatical_alternatives(self):
+        for sid,text,wanted in (
+            ("be_negative.06","He is tired","missing_not"),
+            ("be_negative.06","He not tired","missing_be"),
+            ("be_negative.06","He are not tired","be_agreement"),
+            ("be_negative.06","He not is tired","word_order"),
+            ("be_negative.06","He's not tired",None),
+            ("be_negative.06","He isn't here",None),
+            ("be_negative.06","Is he tired?",None),
+            ("be_negative.07","She is not tired",None),
+            ("be_negative.07","She's not tired",None),
+            ("be_negative.07","She is tired","missing_not"),
+            ("short_answers.06","Are you tired?",None),
+            ("short_answers.06","You are tired?","question_order"),
+            ("short_answers.06","Is you tired?","be_agreement"),
+            ("short_answers.06","You tired?","missing_be"),
+            ("short_answers.06","Are you here?",None),
+            ("short_answers.06","Как сказать Are you tired?",None),
+            ("identity.07","He is doctor","article"),
+            ("identity.07","He are a doctor","be_agreement"),
+            ("identity.07","He a doctor","missing_be"),
+            ("identity.07","He's a doctor",None),
+            ("identity.07","He is a teacher",None),
+            ("identity.08","I'm a teacher",None),
+        ):
+            with self.subTest(step=sid,text=text):
+                step=self.personal_steps[sid][1]
+                self.assertEqual(classify(step,text),wanted)
+                if wanted:
+                    reply=feedback(wanted,step)
+                    self.assertTrue(reply)
+                    self.assertNotIn(step["accept"][0],reply.casefold())
+        question=self.personal_steps["short_answers.06"][1]
+        self.assertIn("вопрос",feedback("question_order",question))
+        self.assertIn("форма are",feedback("be_agreement",question))
+
+    def test_negative_review_keeps_requested_short_form_and_transfers_only_after_help(self):
+        sid="be_negative.07"
+        owner=self.personal_steps[sid][1]
+        binding=self.contract.bindings[self.personal_route][sid]
+        variant=self.bank[(self.personal_route,sid)]["step"]
+        self.assertTrue(variant["strict_form"])
+        self.assertFalse(record_in(self.db,"p",self.personal_route,owner,binding,owner,
+                                   "She is not tired","speech_reviewed",self.at(1)))
+        self.assertTrue(record_in(self.db,"p",self.personal_route,owner,binding,owner,
+                                  "She is tired","speech_reviewed",self.at(1)))
+        record_success_in(self.db,"p",self.personal_route,owner,binding,owner,
+                          "speech_reviewed",self.at(2),assisted=True,reviewed=True)
+        self.assertEqual(self.state()["status"],"corrected_with_help")
+        record_success_in(self.db,"p",self.personal_route,owner,binding,variant,
+                          "speech_reviewed",self.at(3),assisted=False,reviewed=True)
+        self.assertEqual(self.state()["status"],"transfer_verified")
 
     def test_object_forms_detect_only_exact_contrasts(self):
         examples=(

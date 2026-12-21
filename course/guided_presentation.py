@@ -233,6 +233,28 @@ def _display_answer(value):
     return value[0].upper()+value[1:]
 
 
+def requested_negative_feedback(step,heard):
+    """Точное грамматическое совпадение, но не заданное сокращение.
+
+    Это только подсказка, а не новый вариант допустимого ответа. Не
+    применяем к вопросам/дополнительным репликам и чужим конструкциям.
+    """
+    if (not isinstance(heard,str) or heard.strip().endswith("?")
+            or not step.get("strict_form")
+            or step.get("composition",{}).get("rule")!="negative_be"):
+        return None
+    surface=spoken_normalize(heard)
+    if not surface or surface in step["accept"]:
+        return None
+    value=spoken_equivalent(heard)
+    for pronoun in ("he","she"):
+        if value.startswith(pronoun+"'s "):
+            value=pronoun+" is "+value[len(pronoun)+3:]
+    if any(value==spoken_equivalent(a) for a in step["accept"]):
+        return ("По смыслу всё правильно. Если ты произнёс полную форму, она тоже грамматически верна. "
+                "Сейчас потренируем именно сокращение isn't: объедини is и not и произнеси фразу ещё раз.")
+    return None
+
 def retry_feedback(plan,step,heard=None,*,forgot=False):
     """Specific formative correction, not an acoustic assessment.
 
@@ -247,6 +269,9 @@ def retry_feedback(plan,step,heard=None,*,forgot=False):
         if len(heard)>100:
             heard=heard[:97]+"…"
         prefix="Мне послышалось "+heard.rstrip(".!?")+". Здесь нужен другой ответ. "
+        alternative=requested_negative_feedback(step,heard)
+        if alternative:
+            return alternative
         if spoken_normalize(heard)=="how" and set(step.get("accept",()))&{"hello","hi"}:
             prefix="Мне послышалось How. Это другое слово: how означает «как». "
     if kind=="personal":

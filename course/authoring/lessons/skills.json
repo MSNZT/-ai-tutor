@@ -114,7 +114,7 @@
       "id": "skill.a0.be_you.question",
       "kind": "construction",
       "outcome": "en.a0.grammar.02.o01",
-      "label": "Вопрос Are you с именем",
+      "label": "Общий вопрос Are you + имя или знакомое состояние",
       "requires": [
         "skill.a0.be_you.statement"
       ]
@@ -4181,7 +4181,7 @@
     },
     {
       "route": "a0.personal.v1",
-      "digest": "e81f7a64ae941703104c47781379c088a981a25da67c1c3fa760cb43381d1b29",
+      "digest": "0ef58c72c73d413af1d0fb981bb4d24fe9d3dcb16f2d9a8b8b11441c6606f06a",
       "links": [
         {
           "step": "name_questions.01",
@@ -4312,19 +4312,27 @@
           "step": "be_negative.06",
           "mode": "spoken_production",
           "variants": {
-            "he is not here": [
+            "he is not tired": [
               "skill.a0.negative.is_not"
             ]
-          }
+          },
+          "context": [
+            "skill.a0.be.am_state",
+            "skill.a0.be_you.statement"
+          ]
         },
         {
           "step": "be_negative.07",
           "mode": "spoken_production",
           "variants": {
-            "she isn't here": [
+            "she isn't tired": [
               "skill.a0.negative.isnt"
             ]
-          }
+          },
+          "context": [
+            "skill.a0.be.am_state",
+            "skill.a0.be_you.statement"
+          ]
         },
         {
           "step": "short_answers.01",
@@ -4381,10 +4389,14 @@
           "step": "short_answers.06",
           "mode": "spoken_production",
           "variants": {
-            "are you sam": [
+            "are you tired": [
               "skill.a0.be_you.question"
             ]
-          }
+          },
+          "context": [
+            "skill.a0.be.am_state",
+            "skill.a0.be.are_state"
+          ]
         },
         {
           "step": "origin.01",
@@ -4567,7 +4579,7 @@
           "step": "identity.07",
           "mode": "spoken_production",
           "variants": {
-            "he is a teacher": [
+            "he is a doctor": [
               "skill.a0.be.occupation"
             ]
           }
@@ -4576,7 +4588,7 @@
           "step": "identity.08",
           "mode": "spoken_production",
           "variants": {
-            "i am a student": [
+            "i am a teacher": [
               "skill.a0.be.occupation"
             ]
           }
@@ -5962,7 +5974,7 @@
     },
     {
       "route": "a0.objects.v1",
-      "digest": "b7608502723920ca767248f24cd989fc2450af6244cb7be6c58f6c431d51311f",
+      "digest": "5662f0c2e028b739a8159266c86911cd9146cd879d464b1caeb6b14565ea2b08",
       "links": [
         {
           "step": "nearby_objects.05",
@@ -7601,7 +7613,7 @@
     },
     {
       "route": "a0.exchange.v1",
-      "digest": "83ae39a8958261af948449c2e432710cd29ecea9f74862ec283b465d9c4af178",
+      "digest": "03d74b58803634f3083e73bc3efb7ae28a0a4661cc66ba46eece9965b1c8d229",
       "links": [
         {
           "step": "thanks_and_sorry.06",

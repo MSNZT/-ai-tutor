@@ -207,6 +207,15 @@ class GuidedPlannerTests(unittest.TestCase):
         action=run.planner.next()
         return run,action,io,events
 
+    def test_strict_negative_accepts_meaning_but_requires_requested_form(self):
+        sample={"text":"She is not tired","confirmed":True,"transcript_reviewed":False}
+        run,a,io,events=self.runtime_at("be_negative.07",[sample,"She isn't tired"],"a0.phase.02")
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertIn("be_negative.07",run.planner.completed())
+        self.assertEqual(io.responses,[])
+        self.assertTrue(any("грамматически верна" in line for line in io.spoken))
+        self.assertEqual(run.planner.adaptation.difficulty_snapshot(),[])
+
     def test_a0_contextual_pack_only_after_own_lesson(self):
         run,action,io,events=self.runtime_at("origin.01",[],"a0.phase.02")
         planner=run.planner
@@ -737,8 +746,8 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertTrue(plan.matches(plan.steps["origin.04"][1],"I am from Poland"))
         self.assertTrue(plan.matches(plan.steps["age.05"][1],"I am 20"))
         self.assertFalse(plan.matches(plan.steps["age.05"][1],"I am 30"))
-        self.assertFalse(plan.matches(plan.steps["be_negative.07"][1],"She is not here"))
-        self.assertTrue(plan.matches(plan.steps["be_negative.07"][1],"She isn't here"))
+        self.assertFalse(plan.matches(plan.steps["be_negative.07"][1],"She is not tired"))
+        self.assertTrue(plan.matches(plan.steps["be_negative.07"][1],"She isn't tired"))
         self.assertFalse(plan.matches(plan.steps["be_negative.02"][1],"I am not Sam"))
 
     def test_new_route_rejects_unmodeled_cues_and_replies_and_wrong_dependency(self):
@@ -1788,11 +1797,11 @@ class GuidedPlannerTests(unittest.TestCase):
         p2=plan.previous.previous
         for sid,answer,expected in (
                 ("age.05","I'm twenty years old.","i'm twenty"),
-                ("identity.07","He's a teacher.","he is a teacher"),
-                ("be_negative.06","He's not here.","he is not here")):
+                ("identity.07","He's a doctor.","he is a doctor"),
+                ("be_negative.06","He's not tired.","he is not tired")):
             self.assertEqual(p2.matched_answer(p2.steps[sid][1],answer),expected)
         self.assertFalse(p2.matches(p2.steps["age.05"][1],"I'm thirty years old."))
-        self.assertFalse(p2.matches(p2.steps["be_negative.07"][1],"She is not here."))
+        self.assertFalse(p2.matches(p2.steps["be_negative.07"][1],"She is not tired."))
         self.assertFalse(p2.matches(p2.steps["name_questions.02"][1],"I'm fine."))
         step=plan.steps["request_again.02"][1]
         self.assertEqual(plan.matched_answer(step,"Could you repeat that, please?"),"please repeat")

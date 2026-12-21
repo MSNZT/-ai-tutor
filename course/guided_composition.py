@@ -75,6 +75,39 @@ def _object_answer(rule, frame, source, models):
     return None
 
 
+
+def _person_answer(rule, step, frame, source):
+    # Только уже показанные сочетания личных местоимений, to be и
+    # дополнения. Не конструируем произвольный вопрос из отдельных слов.
+    if rule == "occupation":
+        professions = {"doctor", "teacher", "student"}
+        if (len(frame) == len(source) == 4
+                and all(parts[0] in _AGREEMENT and _AGREEMENT[parts[0]] == parts[1]
+                        and parts[2] == "a" and parts[3] in professions
+                        for parts in (frame, source))
+                and not step.get("strict_form")):
+            return " ".join(frame[:2] + source[2:])
+        return None
+    if (len(source) != 3 or source[0] not in _AGREEMENT
+            or source[1] != _AGREEMENT[source[0]]):
+        return None
+    complement = source[2]
+    # Знакомые состояния/имя в первом и втором блоках. Каждое должно
+    # быть предъявлено в полном положительном образце, не просто в словаре.
+    if complement not in {"here", "tired", "sam"}:
+        return None
+    if rule == "negative_be" and frame[0] in ("he", "she"):
+        if (len(frame) == 4 and frame[1:3] == ["is", "not"]
+                and not step.get("strict_form")):
+            return " ".join(frame[:3] + [complement])
+        if len(frame) == 3 and frame[1] == "isn't" and step.get("strict_form") is True:
+            return " ".join(frame[:2] + [complement])
+    if (rule == "be_question" and len(frame) == 3
+            and frame[:2] == ["are", "you"] and not step.get("strict_form")):
+        return "are you " + complement
+    return None
+
+
 def validate_composition(step, prior_models):
     contract = step.get("composition")
     if (step.get("kind") != "recall" or step.get("cue") != ""
@@ -117,6 +150,8 @@ def validate_composition(step, prior_models):
         if (frame[0] in _AGREEMENT and _AGREEMENT[frame[0]] == frame[1]
                 and source[0] in _AGREEMENT and _AGREEMENT[source[0]] == source[1]):
             answer = " ".join(frame[:2] + source[2:])
+    elif rule in ("negative_be", "be_question", "occupation"):
+        answer = _person_answer(rule, step, frame, source)
     elif rule in ("referent", "coloured_noun", "possessive", "noun_object", "regular_plural", "demonstrative"):
         answer = _object_answer(rule, frame, source, models)
     if answer is None or step.get("accept") != [answer] or answer in models.values():

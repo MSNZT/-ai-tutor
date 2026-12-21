@@ -136,21 +136,31 @@
         {
           "id": "be_negative.06",
           "kind": "recall",
-          "instruction": "Скажи по-английски, что его здесь нет. Мы уже учили эту фразу.",
+          "instruction": "Расскажи о мужчине по-английски: «Он не устал». Используй отрицание с глаголом to be.",
           "cue": "",
           "accept": [
-            "he is not here"
-          ]
+            "he is not tired"
+          ],
+          "composition": {
+            "rule": "negative_be",
+            "frame": "be_negative.03",
+            "source": "be.08"
+          }
         },
         {
           "id": "be_negative.07",
           "kind": "recall",
-          "instruction": "А теперь скажи, что её здесь нет, с сокращением.",
+          "instruction": "А теперь скажи по-английски «Она не устала», используя сокращение isn't.",
           "cue": "",
           "accept": [
-            "she isn't here"
+            "she isn't tired"
           ],
-          "strict_form": true
+          "strict_form": true,
+          "composition": {
+            "rule": "negative_be",
+            "frame": "be_negative.04",
+            "source": "be.08"
+          }
         }
       ]
     },
@@ -212,12 +222,17 @@
         {
           "id": "short_answers.06",
           "kind": "recall",
-          "instruction": "Мы поменялись ролями. Спроси, Сэм ли я.",
+          "instruction": "Поменяемся ролями. Ты хочешь узнать, устал ли я. Задай по-английски вопрос «Ты устал?»",
           "cue": "",
           "accept": [
-            "are you sam"
+            "are you tired"
           ],
-          "reply": "Yes, I am."
+          "reply": "Yes, I am.",
+          "composition": {
+            "rule": "be_question",
+            "frame": "short_answers.01",
+            "source": "be.08"
+          }
         }
       ]
     },
@@ -423,20 +438,30 @@
         {
           "id": "identity.07",
           "kind": "recall",
-          "instruction": "Представь, что мы знакомим двух людей. Скажи про мужчину: «Он учитель».",
+          "instruction": "Тебе представили мужчину, который работает врачом. Скажи по-английски «Он врач».",
           "cue": "",
           "accept": [
-            "he is a teacher"
-          ]
+            "he is a doctor"
+          ],
+          "composition": {
+            "rule": "occupation",
+            "frame": "identity.04",
+            "source": "identity.03"
+          }
         },
         {
           "id": "identity.08",
           "kind": "recall",
-          "instruction": "А теперь представься как студент в учебной игре.",
+          "instruction": "Теперь ты играешь роль учителя. Представься по-английски: «Я учитель» или «Я учительница».",
           "cue": "",
           "accept": [
-            "i am a student"
-          ]
+            "i am a teacher"
+          ],
+          "composition": {
+            "rule": "occupation",
+            "frame": "identity.05",
+            "source": "identity.04"
+          }
         }
       ]
     },

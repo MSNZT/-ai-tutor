@@ -143,6 +143,71 @@
         "frame": "needs_requests.02",
         "source": "one_object.04"
       }
+    },
+    {
+      "route": "a0.personal.v1",
+      "source": "be_negative.06",
+      "instruction": "Собеседник принял мужчину за Сэма. Исправь его по-английски: «Он не Сэм».",
+      "accept": [
+        "he is not sam"
+      ],
+      "composition": {
+        "rule": "negative_be",
+        "frame": "be_negative.03",
+        "source": "yesno.03"
+      }
+    },
+    {
+      "route": "a0.personal.v1",
+      "source": "be_negative.07",
+      "instruction": "Собеседник перепутал имя девушки. Скажи по-английски «Она не Сэм», используя сокращение isn't.",
+      "accept": [
+        "she isn't sam"
+      ],
+      "composition": {
+        "rule": "negative_be",
+        "frame": "be_negative.04",
+        "source": "yesno.03"
+      }
+    },
+    {
+      "route": "a0.personal.v1",
+      "source": "short_answers.06",
+      "instruction": "Ты звонишь другу и хочешь узнать, на месте ли он. Задай по-английски полный общий вопрос с to be: «Ты здесь?»",
+      "accept": [
+        "are you here"
+      ],
+      "composition": {
+        "rule": "be_question",
+        "frame": "short_answers.01",
+        "source": "be.02"
+      }
+    },
+    {
+      "route": "a0.personal.v1",
+      "source": "identity.07",
+      "instruction": "На встрече ты знакомишь меня со студентом. Скажи по-английски «Он студент».",
+      "accept": [
+        "he is a student"
+      ],
+      "composition": {
+        "rule": "occupation",
+        "frame": "identity.04",
+        "source": "identity.05"
+      }
+    },
+    {
+      "route": "a0.personal.v1",
+      "source": "identity.08",
+      "instruction": "Представь, что работаешь врачом. Скажи по-английски «Я врач».",
+      "accept": [
+        "i am a doctor"
+      ],
+      "composition": {
+        "rule": "occupation",
+        "frame": "identity.05",
+        "source": "identity.03"
+      }
     }
   ]
 }

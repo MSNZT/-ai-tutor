@@ -66,6 +66,57 @@ class PresentationTests(unittest.TestCase):
         self.assertNotEqual(plan.steps["yesno.05"][1]["cue"], plan.steps["yesno.06"][1]["cue"])
         self.assertEqual(plan.steps["yesno.06"][1]["accept"], ["no"])
 
+    def test_personal_transfer_questions_negatives_professions(self):
+        from guided_composition import validate_composition
+        from guided_composition_reviews import load_reviews
+        from guided_tutor import form_focused, flexible_response
+        from guided_presentation import load_step_presentation, presented_step, retry_feedback
+        plan=next(p for p in self.plans if p.route_id=="a0.personal.v1")
+        patches=load_step_presentation(ROOT)
+        bank=load_reviews(plan,self.course.guided_skills,ROOT)
+        examples={
+            "be_negative.06":("He is not tired","He is tired","He is not Sam"),
+            "be_negative.07":("She isn't tired","She is not tired","She isn't Sam"),
+            "short_answers.06":("Are you tired?","You are tired","Are you here?"),
+            "identity.07":("He is a doctor","He is doctor","He is a student"),
+            "identity.08":("I am a teacher","I is a teacher","I am a doctor"),
+        }
+        for sid,(correct,wrong,alternative) in examples.items():
+            with self.subTest(step=sid):
+                step=plan.steps[sid][1]
+                prior=list(plan.prior_models)
+                for key,(_,other) in plan.steps.items():
+                    if key==sid:
+                        break
+                    if other["kind"]=="model":
+                        prior.append(other)
+                variant=bank[(plan.route_id,sid)]["step"]
+                for exercise,response in ((step,correct),(variant,alternative)):
+                    self.assertEqual(exercise["cue"],"")
+                    self.assertEqual(validate_composition(exercise,prior),response.casefold().rstrip("?"))
+                    self.assertTrue(plan.matches(exercise,response))
+                    self.assertTrue(form_focused(exercise))
+                    self.assertFalse(flexible_response(exercise))
+                    self.assertNotIn(response.casefold().rstrip("?"),
+                                     presented_step(patches,exercise)["instruction"].casefold())
+                self.assertFalse(plan.matches(step,wrong))
+                self.assertFalse(plan.matches(step,alternative))
+                self.assertFalse(plan.matches(variant,correct))
+                with self.assertRaises(ValueError):
+                    validate_composition(dict(step,composition=dict(step["composition"],source=sid)),prior)
+        self.assertTrue(plan.matches(plan.steps["be_negative.06"][1],"He's not tired"))
+        self.assertTrue(plan.matches(plan.steps["be_negative.06"][1],"He isn't tired"))
+        self.assertTrue(plan.matches(plan.steps["identity.07"][1],"He's a doctor"))
+        self.assertTrue(plan.matches(plan.steps["identity.08"][1],"I'm a teacher"))
+        contracted=plan.steps["be_negative.07"][1]
+        variant=bank[(plan.route_id,"be_negative.07")]["step"]
+        self.assertTrue(variant["strict_form"])
+        self.assertFalse(plan.matches(variant,"She is not Sam"))
+        self.assertFalse(plan.matches(contracted,"She's not tired"))
+        self.assertIn("грамматически верна",retry_feedback(plan,contracted,"She is not tired"))
+        self.assertNotIn("грамматически верна",retry_feedback(plan,contracted,"She is tired"))
+        self.assertEqual(plan.steps["short_answers.06"][1]["reply"],"Yes, I am.")
+
     def test_object_transfer_uses_known_words_but_not_echoes(self):
         from guided_composition import validate_composition
         from guided_composition_reviews import load_reviews
@@ -293,15 +344,16 @@ class PresentationTests(unittest.TestCase):
             for _,step in plan.steps.values():
                 edited=presented_step(patches,step)
                 kind=step["kind"]
-                self.assertTrue(edited["instruction"].strip(),step["id"])
-                if kind=="model":
-                    self.assertRegex(edited["instruction"].casefold(),r"повтор|произнеси|скажи",step["id"])
-                if kind in ("recall","respond","personal","conversation","number"):
-                    self.assertIn("английск",edited["instruction"].casefold(),step["id"])
-                if kind in ("listen_choice","read_choice"):
-                    self.assertIn("выбер",edited["instruction"].casefold(),step["id"])
-                self.assertEqual(step.get("accept"),edited.get("accept"),step["id"])
-                self.assertEqual(step.get("cue"),edited.get("cue"),step["id"])
+                with self.subTest(step=step["id"],kind=kind):
+                    self.assertTrue(edited["instruction"].strip(),step["id"])
+                    if kind=="model":
+                        self.assertRegex(edited["instruction"].casefold(),r"повтор|произнеси|скажи",step["id"])
+                    if kind in ("recall","respond","personal","conversation","number"):
+                        self.assertIn("английск",edited["instruction"].casefold(),step["id"])
+                    if kind in ("listen_choice","read_choice"):
+                        self.assertIn("выбер",edited["instruction"].casefold(),step["id"])
+                    self.assertEqual(step.get("accept"),edited.get("accept"),step["id"])
+                    self.assertEqual(step.get("cue"),edited.get("cue"),step["id"])
                 checked+=1
         self.assertEqual(checked,1724)
 

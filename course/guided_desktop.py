@@ -12,7 +12,7 @@ if __package__:
     from .desktop_lesson import speech_intent,help_kind,russian_turn
     from .guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from .guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
-    from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
+    from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback
 else:
     from lesson_planner import input_mode,spoken_equivalent
     from short_transcript import spelling_task,short_model_phrase,reordered_imitation
@@ -22,7 +22,7 @@ else:
     from desktop_lesson import speech_intent,help_kind,russian_turn
     from guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
-    from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
+    from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback
 
 class GuidedDesktopLesson:
     replay=False
@@ -176,6 +176,10 @@ class GuidedDesktopLesson:
                     if review_plan.matches(step,text):
                         result=adaptation.resolve(card,answer=text,confirmed=True,
                                                   transcript_reviewed=sample.get("transcript_reviewed"))
+                        break
+                    if requested_negative_feedback(step,text):
+                        result=adaptation.resolve(card,unavailable=True)
+                        explanation="По смыслу всё правильно. Проверку именно сокращения isn't пока перенесём."
                         break
                     intent=speech_intent(text)
                     role_answer=role_language_intent(step,text)
@@ -707,6 +711,11 @@ class GuidedDesktopLesson:
         # a verified difficulty signal, or a valid answer.
         if equivalent_model(step,sample["text"]) and not form_focused(step):
             return sample["text"]
+        if (requested_negative_feedback(step,sample["text"])
+                and (review or not (self.tutor_context.clarifying_question or self.tutor_context.practice_model))):
+            # Это грамматически допустимый вариант, который не засчитываем.
+            # Для непроверенной расшифровки не нужна отдельная кнопка подтверждения.
+            return sample["text"]
         if russian_turn(sample["text"]):
             # Questions/control in Russian are non-grading turns. Do not
             # force confirmation simply because the student used Russian.
@@ -901,6 +910,7 @@ class GuidedDesktopLesson:
         capture_misses=0
         questions=0
         spelling_misses=0
+        form_variant_misses=0
         short_model_misses=0
         # Reach the explicit recovery UI before the beta harness capture cap,
         # even when help, scope redirects and missing ASR alternate.
@@ -940,6 +950,17 @@ class GuidedDesktopLesson:
                 if self.planner.observe_written_rehearsal(step["id"],text,assisted=self.tutor_context.assisted):
                     self.tutor_context.add("learner",text)
                     return self.complete_step(step,success_feedback(self.planner.plan,step,text,assisted=self.tutor_context.assisted,written=True))
+                alternative=(requested_negative_feedback(step,text)
+                             if not self.tutor_context.clarifying_question else None)
+                if alternative:
+                    self.tutor_context.add("learner",text)
+                    self.mark_assisted()
+                    form_variant_misses+=1
+                    h.emit("notice",text=alternative)
+                    self.say(alternative)
+                    if form_variant_misses>=2:
+                        return self.pending("Смысл фразы верный. Вернёмся к сокращению позже.")
+                    continue
                 category=classify_form_error(step,text)
                 if category and self.planner.adaptation.note_written_form(step["id"],text,confirmed=True):
                     self.tutor_context.add("learner",text)
@@ -1072,6 +1093,17 @@ class GuidedDesktopLesson:
                     self.mark_assisted()
                     self.say("Так тоже правильно. Сейчас потренируем именно эту форму: "+step["cue"]+" Повтори за мной.")
                     continue
+            alternative=(requested_negative_feedback(step,text)
+                         if route=="semantic" and not self.tutor_context.clarifying_question else None)
+            if alternative:
+                self.tutor_context.add("learner",text)
+                self.mark_assisted()
+                form_variant_misses+=1
+                h.emit("notice",text=alternative)
+                self.say(alternative)
+                if form_variant_misses>=2:
+                    return self.pending("Смысл фразы верный. Вернёмся к сокращению позже.")
+                continue
             intent=speech_intent(text)
             if route=="skip":
                 return self.pending("Остановимся на этом шаге. В следующий раз продолжим с него.")
