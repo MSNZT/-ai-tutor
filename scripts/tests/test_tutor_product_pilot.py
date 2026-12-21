@@ -113,6 +113,28 @@ class TutorPilotTests(unittest.TestCase):
         runtime.complete_step=Mock(return_value=True)
         return runtime,lesson,step
 
+    def test_dialogue_help_keeps_related_form_memory(self):
+        runtime,lesson,step=self._speech_recovery_lesson()
+        runtime.replay=False
+        step={**step,"kind":"conversation","instruction":"Ответь собеседнику."}
+        errors=[{"category":"third_person_s","channel":"speech_reviewed",
+                 "status":"corrected_with_help","current":False}]
+        runtime.ensure_learning=Mock(side_effect=lambda _:setattr(
+            runtime.tutor_context,"prior_learning",{"form_errors":errors}))
+        runtime.planner.pedagogical_memory.dialogue_history.return_value={"current_dialogue_retry":True}
+        runtime.scope_notice=Mock()
+        def help_reply(evaluate,**payload):
+            previous=payload["context"].prior_learning
+            self.assertEqual(previous,{"current_dialogue_retry":True,"form_errors":errors})
+            return {"reply":"Объяснение.","next_action":"resume","local_instruction":True}
+        with patch("course.profile_memory.memory_turn",return_value=None), \
+             patch("course.profile_memory.selected_facts",return_value=()), \
+             patch("course.guided_desktop.contextual_support",side_effect=help_reply) as support:
+            runtime.support_question(lesson,step,"Почему нужен этот глагол?",dialogue_turn=1,reviewed_help=True)
+            support.assert_called_once()
+        runtime.planner.pedagogical_memory.dialogue_history.assert_called_once_with(step["id"],1)
+        runtime.planner.adaptation.note.assert_not_called()
+
     def test_unreviewed_order_and_missing_capture_share_retry_budget(self):
         runtime,lesson,step=self._speech_recovery_lesson()
         runtime.capture=Mock(side_effect=[

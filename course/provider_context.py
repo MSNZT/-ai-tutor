@@ -51,7 +51,6 @@ def pack_structured(system,user,schema,limit):
     if not tutor:
         if before>limit:raise ContextBudgetExceeded(before,limit)
         return user,meta
-    history=list(payload["recent_dialogue"])
     completed=payload.get("recent_completed")
     if not isinstance(completed,list):completed=None
     def render():
@@ -63,26 +62,56 @@ def pack_structured(system,user,schema,limit):
         payload["personal_facts"]=[]
         meta["dropped_personal_facts"]=True
         value=render()
-    # Keep at least the last two records while dropping stale lesson turns.
-    while meta["after"]>target and len(history)>2:
-        history.pop(0)
-        payload["recent_dialogue"]=history
-        meta["dropped_history"]+=1
-        value=render()
-    # Completed IDs are weaker context than the last learner/tutor exchange.
+    # The lesson history added after the original packer can be much larger
+    # than the recent exchange. Drop only whole optional records. In
+    # particular never reorder/remove review_targets: the provider returns
+    # an index into that exact list, resolved by the caller.
+    lesson_history=payload.get("lesson_history")
+    if not isinstance(lesson_history,dict):
+        lesson_history={}
+    def trim_records(owner,key,stat,*,keep=0,preserve_first=False):
+        rows=owner.get(key)
+        if not isinstance(rows,list):
+            return
+        while meta["after"]>target and len(rows)>keep:
+            # For current-lesson history keep the earliest example and the
+            # latest activity while possible: both support meaningful links.
+            index=1 if preserve_first and len(rows)>2 else 0
+            rows.pop(index)
+            meta[stat]=meta.get(stat,0)+1
+            render()
+    trim_records(lesson_history,"previous_activities","dropped_previous_activities")
+    trim_records(lesson_history,"previous_lessons","dropped_previous_lessons")
+    trim_records(payload,"earlier_dialogue","dropped_earlier_dialogue",keep=2,preserve_first=True)
     if meta["after"]>target and completed:
         payload["recent_completed"]=[]
         meta["dropped_completed"]=len(completed)
         value=render()
+    trim_records(lesson_history,"current_lesson_activities","dropped_current_activities",
+                 keep=2,preserve_first=True)
+    # Keep at least the last learner/tutor exchange until other optional
+    # history is exhausted. Keep the two endpoint records in the old
+    # current lesson where feasible, not an arbitrary fragment of a turn.
+    trim_records(payload,"recent_dialogue","dropped_history",keep=2)
+    trim_records(payload,"earlier_dialogue","dropped_earlier_dialogue")
+    trim_records(lesson_history,"current_lesson_activities","dropped_current_activities")
+    prior=payload.get("prior_learning")
+    if isinstance(prior,dict):
+        errors=prior.get("form_errors")
+        if isinstance(errors,list):
+            # Sorted by current/related relevance by the memory layer.
+            while meta["after"]>target and len(errors)>1:
+                errors.pop()
+                meta["dropped_form_errors"]=meta.get("dropped_form_errors",0)+1
+                render()
     if meta["after"]>target and payload.get("prior_learning"):
         payload["prior_learning"]={}
         meta["dropped_prior_learning"]=True
         value=render()
-    while meta["after"]>target and history:
-        history.pop(0)
-        payload["recent_dialogue"]=history
-        meta["dropped_history"]+=1
-        value=render()
+    trim_records(payload,"recent_dialogue","dropped_history")
+    # Render once more after edits performed inside the helpers. Mandatory
+    # current activity, current utterance, schema and review index stay whole.
+    value=render()
     # A rare large indispensable payload may need the safety margin. Never
     # cut it further or silently switch model; fail locally if still too large.
     if meta["after"]>limit:

@@ -13,7 +13,7 @@ LEVELS=("A0","A1","A2","B1","B2","C1")
 FAST_MODULES=frozenset({
     "test_a0_core_lexicon","test_a0_editorial","test_grading",
     "test_guided_option_order","test_guided_reduction_policy",
-    "test_guided_review_schedule","test_short_transcript",
+    "test_guided_review_schedule","test_guided_form_errors","test_short_transcript",
     "test_course_provider","test_provider_context","test_voice_endpoint",
     "test_render_directions","test_ui_vocabulary","test_protocol_shutdown",
     "test_conversation_pacing","test_tutor_metrics",

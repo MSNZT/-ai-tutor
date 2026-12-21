@@ -506,7 +506,12 @@ class GuidedDesktopLesson:
         if step["kind"] not in ("listen_choice","dictation"):
             self.ensure_learning(step["id"])
         if step["kind"]=="conversation" and dialogue_turn is not None:
+            # Keep relevant typed form history from the same lesson. The
+            # dialogue-specific evidence is supplementary, not a replacement.
+            form_errors=self.tutor_context.prior_learning.get("form_errors")
             self.tutor_context.prior_learning=self.planner.pedagogical_memory.dialogue_history(step["id"],dialogue_turn)
+            if isinstance(form_errors,list) and form_errors:
+                self.tutor_context.prior_learning["form_errors"]=form_errors
         evaluate=h.evaluate if callable(getattr(h.provider,"evaluate",None)) else None
         facts=selected_facts(getattr(h,"session",None),getattr(h,"profile",None),text,getattr(h.provider,"reviewer",None)) \
             if step["kind"] not in ("listen_choice","dictation") and not self.replay else ()

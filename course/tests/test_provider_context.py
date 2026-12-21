@@ -52,6 +52,45 @@ class ProviderContextTests(unittest.TestCase):
         for key in set(p)-{"recent_dialogue","prior_learning"}:
             self.assertEqual(final[key],p[key],key)
 
+    def test_large_lesson_history_trim_preserves_current_error_and_review_indices(self):
+        from copy import deepcopy
+        p=self.payload()
+        p["recent_dialogue"]=[{"role":"learner","text":"Предыдущий ответ."},
+                              {"role":"tutor","text":"Короткое объяснение."}]
+        p["prior_learning"]["form_errors"]=[{"category":"third_person_s","channel":"speech_reviewed",
+                                              "status":"corrected_with_help","current":True}]
+        p["earlier_dialogue"]=[{"role":"tutor","step":"people.01","text":"Длинный пример. "*100}
+                               for _ in range(24)]
+        p["lesson_history"]={"current_activity":{"step":"people.08","activity":"Скажи «Она читает»."},
+            "current_lesson_activities":[{"step":"people."+str(i),"activity":"Знакомый пример. "*80} for i in range(20)],
+            "previous_activities":[{"step":"actions."+str(i),"activity":"Прошлое задание. "*80} for i in range(12)],
+            "previous_lessons":[{"lesson":"Прошлый урок. "*60} for _ in range(8)]}
+        p["review_targets"]=[{"route":"a0.foundation.v1","step":"actions.07","activity":"Я люблю воду"},
+                             {"route":"a0.foundation.v1","step":"people.08","current":True}]
+        # A support request uses the target indexes; preserve the exact list.
+        p["question"]="Можно ещё раз объяснить окончание -s?"
+        p["replay_available"]=False
+        p.pop("learner")
+        mandatory=deepcopy(p)
+        mandatory["earlier_dialogue"]=[]
+        for key in ("current_lesson_activities","previous_activities","previous_lessons"):
+            mandatory["lesson_history"][key]=[]
+        mandatory["recent_completed"]=[]
+        minimum=estimate_structured(SUPPORT_SYSTEM,json.dumps(mandatory,ensure_ascii=False),SUPPORT_SCHEMA)
+        limit=minimum+512
+        original=json.dumps(p,ensure_ascii=False)
+        packed,meta=pack_structured(SUPPORT_SYSTEM,original,SUPPORT_SCHEMA,limit)
+        final=json.loads(packed)
+        self.assertLessEqual(meta["after"],limit)
+        self.assertGreater(meta.get("dropped_earlier_dialogue",0),0)
+        self.assertGreater(meta.get("dropped_previous_activities",0),0)
+        self.assertEqual(final["question"],p["question"])
+        self.assertEqual(final["lesson_history"]["current_activity"],p["lesson_history"]["current_activity"])
+        self.assertEqual(final["prior_learning"],p["prior_learning"])
+        self.assertEqual(final["review_targets"],p["review_targets"])
+        self.assertEqual(final["recent_dialogue"],p["recent_dialogue"])
+        self.assertEqual(json.loads(original),p)
+
     def test_impossible_mandatory_context_is_local_failure_not_partial_evidence(self):
         p=self.payload()
         p["learner"]="точный текущий ответ "*1000
