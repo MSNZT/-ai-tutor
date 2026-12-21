@@ -584,13 +584,13 @@ class GuidedPlannerTests(unittest.TestCase):
         self.complete_plan(run.planner)
         phase3=self.session.guided_planner("guided",phase="a0.phase.03")
         self.assertEqual(phase3.plan.previous.digest,
-                         "e810df15d3ea975d8d6ff8ecae83cf85c217b7b082a3fc7451a78aa6d17a65ee")
+                         "0ef58c72c73d413af1d0fb981bb4d24fe9d3dcb16f2d9a8b8b11441c6606f06a")
         self.assertEqual(phase3.next()["step"]["id"],"nearby_objects.01")
         self.complete_plan(phase3)
         self.assertEqual(select_guided_phase(store,"guided"),"a0.phase.04")
         phase4=self.session.guided_planner("guided",phase="a0.phase.04")
         self.assertEqual(phase4.plan.previous.digest,
-                         "46f957a94312f5ddb139776b12bd535b811c03bf4b405eeff00a57db1bcffc9f")
+                         "5662f0c2e028b739a8159266c86911cd9146cd879d464b1caeb6b14565ea2b08")
         self.complete_plan(phase4)
         self.assertEqual(phase4.next()["action"],"guided_route_complete")
         self.assertIsNone(self.session.snapshot("guided")["level_awarded"])
@@ -614,7 +614,7 @@ class GuidedPlannerTests(unittest.TestCase):
     def test_registration_audio_is_hidden_and_replay_marks_form_practice_assisted(self):
         run,a,io,events=self.runtime_at("heard_registration.03",[],"a0.phase.04")
         planner,step=run.planner,a["step"]
-        self.assertFalse(planner.observe(step["id"],transcript="Poland",confirmed=True,source="written"))
+        self.assertFalse(planner.observe(step["id"],transcript="Germany",confirmed=True,source="written"))
         port=run.host.port
         responses=iter((("replay",""),("answer","Sam")))
         def emit(event):
@@ -1421,7 +1421,7 @@ class GuidedPlannerTests(unittest.TestCase):
         old_steps=[sid for sid in p.plan.steps if sid not in p.plan.supplement_step_ids]
         self.assertEqual(len(old_steps),62)
         self.assertNotEqual(p.plan.content_digest,p.plan.digest)
-        self.assertEqual(second.digest,"e810df15d3ea975d8d6ff8ecae83cf85c217b7b082a3fc7451a78aa6d17a65ee")
+        self.assertEqual(second.digest,"0ef58c72c73d413af1d0fb981bb4d24fe9d3dcb16f2d9a8b8b11441c6606f06a")
         with store._transaction() as db:
             for sid in old_steps:
                 db.execute("INSERT INTO guided_lesson_steps VALUES (?,?,?,?,?)",
@@ -1463,7 +1463,7 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertNotEqual(p.plan.previous.content_digest,p.plan.previous.compatibility_content_digest)
         original_chain=hashlib.sha256((p.plan.previous.compatibility_content_digest+":"+p.plan.digest).encode("ascii")).hexdigest()
         expected=hashlib.sha256(original_chain.encode("ascii")+b"\\0"+raw).hexdigest()
-        self.assertEqual(expected,"bab61b78344927014830f925c72d4b4d51ffb63004a24196e230cebc51ebea06")
+        self.assertEqual(expected,"eef7217071809ed4b48badf9be4edaf86bea60a0c67bd193c0ba677bdc6d32f7")
         self.assertEqual(p.plan.step_digest("hear_th.01"),expected)
         self.assertNotEqual(p.plan.step_digest("recognize_actions.01"),expected)
         while p.next()["step"]["id"]!="recognize_actions.01":
@@ -1836,15 +1836,122 @@ class GuidedPlannerTests(unittest.TestCase):
                               {"role":"learner","text":text,"confirmed":True}))
             return grade_conversation(p.store,step,turns,self.positive_judge,
                                       level=p.plan.level,components=components)
-        for closing in ("I'm fine.","I feel great today.","I'm really tired."):
+        for closing in ("I'm fine.","I feel great today.","I'm really tired.","Thanks, you too!"):
             with self.subTest(closing=closing):
                 result=grade(closing)
                 self.assertFalse(result["accepted"])
                 self.assertEqual(result["ratings"]["farewell"],"ungraded")
                 self.assertEqual(result["ratings"]["ask_origin"],"demonstrated")
-        for closing in ("Bye.","See you later!","Thanks, you too!","I'm fine, goodbye!"):
+        for closing in ("Bye.","See you later!","Thanks, bye!","I'm fine, goodbye!"):
             with self.subTest(closing=closing):
                 self.assertTrue(grade(closing)["accepted"])
+
+    def test_a0_exchange_reactions_use_context_instead_of_echoing(self):
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        cases=(
+            ("thanks_and_sorry.06","Can I have a pen, please?",
+             ("Here you are.","Sure, here you are."),("Thank you.","Can I have a pen, please?")),
+            ("thanks_and_sorry.07","Here you are.",
+             ("Thank you.","Thanks."),("Here you are.","Sorry.")),
+            ("thanks_and_sorry.08","",
+             ("Sorry.","I'm sorry.","I am sorry."),("Thanks.","You're welcome.")),
+        )
+        for sid,cue,valid,invalid in cases:
+            step=plan.steps[sid][1]
+            with self.subTest(step=sid):
+                self.assertEqual(step["cue"],cue)
+                for answer in valid:
+                    self.assertTrue(plan.matches(step,answer),answer)
+                for answer in invalid:
+                    self.assertFalse(plan.matches(step,answer),answer)
+
+    def test_a0_registration_fields_require_each_new_audio(self):
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        from guided_presentation import load_step_presentation,presented_step
+        patches=load_step_presentation(ROOT)
+        expected=(("Sam","Germany","First name"),("Sam","Poland","Country"),
+                  ("Mia","Poland","First name"),("Mia","Germany","Country"))
+        seen=set()
+        previous=None
+        for i,(name,country,field) in enumerate(expected,3):
+            sid=f"heard_registration.{i:02}"
+            lesson,step=plan.steps[sid]
+            with self.subTest(step=sid):
+                self.assertEqual(step["cue"]," ".join(step["cue_parts"]))
+                self.assertNotIn(step["cue"],seen)
+                seen.add(step["cue"])
+                self.assertIn(f"My name is {name}.",step["cue_parts"])
+                self.assertIn(f"I'm from {country}.",step["cue_parts"])
+                self.assertEqual(step["stimulus"],"")
+                instruction=presented_step(patches,step)["instruction"]
+                self.assertIn(field,instruction)
+                self.assertNotIn(name,instruction)
+                self.assertNotIn(country,instruction)
+                answer,other=(name,country) if field=="First name" else (country,name)
+                self.assertTrue(plan.matches(step,answer))
+                self.assertFalse(plan.matches(step,other))
+                if previous:
+                    previous_value=previous[0] if field=="First name" else previous[1]
+                    self.assertNotEqual(answer,previous_value)
+                    self.assertFalse(plan.matches(step,previous_value))
+                plan.validate_board_step(step,lesson,plan.known,plan.known_letters)
+                previous=(name,country)
+        self.assertEqual(len(seen),4)
+
+    def test_a0_listening_choices_compare_content_without_context_answer(self):
+        from guided_presentation import load_step_presentation,presented_step
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        patches=load_step_presentation(ROOT)
+        for sid in ("short_forms.04","short_forms.05","meet_again.06","meet_again.07"):
+            step=plan.steps[sid][1]
+            instruction=presented_step(patches,step)["instruction"]
+            self.assertEqual(step["stimulus"],"")
+            self.assertNotIn(step["cue"],instruction)
+            self.assertNotIn(step["accept"][0],instruction)
+            self.assertTrue(plan.matches(step,step["accept"][0]))
+            for option in step["options"]:
+                if option not in step["accept"]:
+                    self.assertFalse(plan.matches(step,option))
+        self.assertTrue(all(o.endswith("here.") for o in plan.steps["short_forms.04"][1]["options"]))
+        self.assertTrue(all(o.startswith("It is ") for o in plan.steps["short_forms.05"][1]["options"]))
+        a,b=(plan.steps[sid][1] for sid in ("meet_again.06","meet_again.07"))
+        self.assertEqual(set(a["options"]),set(b["options"]))
+        self.assertNotEqual(a["accept"],b["accept"])
+
+    def test_a0_conversation_authored_role_and_cross_act_rejections(self):
+        from guided_conversation import conversation_stimulus, grade_components
+        from guided_test_fixtures import positive_judge
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        conversations=self.session.practice.course.guided_skills.conversations[plan.route_id]
+        for sid in ("exchange_at_class.01","meet_at_library.02","classroom_smalltalk.01",
+                    "club_followup.01","clarify_location.01"):
+            step=plan.steps[sid][1]
+            self.assertEqual(conversation_stimulus(step,{"stimulus":"UNRELATED BANK ROLE"}),
+                             step["role_context"])
+            self.assertTrue(step["role_context"])
+        sid="classroom_smalltalk.01"
+        step=plan.steps[sid][1]
+        components=conversations[sid].components
+        good=["Hello!","Good, thanks.","Nice to meet you too.","You too!"]
+        def grade(answers):
+            turns=[{"role":role,"text":text} for cue,answer in zip(step["cues"],answers,strict=True)
+                   for role,text in (("interlocutor",cue),("learner",answer))]
+            return grade_components(step,components,turns,positive_judge,"A0")
+        self.assertTrue(grade(good)["accepted"])
+        for index,answer,component in ((0,"Goodbye!","greeting"),(1,"Hi!","wellbeing"),
+                                        (1,"Nice to meet you.","wellbeing"),
+                                        (2,"I'm tired.","meeting_reply"),(2,"Bye!","meeting_reply")):
+            with self.subTest(turn=index+1,answer=answer):
+                replies=list(good)
+                replies[index]=answer
+                result=grade(replies)
+                self.assertFalse(result["accepted"])
+                self.assertEqual(result["ratings"][component],"ungraded")
+                self.assertTrue(all(v=="demonstrated" for k,v in result["ratings"].items()
+                                    if k!=component))
+        combined=list(good)
+        combined[1]="Hi, I'm fine."
+        self.assertTrue(grade(combined)["accepted"])
 
     def test_transfer_dialogue_rejects_contextless_reciprocal_question(self):
         from guided_conversation import _speech_act_supported

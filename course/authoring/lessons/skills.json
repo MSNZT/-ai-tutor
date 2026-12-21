@@ -7613,7 +7613,7 @@
     },
     {
       "route": "a0.exchange.v1",
-      "digest": "03d74b58803634f3083e73bc3efb7ae28a0a4661cc66ba46eece9965b1c8d229",
+      "digest": "acb3288221a967df0dffa687513446806840a4e505a5f66675bd109010bedc7e",
       "links": [
         {
           "step": "thanks_and_sorry.06",
@@ -7622,7 +7622,10 @@
             "here you are": [
               "sense.en.a0.lexis.04.o02.018"
             ]
-          }
+          },
+          "context": [
+            "skill.a0.request.a_pen_please"
+          ]
         },
         {
           "step": "thanks_and_sorry.07",
@@ -7760,11 +7763,7 @@
             "You are here.": [
               "skill.a0.contraction.youre"
             ]
-          },
-          "context": [
-            "skill.a0.contraction.im",
-            "skill.a0.contraction.its_is"
-          ]
+          }
         },
         {
           "step": "short_forms.05",
@@ -7773,11 +7772,7 @@
             "It is a pen.": [
               "skill.a0.contraction.its_is"
             ]
-          },
-          "context": [
-            "skill.a0.contraction.im",
-            "skill.a0.contraction.youre"
-          ]
+          }
         },
         {
           "step": "meet_again.05",
@@ -7802,7 +7797,7 @@
           },
           "context": [
             "sense.en.a0.lexis.01.o01.002",
-            "skill.a0.parting.reply",
+            "skill.a0.class.wellbeing",
             "sense.en.a0.lexis.01.o02.001"
           ]
         },
@@ -7815,8 +7810,9 @@
             ]
           },
           "context": [
-            "skill.a0.ask_name.whats_your_name",
-            "skill.a0.repair.say_again"
+            "skill.a0.greet.reply",
+            "skill.a0.class.wellbeing",
+            "sense.en.a0.lexis.01.o02.001"
           ]
         },
         {

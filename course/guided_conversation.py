@@ -222,20 +222,38 @@ def _speech_act_supported(check,quote,turn,end):
     return bool(re.search(r"\b(?:name|address you|call you|speaking (?:to|with)|talking (?:to|with)|who are you)\b",words))
 
 
-def _component_consistent(component,turn):
-    """Reject clear cross-act contradictions, not unknown natural variants.
+def _component_consistent(component,turn,*,level="",cue=""):
+    """Veto clearly unrelated standalone acts, not novel natural responses.
 
-    The authored component id 'farewell' already denotes conversation closing.
-    A standalone report of wellbeing is not a closing, even if a judge quotes
-    it verbatim. Keep this a narrow veto, not a whitelist of accepted phrases:
-    contextual 'You too', 'Thanks', and novel farewells remain semantic.
+    A0 asks for a specific communicative reaction to a known cue. A judge
+    quoting the entire turn is not proof that the learner actually performed
+    that act. Do not reject combined replies, unknown expressions, or award
+    credit locally; the semantic judge still needs confirmed evidence.
     """
-    if component.id!="farewell":
-        return True
     words=spoken_equivalent(turn)
     wellbeing=r"(?:i am |i feel |i am feeling )(?:very |really |quite |pretty )?(?:fine|good|great|well|okay|ok|tired|hungry|sad|happy|cold|sick|not bad|not well)(?: today| now)?"
-    return re.fullmatch(wellbeing,words) is None
-
+    wellbeing_only=re.fullmatch(wellbeing,words) is not None
+    if component.id=="farewell" and wellbeing_only:
+        return False
+    if level!="A0":
+        return True
+    greeting_only=words in ("hi","hello","good morning","good afternoon","good evening")
+    farewell_only=words in ("bye","goodbye","see you","see you later","have a nice day")
+    meeting_only=words in ("nice to meet you","nice to meet you too")
+    if component.id=="wellbeing" and (greeting_only or farewell_only or meeting_only):
+        return False
+    if component.id=="meeting_reply" and (wellbeing_only or greeting_only or farewell_only):
+        return False
+    if component.id=="greeting" and (wellbeing_only or farewell_only):
+        return False
+    # In a conversation where the other person only named their country,
+    # "You too" has no wish to reciprocate. Do not treat it as a farewell.
+    if (component.id=="farewell" and words in ("you too","thanks you too","thank you you too")
+            and not re.search(r"[.!?;,]",cue.strip().rstrip(".!?"))
+            and re.fullmatch(r"i am from [a-z]+(?: [a-z]+)*",spoken_equivalent(cue))
+            and not re.search(r"\b(?:bye|goodbye|see you|nice day)\b",spoken_equivalent(cue))):
+        return False
+    return True
 
 def grade_components(step,components,history,evaluate,level):
     utterances=[turn["text"] for turn in history if turn["role"]=="learner"]
@@ -293,7 +311,8 @@ def grade_components(step,components,history,evaluate,level):
             occupied=spans_by_turn.setdefault(component.turn,[])
             if (quote.strip() and start>=0 and text.find(quote,start+1)<0
                     and _fact_supported(component.fact,quote,text) and _speech_act_supported(component.check,quote,text,end)
-                    and _component_consistent(component,text)
+                    and _component_consistent(component,text,level=level,
+                                              cue=step["cues"][component.turn-1])
                     and not any(previous_start<end and start<previous_end for previous_start,previous_end in occupied)):
                 occupied.append((start,end))
                 ratings[component.id]="demonstrated"
