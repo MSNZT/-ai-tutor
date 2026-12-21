@@ -54,10 +54,13 @@ def route_policy(step):
 def guided_inventory(root,manifest):
     base=root/"authoring"/"lessons"
     patches=load(base,"step_presentation.json")["steps"]
+    presentation=load(base,"presentation.json")
+    response_policy=load(base,"response_policy.json")
     rows=[]; lessons=[]; sources=[]
     for route in load(base,"index.json")["routes"]:
         paths=[route["path"],route.get("extension"),route.get("supplement"),
                *route.get("addenda",[]),*route.get("late_addenda",[])]
+        previous_lesson=None
         for path in filter(None,paths):
             source=load(base,path)
             sources.append(path)
@@ -68,9 +71,15 @@ def guided_inventory(root,manifest):
                 counts=Counter(s["kind"] for s in steps)
                 lessons.append({"level":route["level"],"route":route["route_id"],
                                 "id":lesson["id"],"title":lesson["title"],"kinds":dict(counts),
+                                "source":path,"requires_route":route.get("requires"),
+                                "previous_lesson":previous_lesson,"goal":lesson["goal"],
+                                "outcomes":lesson["outcomes"],
+                                "introduction":presentation["routes"][route["route_id"]][lesson["id"]],
+                                "summary":presentation["summaries"][route["route_id"]][lesson["id"]],
                                 "no_independent_speech":not any(counts[k] for k in ("respond","recall","personal","number","conversation"))})
+                previous_lesson=lesson["id"]
                 previous=""
-                for s in steps:
+                for position,s in enumerate(steps,1):
                     e=presented_step(patches,s)
                     instruction=norm(e["instruction"])
                     flags=[]
@@ -81,9 +90,27 @@ def guided_inventory(root,manifest):
                         flags.append("accepted_phrase_in_retrieval_instruction")
                     if s["kind"]=="conversation" and s["cues"]:
                         flags.append("fixed_conversation_contract")
+                    # An authentic reply can repeat a greeting heard in the cue.
+                    # This is useful practice, but not proof of unaided recall.
+                    if s["kind"]=="respond" and any(norm(x) and
+                            (" "+norm(x)+" ") in (" "+norm(s["cue"])+" ")
+                            for x in s.get("accept",[])):
+                        flags.append("response_target_in_cue")
+                    if s["kind"]=="personal" and any(norm(x) and
+                            (" "+norm(x)+" ") in (" "+instruction+" ")
+                            for x in s.get("accept",[])):
+                        flags.append("personal_pattern_in_instruction")
                     rows.append({"level":route["level"],"route":route["route_id"],"lesson":lesson["id"],
-                                 "id":s["id"],"kind":s["kind"],"policy":route_policy(s),
-                                 "instruction":e["instruction"],"flags":flags})
+                                 "source":path,"position":position,"id":s["id"],"kind":s["kind"],
+                                 "policy":route_policy(s),"instruction":e["instruction"],
+                                 "cue":s.get("cue"),"cues":s.get("cues"),"cue_order":e.get("cue_order"),
+                                 "cue_parts":s.get("cue_parts"),"stimulus":e.get("stimulus"),
+                                 "options":s.get("options"),"accept":s.get("accept"),
+                                 "strict_form":s.get("strict_form",False),
+                                 "response_aliases":response_policy["aliases"].get(s["id"],{}),
+                                 "reply":response_policy["replies"].get(s["id"],{}).get("replacement",s.get("reply")),
+                                 "hint":e.get("hint"),"retry_explanation":e.get("retry_explanation"),
+                                 "flags":flags})
                     previous=instruction
     levels={}
     for level in LEVELS:

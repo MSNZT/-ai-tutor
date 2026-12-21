@@ -256,3 +256,42 @@ class PresentationTests(unittest.TestCase):
         bad["hear_greetings.02"]["cue_order"]="before_instruction"
         with self.assertRaisesRegex(ValueError,"only available"):
             check_step_presentation(bad,self.plans)
+
+    def test_foundation_response_variants_do_not_relax_grammar_or_imitation(self):
+        plan=self.plans[0]
+        valid={
+            "meet.06":("Nice to meet you.","You too.","Nice to meet you as well."),
+            "meet.08":("See you!",),
+            "polite.08":("See you!",),
+            "speech_pauses.04":("Hello, I'm Sam.","Hello, I am Sam.","Hi, my name is Sam."),
+        }
+        invalid={
+            "meet.06":("Nice to meeting you.","Goodbye.","I meet you."),
+            "meet.08":("See me!","Good morning!"),
+            "polite.08":("See me!","Good morning!"),
+            "speech_pauses.04":("Hello, I is Sam.","Hi, my name are Sam.","Hi, I'm Alex.","Hi!"),
+            "speech_pauses.02":("Hello, I'm Sam.",),
+            "speech_pauses.03":("Hi, my name is Sam.",),
+            "meet.05":("You too.",),
+            "name.02":("I'm Sam.",),
+        }
+        for sid,answers in valid.items():
+            step=plan.steps[sid][1]
+            for answer in answers:
+                self.assertIn(plan.matched_answer(step,answer),step["accept"],(sid,answer))
+        for sid,answers in invalid.items():
+            step=plan.steps[sid][1]
+            for answer in answers:
+                self.assertFalse(plan.matches(step,answer),(sid,answer))
+
+    def test_foundation_recaps_and_explanations_match_current_task(self):
+        from guided_presentation import load_step_presentation,load_lesson_summaries
+        patches=load_step_presentation(ROOT)
+        recaps=load_lesson_summaries(ROOT)["a0.foundation.v1"]
+        self.assertNotIn("Please repeat",recaps["greetings"])
+        self.assertIn("Present Simple",patches["people.05"]["instruction"])
+        self.assertIn("не измеряет паузы",patches["speech_pauses.01"]["instruction"])
+        self.assertNotIn("перед именем",recaps["speech_pauses"])
+        self.assertNotIn("Hello",patches["greetings.06"]["instruction"])
+        self.assertNotIn("Hi",patches["greetings.06"]["instruction"])
+        self.assertIn("Good afternoon",recaps["polite"])
