@@ -68,7 +68,12 @@ class GuidedDesktopLesson:
     def ensure_learning(self,step_id):
         # Exact answers and navigation do not need a history query.
         if not self.learning_loaded:
-            self.tutor_context.prior_learning=self.planner.pedagogical_memory.relevant_history(step_id)
+            memory=self.planner.pedagogical_memory
+            self.tutor_context.prior_learning=memory.relevant_history(step_id)
+            history=memory.lesson_history(step_id)
+            self.tutor_context.lesson_history=history if isinstance(history,dict) else {}
+            if self.replay:
+                self.tutor_context.lesson_history.pop("review_targets",None)
             self.learning_loaded=True
 
     def remember_context(self):
@@ -411,6 +416,30 @@ class GuidedDesktopLesson:
         self.host.emit("notice",text=text)
         self.host.speak(text)
 
+    def save_review_request(self,step,target,text,*,reviewed):
+        """A validated selection from the local history is not a grade."""
+        h=self.host
+        if self.replay:
+            self.scope_notice("В режиме повторения изменения в очередь занятий не сохраняются.")
+            return True
+        if not reviewed:
+            h.emit("notice",text="Уточни, правильно ли я услышал просьбу о повторении.")
+            h.status("confirming")
+            choice,actual=h.port.ask("confirm",("confirm","discard"),text=text)
+            # If the user edits the transcript, the earlier model selection
+            # no longer belongs to that request; do not silently reuse it.
+            if choice!="confirm" or not isinstance(actual,str) or actual.strip()!=text.strip():
+                self.scope_notice("Просьба не сохранена. Можешь сформулировать её ещё раз.")
+                return True
+        saved=self.planner.adaptation.request_review(step["id"],target["route"],target["step"],confirmed=True)
+        if saved:
+            self.learning_loaded=False
+            self.scope_notice("Хорошо, вернёмся к заданию "+str(target["position"])+" из урока «"+
+                              target["lesson"]+"», когда будет подходящее повторение.")
+        else:
+            self.scope_notice("Пока не могу поставить это упражнение в очередь. Скажи, какой изученный материал нужно повторить.")
+        return True
+
     def support_question(self,lesson,step,text,*,dialogue_cue="",dialogue_turn=None,reviewed_help=False,provisional_speech=False):
         """A separate help turn never counts as a submitted exercise answer.
 
@@ -424,14 +453,28 @@ class GuidedDesktopLesson:
             self.scope_notice(issue)
             return False
         if __package__:
-            from .profile_memory import memory_turn,selected_facts
+            from .profile_memory import memory_turn,selected_facts,learning_memory_request
         else:
-            from profile_memory import memory_turn,selected_facts
-        personal_reply=memory_turn(h,text,reviewed=reviewed_help,personal_aside=True)
+            from profile_memory import memory_turn,selected_facts,learning_memory_request
+        learning_request=learning_memory_request(text)
+        personal_reply=None if learning_request else memory_turn(h,text,reviewed=reviewed_help,personal_aside=True)
         if personal_reply is not None:
             # Do not insert private text or its acknowledgement into grading
             # history; this is a local profile transaction.
             self.scope_notice(personal_reply)
+            return True
+        # No model call for hidden listening/dictation. A clear request
+        # concerning this activity can still be saved locally, without
+        # exposing a hidden cue or letting an ASR string change progress.
+        if learning_request and step["kind"] in ("listen_choice","dictation"):
+            import re
+            if re.search(r"с этим|это задание|этот пример|это упражнение|текущ",text,re.I):
+                self.ensure_learning(step["id"])
+                current=next((target for target in self.tutor_context.lesson_history.get("review_targets",[])
+                              if target["current"]),None)
+                if current is not None:
+                    return self.save_review_request(step,current,text,reviewed=reviewed_help)
+            self.scope_notice("Попроси вернуться именно к этому заданию или уточни материал после проверки на слух.")
             return True
         self.tutor_context.help_turns+=1
         # A separate typed help request must work even when the LLM is down.
@@ -445,16 +488,19 @@ class GuidedDesktopLesson:
             self.tutor_context.add("learner",text)
             self.scaffold(step,forgot=True)
             return True
+        if step["kind"] not in ("listen_choice","dictation"):
+            self.ensure_learning(step["id"])
         if step["kind"]=="conversation" and dialogue_turn is not None:
             self.tutor_context.prior_learning=self.planner.pedagogical_memory.dialogue_history(step["id"],dialogue_turn)
-        elif step["kind"] not in ("listen_choice","dictation"):
-            self.ensure_learning(step["id"])
         evaluate=h.evaluate if callable(getattr(h.provider,"evaluate",None)) else None
         facts=selected_facts(getattr(h,"session",None),getattr(h,"profile",None),text,getattr(h.provider,"reviewer",None)) \
             if step["kind"] not in ("listen_choice","dictation") and not self.replay else ()
         result=contextual_support(evaluate,lesson=lesson,step=step,question=text,
                                   context=self.tutor_context,level=h.level,dialogue_cue=dialogue_cue,personal_facts=facts,
                                   provisional_speech=provisional_speech)
+        if result.get("review_request"):
+            self.tutor_context.help_turns-=1
+            return self.save_review_request(step,result["review_request"],text,reviewed=reviewed_help)
         if provisional_speech and (result.get("unclear_capture") or result.get("support_unavailable")):
             self.tutor_context.help_turns-=1
             return None
@@ -832,7 +878,7 @@ class GuidedDesktopLesson:
                 if issue and not self.planner.plan.matches(step,text):
                     self.scope_notice(issue)
                     continue
-                if plain_help(text) and not self.planner.plan.matches(step,text):
+                if (plain_help(text) or russian_turn(text)) and not self.planner.plan.matches(step,text):
                     self.support_question(lesson,step,text,
                                           dialogue_cue=step["cue"] if step["kind"] in ("respond","personal") else "",
                                           reviewed_help=True)

@@ -10,7 +10,8 @@ def schedule_review(events,review_days):
     """Return (reason, due_at) for chronological evidence events.
 
     Each event is (timestamp, kind, signal, independently_verified).
-    At equal timestamps, applications precede reviews; within each kind
+    At equal timestamps, applications precede reviews and explicit requests
+    come last; within each kind
     the caller's stable observation order is retained. An inconclusive
     observation cannot resolve an existing gap. Recovery is formative,
     not a claim of mastery or a replacement for spaced retention.
@@ -18,7 +19,7 @@ def schedule_review(events,review_days):
     reason="scheduled"
     at=gap_at=last_review=None
     streak=0
-    for at,kind,signal,verified in sorted(events,key=lambda e:(e[0],e[1]=="review")):
+    for at,kind,signal,verified in sorted(events,key=lambda e:(e[0],{"application":0,"review":1,"request":2}.get(e[1],0))):
         if verified:
             reason="scheduled"
             gap_at=last_review=None

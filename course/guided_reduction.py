@@ -83,6 +83,15 @@ class GuidedReduction:
                           (self.planner.profile,route,sid)).fetchone():
                 return True
         skills=set().union(*binding.variants.values())
+        # A voluntary request for extra practice takes precedence over an
+        # optional shortening. Historical reduction proofs stay untouched.
+        now=self.store._now()
+        requests=self.planner.adaptation.request_signals(db,now)
+        relevant={(skill,binding.mode) for skill in skills}&requests.keys()
+        if relevant:
+            _,states=self.planner.adaptation._review_states(db,now)
+            if any(key not in states or states[key]["reason"]!="scheduled" for key in relevant):
+                return True
         for skill in skills:
             row=db.execute("SELECT result,transcript_reviewed FROM guided_adaptive_reviews WHERE profile=? AND skill_id=? AND mode=? "
                            "ORDER BY presented_at DESC,rowid DESC LIMIT 1",

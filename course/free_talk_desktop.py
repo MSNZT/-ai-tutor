@@ -1,7 +1,7 @@
 """Optional native A0/A1/A2/B1/B2/C1 conversation and A0/A1/A2/B1/B2/C1 lexical library.
 
-Conversations do not write learning history. Only explicit lexical pack
-acknowledgements use the separate exposure store.
+Conversations do not write grades or course completion. Explicit review
+requests may use the same local scheduler as guided lessons.
 """
 if __package__:
     from .free_talk import Dialogue,AdaptiveDialogueA0,available
@@ -18,6 +18,7 @@ class FreeTalkDesktop:
     def __init__(self,host):
         self.host=host
         self.planner=host.session.guided_planner(host.profile,host.level,host.phase)
+        self.course_history=None
 
     def _safe(self,operation):
         # Repeat only the interrupted presentation/capture. Dialogue state is
@@ -131,6 +132,12 @@ class FreeTalkDesktop:
         # generative dialogue may use relevant consented facts, never scores.
         payload=json.loads(user)
         if isinstance(payload,dict) and "history" in payload and "learner" in payload:
+            if self.course_history is None:
+                history=self.planner.pedagogical_memory.lesson_history(None)
+                self.course_history={k:v for k,v in history.items() if k not in ("review_targets","current_activity")}
+            payload["course_history"]=self.course_history
+            system+="\nCourse_history содержит только реально предъявленные и выполненные задания. Используй знакомые конструкции и уместные ссылки на прошлые занятия; не приписывай ученику конкретный ответ или уровень на основании прохождения. Не расширяй разрешённый для этой темы материал, не выдавай практику за проверку, не обещай запись в очередь повторения."
+            user=json.dumps(payload,ensure_ascii=False)
             facts=selected_facts(getattr(h,"session",None),getattr(h,"profile",None),str(payload.get("topic",""))+" "+str(payload["learner"]),getattr(h.provider,"reviewer",None))
             if facts:
                 payload["personal_facts"]=facts
@@ -140,6 +147,7 @@ class FreeTalkDesktop:
 
     def practice(self,topic,answers):
         h=self.host
+        self.course_history=None
         h.current_task="task.free_talk."+topic.id
         h.emit("lesson",title=topic.title,lines=["Разговорная практика · без оценки"],details=[])
         h.emit("task",id=h.current_task,prompt=topic.intro,stimulus="",options=[],oral=True,has_audio=False)
@@ -165,9 +173,14 @@ class FreeTalkDesktop:
             empty=0
             text,reviewed=captured
             if __package__:
-                from .profile_memory import memory_turn
+                from .profile_memory import memory_turn,learning_memory_request
             else:
-                from profile_memory import memory_turn
+                from profile_memory import memory_turn,learning_memory_request
+            if learning_memory_request(text):
+                # No invented personal fact. A separate practice request
+                # is grounded in the completed course activities.
+                self._safe(lambda:self.remember_review(text,reviewed,topic))
+                continue
             personal_reply=self._safe(lambda:memory_turn(h,text,reviewed=reviewed))
             if personal_reply is not None:
                 self._safe(lambda:h.speak(personal_reply))
@@ -175,6 +188,34 @@ class FreeTalkDesktop:
             turn=self._safe(lambda:dialogue.respond(text,self._evaluate))
             self._deliver(turn)
             if turn.finished:break
+
+    def remember_review(self,text,reviewed,topic):
+        h=self.host
+        if __package__:
+            from .guided_tutor import TutorContext,contextual_support
+        else:
+            from guided_tutor import TutorContext,contextual_support
+        context=TutorContext()
+        context.lesson_history=self.planner.pedagogical_memory.lesson_history(None)
+        evaluate=self._evaluate if callable(getattr(h.provider,"evaluate",None)) else None
+        support=contextual_support(evaluate,lesson={"title":topic.title,"goal":topic.intro},
+            step={"kind":"conversation","instruction":topic.intro},question=text,context=context,
+            level=h.level,provisional_speech=not reviewed)
+        target=support.get("review_request")
+        if not target:
+            h.speak(support.get("reply") or "Уточни, какой пройденный материал хочется повторить.")
+            return
+        if not reviewed:
+            h.status("confirming")
+            choice,actual=h.port.ask("confirm",("confirm","discard"),text=text)
+            if choice!="confirm" or not isinstance(actual,str) or actual.strip()!=text.strip():
+                h.speak("Просьба не сохранена. Можешь сформулировать её ещё раз.")
+                return
+        if self.planner.adaptation.request_review(None,target["route"],target["step"],confirmed=True):
+            self.course_history=None
+            h.speak("Хорошо, запомнил просьбу о повторении задания из урока «"+target["lesson"]+"».")
+        else:
+            h.speak("Пока не удалось привязать просьбу к пройденному заданию.")
 
     def offer_after_lesson(self,lesson_id):
         """One optional conversation after a matching, completed lesson."""

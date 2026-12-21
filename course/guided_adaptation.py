@@ -27,6 +27,11 @@ CREATE TABLE IF NOT EXISTS guided_difficulties(
  board_mismatch_count INTEGER NOT NULL DEFAULT 0 CHECK(board_mismatch_count>=0),
  PRIMARY KEY(profile,route_id,step_id)
 );
+CREATE TABLE IF NOT EXISTS guided_requested_reviews(
+ profile TEXT NOT NULL, route_id TEXT NOT NULL, step_id TEXT NOT NULL,
+ binding_hash TEXT NOT NULL, requested_at TEXT NOT NULL,
+ PRIMARY KEY(profile,route_id,step_id)
+);
 CREATE TABLE IF NOT EXISTS guided_adaptive_reviews(
  profile TEXT NOT NULL, route_id TEXT NOT NULL, lesson_id TEXT NOT NULL,
  route_hash TEXT NOT NULL, skill_id TEXT NOT NULL, mode TEXT NOT NULL,
@@ -114,6 +119,68 @@ class GuidedAdaptation:
                        "board_mismatch_count=board_mismatch_count+excluded.board_mismatch_count",
                        (*key,binding.fingerprint,iso(self.store._now()),*counts))
             return True
+
+    @staticmethod
+    def request_skills(binding):
+        # Unlike a graded answer, a voluntary request can concern any
+        # taught variant of an activity. The scheduler still requires a
+        # real application and a suitable, unambiguous review candidate.
+        # Phonetic rehearsal is not a text-based pronunciation diagnosis.
+        if not binding or binding.mode not in MODES or not binding.variants:
+            return set()
+        return set().union(*binding.variants.values())
+
+    def request_review(self,current_step,route_id,step_id,*,confirmed=False):
+        """Remember a voluntary request, not an error or completion.
+
+        The requested step must be the one actually being presented or a
+        previously observed exercise in the active prerequisite chain.
+        No provider-supplied skills, answer, grade or schedule are accepted.
+        """
+        p=self.planner
+        if confirmed is not True or getattr(self.store,"disposable_replay",False):
+            return False
+        with self.store._transaction() as db:
+            if current_step is not None:
+                p._pending_step(db,current_step)
+            else:
+                p._state(db)
+            plan=next((plan for plan in self._plans() if plan.route_id==route_id),None)
+            if plan is None or step_id not in plan.steps:
+                return False
+            binding=self.contract.bindings.get(route_id,{}).get(step_id)
+            if not self.request_skills(binding):
+                return False
+            if (route_id,step_id)!=(p.plan.route_id,current_step):
+                done=p._completed_for(db,plan)
+                if not any(row["step_id"]==step_id for row in p._observations(db,done,plan)):
+                    return False
+            existing=db.execute("SELECT binding_hash FROM guided_requested_reviews "
+                                "WHERE profile=? AND route_id=? AND step_id=?",
+                                (p.profile,route_id,step_id)).fetchone()
+            if existing and existing["binding_hash"]!=binding.fingerprint:
+                raise ValueError("Requested review binding changed; explicit migration required")
+            db.execute("INSERT INTO guided_requested_reviews VALUES (?,?,?,?,?) "
+                       "ON CONFLICT(profile,route_id,step_id) DO UPDATE SET requested_at=excluded.requested_at",
+                       (p.profile,route_id,step_id,binding.fingerprint,iso(self.store._now())))
+            return True
+
+    def request_signals(self,db,now):
+        """Typed, local, modality-specific requests; no transcript or fact value."""
+        signals={}
+        for plan in self._plans():
+            bindings=self.contract.bindings.get(plan.route_id,{})
+            for row in db.execute("SELECT * FROM guided_requested_reviews WHERE profile=? AND route_id=?",
+                                  (self.planner.profile,plan.route_id)):
+                binding=bindings.get(row["step_id"])
+                if row["step_id"] not in plan.steps or not binding or row["binding_hash"]!=binding.fingerprint:
+                    raise ValueError("Requested review binding changed; explicit migration required")
+                at=parse(row["requested_at"])
+                if at<=now:
+                    for skill in self.request_skills(binding):
+                        key=(skill,binding.mode)
+                        signals[key]=max(at,signals.get(key,at))
+        return signals
 
     def _plans(self):
         plans=[]
@@ -225,6 +292,7 @@ class GuidedAdaptation:
                 for skill in common:
                     candidates.setdefault((skill,binding.mode),[]).append(record)
         history=self._history(db)
+        requested=self.request_signals(db,now)
         states={}
         for key,source in latest.items():
             records=sorted(application_history[key],key=lambda r:(parse(r["observation"]["observed_at"]),r["order"]))
@@ -236,6 +304,11 @@ class GuidedAdaptation:
                           (key[1]!="spoken_production" or row.get("transcript_reviewed")==1))
                 events.append((parse(row["observed_at"]),"application",signal,verified))
             first_at=events[0][0]
+            if key in requested:
+                # A request about a freshly introduced construction only
+                # becomes schedulable after an actual application exists.
+                # Later independent evidence can resolve the gap normally.
+                events.append((max(first_at,requested[key]),"request","help_requested",False))
             attempts=[r for r in history.get(key,[]) if first_at<=parse(r["completed_at"] or r["presented_at"])<=now]
             for row in attempts:
                 result=row["result"]

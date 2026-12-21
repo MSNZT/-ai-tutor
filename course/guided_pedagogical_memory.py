@@ -114,6 +114,106 @@ class GuidedPedagogicalMemory:
                        "last_result=excluded.last_result,last_at=excluded.last_at,rubric_hash=excluded.rubric_hash",
                        (*self.key(step_id),binding.fingerprint,component.id,rating,now))
 
+    def lesson_history(self, step_id):
+        """Reconstruct taught history after resume, without raw learner text.
+
+        Only the active profile and prerequisite routes; skipped/reduced
+        steps are not observations. Never include a hidden cue, rubric,
+        expected response or an unpresented activity.
+        """
+        p=self.planner
+        current_lesson,current_step=p.plan.steps[step_id] if step_id is not None else (None,None)
+        history=[]
+        summaries=[]
+        targets=[]
+        def activity(plan,lesson,step,row=None,difficulty=None):
+            value={"route":plan.route_id,"step":step["id"],"lesson":lesson["title"],
+                   "position":next(i for i,s in enumerate(lesson["steps"],1) if s["id"]==step["id"]),
+                   "kind":step["kind"]}
+            if row:
+                value.update(source=row["source"],observation=row["observation"],
+                             assisted=bool(row["assisted"]),
+                             transcript_reviewed=row.get("transcript_reviewed"))
+            # The instruction describes a past classroom activity. Hidden
+            # listening/writing tasks remain metadata-only; no answer keys.
+            if step["kind"] in ("model","respond","personal","recall","number","study"):
+                value["activity"]=step["instruction"][:240]
+            if row and step["kind"]=="model":
+                value["presented_example"]=step["cue"][:160]
+            if difficulty:
+                value["difficulty"]={k:difficulty[k] for k in ("help_count","verified_mismatch_count","board_mismatch_count")}
+            return value
+        def eligible(plan,step):
+            binding=p.store.course.guided_skills.bindings.get(plan.route_id,{}).get(step["id"])
+            return bool(p.adaptation.request_skills(binding))
+        with self.store._connection() as db:
+            db.execute("BEGIN")
+            if step_id is not None:
+                p._pending_step(db,step_id)
+            else:
+                p._state(db)
+            for plan in p.adaptation._plans():
+                done=p._completed_for(db,plan)
+                rows=p._observations(db,done,plan)
+                by_id={row["step_id"]:row for row in rows}
+                bindings=p.store.course.guided_skills.bindings.get(plan.route_id,{})
+                difficulties={}
+                for row in db.execute("SELECT * FROM guided_difficulties WHERE profile=? AND route_id=?",
+                                      (p.profile,plan.route_id)):
+                    binding=bindings.get(row["step_id"])
+                    if not binding or binding.fingerprint!=row["binding_hash"]:
+                        raise ValueError("Difficulty binding changed; explicit migration required")
+                    difficulties[row["step_id"]]=row
+                requests={r["step_id"]:r for r in db.execute(
+                    "SELECT * FROM guided_requested_reviews WHERE profile=? AND route_id=?",
+                    (p.profile,plan.route_id))}
+                for sid,row in requests.items():
+                    binding=bindings.get(sid)
+                    if sid not in plan.steps or not binding or row["binding_hash"]!=binding.fingerprint:
+                        raise ValueError("Requested review binding changed; explicit migration required")
+                for lesson in plan.lessons:
+                    observed=[s for s in lesson["steps"] if s["id"] in by_id]
+                    if not observed:
+                        continue
+                    if current_lesson is None or (plan.route_id,lesson["id"])!=(p.plan.route_id,current_lesson["id"]):
+                        summaries.append({"lesson":lesson["title"],"route":plan.route_id,
+                                          "observed_steps":len(observed),"total_steps":len(lesson["steps"])})
+                    for step in observed:
+                        item=activity(plan,lesson,step,by_id[step["id"]],difficulties.get(step["id"]))
+                        if step["id"] in requests:
+                            item["learner_requested_review"]=True
+                        history.append(item)
+                        if eligible(plan,step):
+                            targets.append({k:item[k] for k in ("route","step","lesson","position","kind","activity") if k in item})
+            current=activity(p.plan,current_lesson,current_step) if current_step is not None else None
+            if current_step is not None and eligible(p.plan,current_step):
+                targets.append({k:current[k] for k in ("route","step","lesson","position","kind","activity") if k in current})
+            # Explicitly distinguish an observed exercise from one only
+            # being presented. Providers can select a target, never create it.
+            for target in targets:
+                target["current"]=(target["route"],target["step"])==(p.plan.route_id,step_id)
+            # Favor current lesson and difficulties, retain the first
+            # exercises even after many dialogue turns in the same lesson.
+            current_ids={s["id"] for s in current_lesson["steps"]} if current_lesson is not None else set()
+            same=[item for item in history if item["route"]==p.plan.route_id and item["step"] in current_ids]
+            past=[item for item in history if item not in same]
+            notable=[item for item in past if item.get("difficulty") or item.get("learner_requested_review")]
+            selected=[item for item in past if item in notable[-4:] or item in past[-8:]]
+            # Bounded by actual activities, not just a rolling message window.
+            same=same if len(same)<=24 else same[:8]+same[-16:]
+            # Prefer all current-lesson targets, with space for earlier
+            # related work. Keep the current activity even in a long lesson.
+            current_targets=[target for target in targets if target["route"]==p.plan.route_id
+                             and target["step"] in current_ids]
+            other_targets=[target for target in targets if target not in current_targets]
+            if len(current_targets)>12:
+                current_targets=current_targets[:4]+current_targets[-8:]
+            available=16-len(current_targets)
+            review_targets=other_targets[-available:]+current_targets
+        return {"current_activity":current,"current_lesson_activities":same,
+                "previous_activities":selected,"previous_lessons":summaries[-8:],
+                "review_targets":review_targets}
+
     def dialogue_history(self, step_id, turn):
         """Hints for support on the current dialogue turn, never for grading.
 
@@ -180,12 +280,19 @@ class GuidedPedagogicalMemory:
             return {}
         candidates=[]
         lexical={}
+        requested={}
         now=self.store._now()
         cutoff=(now-timedelta(days=30)).isoformat(timespec="microseconds")
         routes={plan.route_id for plan in p.adaptation._plans()}
         with self.store._connection() as db:
             db.execute("BEGIN")
             p._pending_step(db,step_id)
+            signals=p.adaptation.request_signals(db,now)
+            related={(skill,current.mode) for skill in skills}&signals.keys()
+            if related:
+                _,states=p.adaptation._review_states(db,now)
+                if any(key not in states or states[key]["reason"]!="scheduled" for key in related):
+                    requested={"learner_requested_related_review":True}
             if current.mode in DIRECTIONS:
                 ratings=recent_ratings(db,p.profile,p.store.course.guided_skills,now)
                 if ratings:
@@ -247,8 +354,8 @@ class GuidedPedagogicalMemory:
                        or latest[skill]["completed_at"]<=row["last_at"] for skill in row["related"]):
                     unresolved+=row["help_count"]+row["verified_mismatch_count"]+row["board_mismatch_count"]
         if not recent and review is None:
-            return lexical
-        return {**lexical,"related_completed_steps_with_difficulty":len(recent),
+            return {**lexical,**requested}
+        return {**lexical,**requested,"related_completed_steps_with_difficulty":len(recent),
                 "prior_help_requests":min(10,sum(r["help_count"] for r in recent)),
                 "prior_verified_mismatches":min(10,sum(r["verified_mismatch_count"] for r in recent)),
                 "prior_board_mismatches":min(10,sum(r["board_mismatch_count"] for r in recent)),

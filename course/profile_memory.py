@@ -40,6 +40,17 @@ def clean_fact(value):
         raise ValueError("Не сохраняй ключи, пароли или команды как личный факт.")
     return value
 
+def learning_memory_request(text):
+    """High-precision bypass of the generic local fact parser.
+
+    This is only routing: semantic support determines the referenced
+    activity and whether the learner actually wants future practice.
+    """
+    if not isinstance(text,str):
+        return False
+    return bool(re.search(r"\b(?:запомни|запомнить|помни|отметь|сохрани|сохранить|учти|remember)\b",text,re.I)
+                and re.search(r"проблем|затрудн|сложн|трудн|путаю|путаюсь|не получается|не запомина|повтор|ошиб|плохо|не понима|не уверен|не умею|не знаю|не да[её]тся|забыва|не помню|практик|practice|trouble|difficult",text,re.I))
+
 def memory_intent(text,*,personal_aside=False):
     if not isinstance(text,str):return None
     text=text.strip()

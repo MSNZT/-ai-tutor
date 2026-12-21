@@ -66,6 +66,9 @@ def clean_preferred_name(name):
 def explicit_address_request(text):
     """High-precision explicit preference. Never infer identity from drills."""
     value=text.strip()
+    # Quoted preferred names are natural in speech-to-text and typed requests.
+    # Only unquote a final name, never an entire quoted command.
+    value=re.sub(r'([,.: ]+)[«“„"]([A-Za-zА-Яа-яЁё]+(?:[-\' ][A-Za-zА-Яа-яЁё]+){0,2})[»”"]([.!]?)$',r'\1\2\3',value)
     match=re.fullmatch(
         r"(?:пожалуйста[, ]+)?(?:можешь |хочу,? чтобы ты )?(?:(?:обращайся|обращаться) ко мне(?: по имени)?[,.: ]+(?:меня зовут )?|(?:зови|называй|звать|называть) меня +|запомни[, ]+что меня зовут +)([A-Za-zА-Яа-яЁё]+(?:[-' ][A-Za-zА-Яа-яЁё]+){0,2})[.!]?",
         value,re.I)
