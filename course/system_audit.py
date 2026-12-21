@@ -17,6 +17,7 @@ if __package__:
     from .lexical_completion import report as lexical_completion_report
     from .guided_response_policy import load_rules,check_rule_coverage
     from .guided_reduction_policy import load_policy as load_reduction_policy, validate_policy as validate_reduction_policy
+    from .guided_boards import load_boards,check_boards
     from .guided_presentation import load_presentation,check_coverage,load_step_presentation,check_step_presentation
     from .audio_assets import recording_queue
     from .reviewed_audio import ReviewedAudio
@@ -32,6 +33,7 @@ else:
     from lexical_completion import report as lexical_completion_report
     from guided_response_policy import load_rules,check_rule_coverage
     from guided_reduction_policy import load_policy as load_reduction_policy, validate_policy as validate_reduction_policy
+    from guided_boards import load_boards,check_boards
     from guided_presentation import load_presentation,check_coverage,load_step_presentation,check_step_presentation
     from audio_assets import recording_queue
     from reviewed_audio import ReviewedAudio
@@ -116,7 +118,9 @@ def inspect_session(session):
     presentation=load_presentation(package.root)
     if presentation:
         check_coverage(presentation,plans)
-    check_step_presentation(load_step_presentation(package.root),plans)
+    patches=load_step_presentation(package.root)
+    check_step_presentation(patches,plans)
+    check_boards(load_boards(package.root),plans,patches)
     check_rule_coverage(load_rules(package.root),plans)
     reduction_rules=validate_reduction_policy(load_reduction_policy(package.root),plans,skills.bindings)
     materials={m["id"]:m for m in package.list_materials()}

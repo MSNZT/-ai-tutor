@@ -1,4 +1,4 @@
-import type {Request, TutorEvent, SessionStatus, Progress, Outcome, ReplyMode, Preferences} from '../../shared/protocol';
+import type {Request, TutorEvent, SessionStatus, Progress, Outcome, ReplyMode, Preferences, StudyTable} from '../../shared/protocol';
 import {createAudio,pcm16} from '../../audio/transport.js';
 import {lessonProgress,lessonSummary,replyOptions,createLessonDraft} from './presentation.js';
 import type {ApiClient} from '../../shared/api';
@@ -8,7 +8,7 @@ export class SessionController {
   running=$state(false);replaying=$state(false);starting=$state(false);controlPending=$state(false);
   recording=$state(false);sending=$state(false);phase=$state('off');
   request=$state.raw<Request|null>(null);generation=$state(0);
-  lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);
+  lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);board=$state.raw<StudyTable|null>(null);assemblySelection=$state.raw<number[]>([]);assemblyOpen=$state(false);
   feedback=$state('');notice=$state('');currentTutor=$state('');currentLearner=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
   progress=$state.raw<Progress|null>(null);replyMode=$state<ReplyMode>('voice');
   oralTask=$state(false);transferWriting=$state(false);writingTask=$state<string|null>(null);
@@ -23,7 +23,7 @@ export class SessionController {
       await this.audio.prepare();
       const result=await this.hooks.api.json<{generation:number}>('/api/start',{method:'POST',body:{...this.hooks.preferences(),mode,profile_id:profile,level,...replay}});
       this.replaying=mode==='replay';this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.phase='loading';this.request=null;
-      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
+      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
       void this.poll(++this.pollId)
     }catch(e){this.audio.release();throw e}finally{this.starting=false}
   }
@@ -47,7 +47,7 @@ export class SessionController {
   private restore(r:Request,epoch:number){if(this.running&&!this.request&&this.epoch===epoch)this.request=r}
   async respond(action:string,text=''){
     const r=this.request,g=this.generation,epoch=this.epoch;if(!r||!this.running||!r.actions.includes(action))return;
-    if(['answer','confirm','question_text','answer_text'].includes(action)&&!text.trim())return;
+    if(['answer','confirm','question_text','answer_text','board_try'].includes(action)&&!text.trim())return;
     if(['question_text','answer_text'].includes(action)&&(text.length>1000||this.recording||this.controlPending))return;
     this.request=null;try{await this.hooks.api.send('/api/command',{method:'POST',body:{action,id:r.id,text,generation:g}})}
     catch(e){if(g===this.generation&&epoch===this.epoch&&this.running){this.hooks.error(message(e));this.restore(r,epoch)}}
@@ -69,8 +69,8 @@ export class SessionController {
     switch(e.event){
       case 'phase':this.phase=e.phase||'off';if(this.phase==='paused'){++this.epoch;this.audio.stopCapture();this.audio.stopPlayback();this.request=null}break;
       case 'guided_progress':this.progress=lessonProgress(e);break;
-      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.options=[];this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
-      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.options=e.options||[];this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
+      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.options=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
+      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.options=e.options||[];this.board=e.board?.type==='table'?e.board:null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
       case 'tutor':case 'transcript':if(e.event==='tutor'){this.currentTutor=e.text||'';this.notice=''}else{this.currentLearner=e.text||''}this.turns=[...this.turns.slice(-99),{role:e.event==='tutor'?'Репетитор':e.input_mode==='question'?'Твой вопрос':'Ты',text:e.text||''}];break;
       case 'feedback':this.feedback=e.text||'';if(this.writingTask)this.draft.clear();break;
       case 'notice':case 'phoneme':this.notice=e.text||'';break;

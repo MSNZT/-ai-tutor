@@ -1,6 +1,7 @@
 <script lang="ts">
 import type {SessionController} from './controller.svelte.js';
 import Reply from './Reply.svelte';
+import StudyBoard from './StudyBoard.svelte';
 import Transcript from './Transcript.svelte';
 let {session,historyOpen,showText,closeHistory}:{session:SessionController;historyOpen:boolean;showText:boolean;closeHistory:()=>void}=$props();
 const normalize=(value:string)=>value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
@@ -16,10 +17,10 @@ let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoke
 {:else}
 <div class="lesson-stage">
 {#if session.replaying}<small>Повторение · прогресс не меняется</small>{/if}
-{#if prompt||cue||extra}
+{#if prompt||cue||extra||session.board}
 <section class="lesson-content">
 {#if prompt}<p class="lesson-instruction">{prompt}</p>{/if}
-{#if cue&&!includes(prompt,cue)}<p class="lesson-cue">{cue}</p>{/if}
+{#if session.board}{#if session.assemblyOpen}<details class="lesson-help"><summary>Посмотреть образец</summary><StudyBoard board={session.board}/></details>{:else}<StudyBoard board={session.board}/>{/if}{:else if cue&&!includes(prompt,cue)}<p class="lesson-cue">{cue}</p>{/if}
 {#if !showText&&extra&&(session.notice||!prompt)}<p class="lesson-utterance">{extra}</p>{/if}
 {#if session.currentLearner&&showText}<p class="learner-utterance">{session.currentLearner}</p>{/if}
 {#if showText&&extra}<p class="lesson-utterance">{extra}</p>{/if}

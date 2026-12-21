@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "boards": {
+    "hear_greetings.01": {
+      "route": "a0.foundation.v1",
+      "kind": "study",
+      "source": "Hello / Hi / Good morning — приветствия\nBye / Goodbye / See you later — прощания",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Ситуация",
+            "lang": "ru"
+          },
+          {
+            "label": "Английские фразы",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "Встреча",
+            "Hello / Hi / Good morning"
+          ],
+          [
+            "Расставание",
+            "Bye / Goodbye / See you later"
+          ]
+        ]
+      }
+    },
+    "ask_name_what.01": {
+      "route": "a0.personal.v1",
+      "kind": "study",
+      "source": "What is your name? — Как тебя зовут?\nWhat's your name? — обычное сокращение.",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Вопрос",
+            "lang": "en"
+          },
+          {
+            "label": "Форма",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "What is your name?",
+            "Полная"
+          ],
+          [
+            "What's your name?",
+            "Сокращённая"
+          ]
+        ]
+      },
+      "practice": {
+        "type": "assemble",
+        "prompt": "Собери полный вопрос «Как тебя зовут?»",
+        "tiles": [
+          "name?",
+          "your",
+          "What",
+          "is"
+        ],
+        "answer": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "hint": "Начни с What, затем поставь форму is, после неё — your name.",
+        "success": "Верно. What is your name? В вопросе is стоит перед your name."
+      }
+    },
+    "personal_details.01": {
+      "route": "a0.personal.v1",
+      "kind": "study",
+      "source": "Name — Sam\nCountry — Germany\nCity — Berlin\nAge — 20",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Поле",
+            "lang": "en"
+          },
+          {
+            "label": "Данные персонажа",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "Name",
+            "Sam"
+          ],
+          [
+            "Country",
+            "Germany"
+          ],
+          [
+            "City",
+            "Berlin"
+          ],
+          [
+            "Age",
+            "20"
+          ]
+        ]
+      }
+    },
+    "hear_personal.01": {
+      "route": "a0.personal.v1",
+      "kind": "study",
+      "source": "What's your name? — имя\nWhere are you from? — откуда ты\nWhere are you? — где ты\nHow old are you? — возраст",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Вопрос",
+            "lang": "en"
+          },
+          {
+            "label": "Какие сведения нужны",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "What's your name?",
+            "Имя"
+          ],
+          [
+            "Where are you from?",
+            "Откуда человек"
+          ],
+          [
+            "Where are you?",
+            "Где находится"
+          ],
+          [
+            "How old are you?",
+            "Возраст"
+          ]
+        ]
+      }
+    },
+    "hear_cardinals.01": {
+      "route": "a0.personal.v1",
+      "kind": "study",
+      "source": "13 — thirteen / 30 — thirty\n15 — fifteen / 50 — fifty\n17 — seventeen / 70 — seventy",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "13–19 (teen)",
+            "lang": "en"
+          },
+          {
+            "label": "Десятки",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "13 — thirteen",
+            "30 — thirty"
+          ],
+          [
+            "15 — fifteen",
+            "50 — fifty"
+          ],
+          [
+            "17 — seventeen",
+            "70 — seventy"
+          ]
+        ]
+      }
+    },
+    "spell_names.01": {
+      "route": "a0.personal.v1",
+      "kind": "study",
+      "source": "Sam → S, A, M\nMia → M, I, A",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Имя",
+            "lang": "en"
+          },
+          {
+            "label": "По буквам",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "Sam",
+            "S, A, M"
+          ],
+          [
+            "Mia",
+            "M, I, A"
+          ]
+        ]
+      }
+    },
+    "read_familiar.01": {
+      "route": "a0.objects.v1",
+      "kind": "study",
+      "source": "pen — ручка\nbook — книга\ncup — кружка, чашка\nred — красный\nblue — синий",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Слово",
+            "lang": "en"
+          },
+          {
+            "label": "Значение",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "pen",
+            "ручка"
+          ],
+          [
+            "book",
+            "книга"
+          ],
+          [
+            "cup",
+            "кружка, чашка"
+          ],
+          [
+            "red",
+            "красный"
+          ],
+          [
+            "blue",
+            "синий"
+          ]
+        ]
+      }
+    },
+    "recognize_actions.01": {
+      "route": "a0.objects.v1",
+      "kind": "study",
+      "source": "read — читать\nwork — работать\nopen — открывать\nclose — закрывать\n",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Глагол",
+            "lang": "en"
+          },
+          {
+            "label": "Значение",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "read",
+            "читать"
+          ],
+          [
+            "work",
+            "работать"
+          ],
+          [
+            "open",
+            "открывать"
+          ],
+          [
+            "close",
+            "закрывать"
+          ]
+        ]
+      }
+    },
+    "bridge_cafe.01": {
+      "route": "a0.objects.v1",
+      "kind": "study",
+      "source": "MENU\nWater — £2\nTea — £5",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "MENU",
+            "lang": "en"
+          },
+          {
+            "label": "Цена",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "Water",
+            "£2"
+          ],
+          [
+            "Tea",
+            "£5"
+          ]
+        ]
+      }
+    },
+    "bridge_cafe.02": {
+      "route": "a0.objects.v1",
+      "kind": "read_choice",
+      "source": "MENU\nTea — £3\nWater — £2",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "MENU",
+            "lang": "en"
+          },
+          {
+            "label": "Цена",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "Tea",
+            "£3"
+          ],
+          [
+            "Water",
+            "£2"
+          ]
+        ]
+      }
+    },
+    "request_again.01": {
+      "route": "a0.exchange.v1",
+      "kind": "study",
+      "source": "Please repeat. — Повтори, пожалуйста.\nSay that again, please. — Скажи ещё раз, пожалуйста.",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Фраза",
+            "lang": "en"
+          },
+          {
+            "label": "Значение",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "Please repeat.",
+            "Повтори, пожалуйста."
+          ],
+          [
+            "Say that again, please.",
+            "Скажи ещё раз, пожалуйста."
+          ]
+        ]
+      },
+      "practice": {
+        "type": "assemble",
+        "prompt": "Собери вторую фразу — «Скажи ещё раз, пожалуйста».",
+        "tiles": [
+          "please.",
+          "again,",
+          "Say",
+          "that"
+        ],
+        "answer": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "hint": "Начни с глагола Say («скажи»), затем that и again. Please можно поставить в конце.",
+        "success": "Получилось: Say that again, please. Так можно вежливо попросить повторить."
+      }
+    },
+    "report_confusion.01": {
+      "route": "a0.exchange.v1",
+      "kind": "study",
+      "source": "I don't understand. — Я не понимаю.\nSorry, I don't understand. — Извини, я не понимаю.",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Фраза",
+            "lang": "en"
+          },
+          {
+            "label": "Значение",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "I don't understand.",
+            "Я не понимаю."
+          ],
+          [
+            "Sorry, I don't understand.",
+            "Извини, я не понимаю."
+          ]
+        ]
+      },
+      "practice": {
+        "type": "assemble",
+        "prompt": "Собери «Я не понимаю» без извинения.",
+        "tiles": [
+          "understand.",
+          "I",
+          "don't"
+        ],
+        "answer": [
+          1,
+          2,
+          0
+        ],
+        "hint": "После I поставь don't (do not), затем глагол understand.",
+        "success": "Верно. I don't understand. Don't — сокращение от do not."
+      }
+    },
+    "written_introduction.01": {
+      "route": "a0.exchange.v1",
+      "kind": "study",
+      "source": "Имя: Sam → My name is Sam. / I'm Sam.\nСтрана: Germany → I am from Germany. / I'm from Germany.",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Данные",
+            "lang": "en"
+          },
+          {
+            "label": "Полная фраза",
+            "lang": "en"
+          },
+          {
+            "label": "Сокращённая",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "Sam",
+            "My name is Sam.",
+            "I'm Sam."
+          ],
+          [
+            "Germany",
+            "I am from Germany.",
+            "I'm from Germany."
+          ]
+        ]
+      },
+      "practice": {
+        "type": "assemble",
+        "prompt": "Составь полное предложение «Я из Германии».",
+        "tiles": [
+          "from",
+          "Germany.",
+          "am",
+          "I"
+        ],
+        "answer": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "hint": "В утвердительной фразе после I идёт am, затем from и название страны. Начни с I.",
+        "success": "Верно. I am from Germany. Название страны написано с заглавной, в конце точка."
+      }
+    },
+    "heard_registration.01": {
+      "route": "a0.exchange.v1",
+      "kind": "study",
+      "source": "First name — имя\nCountry — страна",
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Поле анкеты",
+            "lang": "en"
+          },
+          {
+            "label": "Значение",
+            "lang": "ru"
+          }
+        ],
+        "rows": [
+          [
+            "First name",
+            "Имя"
+          ],
+          [
+            "Country",
+            "Страна"
+          ]
+        ]
+      }
+    },
+    "name.03": {
+      "route": "a0.foundation.v1",
+      "kind": "model",
+      "source": "I'm Sam.",
+      "references": [
+        "name.02",
+        "name.03"
+      ],
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Полная форма",
+            "lang": "en"
+          },
+          {
+            "label": "Короткая форма",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "I am Sam.",
+            "I'm Sam."
+          ]
+        ]
+      }
+    },
+    "yesno.04": {
+      "route": "a0.foundation.v1",
+      "kind": "model",
+      "source": "Are you Sam?",
+      "references": [
+        "yesno.03",
+        "yesno.04"
+      ],
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Тип",
+            "lang": "ru"
+          },
+          {
+            "label": "Пример",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "Утверждение",
+            "You are Sam."
+          ],
+          [
+            "Общий вопрос",
+            "Are you Sam?"
+          ]
+        ]
+      }
+    },
+    "people.06": {
+      "route": "a0.foundation.v1",
+      "kind": "model",
+      "source": "She works.",
+      "references": [
+        "people.04",
+        "people.06"
+      ],
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Подлежащее",
+            "lang": "en"
+          },
+          {
+            "label": "Глагол",
+            "lang": "en"
+          },
+          {
+            "label": "Пример",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "I / you / we / they",
+            "work",
+            "They work."
+          ],
+          [
+            "he / she",
+            "works",
+            "She works."
+          ]
+        ]
+      }
+    },
+    "be.08": {
+      "route": "a0.foundation.v1",
+      "kind": "model",
+      "source": "I am tired.",
+      "references": [
+        "be.03",
+        "be.06",
+        "be.08"
+      ],
+      "visual": {
+        "type": "table",
+        "columns": [
+          {
+            "label": "Подлежащее",
+            "lang": "en"
+          },
+          {
+            "label": "To be",
+            "lang": "en"
+          },
+          {
+            "label": "Пример",
+            "lang": "en"
+          }
+        ],
+        "rows": [
+          [
+            "I",
+            "am",
+            "I am tired."
+          ],
+          [
+            "he / she / it",
+            "is",
+            "He is here."
+          ],
+          [
+            "you / we / they",
+            "are",
+            "They are here."
+          ]
+        ]
+      }
+    }
+  }
+}

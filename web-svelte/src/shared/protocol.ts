@@ -1,8 +1,10 @@
 export type Page='home'|'course'|'talk'|'words'|'review'|'progress'|'profiles'|'settings'|'more';
 export type ReplyMode='voice'|'text';
-export interface Request {event?:'request'; id:number;kind:string;actions:string[];text?:string;audio?:string;max_seconds?:number;auto_send?:boolean;silence_ms?:number}
+export interface StudyTable {type:'table';columns:{label:string;lang:'en'|'ru'}[];rows:string[][]}
+export interface Assembly {type:'assemble';prompt:string;tiles:{id:number;text:string}[]}
+export interface Request {event?:'request'; id:number;kind:string;actions:string[];text?:string;audio?:string;max_seconds?:number;auto_send?:boolean;silence_ms?:number;assembly?:Assembly}
 export interface SessionStatus {running:boolean;generation:number;seq:number;requires_transcript_consent?:boolean}
-export interface TutorEvent {event:string;seq:number;id?:number|string;kind?:string;actions?:string[];phase?:string;title?:string;lines?:string[];prompt?:string;stimulus?:string;options?:string[];oral?:boolean;has_audio?:boolean;text?:string;input_mode?:string;reason?:string;code?:number;next_phase_title?:string;next_lesson_title?:string;lesson_completed?:number;lesson_total?:number;lesson_title?:string;completed?:number;total?:number}
+export interface TutorEvent {event:string;seq:number;id?:number|string;kind?:string;actions?:string[];phase?:string;title?:string;lines?:string[];prompt?:string;stimulus?:string;board?:StudyTable;options?:string[];oral?:boolean;has_audio?:boolean;text?:string;input_mode?:string;reason?:string;code?:number;next_phase_title?:string;next_lesson_title?:string;lesson_completed?:number;lesson_total?:number;lesson_title?:string;completed?:number;total?:number}
 export interface Lesson {id:string;title:string;goal:string;completed_steps:number;steps:number;status:string}
 export interface Profile {id:string;name:string;study_level:string;preferred_name?:string|null}
 export interface VocabularyItem {expression:string;translation:string}

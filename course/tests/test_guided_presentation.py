@@ -16,6 +16,92 @@ class PresentationTests(unittest.TestCase):
         cls.plans=[LessonPlan(cls.course,*key) for key in route_registry(cls.course)]
         cls.copy=load_presentation(ROOT)
 
+    def test_typed_boards_link_only_visible_authored_material(self):
+        from guided_boards import load_boards,check_boards,board_for_step,public_visual,public_assembly
+        from guided_presentation import load_step_presentation,presented_step
+        boards=load_boards(ROOT)
+        patches=load_step_presentation(ROOT)
+        self.assertEqual(check_boards(boards,self.plans,patches),18)
+        plan=self.plans[0]
+        before=(plan.digest,plan.content_digest,plan.step_digest("be.08"))
+        board=board_for_step(boards,plan,presented_step(patches,plan.steps["be.08"][1]))
+        self.assertEqual(public_visual(board)["rows"][0],["I","am","I am tired."])
+        self.assertEqual(before,(plan.digest,plan.content_digest,plan.step_digest("be.08")))
+        self.assertIsNone(board_for_step(boards,plan,plan.steps["be.09"][1]))
+        self.assertIsNone(board_for_step(boards,plan,plan.steps["hear_greetings.02"][1]))
+        private=boards["ask_name_what.01"]
+        self.assertEqual(set(public_assembly(private)),{"type","prompt","tiles"})
+        self.assertNotIn("answer",public_visual(private))
+        bad=deepcopy(boards)
+        bad["be.08"]["references"].append("be.10")
+        with self.assertRaisesRegex(ValueError,"prior|current model"):
+            check_boards(bad,self.plans,patches)
+        bad=deepcopy(boards)
+        bad["bridge_cafe.02"]["visual"]["rows"][0][1]="£5"
+        with self.assertRaisesRegex(ValueError,"preserve the authored stimulus"):
+            check_boards(bad,self.plans,patches)
+        bad=deepcopy(boards)
+        bad["hear_greetings.02"]=deepcopy(bad["hear_greetings.01"])
+        with self.assertRaisesRegex(ValueError,"visible authored activity"):
+            check_boards(bad,self.plans,patches)
+
+    def test_assembly_validates_actual_selection_and_is_not_observation(self):
+        from unittest.mock import Mock
+        from guided_boards import load_boards,assembly_result
+        from guided_presentation import load_step_presentation,presented_step
+        from guided_desktop import GuidedDesktopLesson
+        from guided_tutor import TutorContext
+        boards=load_boards(ROOT)
+        board=boards["ask_name_what.01"]
+        for invalid in ("[]","[2,3,1,1]","[2,3,1,4]","[2,3,1,false]",'"What is your name?"'):
+            self.assertEqual(assembly_result(board,invalid),("invalid",""))
+        self.assertEqual(assembly_result(board,"[2,3,1,0]"),("correct","What is your name?"))
+        self.assertEqual(assembly_result(board,"[0,1,2,3]"),("retry","name? your What is"))
+        plan=next(p for p in self.plans if p.route_id==board["route"])
+        lesson,raw=plan.steps["ask_name_what.01"]
+        step=presented_step(load_step_presentation(ROOT),raw)
+        runtime=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
+        runtime.host=Mock()
+        runtime.planner=Mock()
+        runtime.planner.plan=plan
+        runtime.planner.observe.return_value=True
+        runtime.boards=boards
+        runtime.tutor_context=TutorContext()
+        runtime.begin_step=Mock(side_effect=runtime.tutor_context.begin)
+        runtime.say=Mock()
+        runtime.complete_step=Mock(return_value=True)
+        runtime.mark_assisted=Mock()
+        answers=iter([("board_try","[2,3,1,1]"),("board_try","[0,1,2,3]"),
+                      ("board_try","[2,3,1,0]"),("continue","")])
+        requests=[]
+        def ask(kind,actions,**payload):
+            runtime.planner.observe.assert_not_called()
+            runtime.planner.adaptation.note.assert_not_called()
+            requests.append((actions,payload))
+            return next(answers)
+        runtime.host.ask.side_effect=ask
+        self.assertTrue(runtime.board_step(lesson,step))
+        self.assertIn("board_try",requests[0][0])
+        self.assertNotIn("answer",requests[0][1]["assembly"])
+        self.assertNotIn("board_try",requests[-1][0])
+        runtime.planner.observe.assert_called_once_with(step["id"],transcript="continue",
+                                                        confirmed=True,source="acknowledgement",assisted=False)
+        runtime.mark_assisted.assert_not_called()
+        runtime.planner.adaptation.note.assert_not_called()
+        self.assertTrue(any("Тренировка из карточек: What is your name?"==t["text"]
+                            for t in runtime.tutor_context.turns))
+        import json
+        from guided_tutor import contextual_support
+        provider=Mock(return_value=json.dumps({"reply":"Is ставится перед подлежащим your name.",
+                                               "next_action":"resume","review_target":-1}))
+        contextual_support(provider,lesson=lesson,step=step,question="Почему в таблице is?",
+                           context=runtime.tutor_context)
+        payload=json.loads(provider.call_args.args[1])
+        self.assertEqual(payload["visible_board"],board["visual"])
+        self.assertNotIn("practice",payload["visible_board"])
+        runtime.tutor_context.begin("ask_name_what.02")
+        self.assertIsNone(runtime.tutor_context.visible_board)
+
     def test_all_authored_introductions_are_distinct_and_override_legacy_text(self):
         self.assertEqual(check_coverage(self.copy,self.plans),429)
         for plan in self.plans:

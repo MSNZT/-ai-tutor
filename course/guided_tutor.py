@@ -216,6 +216,7 @@ class TutorContext:
         self.feedback_seen=[]
         self.prior_learning={}
         self.lesson_history={}
+        self.visible_board=None
         self.turn_steps=[]
     def compact_feedback(self,text):
         """Keep audible correctness; avoid repeating an identical long explanation."""
@@ -236,6 +237,7 @@ class TutorContext:
             self.assisted=False
             self.prior_learning={}
             self.lesson_history={}
+            self.visible_board=None
         self.clarifying_question=""
         self.practice_model=""
     def follow_up(self,decision):
@@ -468,6 +470,9 @@ def contextual_support(evaluate,*,lesson,step,question,context,level="A0",dialog
              "model_hint_available":not provisional_speech and kind in ("model","respond","personal","recall","number") and context.help_turns<=1,
              "audible_example":step.get("cue","") if kind=="model" else ""}
     system=SUPPORT_SYSTEM
+    if context.visible_board is not None:
+        payload["visible_board"]=context.visible_board
+        system+="\nvisible_board — фактически показанная таблица текущего задания. Если ученик спрашивает о ней, объясни соответствующую строку или сравни примеры. Тренировка из карточек — подсказанное действие, а не самостоятельный ответ или доказательство знания. Не раскрывай ответы будущих заданий."
     if personal_facts:
         if __package__:
             from .profile_memory import FACT_CONTEXT_RULE

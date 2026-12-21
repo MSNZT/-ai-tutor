@@ -10,6 +10,7 @@ if __package__:
     from .desktop_protocol import SessionControl
     from .tutor_scope import input_issue,possible_dialogue_request
     from .desktop_lesson import speech_intent,help_kind,russian_turn
+    from .guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 else:
     from lesson_planner import input_mode,spoken_equivalent
@@ -18,6 +19,7 @@ else:
     from desktop_protocol import SessionControl
     from tutor_scope import input_issue,possible_dialogue_request
     from desktop_lesson import speech_intent,help_kind,russian_turn
+    from guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback
 
 class GuidedDesktopLesson:
@@ -40,6 +42,7 @@ class GuidedDesktopLesson:
         self.presentation=load_presentation(self.planner.store.course.package.root)
         self.lesson_summaries=load_lesson_summaries(self.planner.store.course.package.root)
         self.step_presentation=load_step_presentation(self.planner.store.course.package.root)
+        self.boards=load_boards(self.planner.store.course.package.root)
         self.tutor_context=TutorContext()
         self.phonetic_reminders=set()
         self.acoustic_unavailable_notified=False
@@ -548,20 +551,50 @@ class GuidedDesktopLesson:
         h.context={"title":lesson["title"],"goal":lesson["goal"],
                    "prompt":step["instruction"],"mode":"guided","step_kind":kind,
                    "stimulus":step["stimulus"]}
+        board=board_for_step(getattr(self,"boards",{}),self.planner.plan,step)
+        self.tutor_context.visible_board=public_visual(board) if board is not None else None
         h.emit("lesson",title=lesson["title"],lines=[step["stimulus"]] if kind=="study" else [],details=[])
-        if kind!="study":
+        if kind!="study" or board is not None:
+            visual={"board":public_visual(board)} if board is not None else {}
+            # The plain stimulus remains for clients without a typed board.
             h.emit("task",id=h.current_task,prompt=step["instruction"],
                    stimulus=step["stimulus"],options=displayed_options(self.planner.plan.level,step["id"],step.get("options",[])),
-                   oral=False,has_audio=bool(step["cue"]))
+                   oral=False,has_audio=bool(step["cue"]),**visual)
         self.say(step["instruction"])
         if step["cue"]:
             self.play_hidden(step)
         actions=(("continue","question","question_text") if kind=="study" else ("answer","question","question_text","skip")) + (("replay",) if step["cue"] else ())
+        assembly=public_assembly(board) if board is not None else None
+        assembly_tries=0
         mistakes=0
         for _ in range(10):
             # Do not let hands-free timeouts replace a written response.
             h.status("thinking")
-            action,value=h.ask("teaching" if kind=="study" else "guided_answer",actions)
+            offered=actions+("board_try",) if assembly is not None else actions
+            payload={"assembly":assembly} if assembly is not None else {}
+            action,value=h.ask("teaching" if kind=="study" else "guided_answer",offered,**payload)
+            if action=="board_try":
+                if assembly is None:
+                    continue
+                result,phrase=assembly_result(board,value)
+                if result=="invalid":
+                    h.emit("notice",text="Используй каждую карточку один раз.")
+                    continue
+                assembly_tries+=1
+                self.tutor_context.add("learner","Тренировка из карточек: "+phrase)
+                # Optional scaffold on a study screen. It is not the next
+                # written/spoken exercise, a failure, or independent mastery.
+                if result=="correct":
+                    feedback=board["practice"]["success"]
+                    assembly=None
+                elif assembly_tries>=3:
+                    feedback=board["practice"]["hint"]+" Можно посмотреть образец на доске и продолжить."
+                    assembly=None
+                else:
+                    feedback=board["practice"]["hint"]+" Попробуй переставить слова."
+                self.say(feedback)
+                h.emit("notice",text=feedback)
+                continue
             if action in ("question","question_text"):
                 if action=="question_text":
                     # Explicit typed help is not an exercise response and
@@ -832,8 +865,12 @@ class GuidedDesktopLesson:
                    "dialogue_cue":step["cue"] if step["kind"] in ("respond","personal") else ""}
         # No model or accepted response on the board during retrieval.
         h.emit("lesson",title=lesson["title"],lines=[step["cue"]] if step["kind"]=="model" else [],details=[])
+        board=board_for_step(getattr(self,"boards",{}),self.planner.plan,step)
+        self.tutor_context.visible_board=public_visual(board) if board is not None else None
+        visual={"board":public_visual(board)} if board is not None else {}
         h.emit("task",id=h.current_task,prompt=step["instruction"],
-               stimulus=step["cue"] if step["kind"] in ("respond","personal") else "",options=[],oral=True,has_audio=False)
+               stimulus=step["cue"] if board is not None or step["kind"] in ("respond","personal") else "",
+               options=[],oral=True,has_audio=False,**visual)
         if not h.assisted:
             reminder=self.planner.phonetic_memory.reminder(step["id"],already_reminded=self.phonetic_reminders)
             if reminder:
