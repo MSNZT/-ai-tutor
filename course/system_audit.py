@@ -251,6 +251,9 @@ def inspect_session(session):
         "practice_tasks":len(task_ids),"lexical_review_tasks":len(reviews),
         "lexical_completion":lexical_completion,
         "diagnostic_pairs":len(rows),"audio_jobs":len(clips),"reviewed_audio_available":len(clips)-len(missing_clips),
+        "a0_reserve_tasks":sum(len(session.catalog.stage_task_ids(o["outcome_id"],stage))-1
+                               for o in rows if o["level"]=="A0" for stage in ("initial","delayed")),
+        "a0_reserve_recordings":sum(j["source_kind"]=="recovery" for j in clips),
         "synthesis_recipes_available":sum(bool(session.practice.synthesized_audio and session.practice.synthesized_audio.available(j["clip_id"],j["task_id"])) for j in clips),
         "synthesis_mode":"declared_formative_recipes_only" if session.practice.synthesized_audio else "not_configured",
         "practice_missing_requirements":dict(sorted(runtime_missing.items())),

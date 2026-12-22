@@ -9,12 +9,12 @@ if __package__:
     from .learning import PracticeStore, LEVEL_ORDER, check_profile, successful, parse
     from .unified_diagnostics import UnifiedExposureStore
     from .grammar_diagnostics import MIN_DELAY, utc, stamp
-    from .a0_recovery import valid_pair
+    from .a0_recovery import valid_pair,plan as recovery_plan
 else:
     from learning import PracticeStore, LEVEL_ORDER, check_profile, successful, parse
     from unified_diagnostics import UnifiedExposureStore
     from grammar_diagnostics import MIN_DELAY, utc, stamp
-    from a0_recovery import valid_pair
+    from a0_recovery import valid_pair,plan as recovery_plan
 
 def independent_candidate(row):
     return bool(row and row["completed_at"] and row["response_present"] and
@@ -51,8 +51,10 @@ class LearnerModel:
         p=self.practice.observation_snapshot(profile)
         rows=self.diagnostics.observation_snapshot(profile)
         diagnostic_rows={}
+        diagnostic_history={}
         for r in rows:
             diagnostic_rows.setdefault(r["outcome"],{})[r["stage"]]=r
+            diagnostic_history.setdefault(r["outcome"],[]).append(r)
         active_practice=[r for group in p["attempts"].values() for r in group if r["completed_at"] is None]
         active_diagnostic=[r for r in rows if r["completed_at"] is None]
         result={}
@@ -86,6 +88,12 @@ class LearnerModel:
             attention=any(t["needs_attention"] for t in target_status)
             initial_state=observation_state(initial)
             delayed_state=observation_state(delayed)
+            def stage_readiness(stage,row):
+                task_id=row["task"] if row and row["completed_at"] is None else None
+                if task_id is None and recovery_enabled:
+                    decision=recovery_plan(self.diagnostics.diagnostic,oid,stage,diagnostic_history.get(oid,()),now,MIN_DELAY)
+                    task_id=decision["task_id"] if decision else None
+                return self.diagnostics.readiness(oid,stage,task_id=task_id)
             if initial_state in ("partial","not_demonstrated") or delayed_state in ("partial","not_demonstrated"):
                 attention=True
             result[oid]={"outcome_id":oid,"level":o["level"],"domain":o["domain"],
@@ -100,8 +108,8 @@ class LearnerModel:
                     "paired_positive_candidate":paired,
                     "delayed_due_at":stamp(due) if due else None,
                     "delayed_due":bool(due and now>=due),
-                    "initial_readiness":self.diagnostics.readiness(oid,"initial"),
-                    "delayed_readiness":self.diagnostics.readiness(oid,"delayed"),
+                    "initial_readiness":stage_readiness("initial",initial),
+                    "delayed_readiness":stage_readiness("delayed",delayed),
                     "initial_dimensions":initial["dimension_ratings"] if initial else None,
                     "delayed_dimensions":delayed["dimension_ratings"] if delayed else None},
                 "needs_attention":attention,"mastery_status":"not_validated"}

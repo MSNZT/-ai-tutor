@@ -20,12 +20,16 @@ class A0AudioPlanTests(unittest.TestCase):
         cls.jobs={j["clip_id"]:j for j in cls.queue["jobs"] if j["level"]=="A0"}
 
     def test_scope_and_exact_current_jobs(self):
-        self.assertEqual(len(self.jobs),33)
+        self.assertEqual(len(self.jobs),51)
         self.assertEqual(set(self.plans),set(self.jobs))
         practice=select_jobs(self.queue,"practice")
         diagnostic=select_jobs(self.queue,"diagnostic")
         self.assertEqual(len(practice),15)
-        self.assertEqual(len(diagnostic),18)
+        self.assertEqual(len(diagnostic),36)
+        recovery=select_jobs(self.queue,"recovery")
+        self.assertEqual(len(recovery),18)
+        self.assertTrue(all(j["source_kind"]=="recovery" for j in recovery))
+        self.assertTrue(set(j["clip_id"] for j in recovery)<=set(j["clip_id"] for j in diagnostic))
         self.assertEqual({j["clip_id"] for j in practice+diagnostic},set(self.jobs))
         self.assertFalse(any(j["source_kind"] not in ("audio_unit","integrated") for j in practice))
         self.assertFalse(any(j["source_kind"] in ("audio_unit","integrated") for j in diagnostic))
@@ -46,6 +50,14 @@ class A0AudioPlanTests(unittest.TestCase):
         self.assertEqual([x["parts"] for x in minimal["segments"]],
                          [["Teethe."],["West."],["Live."]])
         self.assertEqual(minimal["gap_ms"],900)
+
+    def test_reserve_audio_segments_have_independent_private_pauses(self):
+        cid="clip.recovery.en.a0.listening.01.o01.initial.v1"
+        reserve=self.plans[cid]
+        self.assertEqual([x["parts"] for x in reserve["segments"]],[["N."],["I."],["N."],["A."]])
+        self.assertEqual(reserve["gap_ms"],900)
+        self.assertEqual(self.jobs[cid]["source_kind"],"recovery")
+        self.assertNotEqual(self.jobs[cid]["script_sha256"],self.jobs["clip.exam.a0b.listening"]["script_sha256"])
 
     def test_callback_never_synthesizes_directions_or_combines_letters(self):
         cid="clip.en.a0.listening.01.o01.1"

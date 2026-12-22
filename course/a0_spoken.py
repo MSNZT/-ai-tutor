@@ -1,6 +1,11 @@
 """Private, bounded A0 spoken-content protocol. No acoustic assessment."""
 import re
 
+if __package__:
+    from .a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
+else:
+    from a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
+
 OUTCOMES=frozenset((
     "en.a0.speaking.01.o01","en.a0.speaking.01.o02","en.a0.speaking.01.o03",
     "en.a0.speaking.02.o01","en.a0.speaking.02.o02","en.a0.speaking.02.o03",
@@ -33,6 +38,7 @@ SCRIPTS={
  "delayed.en.a0.integration.01.o01.v1":("Good afternoon, I'm Ruby.","Where do you live?","@answer"),
 }
 
+SCRIPTS.update({tid:tuple(row["cues"]) for tid,row in RESERVE_RECIPES.items() if row["kind"]=="spoken"})
 
 def supported(task):
     return task["outcome_id"] in OUTCOMES and task["modality"] in MODALITIES and task["id"] in SCRIPTS
@@ -52,7 +58,7 @@ def requirements(task):
     return (set(task["requirements"])-{"acoustic_or_human_review","speech_recording","turn_history"})|{CAPABILITY}
 
 
-def answer_question(text,*,name="Kim"):
+def answer_question(text,*,name="Kim",country="Canada",city="Toronto",reciprocal=None):
     """Respond to common A0 questions without producing an answer for the student.
 
     The learner's own question is graded, regardless of which safe fictional
@@ -62,9 +68,9 @@ def answer_question(text,*,name="Kim"):
     if re.search(r"\b(what is|what s|what) your name\b|\byour name\b",t):
         return "I'm "+name+"."
     if re.search(r"\bwhere (are|r) you from\b|\bwhere you from\b",t):
-        return "I'm from Canada."
+        return "I'm from "+country+"."
     if re.search(r"\bwhere (do|did) you live\b|\bwhere you live\b",t):
-        return "I live in Toronto."
+        return "I live in "+city+"."
     if re.search(r"\bhow are you\b",t):
         return "I'm fine, thanks."
     if re.search(r"\bhow old are you\b|\byour age\b",t):
@@ -72,19 +78,27 @@ def answer_question(text,*,name="Kim"):
     if re.search(r"\bdo you like (tea|music|coffee|books)\b",t):
         return "Yes, I do."
     if re.search(r"\band you\b|\bwhat about you\b",t):
-        return "I'm from Canada." if name=="Kim" else "I live in Toronto."
+        return reciprocal or ("I'm from Canada." if name=="Kim" else "I live in Toronto.")
     return "Sorry, I don't understand the question."
 
 
 def resolve_cue(task_id,index,previous):
     cue=SCRIPTS[task_id][index]
     if cue=="@answer":
+        profile=RESERVE_RECIPES.get(task_id,{}).get("answer_profile")
+        if profile is not None:
+            return answer_question(previous,**profile)+" See you later!"
         name="Ruby" if task_id.startswith("delayed.") else "Kim"
         return answer_question(previous,name=name)+" See you later!"
     return cue
 
 
 def closing_cue(task_id,previous):
+    reserve=RESERVE_RECIPES.get(task_id)
+    if reserve is not None:
+        if "closing_profile" in reserve:
+            return answer_question(previous,**reserve["closing_profile"])
+        return reserve.get("closing")
     if task_id=="checkpoint.en.a0.speaking.01.o03.v1":
         # The model asks for a real name in role, but the learner is told
         # to use fictional details and the interlocutor never stores them.

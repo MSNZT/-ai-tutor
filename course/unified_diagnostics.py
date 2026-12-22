@@ -17,6 +17,7 @@ import uuid
 if __package__:
     from .grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, MIN_DELAY, profile_ok, utc, stamp
     from .a0_recovery import load_bank,plan as recovery_plan
+    from .a0_nontext_recovery import load_bank as load_nontext_bank
     from .grammar_diagnostic_schema import checked
     from .checkpoint_schema import read_checked
     from .remaining_diagnostic_schema import load_remaining
@@ -26,6 +27,7 @@ if __package__:
 else:
     from grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, MIN_DELAY, profile_ok, utc, stamp
     from a0_recovery import load_bank,plan as recovery_plan
+    from a0_nontext_recovery import load_bank as load_nontext_bank
     from grammar_diagnostic_schema import checked
     from checkpoint_schema import read_checked
     from remaining_diagnostic_schema import load_remaining
@@ -104,13 +106,16 @@ class UnifiedDiagnostic(TextDiagnostic):
                 t.setdefault("clip_id",None)
         self._blocked={}
         self._recovery,self.recovery_bank_sha256=load_bank(self)
+        self._nontext_recovery,self.nontext_recovery_bank_sha256,_=load_nontext_bank(self)
+        self._recovery.update(self._nontext_recovery)
+        self.nontext_recovery_ids=frozenset(tid for ids in self._nontext_recovery.values() for tid in ids)
     def stage_task_ids(self,outcome,stage):
         return super().stage_task_ids(outcome,stage)+self._recovery.get((outcome,stage),())
     def _add(self,t,k):
         self._tasks[t["id"]]=deepcopy(t)
         self._keys[t["id"]]={name:deepcopy(k[name]) for name in
             ("task_id","outcome_id","criterion","dimensions","status")}
-        self._contexts[t["id"]]={"role":deepcopy(k.get("role"))}
+        self._contexts[t["id"]]={"role":deepcopy(k.get("role")),"segments":deepcopy(k.get("segments",[]))}
     def examiner_role(self,task_id):
         """Trusted interlocutor only; no criterion, no recording transcript."""
         if task_id not in self._tasks:
@@ -166,12 +171,24 @@ class UnifiedExposureStore(ExposureStore):
         with self._connection() as db:
             db.executescript(EVIDENCE_SCHEMA)
             self._check_recovery_pin(db)
+    def _recovery_pins(self):
+        return {"a0_recovery_bank_sha256":self.diagnostic.recovery_bank_sha256,
+                "a0_nontext_recovery_bank_sha256":self.diagnostic.nontext_recovery_bank_sha256}
+    def _pin_key(self,tid):
+        if tid in self.diagnostic.nontext_recovery_ids:
+            return "a0_nontext_recovery_bank_sha256"
+        return "a0_recovery_bank_sha256"
     def _check_recovery_pin(self,db):
-        pin=db.execute("SELECT value FROM meta WHERE key='a0_recovery_bank_sha256'").fetchone()
-        if pin and pin["value"]!=self.diagnostic.recovery_bank_sha256:
-            raise ValueError("Recovery bank changed after an exposure; explicit migration required")
-        if not pin and db.execute("SELECT 1 FROM exposures WHERE task LIKE 'recovery.%' LIMIT 1").fetchone():
-            raise ValueError("Recovery exposure without a pinned bank")
+        pins=self._recovery_pins()
+        present={r["key"]:r["value"] for r in db.execute(
+            "SELECT key,value FROM meta WHERE key IN (?,?)",tuple(pins))}
+        for name,value in present.items():
+            if value!=pins[name]:
+                raise ValueError("Recovery bank changed after an exposure; explicit migration required")
+        known={tid for ids in self.diagnostic._recovery.values() for tid in ids}
+        for row in db.execute("SELECT DISTINCT task FROM exposures WHERE task LIKE 'recovery.%'"):
+            if row["task"] not in known or self._pin_key(row["task"]) not in present:
+                raise ValueError("Recovery exposure without its pinned bank")
     def present_a0_candidate(self,profile,outcome,stage,*,expected_task):
         """Reserve the exact fresh candidate recomputed in the write transaction.
 
@@ -191,21 +208,31 @@ class UnifiedExposureStore(ExposureStore):
                 raise ValueError("Fresh A0 diagnostic recommendation changed or is unavailable")
             task=self.diagnostic.public_task(expected_task)
             self._check_presentation(task)
+            if expected_task in self.diagnostic.nontext_recovery_ids and task["clip_id"]:
+                # Hash the current WAV before inserting an exposure. A missing
+                # or damaged candidate must not spend the learner's reserve.
+                asset=self.audio.load(task["clip_id"],task["id"])
+                self._check_fresh_audio(db,profile,outcome,asset["asset_sha256"])
             if expected_task!=self.diagnostic.task_id(outcome,stage):
-                db.execute("INSERT OR IGNORE INTO meta VALUES ('a0_recovery_bank_sha256',?)",
-                           (self.diagnostic.recovery_bank_sha256,))
+                pin=self._pin_key(expected_task)
+                db.execute("INSERT OR IGNORE INTO meta VALUES (?,?)",
+                           (pin,self._recovery_pins()[pin]))
             aid=uuid.uuid4().hex
             db.execute("INSERT INTO exposures(id,profile,outcome,stage,task,presented_at) VALUES (?,?,?,?,?,?)",
                        (aid,profile,outcome,stage,expected_task,stamp(now)))
             return {"attempt_id":aid,"task":task,"resumed":False,"fresh_within_ledger":True,
                     "mastery_status":"not_validated"}
     def _requirements(self,task,*,form=False):
-        if not form and a0_spoken.CAPABILITY in self.capabilities and a0_spoken.supported(task):
+        if (not form and a0_spoken.supported(task)
+                and (a0_spoken.CAPABILITY in self.capabilities or task["id"] in self.diagnostic.nontext_recovery_ids)):
             return a0_spoken.requirements(task)
         return set(task["requirements"])
 
-    def readiness(self,outcome,stage,*,form=False):
-        tid=self.diagnostic.task_id(outcome,stage)
+    def readiness(self,outcome,stage,*,form=False,task_id=None):
+        base=self.diagnostic.task_id(outcome,stage)
+        tid=base if task_id is None else task_id
+        if tid not in self.diagnostic.stage_task_ids(outcome,stage) or (form and tid!=base):
+            raise ValueError("Readiness task does not belong to diagnostic stage")
         task=self.diagnostic.public_task(tid)
         missing=set()
         if task["clip_id"]:
@@ -242,6 +269,14 @@ class UnifiedExposureStore(ExposureStore):
         if task["id"] not in self.diagnostic.stage_task_ids(row["outcome"],row["stage"]):
             raise ValueError("Diagnostic task identity mismatch")
         return row,task
+    def _check_fresh_audio(self,db,profile,outcome,asset_sha256,*,attempt_id=None):
+        # Even a partially played original can reveal the answer. A different
+        # clip ID or review entry must not make identical bytes a fresh test.
+        if db.execute("""SELECT 1 FROM diagnostic_playbacks p JOIN exposures e ON e.id=p.exposure_id
+                         WHERE e.profile=? AND e.outcome=? AND p.asset_sha256=?
+                           AND (? IS NULL OR e.id!=?) LIMIT 1""",
+                      (profile,outcome,asset_sha256,attempt_id,attempt_id)).fetchone():
+            raise ValueError("Reserve recording reuses audio already presented for this outcome")
     def begin_playback(self,profile,attempt_id,*,speed=1.0):
         """Return verified WAV bytes to trusted local playback adapter, not learner UI text."""
         profile_ok(profile)
@@ -258,6 +293,8 @@ class UnifiedExposureStore(ExposureStore):
             if db.execute("SELECT 1 FROM diagnostic_playbacks WHERE exposure_id=? AND completed_at IS NULL",(attempt_id,)).fetchone():
                 raise ValueError("Finish or interrupt active playback")
             asset=self.audio.load(task["clip_id"],task["id"])
+            if task["id"] in self.diagnostic.nontext_recovery_ids:
+                self._check_fresh_audio(db,profile,row["outcome"],asset["asset_sha256"],attempt_id=attempt_id)
             pid=uuid.uuid4().hex
             db.execute("INSERT INTO diagnostic_playbacks(id,exposure_id,clip_id,asset_sha256,script_sha256,speed,started_at) VALUES (?,?,?,?,?,?,?)",
                        (pid,attempt_id,task["clip_id"],asset["asset_sha256"],asset["script_sha256"],float(speed),stamp(now)))

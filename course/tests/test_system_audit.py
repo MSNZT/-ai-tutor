@@ -28,7 +28,9 @@ class SystemAuditTests(unittest.TestCase):
         for level,row in lexical["levels"].items():
             self.assertEqual(summary["blockers"][level.lower()+"_lexical_headword_gap"],row["gap"])
         self.assertEqual(summary["blockers"]["b2_productive_headword_gap"],lexical["b2_productive_gap"])
-        self.assertEqual(summary["audio_jobs"],188)
+        self.assertEqual(summary["audio_jobs"],206)
+        self.assertEqual(summary["a0_reserve_tasks"],106)
+        self.assertEqual(summary["a0_reserve_recordings"],18)
         self.assertEqual(summary["reviewed_audio_available"],0)
         self.assertEqual(sum(l["routable_pairs"] for l in summary["levels"].values()),263)
 

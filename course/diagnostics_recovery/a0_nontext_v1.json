@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "level": "A0",
+  "status": "draft",
+  "tasks": [
+    {
+      "id": "recovery.en.a0.listening.01.o01.initial.v1",
+      "outcome_id": "en.a0.listening.01.o01",
+      "stage": "initial",
+      "base_task_id": "exam.a0b.listening",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Прослушай диктовку и запиши услышанное имя латинскими буквами.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.01.o01.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.01.o01.delayed.v1",
+      "outcome_id": "en.a0.listening.01.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.listening.01.o01.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Услышь имя по буквам. Запиши его целиком.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.01.o01.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.01.o02.initial.v1",
+      "outcome_id": "en.a0.listening.01.o02",
+      "stage": "initial",
+      "base_task_id": "exam.a0a.listening",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Услышь три числа и запиши их цифрами в той же последовательности.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.01.o02.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.01.o02.delayed.v1",
+      "outcome_id": "en.a0.listening.01.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.listening.01.o02.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "Число 1; число 2; число 3.",
+      "prompt": "Заполни три места в строке цифрами, по порядку звучания.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.01.o02.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o01.initial.v1",
+      "outcome_id": "en.a0.listening.02.o01",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.listening.02.o01.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Послушай и назови по-русски цель реплики: начать встречу или закончить её.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o01.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o01.delayed.v1",
+      "outcome_id": "en.a0.listening.02.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.listening.02.o01.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Это приветствие при встрече или прощание? Ответь по-русски.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o01.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o02.initial.v1",
+      "outcome_id": "en.a0.listening.02.o02",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.listening.02.o02.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Прослушай вопрос и скажи по-русски, какие сведения хочет узнать собеседник.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o02.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o02.delayed.v1",
+      "outcome_id": "en.a0.listening.02.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.listening.02.o02.v1",
+      "domain": "listening",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Какое личное сведение спрашивают? Назови его по-русски, не отвечая на английский вопрос.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o02.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o03.initial.v1",
+      "outcome_id": "en.a0.listening.02.o03",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.listening.02.o03.v1",
+      "domain": "listening",
+      "modality": "hear_action",
+      "stimulus": "Выбор действий: встать, открыть дверь, закрыть книгу.",
+      "prompt": "Послушай просьбу и выбери, какое действие нужно выполнить.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "action_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o03.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.listening.02.o03.delayed.v1",
+      "outcome_id": "en.a0.listening.02.o03",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.listening.02.o03.v1",
+      "domain": "listening",
+      "modality": "hear_action",
+      "stimulus": "Выбор действий: открыть окно, поднять ручку, сесть.",
+      "prompt": "Какое действие просит выполнить собеседник? Выбери один вариант.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "action_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.listening.02.o03.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.phonology.01.o02.initial.v1",
+      "outcome_id": "en.a0.phonology.01.o02",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.phonology.01.o02.v1",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "cat / kite / cake",
+      "prompt": "Выбери одно услышанное слово из трёх написаний.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.phonology.01.o02.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.phonology.01.o02.delayed.v1",
+      "outcome_id": "en.a0.phonology.01.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.phonology.01.o02.v1",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "",
+      "prompt": "Послушай слово и укажи его написание: A — sheep; B — ship.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.phonology.01.o02.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.phonology.02.o01.initial.v1",
+      "outcome_id": "en.a0.phonology.02.o01",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.phonology.02.o01.v1",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "teethe/teeth; vet/wet; beat/bit",
+      "prompt": "Послушай три слова. Запиши по одному выбранному слову из каждой пары в порядке звучания.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.phonology.02.o01.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.phonology.02.o01.delayed.v1",
+      "outcome_id": "en.a0.phonology.02.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.phonology.02.o01.v1",
+      "domain": "phonology",
+      "modality": "hear",
+      "stimulus": "teeth/teethe; vest/west; seat/sit",
+      "prompt": "Выбери услышанное слово в каждой паре и запиши три ответа по порядку.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.phonology.02.o01.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o02.initial.v1",
+      "outcome_id": "en.a0.integration.01.o02",
+      "stage": "initial",
+      "base_task_id": "exam.a0a.integration",
+      "domain": "integration",
+      "modality": "hear",
+      "stimulus": "First name; Last name; Country; City.",
+      "prompt": "Прослушай короткое сообщение и запиши четыре поля без добавления своих сведений.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.integration.01.o02.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o02.delayed.v1",
+      "outcome_id": "en.a0.integration.01.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.integration.01.o02.v1",
+      "domain": "integration",
+      "modality": "hear",
+      "stimulus": "First name; Country; Age.",
+      "prompt": "Пополни карточку нового ученика: запиши услышанные имя, страну и возраст.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "written_response"
+      ],
+      "clip_id": "clip.recovery.en.a0.integration.01.o02.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.initial.v1",
+      "outcome_id": "en.a0.speaking.01.o01",
+      "stage": "initial",
+      "base_task_id": "exam.a0a.speaking",
+      "domain": "speaking",
+      "modality": "say",
+      "stimulus": "Ты впервые приходишь в языковой класс.",
+      "prompt": "Поздоровайся по-английски и скажи, как тебя зовут в этой ситуации.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.delayed.v1",
+      "outcome_id": "en.a0.speaking.01.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.01.o01.v1",
+      "domain": "speaking",
+      "modality": "say",
+      "stimulus": "Ты впервые встречаешь соседа по учебной группе.",
+      "prompt": "Начни знакомство: устно поприветствуй собеседника и представься.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "outcome_id": "en.a0.speaking.01.o02",
+      "stage": "initial",
+      "base_task_id": "exam.a0b.speaking",
+      "domain": "speaking",
+      "modality": "hear_say",
+      "stimulus": "Короткое знакомство.",
+      "prompt": "Послушай личный вопрос. Ответь голосом по-английски, используя вымышленные сведения.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.recovery.en.a0.speaking.01.o02.initial.v1"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.delayed.v1",
+      "outcome_id": "en.a0.speaking.01.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.01.o02.v1",
+      "domain": "speaking",
+      "modality": "hear_say",
+      "stimulus": "Разговор о предпочтениях.",
+      "prompt": "Услышь вопрос собеседника и ответь ему по-английски.",
+      "assistance": "none",
+      "availability": "awaiting_reviewed_audio",
+      "requirements": [
+        "reviewed_audio",
+        "playback_log",
+        "speech_recording",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": "clip.recovery.en.a0.speaking.01.o02.delayed.v1"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "outcome_id": "en.a0.speaking.01.o03",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.speaking.01.o03.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Первый разговор на встрече клуба.",
+      "prompt": "Ответь собеседнику, а затем задай ему встречный вопрос по-английски.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.delayed.v1",
+      "outcome_id": "en.a0.speaking.01.o03",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.01.o03.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Короткая встреча с новым одноклассником перед занятием.",
+      "prompt": "Отреагируй на вопрос собеседника и поинтересуйся им.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.initial.v1",
+      "outcome_id": "en.a0.speaking.02.o01",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.speaking.02.o01.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Знакомство в аудитории.",
+      "prompt": "Представь, что имя собеседника не расслышано. Попроси его повторить по-английски.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "outcome_id": "en.a0.speaking.02.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.02.o01.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Ты получаешь свой номер на стойке регистрации.",
+      "prompt": "Ты не расслышал число. Устно попроси собеседника сказать его ещё раз.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "outcome_id": "en.a0.speaking.02.o02",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.speaking.02.o02.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "На регистрации услышал непонятное указание.",
+      "prompt": "Сообщи собеседнику, что не понимаешь, или попроси объяснить его просьбу.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.delayed.v1",
+      "outcome_id": "en.a0.speaking.02.o02",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.02.o02.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Новое занятие: преподаватель произносит незнакомую формулу.",
+      "prompt": "Покажи по-английски, что тебе непонятно указание, либо попроси его пояснить.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.initial.v1",
+      "outcome_id": "en.a0.speaking.02.o03",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.speaking.02.o03.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Утро перед первым занятием в новом классе.",
+      "prompt": "Ответь на реплики собеседника и естественно закончи короткую встречу.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "outcome_id": "en.a0.speaking.02.o03",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.speaking.02.o03.v1",
+      "domain": "speaking",
+      "modality": "dialogue",
+      "stimulus": "Ты знакомишься с участником разговорного клуба.",
+      "prompt": "Поддержи короткий разговор: ответь на три вопроса, затем попрощайся.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.initial.v1",
+      "outcome_id": "en.a0.pragmatics.02.o01",
+      "stage": "initial",
+      "base_task_id": "checkpoint.en.a0.pragmatics.02.o01.v1",
+      "domain": "pragmatics",
+      "modality": "dialogue",
+      "stimulus": "Тебе нужно передать сведения о новой участнице клуба.",
+      "prompt": "Узнай у собеседника имя и страну новой ученицы, затем подтверди полученные сведения по-английски.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.delayed.v1",
+      "outcome_id": "en.a0.pragmatics.02.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.pragmatics.02.o01.v1",
+      "domain": "pragmatics",
+      "modality": "dialogue",
+      "stimulus": "Ты заполняешь карточку нового одноклассника.",
+      "prompt": "Уточни у нового ученика, как его зовут и откуда он, а затем подтверди эти сведения.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.initial.v1",
+      "outcome_id": "en.a0.integration.01.o01",
+      "stage": "initial",
+      "base_task_id": "exam.a0b.integration",
+      "domain": "integration",
+      "modality": "dialogue",
+      "stimulus": "Встреча нового участника на языковом вечере.",
+      "prompt": "Поздоровайся, представься, ответь на вопрос собеседника, задай встречный вопрос и закончи диалог.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.delayed.v1",
+      "outcome_id": "en.a0.integration.01.o01",
+      "stage": "delayed",
+      "base_task_id": "delayed.en.a0.integration.01.o01.v1",
+      "domain": "integration",
+      "modality": "dialogue",
+      "stimulus": "Ты впервые пришёл в книжный клуб.",
+      "prompt": "Познакомься с собеседником, ответь на его вопрос, спроси о нём и попрощайся.",
+      "assistance": "none",
+      "availability": "requires_speech_runtime",
+      "requirements": [
+        "speech_recording",
+        "turn_history",
+        "acoustic_or_human_review"
+      ],
+      "clip_id": null
+    }
+  ]
+}

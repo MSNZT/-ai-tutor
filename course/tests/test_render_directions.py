@@ -10,7 +10,7 @@ class RenderDirectionTests(unittest.TestCase):
     def test_all_a0_jobs_have_specific_directions(self):
         queue=recording_queue(ROOT)
         rows=a0_directions(ROOT,queue)
-        self.assertEqual(len(rows),33)
+        self.assertEqual(len(rows),51)
         self.assertIn("letter names",rows["clip.en.a0.listening.01.o01.1"]["instructions"][0])
         self.assertIn("one-second",rows["clip.en.a0.listening.01.o02.1"]["instructions"][0])
         self.assertEqual(rows["clip.en.a0.phonology.02.o01.1"]["gap_ms"],900)

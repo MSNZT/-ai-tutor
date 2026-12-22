@@ -149,7 +149,7 @@ def main():
     batch.add_argument("--reviewer",required=True)
     level_batch=sub.add_parser("review-level")
     level_batch.add_argument("level",choices=("A0","A1","A2","B1","B2","C1"))
-    level_batch.add_argument("--scope",required=True,choices=("practice","diagnostic","all"))
+    level_batch.add_argument("--scope",required=True,choices=("practice","diagnostic","recovery","all"))
     level_batch.add_argument("--reviewer",required=True)
     exp=sub.add_parser("export")
     exp.add_argument("--level")
@@ -174,7 +174,9 @@ def main():
         elif args.command=="review-level":
             rows=w.list(level=args.level)
             rows=[r for r in rows if args.scope=="all" or
-                  (r["source_kind"] in ("audio_unit","integrated"))==(args.scope=="practice")]
+                  (args.scope=="practice" and r["source_kind"] in ("audio_unit","integrated")) or
+                  (args.scope=="diagnostic" and r["source_kind"] not in ("audio_unit","integrated")) or
+                  (args.scope=="recovery" and r["source_kind"]=="recovery")]
             if not rows:
                 raise ValueError("No clips in selected review scope")
             missing=[r["clip_id"] for r in rows if r["status"]=="missing"]

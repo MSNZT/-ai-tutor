@@ -8,8 +8,14 @@ def a0_directions(root,queue):
         raise ValueError("Invalid A0 render direction schema")
     jobs={j["clip_id"]:j for j in queue["jobs"] if j["level"]=="A0"}
     clips=data["clips"]
-    if set(clips)!=set(jobs):
+    base_jobs={cid:j for cid,j in jobs.items() if j["source_kind"]!="recovery"}
+    if set(clips)!=set(base_jobs):
         raise ValueError("A0 render directions must cover exactly the current A0 jobs")
+    # Reserve scripts already include private per-segment directions. Keep
+    # old recipes and reviewed asset hashes byte-for-byte unchanged.
+    clips={**clips,**{cid:{"instructions":[seg["direction"] for seg in j["segments"]],
+                           "gap_ms":900 if len(j["segments"])>1 else 350}
+                    for cid,j in jobs.items() if j["source_kind"]=="recovery"}}
     for cid,row in clips.items():
         if set(row)-{"instructions","gap_ms"} or not isinstance(row.get("instructions"),list) or len(row["instructions"])!=len(jobs[cid]["segments"]) or not all(isinstance(s,str) and s.strip() for s in row["instructions"]):
             raise ValueError("Invalid segment instructions: "+cid)

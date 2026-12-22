@@ -18,20 +18,21 @@ class AudioAssetTests(unittest.TestCase):
 
     def test_queue_complete_and_private(self):
         jobs = self.queue["jobs"]
-        self.assertEqual(len(jobs),188)
-        self.assertEqual(len({j["clip_id"] for j in jobs}),188)
+        self.assertEqual(len(jobs),206)
+        self.assertEqual(len({j["clip_id"] for j in jobs}),206)
         self.assertEqual(sum(j["source_kind"]=="integrated" for j in jobs),5)
         self.assertEqual(sum(j["source_kind"]=="assessment" for j in jobs),18)
         self.assertEqual(sum(j["source_kind"]=="checkpoint" for j in jobs),31)
         self.assertEqual(sum(j["source_kind"]=="delayed" for j in jobs),49)
+        self.assertEqual(sum(j["source_kind"]=="recovery" for j in jobs),18)
         self.assertEqual(sum(len(j["segments"]) for j in jobs if j["source_kind"]=="audio_unit"),131)
         self.assertTrue(all(len(j["script_sha256"])==64 for j in jobs))
 
     def test_empty_index_reports_all_missing(self):
         with tempfile.TemporaryDirectory() as d:
             result = verify_assets(ROOT,Path(d),{"schema_version":1,"course_version":self.queue["course_version"],"assets":[]})
-        self.assertEqual(result["planned"],188)
-        self.assertEqual(len(result["missing"]),188)
+        self.assertEqual(result["planned"],206)
+        self.assertEqual(len(result["missing"]),206)
         self.assertEqual(result["verified_metadata_and_wave"],0)
 
     def test_wave_integrity_and_review_metadata(self):
@@ -52,7 +53,7 @@ class AudioAssetTests(unittest.TestCase):
             index = {"schema_version":1,"course_version":self.queue["course_version"],"assets":[item]}
             report = verify_assets(ROOT,Path(d),index)
             self.assertEqual(report["verified_metadata_and_wave"],1)
-            self.assertEqual(len(report["missing"]),187)
+            self.assertEqual(len(report["missing"]),205)
             item["review"]["checks"]["script_fidelity"] = False
             self.assertEqual(verify_assets(ROOT,Path(d),index)["verified_metadata_and_wave"],0)
             item["review"]["checks"]["script_fidelity"] = True

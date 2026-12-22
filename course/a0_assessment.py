@@ -48,7 +48,12 @@ def phase_complete(progress):
                 and not progress["pending_tutor_reply"])
 
 def _stage(diagnostics,oid,stage,row,*,phase_ready,first,due,now,recovery):
-    contract=diagnostics.readiness(oid,stage)
+    # Check the proposed variant, not the original. A reviewed original
+    # never authorizes an unreviewed new recording (and vice versa).
+    task_id=recovery["task_id"] if recovery else None
+    if row and row["completed_at"] is None:
+        task_id=row["task"]
+    contract=diagnostics.readiness(oid,stage,task_id=task_id)
     state=observation_state(row)
     if row and row["form_status"]=="active" and row["completed_at"] is not None:
         state="withheld"
@@ -168,8 +173,9 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
               "fresh_check_required":any(stages[stage]["fresh_check_required"] for stage in STAGES),
               # Previously collected evidence is not invalidated when an
               # adapter is offline. Count outstanding, unpresented checks.
-              "runtime_blocked":any((rows.get(stage) is None or rows[stage]["completed_at"] is None)
-                                    and stages[stage]["missing"] for stage in STAGES),
+              "runtime_blocked":any(stages[stage]["missing"] and
+                                    stages[stage]["availability"] not in ("closed","fresh_variant_exhausted")
+                                    for stage in STAGES),
               "delayed_due_at":stamp(due) if due else None}
         result.append(item)
         for stage,queue in (("initial",initial_checks),("delayed",delayed_checks)):
@@ -195,7 +201,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
             row=pending[0]
             oid=row["outcome"]
             if oid in outcomes and oid not in PRACTICE_ONLY and row["form_attempt_id"] is None:
-                contract=diagnostics.readiness(oid,row["stage"])
+                contract=diagnostics.readiness(oid,row["stage"],task_id=row["task"])
                 if contract["modality"] in mobile_modalities:
                     # Even if the audio adapter disappeared, the learner
                     # must be able to explicitly close an exposed item.
@@ -204,7 +210,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
                             "attempt_id":row["id"]}
     else:
         for route in ready_routes:
-            contract=diagnostics.readiness(route["outcome_id"],route["stage"])
+            contract=diagnostics.readiness(route["outcome_id"],route["stage"],task_id=route.get("task_id"))
             if contract["modality"] in mobile_modalities:
                 mobile={"status":"ready","outcome_id":route["outcome_id"],
                         "stage":route["stage"],"area":route["area"],"modality":contract["modality"]}

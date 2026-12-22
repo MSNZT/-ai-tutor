@@ -22,6 +22,7 @@ from audio_assets import recording_queue,REVIEW_CHECKS,digest
 from reviewed_audio import ReviewedAudio
 from unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore,CAPABILITIES
 from voice_practice import FORMATIVE_CAPABILITIES
+from a0_spoken import CAPABILITY as SPOKEN_CONTENT
 from a0_assessment import report as a0_report
 from learning import PracticeCourse
 
@@ -74,7 +75,7 @@ class A0DiagnosticE2E(unittest.TestCase):
 
     def test_all_pairs_with_and_without_required_capabilities(self):
         default=self.store("no-assets",capabilities=("written_response",*FORMATIVE_CAPABILITIES))
-        full=self.store("fixture-only",audio=self.audio,capabilities=CAPABILITIES)
+        full=self.store("fixture-only",audio=self.audio,capabilities=CAPABILITIES-{SPOKEN_CONTENT})
         self.assertEqual(len(self.outcomes),57)
         blocked=[]
         reasons=Counter()
@@ -152,7 +153,7 @@ class A0DiagnosticE2E(unittest.TestCase):
         progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
                             "pending_tutor_reply":False} for p in phases}
         assessment=a0_report(full,"fixture",phases,progress)
-        self.assertEqual(assessment["totals"]["paired_candidates"],57)
+        self.assertEqual(assessment["totals"]["paired_candidates"],53)
         self.assertEqual(assessment["status"],"paired_candidates_for_review")
         self.assertEqual(assessment["totals"]["runtime_blocked"],0)
         self.assertEqual(assessment["fresh_checks_required"],[])

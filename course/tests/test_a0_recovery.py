@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
 from a0_recovery import plan,valid_pair,RETRY_DELAY
-from a0_assessment import report,public_summary
+from a0_assessment import report,public_summary,PRACTICE_ONLY
 from grammar_diagnostics import MIN_DELAY,SCHEMA
 from unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore,EVIDENCE_SCHEMA
 from learning import PracticeCourse
@@ -53,7 +53,7 @@ class A0RecoveryTests(unittest.TestCase):
             for stage in ("initial","delayed"):
                 ids=self.catalog.stage_task_ids(o["id"],stage)
                 base=self.catalog.public_task(ids[0])
-                expected=2 if o["level"]=="A0" and base["modality"]=="text" else 1
+                expected=2 if o["level"]=="A0" and o["id"] not in PRACTICE_ONLY else 1
                 self.assertEqual(len(ids),expected)
                 if expected==2:
                     count+=1
@@ -67,7 +67,7 @@ class A0RecoveryTests(unittest.TestCase):
                     self.assertNotEqual((extra["prompt"],extra["stimulus"]),(base["prompt"],base["stimulus"]))
                     self.assertNotIn("criterion",extra)
                     self.assertNotIn("base_task_id",extra)
-        self.assertEqual(count,74)
+        self.assertEqual(count,106)
 
     def test_initial_and_delayed_recovery_enforce_cooldown_and_new_retention_interval(self):
         first=self.start("initial")

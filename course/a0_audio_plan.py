@@ -14,7 +14,7 @@ else:
 
 PATH="authoring/audio_render/a0_supertonic.json"
 PRACTICE_KINDS=frozenset(("audio_unit","integrated"))
-SCOPES=("practice","diagnostic","all")
+SCOPES=("practice","diagnostic","recovery","all")
 
 def text_tokens(text):
     # Allow spelling separators and punctuation only; actual spoken words
@@ -60,7 +60,10 @@ def select_jobs(queue,scope,clip_ids=()):
     if scope not in SCOPES or len(set(clip_ids))!=len(clip_ids):
         raise ValueError("Invalid audio scope or duplicate clip")
     selected=[j for j in queue["jobs"] if j["level"]=="A0"
-              and (scope=="all" or (j["source_kind"] in PRACTICE_KINDS)==(scope=="practice"))
+              and (scope=="all" or
+                   (scope=="practice" and j["source_kind"] in PRACTICE_KINDS) or
+                   (scope=="diagnostic" and j["source_kind"] not in PRACTICE_KINDS) or
+                   (scope=="recovery" and j["source_kind"]=="recovery"))
               and (not clip_ids or j["clip_id"] in clip_ids)]
     if not selected or set(clip_ids)-{j["clip_id"] for j in selected}:
         raise ValueError("No matching A0 clips in selected scope")

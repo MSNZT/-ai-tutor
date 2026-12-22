@@ -6,11 +6,14 @@ from pathlib import Path
 import wave
 import struct
 import math
+import re
 
 if __package__:
     from .validate import validate, read
+    from .a0_nontext_recovery import recording_jobs as recovery_recording_jobs
 else:
     from validate import validate, read
+    from a0_nontext_recovery import recording_jobs as recovery_recording_jobs
 
 ROOT = Path(__file__).resolve().parent
 REVIEW_CHECKS = {"script_fidelity","speech_clarity","intended_prosody","speaker_distinction","variety_and_tempo","no_answer_leakage","rights_verified"}
@@ -74,6 +77,15 @@ def recording_queue(root=ROOT):
             t=tasks[key["task_id"]]
             jobs.append({"clip_id":t["clip_id"],"level":t["outcome_id"].split(".")[1].upper(),"task_id":t["id"],
                          "segments":key["segments"],"source_kind":"delayed","required_review_checks":sorted(REVIEW_CHECKS)})
+    def signature(segments):
+        return tuple(re.findall(r"\w+"," ".join(seg["text"] for seg in segments).casefold()))
+    a0_scripts={signature(j["segments"]) for j in jobs if j["level"]=="A0"}
+    for job in recovery_recording_jobs(root):
+        sig=signature(job["segments"])
+        if not sig or sig in a0_scripts:
+            raise ValueError("Reserve repeats an existing A0 recording script")
+        a0_scripts.add(sig)
+        jobs.append({**job,"level":"A0","source_kind":"recovery","required_review_checks":sorted(REVIEW_CHECKS)})
     if len({j["clip_id"] for j in jobs}) != len(jobs):
         raise ValueError("Duplicate recording job")
     for j in jobs:

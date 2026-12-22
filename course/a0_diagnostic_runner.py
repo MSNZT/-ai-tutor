@@ -10,8 +10,10 @@ import unicodedata
 
 if __package__:
     from .grading import SCHEMA,decode
+    from .a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
 else:
     from grading import SCHEMA,decode
+    from a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
 
 ACTION_OPTIONS={
     "checkpoint.en.a0.listening.02.o03.v1":(("Закрыть окно","Открыть книгу","Сесть"),0),
@@ -35,6 +37,12 @@ CONTRASTS={
     "checkpoint.en.a0.phonology.02.o01.v1":((("teeth","teethe"),("wet","vet"),("bit","beat")),("teethe","wet","bit")),
     "delayed.en.a0.phonology.02.o01.v1":((("teethe","teeth"),("west","vest"),("sit","seat")),("teeth","vest","seat")),
 }
+
+ACTION_OPTIONS.update({tid:(tuple(row["options"]),row["correct"])
+                       for tid,row in RESERVE_RECIPES.items() if row["kind"]=="action"})
+CONTRASTS.update({tid:(tuple(tuple(c) for c in row["choices"]),tuple(row["correct"]))
+                  for tid,row in RESERVE_RECIPES.items() if row["kind"]=="contrast"})
+EXACT.update({tid:tuple(row["answer"]) for tid,row in RESERVE_RECIPES.items() if row["kind"]=="aliases"})
 
 def normalize(value):
     return " ".join(re.findall(r"[\w]+(?:'[\w]+)?",
@@ -75,6 +83,26 @@ def grade(catalog,task_id,response,evaluate):
     if task["outcome_id"].startswith("en.a0.phonology."):
         # Never route a future phonology production task through a text LLM.
         return uniform("ungraded","unsupported_phonology")
+    reserve=RESERVE_RECIPES.get(task_id)
+    if reserve and reserve["kind"]=="spelling":
+        # Permit a complete name or separated English letters, not hidden
+        # substrings, additional words, or commands.
+        if not re.fullmatch(r"[A-Za-z.,;\s-]+",response):
+            return uniform("ungraded","local_spelling")
+        letters=re.sub(r"[.,;\s-]+","",response).casefold()
+        if not letters:
+            return uniform("ungraded","local_spelling")
+        return uniform("demonstrated" if letters==reserve["answer"] else "not_demonstrated","local_spelling")
+    if reserve and reserve["kind"]=="numbers":
+        # No model fallback for exact numeric vectors (negative/sign errors,
+        # additional numbers and wrong ordering must never be accepted).
+        if not re.fullmatch(r"[0-9,;\s]+",response):
+            return uniform("ungraded","local_numbers")
+        tokens=re.findall(r"[0-9]+",response)
+        if len(tokens)!=3:
+            return uniform("ungraded","local_numbers")
+        matches=sum(a==str(b) for a,b in zip(tokens,reserve["answer"]))
+        return uniform("demonstrated" if matches==3 else "partial" if matches else "not_demonstrated","local_numbers")
     # A sign/extra symbol in a number sequence is not just punctuation.
     numeric_task=task_id in ("exam.a0a.listening","delayed.en.a0.listening.01.o02.v1")
     if value in EXACT.get(task_id,()) and (not numeric_task or re.fullmatch(r"[0-9,;\s]+",response)):
