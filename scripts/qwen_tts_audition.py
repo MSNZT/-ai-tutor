@@ -32,11 +32,28 @@ COMMON_STYLE = (
     "Natural breathing, expressive but restrained, precise articulation, conversational pauses. "
     "No theatrical acting, advertising, exaggerated bass, whispering, or robotic cadence."
 )
+DEFAULT_STYLES = ("warm", "clear", "lively")
+NEUTRAL_CLEAR_STYLE = COMMON_STYLE + (
+    " Exceptionally clear, gentle and attentive. Calm, matter-of-fact and composed; "
+    "neutral conversational affect, understated warmth, relaxed natural speech. "
+    "No smiling or sing-song delivery, no exaggerated encouragement, no forced low register. "
+    "Keep the natural speaking tempo, full consonants and vowels, and meaningful intonation."
+)
 STYLES = {
     "warm": COMMON_STYLE + " Warm, rounded medium-low pitch, relaxed, soft and reassuring.",
     "clear": COMMON_STYLE + " Medium pitch, exceptionally clear yet gentle, friendly and attentive.",
     "lively": COMMON_STYLE + " Warm conversational medium pitch, subtly playful and engaged, never hurried.",
+    # Pitch targets are descriptive, not calibrated pitch-shift controls.
+    "clear-neutral-10": NEUTRAL_CLEAR_STYLE + (
+        " Slightly lower than a normal medium speaking pitch (roughly ten percent); "
+        "natural medium-low register, light resonance, not deep or chesty."
+    ),
+    "clear-neutral-15": NEUTRAL_CLEAR_STYLE + (
+        " A moderately lowered speaking pitch (roughly fifteen percent below medium); "
+        "comfortable medium-low register, still light and clear, never boomy or gravelly."
+    ),
 }
+CLEAR_REFINEMENTS = ("clear-neutral-10", "clear-neutral-15")
 # Own synthetic examples, no learner data, scoring keys or course files.
 # Mixed turns remain one input, not split into Russian/English by the harness.
 CASES = (
@@ -203,7 +220,8 @@ def main():
         command.add_argument("--download", action="store_true", help="Явно разрешить скачать один снимок с Hugging Face")
         command.add_argument("--revision", help="Ревизия выбранной модели (для воспроизводимого повторения)")
         command.add_argument("--seed", type=int, default=2026)
-    design.add_argument("--candidate", choices=tuple(STYLES), action="append", help="По умолчанию все три")
+    design.add_argument("--candidate", choices=tuple(STYLES), action="append",
+                        help="По умолчанию warm, clear, lively; clear-neutral-10/15 — уточнения clear")
     compare.add_argument("--design-dir", type=Path, required=True)
     compare.add_argument("--candidate", required=True, choices=tuple(STYLES))
     compare.add_argument("--size", required=True, choices=("0.6b", "1.7b"))
@@ -225,7 +243,7 @@ def main():
         cases = [(cid, text, lang, speed, None) for cid, lang, text, speed in CASES if cid in selected]
     else:
         model_id = MODELS["design"]
-        selected = set(args.candidate or STYLES)
+        selected = set(args.candidate or DEFAULT_STYLES)
         cases = [(cid, REFERENCE, "Russian", 1.0, style) for cid, style in STYLES.items() if cid in selected]
     output = resolve_report_path(args.output or new_report_path("qwen-tts-" + args.mode, ""))
     output.mkdir(parents=True, exist_ok=False)
@@ -252,8 +270,10 @@ def main():
         # Preserve panel order and seed even when a subset is selected.
         ids = list(STYLES) if args.mode == "design" else [row[0] for row in CASES]
         for cid, text, language, speed, style in cases:
-            # Same seed and text for the paired speed probe.
+            # Same seed and text for paired speed and clear-style probes.
             seed_id = "en_phrase" if cid == "en_slow_request" else cid
+            if args.mode == "design" and cid in CLEAR_REFINEMENTS:
+                seed_id = "clear"
             row = {"id": cid, "text": text, "language": language, "requested_speed": speed,
                    "seed": args.seed + 1 + ids.index(seed_id)}
             if style:
