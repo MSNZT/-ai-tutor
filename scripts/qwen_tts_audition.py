@@ -53,7 +53,14 @@ STYLES = {
         "comfortable medium-low register, still light and clear, never boomy or gravelly."
     ),
 }
-CLEAR_REFINEMENTS = ("clear-neutral-10", "clear-neutral-15")
+# Keep the selected prompt, pitch description and seed; adjust only emotional emphasis.
+STYLES["clear-neutral-10-calm"] = STYLES["clear-neutral-10"] + (
+    " Make the emotional emphasis only a little more restrained: subtly gentler expressive peaks, "
+    "while keeping a friendly, attentive, natural conversational tone. "
+    "Keep the same speaking register, resonance, tempo and intelligible natural prosody; "
+    "do not make the voice flat, cold or monotonous."
+)
+CLEAR_REFINEMENTS = ("clear-neutral-10", "clear-neutral-15", "clear-neutral-10-calm")
 # Own synthetic examples, no learner data, scoring keys or course files.
 # Mixed turns remain one input, not split into Russian/English by the harness.
 CASES = (
@@ -221,7 +228,7 @@ def main():
         command.add_argument("--revision", help="Ревизия выбранной модели (для воспроизводимого повторения)")
         command.add_argument("--seed", type=int, default=2026)
     design.add_argument("--candidate", choices=tuple(STYLES), action="append",
-                        help="По умолчанию warm, clear, lively; clear-neutral-10/15 — уточнения clear")
+                        help="По умолчанию warm, clear, lively; clear-neutral-* — уточнения clear")
     compare.add_argument("--design-dir", type=Path, required=True)
     compare.add_argument("--candidate", required=True, choices=tuple(STYLES))
     compare.add_argument("--size", required=True, choices=("0.6b", "1.7b"))
