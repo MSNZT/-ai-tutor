@@ -107,17 +107,6 @@ class Validation:
     def python(self,name,*args,**kwargs):
         return self.run(name,[PY,*args],**kwargs)
 
-    def svelte_e2e(self,backend="docker"):
-        if backend=="docker":
-            passed=self.python("svelte_e2e",ROOT/"scripts/svelte_e2e_docker.py",
-                               "--artifacts",self.report/"svelte-e2e-artifacts")
-        elif backend=="local":
-            passed=self.run("svelte_e2e",["npm","run","test:e2e"],cwd=ROOT/"web-svelte")
-        else:
-            raise ValueError("Unknown Svelte E2E backend")
-        self.results[-1]["backend"]=backend
-        return passed
-
     def swift_check(self,include=False):
         if include:
             return self.run("swift_beta",["swift","build","--package-path","desktop","--product","AITutorCourseBeta","-c","release"])
@@ -132,7 +121,8 @@ class Validation:
                 "full_validation_passed":self.mode=="full" and not failed and not skipped,
                 "failed":failed,"skipped":skipped,"not_applicable":[r["name"] for r in self.results if r["status"]=="not_applicable"],
                 "product_client":"mobile_web","checks":self.results,
-                "live_models_tested":False,"microphone_tested":False}
+                "live_models_tested":False,"microphone_tested":False,
+                "browser_e2e_tested":False,"manual_mobile_acceptance_required":True}
         try:
             report["commit"]=subprocess.check_output(
                 ["git","rev-parse","HEAD"],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
@@ -142,6 +132,7 @@ class Validation:
             report["commit"]=None
         (self.report/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print("Reports:",self.report,flush=True)
+        print("Browser/device acceptance: manual; not covered by this report.",flush=True)
         if self.mode!="full":
             print("Selected scope only; FULL validation has not been run.",flush=True)
         return 1 if failed else 2 if skipped else 0
@@ -154,9 +145,7 @@ def main():
     scope.add_argument("--fast",action="store_true",help="Small offline regression set")
     scope.add_argument("--level",choices=("A0","A1","A2","B1","B2","C1"),
                        help="Selected level plus A0 and shared runtime regressions")
-    scope.add_argument("--full",action="store_true",help="Complete offline validation (default)")
-    parser.add_argument("--e2e-backend",choices=("docker","local"),default="docker",
-                        help="Браузерный E2E полного прогона: Docker (по умолчанию) или установленные локально браузеры")
+    scope.add_argument("--full",action="store_true",help="Complete automated offline validation (default; mobile browser acceptance is manual)")
     parser.add_argument("--timeout-seconds",type=float,default=1800,
                         help="Maximum duration of each stage, including the test suite")
     swift=parser.add_mutually_exclusive_group()
@@ -201,10 +190,6 @@ def main():
         v.run("svelte_check",["npm","run","check"],cwd=ROOT/"web-svelte")
         v.run("svelte_unit",["npm","test"],cwd=ROOT/"web-svelte")
         v.run("svelte_build",["npm","run","build"],cwd=ROOT/"web-svelte")
-        if mode=="full":
-            v.svelte_e2e(args.e2e_backend)
-        else:
-            v.excluded("svelte_e2e")
         v.python("runtime_tests","-m","unittest","discover","-s","scripts/tests","-v")
         # These deliberately adversarial probes are not part of test_*
         # discovery. Run against the checkout because they import the LAN

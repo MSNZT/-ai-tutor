@@ -5,7 +5,6 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
 SCRIPT=Path(__file__).resolve().parents[1]/"validate_course_local.py"
 sys.path.insert(0,str(SCRIPT.parent))
@@ -50,26 +49,17 @@ class LocalValidationTests(unittest.TestCase):
         self.assertEqual(report["not_applicable"],["swift_beta"])
         self.assertEqual(report["skipped"],[])
 
-    def test_browser_default_is_docker_and_failure_is_not_skipped(self):
+    def test_full_offline_report_does_not_claim_browser_acceptance(self):
         v=self.validation
-        def fail(name,*args,**kwargs):
-            return v.add(name,"failed",exit_code=1)
-        with patch.object(v,"python",side_effect=fail) as run:
-            self.assertFalse(v.svelte_e2e())
-        run.assert_called_once_with("svelte_e2e",module.ROOT/"scripts/svelte_e2e_docker.py",
-                                    "--artifacts",self.report/"svelte-e2e-artifacts")
-        self.assertEqual(v.summary(),1)
+        v.add("svelte_check","passed")
+        v.add("svelte_unit","passed")
+        v.add("svelte_build","passed")
+        self.assertEqual(v.summary(),0)
         report=json.loads((self.report/"summary.json").read_text())
-        self.assertEqual(report["failed"],["svelte_e2e"])
-        self.assertEqual(report["checks"][0]["backend"],"docker")
-        self.assertFalse(report["full_validation_passed"])
-
-    def test_local_browser_is_explicit_opt_in(self):
-        v=self.validation
-        with patch.object(v,"run",side_effect=lambda name,*a,**kw:v.add(name,"passed")) as run:
-            self.assertTrue(v.svelte_e2e("local"))
-        run.assert_called_once_with("svelte_e2e",["npm","run","test:e2e"],cwd=module.ROOT/"web-svelte")
-        self.assertEqual(v.results[-1]["backend"],"local")
+        self.assertTrue(report["full_validation_passed"])
+        self.assertFalse(report["browser_e2e_tested"])
+        self.assertTrue(report["manual_mobile_acceptance_required"])
+        self.assertEqual(report["skipped"],[])
 
     def test_explicit_partial_run_is_not_complete(self):
         v=self.validation
