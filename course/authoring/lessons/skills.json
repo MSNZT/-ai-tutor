@@ -4107,7 +4107,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Встречается": [
-              "skill.a0.supp.hear_greetings.meeting"
+              "skill.a0.supp.hear_greetings.meeting",
+              "sense.en.a0.lexis.01.o01.003"
             ]
           }
         },
@@ -4116,7 +4117,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Встречается": [
-              "skill.a0.supp.hear_greetings.meeting"
+              "skill.a0.supp.hear_greetings.meeting",
+              "sense.en.a0.lexis.01.o01.002"
             ]
           }
         },
@@ -4125,7 +4127,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Прощается": [
-              "skill.a0.supp.hear_greetings.leaving"
+              "skill.a0.supp.hear_greetings.leaving",
+              "sense.en.a0.lexis.01.o01.004"
             ]
           }
         },
@@ -4134,7 +4137,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Прощается": [
-              "skill.a0.supp.hear_greetings.leaving"
+              "skill.a0.supp.hear_greetings.leaving",
+              "sense.en.a0.lexis.01.o01.008"
             ]
           }
         },
@@ -4366,11 +4370,15 @@
           "mode": "spoken_production",
           "variants": {
             "yes i am": [
-              "skill.a0.short_answer.yes_i_am"
+              "skill.a0.short_answer.yes_i_am",
+              "sense.en.a0.lexis.03.o03.001"
             ]
           },
           "context": [
             "skill.a0.be_you.question"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o03.001"
           ]
         },
         {
@@ -4378,11 +4386,15 @@
           "mode": "spoken_production",
           "variants": {
             "no i'm not": [
-              "skill.a0.short_answer.no_im_not"
+              "skill.a0.short_answer.no_im_not",
+              "sense.en.a0.lexis.03.o03.002"
             ]
           },
           "context": [
             "skill.a0.be_you.question"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o03.002"
           ]
         },
         {
@@ -6126,7 +6138,9 @@
           "mode": "spoken_production",
           "variants": {
             "a red book": [
-              "skill.a0.objects.colour_before_noun"
+              "skill.a0.objects.colour_before_noun",
+              "sense.en.a0.lexis.03.o01.005",
+              "sense.en.a0.lexis.03.o01.010"
             ]
           },
           "context": [
@@ -6134,6 +6148,10 @@
             "sense.en.a0.lexis.03.o01.004",
             "sense.en.a0.lexis.03.o01.010",
             "skill.a0.article.a_consonant"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.005",
+            "sense.en.a0.lexis.03.o01.010"
           ]
         },
         {
@@ -6302,12 +6320,16 @@
           "mode": "spoken_production",
           "variants": {
             "your pen": [
-              "skill.a0.owner.your"
+              "skill.a0.owner.your",
+              "sense.en.a0.lexis.03.o01.011"
             ]
           },
           "context": [
             "sense.en.a0.lexis.03.o01.011",
             "sense.en.a0.lexis.03.o01.022"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.011"
           ]
         },
         {
@@ -6357,12 +6379,16 @@
           "mode": "spoken_production",
           "variants": {
             "i have a book": [
-              "skill.a0.availability.i_have"
+              "skill.a0.availability.i_have",
+              "sense.en.a0.lexis.03.o01.010"
             ]
           },
           "context": [
             "sense.en.a0.lexis.03.o01.010",
             "skill.a0.objects.apple"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.010"
           ]
         },
         {
@@ -6421,12 +6447,17 @@
           "mode": "spoken_production",
           "variants": {
             "a pen please": [
-              "skill.a0.request.a_pen_please"
+              "skill.a0.request.a_pen_please",
+              "sense.en.a0.lexis.03.o01.011"
             ],
             "can i have a pen please": [
-              "skill.a0.request.a_pen_please"
+              "skill.a0.request.a_pen_please",
+              "sense.en.a0.lexis.03.o01.011"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.011"
+          ]
         },
         {
           "step": "needs_requests.07",
@@ -6448,12 +6479,16 @@
           "mode": "spoken_production",
           "variants": {
             "i need a book": [
-              "skill.a0.needs.i_need"
+              "skill.a0.needs.i_need",
+              "sense.en.a0.lexis.03.o01.010"
             ]
           },
           "context": [
             "sense.en.a0.lexis.03.o01.010",
             "skill.a0.objects.apple"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.010"
           ]
         },
         {
@@ -6488,7 +6523,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "закрыть книгу": [
-              "skill.a0.directions.close_book"
+              "skill.a0.directions.close_book",
+              "sense.en.a0.lexis.03.o02.006"
             ]
           },
           "context": [
@@ -6501,7 +6537,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "открыть дверь": [
-              "skill.a0.directions.open_door"
+              "skill.a0.directions.open_door",
+              "sense.en.a0.lexis.03.o01.020"
             ]
           },
           "context": [
@@ -6558,7 +6595,8 @@
           "mode": "written_reception",
           "variants": {
             "чашка": [
-              "skill.a0.supp.read_familiar.objects"
+              "skill.a0.supp.read_familiar.objects",
+              "sense.en.a0.lexis.03.o01.022"
             ]
           }
         },
@@ -6567,7 +6605,8 @@
           "mode": "written_reception",
           "variants": {
             "ручка": [
-              "skill.a0.supp.read_familiar.objects"
+              "skill.a0.supp.read_familiar.objects",
+              "sense.en.a0.lexis.03.o01.011"
             ]
           }
         },
@@ -6576,7 +6615,9 @@
           "mode": "written_reception",
           "variants": {
             "красную ручку": [
-              "skill.a0.supp.read_familiar.colour_object"
+              "skill.a0.supp.read_familiar.colour_object",
+              "sense.en.a0.lexis.03.o01.005",
+              "sense.en.a0.lexis.03.o01.011"
             ]
           }
         },
@@ -6585,7 +6626,9 @@
           "mode": "written_reception",
           "variants": {
             "синяя ручка": [
-              "skill.a0.supp.read_familiar.colour_object"
+              "skill.a0.supp.read_familiar.colour_object",
+              "sense.en.a0.lexis.03.o01.004",
+              "sense.en.a0.lexis.03.o01.011"
             ]
           }
         },
@@ -6858,7 +6901,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Открыть": [
-              "skill.a0.supp.recognize_actions.use"
+              "skill.a0.supp.recognize_actions.use",
+              "sense.en.a0.lexis.03.o02.005"
             ]
           }
         },
@@ -6867,7 +6911,8 @@
           "mode": "written_reception",
           "variants": {
             "Закрыть": [
-              "skill.a0.supp.recognize_actions.use"
+              "skill.a0.supp.recognize_actions.use",
+              "sense.en.a0.lexis.03.o02.006"
             ]
           }
         },
@@ -7674,7 +7719,8 @@
           "mode": "spoken_production",
           "variants": {
             "please repeat": [
-              "skill.a0.repair.say_again"
+              "skill.a0.repair.say_again",
+              "sense.en.a0.lexis.01.o03.002"
             ],
             "say that again please": [
               "skill.a0.repair.say_again"
@@ -7682,6 +7728,9 @@
           },
           "context": [
             "skill.a0.where.origin_question"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.01.o03.002"
           ]
         },
         {
@@ -7770,9 +7819,12 @@
           "mode": "synthesized_listening",
           "variants": {
             "It is a pen.": [
-              "skill.a0.contraction.its_is"
+              "sense.en.a0.lexis.03.o01.011"
             ]
-          }
+          },
+          "context": [
+            "skill.a0.contraction.its_is"
+          ]
         },
         {
           "step": "meet_again.05",
@@ -7792,7 +7844,8 @@
           "mode": "synthesized_listening",
           "variants": {
             "Приветствует": [
-              "skill.a0.greet.reply"
+              "skill.a0.greet.reply",
+              "sense.en.a0.lexis.01.o01.002"
             ]
           },
           "context": [
@@ -7975,24 +8028,32 @@
           "mode": "spoken_production",
           "variants": {
             "please repeat": [
-              "skill.a0.supp.request_again.use"
+              "skill.a0.supp.request_again.use",
+              "sense.en.a0.lexis.01.o03.002"
             ],
             "say that again please": [
               "skill.a0.supp.request_again.use"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.01.o03.002"
+          ]
         },
         {
           "step": "request_again.03",
           "mode": "spoken_production",
           "variants": {
             "please repeat": [
-              "skill.a0.supp.request_again.use"
+              "skill.a0.supp.request_again.use",
+              "sense.en.a0.lexis.01.o03.002"
             ],
             "say that again please": [
               "skill.a0.supp.request_again.use"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.01.o03.002"
+          ]
         },
         {
           "step": "report_confusion.01",
@@ -8050,36 +8111,52 @@
           "mode": "spoken_production",
           "variants": {
             "help me please": [
-              "skill.a0.core.core_help.help"
+              "skill.a0.core.core_help.help",
+              "sense.en.a0.lexis.03.o02.016"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o02.016"
+          ]
         },
         {
           "step": "core_help.05",
           "mode": "spoken_production",
           "variants": {
             "more slowly please": [
-              "skill.a0.core.core_help.slowly"
+              "skill.a0.core.core_help.slowly",
+              "sense.en.a0.lexis.01.o03.004"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.01.o03.004"
+          ]
         },
         {
           "step": "core_help.06",
           "mode": "spoken_production",
           "variants": {
             "help me please": [
-              "skill.a0.core.core_help.help"
+              "skill.a0.core.core_help.help",
+              "sense.en.a0.lexis.03.o02.016"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o02.016"
+          ]
         },
         {
           "step": "core_help.07",
           "mode": "spoken_production",
           "variants": {
             "more slowly please": [
-              "skill.a0.core.core_help.slowly"
+              "skill.a0.core.core_help.slowly",
+              "sense.en.a0.lexis.01.o03.004"
             ]
-          }
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.01.o03.004"
+          ]
         }
       ],
       "conversations": {

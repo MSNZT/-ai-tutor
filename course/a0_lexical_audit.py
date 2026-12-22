@@ -15,6 +15,7 @@ if __package__:
     from .guided_recipe_skills import COMPOSITION
     from .guided_templates import cardinal_senses
     from .guided_contextual_recall import a0_model_recall_exclusions
+    from .a0_pack_practice import A0PackPractice
 else:
     from reader import CoursePackage
     from learning import PracticeCourse
@@ -22,6 +23,7 @@ else:
     from guided_recipe_skills import COMPOSITION
     from guided_templates import cardinal_senses
     from guided_contextual_recall import a0_model_recall_exclusions
+    from a0_pack_practice import A0PackPractice
 
 
 def inventory(course):
@@ -41,6 +43,17 @@ def inventory(course):
         return {item["target"]:p["id"] for packs in routes.values()
                 for p in packs.values() for item in p["items"]}
     closing,library=index_packs(core),index_packs(extra)
+    practice=A0PackPractice(course)
+    pack_cards={}
+    for routes in (core,extra):
+        for packs in routes.values():
+            for pack in packs.values():
+                for card in practice.cards(pack):
+                    if card.sense in pack_cards:
+                        raise ValueError("Duplicate A0 retrieval target")
+                    pack_cards[card.sense]="written" if card.written_only else "speech_or_written"
+    if not set(practice.overrides)<=set(pack_cards):
+        raise ValueError("Unused A0 retrieval override")
     contract=course.guided_skills
     routes={rid for rid in contract.bindings if rid.startswith("a0.")}
     models=defaultdict(list)
@@ -86,6 +99,7 @@ def inventory(course):
             "learning_target":s["learning_target"],"introduction_path":path,
             "model_steps":models.get(sid,[]),"cardinal_exposure_steps":exposed.get(sid,[]) if sid in atom else [],
             "pack_id":closing.get(sid) or library.get(sid),
+            "initial_pack_retrieval":pack_cards.get(sid),
             "composition_prerequisites":composed.get(sid,[]),
             "guided_application_modes":sorted(applications.get(sid,())),
             "direct_review_modes":sorted(direct.get(sid,())),
@@ -98,6 +112,10 @@ def inventory(course):
         "introduction_paths":counts,
         "missing_introduction_sense_ids":[r["sense_id"] for r in rows if r["introduction_path"]=="missing"],
         "contextual_written_recall_senses":sum(r["contextual_written_recall_available"] for r in rows),
+        "initial_pack_retrieval_senses":len(pack_cards),
+        "initial_pack_written_only_senses":sum(mode=="written" for mode in pack_cards.values()),
+        "model_senses_without_guided_application":[r["sense_id"] for r in rows
+            if r["introduction_path"]=="guided_model" and not r["guided_application_modes"]],
         "explicit_guided_application_senses":sum(bool(r["guided_application_modes"]) for r in rows),
         "missing_review_bank_sense_ids":[r["sense_id"] for r in rows if not r["review_bank_available"]],
         "independent_mastery_established":False,"audio_quality_established":False,

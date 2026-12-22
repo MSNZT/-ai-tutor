@@ -70,6 +70,59 @@ def try_speech(runtime,pack):
     for line in turn.spoken:
         runtime.say(line)
 
+def run_a0_pack_practice(runtime,manager,pack):
+    """One optional round of immediate retrieval; no progress or score writes."""
+    if __package__:
+        from .a0_pack_practice import A0PackPractice,input_mode,feedback
+    else:
+        from a0_pack_practice import A0PackPractice,input_mode,feedback
+    host=runtime.host
+    try:
+        practice=A0PackPractice(manager.store.course)
+        cards=[(card,input_mode(card,manager.store.capabilities)) for card in practice.cards(pack)]
+    except (ValueError,OSError):
+        host.emit("notice",text="Эта тренировка временно недоступна. Можно продолжить урок.")
+        return
+    if not any(mode is not None for _,mode in cards):
+        host.emit("notice",text="Для этой тренировки нужен письменный ответ. Можно продолжить.")
+        return
+    previous=host.current_task
+    try:
+        for card,mode in cards:
+            if mode is None:
+                continue
+            host.current_task=card.task
+            host.emit("lesson",title="Вспоминаем слова",lines=[],details=[])
+            instruction=("Назови по-английски слово или выражение вместо пропуска." if mode=="speech" else
+                         "Введи по-английски слово или выражение вместо пропуска.")
+            host.emit("task",id=card.task,prompt=instruction,stimulus=card.prompt,
+                      options=[],oral=mode=="speech",has_audio=False)
+            runtime.say(instruction)
+            runtime.say(card.prompt.replace("___","пропуск"))
+            if mode=="speech":
+                sample=runtime.capture({"kind":"conversation"})
+                if not sample or sample.get("confirmed") is not True:
+                    host.emit("notice",text="Запись не подтверждена. Можно вернуться к примерам.")
+                    return
+                value=sample.get("text")
+                reviewed=sample.get("transcript_reviewed") is True
+            else:
+                host.status("thinking")
+                action,value=host.port.ask("answer",("answer","skip"))
+                if action!="answer":
+                    return
+                reviewed=True
+            response=feedback(card,value,source=mode,reviewed=reviewed)
+            if response is None:
+                host.emit("notice",text="Можно вернуться к примерам и продолжить.")
+                return
+            host.emit("feedback",text=response)
+            runtime.say(response)
+        host.emit("notice",text="Можно продолжить.")
+    finally:
+        host.current_task=previous
+
+
 def run_pack(runtime,manager,lesson,*,library=False,catchup=False,closing=False):
     pack=manager.offer(lesson["id"])
     if pack is None:
@@ -102,12 +155,16 @@ def run_pack(runtime,manager,lesson,*,library=False,catchup=False,closing=False)
         a0=getattr(host,"level","A1")=="A0"
         speech_label="Повторить за репетитором" if a0 else "Ответить вслух"
         speaking_prompt=pack.get("speaking_prompt_ru") if a0 else None
+        capabilities=getattr(getattr(manager,"store",None),"capabilities",())
+        practice_available=a0 and bool({"speech_recording","written_response"}&set(capabilities))
         def board(remaining=2):
             options=["Понятно, продолжим","Повторить пример"]
             if remaining:
                 options.insert(1,speech_label)
             if speaking_prompt:
                 options.insert(1,"Ответить самому")
+            if practice_available:
+                options.insert(1,"Проверить себя")
             options.append("Пропустить")
             host.emit("lesson",title=pack["title"],lines=lines,details=[])
             host.emit("task",id=host.current_task,
@@ -137,6 +194,11 @@ def run_pack(runtime,manager,lesson,*,library=False,catchup=False,closing=False)
             action,text=host.port.ask("answer",("answer","skip","replay"))
             if action=="replay" or text=="Повторить пример":
                 say_example(replay=True)
+                continue
+            if text=="Проверить себя" and practice_available and action=="answer":
+                practice_available=False
+                run_a0_pack_practice(runtime,manager,pack)
+                board(remaining)
                 continue
             if text=="Ответить самому" and speaking_prompt and action=="answer":
                 host.emit("lesson",title=pack["title"],lines=[],details=[])

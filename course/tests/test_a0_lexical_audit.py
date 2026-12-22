@@ -40,6 +40,8 @@ class A0LexicalAuditTests(unittest.TestCase):
             "guided_model":50,"typed_cardinal":29,"closing_pack":104,
             "library_pack":223,"cardinal_composition":72,"missing":0})
         self.assertEqual(report["missing_introduction_sense_ids"],[])
+        self.assertEqual(report["initial_pack_retrieval_senses"],327)
+        self.assertEqual(report["initial_pack_written_only_senses"],12)
         self.assertEqual(report["missing_review_bank_sense_ids"],[])
         self.assertFalse(report["independent_mastery_established"])
         self.assertFalse(report["audio_quality_established"])
@@ -50,6 +52,9 @@ class A0LexicalAuditTests(unittest.TestCase):
             if row["introduction_path"] in ("closing_pack","library_pack"):
                 self.assertTrue(row["contextual_written_recall_available"],sid)
                 self.assertTrue(row["pack_id"],sid)
+                self.assertIn(row["initial_pack_retrieval"],("written","speech_or_written"),sid)
+            else:
+                self.assertIsNone(row["initial_pack_retrieval"],sid)
             if sid in exclusions or row["introduction_path"]=="cardinal_composition":
                 self.assertFalse(row["contextual_written_recall_available"],sid)
             if row["introduction_path"]=="cardinal_composition":

@@ -405,7 +405,10 @@ class GuidedAdaptation:
                         or variant is None or not self._usable(variant,exposed)
                         or parse(row["last_at"])>now):
                     continue
-                for skill in source["skills"]:
+                # A form-transfer variant exercises only the construction(s)
+                # it actually binds; it cannot resolve the changed lexical item.
+                transferable=set.intersection(*(set(v) for v in variant["binding"].variants.values()))
+                for skill in source["skills"]&transferable:
                     key=(skill,source["binding"].mode)
                     prior=form_gaps.get(key)
                     if prior is None or (row["last_at"],source_key)>(prior[0]["last_at"],prior[1]["key"]):

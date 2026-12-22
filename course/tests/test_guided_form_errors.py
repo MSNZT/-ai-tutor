@@ -37,6 +37,9 @@ class FormMemoryTests(unittest.TestCase):
         cls.object_route=objects["route_id"]
         cls.contract=SimpleNamespace(bindings={cls.route:bindings,cls.personal_route:bind(cls.personal_steps),
                                                cls.object_route:bind(cls.object_steps)})
+        cls.contract.skills={skill:SimpleNamespace(kind="construction")
+            for route in cls.contract.bindings.values() for binding in route.values()
+            for variants in binding.variants.values() for skill in variants}
         cls.plan=SimpleNamespace(route_id=cls.route,steps=cls.steps,prior_models=[],previous=None)
         foundation_models=[step for _,step in cls.steps.values() if step["kind"]=="model"]
         cls.personal_plan=SimpleNamespace(route_id=cls.personal_route,steps=cls.personal_steps,

@@ -74,9 +74,19 @@ def load_reviews(plan,contract,root):
             raise ValueError("Review must exercise the same construction in a new phrase")
         # Contract and source binding are both pinned. A variant cannot acquire
         # new skills or context. The virtual task never appears in route steps.
-        digest=hashlib.sha256(json.dumps([1,binding.fingerprint,step],sort_keys=True,
+        source_skills=next(iter(binding.variants.values()))
+        # A virtual grammar review may change the noun or colour. It must
+        # not inherit lexical credit from the original response automatically.
+        grammar=tuple(sid for sid in source_skills if contract.skills[sid].kind!="lexical_sense")
+        if not grammar:
+            raise ValueError("Composition review needs a construction skill")
+        variants={step["accept"][0]:grammar}
+        payload=[1,binding.fingerprint,step]
+        if grammar!=source_skills:
+            payload.append({"variants":variants})
+        digest=hashlib.sha256(json.dumps(payload,sort_keys=True,
                                         ensure_ascii=False).encode()).hexdigest()
         result[key]={"step":step,"binding":binding._replace(
-            variants={step["accept"][0]:next(iter(binding.variants.values()))},fingerprint=digest),
+            variants=variants,fingerprint=digest),
             "owner":owner,"lesson":lesson}
     return result
