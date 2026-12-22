@@ -102,6 +102,18 @@ class NetworkTests(unittest.TestCase):
                 self.status(400,"/api/profile",body)
             change.assert_not_called()
 
+    def test_context_review_private_and_blocked_during_lesson(self):
+        body={"action":"next","profile_id":"p"}
+        self.status(401,"/api/vocabulary/context",body,token=None)
+        with patch("course.ui_contextual_recall.action",return_value={"card":None}) as action:
+            self.status(400,"/api/vocabulary/context",body)
+            action.assert_not_called()
+            self.worker.running=False
+            self.status(400,"/api/vocabulary/context",dict(body,rating="good"))
+            action.assert_not_called()
+            self.assertEqual(json.loads(self.request("/api/vocabulary/context",body)),{"card":None})
+            self.assertEqual(action.call_args.kwargs,{"expected":"p","token":None,"answer":None})
+
     def test_only_built_svelte_client_is_public(self):
         self.assertIn(b"Svelte",self.request("/",token=None))
         self.assertIn(b"ready=true",self.request("/ui/assets/main-123.js",token=None))

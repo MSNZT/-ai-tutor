@@ -399,6 +399,16 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(200,recommend(msg["answers"]))
                 if path=="/api/voice":
                     w.upload(int(params["id"][0]),self.body(MAX_PCM),generation=int(params["generation"][0]));return self.reply(200,{"ok":True})
+                if path=="/api/vocabulary/context":
+                    msg=strict_json(self.body(65536))
+                    if not isinstance(msg,dict) or set(msg)-{"action","profile_id","card_id","answer"}:raise ValueError("Invalid contextual recall request")
+                    from course.ui_contextual_recall import action
+                    db=ROOT/"data"/DB_NAME
+                    with w.condition:
+                        if w.running:
+                            raise ValueError("Сначала заверши текущее занятие.")
+                        result=action(db,ROOT/"course",msg.get("action"),expected=msg.get("profile_id"),token=msg.get("card_id"),answer=msg.get("answer"))
+                    return self.reply(200,result)
                 if path=="/api/vocabulary":
                     msg=strict_json(self.body(65536))
                     if not isinstance(msg,dict) or set(msg)-{"action","profile_id","card_id","rating"}:raise ValueError("Invalid vocabulary request")

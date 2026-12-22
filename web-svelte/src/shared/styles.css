@@ -84,3 +84,7 @@ button:active:not(:disabled):not(.dock-mic){transform:scale(.985)}
 .review-actions .review-reveal{grid-column:1/-1}
 .review-skip{justify-self:center;border:0;background:transparent;color:var(--muted);font-size:13px}
 .review-previous{margin:0;padding:10px 12px;font-size:14px;border-left:3px solid var(--accent)}
+
+.context-card h2{font-size:clamp(18px,4.7vw,24px);white-space:pre-line;overflow-wrap:anywhere}
+.context-card .field{text-align:left}
+.review-card [role=status]{display:grid;gap:12px}

@@ -1,4 +1,4 @@
-export type Page='home'|'course'|'talk'|'words'|'review'|'progress'|'profiles'|'settings'|'more';
+export type Page='home'|'course'|'talk'|'words'|'review'|'context-review'|'progress'|'profiles'|'settings'|'more';
 export type ReplyMode='voice'|'text';
 export interface StudyTable {type:'table';columns:{label:string;lang:'en'|'ru'}[];rows:string[][]}
 export interface Assembly {type:'assemble';prompt:string;tiles:{id:number;text:string}[]}
@@ -15,3 +15,5 @@ export interface Preferences {share_transcript:boolean;manual_send:boolean;confi
 export interface Progress {done:number;total:number;label:string;title:string}
 export interface Outcome {title:string;detail:string;profile:string|null;level:string}
 export const defaultPreferences:Preferences={share_transcript:false,manual_send:true,confirm:false,silence_ms:2500,show_text:true,tts_voice:'M1',speech_speed:.95,switch_pause:50};
+
+export interface ContextReview {due:number;total:number;message:string;next_due_at:string|null;card:{id:string;prompt:string;level:string}|null;feedback:{status:'recalled'|'not_confirmed'|'skipped'|'invalid_input';reference?:string}|null}

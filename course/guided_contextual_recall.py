@@ -27,8 +27,8 @@ def binding_hash(task,key):
     return hashlib.sha256(json.dumps([task,key],sort_keys=True,ensure_ascii=False,
                                     separators=(",",":")).encode()).hexdigest()
 
-def select_due(exposure,history,now):
-    """Oldest due first; skip/interruption postpones, but is not a failure."""
+def due_schedule(exposure,history):
+    """Ordered retrieval dates; skips and interruptions are not failures."""
     candidates=[]
     for sid,stamp in exposure.items():
         rows=history.get(sid,[])
@@ -47,9 +47,11 @@ def select_due(exposure,history,now):
             if latest["result"] in (None,"skipped","not_confirmed"):
                 delay=REVIEW_DAYS[0]
         due=last+timedelta(days=delay)
-        if due<=now:
-            candidates.append((due,sid))
-    return min(candidates)[1] if candidates else None
+        candidates.append((due,sid))
+    return sorted(candidates)
+
+def select_due(exposure,history,now):
+    return next((sid for due,sid in due_schedule(exposure,history) if due<=now),None)
 
 def a0_model_recall_exclusions(course):
     """Preserve direct bank scheduling and the authored reception-only core."""
@@ -78,6 +80,48 @@ def _superseded(db,row):
     if retired and row["completed_at"] is None:
         raise ValueError("An active recall cannot use a superseded lexical prompt")
     return bool(retired)
+
+def recall_history(db,course,keys,profile):
+    history={}
+    for row in db.execute("SELECT * FROM guided_contextual_recall WHERE profile=? "
+                          "ORDER BY presented_at,rowid",(profile,)):
+        if _superseded(db,row):
+            continue
+        _validate(course,keys,row)
+        history.setdefault(row["sense_id"],[]).append(row)
+    return history
+
+def retire_pending(db,profile,sid):
+    """A later reservation replaces abandoned offers for this exact sense.
+
+    The original date remains the date of the interruption; a stale client
+    cannot resolve an old opening or change the new card's schedule.
+    Call inside the claiming transaction (or when retiring an obsolete card).
+    """
+    db.execute("UPDATE guided_contextual_recall SET completed_at=presented_at,result='skipped' "
+               "WHERE profile=? AND sense_id=? AND completed_at IS NULL",(profile,sid))
+
+def valid_submission(answer,skip):
+    return (type(skip) is bool and
+            ((skip and answer is None) or
+             (not skip and isinstance(answer,str) and bool(answer.strip())
+              and len(answer)<=300 and bool(re.search(r"[A-Za-z0-9]",answer)))))
+
+def recall_result(reference,answer,skip):
+    if not valid_submission(answer,skip):
+        return {"status":"invalid_input"}
+    if skip:
+        return {"status":"skipped"}
+    if normalize(answer)==normalize(reference):
+        return {"status":"recalled","reference":reference}
+    # Check exact target first: some targets are themselves repair questions.
+    if __package__:
+        from .desktop_lesson import speech_intent
+    else:
+        from desktop_lesson import speech_intent
+    if re.search(r"[А-Яа-яЁё]",answer) or speech_intent(answer) in ("help","skip","replay"):
+        return {"status":"invalid_input"}
+    return {"status":"not_confirmed","reference":reference}
 
 class ContextualRecall:
     def __init__(self,queue):
@@ -167,28 +211,21 @@ class ContextualRecall:
                 return self._public(row) if row["completed_at"] is None else None
             if self.queue._reserved(db,opening,kind="recall"):
                 return None
-            history={}
-            for row in db.execute("SELECT * FROM guided_contextual_recall "
-                                  "WHERE profile=? ORDER BY presented_at,rowid",(self.planner.profile,)):
-                if _superseded(db,row):
-                    continue
-                _validate(self.course,self.keys,row)
-                history.setdefault(row["sense_id"],[]).append(row)
+            history=recall_history(db,self.course,self.keys,self.planner.profile)
             now=self.store._now()
             sid=select_due(self._exposures(db),history,now)
             if sid is None:
                 return None
             task=self.course.review_tasks[sid]
             key=self.keys[task["id"]]
+            retire_pending(db,self.planner.profile,sid)
             db.execute("INSERT INTO guided_contextual_recall VALUES (?,?,?,?,?,?,?,NULL,NULL)",
                        (self.planner.profile,self.planner.plan.route_id,opening,sid,
                         task["id"],binding_hash(task,key),now.isoformat()))
             return self._public(self._current(db,opening))
 
     def resolve(self,lesson,task_id,*,answer=None,skip=False):
-        if (type(skip) is not bool or (skip and answer is not None)
-                or (not skip and (not isinstance(answer,str) or not answer.strip()
-                    or len(answer)>300 or not re.search(r"[A-Za-z0-9]",answer)))):
+        if not valid_submission(answer,skip):
             return {"status":"invalid_input"}
         with self.store._transaction() as db:
             opening=self.queue._opening(db,lesson)
@@ -198,28 +235,15 @@ class ContextualRecall:
             if row is None or row["task_id"]!=task_id or row["completed_at"] is not None:
                 return {"status":"stale"}
             _,key=_validate(self.course,self.keys,row)
-            reference=key["reference"]
-            if not skip and normalize(answer)!=normalize(reference):
-                # A question/help request is not evidence that the learner
-                # failed to recall a word. Check an exact target first: some
-                # A0 expressions are themselves repair questions.
-                if __package__:
-                    from .desktop_lesson import speech_intent
-                else:
-                    from desktop_lesson import speech_intent
-                if re.search(r"[А-Яа-яЁё]",answer) or speech_intent(answer) in ("help","skip","replay"):
-                    return {"status":"invalid_input"}
+            result=recall_result(key["reference"],answer,skip)
+            if result["status"]=="invalid_input":
+                return result
             now=self.store._now()
             if now<datetime.fromisoformat(row["presented_at"]):
                 return {"status":"unavailable"}
-            status=("skipped" if skip else
-                    "recalled" if normalize(answer)==normalize(reference) else "not_confirmed")
             db.execute("UPDATE guided_contextual_recall SET completed_at=?,result=? "
                        "WHERE profile=? AND route_id=? AND opening=?",
-                       (now.isoformat(),status,self.planner.profile,self.planner.plan.route_id,opening))
-            result={"status":status}
-            if not skip:
-                result["reference"]=reference
+                       (now.isoformat(),result["status"],self.planner.profile,self.planner.plan.route_id,opening))
             return result
 
 def recall_snapshot(store,profile):

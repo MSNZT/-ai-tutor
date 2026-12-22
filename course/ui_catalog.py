@@ -48,7 +48,7 @@ def authored_levels(course,level):
         raise ValueError("Для выбранного уровня пока нет учебного маршрута.")
     return levels,registry
 
-def _collect_words(session,profile,level,registry,alignment,vocabulary,packs,words,materials):
+def _collect_words(session,profile,level,registry,alignment,vocabulary,packs,words,materials,*,contextual_only=False):
     """Vocabulary remains profile-wide when the selected route changes."""
     course=session.practice.course
     if profile is None or not any(key[0]==level and (entry["route_id"] in alignment or entry["route_id"] in vocabulary or entry["route_id"] in packs)
@@ -61,7 +61,7 @@ def _collect_words(session,profile,level,registry,alignment,vocabulary,packs,wor
         planner=session.guided_planner(profile,level=level,phase=pid)
         observations,cardinal=planner.vocabulary_observations()
         for row in (exposure_snapshot(planner.plan,observations,alignment)+
-                    vocabulary_snapshot(planner.plan,observations,vocabulary)+cardinal+
+                    vocabulary_snapshot(planner.plan,observations,vocabulary)+([] if contextual_only else cardinal)+
                     GuidedLexicalPacks(planner,packs).exposures()):
             target=row["target"]
             material=course.targets[target]["material_id"]
@@ -76,6 +76,8 @@ def _collect_words(session,profile,level,registry,alignment,vocabulary,packs,wor
                     "translation":sense.get("meaning_ru",""),"status":"introduced",
                     "introduced_at":row["last_exposure_at"],
                     "learning_target":sense.get("learning_target","productive_target")}
+                if contextual_only:
+                    words[target]["route_id"]=planner.plan.route_id
         if planner.pending_reply() or planner.next()["action"]!="guided_route_complete":
             break
 
@@ -85,16 +87,16 @@ def _vocabulary_inputs(course):
     packs={**load_all_packs(course,level="A0"),**load_all_packs(course),**load_all_packs(course,level="A2"),**load_all_packs(course,level="B1"),**load_all_packs(course,level="B2"),**load_all_packs(course,level="C1")}
     return alignment,vocabulary,packs
 
-def _profile_words(session,profile,levels,registry,alignment,vocabulary,packs):
+def _profile_words(session,profile,levels,registry,alignment,vocabulary,packs,*,contextual_only=False):
     words={}; materials={}
     for authored_level in levels:
-        _collect_words(session,profile,authored_level,registry,alignment,vocabulary,packs,words,materials)
+        _collect_words(session,profile,authored_level,registry,alignment,vocabulary,packs,words,materials,contextual_only=contextual_only)
     return words
 
-def vocabulary_for_session(session,profile):
+def vocabulary_for_session(session,profile,*,contextual_only=False):
     course=session.practice.course
     levels,registry=authored_levels(course,"A0")
-    words=_profile_words(session,profile,levels,registry,*_vocabulary_inputs(course))
+    words=_profile_words(session,profile,levels,registry,*_vocabulary_inputs(course),contextual_only=contextual_only)
     return sorted(words.values(),key=lambda x:x["expression"].casefold())
 
 def public_dashboard(db,root,*,level=None):
