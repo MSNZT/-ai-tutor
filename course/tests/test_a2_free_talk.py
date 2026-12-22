@@ -9,17 +9,18 @@ sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
 from free_talk import available
 from free_talk_a1 import DialogueA1,DialogueA2,load_topics
-from ui_catalog import DEFAULT_PROFILE,public_dashboard
+from ui_catalog import public_dashboard
+from guided_test_fixtures import create_ui_profile
 
 class A2TalkTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"test.sqlite"
-        public_dashboard(self.db,ROOT)
         self.session=CourseSession(self.db,ROOT,allow_draft=True)
+        self.profile=create_ui_profile(self.session)
         self.course=self.session.practice.course
-        self.planner=self.session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")
+        self.planner=self.session.guided_planner(self.profile,"A2","a2.phase.01")
 
     def test_scoped_topics_and_no_automatic_unlock(self):
         self.assertEqual(len(load_topics(self.course,"A2")),8)
@@ -47,7 +48,7 @@ class A2TalkTests(unittest.TestCase):
         self.assertFalse(help_turn.finished)
         self.assertTrue(d.respond("Bye").finished)
         self.assertEqual(self.planner.completed(),set())
-        self.assertEqual(self.session.practice.history(DEFAULT_PROFILE),[])
+        self.assertEqual(self.session.practice.history(self.profile),[])
 
     def test_invalid_provider_output_never_advances(self):
         d=DialogueA2(load_topics(self.course,"A2")[0],max_turns=2)

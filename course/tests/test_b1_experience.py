@@ -159,16 +159,16 @@ class B1ExperienceTests(unittest.TestCase):
     def test_synthetic_flow_does_not_award_level(self):
         import tempfile
         from course_session import CourseSession
-        from guided_test_fixtures import complete_step_fixture,positive_judge
+        from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
         from guided_transfer import GuidedTransfer
-        from ui_catalog import DEFAULT_PROFILE,public_dashboard
+        from ui_catalog import public_dashboard
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"b1.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            a2=session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")
+            profile=create_ui_profile(session)
+            a2=session.guided_planner(profile,"A2","a2.phase.01")
             before=a2.history_snapshot()
-            planner=session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.01")
+            planner=session.guided_planner(profile,"B1","b1.phase.01")
             transfer=GuidedTransfer(planner)
             self.assertFalse(transfer.pending())
             from free_talk import available
@@ -200,7 +200,7 @@ class B1ExperienceTests(unittest.TestCase):
             self.assertTrue(transfer.pending())
             self.assertTrue(transfer.skip_all())
             self.assertEqual(a2.history_snapshot(),before)
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.practice.history(profile),[])
             dashboard=public_dashboard(db,ROOT,level="B1")
             self.assertEqual(dashboard["totals"]["completed_steps"],56)
             self.assertEqual(dashboard["totals"]["completed_lessons"],16)

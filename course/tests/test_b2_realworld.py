@@ -10,8 +10,8 @@ from lesson_planner import LessonPlan
 from course_session import CourseSession
 from guided_conversation import grade_conversation
 from guided_transfer import load_transfer,public_task,GuidedTransfer
-from guided_test_fixtures import positive_judge,complete_step_fixture
-from ui_catalog import DEFAULT_PROFILE,public_dashboard
+from guided_test_fixtures import positive_judge,complete_step_fixture,create_ui_profile
+from ui_catalog import public_dashboard
 
 SIDE=json.loads((ROOT/"authoring/lessons/b2_realworld_authoring.json").read_bytes())
 
@@ -62,13 +62,13 @@ class B2RealworldTests(unittest.TestCase):
     def test_all_four_phases_keep_transfer_separate_from_mastery(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"b2.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            prior=session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.01").history_snapshot()
+            profile=create_ui_profile(session)
+            prior=session.guided_planner(profile,"B1","b1.phase.01").history_snapshot()
             counts=[]
             for phase,name in (("01","decisions"),("02","sources"),("03","arguments"),("04","realworld")):
                 side=json.loads((ROOT/f"authoring/lessons/b2_{name}_authoring.json").read_bytes())
-                planner=session.guided_planner(DEFAULT_PROFILE,"B2",f"b2.phase.{phase}")
+                planner=session.guided_planner(profile,"B2",f"b2.phase.{phase}")
                 while True:
                     action=planner.next()
                     if action["action"]=="guided_route_complete":
@@ -96,11 +96,11 @@ class B2RealworldTests(unittest.TestCase):
                         self.assertEqual(transfer.resolve(task["id"],answer=task["answer"])["status"],"demonstrated")
                 self.assertTrue(transfer.skip_all())
             self.assertEqual(counts,[48,58,63,37])
-            self.assertEqual(session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.01").history_snapshot(),prior)
+            self.assertEqual(session.guided_planner(profile,"B1","b1.phase.01").history_snapshot(),prior)
             dashboard=public_dashboard(db,ROOT,level="B2")
             self.assertEqual(dashboard["totals"]["completed_steps"],206)
             self.assertEqual(dashboard["mastery_status"],"not_validated")
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
-            observations=session.snapshot(DEFAULT_PROFILE)["guided_transfer"]
+            self.assertEqual(session.practice.history(profile),[])
+            observations=session.snapshot(profile)["guided_transfer"]
             self.assertTrue(any(x["task_id"]=="b2.transfer.04.combined_sources" and x["result"]=="demonstrated" for x in observations))
             self.assertTrue(all(not x["independent_mastery"] for x in observations))

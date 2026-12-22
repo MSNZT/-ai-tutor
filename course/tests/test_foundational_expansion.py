@@ -52,6 +52,7 @@ class FoundationalExpansionTests(unittest.TestCase):
               "context":"I am a writer. He is an actor.",
               "question":"I am a writer.","items":items}
         manager=Mock()
+        manager.store=SimpleNamespace(course=SimpleNamespace(package=SimpleNamespace(root=ROOT)),capabilities=())
         manager.offer.return_value=pack
         manager.presented.return_value=True
         events=[]
@@ -105,6 +106,7 @@ class FoundationalExpansionTests(unittest.TestCase):
               "speaking_prompt_ru":"Представь, что пишешь книги. Назови свою профессию.",
               "items":[{"expression":"writer","meaning_ru":"писатель","example":"I'm a writer."}]}
         manager=Mock()
+        manager.store=SimpleNamespace(course=SimpleNamespace(package=SimpleNamespace(root=ROOT)),capabilities=())
         manager.offer.return_value=pack
         manager.presented.return_value=True
         replies=iter([("answer","Послушать пример"),("answer","Ответить самому"),

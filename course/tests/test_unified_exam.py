@@ -101,7 +101,15 @@ class UnifiedExamTests(unittest.TestCase):
         self.assertIsNone(report["level_awarded"])
         self.assertTrue(all(r["response_present"] for r in self.s.observation_snapshot("p")))
         assessment=a0_report(self.s,"p",self.course.trajectory["A0"],{})
-        self.assertEqual(assessment["totals"]["initial_candidates"],9)
+        # The legacy nine-item form includes a production-phonology item.
+        # It is kept in the ledger but never counts towards the mobile A0 exit.
+        from a0_assessment import PRACTICE_ONLY
+        practice_only=[r for r in report["items"] if r["outcome_id"] in PRACTICE_ONLY]
+        self.assertEqual(len(practice_only),1)
+        self.assertEqual(assessment["totals"]["initial_candidates"],8)
+        row=next(r for r in assessment["outcomes"] if r["outcome_id"]==practice_only[0]["outcome_id"])
+        self.assertEqual(row["initial"]["state"],"not_assessed")
+        self.assertFalse(row["initial"]["independent_candidate"])
         self.assertEqual(assessment["totals"]["paired_candidates"],0)
         self.assertFalse(assessment["blocked_by_active_attempt"])
         self.assertIsNone(assessment["level_awarded"])

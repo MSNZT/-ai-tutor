@@ -11,9 +11,9 @@ from learning import PracticeCourse
 from lesson_planner import LessonPlan
 from guided_transfer import GuidedTransfer,load_transfer,public_task,grade_writing
 from course_session import CourseSession
-from guided_test_fixtures import complete_step_fixture,positive_judge
+from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
 from free_talk import available
-from ui_catalog import DEFAULT_PROFILE,public_dashboard
+from ui_catalog import public_dashboard
 
 SIDE=json.loads((ROOT/"authoring/lessons/b2_sources_authoring.json").read_bytes())
 FIRST=json.loads((ROOT/"authoring/lessons/b2_decisions_authoring.json").read_bytes())
@@ -68,12 +68,12 @@ class B2SourcesTests(unittest.TestCase):
     def test_full_two_phase_fixture_and_optional_transfer(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"b2.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            b1=session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.01")
+            profile=create_ui_profile(session)
+            b1=session.guided_planner(profile,"B1","b1.phase.01")
             prior=b1.history_snapshot()
             for phase,side in (("b2.phase.01",FIRST),("b2.phase.02",SIDE)):
-                planner=session.guided_planner(DEFAULT_PROFILE,"B2",phase)
+                planner=session.guided_planner(profile,"B2",phase)
                 transfer=GuidedTransfer(planner)
                 self.assertFalse(transfer.pending())
                 seen=set()
@@ -113,7 +113,7 @@ class B2SourcesTests(unittest.TestCase):
                     self.assertTrue(transfer.skip_all())
                     self.assertTrue(all(not row["independent_mastery"] for row in transfer.snapshot()))
             self.assertEqual(b1.history_snapshot(),prior)
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.practice.history(profile),[])
             dash=public_dashboard(db,ROOT,level="B2")
             self.assertEqual(dash["totals"]["completed_steps"],106)
             self.assertEqual(dash["mastery_status"],"not_validated")

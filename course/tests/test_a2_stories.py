@@ -142,19 +142,19 @@ class A2StoriesFlowTests(unittest.TestCase):
         import tempfile
         from course_session import CourseSession
         from lesson_planner import select_guided_phase
-        from guided_test_fixtures import complete_step_fixture,positive_judge
+        from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
         from guided_transfer import GuidedTransfer
-        from ui_catalog import public_dashboard,DEFAULT_PROFILE
+        from ui_catalog import public_dashboard
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"a2-flow.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            a1=session.guided_planner(DEFAULT_PROFILE,"A1","a1.phase.01")
+            profile=create_ui_profile(session)
+            a1=session.guided_planner(profile,"A1","a1.phase.01")
             self.assertTrue(a1.observe("a1_routine.01",transcript="continue",
                                       confirmed=True,source="acknowledgement"))
             before=a1.history_snapshot()
-            self.assertEqual(select_guided_phase(session.practice,DEFAULT_PROFILE,"A2"),"a2.phase.01")
-            planner=session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")
+            self.assertEqual(select_guided_phase(session.practice,profile,"A2"),"a2.phase.01")
+            planner=session.guided_planner(profile,"A2","a2.phase.01")
             self.assertFalse(GuidedTransfer(planner).pending())
             seen=set()
             dialogue_turns=0
@@ -182,7 +182,7 @@ class A2StoriesFlowTests(unittest.TestCase):
             self.assertEqual(dialogue_turns,34)
             self.assertTrue(GuidedTransfer(planner).pending())
             session=CourseSession(db,ROOT,allow_draft=True)
-            reopened=session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")
+            reopened=session.guided_planner(profile,"A2","a2.phase.01")
             transfer=GuidedTransfer(reopened)
             self.assertEqual(reopened.completed(),seen)
             audio=transfer.offer()
@@ -194,8 +194,8 @@ class A2StoriesFlowTests(unittest.TestCase):
             self.assertTrue(transfer.skip_all())
             self.assertFalse(transfer.pending())
             self.assertEqual(reopened.completed(),seen)
-            self.assertEqual(session.guided_planner(DEFAULT_PROFILE,"A1","a1.phase.01").history_snapshot(),before)
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.guided_planner(profile,"A1","a1.phase.01").history_snapshot(),before)
+            self.assertEqual(session.practice.history(profile),[])
             dashboard=public_dashboard(db,ROOT,level="A2")
             self.assertEqual(dashboard["totals"]["completed_steps"],62)
             self.assertEqual(dashboard["totals"]["completed_lessons"],18)

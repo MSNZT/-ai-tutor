@@ -10,8 +10,8 @@ from course_session import CourseSession
 from guided_lexical_packs import GuidedLexicalPacks,LibraryLexicalPacks,load_all_packs,load_packs,library_groups
 from guided_vocabulary import load_vocabulary
 from a1_extension_audit import inventory
-from ui_catalog import public_dashboard,DEFAULT_PROFILE
-from guided_test_fixtures import complete_step_fixture,positive_judge
+from ui_catalog import public_dashboard
+from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
 from test_a2_stories import A2_RESPONSES
 
 class A2VocabularyTests(unittest.TestCase):
@@ -19,10 +19,10 @@ class A2VocabularyTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"test.sqlite"
-        public_dashboard(self.db,ROOT)
         self.session=CourseSession(self.db,ROOT,allow_draft=True)
+        self.profile=create_ui_profile(self.session)
         self.course=self.session.practice.course
-        self.planner=self.session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")
+        self.planner=self.session.guided_planner(self.profile,"A2","a2.phase.01")
 
     def complete_step(self,step):
         if step["kind"]=="conversation":
@@ -85,7 +85,7 @@ class A2VocabularyTests(unittest.TestCase):
         self.assertTrue(explicit_targets)
         self.assertEqual(len(self.planner.completed()),62)
         before=self.planner.completed()
-        groups=library_groups(self.session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.02"),packs)
+        groups=library_groups(self.session.guided_planner(self.profile,"A2","a2.phase.02"),packs)
         self.assertEqual(len(groups),1)
         _,library,choices=groups[0]
         self.assertIn("a2_money",{p["lesson"] for p in choices})
@@ -97,9 +97,9 @@ class A2VocabularyTests(unittest.TestCase):
         after={w["id"] for w in public_dashboard(self.db,ROOT,level="A0")["vocabulary"]}
         self.assertTrue({i["target"] for i in bank["items"]}<=after)
         self.assertEqual(self.planner.completed(),before)
-        self.assertEqual(self.session.practice.history(DEFAULT_PROFILE),[])
+        self.assertEqual(self.session.practice.history(self.profile),[])
         reopened=CourseSession(self.db,ROOT,allow_draft=True)
-        reopened.delete_profile(DEFAULT_PROFILE)
+        reopened.delete_profile(self.profile)
         self.assertEqual(manager.exposures(),[])
 
     def test_receptive_first_cards_have_no_production_direction(self):

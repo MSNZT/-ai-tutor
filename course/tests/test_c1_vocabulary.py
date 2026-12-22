@@ -9,18 +9,18 @@ sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
 from guided_lexical_packs import GuidedLexicalPacks,load_all_packs,load_packs,library_groups
 from a1_extension_audit import inventory
-from guided_test_fixtures import complete_step_fixture,positive_judge
-from ui_catalog import DEFAULT_PROFILE,public_dashboard
+from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
+from ui_catalog import public_dashboard
 
 class C1VocabularyTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"test.sqlite"
-        public_dashboard(self.db,ROOT)
         self.session=CourseSession(self.db,ROOT,allow_draft=True)
+        self.profile=create_ui_profile(self.session)
         self.course=self.session.practice.course
-        self.planner=self.session.guided_planner(DEFAULT_PROFILE,"C1","c1.phase.01")
+        self.planner=self.session.guided_planner(self.profile,"C1","c1.phase.01")
 
     def test_inventory_and_receptive_first_senses(self):
         report=inventory(self.course,"C1")
@@ -56,8 +56,8 @@ class C1VocabularyTests(unittest.TestCase):
         expected={i["target"] for i in pack["items"]}
         self.assertEqual({w["id"] for w in public_dashboard(self.db,ROOT,level="A0")["vocabulary"]},expected)
         self.assertEqual(self.planner.completed(),set())
-        self.assertEqual(self.session.practice.history(DEFAULT_PROFILE),[])
-        snapshot=self.session.snapshot(DEFAULT_PROFILE)
+        self.assertEqual(self.session.practice.history(self.profile),[])
+        snapshot=self.session.snapshot(self.profile)
         self.assertEqual({r["target"] for r in snapshot["guided_lexical_exposure"]},expected)
         self.assertTrue(all(not r["independent_mastery"] for r in snapshot["guided_lexical_exposure"]))
         self.assertEqual(library_groups(self.planner),[])
@@ -89,7 +89,7 @@ class C1VocabularyTests(unittest.TestCase):
             else:
                 complete_step_fixture(self,self.planner,step)
         before=self.planner.completed()
-        groups=library_groups(self.session.guided_planner(DEFAULT_PROFILE,"C1","c1.phase.02"))
+        groups=library_groups(self.session.guided_planner(self.profile,"C1","c1.phase.02"))
         self.assertEqual(len(groups),1)
         _,library,choices=groups[0]
         self.assertIn(lesson,{p["lesson"] for p in choices})
@@ -97,4 +97,4 @@ class C1VocabularyTests(unittest.TestCase):
         self.assertTrue(library.presented(lesson))
         self.assertTrue(library.resolve(lesson,"acknowledged"))
         self.assertEqual(self.planner.completed(),before)
-        self.assertEqual(self.session.practice.history(DEFAULT_PROFILE),[])
+        self.assertEqual(self.session.practice.history(self.profile),[])

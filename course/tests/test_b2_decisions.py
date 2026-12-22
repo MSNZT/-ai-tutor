@@ -14,8 +14,8 @@ from guided_presentation import load_presentation,load_step_presentation
 from free_talk_a1 import DialogueB2,load_topics
 from free_talk import available
 from course_session import CourseSession
-from guided_test_fixtures import complete_step_fixture,positive_judge
-from ui_catalog import DEFAULT_PROFILE,public_dashboard
+from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
+from ui_catalog import public_dashboard
 
 SIDE=json.loads((ROOT/"authoring/lessons/b2_decisions_authoring.json").read_bytes())
 
@@ -66,11 +66,11 @@ class B2DecisionsTests(unittest.TestCase):
     def test_synthetic_route_and_ungraded_conversation(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"b2.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            b1=session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.01")
+            profile=create_ui_profile(session)
+            b1=session.guided_planner(profile,"B1","b1.phase.01")
             prior=b1.history_snapshot()
-            planner=session.guided_planner(DEFAULT_PROFILE,"B2","b2.phase.01")
+            planner=session.guided_planner(profile,"B2","b2.phase.01")
             self.assertEqual(available(planner),((),{}))
             seen=set()
             while True:
@@ -97,7 +97,7 @@ class B2DecisionsTests(unittest.TestCase):
             self.assertEqual(len(seen),48)
             self.assertEqual(planner.completed(),seen)
             self.assertEqual(b1.history_snapshot(),prior)
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.practice.history(profile),[])
             dashboard=public_dashboard(db,ROOT,level="B2")
             self.assertEqual(dashboard["totals"]["completed_steps"],48)
             self.assertEqual(dashboard["mastery_status"],"not_validated")

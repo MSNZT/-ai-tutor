@@ -8,7 +8,8 @@ sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
 from guided_lexical_packs import GuidedLexicalPacks,LibraryLexicalPacks,load_packs,load_all_packs,library_groups
 from guided_vocabulary import load_vocabulary
-from ui_catalog import public_dashboard,DEFAULT_PROFILE
+from ui_catalog import public_dashboard
+from guided_test_fixtures import create_ui_profile
 
 class LexicalPackTests(unittest.TestCase):
     def setUp(self):
@@ -16,7 +17,8 @@ class LexicalPackTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"test.sqlite"
         self.session=CourseSession(self.db,ROOT,allow_draft=True)
-        self.planner=self.session.guided_planner(DEFAULT_PROFILE,"A1","a1.phase.01")
+        self.profile=create_ui_profile(self.session)
+        self.planner=self.session.guided_planner(self.profile,"A1","a1.phase.01")
         self.packs=load_packs(self.session.practice.course)
         self.manager=GuidedLexicalPacks(self.planner,self.packs)
 
@@ -53,17 +55,17 @@ class LexicalPackTests(unittest.TestCase):
         self.assertFalse(self.manager.resolve(lesson,"acknowledged"))
         self.assertIsNone(self.manager.offer(lesson))
         self.assertEqual(self.planner.completed(),set())
-        self.assertEqual(self.session.practice.history(DEFAULT_PROFILE),[])
+        self.assertEqual(self.session.practice.history(self.profile),[])
         exposed={x["target"] for x in self.manager.exposures()}
         self.assertEqual(exposed,{i["target"] for i in pack["items"]})
         dashboard=public_dashboard(self.db,ROOT,level="A1")
         self.assertEqual({w["id"] for w in dashboard["vocabulary"]},exposed)
         self.assertEqual(public_dashboard(self.db,ROOT,level="A0")["vocabulary"],dashboard["vocabulary"])
         reopened=CourseSession(self.db,ROOT,allow_draft=True)
-        self.assertEqual(GuidedLexicalPacks(reopened.guided_planner(DEFAULT_PROFILE,"A1","a1.phase.01")).exposures(),self.manager.exposures())
+        self.assertEqual(GuidedLexicalPacks(reopened.guided_planner(self.profile,"A1","a1.phase.01")).exposures(),self.manager.exposures())
         other=GuidedLexicalPacks(reopened.guided_planner("other","A1","a1.phase.01"))
         self.assertEqual(other.exposures(),[])
-        reopened.delete_profile(DEFAULT_PROFILE)
+        reopened.delete_profile(self.profile)
         self.assertEqual(self.manager.exposures(),[])
 
     def test_skip_and_interrupted_presentation(self):

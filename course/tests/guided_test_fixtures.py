@@ -1,6 +1,13 @@
 """Deterministic guided-route fixtures; not real learner/LLM evidence."""
 from lesson_planner import input_mode
 
+def create_ui_profile(session):
+    """Explicitly create a real profile in an isolated test database."""
+    from ui_profiles import mutate,active_profile
+    # The fixture owns the temporary database; no concurrent clients.
+    mutate(session,"create",name="Тестовый профиль",level="A0")
+    return active_profile(session)
+
 def positive_judge(system,user,schema):
     import json
     payload=json.loads(user)

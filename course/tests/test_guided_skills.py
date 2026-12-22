@@ -330,7 +330,7 @@ class SkillAndReviewTests(unittest.TestCase):
         def emit(event):
             events.append(event)
             if event["event"]=="request":
-                action={"start":"start","guided_answer":"skip"}[event["kind"]]
+                action={"start":"start","guided_answer":"skip","answer":"skip"}[event["kind"]]
                 port.receive({"id":event["id"],"action":action})
         port=DesktopPort([],emit)
         host=DesktopLesson(session,Provider(),IO(),port,profile="p",clock=lambda:self.now)

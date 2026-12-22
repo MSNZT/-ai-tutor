@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course_session import CourseSession
 from lesson_planner import select_guided_phase
-from guided_test_fixtures import complete_step_fixture,positive_judge
-from ui_catalog import public_dashboard,DEFAULT_PROFILE
+from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
+from ui_catalog import public_dashboard
 
 RESPONSES={
     "a1_routine.03":["I make breakfast and read the news.","At seven."],
@@ -49,9 +49,9 @@ class A1SessionFlowTests(unittest.TestCase):
     def test_complete_all_phases_resume_and_preserve_a0(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"a1-flow.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            a0=session.guided_planner(DEFAULT_PROFILE)
+            profile=create_ui_profile(session)
+            a0=session.guided_planner(profile)
             self.assertTrue(a0.observe("greetings.01",transcript="hello",confirmed=True))
             before=public_dashboard(db,ROOT)
             self.assertTrue(before["vocabulary"])
@@ -63,8 +63,8 @@ class A1SessionFlowTests(unittest.TestCase):
                 phase=f"a1.phase.{i:02}"
                 # Reopen at every phase boundary; no level promotion or A0 reset.
                 session=CourseSession(db,ROOT,allow_draft=True)
-                self.assertEqual(select_guided_phase(session.practice,DEFAULT_PROFILE,"A1"),phase)
-                planner=session.guided_planner(DEFAULT_PROFILE,"A1",phase)
+                self.assertEqual(select_guided_phase(session.practice,profile,"A1"),phase)
+                planner=session.guided_planner(profile,"A1",phase)
                 if i==1:
                     self.assertTrue(GuidedLexicalPacks(planner).resolve("a1_routine","skipped"))
                 while True:
@@ -92,8 +92,8 @@ class A1SessionFlowTests(unittest.TestCase):
             self.assertEqual(steps,259)
             self.assertEqual(dialogue_turns,85)
             self.assertTrue(set(RESPONSES)<=seen)
-            self.assertEqual(select_guided_phase(session.practice,DEFAULT_PROFILE,"A1"),"a1.phase.04")
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(select_guided_phase(session.practice,profile,"A1"),"a1.phase.04")
+            self.assertEqual(session.practice.history(profile),[])
             after=public_dashboard(db,ROOT,level="A1")
             self.assertEqual(after["totals"]["completed_steps"],259)
             self.assertEqual(after["totals"]["completed_lessons"],66)
@@ -124,7 +124,7 @@ class A1SessionFlowTests(unittest.TestCase):
             self.assertEqual(sum(w["id"].startswith("sense.en.a1.") for w in complete["vocabulary"]),1024)
             self.assertNotIn("a1_lexical_library",{t["id"] for t in complete["current"]["topics"]})
             self.assertEqual(complete["mastery_status"],"not_validated")
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.practice.history(profile),[])
             self.assertEqual(public_dashboard(db,ROOT)["totals"]["completed_steps"],1)
             self.assertEqual(public_dashboard(db,ROOT)["vocabulary"],complete["vocabulary"])
             from ui_vocabulary import export_tsv

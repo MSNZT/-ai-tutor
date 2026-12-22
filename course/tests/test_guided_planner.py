@@ -80,7 +80,7 @@ class GuidedPlannerTests(unittest.TestCase):
         host=DesktopLesson(self.session,Provider(),io,port,profile="guided",clock=lambda:self.now,hands_free=True)
         host.run()
         self.assertIn("Сегодня научимся здороваться",io.spoken[0])
-        self.assertIn("Давай познакомимся",io.spoken[0])
+        self.assertIn("затем попробуй сам",io.spoken[0])
         self.assertLessEqual(len(io.spoken[0]),160)
         self.assertIn("по-русски",io.spoken[0])
         self.assertTrue(any("Да, это нужная фраза."==x for x in io.spoken))
@@ -217,44 +217,36 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(run.planner.adaptation.difficulty_snapshot(),[])
 
     def test_a0_contextual_pack_only_after_own_lesson(self):
-        run,action,io,events=self.runtime_at("origin.01",[],"a0.phase.02")
+        run,action,io,events=self.runtime_at("identity.01",[],"a0.phase.02")
         planner=run.planner
         manager=run.lexical_packs
-        self.assertEqual(action["lesson"]["id"],"origin")
-        self.assertIn("origin",manager.packs)
-        self.assertIsNone(manager.offer("origin"))
-        self.assertFalse(manager.presented("origin"))
-        while planner.next()["lesson"]["id"]=="origin":
+        self.assertEqual(action["lesson"]["id"],"identity")
+        self.assertIn("identity",manager.packs)
+        self.assertIsNone(manager.offer("identity"))
+        self.assertFalse(manager.presented("identity"))
+        while planner.next()["lesson"]["id"]=="identity":
             self.complete_step_fixture(planner,planner.next()["step"])
         before=planner.completed()
-        pack=manager.offer("origin")
+        pack=manager.offer("identity")
         self.assertIsNotNone(pack)
-        self.assertFalse(manager.resolve("origin","acknowledged"))
-        self.assertTrue(manager.presented("origin"))
-        self.assertTrue(manager.resolve("origin","acknowledged"))
-        self.assertIsNone(manager.offer("origin"))
+        self.assertFalse(manager.resolve("identity","acknowledged"))
+        self.assertTrue(manager.presented("identity"))
+        self.assertTrue(manager.resolve("identity","acknowledged"))
+        self.assertIsNone(manager.offer("identity"))
         self.assertEqual(planner.completed(),before)
         self.assertEqual({row["target"] for row in manager.exposures()},
                          {item["target"] for item in pack["items"]})
 
-    def test_acoustic_hint_uses_authored_model_and_confirmed_recording_only(self):
-        from guided_acoustics import AcousticResult
+
+    def test_spoken_content_never_invokes_an_acoustic_evaluator(self):
         sample={"text":"Hello","confirmed":True,"transcript_reviewed":True,"wav":b"fixture"}
         run,a,io,events=self.runtime_at("greetings.01",[sample])
-        calls=[]
-        def check(target,record):
-            calls.append((target,record["wav"]))
-            return AcousticResult("cue","Попробуй мягче начать звук.")
-        io.assess_guided_pronunciation=check
+        io.assess_guided_pronunciation=lambda *_:self.fail("Acoustic assessment is not supported")
         self.assertTrue(run.step(a["lesson"],a["step"]))
-        self.assertEqual(calls,[("Hello",b"fixture")])
-        self.assertTrue(any(e["event"]=="phoneme" for e in events))
-        self.assertTrue(any("Попробуй мягче" in line for line in io.spoken))
         self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
-        self.assertEqual(run.acoustic_feedback({"kind":"respond"},sample),"")
-        self.assertEqual(run.acoustic_feedback({"kind":"model","cue":"Hi"},
-                                             dict(sample,transcript_reviewed=False)),"")
-        self.assertEqual(len(calls),1)
+        self.assertFalse(any(e["event"]=="phoneme" for e in events))
+        self.assertFalse(run.planner.progress_snapshot()["acoustic_evidence"])
+        self.assertEqual(run.planner.observations()[0]["observation"],"transcript_match")
 
     def test_personal_remediation_reuses_complete_taught_example(self):
         run,a,io,events=self.runtime_at("meet.03",["не знаю","My name is Alex"])
@@ -509,6 +501,10 @@ class GuidedPlannerTests(unittest.TestCase):
                 def evaluate(system,user,schema):
                     import json
                     payload=json.loads(user)
+                    if "question" in payload:
+                        seen.append(payload["question"])
+                        self.assertNotIn("action",schema["properties"])
+                        return json.dumps({"reply":"Можно сказать Hi — привет.","next_action":"resume"})
                     seen.append(payload["learner"])
                     self.assertEqual(payload["response_mode"],"written")
                     return json.dumps({"action":"help","reply":"Можно сказать Hi — привет.",
@@ -918,7 +914,7 @@ class GuidedPlannerTests(unittest.TestCase):
         def emit(event):
             events.append(event)
             if event["event"]=="request":
-                action={"start":"start","provider_error":"retry_request"}[event["kind"]]
+                action={"start":"start","answer":"skip","provider_error":"retry_request"}[event["kind"]]
                 port.receive({"id":event["id"],"action":action})
         port.emit=emit
         # The previous fixture did not attach the real reporter, hiding
@@ -1082,14 +1078,15 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertEqual(run.planner.next()["step"]["id"],"greetings.04")
         self.assertTrue(next(r for r in run.planner.observations() if r["step_id"]=="greetings.03")["assisted"])
 
-    def test_wrong_model_gets_actual_target_and_not_full_instruction_restart(self):
+
+    def test_wrong_short_model_replays_without_acoustic_claim_or_provider(self):
         run,a,io,events=self.runtime_at("greetings.01",["How","Hello"])
-        import json
-        run.host.provider.evaluate=lambda *_:json.dumps({"action":"correct","reply":"How — другое слово. Повтори за мной: Hello.","evidence":"How","next_action":"retry"})
+        run.host.provider.evaluate=lambda *_:self.fail("Short imitation retry is local")
         self.assertTrue(run.step(a["lesson"],a["step"]))
-        self.assertTrue(any("How" in line and "Повтори за мной: Hello" in line for line in io.spoken))
-        self.assertEqual(io.spoken.count("Hello"),1)
-        self.assertTrue(any(e.get("event")=="notice" and "How" in e.get("text","") for e in events))
+        self.assertEqual(io.spoken.count("Hello"),2)
+        self.assertTrue(any("сверить повторение" in line or "именно эту фразу" in line for line in io.spoken))
+        self.assertEqual(len([e for e in events if e["event"]=="task"]),1)
+        self.assertFalse(any(e["event"]=="phoneme" for e in events))
 
     def test_forgotten_greeting_gets_support_not_mismatch(self):
         for phrase in ("я не помню как","забыл, как сказать","не могу вспомнить","подскажи, пожалуйста"):
@@ -1112,11 +1109,10 @@ class GuidedPlannerTests(unittest.TestCase):
         def evaluate(system,user,schema):
             payload=json.loads(user)
             calls.append(payload)
-            self.assertEqual(payload["learner"],question)
-            self.assertIn("action",schema["properties"])
+            self.assertEqual(payload["question"],question)
+            self.assertNotIn("action",schema["properties"])
             self.assertNotIn(a["step"]["id"],run.planner.completed())
-            return json.dumps({"action":"help","reply":explanation,"evidence":question,
-                               "next_action":"replay","practice_index":-1},ensure_ascii=False)
+            return json.dumps({"reply":explanation,"next_action":"replay"},ensure_ascii=False)
         run.host.provider.evaluate=evaluate
         self.assertTrue(run.step(a["lesson"],a["step"]))
         self.assertEqual(len(calls),1)
@@ -1143,26 +1139,36 @@ class GuidedPlannerTests(unittest.TestCase):
                 port.receive({"id":event["id"],"action":"start"})
         port.emit=emit
         run.run()
-        self.assertIn("2 из 6 заданий",io.spoken[0])
-        self.assertIn("поздороваемся в коротком диалоге",io.spoken[0])
+        self.assertIn("Продолжим с того места",io.spoken[0])
         self.assertNotIn("Hello",io.spoken[0])
-        self.assertNotIn("с того места",io.spoken[0])
+        progress=next(e for e in events if e["event"]=="guided_progress")
+        self.assertEqual((progress["lesson_completed"],progress["lesson_total"]),(2,6))
+        self.assertEqual(next(e["id"] for e in events if e["event"]=="task"),"task.guided.greetings.03")
         self.assertEqual(run.planner.next()["lesson"]["id"],"name")
 
+
     def test_automatic_mismatch_gets_actual_transcript_review(self):
-        run,a,io,events=self.runtime_at("greetings.01",[{"text":"yellow","confirmed":True,"transcript_reviewed":False}])
+        run,a,io,events=self.runtime_at("greetings.03",[{"text":"yellow","confirmed":True,"transcript_reviewed":False}])
         port=run.host.port
-        original_emit=port.emit
         def emit(m):
-            original_emit(m)
+            events.append(m)
             if m["event"]=="request":
                 self.assertEqual(m["kind"],"confirm")
                 self.assertEqual(m["text"],"yellow")
                 port.receive({"id":m["id"],"action":"confirm","text":"hello"})
         port.emit=emit
         self.assertTrue(run.step(a["lesson"],a["step"]))
-        self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.04")
         self.assertFalse(any("Распознал другую фразу" in str(e) for e in events))
+
+    def test_automatic_short_imitation_mismatch_does_not_prompt_confirmation(self):
+        run,a,io,events=self.runtime_at("greetings.01",[
+            {"text":"yellow","confirmed":True,"transcript_reviewed":False},"Hello"])
+        run.host.provider.evaluate=lambda *_:self.fail("No semantic call for ambiguous short imitation")
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertFalse(any(e.get("kind")=="confirm" for e in events))
+        self.assertFalse(run.planner.adaptation.difficulty_snapshot())
+        self.assertEqual(run.planner.next()["step"]["id"],"greetings.02")
 
     def test_dynamic_dialogue_contract_reuses_formative_cases_not_transfer_tests(self):
         from guided_conversation import validate_step,confirmed_history
@@ -1689,43 +1695,45 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertFalse(run.step(a["lesson"],a["step"]))
         self.assertEqual(run.planner.pedagogical_memory.dialogue_history(a["step"]["id"],1),{})
 
-    def test_phonetic_memory_requires_two_reviewed_distinct_cues_and_never_grades(self):
-        from guided_acoustics import AcousticResult,CUES
-        sample={"text":"West","confirmed":True,"transcript_reviewed":True}
-        run,a,io,_=self.runtime_at("hear_w_v.02",[sample],"a0.phase.03")
+
+    def test_phonetic_rehearsal_replays_without_microphone_or_skill_credit(self):
+        run,a,io,events=self.runtime_at("hear_w_v.02",[],"a0.phase.03")
         p=run.planner
-        first=AcousticResult("cue","Возможное отличие.",("W","EH","S","T"),("V","EH","S","T"))
-        io.assess_guided_pronunciation=lambda *_:first
+        io.capture=lambda:self.fail("Pronunciation practice must not use a microphone")
+        io.assess_guided_pronunciation=lambda *_:self.fail("No acoustic assessment")
+        before=p.progress_snapshot()
+        skill_before=self.session.snapshot("guided")["guided_skill_observations"]
+        from desktop_protocol import SessionControl
+        port=run.host.port
+        def stop(event):
+            if event["event"]=="request":
+                self.assertEqual(event["kind"],"pronunciation_repeat")
+                port.receive({"id":event["id"],"action":"stop"})
+        port.emit=stop
+        with self.assertRaises(SessionControl) as stopped:
+            run.step(a["lesson"],a["step"])
+        self.assertEqual(stopped.exception.reason,"finished")
+        self.assertEqual(p.next()["step"]["id"],a["step"]["id"])
+        self.assertEqual(p.progress_snapshot()["completed_steps"],before["completed_steps"])
+        io.spoken.clear()
+        run=GuidedDesktopLesson(run.host)
+        p=run.planner
+        choices=iter(("replay","continue"))
+        def emit(event):
+            events.append(event)
+            if event["event"]=="request":
+                self.assertEqual(event["kind"],"pronunciation_repeat")
+                port.receive({"id":event["id"],"action":next(choices)})
+        port.emit=emit
         self.assertTrue(run.step(a["lesson"],a["step"]))
-        self.assertTrue(p.phonetic_memory.record("hear_w_v.02",first))  # Idempotent.
-        while p.next()["step"]["id"]!="say_contrasts.03":
-            self.complete_step_fixture(p,p.next()["step"])
-        self.assertIsNone(p.phonetic_memory.reminder("say_contrasts.03"))
-        self.assertTrue(p.observe("say_contrasts.03",transcript="West, vest",confirmed=True,
-                                  transcript_reviewed=True))
-        second=AcousticResult("cue","Возможное отличие.",("W","EH","S","T","V","EH","S","T"),
-                              ("V","EH","S","T","V","EH","S","T"))
-        self.assertFalse(p.phonetic_memory.record("say_contrasts.03",AcousticResult("uncertain","")))
-        self.assertTrue(p.phonetic_memory.record("say_contrasts.03",second))
-        while p.next()["step"]["id"]!="say_contrasts.05":
-            self.complete_step_fixture(p,p.next()["step"])
-        a=p.next()
-        self.assertEqual(p.phonetic_memory.reminder(a["step"]["id"]),("W",CUES["W"]))
-        self.assertIsNone(p.phonetic_memory.reminder(a["step"]["id"],already_reminded={"W"}))
-        restarted=GuidedDesktopLesson(run.host)
-        io.responses=[{"text":"Vest, west","confirmed":True,"transcript_reviewed":True}]
-        io.assess_guided_pronunciation=lambda *_:AcousticResult("uncertain","Неясно.")
-        self.assertTrue(restarted.step(a["lesson"],a["step"]))
-        self.assertTrue(any(CUES["W"] in line for line in io.spoken))
+        self.assertEqual(io.spoken.count(a["step"]["cue"]),2)
         row=next(r for r in p.observations() if r["step_id"]==a["step"]["id"])
-        self.assertTrue(row["assisted"])
-        self.assertEqual(p.next()["step"]["id"],"say_contrasts.06")
-        with p.store._connection() as db:
-            rows=db.execute("SELECT expected_phone,observed_phone FROM guided_acoustic_cues WHERE profile='guided'").fetchall()
-            self.assertEqual([tuple(r) for r in rows],[("W","V"),("W","V")])
-        self.session.delete_profile("guided")
-        with p.store._connection() as db:
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM guided_acoustic_cues WHERE profile='guided'").fetchone()[0],0)
+        self.assertEqual(row["source"],"acknowledgement")
+        self.assertEqual(row["observation"],"acknowledged")
+        self.assertEqual(p.progress_snapshot()["completed_steps"],before["completed_steps"]+1)
+        self.assertEqual(self.session.snapshot("guided")["guided_skill_observations"],skill_before)
+        self.assertFalse(any(e["event"]=="phoneme" for e in events))
+        self.assertFalse(p.progress_snapshot()["acoustic_evidence"])
 
     def test_correct_feedback_is_audible_and_alternatives_are_authored(self):
         run,a,io,events=self.runtime_at("greetings.03",["Hi"])
@@ -2343,8 +2351,9 @@ class GuidedPlannerTests(unittest.TestCase):
         run,a,io,events=self.runtime_at("greetings.03",["а так говорят по телефону","Hello"])
         def evaluate(system,user,schema):
             x=json.loads(user)
-            self.assertEqual(x["learner"],"а так говорят по телефону")
-            return json.dumps({"action":"help","reply":"Да, Hello подходит и для разговора по телефону. А теперь поздоровайся со мной.","evidence":x["learner"]},ensure_ascii=False)
+            self.assertEqual(x["question"],"а так говорят по телефону")
+            self.assertNotIn("action",schema["properties"])
+            return json.dumps({"reply":"Да, Hello подходит и для разговора по телефону. А теперь поздоровайся со мной.","next_action":"resume"},ensure_ascii=False)
         run.host.provider.evaluate=evaluate
         self.assertTrue(run.step(a["lesson"],a["step"]))
         self.assertTrue(any("по телефону" in x for x in io.spoken))
@@ -2353,7 +2362,7 @@ class GuidedPlannerTests(unittest.TestCase):
 
     def test_clarification_is_not_a_completed_answer(self):
         import json
-        run,a,io,events=self.runtime_at("yesno.05",["не уверен что понял вопрос","Yes","Yes"])
+        run,a,io,events=self.runtime_at("yesno.05",["I am not sure","Yes","Yes"])
         calls=[]
         def evaluate(system,user,schema):
             x=json.loads(user);calls.append(x)
@@ -2374,7 +2383,7 @@ class GuidedPlannerTests(unittest.TestCase):
 
     def test_tutor_extra_practice_returns_to_original_task_without_extra_credit(self):
         import json
-        run,a,io,events=self.runtime_at("greetings.03",["я не помню как","я всё ещё не помню","Hello","Hello"])
+        run,a,io,events=self.runtime_at("greetings.03",["я не помню как","I still cannot remember","Hello","Hello"])
         calls=[]
         def evaluate(system,user,schema):
             x=json.loads(user);calls.append(x)
@@ -2511,7 +2520,7 @@ class GuidedPlannerTests(unittest.TestCase):
         run.host.provider.evaluate=evaluate
         self.assertTrue(run.step(a["lesson"],a["step"]))
         self.assertEqual(len(calls),1)
-        self.assertTrue(any("Не удалось получить пояснение" in line for line in io.spoken))
+        self.assertTrue(any("не удалось получить ответ на вопрос" in line.casefold() for line in io.spoken))
         self.assertEqual(run.planner.next()["step"]["id"],"greetings.04")
         self.assertFalse(any(row["verified_mismatch_count"] for row in run.planner.adaptation.difficulty_snapshot()))
         self.assertFalse(next(r for r in run.planner.observations() if r["step_id"]=="greetings.03")["assisted"])

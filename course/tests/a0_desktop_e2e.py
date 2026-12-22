@@ -72,6 +72,10 @@ class DesktopHarness:
             action,value="skip",""
         elif kind=="teaching":
             action,value="continue",""
+        elif kind=="pronunciation_repeat":
+            step_id=self.current.removeprefix("task.guided.")
+            self.test.assertEqual(self.planner.skill_bindings[step_id].mode,"phonetic_rehearsal")
+            action,value="continue",""
         elif kind=="answer" and ((self.current or "").startswith("task.lexical.") or
                 self.current in {t["id"] for t in self.session.practice.course.review_tasks.values()}):
             # Route coverage skips optional vocabulary offers. Pack playback
@@ -100,6 +104,9 @@ class DesktopHarness:
     def capture(self):
         step_id=self.current.removeprefix("task.guided.")
         step=self.planner.plan.steps[step_id][1]
+        binding=self.planner.skill_bindings.get(step_id)
+        self.test.assertFalse(binding is not None and binding.mode=="phonetic_rehearsal",
+                              "Pronunciation rehearsal must never capture audio")
         if step["kind"]=="conversation":
             responses=dialogue_responses(step)
             value=responses[self.dialogue_index]
@@ -139,6 +146,7 @@ class A0EndToEnd(unittest.TestCase):
     def test_all_authored_lessons_via_desktop(self):
         profile="full-a0"
         counts=Counter()
+        phonetic_rehearsals=0
         phase_reports=[]
         seen=set()
         for phase in PHASES:
@@ -179,6 +187,13 @@ class A0EndToEnd(unittest.TestCase):
                         self.assertIn(step["cue"],h.spoken)
                     if step["kind"]=="conversation":
                         self.assertIn(sid,h.answers)
+                    binding=planner.skill_bindings.get(sid)
+                    if binding is not None and binding.mode=="phonetic_rehearsal":
+                        phonetic_rehearsals+=1
+                        self.assertNotIn(sid,h.answers)
+                        row=next(row for row in rows if row["step_id"]==sid)
+                        self.assertEqual(row["source"],"acknowledgement")
+                        self.assertEqual(row["observation"],"acknowledged")
                 log=[json.loads(line) for line in path.read_text().splitlines()]
                 completed=[r["task_id"].removeprefix("task.guided.") for r in log
                            if r.get("stage")=="guided_step" and r.get("status")=="completed"]
@@ -197,7 +212,8 @@ class A0EndToEnd(unittest.TestCase):
                                   "step_kinds":dict(phase_counts)})
         self.assertEqual(sum(r["lessons"] for r in phase_reports),94)
         self.assertEqual(len(seen),593)
-        self.assertEqual(counts,Counter({"model":240,"respond":57,"recall":84,"personal":5,
+        self.assertEqual(phonetic_rehearsals,26)
+        self.assertEqual(counts,Counter({"model":240,"respond":53,"recall":88,"personal":5,
                                         "study":36,"listen_choice":88,"number":15,"dictation":6,
                                         "read_choice":40,"write":9,"conversation":13}))
         self.assertEqual(self.session.practice.history(profile),[])
@@ -208,7 +224,7 @@ class A0EndToEnd(unittest.TestCase):
         self.assertEqual(other.next()["step"]["id"],"greetings.01")
         result={"scope":"simulated_desktop_transport_not_real_audio_or_learner",
                 "phases":phase_reports,"step_kinds":dict(counts),"lessons":94,
-                "completed_steps":593,"acoustic_credit":0,"level_awarded":None,
+                "completed_steps":593,"phonetic_rehearsals":phonetic_rehearsals,"acoustic_credit":0,"level_awarded":None,
                 "independent_practice_attempts":0}
         print("A0_E2E_SUMMARY="+json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
         output=os.environ.get("A0_E2E_REPORT")

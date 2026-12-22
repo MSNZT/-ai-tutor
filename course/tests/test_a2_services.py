@@ -172,23 +172,23 @@ class A2ServicesFlowTests(unittest.TestCase):
         import tempfile
         from course_session import CourseSession
         from lesson_planner import select_guided_phase
-        from guided_test_fixtures import complete_step_fixture,positive_judge
+        from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
         from guided_transfer import GuidedTransfer
-        from ui_catalog import public_dashboard,DEFAULT_PROFILE
+        from ui_catalog import public_dashboard
         from test_a2_stories import A2_RESPONSES
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"services.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
-            self.assertEqual(select_guided_phase(session.practice,DEFAULT_PROFILE,"A2"),"a2.phase.01")
+            profile=create_ui_profile(session)
+            self.assertEqual(select_guided_phase(session.practice,profile,"A2"),"a2.phase.01")
             with self.assertRaisesRegex(ValueError,"prerequisite"):
-                session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.02").next()
+                session.guided_planner(profile,"A2","a2.phase.02").next()
             total_turns=0
             closures=0
             snapshots=[]
             for phase,responses,expected in (("a2.phase.01",A2_RESPONSES,62),
                                              ("a2.phase.02",RESPONSES,63)):
-                planner=session.guided_planner(DEFAULT_PROFILE,"A2",phase)
+                planner=session.guided_planner(profile,"A2",phase)
                 transfer=GuidedTransfer(planner)
                 self.assertFalse(transfer.pending())
                 seen=set()
@@ -228,9 +228,9 @@ class A2ServicesFlowTests(unittest.TestCase):
                 session=CourseSession(db,ROOT,allow_draft=True)
             self.assertEqual(total_turns,75)
             self.assertEqual(closures,5)
-            self.assertEqual(GuidedTransfer(session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.01")).snapshot(),snapshots[0])
-            self.assertEqual(GuidedTransfer(session.guided_planner(DEFAULT_PROFILE,"A2","a2.phase.02")).snapshot(),snapshots[1])
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(GuidedTransfer(session.guided_planner(profile,"A2","a2.phase.01")).snapshot(),snapshots[0])
+            self.assertEqual(GuidedTransfer(session.guided_planner(profile,"A2","a2.phase.02")).snapshot(),snapshots[1])
+            self.assertEqual(session.practice.history(profile),[])
             dashboard=public_dashboard(db,ROOT,level="A2")
             self.assertEqual(dashboard["totals"]["completed_steps"],125)
             self.assertEqual(dashboard["totals"]["completed_lessons"],37)

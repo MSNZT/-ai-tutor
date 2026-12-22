@@ -165,18 +165,18 @@ class B1SolutionsTests(unittest.TestCase):
     def test_two_phase_flow_no_mastery_award(self):
         import tempfile
         from course_session import CourseSession
-        from guided_test_fixtures import complete_step_fixture,positive_judge
+        from guided_test_fixtures import complete_step_fixture,positive_judge,create_ui_profile
         from guided_transfer import GuidedTransfer
-        from ui_catalog import DEFAULT_PROFILE,public_dashboard
+        from ui_catalog import public_dashboard
         from test_b1_experience import RESPONSES as FIRST
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"b1.sqlite"
-            public_dashboard(db,ROOT)
             session=CourseSession(db,ROOT,allow_draft=True)
+            profile=create_ui_profile(session)
             with self.assertRaisesRegex(ValueError,"prerequisite"):
-                session.guided_planner(DEFAULT_PROFILE,"B1","b1.phase.02").next()
+                session.guided_planner(profile,"B1","b1.phase.02").next()
             for phase,responses,expected in (("b1.phase.01",FIRST,56),("b1.phase.02",RESPONSES,64)):
-                planner=session.guided_planner(DEFAULT_PROFILE,"B1",phase)
+                planner=session.guided_planner(profile,"B1",phase)
                 transfer=GuidedTransfer(planner)
                 self.assertFalse(transfer.pending())
                 seen=set()
@@ -205,7 +205,7 @@ class B1SolutionsTests(unittest.TestCase):
                 self.assertEqual(planner.completed(),seen)
                 self.assertTrue(transfer.pending())
                 self.assertTrue(transfer.skip_all())
-            self.assertEqual(session.practice.history(DEFAULT_PROFILE),[])
+            self.assertEqual(session.practice.history(profile),[])
             dashboard=public_dashboard(db,ROOT,level="B1")
             self.assertEqual(dashboard["totals"]["completed_steps"],120)
             self.assertEqual(dashboard["totals"]["completed_lessons"],35)

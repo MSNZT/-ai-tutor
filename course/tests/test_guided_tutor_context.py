@@ -30,8 +30,10 @@ class TutorContextTests(unittest.TestCase):
         self.assertEqual(self.payload["recent_completed"][0]["id"],"greetings.01")
     def test_bounded_context(self):
         c=TutorContext()
-        for i in range(40):c.add("learner",str(i)+"x"*1000)
-        self.assertEqual(len(c.turns),12)
+        for i in range(100):c.add("learner",str(i)+"x"*1000)
+        self.assertEqual(len(c.turns),64)
+        self.assertEqual(len(c.turn_steps),64)
+        self.assertLessEqual(sum(len(t["text"]) for t in c.snapshot()["earlier_dialogue"]),6000)
         self.assertEqual(len(c.snapshot()["recent_dialogue"]),8)
         self.assertEqual(len(c.turns[0]["text"]),500)
     def test_help_cannot_be_accepted_as_alternative(self):
@@ -98,7 +100,8 @@ class TutorContextTests(unittest.TestCase):
         self.assertEqual(call("```json\n"+raw+"\n```")["reply"],reply)
         for invalid in ("prefix "+raw,'{"reply":"Первый","reply":"Второй"}',
                         "```json\n"+raw+"\n```\n"+raw):
-            self.assertIn("Не удалось",call(invalid)["reply"])
+            self.assertTrue(call(invalid)["support_unavailable"])
+            self.assertIn("не удалось",call(invalid)["reply"].casefold())
 
     def test_fixed_role_age_veto_handles_self_correction_without_extra_inference(self):
         from guided_tutor import fixed_age_conflict
