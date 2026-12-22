@@ -242,10 +242,8 @@ class VoiceBranchIO:
         """Use the accepted recording and an authored target, never ASR as target."""
         if os.environ.get("AI_TUTOR_EXPERIMENTAL_PHONETICS","0")!="1":
             return None
-        from course.guided_acoustics import AcousticResult, PHONES, BLANK, MODEL_SHA256, supports, assess
-        if not supports(target) or sample.get("confirmed") is not True:
-            return None
-        if sample.get("transcript_reviewed") is not True:
+        from course.guided_acoustics import AcousticResult, PHONES, BLANK, MODEL_SHA256, eligible_sample, assess
+        if not eligible_sample(target,sample):
             return None
         engine=self.io.pronunciation
         if os.environ.get("AI_TUTOR_PRONUNCIATION","1")=="0" or engine.failed or not engine.path.is_file():

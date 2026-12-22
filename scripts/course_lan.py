@@ -109,8 +109,14 @@ class Worker:
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
             if mode=="replay":args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
-            assets=ROOT/"data/course-beta-audio45"
-            if (assets/"reviewed.json").is_file():args.extend(["--asset-root",str(assets),"--reviewed-index",str(assets/"reviewed.json")])
+            # New A0 Supertonic candidates are not admitted until a separate
+            # reviewer exports reviewed.json. Keep the existing legacy path
+            # as a fallback; never load the unreviewed candidate index.
+            audio_roots=(ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45") if level=="A0" else (ROOT/"data/course-beta-audio45",)
+            for assets in audio_roots:
+                if (assets/"reviewed.json").is_file():
+                    args.extend(["--asset-root",str(assets),"--reviewed-index",str(assets/"reviewed.json")])
+                    break
             self.events.clear();self.seq=0;self.request=None;self.generation+=1
             lease=None
             try:

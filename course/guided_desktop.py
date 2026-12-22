@@ -350,9 +350,20 @@ class GuidedDesktopLesson:
         h.port.checkpoint()
 
     def acoustic_feedback(self,step,sample):
-        # Only imitation of an explicit, authored target; not free replies,
-        # questions, recognition results or written rehearsal.
-        if step["kind"]!="model" or sample.get("transcript_reviewed") is not True:
+        # Independent phone analysis of actual PCM, only after an exact
+        # model imitation. Auto-confirmed transcripts in authored phonetic
+        # drills may yield a transient cue; never force transcript review.
+        if step["kind"]!="model":
+            return ""
+        if __package__:
+            from .guided_acoustics import eligible_sample
+        else:
+            from guided_acoustics import eligible_sample
+        if not eligible_sample(step["cue"],sample):
+            return ""
+        reviewed=sample["transcript_reviewed"]
+        binding=getattr(self.planner,"skill_bindings",{}).get(step["id"])
+        if not reviewed and (binding is None or binding.mode!="phonetic_rehearsal"):
             return ""
         check=getattr(self.host.io,"assess_guided_pronunciation",None)
         if check is None:return ""
@@ -369,7 +380,7 @@ class GuidedDesktopLesson:
                 self.host.emit("phoneme",text=result.text)
                 self.acoustic_unavailable_notified=True
             return ""
-        if result.status=="cue":
+        if result.status=="cue" and reviewed:
             self.planner.phonetic_memory.record(step["id"],result)
         self.host.emit("phoneme",text=result.text)
         # One short advisory in the same response, no forced retry or grading.

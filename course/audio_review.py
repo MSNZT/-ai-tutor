@@ -147,6 +147,10 @@ def main():
     batch=sub.add_parser("review-phase")
     batch.add_argument("phase")
     batch.add_argument("--reviewer",required=True)
+    level_batch=sub.add_parser("review-level")
+    level_batch.add_argument("level",choices=("A0","A1","A2","B1","B2","C1"))
+    level_batch.add_argument("--scope",required=True,choices=("practice","diagnostic","all"))
+    level_batch.add_argument("--reviewer",required=True)
     exp=sub.add_parser("export")
     exp.add_argument("--level")
     exp.add_argument("--practice-phase")
@@ -162,6 +166,17 @@ def main():
         import subprocess
         if args.command=="review-phase":
             rows=w.list(phase=args.phase)
+            missing=[r["clip_id"] for r in rows if r["status"]=="missing"]
+            if missing:
+                print("Missing candidates:",", ".join(missing))
+                return 1
+            ids=[r["clip_id"] for r in rows if r["status"]!="passed"]
+        elif args.command=="review-level":
+            rows=w.list(level=args.level)
+            rows=[r for r in rows if args.scope=="all" or
+                  (r["source_kind"] in ("audio_unit","integrated"))==(args.scope=="practice")]
+            if not rows:
+                raise ValueError("No clips in selected review scope")
             missing=[r["clip_id"] for r in rows if r["status"]=="missing"]
             if missing:
                 print("Missing candidates:",", ".join(missing))

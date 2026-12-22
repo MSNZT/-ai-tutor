@@ -88,6 +88,25 @@ def target_key(text):
 def supports(text):
     return isinstance(text,str) and target_key(text) in REFERENCES
 
+def eligible_sample(target,sample):
+    """Confirmed exact imitation, not a written turn or ASR recovered guess.
+
+    Explicit transcript review is not an acoustic prerequisite. Exact
+    automatic transcripts can yield transient formative feedback, never a
+    persisted contrast observation without explicit review.
+    """
+    if (not supports(target) or not isinstance(sample,dict)
+            or sample.get("confirmed") is not True
+            or type(sample.get("transcript_reviewed")) is not bool
+            or sample.get("input_mode") in ("written","question")
+            or not isinstance(sample.get("text"),str)
+            or not isinstance(sample.get("wav"),bytes)
+            or not sample["wav"]):
+        return False
+    if sample.get("stt_mask_recovered") and not sample["transcript_reviewed"]:
+        return False
+    return target_key(sample["text"])==target_key(target)
+
 def logsum(values):
     # The forward pass supplies generators: consume exactly once, then reuse.
     values=tuple(values)

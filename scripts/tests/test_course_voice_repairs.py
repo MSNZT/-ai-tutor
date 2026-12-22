@@ -93,11 +93,16 @@ class VoiceRepairTests(unittest.TestCase):
             engine=SimpleNamespace(path=path,failed=False,session=None,session_factory=lambda _:Session())
             engine.release=lambda:setattr(engine,"session",None)
             io=SimpleNamespace(io=SimpleNamespace(pronunciation=engine),measure=lambda stage,op:op())
-            sample={"wav":wav_bytes(pcm16(audio()).tobytes()),"confirmed":True,"transcript_reviewed":True}
+            sample={"wav":wav_bytes(pcm16(audio()).tobytes()),"confirmed":True,"transcript_reviewed":True,"text":"Bye."}
             fixture=modules(PHONES=PHONES[:41],BLANK=BLANK,SHA256=MODEL_SHA256,
                             normalize_audio=lambda x:x.astype(np.float64))
             with patch.dict(sys.modules,fixture),patch.dict("os.environ",{"AI_TUTOR_PRONUNCIATION":"1","AI_TUTOR_EXPERIMENTAL_PHONETICS":"1"}):
                 result=VoiceBranchIO.assess_guided_pronunciation(io,"Bye",sample)
+                automatic=VoiceBranchIO.assess_guided_pronunciation(io,"Bye",{**sample,"transcript_reviewed":False})
+                self.assertEqual(automatic.status,"match")
+                self.assertIsNone(VoiceBranchIO.assess_guided_pronunciation(io,"Bye",
+                    {**sample,"transcript_reviewed":False,"stt_mask_recovered":True}))
+                self.assertIsNone(VoiceBranchIO.assess_guided_pronunciation(io,"Bye",{**sample,"text":"Hi."}))
             self.assertEqual(result.status,"match")
             self.assertFalse(engine.failed)
             self.assertIsNone(engine.session)
