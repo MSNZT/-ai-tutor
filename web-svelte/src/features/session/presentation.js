@@ -92,3 +92,28 @@ export function openingRequestPolicy(kind){
   if(kind==="provider_error")return "recover";
   return "stop"; // An answer/capture before opening audio is a protocol failure.
 }
+
+// Keep consecutive pieces of one explanation together, bounded by the
+// current task/committed learner turn. History retains the original events.
+/** @param {string[]} messages @param {string} text */
+export function appendTutorMessage(messages,text){
+  if(!text.trim()||messages.at(-1)===text)return messages;
+  return [...messages.slice(-7),text]
+}
+const normalizePublic=value=>value.replace(/\s+/g,' ').trim();
+/** @param {string} container @param {string} text */
+export function containsPublicText(container,text){
+  return !!normalizePublic(text)&&normalizePublic(container)===normalizePublic(text)
+}
+/** @param {{prompt:string,cue:string,messages:string[],notice:string,feedback:string,showText:boolean}} view */
+export function visibleTutorMessages({prompt,cue,messages,notice,feedback,showText}){
+  // Exact (whitespace-insensitive) duplicates only: punctuation, spelling and
+  // case can be the very contrast being taught. Never inspect a hidden cue.
+  const seen=new Set([prompt,cue].filter(Boolean).map(normalizePublic));
+  const candidates=showText?[...messages,feedback,notice]:[notice||(!prompt?(messages.at(-1)||feedback):'')];
+  return candidates.filter(text=>{
+    const key=normalizePublic(text);
+    if(!key||seen.has(key))return false;
+    seen.add(key);return true
+  })
+}

@@ -1,6 +1,6 @@
 import type {Request, TutorEvent, SessionStatus, Progress, Outcome, ReplyMode, Preferences, StudyTable, StartOptions} from '../../shared/protocol';
 import {createAudio,pcm16} from '../../audio/transport.js';
-import {lessonProgress,lessonSummary,replyOptions,createLessonDraft,conversationTurn,openingAudioRequired,openingRequestPolicy} from './presentation.js';
+import {lessonProgress,lessonSummary,replyOptions,createLessonDraft,conversationTurn,openingAudioRequired,openingRequestPolicy,appendTutorMessage} from './presentation.js';
 import type {ApiClient} from '../../shared/api';
 import {eventRetryDelay} from './poll-retry.js';
 type Hooks={api:ApiClient;preferences:()=>Preferences;error:(message:string)=>void;ended:(outcome:Outcome)=>void};
@@ -8,8 +8,8 @@ export class SessionController {
   running=$state(false);replaying=$state(false);remediating=$state(false);diagnostic=$state(false);pronunciation=$state(false);diagnosticSpeech=$state(false);starting=$state(false);controlPending=$state(false);
   recording=$state(false);sending=$state(false);phase=$state('off');openingAudio=$state(false);
   request=$state.raw<Request|null>(null);generation=$state(0);
-  lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);board=$state.raw<StudyTable|null>(null);assemblySelection=$state.raw<number[]>([]);assemblyOpen=$state(false);
-  feedback=$state('');notice=$state('');currentTutor=$state('');currentLearner=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
+  lessonTitle=$state('');prompt=$state('');stimulus=$state('');stimulusFormat=$state<'study'|'literal'>('literal');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);board=$state.raw<StudyTable|null>(null);assemblySelection=$state.raw<number[]>([]);assemblyOpen=$state(false);
+  feedback=$state('');notice=$state('');currentTutor=$state('');tutorMessages=$state.raw<string[]>([]);currentLearner=$state('');turns=$state.raw<{role:string;text:string}[]>([]);
   progress=$state.raw<Progress|null>(null);replyMode=$state<ReplyMode>('voice');
   oralTask=$state(false);transferWriting=$state(false);writingTask=$state<string|null>(null);
   level=$state('A0');profile=$state<string|null>(null);
@@ -24,7 +24,7 @@ export class SessionController {
       await this.audio.prepare(mode!=='pronunciation'&&(mode!=='diagnostic'||speech));
       const result=await this.hooks.api.json<{generation:number}>('/api/start',{method:'POST',body:{...this.hooks.preferences(),mode,profile_id:profile,level,...options}});
       this.remediating=mode==='remediation';this.replaying=mode==='replay'||this.remediating;this.diagnostic=mode==='diagnostic';this.pronunciation=mode==='pronunciation';this.diagnosticSpeech=speech;this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.openingAudio=openingAudioRequired(mode);this.phase='loading';this.request=null;
-      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
+      this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.stimulusFormat='literal';this.tutorMessages=[];this.options=[];this.lessonLines=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
       void this.poll(++this.pollId)
     }catch(e){this.audio.release();throw e}finally{this.starting=false}
   }
@@ -76,9 +76,9 @@ export class SessionController {
     switch(e.event){
       case 'phase':this.phase=e.phase||'off';if(this.phase==='paused'){++this.epoch;this.audio.stopCapture();this.audio.stopPlayback();this.request=null}break;
       case 'guided_progress':this.progress=lessonProgress(e);break;
-      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.options=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
-      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.options=e.options||[];this.board=e.board?.type==='table'?e.board:null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
-      case 'tutor':case 'transcript':{const turn=conversationTurn(e);if(!turn)break;if(e.event==='tutor'){this.currentTutor=turn.text;this.notice=''}else{this.currentLearner=turn.text}this.turns=[...this.turns.slice(-99),turn];break}
+      case 'lesson':this.draft.clear();this.questions.clear();this.lessonTitle=e.title||'';this.lessonLines=e.lines||[];this.prompt=this.stimulus=this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.stimulusFormat='literal';this.tutorMessages=[];this.options=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.oralTask=false;this.writingTask=null;this.transferWriting=false;break;
+      case 'task':this.draft.clear();this.questions.clear();this.prompt=e.prompt||'';this.stimulus=e.stimulus||'';this.stimulusFormat=e.stimulus_format==='study'?'study':'literal';this.tutorMessages=[];this.options=e.options||[];this.board=e.board?.type==='table'?e.board:null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback=this.notice=this.currentTutor=this.currentLearner='';this.oralTask=!!e.oral;this.writingTask=!e.oral&&!this.options.length&&e.id?String(e.id):null;this.transferWriting=String(e.id||'').startsWith('task.transfer.')&&!this.options.length&&!e.oral&&!e.has_audio;break;
+      case 'tutor':case 'transcript':{const turn=conversationTurn(e);if(!turn)break;if(e.event==='tutor'){this.currentTutor=turn.text;this.tutorMessages=appendTutorMessage(this.tutorMessages,turn.text);this.notice=''}else{this.currentLearner=turn.text;this.currentTutor=this.feedback=this.notice='';this.tutorMessages=[]}this.turns=[...this.turns.slice(-99),turn];break}
       case 'feedback':this.feedback=e.text||'';if(this.writingTask)this.draft.clear();break;
       case 'notice':case 'phoneme':this.notice=e.text||'';break;
       case 'error':this.hooks.error(e.text||'Ошибка');break;

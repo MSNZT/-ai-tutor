@@ -1,7 +1,7 @@
 "use strict";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createLessonDraft,lessonStartLabel,lessonSummary,lessonProgress,replyOptions,conversationTurn,openingAudioRequired,openingRequestPolicy} from "../src/features/session/presentation.js";
+import {createLessonDraft,lessonStartLabel,lessonSummary,lessonProgress,replyOptions,conversationTurn,openingAudioRequired,openingRequestPolicy,appendTutorMessage,visibleTutorMessages,containsPublicText} from "../src/features/session/presentation.js";
 test("draft survives redraw and empty edit on the same request",()=>{
   const draft=createLessonDraft(),r={id:1,kind:"answer"};
   assert.equal(draft.read(1,r),"");draft.write(1,r,"I am Sam.\nI live here.");
@@ -104,4 +104,21 @@ test("opening audio gate cannot expose a guided answer before playback",()=>{
   for(const kind of ["start","remote_playback"])assert.equal(openingRequestPolicy(kind),"prepare");
   assert.equal(openingRequestPolicy("provider_error"),"recover");
   for(const kind of ["remote_capture","answer","guided_answer","confirm"])assert.equal(openingRequestPolicy(kind),"stop")
+});
+
+test("tutor explanation grows without duplicate consecutive messages and is bounded",()=>{
+  let messages=[];
+  for(const text of ["First","Second","Second","Third"])messages=appendTutorMessage(messages,text);
+  assert.deepEqual(messages,["First","Second","Third"]);
+  for(let i=0;i<20;i++)messages=appendTutorMessage(messages,String(i));
+  assert.deepEqual(messages,["12","13","14","15","16","17","18","19"]);
+});
+test("public explanation avoids duplicates, preserves contrasts and honors the text toggle",()=>{
+  const view={prompt:"Повтори.",cue:"I am Sam.",messages:["Повтори.","I am Sam.","I am sam.","Правило to be","Ещё один пример"],notice:"Ещё один пример",feedback:"Верно!",showText:true};
+  assert.deepEqual(visibleTutorMessages(view),["I am sam.","Правило to be","Ещё один пример","Верно!"]);
+  assert.deepEqual(visibleTutorMessages({...view,showText:false}),["Ещё один пример"]);
+  assert.deepEqual(visibleTutorMessages({...view,notice:"",showText:false}),[]);
+  assert.deepEqual(visibleTutorMessages({...view,prompt:"",notice:"",showText:false}),["Ещё один пример"]);
+  assert.equal(containsPublicText("I am Sam.","I am sam."),false);
+  assert.equal(containsPublicText("I am Sam.", " I  am Sam. "),true);
 });

@@ -558,7 +558,7 @@ class GuidedDesktopLesson:
         # Listening tasks retain their authored visible stimulus only.
         h.emit("task",id=h.current_task,prompt=step["instruction"],
                stimulus=step["stimulus"],options=displayed_options(self.planner.plan.level,step["id"],step.get("options",[])),
-               oral=False,has_audio=bool(step["cue"]),**visual)
+               oral=False,has_audio=bool(step["cue"]),stimulus_format="study" if kind=="study" else "literal",**visual)
         self.say(step["instruction"])
         if step["cue"]:
             self.play_hidden(step)

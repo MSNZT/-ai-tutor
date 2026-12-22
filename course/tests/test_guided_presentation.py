@@ -337,6 +337,7 @@ class PresentationTests(unittest.TestCase):
                     self.assertEqual(len(tasks),1)
                     self.assertEqual(tasks[0]["prompt"],step["instruction"])
                     self.assertEqual(tasks[0]["stimulus"],step["stimulus"])
+                    self.assertEqual(tasks[0]["stimulus_format"],"study")
                     self.assertTrue(tasks[0]["stimulus"].strip())
                     self.assertEqual("board" in tasks[0],step["id"] in boards)
                     runtime.say.assert_any_call(step["instruction"])
