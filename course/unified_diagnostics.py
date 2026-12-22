@@ -231,8 +231,12 @@ class UnifiedExposureStore(ExposureStore):
                         technical_failure=False):
         return self._record_evidence(profile,attempt_id,artifacts=artifacts,ratings=ratings,
             assisted=assisted,reviewer=reviewer,technical_failure=technical_failure)
+    def record_text_evidence(self,profile,attempt_id,*,response,ratings,assisted,reviewer):
+        """Standalone written diagnostic with the same dimension contract as forms."""
+        return self._record_evidence(profile,attempt_id,artifacts={"written_response":response},
+            ratings=ratings,assisted=assisted,reviewer=reviewer,allow_standalone_text=True)
     def _record_evidence(self,profile,attempt_id,*,artifacts,ratings,assisted,reviewer,
-                         technical_failure=False,form_attempt_id=None):
+                         technical_failure=False,form_attempt_id=None,allow_standalone_text=False):
         """Close a non-text attempt with actual artifacts and explicit review.
 
         A technical failure consumes exposure without making the learner wrong.
@@ -252,7 +256,9 @@ class UnifiedExposureStore(ExposureStore):
             self._check_form_access(db,profile,form_attempt_id,attempt_id)
             tid=self.diagnostic.task_id(row["outcome"],row["stage"])
             task=self.diagnostic.public_task(tid)
-            if tid!=row["task"] or (task["modality"]=="text" and form_attempt_id is None):
+            if (tid!=row["task"]
+                    or (task["modality"]=="text" and form_attempt_id is None and not allow_standalone_text)
+                    or (allow_standalone_text and task["modality"]!="text")):
                 raise ValueError("Use text observation API for text task")
             if now<datetime.fromisoformat(row["presented_at"]):
                 raise ValueError("Completion before presentation")
@@ -314,6 +320,46 @@ class UnifiedExposureStore(ExposureStore):
         return {"rating":rating,"assisted":assisted,"technical_failure":technical_failure,
                 "observation_status":"ungraded" if rating=="ungraded" else "provisional_observation",
                 "mastery_status":"not_validated"}
+    def resume_standalone(self,profile,attempt_id):
+        """Read an open standalone exposure even if its asset is offline.
+
+        This grants no capability to record a rating without actual evidence.
+        The worker can offer a technical stop or explicit learner skip.
+        """
+        profile_ok(profile)
+        with self._transaction() as db:
+            row,task=self._active_task(db,profile,attempt_id)
+            self._check_practice_access(db,profile)
+            self._check_form_access(db,profile,None,attempt_id)
+            return {"attempt_id":row["id"],"task":task,"resumed":True,
+                    "fresh_within_ledger":False,"mastery_status":"not_validated"}
+    def skip_standalone(self,profile,attempt_id,*,assisted):
+        """Explicit learner skip, not a technical failure or language error.
+
+        The exposed item remains spent. A new variant is required for a
+        fresh independent observation; no raw response is fabricated.
+        """
+        profile_ok(profile)
+        if type(assisted) is not bool:
+            raise ValueError("Explicit assistance flag required")
+        now=utc(self.clock())
+        with self._transaction() as db:
+            row,_=self._active_task(db,profile,attempt_id)
+            self._check_form_access(db,profile,None,attempt_id)
+            if now<datetime.fromisoformat(row["presented_at"]):
+                raise ValueError("Completion before presentation")
+            db.execute("UPDATE diagnostic_playbacks SET completed_at=?,successful=0 WHERE exposure_id=? AND completed_at IS NULL",(stamp(now),attempt_id))
+            db.execute("INSERT INTO modality_observations VALUES (?,?,?,?)",(attempt_id,"{}","{}",0))
+            db.execute("UPDATE exposures SET completed_at=?,rating='ungraded',assisted=?,reviewer='learner_skip' WHERE id=?",
+                       (stamp(now),int(assisted),attempt_id))
+    def interrupt_playback(self,profile,attempt_id):
+        """Close a playback left active by a stopped worker before replay."""
+        profile_ok(profile)
+        with self._connection() as db:
+            self._active_task(db,profile,attempt_id)
+            event=db.execute("SELECT id FROM diagnostic_playbacks WHERE exposure_id=? AND completed_at IS NULL",(attempt_id,)).fetchone()
+        if event:
+            self.finish_playback(profile,attempt_id,event["id"],completed=False)
     def abandon(self,profile,attempt_id):
         profile_ok(profile)
         with self._connection() as db:

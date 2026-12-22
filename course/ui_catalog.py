@@ -26,14 +26,16 @@ else:
 
 DB_NAME="course-llm-pedagogy-45.sqlite"  # Isolated comparison branch.
 
-def open_session(db,root):
-    return CourseSession(db,root,allow_draft=True,
-                          capabilities=("written_response",*FORMATIVE_CAPABILITIES),
-                          formative_voice=True)
+def open_session(db,root,*,audio=None):
+    caps=("written_response",*FORMATIVE_CAPABILITIES)
+    if audio is not None:
+        caps=(*caps,"playback_log","action_response")
+    return CourseSession(db,root,allow_draft=True,capabilities=caps,
+                         audio=audio,formative_voice=True)
 
-def change_profile(db,root,action,*,profile_id=None,name=None,level=None,fact_id=None,text=None,share_cloud=None):
+def change_profile(db,root,action,*,profile_id=None,name=None,level=None,fact_id=None,text=None,share_cloud=None,audio=None):
     with session_lock(db):
-        session=open_session(db,root)
+        session=open_session(db,root,audio=audio)
         if action=="set_level" and level is None:
             raise ValueError("Выбери учебный уровень.")
         if level is not None or action=="create":
@@ -101,8 +103,8 @@ def vocabulary_for_session(session,profile,*,contextual_only=False):
     words=_profile_words(session,profile,levels,registry,*_vocabulary_inputs(course),contextual_only=contextual_only)
     return sorted(words.values(),key=lambda x:x["expression"].casefold())
 
-def public_dashboard(db,root,*,level=None):
-    return dashboard_for_session(open_session(db,root),level=level)
+def public_dashboard(db,root,*,level=None,audio=None):
+    return dashboard_for_session(open_session(db,root,audio=audio),level=level)
 
 def dashboard_for_session(session,*,level=None):
     profile,profiles=list_profiles(session)

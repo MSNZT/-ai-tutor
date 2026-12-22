@@ -26,6 +26,7 @@ AREAS=(
     ("integration","Применение в новой ситуации"),
 )
 STAGES=("initial","delayed")
+MOBILE_MODALITIES=frozenset(("text","hear","hear_action"))
 
 def area(outcome):
     if outcome["domain"]=="speaking":
@@ -118,7 +119,11 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         stages={stage:_stage(diagnostics,oid,stage,rows.get(stage),
                             phase_ready=pid in ready_phases,first=first,due=due,now=now)
                 for stage in STAGES}
-        paired=all(stages[stage]["independent_candidate"] for stage in STAGES)
+        second=rows.get("delayed")
+        paired=bool(all(stages[stage]["independent_candidate"] for stage in STAGES)
+                    and first and second and first["id"]!=second["id"]
+                    and first["task"]!=second["task"] and due is not None
+                    and datetime.fromisoformat(second["presented_at"])>=due)
         item={"outcome_id":oid,"goal":outcome["statement"],"area":area(outcome),"phase_id":pid,
               **stages,"paired_candidate":paired,
               "language_gap":any(stages[stage]["state"] in ("partial","not_demonstrated") for stage in STAGES),
@@ -133,11 +138,36 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
             if stages[stage]["availability"]=="ready":
                 queue.append({"outcome_id":oid,"goal":item["goal"],"area":item["area"],
                               "phase_id":pid,"stage":stage,"due_at":item["delayed_due_at"] if stage=="delayed" else None})
-    active=bool(active_practice or diagnostics.active_form(profile)
-                or any(r["completed_at"] is None for r in observed))
+    active_form=diagnostics.active_form(profile)
+    pending=[r for r in observed if r["completed_at"] is None]
+    active=bool(active_practice or active_form or pending)
     delayed_checks.sort(key=lambda r:r["due_at"])
     ready_routes=delayed_checks+initial_checks
     next_check=ready_routes[0] if ready_routes and not active else None
+    # The mobile executor is deliberately narrower than the ledger: a
+    # declared recording/review capability does not mean a mobile speech
+    # examiner exists. Never route a speech diagnostic to a text field.
+    mobile={"status":"unavailable"}
+    if active:
+        mobile={"status":"blocked"}
+        if not active_practice and not active_form and len(pending)==1:
+            row=pending[0]
+            oid=row["outcome"]
+            if oid in outcomes and row["form_attempt_id"] is None:
+                contract=diagnostics.readiness(oid,row["stage"])
+                if contract["modality"] in MOBILE_MODALITIES:
+                    # Even if the audio adapter disappeared, the learner
+                    # must be able to explicitly close an exposed item.
+                    mobile={"status":"resume","outcome_id":oid,"stage":row["stage"],
+                            "area":area(outcomes[oid]),"modality":contract["modality"],
+                            "attempt_id":row["id"]}
+    else:
+        for route in ready_routes:
+            contract=diagnostics.readiness(route["outcome_id"],route["stage"])
+            if contract["modality"] in MOBILE_MODALITIES:
+                mobile={"status":"ready","outcome_id":route["outcome_id"],
+                        "stage":route["stage"],"area":route["area"],"modality":contract["modality"]}
+                break
     counts=_counts(result)
     if any(r["area"] not in dict(AREAS) for r in result):
         raise ValueError("Unclassified A0 assessment outcome")
@@ -145,6 +175,17 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     status=("route_in_progress" if not route_complete else
             "paired_candidates_for_review" if counts["paired_candidates"]==counts["outcomes"] else
             "independent_evidence_pending")
+    unmet=[]
+    if not route_complete:
+        unmet.append("guided_route")
+    if counts["paired_candidates"]!=counts["outcomes"]:
+        unmet.append("independent_pairs")
+    if active:
+        unmet.append("active_attempt")
+    exit_gate={"ready_for_final_review":not unmet,"unmet":unmet,
+               "required_pairs":counts["outcomes"],"confirmed_candidate_pairs":counts["paired_candidates"],
+               "minimum_delay_days":MIN_DELAY.days,"qualified_review_required":True,
+               "promotion_automatic":False}
     return {"scope":"a0_provisional_assessment","course_version":diagnostics.diagnostic.version,
             "status":status,"route_complete":route_complete,"phases":phase_rows,
             "totals":counts,
@@ -152,6 +193,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
                      for key,title in AREAS],
             "outcomes":result,
             "next_check":next_check,"ready_checks":len(ready_routes) if not active else 0,
+            "mobile_executor":mobile,"exit_gate":exit_gate,
             "blocked_by_active_attempt":active,
             "review_outcomes":[r["outcome_id"] for r in result if r["language_gap"]],
             "fresh_checks_required":[r["outcome_id"] for r in result if r["fresh_check_required"]],
@@ -161,7 +203,12 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
 def public_summary(assessment):
     """Do not put the next exact goal, task, rubric, or ratings on the UI."""
     suggestion=assessment["next_check"]
+    mobile=assessment["mobile_executor"]
+    public_mobile={"status":mobile["status"]}
+    if mobile["status"] in ("ready","resume"):
+        public_mobile.update(stage=mobile["stage"],area_title=dict(AREAS)[mobile["area"]],modality=mobile["modality"])
     return {**{k:assessment[k] for k in ("scope","status","route_complete","totals","areas",
                                        "ready_checks","blocked_by_active_attempt","mastery_status","level_awarded")},
+            "mobile_executor":public_mobile,"exit_gate":assessment["exit_gate"],
             "next_check":{"stage":suggestion["stage"],"area_title":dict(AREAS)[suggestion["area"]]}
                          if suggestion else None}

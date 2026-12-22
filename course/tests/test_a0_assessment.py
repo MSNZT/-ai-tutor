@@ -153,6 +153,55 @@ class A0AssessmentTests(unittest.TestCase):
         self.s.abandon_practice("p",a["attempt_id"])
         self.assertEqual(self.snapshot()["next_check"]["stage"],"delayed")
 
+    def test_mobile_check_route_resume_skip_and_private_dimensions(self):
+        self.assertIsNone(self.s.begin_mobile_a0_check("p"))
+        self.complete_first_phase()
+        public=public_summary(self.snapshot())
+        self.assertEqual(public["mobile_executor"]["status"],"ready")
+        self.assertNotIn("outcome_id",public["mobile_executor"])
+        self.assertFalse(public["exit_gate"]["ready_for_final_review"])
+        first=self.s.begin_mobile_a0_check("p")
+        self.assertEqual(first["task"]["modality"],"text")
+        self.assertFalse(first["resumed"])
+        self.assertEqual(self.snapshot()["mobile_executor"]["status"],"resume")
+        resumed=self.s.begin_mobile_a0_check("p")
+        self.assertEqual(resumed["attempt_id"],first["attempt_id"])
+        self.assertTrue(resumed["resumed"])
+        key=self.s.catalog.scorer_reference(first["task"]["id"])
+        self.s.diagnostics.record_text_evidence("p",first["attempt_id"],
+            response="PRIVATE_WRITTEN_FIXTURE",ratings=dict.fromkeys(key["dimensions"],"demonstrated"),
+            assisted=True,reviewer="fixture")
+        r=self.snapshot()
+        self.assertEqual(r["totals"]["initial_candidates"],0)
+        self.assertIn(first["task"]["outcome_id"],r["fresh_checks_required"])
+        self.assertNotIn("PRIVATE_WRITTEN_FIXTURE",str(r))
+        self.assertNotIn("dimensions",str(public_summary(r)))
+        second=self.s.begin_mobile_a0_check("p")
+        self.assertNotEqual(second["task"]["id"],first["task"]["id"])
+        self.s.diagnostics.skip_standalone("p",second["attempt_id"],assisted=False)
+        row=self.row(self.snapshot(),second["task"]["outcome_id"])["initial"]
+        self.assertEqual(row["state"],"ungraded")
+        self.assertFalse(row["technical_failure"])
+        self.assertTrue(row["fresh_check_required"])
+
+    def test_mobile_coverage_and_no_text_substitute_for_speech_or_audio(self):
+        modes={}
+        for outcome in self.s.catalog.package.outcomes():
+            if outcome["level"]!="A0":
+                continue
+            for stage in ("initial","delayed"):
+                tid=self.s.catalog.task_id(outcome["id"],stage)
+                mode=self.s.catalog.public_task(tid)["modality"]
+                modes[mode]=modes.get(mode,0)+1
+        self.assertEqual(modes,{"text":74,"hear":14,"hear_action":2,"say":10,"hear_say":2,"dialogue":12})
+        progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
+                            "pending_tutor_reply":False} for p in self.phases}
+        r=report(self.s.diagnostics,"p",self.phases,progress)
+        self.assertEqual(r["mobile_executor"]["modality"],"text")
+        self.assertEqual(r["exit_gate"]["required_pairs"],57)
+        self.assertEqual(r["exit_gate"]["minimum_delay_days"],7)
+        self.assertEqual(r["exit_gate"]["unmet"],["independent_pairs"])
+
     def test_complete_route_without_diagnostics_is_not_confirmation(self):
         # Pure summary boundary with synthetic route progress, not an actual
         # completed learner route. No evidence is inserted.

@@ -43,6 +43,23 @@ def strict_json(raw):
         raise ValueError("Invalid JSON constant")
     return json.loads(raw,object_pairs_hook=unique,parse_constant=invalid_constant)
 
+def reviewed_a0_audio():
+    """Only a reviewed, course-pinned index can enable diagnostic audio.
+
+    Invalid/missing audio must not block written checks or publish a script.
+    Do not silently fall back to an older index when the preferred one exists.
+    """
+    from course.reviewed_audio import ReviewedAudio
+    for assets in (ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45"):
+        index=assets/"reviewed.json"
+        if index.is_file():
+            try:
+                return assets,ReviewedAudio(ROOT/"course",assets,json.loads(index.read_bytes()))
+            except (ValueError,OSError,KeyError,TypeError):
+                return None,None
+    return None,None
+
+
 class Worker:
     def __init__(self,voice_root,tts_host=None,*,provider=None):
         self.provider=provider or os.environ.get("AI_TUTOR_LLM_PROVIDER","deepseek")
@@ -76,7 +93,7 @@ class Worker:
             raise ValueError("Invalid boolean setting")
         provider=self.provider
         mode=opts.get("mode","lesson")
-        if mode not in ("lesson","talk","replay"):
+        if mode not in ("lesson","talk","replay","diagnostic"):
             raise ValueError("Invalid lesson settings")
         if provider=="deepseek" and opts.get("share_transcript") is not True:
             raise ValueError("Разреши передачу текста урока в настройках приватности.")
@@ -89,12 +106,26 @@ class Worker:
         with self.condition:
             if self.shutting_down:raise ValueError("Сервер завершает работу.")
             if self.running:raise ValueError("Занятие уже идёт.")
-            session=open_session(ROOT/"data"/DB_NAME,ROOT/"course")
+            diagnostic_assets,diagnostic_audio=reviewed_a0_audio() if mode=="diagnostic" else (None,None)
+            session=open_session(ROOT/"data"/DB_NAME,ROOT/"course",audio=diagnostic_audio)
             current,profiles=list_profiles(session)
             if current!=profile:raise ValueError("Профиль изменился. Обнови экран.")
             level=next(p["study_level"] for p in profiles if p["id"]==current)
             if opts.get("level",level)!=level:raise ValueError("Уровень изменился. Обнови экран.")
             authored_levels(session.practice.course,level)
+            if mode=="diagnostic":
+                if level!="A0" or session.a0_assessment(profile)["mobile_executor"]["status"] not in ("ready","resume"):
+                    raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
+            elif level=="A0" and mode!="replay":
+                # Do not train during a suspended mobile check. Other
+                # externally started forms/modalities retain their own
+                # existing lifecycle; the mobile executor cannot close them.
+                from course.a0_assessment import MOBILE_MODALITIES
+                if any(row["completed_at"] is None and row["form_attempt_id"] is None
+                       and row["outcome"].startswith("en.a0.")
+                       and session.catalog.public_task(row["task"])["modality"] in MOBILE_MODALITIES
+                       for row in session.diagnostics.observation_snapshot(profile)):
+                    raise ValueError("Сначала заверши активную независимую проверку.")
             if mode=="replay":
                 completed_replay_lesson(session,level,opts.get("replay_phase"),opts.get("replay_lesson"))
             elif "replay_phase" in opts or "replay_lesson" in opts:
@@ -108,11 +139,13 @@ class Worker:
             if opts.get("confirm") is True:args.append("--confirm")
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
+            if mode=="diagnostic":args.append("--diagnostic")
             if mode=="replay":args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
             # New A0 Supertonic candidates are not admitted until a separate
             # reviewer exports reviewed.json. Keep the existing legacy path
             # as a fallback; never load the unreviewed candidate index.
-            audio_roots=(ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45") if level=="A0" else (ROOT/"data/course-beta-audio45",)
+            audio_roots=((diagnostic_assets,) if diagnostic_assets is not None else ()) if mode=="diagnostic" else (
+                (ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45") if level=="A0" else (ROOT/"data/course-beta-audio45",))
             for assets in audio_roots:
                 if (assets/"reviewed.json").is_file():
                     args.extend(["--asset-root",str(assets),"--reviewed-index",str(assets/"reviewed.json")])
@@ -390,7 +423,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path=="/api/dashboard":
                     db=ROOT/"data"/DB_NAME
                     db.parent.mkdir(parents=True,exist_ok=True)
-                    return self.reply(200,public_dashboard(db,ROOT/"course"))
+                    return self.reply(200,public_dashboard(db,ROOT/"course",audio=reviewed_a0_audio()[1]))
                 if path=="/api/session":
                     return self.reply(200,w.status())
                 if path=="/api/events":
@@ -435,7 +468,7 @@ class Handler(BaseHTTPRequestHandler):
                         if w.running:
                             raise ValueError("Сначала заверши текущее занятие.")
                         result=change_profile(db,ROOT/"course",msg.get("action"),profile_id=msg.get("profile_id"),name=msg.get("name"),level=msg.get("level"),
-                                              fact_id=msg.get("fact_id"),text=msg.get("text"),share_cloud=msg.get("share_cloud"))
+                                              fact_id=msg.get("fact_id"),text=msg.get("text"),share_cloud=msg.get("share_cloud"),audio=reviewed_a0_audio()[1])
                     return self.reply(200,result)
                 if path in ("/api/start","/api/command"):
                     msg=strict_json(self.body(65536))

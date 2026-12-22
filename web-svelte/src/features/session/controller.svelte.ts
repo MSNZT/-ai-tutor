@@ -5,7 +5,7 @@ import type {ApiClient} from '../../shared/api';
 import {eventRetryDelay} from './poll-retry.js';
 type Hooks={api:ApiClient;preferences:()=>Preferences;error:(message:string)=>void;ended:(outcome:Outcome)=>void};
 export class SessionController {
-  running=$state(false);replaying=$state(false);starting=$state(false);controlPending=$state(false);
+  running=$state(false);replaying=$state(false);diagnostic=$state(false);starting=$state(false);controlPending=$state(false);
   recording=$state(false);sending=$state(false);phase=$state('off');
   request=$state.raw<Request|null>(null);generation=$state(0);
   lessonTitle=$state('');prompt=$state('');stimulus=$state('');options=$state.raw<string[]>([]);lessonLines=$state.raw<string[]>([]);board=$state.raw<StudyTable|null>(null);assemblySelection=$state.raw<number[]>([]);assemblyOpen=$state(false);
@@ -22,7 +22,7 @@ export class SessionController {
     try{
       await this.audio.prepare();
       const result=await this.hooks.api.json<{generation:number}>('/api/start',{method:'POST',body:{...this.hooks.preferences(),mode,profile_id:profile,level,...replay}});
-      this.replaying=mode==='replay';this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.phase='loading';this.request=null;
+      this.replaying=mode==='replay';this.diagnostic=mode==='diagnostic';this.generation=result.generation;this.after=0;++this.epoch;this.running=true;this.phase='loading';this.request=null;
       this.draft.clear();this.questions.clear();this.profile=profile;this.level=level;this.turns=[];this.lessonTitle='';this.prompt='';this.stimulus='';this.options=[];this.lessonLines=[];this.board=null;this.assemblySelection=[];this.assemblyOpen=false;this.feedback='';this.notice='';this.currentTutor=this.currentLearner='';this.progress=null;this.replyMode='voice';this.oralTask=false;this.transferWriting=false;this.writingTask=null;this.summaryReason='';this.nextTitle='';
       void this.poll(++this.pollId)
     }catch(e){this.audio.release();throw e}finally{this.starting=false}
@@ -83,8 +83,8 @@ export class SessionController {
   }
   private finish(reason:string,code=0){
     if(!this.running)return;this.running=false;this.controlPending=false;++this.epoch;this.request=null;this.draft.clear();this.questions.clear();this.audio.release();this.abort?.abort();
-    const summary=lessonSummary(reason,code,this.nextTitle);
-    this.hooks.ended({...summary,...(this.replaying&&reason!=='guided_replay_complete'?{detail:'Повторение закончено. Основной прогресс не изменился; повторение можно начать заново.'}:{}),profile:this.profile,level:this.level});this.replaying=false
+    const summary=lessonSummary(this.diagnostic&&!reason?'a0_check_pending':reason,code,this.nextTitle);
+    this.hooks.ended({...summary,...(this.replaying&&reason!=='guided_replay_complete'?{detail:'Повторение закончено. Основной прогресс не изменился; повторение можно начать заново.'}:{}),profile:this.profile,level:this.level});this.replaying=false;this.diagnostic=false
   }
   private async poll(id:number){
     this.abort?.abort();const abort=new AbortController();this.abort=abort;

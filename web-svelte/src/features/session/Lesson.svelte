@@ -17,6 +17,7 @@ let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoke
 {:else}
 <div class="lesson-stage">
 {#if session.replaying}<small>Повторение · прогресс не меняется</small>{/if}
+{#if session.diagnostic}<small>Самостоятельно, без подсказок. Повтор аудио или возврат к открытому заданию не считается свежей попыткой.</small>{/if}
 {#if prompt||cue||extra||session.board}
 <section class="lesson-content">
 {#if prompt}<p class="lesson-instruction">{prompt}</p>{/if}

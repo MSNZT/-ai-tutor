@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--remote-spool",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--tts-socket",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--tts-lease",help=argparse.SUPPRESS)
+    parser.add_argument("--diagnostic",action="store_true",help="Independent written/receptive A0 check")
     parser.add_argument("--free-talk",action="store_true",help="Ungraded A0/A1/A2/B1/B2/C1 conversation using completed lesson topics")
     parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
     parser.add_argument("--silence-ms",type=int,choices=(1500,2500,4000),default=2500)
@@ -48,6 +49,8 @@ def main():
         parser.error("Resident TTS requires a real LAN SuperTonic session")
     if args.beta_cache_tutor_tts and (args.beta_run_dir is None or args.remote_spool is None):
         parser.error("Synthetic remote run required for TTS cache")
+    if args.diagnostic and (args.level!="A0" or args.free_talk or args.replay_phase or args.replay_lesson or args.beta_run_dir is not None):
+        parser.error("Independent mobile diagnostic requires A0 outside replay/free talk/beta")
     if args.free_talk and args.level not in ("A0","A1","A2","B1","B2","C1"):
         parser.error("Free conversation topics are currently authored only for A0/A1/A2/B1/B2/C1")
     if args.beta_run_dir is not None and args.level!="A0":
@@ -309,8 +312,11 @@ def main():
             stack.callback(io.close)
             lesson=DesktopLesson(session,provider,io,port,profile=profile,level=args.level,phase=phase,report=report,play=play_wav,hands_free=True,tutor_voice=args.tts_voice)
             lesson.replay_lesson=args.replay_lesson
-            lesson.free_followup=not args.free_talk and not args.replay_lesson
-            if args.free_talk:
+            lesson.free_followup=not args.free_talk and not args.replay_lesson and not args.diagnostic
+            if args.diagnostic:
+                from course.a0_diagnostic_desktop import run
+                run(lesson)
+            elif args.free_talk:
                 from course.free_talk_desktop import FreeTalkDesktop
                 FreeTalkDesktop(lesson).run()
             else:

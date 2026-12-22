@@ -70,6 +70,14 @@ class CourseSession:
         if not suggestion or (suggestion["outcome_id"],suggestion["stage"])!=(outcome,stage):
             raise ValueError("A0 assessment recommendation changed or is unavailable")
         return self.diagnostics.present(profile,outcome,stage)
+    def begin_mobile_a0_check(self,profile):
+        """Recompute executable selection under the worker's session lock."""
+        mobile=self.a0_assessment(profile)["mobile_executor"]
+        if mobile["status"]=="resume":
+            return self.diagnostics.resume_standalone(profile,mobile["attempt_id"])
+        if mobile["status"]=="ready":
+            return self.diagnostics.present(profile,mobile["outcome_id"],mobile["stage"])
+        return None
     def snapshot(self,profile):
         result=self.model.snapshot(profile)
         # Report precise exposure across the completed prefix, not merely
