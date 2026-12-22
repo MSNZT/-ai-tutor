@@ -28,7 +28,7 @@ from course.ui_catalog import public_dashboard,change_profile,open_session,autho
 from course.ui_profiles import list_profiles
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
-START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit"})
+START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality"})
 
 
 def strict_json(raw):
@@ -114,15 +114,25 @@ class Worker:
             if opts.get("level",level)!=level:raise ValueError("Уровень изменился. Обнови экран.")
             authored_levels(session.practice.course,level)
             if mode=="diagnostic":
-                if level!="A0" or session.a0_assessment(profile)["mobile_executor"]["status"] not in ("ready","resume"):
+                from course.a0_assessment import MOBILE_MODALITIES
+                if level!="A0":
+                    raise ValueError("Независимая проверка доступна только на A0.")
+                mobile=session.a0_assessment(profile)["mobile_executor"]
+                if mobile["status"] not in ("ready","resume"):
                     raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
+                modality=mobile["modality"]
+                expected=opts.get("diagnostic_modality",modality)
+                if not isinstance(expected,str) or expected not in MOBILE_MODALITIES or expected!=modality:
+                    raise ValueError("Тип проверки изменился. Обнови прогресс.")
+            elif "diagnostic_modality" in opts:
+                raise ValueError("Invalid diagnostic selection")
             elif level=="A0" and mode!="replay":
                 # Do not train during a suspended mobile check. Other
                 # externally started forms/modalities retain their own
                 # existing lifecycle; the mobile executor cannot close them.
-                from course.a0_assessment import MOBILE_MODALITIES
+                from course.a0_assessment import MOBILE_MODALITIES, PRACTICE_ONLY
                 if any(row["completed_at"] is None and row["form_attempt_id"] is None
-                       and row["outcome"].startswith("en.a0.")
+                       and row["outcome"].startswith("en.a0.") and row["outcome"] not in PRACTICE_ONLY
                        and session.catalog.public_task(row["task"])["modality"] in MOBILE_MODALITIES
                        for row in session.diagnostics.observation_snapshot(profile)):
                     raise ValueError("Сначала заверши активную независимую проверку.")
@@ -145,7 +155,7 @@ class Worker:
             if opts.get("confirm") is True:args.append("--confirm")
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
-            if mode=="diagnostic":args.append("--diagnostic")
+            if mode=="diagnostic":args.extend(["--diagnostic","--diagnostic-modality",modality])
             if mode=="replay":args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
             # New A0 Supertonic candidates are not admitted until a separate
             # reviewer exports reviewed.json. Keep the existing legacy path
@@ -242,6 +252,8 @@ class Worker:
                 raise ValueError("Запрос уже неактуален.")
             value=msg.get("text","")
             if not isinstance(value,str) or len(value)>20000:raise ValueError("Invalid text")
+            if action=="accept_transcript" and value:
+                raise ValueError("Нельзя редактировать расшифровку независимого устного ответа.")
             if action in ("answer_text","question_text") and (not value.strip() or len(value)>1000):
                 raise ValueError("Напиши сообщение длиной до 1000 символов.")
             self._send({"action":action,"id":msg["id"],"text":value})

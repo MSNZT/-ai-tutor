@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline full-stack smoke: real Vox worker, pinned Whisper and HuBERT.
+"""Offline full-stack smoke: real Vox worker, pinned Whisper.
 
 No DeepSeek/API request, learner DB, microphone or course progress mutation.
 Synthetic speech tests compatibility, not ASR accuracy or human pronunciation.
@@ -7,7 +7,6 @@ Optional --live runs real playback via the same adapter used by the desktop.
 """
 import argparse
 from dataclasses import replace
-import io
 import json
 import os
 from pathlib import Path
@@ -15,7 +14,6 @@ import subprocess
 import sys
 import time
 import traceback
-import wave
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path.home()/"ai-tutor-validation"/"course-vox-stack"
@@ -62,10 +60,9 @@ def main():
         import numpy as np
         import mlx.core as mx
         from ai_tutor.config import Config
-        from ai_tutor.audio.processing import resample,pcm16
+        from ai_tutor.audio.processing import resample
         from ai_tutor.audio import interruption
         from course_vox_runtime import VOICES
-        from course.guided_acoustics import supports
         # The real Config.db only resolves the model asset path; the voice
         # adapter neither opens learner storage nor writes any database.
         config=replace(Config(),provider="deepseek",tts_backend="supertonic",
@@ -88,7 +85,6 @@ def main():
         targets=("Hello!","Thank you!","I read.","Ship, sheep.","Bye!","Think, this.")
         for i in range(a.turns):
             voice=VOICES[i%2];target=targets[(i//2)%len(targets)]
-            assert supports(target)
             arrays=[]
             interruption.begin()
             try:
@@ -104,21 +100,8 @@ def main():
             row["stt_text"]=result.text if result else None
             row["stt_language"]=result.language if result else None
             row["after_stt"]=snapshot()
-            out=io.BytesIO()
-            with wave.open(out,"wb") as w:
-                w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000)
-                w.writeframes(pcm16(audio).tobytes())
-            start=time.perf_counter()
-            acoustic=branch.assess_guided_pronunciation(target,{"wav":out.getvalue(),"text":target,
-                "confirmed":True,"transcript_reviewed":True})
-            row["acoustic_s"]=time.perf_counter()-start
-            row["acoustic_status"]=getattr(acoustic,"status",None)
-            row["acoustic_model_failed"]=branch.io.pronunciation.failed
-            row["after_hubert"]=snapshot()
             report["rows"].append(row);save()
-            print(f"{i+1}/{a.turns} {voice} {target}: STT={row['stt_text']!r} HuBERT={row['acoustic_status']} first={meta['first_received_s']:.3f}s",flush=True)
-            if row["acoustic_model_failed"] or row["acoustic_status"] in (None,"unavailable","unsupported"):
-                raise RuntimeError("HuBERT path unavailable")
+            print(f"{i+1}/{a.turns} {voice} {target}: STT={row['stt_text']!r} first={meta['first_received_s']:.3f}s",flush=True)
         if not all(any(r["voice"]==v and r["stt_text"] for r in report["rows"]) for v in VOICES):
             raise RuntimeError("Whisper returned no usable transcript for at least one voice")
         # Actual worker cancellation while a long utterance is producing PCM.
@@ -164,8 +147,6 @@ def main():
         # STT errors/uncertainty are reported, not converted into fictitious
         # phoneme or learner success. This is a compatibility gate.
         report["stt_nonempty"]=sum(bool(r["stt_text"]) for r in report["rows"])
-        report["acoustic_status_counts"]={s:sum(r["acoustic_status"]==s for r in report["rows"])
-                                            for s in ("match","cue","uncertain")}
         report["after_all"]=snapshot()
     except Exception as exc:
         traceback.print_exc()

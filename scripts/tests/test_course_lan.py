@@ -147,6 +147,20 @@ class NetworkTests(unittest.TestCase):
         self.status(400,"/api/command",{"action":"question_text","id":9,"text":" ","generation":1})
         self.status(400,"/api/command",{"action":"question_text","id":9,"text":"a"*1001,"generation":1})
 
+    def test_independent_transcript_confirmation_is_read_only(self):
+        self.worker.emit({"event":"request","kind":"diagnostic_transcript","id":9,
+                          "actions":["accept_transcript","retry","skip"],"text":"Hi, I'm Sam."})
+        for action,value,generation in (("accept_transcript","I am Alex.",1),
+                                        ("answer_text","I am Alex.",1),
+                                        ("confirm","I am Alex.",1),
+                                        ("accept_transcript","",0)):
+            self.status(400,"/api/command",{"action":action,"id":9,"text":value,"generation":generation})
+        self.assertEqual(self.worker.process.stdin.getvalue(),"")
+        self.request("/api/command",{"action":"accept_transcript","id":9,"text":"","generation":1})
+        self.assertEqual(json.loads(self.worker.process.stdin.getvalue()),
+                         {"action":"accept_transcript","id":9,"text":""})
+        self.status(400,"/api/command",{"action":"accept_transcript","id":9,"text":"","generation":1})
+
     def test_voice_requires_exact_current_request(self):
         self.worker.emit({"event":"request","kind":"remote_capture","id":9,
                           "actions":["upload","discard"],"max_seconds":2})

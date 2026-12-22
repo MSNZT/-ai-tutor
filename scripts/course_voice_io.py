@@ -15,9 +15,7 @@ class ResidentRemoteIO:
     """Remote capture never needs a local microphone or a second TTS engine."""
     def __init__(self,config,client,play):
         from ai_tutor.inference.stt import SpeechToText
-        from ai_tutor.inference.pronunciation import Pronunciation,model_path
         self.stt=SpeechToText()
-        self.pronunciation=Pronunciation(model_path(config.db))
         self.client,self.play=client,play
         self.voice=config.tts_voice or "M1"
         self.pause=round(config.tts_switch_pause*1000)
@@ -41,8 +39,7 @@ class ResidentRemoteIO:
         self.client.warm([self.speech(t) for t in texts])
     def cancel_warm(self):
         self.client.cancel_warm()
-    def release_pronunciation(self):
-        self.pronunciation.release()
+    def close(self):
         self.client.cancel()
 
 class VoiceBranchIO:
@@ -62,14 +59,17 @@ class VoiceBranchIO:
             if remote_capture is None or resident_play is None or tts_backend!="supertonic":
                 raise ValueError("Resident speech requires remote SuperTonic")
             # No eager LocalVoiceIO constructor: the service owns synthesis,
-            # this lesson owns recognition and the optional phonetic model.
+            # this lesson owns recognition.
             if self.stt_backend!="qwen":
                 import mlx.core as mx
                 mx.set_cache_limit(config.cache_bytes)
             self.io=ResidentRemoteIO(config,resident_client,resident_play)
         else:
             from ai_tutor.tutor.voice_learning import LocalVoiceIO
-            self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config)
+            # Course mode cannot initialise the legacy acoustic evaluator.
+            from inspect import signature
+            kwargs={"enable_pronunciation":False} if "enable_pronunciation" in signature(LocalVoiceIO).parameters else {}
+            self.io=LocalVoiceIO(SimpleNamespace(profile={"voice":"daniel"}),config,**kwargs)
         if self.stt_backend=="qwen":
             from ai_tutor.audio.interruption import check
             from course_qwen_runtime import QwenSTT
@@ -119,10 +119,12 @@ class VoiceBranchIO:
     def prefetch(self,texts):
         if self.resident_client is not None:
             self.io.prefetch(texts)
-    def capture(self,*,allow_text=False,allow_question=False):
+    def capture(self,*,allow_text=False,allow_question=False,diagnostic=False):
         # Use the existing microphone and recognizer; keep the actual captured
         # PCM in memory. Confirm uncertain transcription, don't fake acoustic
         # evidence from a corrected transcript.
+        if diagnostic and (allow_text or allow_question or self.guided_active or self.guided_short or self.guided_spelling):
+            raise ValueError("Diagnostic capture cannot use guided or written help")
         self.capture_status="silence"
         from ai_tutor.audio.processing import pcm16
         if self.remote_capture is not None:
@@ -195,6 +197,18 @@ class VoiceBranchIO:
             else:
                 self.write("Не удалось распознать речь; попробуй ещё раз.")
             return None
+        if diagnostic:
+            # The independent executor will explicitly ask whether this
+            # immutable candidate matches what was said. No correction field.
+            buf=io.BytesIO()
+            with wave.open(buf,"wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(16000)
+                w.writeframes(pcm.astype("<i2",copy=False).tobytes())
+            self.capture_status="recognized"
+            return {"wav":buf.getvalue(),"text":text,"confirmed":False,
+                    "stt_mask_recovered":bool((getattr(result,"diagnostics",None) or {}).get("mask_recovered"))}
         self.write("Распознано: "+text)
         # A nonempty short English candidate may be passed to the exact
         # guided matcher without a second tap. A mismatch or an open answer
@@ -238,64 +252,6 @@ class VoiceBranchIO:
             if (getattr(result,"diagnostics",None) or {}).get("mask_recovered"):
                 sample["stt_mask_recovered"]=True
         return sample
-    def assess_guided_pronunciation(self,target,sample):
-        """Use the accepted recording and an authored target, never ASR as target."""
-        if os.environ.get("AI_TUTOR_EXPERIMENTAL_PHONETICS","0")!="1":
-            return None
-        from course.guided_acoustics import AcousticResult, PHONES, BLANK, MODEL_SHA256, eligible_sample, assess
-        if not eligible_sample(target,sample):
-            return None
-        engine=self.io.pronunciation
-        if os.environ.get("AI_TUTOR_PRONUNCIATION","1")=="0" or engine.failed or not engine.path.is_file():
-            return AcousticResult("unavailable","Акустическая модель недоступна.")
-        def operation():
-            import numpy as np
-            from ai_tutor.inference.pronunciation import (PHONES as model_phones, BLANK as model_blank,
-                                                         SHA256 as model_sha, normalize_audio)
-            # Pinned export has 43 output columns; legacy voice checkout
-            # exposes only its original 41 IDs. The two remaining columns
-            # are documented non-phone special tokens, not new phonemes.
-            if (model_sha!=MODEL_SHA256 or tuple(model_phones) not in (PHONES[:41],PHONES)
-                    or model_blank!=BLANK):
-                raise ValueError("Unexpected acoustic vocabulary")
-            raw=sample.get("wav")
-            if not isinstance(raw,bytes) or len(raw)>260000:
-                return AcousticResult("uncertain","Запись слишком длинная или недоступна для анализа.")
-            try:
-                with wave.open(io.BytesIO(raw),"rb") as w:
-                    if (w.getnchannels(),w.getsampwidth(),w.getframerate())!=(1,2,16000):
-                        raise ValueError("Unexpected PCM format")
-                    if not 4000<=w.getnframes()<=128000:
-                        return AcousticResult("uncertain","Запись слишком короткая или длинная для анализа.")
-                    pcm=w.readframes(w.getnframes())
-                    if len(pcm)!=w.getnframes()*2:
-                        raise ValueError("Truncated PCM")
-            except (wave.Error,EOFError,ValueError):
-                return AcousticResult("uncertain","Запись недоступна для анализа.")
-            x=normalize_audio(np.frombuffer(pcm,dtype="<i2").astype(np.float32)/32768.0)
-            if x is None:
-                return AcousticResult("uncertain","Запись недостаточно ясная для анализа звуков.")
-            if engine.session is None:
-                engine.session=engine.session_factory(engine.path)
-            inputs=engine.session.get_inputs();outputs=engine.session.get_outputs()
-            if len(inputs)!=1 or len(outputs)!=1:
-                raise ValueError("Unexpected acoustic model interface")
-            if getattr(inputs[0],"type","tensor(float)")!="tensor(float)":
-                raise ValueError("Unexpected acoustic input dtype")
-            # NumPy scalar promotion may otherwise give float64.
-            x=np.ascontiguousarray(x,dtype=np.float32)
-            logits=engine.session.run([outputs[0].name],{inputs[0].name:x[None,:]})[0]
-            if logits.ndim!=3 or logits.shape[0]!=1 or logits.shape[2]!=len(PHONES):
-                raise ValueError("Unexpected acoustic logits")
-            return assess(target,logits[0].tolist())
-        try:
-            return self.measure("phoneme_hint",operation)
-        except Exception:
-            engine.failed=True
-            return AcousticResult("unavailable","Акустическая модель недоступна.")
-        finally:
-            engine.release()
-
     def close(self):
         try:
             if getattr(self,'vox',None) is not None:self.vox.close()
@@ -303,15 +259,16 @@ class VoiceBranchIO:
             try:
                 closer=getattr(self.io.stt,"close",None)
                 if closer is not None:closer()
-            finally:self.io.release_pronunciation()
+            finally:
+                if self.resident_client is not None:self.io.close()
+                else:self.io.release_pronunciation()
 
 def enable_voice_checkout(path):
     root=Path(path).resolve()
     src=root/"src"
-    required=("ai_tutor/inference/supertonic_tts.py","ai_tutor/tutor/voice_learning.py",
-              "ai_tutor/inference/pronunciation.py")
+    required=("ai_tutor/inference/supertonic_tts.py","ai_tutor/tutor/voice_learning.py")
     if not all((src/p).is_file() for p in required):
-        raise ValueError("В указанном корне нет runtime SuperTonic и фонетики (src/ai_tutor)")
+        raise ValueError("В указанном корне нет runtime SuperTonic (src/ai_tutor)")
     if any(n=="ai_tutor" or n.startswith("ai_tutor.") for n in sys.modules):
         raise ValueError("Select voice checkout before importing app modules")
     import os

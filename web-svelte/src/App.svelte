@@ -15,5 +15,5 @@ onMount(()=>{void app.refresh();const hidden=()=>{if(document.hidden&&app.sessio
 {/if}
 </main>
 {#if app.token&&!app.session.running&&app.dashboard?.profile&&app.profileChosen}<nav aria-label="Навигация">{#each nav as item}<button class:active={app.page===item.page||(item.page==='words'&&(app.page==='review'||app.page==='context-review'))} aria-current={app.page===item.page||(item.page==='words'&&(app.page==='review'||app.page==='context-review'))?'page':undefined} onclick={()=>app.navigate(item.page)}><Icon name={item.page}/><span>{item.label}</span></button>{/each}</nav>{/if}
-{#if app.session.running&&!app.session.pronunciation}<Dock session={app.session} prefs={app.prefs}/>{/if}
+{#if app.session.running&&!app.session.pronunciation&&(!app.session.diagnostic||app.session.diagnosticSpeech)}<Dock session={app.session} prefs={app.prefs}/>{/if}
 {#if app.toast}<div id="toast" role="status">{app.toast}</div>{/if}

@@ -32,7 +32,8 @@ def main():
     parser.add_argument("--remote-spool",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--tts-socket",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--tts-lease",help=argparse.SUPPRESS)
-    parser.add_argument("--diagnostic",action="store_true",help="Independent written/receptive A0 check")
+    parser.add_argument("--diagnostic-modality",choices=("text","hear","hear_action","say","hear_say","dialogue"))
+    parser.add_argument("--diagnostic",action="store_true",help="Independent written, receptive or spoken-content A0 check")
     parser.add_argument("--free-talk",action="store_true",help="Ungraded A0/A1/A2/B1/B2/C1 conversation using completed lesson topics")
     parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
     parser.add_argument("--silence-ms",type=int,choices=(1500,2500,4000),default=2500)
@@ -120,7 +121,7 @@ def main():
                 from course_tts_service import ResidentClient
                 resident=ResidentClient(args.tts_socket,args.tts_lease,check=interruption.check)
             synthesized=SynthesizedPracticeAudio(ROOT/"course",resident.practice if resident else LocalPracticeRenderer())
-            caps=(*PILOT_CAPABILITIES,*FORMATIVE_CAPABILITIES)
+            caps=(*PILOT_CAPABILITIES,*FORMATIVE_CAPABILITIES,"a0_spoken_content") if args.diagnostic else (*PILOT_CAPABILITIES,*FORMATIVE_CAPABILITIES)
             from course.ui_catalog import DB_NAME
             db=beta_dir/"learner.sqlite" if beta_dir is not None else ROOT/"data"/DB_NAME
             if db.resolve()==Config().db.resolve():
@@ -269,9 +270,7 @@ def main():
                     action,text=port.ask("confirm",("confirm","discard"),text=self.last_text)
                     return text if action=="confirm" else "/discard"
                 def write(self,text):
-                    if text.startswith("Фонемная подсказка"):
-                        emit({"event":"phoneme","text":text})
-                    elif text.startswith(("Неуверенное распознавание","Распознавание временно недоступно","Не удалось уверенно разобрать речь")):
+                    if text.startswith(("Неуверенное распознавание","Распознавание временно недоступно","Не удалось уверенно разобрать речь")):
                         emit({"event":"notice","text":text})
                 def transcript(self,text,automatic):
                     self.last_text=text
@@ -292,14 +291,14 @@ def main():
                     inner.guided_active=active
                 def set_guided_spelling(self,enabled):
                     self.get().guided_spelling=enabled
-                def assess_guided_pronunciation(self,target,sample):
-                    return self.get().assess_guided_pronunciation(target,sample)
                 def capture(self):
                     result=self.get().capture()
                     if beta_dir is not None:
                         emit({"event":"beta_capture_result","status":self.capture_status,
                               "has_sample":result is not None})
                     return result
+                def capture_diagnostic(self):
+                    return self.get().capture(diagnostic=True)
                 def capture_interactive(self,*,allow_text=False,allow_question=False):
                     if remote is None:
                         return self.capture()
@@ -315,7 +314,7 @@ def main():
             lesson.free_followup=not args.free_talk and not args.replay_lesson and not args.diagnostic
             if args.diagnostic:
                 from course.a0_diagnostic_desktop import run
-                run(lesson)
+                run(lesson,expected_modality=args.diagnostic_modality)
             elif args.free_talk:
                 from course.free_talk_desktop import FreeTalkDesktop
                 FreeTalkDesktop(lesson).run()

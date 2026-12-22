@@ -10,10 +10,12 @@ if __package__:
     from .grammar_diagnostics import MIN_DELAY,profile_ok,stamp,utc
     from .learner_model import independent_candidate,observation_state
     from .a0_recovery import plan as recovery_plan,valid_pair,RETRY_DELAY
+    from .a0_spoken import MODALITIES as SPOKEN_MODALITIES, CAPABILITY as SPOKEN_CAPABILITY
 else:
     from grammar_diagnostics import MIN_DELAY,profile_ok,stamp,utc
     from learner_model import independent_candidate,observation_state
     from a0_recovery import plan as recovery_plan,valid_pair,RETRY_DELAY
+    from a0_spoken import MODALITIES as SPOKEN_MODALITIES, CAPABILITY as SPOKEN_CAPABILITY
 
 AREAS=(
     ("listening","Понимание на слух"),
@@ -28,7 +30,7 @@ AREAS=(
     ("integration","Применение в новой ситуации"),
 )
 STAGES=("initial","delayed")
-MOBILE_MODALITIES=frozenset(("text","hear","hear_action"))
+MOBILE_MODALITIES=frozenset(("text","hear","hear_action"))|SPOKEN_MODALITIES
 # Production phonology is practice only; listening discrimination remains assessable.
 PRACTICE_ONLY=frozenset(("en.a0.phonology.01.o01","en.a0.phonology.02.o02",
                          "en.a0.phonology.03.o01","en.a0.phonology.03.o02"))
@@ -76,9 +78,12 @@ def _stage(diagnostics,oid,stage,row,*,phase_ready,first,due,now,recovery):
             positive=False
             state="stale"
             fresh_required=True
+    exhausted=bool(recovery and recovery["availability"]=="fresh_variant_exhausted") or (recovery is None and fresh_required)
+    if exhausted and availability=="closed":
+        availability="fresh_variant_exhausted"
     return {"state":state,"availability":availability,"modality":contract["modality"],
             "recovery_available":bool(recovery and recovery["remaining"] and fresh_required),
-            "recovery_exhausted":bool(recovery and recovery["availability"]=="fresh_variant_exhausted"),
+            "recovery_exhausted":exhausted,
             "retry_due_at":stamp(recovery["due_at"]) if recovery and recovery["retry"] and recovery["due_at"] else None,
             "missing":contract["missing"],"independent_candidate":positive,
             "dimensions":row["dimension_ratings"] if row and state not in ("withheld","in_progress","ungraded") else None,
@@ -146,7 +151,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         rows=rows_by_outcome.get(oid,{})
         first=rows.get("initial")
         due=None
-        if first and first["completed_at"] and first["response_present"] and first["form_status"] in (None,"complete"):
+        if independent_candidate(first) and first["form_status"] in (None,"complete"):
             due=datetime.fromisoformat(first["completed_at"])+MIN_DELAY
         recovery={stage:recovery_plan(diagnostics.diagnostic,oid,stage,observed,now,MIN_DELAY)
                   for stage in STAGES}
@@ -180,9 +185,9 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     delayed_checks.sort(key=lambda r:r["due_at"])
     ready_routes=delayed_checks+initial_checks
     next_check=ready_routes[0] if ready_routes and not active else None
-    # The mobile executor is deliberately narrower than the ledger: a
-    # declared recording/review capability does not mean a mobile speech
-    # examiner exists. Never route a speech diagnostic to a text field.
+    # Explicit product spoken-content capability; legacy acoustic capabilities
+    # never make the mobile speech executor available.
+    mobile_modalities=MOBILE_MODALITIES if SPOKEN_CAPABILITY in diagnostics.capabilities else MOBILE_MODALITIES-SPOKEN_MODALITIES
     mobile={"status":"unavailable"}
     if active:
         mobile={"status":"blocked"}
@@ -191,7 +196,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
             oid=row["outcome"]
             if oid in outcomes and oid not in PRACTICE_ONLY and row["form_attempt_id"] is None:
                 contract=diagnostics.readiness(oid,row["stage"])
-                if contract["modality"] in MOBILE_MODALITIES:
+                if contract["modality"] in mobile_modalities:
                     # Even if the audio adapter disappeared, the learner
                     # must be able to explicitly close an exposed item.
                     mobile={"status":"resume","outcome_id":oid,"stage":row["stage"],
@@ -200,7 +205,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     else:
         for route in ready_routes:
             contract=diagnostics.readiness(route["outcome_id"],route["stage"])
-            if contract["modality"] in MOBILE_MODALITIES:
+            if contract["modality"] in mobile_modalities:
                 mobile={"status":"ready","outcome_id":route["outcome_id"],
                         "stage":route["stage"],"area":route["area"],"modality":contract["modality"]}
                 if "task_id" in route:

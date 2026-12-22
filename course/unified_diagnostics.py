@@ -22,6 +22,7 @@ if __package__:
     from .remaining_diagnostic_schema import load_remaining
     from .validate import read
     from .reviewed_audio import ReviewedAudio
+    from . import a0_spoken
 else:
     from grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, MIN_DELAY, profile_ok, utc, stamp
     from a0_recovery import load_bank,plan as recovery_plan
@@ -30,6 +31,7 @@ else:
     from remaining_diagnostic_schema import load_remaining
     from validate import read
     from reviewed_audio import ReviewedAudio
+    import a0_spoken
 
 EVIDENCE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS modality_observations(
@@ -45,7 +47,7 @@ CREATE TABLE IF NOT EXISTS diagnostic_playbacks(
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_playback ON diagnostic_playbacks(exposure_id) WHERE completed_at IS NULL;
 """
-CAPABILITIES={"speech_recording","turn_history","acoustic_or_human_review","written_response","action_response","playback_log"}
+CAPABILITIES={"speech_recording","turn_history","acoustic_or_human_review","written_response","action_response","playback_log",a0_spoken.CAPABILITY}
 MAX_ARTIFACT=32*1024*1024
 
 def nonempty(x):
@@ -136,6 +138,19 @@ def validate_recording(raw):
         raise ValueError("Invalid speech WAV") from exc
     return digest(raw)
 
+def validate_spoken_capture(raw):
+    """Additional structural gate for actual captures; not an acoustic score."""
+    sha=validate_recording(raw)
+    with wave.open(io.BytesIO(raw),"rb") as wav:
+        if wav.getnframes()<wav.getframerate()//10:
+            raise ValueError("Speech capture is too short")
+        data=wav.readframes(wav.getnframes())
+    samples=struct.iter_unpack("<h",data)
+    first=next(samples)[0]
+    if not any(abs(v[0]-first)>=64 for v in samples):
+        raise ValueError("Flat speech capture")
+    return sha
+
 class UnifiedExposureStore(ExposureStore):
     """Shares the existing text exposure DB, not the separate full-form store."""
     def __init__(self,path,diagnostic,*,capabilities=(),audio=None,clock=None):
@@ -184,7 +199,12 @@ class UnifiedExposureStore(ExposureStore):
                        (aid,profile,outcome,stage,expected_task,stamp(now)))
             return {"attempt_id":aid,"task":task,"resumed":False,"fresh_within_ledger":True,
                     "mastery_status":"not_validated"}
-    def readiness(self,outcome,stage):
+    def _requirements(self,task,*,form=False):
+        if not form and a0_spoken.CAPABILITY in self.capabilities and a0_spoken.supported(task):
+            return a0_spoken.requirements(task)
+        return set(task["requirements"])
+
+    def readiness(self,outcome,stage,*,form=False):
         tid=self.diagnostic.task_id(outcome,stage)
         task=self.diagnostic.public_task(tid)
         missing=set()
@@ -194,15 +214,25 @@ class UnifiedExposureStore(ExposureStore):
             elif not self.audio.available(task["clip_id"],task["id"]):
                 missing.add("reviewed_clip")
         if task["modality"]!="text":
-            missing.update(set(task["requirements"])-self.capabilities-{"reviewed_audio"})
+            missing.update(self._requirements(task,form=form)-self.capabilities-{"reviewed_audio"})
         return {"ready":not missing,"missing":sorted(missing),"modality":task["modality"]}
-    def _check_presentation(self,task):
+    def _check_delayed_initial(self,db,initial,task_id,form_attempt_id):
+        task=self.diagnostic.public_task(task_id)
+        if form_attempt_id is None and a0_spoken.CAPABILITY in self.capabilities and task["outcome_id"].startswith("en.a0."):
+            failure=db.execute("SELECT technical_failure FROM modality_observations WHERE exposure_id=?",(initial["id"],)).fetchone()
+            if initial["rating"]!="demonstrated" or initial["assisted"]!=0 or (failure and failure["technical_failure"]):
+                raise ValueError("A fresh independent positive initial response is required")
+    def _present(self,profile,outcome,stage,*,form_attempt_id=None):
+        if form_attempt_id is not None:
+            self._check_presentation(self.diagnostic.public_task(self.diagnostic.task_id(outcome,stage)),form=True)
+        return super()._present(profile,outcome,stage,form_attempt_id=form_attempt_id)
+    def _check_presentation(self,task,*,form=False):
         if task["clip_id"]:
             if self.audio is None:
                 raise ValueError("Reviewed audio adapter unavailable; no text substitution")
             if not self.audio.available(task["clip_id"],task["id"]):
                 raise ValueError("Reviewed clip unavailable; no text substitution")
-        if task["modality"]!="text" and not set(task["requirements"])-{"reviewed_audio"}<=self.capabilities:
+        if task["modality"]!="text" and not self._requirements(task,form=form)-{"reviewed_audio"}<=self.capabilities:
             raise ValueError("Required local evidence capability unavailable")
     def _active_task(self,db,profile,attempt_id):
         row=db.execute("SELECT * FROM exposures WHERE id=? AND profile=?",(attempt_id,profile)).fetchone()
@@ -303,6 +333,8 @@ class UnifiedExposureStore(ExposureStore):
             if now<datetime.fromisoformat(row["presented_at"]):
                 raise ValueError("Completion before presentation")
             required=set(task["requirements"])
+            if not technical_failure and self._requirements(task,form=form_attempt_id is not None)!=required:
+                raise ValueError("Use scoped spoken-content observation API")
             dims=set(self.diagnostic.scorer_reference(tid)["dimensions"])
             hashes={}
             if technical_failure:
@@ -310,7 +342,7 @@ class UnifiedExposureStore(ExposureStore):
                     raise ValueError("Technical failure must not carry a grade or artifacts")
                 rating="ungraded"
             else:
-                self._check_presentation(task)
+                self._check_presentation(task,form=form_attempt_id is not None)
                 supplied=required-{"reviewed_audio","playback_log"}
                 if set(artifacts)!=supplied or set(ratings)!=dims or any(not isinstance(v,str) or v not in RATINGS for v in ratings.values()):
                     raise ValueError("Complete modality evidence and dimension ratings required")
@@ -360,6 +392,56 @@ class UnifiedExposureStore(ExposureStore):
         return {"rating":rating,"assisted":assisted,"technical_failure":technical_failure,
                 "observation_status":"ungraded" if rating=="ungraded" else "provisional_observation",
                 "mastery_status":"not_validated"}
+    def record_spoken_content(self,profile,attempt_id,*,turns,recordings,ratings,assisted,reviewer):
+        """Trusted A0 LAN capture, not a text API or acoustic/human review.
+
+        Hash actual individual WAVs and the immutable transcript sequence.
+        Never store audio, transcript, or an invented intelligibility score.
+        """
+        profile_ok(profile)
+        if (a0_spoken.CAPABILITY not in self.capabilities or type(assisted) is not bool
+                or not nonempty(reviewer) or not reviewer.startswith(a0_spoken.POLICY+":")):
+            raise ValueError("Explicit scoped spoken-content capability required")
+        now=utc(self.clock())
+        with self._transaction() as db:
+            row,task=self._active_task(db,profile,attempt_id)
+            self._check_practice_access(db,profile)
+            self._check_form_access(db,profile,None,attempt_id)
+            self._check_presentation(task)
+            if not a0_spoken.supported(task):
+                raise ValueError("Not a spoken-content task")
+            if now<datetime.fromisoformat(row["presented_at"]):
+                raise ValueError("Completion before presentation")
+            learner=a0_spoken.validate_turns(task,turns)
+            if (not isinstance(recordings,list) or len(recordings)!=len(learner)
+                    or any(not isinstance(raw,bytes) for raw in recordings)
+                    or sum(map(len,recordings))>MAX_ARTIFACT):
+                raise ValueError("Actual individual spoken responses required")
+            wav_hashes=[validate_spoken_capture(raw) for raw in recordings]
+            if len(set(wav_hashes))!=len(wav_hashes):
+                raise ValueError("Cannot reuse one capture for multiple turns")
+            dims=set(a0_spoken.dimensions(self.diagnostic.scorer_reference(task["id"])))
+            if (not isinstance(ratings,dict) or set(ratings)!=dims
+                    or any(not isinstance(v,str) or v not in RATINGS for v in ratings.values())):
+                raise ValueError("Complete content-only ratings required")
+            hashes={"spoken_recordings":digest(canonical(wav_hashes).encode("utf-8")),
+                    "spoken_turns":digest(canonical(turns).encode("utf-8")),
+                    "evidence_policy":a0_spoken.POLICY}
+            if task["clip_id"]:
+                playback_hashes,playback_assisted=self._playback_evidence(db,row,task)
+                hashes.update(playback_hashes)
+                assisted=assisted or playback_assisted
+            values=set(ratings.values())
+            rating=("ungraded" if "ungraded" in values else "not_demonstrated" if "not_demonstrated" in values
+                    else "partial" if "partial" in values else "demonstrated")
+            db.execute("INSERT INTO modality_observations VALUES (?,?,?,0)",
+                       (attempt_id,canonical(hashes),canonical(ratings)))
+            db.execute("UPDATE exposures SET completed_at=?,rating=?,assisted=?,response_sha256=?,reviewer=? WHERE id=?",
+                       (stamp(now),rating,int(assisted),digest(canonical(hashes).encode("utf-8")),reviewer,attempt_id))
+        return {"rating":rating,"assisted":assisted,"technical_failure":False,
+                "observation_status":"ungraded" if rating=="ungraded" else "provisional_observation",
+                "mastery_status":"not_validated"}
+
     def resume_standalone(self,profile,attempt_id):
         """Read an open standalone exposure even if its asset is offline.
 

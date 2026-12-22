@@ -876,23 +876,29 @@ class GuidedDesktopLesson:
         board=board_for_step(getattr(self,"boards",{}),self.planner.plan,step)
         self.tutor_context.visible_board=public_visual(board) if board is not None else None
         visual={"board":public_visual(board)} if board is not None else {}
-        h.emit("task",id=h.current_task,prompt=step["instruction"],
-               stimulus=step["cue"] if board is not None or step["kind"] in ("respond","personal") else "",
-               options=[],oral=True,has_audio=False,**visual)
         # Pure phonetic imitation is listen-and-repeat, not an ASR test.
         binding=getattr(self.planner,"skill_bindings",{}).get(step["id"])
-        if step["kind"]=="model" and binding is not None and binding.mode=="phonetic_rehearsal":
+        if step["kind"] in ("model","recall") and binding is not None and binding.mode=="phonetic_rehearsal":
+            example=step["cue"] if step["kind"]=="model" else step["accept"][0]
+            if spelling_task(step):
+                letters=example.replace("-"," ").split()
+                if len(letters)>1 and all(len(letter)==1 and letter.isalpha() for letter in letters):
+                    example=", ".join(letter.upper() for letter in letters)
             h.emit("task",id=h.current_task,prompt="Послушай образец и повтори в своём темпе. Произношение не оценивается.",
-                   stimulus=step["cue"],options=[],oral=False,has_audio=True)
+                   stimulus=example,options=[],oral=False,has_audio=True)
             while True:
-                self.prompt(step)
+                self.say("Послушай и повтори в своём темпе.")
+                self.say(example)
                 choice,_=h.ask("pronunciation_repeat",("continue","replay","stop"))
                 if choice=="replay":
                     continue
                 if choice!="continue":
                     raise SessionControl("finished")
-                self.planner.acknowledge_model(step["id"])
+                self.planner.acknowledge_phonetic(step["id"])
                 return self.complete_step(step,"Повторение завершено.")
+        h.emit("task",id=h.current_task,prompt=step["instruction"],
+               stimulus=step["cue"] if board is not None or step["kind"] in ("respond","personal") else "",
+               options=[],oral=True,has_audio=False,**visual)
         self.prompt(step)
         # Historical counters guide explanation; retry budgets are per visit.
         unsuccessful=0

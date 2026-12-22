@@ -194,9 +194,6 @@ class QwenBridgeTests(unittest.TestCase):
         with self.assertRaises(STTBackendError):
             self.client.recognize(self.audio,"en")
         self.assertIsNone(self.client.proc)
-    def test_pronunciation_off_without_model_access(self):
-        with patch.dict(os.environ,{"AI_TUTOR_EXPERIMENTAL_PHONETICS":"0"}):
-            self.assertIsNone(VoiceBranchIO.assess_guided_pronunciation(object(),"bye",{}))
     def test_whisper_auto_preserves_mixed(self):
         class Fake:
             language="en"

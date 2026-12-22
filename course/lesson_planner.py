@@ -588,20 +588,17 @@ class LessonPlanner:
             from .guided_adaptation import GuidedAdaptation, SCHEMA as ADAPTATION_SCHEMA
             from .guided_reduction import GuidedReduction, SCHEMA as REDUCTION_SCHEMA
             from .guided_pedagogical_memory import GuidedPedagogicalMemory, SCHEMA as MEMORY_SCHEMA
-            from .guided_phonetic_memory import GuidedPhoneticMemory, SCHEMA as PHONETIC_SCHEMA
         else:
             from guided_review import GuidedReview, SCHEMA as REVIEW_SCHEMA
             from guided_adaptation import GuidedAdaptation, SCHEMA as ADAPTATION_SCHEMA
             from guided_reduction import GuidedReduction, SCHEMA as REDUCTION_SCHEMA
             from guided_pedagogical_memory import GuidedPedagogicalMemory, SCHEMA as MEMORY_SCHEMA
-            from guided_phonetic_memory import GuidedPhoneticMemory, SCHEMA as PHONETIC_SCHEMA
         self.review=GuidedReview(self)
         self.adaptation=GuidedAdaptation(self)
         self.reduction=GuidedReduction(self)
         self.pedagogical_memory=GuidedPedagogicalMemory(self)
-        self.phonetic_memory=GuidedPhoneticMemory(self)
         with store._connection() as db:
-            db.executescript(SCHEMA+REVIEW_SCHEMA+ADAPTATION_SCHEMA+REDUCTION_SCHEMA+MEMORY_SCHEMA+PHONETIC_SCHEMA)
+            db.executescript(SCHEMA+REVIEW_SCHEMA+ADAPTATION_SCHEMA+REDUCTION_SCHEMA+MEMORY_SCHEMA)
         # Policy constructors above see the original validated route. Replay
         # scopes only the session view, never writes fabricated prerequisites.
         if replay_lesson is not None:
@@ -897,6 +894,15 @@ class LessonPlanner:
             self._record_step(db,step_id,source="acknowledgement",observation="acknowledged",assisted=False)
             self._record_skills(db,step_id,step["accept"][0])
 
+    def acknowledge_phonetic(self,step_id):
+        """Participation only: do not record a matched answer or skill result."""
+        with self.store._transaction() as db:
+            step=self._pending_step(db,step_id)
+            binding=self.skill_bindings.get(step_id)
+            if step["kind"] not in ("model","recall") or binding is None or binding.mode!="phonetic_rehearsal":
+                raise ValueError("Not a phonetic rehearsal")
+            self._record_step(db,step_id,source="acknowledgement",observation="acknowledged",assisted=False)
+
     def can_rehearse_in_writing(self,step):
         return (step["kind"] in self.WRITTEN_REHEARSAL_KINDS
                 and "written_response" in getattr(self.store,"capabilities",()))
@@ -1040,7 +1046,9 @@ class LessonPlanner:
             if sid not in done or row["route_hash"]!=expected:
                 raise ValueError("Invalid guided observation linkage")
             step=plan.steps[sid][1]
-            source=("acknowledgement" if step["kind"]=="model" and row["source"]=="acknowledgement"
+            binding=self.store.course.guided_skills.bindings.get(plan.route_id,{}).get(sid)
+            rehearsal=step["kind"] in ("model","recall") and binding is not None and binding.mode=="phonetic_rehearsal"
+            source=("acknowledgement" if (step["kind"]=="model" or rehearsal) and row["source"]=="acknowledgement"
                     else input_mode(step))
             if row["source"]=="written" and step["kind"] in self.WRITTEN_REHEARSAL_KINDS:
                 source="written"

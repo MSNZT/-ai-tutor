@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replay the preserved physical-beta evidence offline. No learner DB writes,
-no HTTP, no live mic or playback. Optional real Whisper and pinned HuBERT.
+no HTTP, no live mic or playback. Optional real Whisper.
 """
 import argparse
 import json
@@ -10,10 +10,9 @@ import re
 import sys
 import time
 import wave
-from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from course_voice_io import enable_voice_checkout,VoiceBranchIO
+from course_voice_io import enable_voice_checkout
 from voice_beta_journal import Journal,read_rows,sync_json
 from course.provider_context import estimate_structured,pack_structured
 from course.guided_tutor import SYSTEM,SCHEMA,SUPPORT_SYSTEM
@@ -35,7 +34,6 @@ def main():
     p.add_argument("--baseline",type=Path,required=True,help="Existing physical run directory, not parent audit folder")
     p.add_argument("--output",type=Path,required=True,help="New directory for independent replay")
     p.add_argument("--asr",action="store_true",help="Replay every captured WAV through real local Whisper")
-    p.add_argument("--acoustic",action="store_true",help="Run real pinned HuBERT on reviewed exact examples")
     a=p.parse_args()
     base=a.baseline.resolve(strict=True)
     if not (base/"manifest.json").is_file() or not (base/"audio").is_dir():
@@ -100,19 +98,13 @@ def main():
             actual=retracted_act_conflict(step,text)
             assert actual==expected
             journal.write("self_repair_ok",text=text,conflict=actual)
-        if a.asr or a.acoustic:
+        if a.asr:
             from ai_tutor.inference.stt import SpeechToText
-            from ai_tutor.inference.pronunciation import Pronunciation,model_path
             from course.lesson_planner import LessonPlan
             from course.reader import CoursePackage
             from course.learning import PracticeCourse
             plan=LessonPlan(PracticeCourse(CoursePackage(ROOT/"course",allow_draft=True)))
             stt=SpeechToText() if a.asr else None
-            engine=Pronunciation(model_path(config.db)) if a.acoustic else None
-            if engine is not None and not engine.path.is_file():
-                raise FileNotFoundError("Pinned acoustic model is not installed")
-            shell=SimpleNamespace(io=SimpleNamespace(pronunciation=engine),
-                                  measure=lambda stage,operation:operation())
             # Original baseline was single-session greetings only. We use
             # the recorded task ID, not file name or expected transcript,
             # to select the same authored short-speech policy.
@@ -144,18 +136,8 @@ def main():
                         text=result.text.strip() if result is not None else ""
                         journal.write("asr_replay",task=sid,file=name,original=actual,
                                       recognized=text,seconds=round(time.monotonic()-started,3))
-                    if engine is not None and step["kind"]=="model" and plan.matches(step,actual):
-                        started=time.monotonic()
-                        result=VoiceBranchIO.assess_guided_pronunciation(shell,step["cue"],
-                                 {"wav":file.read_bytes(),"confirmed":True,"transcript_reviewed":True})
-                        journal.write("acoustic_replay",task=sid,file=name,
-                                      status=result.status if result else "unsupported",
-                                      observed=list(result.observed) if result else [],
-                                      seconds=round(time.monotonic()-started,3))
-                        assert result is not None and result.status!="unavailable",name
         replayed=read_rows(out/"replay.jsonl")
         if a.asr:assert any(r["kind"]=="asr_replay" for r in replayed), "No ASR audio replayed"
-        if a.acoustic:assert any(r["kind"]=="acoustic_replay" for r in replayed), "No eligible reviewed model audio replayed"
         status="completed"
     except KeyboardInterrupt:
         status="interrupted"
@@ -167,7 +149,6 @@ def main():
         summary={"status":status,"baseline":base.name,"context_checks":sum(r["kind"]=="context_ok" for r in rows),
                  "self_repair_checks":sum(r["kind"]=="self_repair_ok" for r in rows),
                  "asr_replays":sum(r["kind"]=="asr_replay" for r in rows),
-                 "acoustic_replays":sum(r["kind"]=="acoustic_replay" for r in rows),
                  "http_requests":provider.requests,"live_mic":False,
                  "limitations":"No claim of pronunciation accuracy, live UX or pedagogical validity."}
         sync_json(out/"summary.json",summary)

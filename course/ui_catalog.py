@@ -27,7 +27,7 @@ else:
 DB_NAME="course-llm-pedagogy-45.sqlite"  # Isolated comparison branch.
 
 def open_session(db,root,*,audio=None):
-    caps=("written_response",*FORMATIVE_CAPABILITIES)
+    caps=("written_response","a0_spoken_content",*FORMATIVE_CAPABILITIES)
     if audio is not None:
         caps=(*caps,"playback_log","action_response")
     return CourseSession(db,root,allow_draft=True,capabilities=caps,

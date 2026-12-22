@@ -20,7 +20,7 @@ from ..audio.speech_plan import speech_parts
 
 
 class LocalVoiceIO:
-    def __init__(self, tutor, config):
+    def __init__(self, tutor, config, *, enable_pronunciation=True):
         import mlx.core as mx
         mx.set_cache_limit(config.cache_bytes)
         from ..audio.recorder import Microphone
@@ -55,13 +55,16 @@ class LocalVoiceIO:
         self._blocked_player = None
         self._last_audio = None
         self._last_text = ''
-        from ..inference.pronunciation import Pronunciation, model_path
-        self.pronunciation = Pronunciation(model_path(config.db))
+        self.pronunciation = None
+        if enable_pronunciation:
+            from ..inference.pronunciation import Pronunciation, model_path
+            self.pronunciation = Pronunciation(model_path(config.db))
         self._pronunciation_sample = None
         self._recording = None
 
     def prepare_pronunciation(self, sample):
         self.clear_recording()
+        if self.pronunciation is None:return
         if sample and self.pronunciation.available(sample):
             self._pronunciation_sample = sample
         else:
@@ -74,14 +77,14 @@ class LocalVoiceIO:
     def analyze_pronunciation(self, sample):
         audio = self._recording if sample == self._pronunciation_sample else None
         self.clear_recording()
-        if audio is None:return None
+        if audio is None or self.pronunciation is None:return None
         return self.pronunciation.assess(sample,audio)
 
     def release_pronunciation(self):
         self.clear_recording()
         self._last_audio = None
         self._last_text = ''
-        self.pronunciation.release()
+        if self.pronunciation is not None:self.pronunciation.release()
 
     def set_voice(self, voice):
         if self.tts.voice != voice:
@@ -96,7 +99,7 @@ class LocalVoiceIO:
         self._last_audio = None
         self._last_text = ''
         target = sample or text
-        if audio is None or not target:
+        if self.pronunciation is None or audio is None or not target:
             return None
         try:
             if sample:
@@ -108,7 +111,7 @@ class LocalVoiceIO:
             self.pronunciation.release()
 
     def record_pronunciation(self, sample):
-        if not self.pronunciation.available(sample):
+        if self.pronunciation is None or not self.pronunciation.available(sample):
             return None
         audio = self.mic.record(wait_seconds=8)
         if audio is None or not len(audio):

@@ -1,14 +1,16 @@
 """One independent A0 check through the existing desktop/LAN protocol.
 
-No guided lesson completion, hints, tutor response, dictated answer, STT,
+No guided lesson completion, hints, editable voice response, acoustic scoring
 or automatic promotion. A stopped exposure may resume but is not fresh.
 """
 if __package__:
     from .a0_diagnostic_runner import ACTION_OPTIONS,grade
     from .desktop_protocol import SessionControl
+    from . import a0_spoken, a0_spoken_desktop
 else:
     from a0_diagnostic_runner import ACTION_OPTIONS,grade
     from desktop_protocol import SessionControl
+    import a0_spoken, a0_spoken_desktop
 
 
 def _play(host,store,attempt_id):
@@ -40,12 +42,12 @@ def _audio_failed(host,store,attempt_id,assisted):
     return _summary(host,"a0_check_pending")
 
 
-def run(host):
+def run(host,*,expected_modality=None):
     if host.level!="A0":
         raise ValueError("Mobile diagnostics currently support A0 only")
     session=host.session
     store=session.diagnostics
-    exposure=session.begin_mobile_a0_check(host.profile)
+    exposure=session.begin_mobile_a0_check(host.profile,expected_modality=expected_modality)
     if exposure is None:
         return _summary(host,"a0_check_unavailable")
     task=exposure["task"]
@@ -60,7 +62,9 @@ def run(host):
         "Повтор записи или возврат к уже открытому заданию не считается новой самостоятельной попыткой.",
         "Если завершить без ответа, позже понадобится другой вариант проверки."])
     host.emit("task",id="task.diagnostic."+tid,prompt=task["prompt"],stimulus=task["stimulus"],
-              options=list(options),oral=False,has_audio=has_audio)
+              options=list(options),oral=a0_spoken.supported(task),has_audio=has_audio)
+    if a0_spoken.supported(task):
+        return a0_spoken_desktop.run(host,exposure,play=_play,summary=_summary)
     try:
         if has_audio:
             try:

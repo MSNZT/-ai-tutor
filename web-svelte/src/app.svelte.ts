@@ -17,6 +17,11 @@ export class AppModel{
   async recover(){if(this.session.running||this.session.starting||this.recovering||!this.server?.running)return;const old=this.server;if(!confirm('Завершить занятие, которое уже запущено на Mac? Сохранённые ответы останутся в учебной базе.'))return;this.recovering=true;try{await this.api.send('/api/command',{method:'POST',body:{action:'finish',generation:old.generation}});await this.api.send('/api/events?generation='+old.generation+'&after='+old.seq)}catch(e){this.error(message(e))}finally{this.recovering=false;await this.refresh()}}
   async start(mode='lesson',options?:StartOptions){if(this.session.running||this.session.starting||this.recovering||!this.server||this.server.running)return;
     if(!this.dashboard?.profile){this.navigate('profiles');return}if(mode!=='pronunciation'&&this.server.requires_transcript_consent&&!this.prefs.share_transcript){this.navigate('settings');this.error('Разреши передачу текста урока для настроенного на Mac облачного репетитора.');return}
+    if(mode==='diagnostic'){
+      const modality=this.dashboard.a0_assessment?.mobile_executor?.modality;
+      if(!modality){this.error('Обнови экран прогресса.');return}
+      options={...options,diagnostic_modality:modality};
+    }
     try{await this.session.start(mode,this.dashboard.profile,this.dashboard.level,options);this.lastSession=null}catch(e){this.error(message(e));await this.refresh()}}
   async memoryAction(action:'memory_delete',profile_id:string,fields:{fact_id:string}){if(this.busy)return false;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,...fields}});return true}catch(e){this.error(message(e));return false}finally{this.busy=false}}
   async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null;this.contextReview=null;if(action==='create'||action==='select'){this.profileChosen=true;localStorage.setItem('tutorProfileChosen','yes');this.page='home'}else if(action==='logout'||!this.dashboard.profile){this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')}}catch(e){this.error(message(e))}finally{this.busy=false}}

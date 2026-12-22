@@ -30,7 +30,7 @@ class UnifiedExamStore:
             for f in self.package.catalog(level):
                 tasks=self.package.public_form(f["id"])["tasks"]
                 blocked=[{"task_id":t["id"],"missing":r["missing"]} for t in tasks
-                         if not (r:=self.d.readiness(t["outcome_id"],"initial"))["ready"]]
+                         if not (r:=self.d.readiness(t["outcome_id"],"initial",form=True))["ready"]]
                 seen=sum(t["id"] in exposed for t in tasks)
                 result.append({**f,"status":forms.get(f["id"],"not_started"),"exposed_items":seen,
                                "blocked_items":blocked,"ready":not blocked and not seen and f["id"] not in forms})
@@ -49,7 +49,7 @@ class UnifiedExamStore:
         for t in form["tasks"]:
             if self.d.diagnostic.task_id(t["outcome_id"],"initial")!=t["id"]:
                 raise ValueError("Exam task identity differs from diagnostic catalogue")
-            self.d._check_presentation(self.d.diagnostic.public_task(t["id"]))
+            self.d._check_presentation(self.d.diagnostic.public_task(t["id"]),form=True)
         now=stamp(utc(self.d.clock()))
         aid=uuid.uuid4().hex
         with self.d._transaction() as db:

@@ -248,6 +248,8 @@ class ExposureStore:
                 raise ValueError("Exam task requires its form session")
             if form_attempt_id is not None and not owner:
                 raise ValueError("Exposure does not belong to exam form")
+    def _check_delayed_initial(self,db,initial,task_id,form_attempt_id):
+        pass  # Extended stores may require stronger evidence for specific routes.
     def present(self,profile,outcome,stage):
         return self._present(profile,outcome,stage)
     def _present(self,profile,outcome,stage,*,form_attempt_id=None):
@@ -277,6 +279,7 @@ class ExposureStore:
                 initial=db.execute("SELECT e.*,f.status AS form_status FROM exposures e LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? AND e.stage='initial' ORDER BY e.presented_at DESC,e.rowid DESC LIMIT 1",(profile,outcome)).fetchone()
                 if not initial or not initial["completed_at"] or not initial["response_sha256"] or initial["form_status"] not in (None,"complete"):
                     raise ValueError("Completed initial response required")
+                self._check_delayed_initial(db,initial,task_id,form_attempt_id)
                 due=datetime.fromisoformat(initial["completed_at"])+MIN_DELAY
                 if now<due:
                     raise ValueError("Delayed diagnostic not due until "+stamp(due))

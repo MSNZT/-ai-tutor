@@ -98,20 +98,33 @@ class TutorPilotTests(unittest.TestCase):
         plan.steps[step["id"]]=(lesson,step)
         plan.lessons=[lesson]
         runtime=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
-        runtime.planner=SimpleNamespace(plan=plan,phonetic_memory=Mock(),adaptation=Mock(),
+        runtime.planner=SimpleNamespace(plan=plan,adaptation=Mock(),
                                         pedagogical_memory=Mock(),observe=Mock(return_value=True))
-        runtime.planner.phonetic_memory.reminder.return_value=None
         runtime.planner.pedagogical_memory.load.return_value={}
         runtime.tutor_context=TutorContext()
         runtime.host=Mock()
         runtime.host.level="A0"
         runtime.host.assisted=False
         runtime.step_presentation={}
-        runtime.phonetic_reminders=set()
         runtime.prompt=Mock()
-        runtime.acoustic_feedback=Mock(return_value="")
         runtime.complete_step=Mock(return_value=True)
         return runtime,lesson,step
+
+    def test_phonetic_model_and_recall_never_capture_or_grade(self):
+        for kind in ("model","recall"):
+            runtime,lesson,step=self._speech_recovery_lesson()
+            step={**step,"kind":kind,"cue":"Ship, sheep.","accept":["ship sheep"]}
+            runtime.planner.plan.steps[step["id"]]=(lesson,step)
+            runtime.planner.skill_bindings={step["id"]:SimpleNamespace(mode="phonetic_rehearsal")}
+            runtime.planner.acknowledge_phonetic=Mock()
+            runtime.host.ask.side_effect=[("replay",""),("continue","")]
+            runtime.capture=Mock()
+            runtime.say=Mock()
+            self.assertTrue(runtime.step(lesson,step))
+            runtime.capture.assert_not_called()
+            runtime.planner.observe.assert_not_called()
+            runtime.planner.acknowledge_phonetic.assert_called_once_with(step["id"])
+            self.assertEqual(runtime.host.ask.call_count,2)
 
     def test_dialogue_help_keeps_related_form_memory(self):
         runtime,lesson,step=self._speech_recovery_lesson()

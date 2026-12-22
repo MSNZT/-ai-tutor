@@ -72,9 +72,11 @@ class CourseSession:
         if "task_id" in suggestion:
             return self.diagnostics.present_a0_candidate(profile,outcome,stage,expected_task=suggestion["task_id"])
         return self.diagnostics.present(profile,outcome,stage)
-    def begin_mobile_a0_check(self,profile):
+    def begin_mobile_a0_check(self,profile,*,expected_modality=None):
         """Recompute executable selection under the worker's session lock."""
         mobile=self.a0_assessment(profile)["mobile_executor"]
+        if expected_modality is not None and mobile.get("modality")!=expected_modality:
+            return None
         if mobile["status"]=="resume":
             return self.diagnostics.resume_standalone(profile,mobile["attempt_id"])
         if mobile["status"]=="ready":
