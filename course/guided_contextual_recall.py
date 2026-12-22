@@ -156,7 +156,7 @@ class ContextualRecall:
             row=self._current(db,opening)
             if row:
                 return self._public(row) if row["completed_at"] is None else None
-            if self.queue._reserved(db,opening):
+            if self.queue._reserved(db,opening,kind="recall"):
                 return None
         self._load()
         with self.store._transaction() as db:
@@ -165,7 +165,7 @@ class ContextualRecall:
             row=self._current(db,opening)
             if row:
                 return self._public(row) if row["completed_at"] is None else None
-            if self.queue._reserved(db,opening):
+            if self.queue._reserved(db,opening,kind="recall"):
                 return None
             history={}
             for row in db.execute("SELECT * FROM guided_contextual_recall "
@@ -199,6 +199,16 @@ class ContextualRecall:
                 return {"status":"stale"}
             _,key=_validate(self.course,self.keys,row)
             reference=key["reference"]
+            if not skip and normalize(answer)!=normalize(reference):
+                # A question/help request is not evidence that the learner
+                # failed to recall a word. Check an exact target first: some
+                # A0 expressions are themselves repair questions.
+                if __package__:
+                    from .desktop_lesson import speech_intent
+                else:
+                    from desktop_lesson import speech_intent
+                if re.search(r"[А-Яа-яЁё]",answer) or speech_intent(answer) in ("help","skip","replay"):
+                    return {"status":"invalid_input"}
             now=self.store._now()
             if now<datetime.fromisoformat(row["presented_at"]):
                 return {"status":"unavailable"}

@@ -35,14 +35,14 @@ class SystemAuditTests(unittest.TestCase):
     def test_missing_routes_and_observation_alignment_are_not_release_ready(self):
         s=self.report["summary"]
         self.assertFalse(s["release_ready"])
-        self.assertEqual(s["guided_steps"],1724)
+        self.assertEqual(s["guided_steps"],1737)
         self.assertEqual(s["blockers"]["missing_guided_phases"],0)
         self.assertEqual(s["blockers"]["unmapped_guided_outcomes"],0)
         self.assertEqual(s["blockers"]["unbound_guided_steps"],0)
         self.assertEqual(sum(row["step_alignment"]=="lexical_exposure" for row in self.report["guided_steps"]),50)
         self.assertEqual(s["guided_skills"],596)
         self.assertEqual(s["guided_bank_review_tasks"],34)
-        self.assertEqual(sum(row["skill_alignment"] is not None for row in self.report["guided_steps"]),1426)
+        self.assertEqual(sum(row["skill_alignment"] is not None for row in self.report["guided_steps"]),1439)
         components=[row["conversation_components"] for row in self.report["guided_steps"] if row["explicit_case"]]
         self.assertEqual(sorted(len(group) for group in components),sorted([1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,5,5,5,5]+[2,2,2,2,3,3,2,3,3,2,2,2,2,4]+[3,3,3,2,2,2,2,2,3,3,5,3,3,3,2]+[3]*26+[4]*12+[3]*2+[6,2]+[4]*10+[3]*7+[6]+[4,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,3,3,3,2,4,3,6]+[4,3,3,3,3,3,3,3,3,3,4,3,3,6]+[4]*16+[4,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4]+[3]*21+[3]*11+[4]+[4]*15+[3]*2+[4]*17+[3]*2+[3]*21+[3]*5+[4]*3))
         self.assertEqual(s["blockers"]["unbound_conversation_components"],0)

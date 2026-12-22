@@ -150,6 +150,11 @@ def validate_composition(step, prior_models):
         if (frame[0] in _AGREEMENT and _AGREEMENT[frame[0]] == frame[1]
                 and source[0] in _AGREEMENT and _AGREEMENT[source[0]] == source[1]):
             answer = " ".join(frame[:2] + source[2:])
+    elif rule == "family_intro":
+        # A reviewed family-photo introduction, not a generic noun generator.
+        if (frame == ["this", "is", "my", "brother"] and len(source)==1
+                and source[0] in {"mother","father","sister"}):
+            answer = " ".join(frame[:3] + source)
     elif rule in ("negative_be", "be_question", "occupation"):
         answer = _person_answer(rule, step, frame, source)
     elif rule in ("referent", "coloured_noun", "possessive", "noun_object", "regular_plural", "demonstrative"):

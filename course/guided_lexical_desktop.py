@@ -248,12 +248,13 @@ def run_contextual_recall(runtime,manager,lesson_id,card):
             continue
         if status=="unavailable":
             host.emit("notice",text="Не удалось сохранить повторение. Можно продолжить урок.")
-            return
+            return status
         if status in ("stale","skipped"):
-            return
+            return status
         reference=result["reference"]
         feedback=("Верно! "+reference+"." if status=="recalled" else
                   "В этом задании вспоминаем "+reference+". Другой вариант может быть уместным; целевое выражение пока не подтверждено.")
         host.emit("feedback",text=feedback)
         runtime.say(feedback)
-        return
+        return status
+    return "unavailable"

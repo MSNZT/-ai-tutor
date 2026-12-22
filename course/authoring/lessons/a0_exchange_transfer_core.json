@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.exchange.v1",
+  "level": "A0",
+  "phase": "a0.phase.04",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "social_transfer",
+      "title": "Встреча и прощание",
+      "intro": "Потренируем знакомые реплики: как ответить на благодарность, спросить о делах, познакомиться и вежливо закончить разговор.",
+      "goal": "Самостоятельно выбрать короткую вежливую реплику в знакомой ситуации",
+      "outcomes": [
+        "en.a0.lexis.01.o02",
+        "en.a0.lexis.04.o02"
+      ],
+      "steps": [
+        {
+          "id": "social_transfer.01",
+          "kind": "respond",
+          "instruction": "Ты одолжил другу ручку, и он благодарит тебя. Послушай его реплику и вежливо ответь по-английски.",
+          "cue": "Thank you.",
+          "accept": [
+            "you're welcome"
+          ]
+        },
+        {
+          "id": "social_transfer.02",
+          "kind": "recall",
+          "instruction": "Ты встретил знакомого на улице. Вы уже поздоровались. Спроси по-английски, как у него дела.",
+          "cue": "",
+          "accept": [
+            "how are you"
+          ]
+        },
+        {
+          "id": "social_transfer.03",
+          "kind": "respond",
+          "instruction": "Представь, что у тебя всё хорошо. Ответь на вопрос по-английски; можешь добавить благодарность.",
+          "cue": "How are you?",
+          "accept": [
+            "i'm fine",
+            "i'm fine thanks"
+          ]
+        },
+        {
+          "id": "social_transfer.04",
+          "kind": "recall",
+          "instruction": "Ты закончил разговор у стойки кафе и уходишь. Пожелай человеку по-английски хорошего дня.",
+          "cue": "",
+          "accept": [
+            "have a nice day"
+          ]
+        },
+        {
+          "id": "social_transfer.05",
+          "kind": "recall",
+          "instruction": "Тебе представили нового соседа. Ты первым хочешь выразить радость от знакомства. Скажи по-английски, что тебе приятно познакомиться.",
+          "cue": "",
+          "accept": [
+            "nice to meet you"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -65,12 +65,26 @@ class LexicalCatchup:
             return opening if opening and opening.startswith("retention/") else None
         return opening if opening==lesson else None
 
-    def _reserved(self,db,opening):
+    def _reserved(self,db,opening,*,kind):
         scope=(self.planner.profile,self.planner.plan.route_id,opening)
-        return db.execute("SELECT 1 FROM guided_lexical_catchup_offers "
-                          "WHERE profile=? AND route_id=? AND opening=? "
-                          "UNION ALL SELECT 1 FROM guided_contextual_recall "
-                          "WHERE profile=? AND route_id=? AND opening=?",scope+scope).fetchone()
+        if kind not in ("catchup","recall"):
+            raise ValueError("Invalid lexical opening slot")
+        pack="SELECT 1 FROM guided_lexical_catchup_offers WHERE profile=? AND route_id=? AND opening=?"
+        recall="SELECT 1 FROM guided_contextual_recall WHERE profile=? AND route_id=? AND opening=?"
+        if self.planner.plan.level!="A0":
+            # Other levels retain the single shared slot.
+            return db.execute(pack+" UNION ALL "+recall,scope+scope).fetchone()
+        if kind=="recall":
+            return db.execute(recall,scope).fetchone()
+        # A0 reserves retrieval separately. An interrupted or skipped recall
+        # is a request to stop extras, not a reason to offer more new words.
+        # Recovery/bank review is the alternative to catch-up, including
+        # completed reservations when the learner reopens the same lesson.
+        return db.execute(pack+" UNION ALL "+recall+" AND (completed_at IS NULL OR result='skipped')"
+                          " UNION ALL SELECT 1 FROM guided_adaptive_reviews "
+                          "WHERE profile=? AND route_id=? AND lesson_id=? "
+                          "UNION ALL SELECT 1 FROM guided_bank_reviews "
+                          "WHERE profile=? AND route_id=? AND lesson_id=?",scope*4).fetchone()
 
     def claim(self,lesson):
         """Reserve at most one offer per fresh lesson or final retention day."""
@@ -79,7 +93,7 @@ class LexicalCatchup:
         with self.store._connection() as db:
             db.execute("BEGIN")
             opening=self._opening(db,lesson)
-            if opening is None or self._reserved(db,opening):
+            if opening is None or self._reserved(db,opening,kind="catchup"):
                 return None
             if self.planner.plan.previous is None and lesson is not None:
                 return None
@@ -101,7 +115,7 @@ class LexicalCatchup:
         ranked=eligible_order(candidates,history,self.store._now())
         for manager,pack in ranked:
             with self.store._transaction() as db:
-                if self._opening(db,lesson)!=opening or self._reserved(db,opening):
+                if self._opening(db,lesson)!=opening or self._reserved(db,opening,kind="catchup"):
                     return None
                 if not manager._opening(db,pack["lesson"]):
                     continue

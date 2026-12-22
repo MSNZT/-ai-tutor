@@ -1,6 +1,6 @@
 """Model-free end-to-end A0 regression through the desktop protocol.
 
-Run in a separate CI job: all 88 authored lessons, no direct completion
+Run in a separate CI job: all 91 authored lessons, no direct completion
 writes, real SQLite, real guided runtime, mock audio transport and judge.
 This does not test a microphone, synthesis, recognition or proficiency.
 """
@@ -72,7 +72,8 @@ class DesktopHarness:
             action,value="skip",""
         elif kind=="teaching":
             action,value="continue",""
-        elif kind=="answer" and (self.current or "").startswith("task.lexical."):
+        elif kind=="answer" and ((self.current or "").startswith("task.lexical.") or
+                self.current in {t["id"] for t in self.session.practice.course.review_tasks.values()}):
             # Route coverage skips optional vocabulary offers. Pack playback
             # and acknowledgement are exercised by the lexical pack tests.
             action,value="skip",""
@@ -194,9 +195,9 @@ class A0EndToEnd(unittest.TestCase):
             phase_reports.append({"phase":phase,"lessons":len(planner.plan.lessons),
                                   "steps":len(planner.plan.steps),"completed":progress["completed_steps"],
                                   "step_kinds":dict(phase_counts)})
-        self.assertEqual(sum(r["lessons"] for r in phase_reports),88)
-        self.assertEqual(len(seen),576)
-        self.assertEqual(counts,Counter({"model":240,"respond":55,"recall":73,"personal":5,
+        self.assertEqual(sum(r["lessons"] for r in phase_reports),91)
+        self.assertEqual(len(seen),589)
+        self.assertEqual(counts,Counter({"model":240,"respond":57,"recall":84,"personal":5,
                                         "study":36,"listen_choice":88,"number":15,"dictation":6,
                                         "read_choice":40,"write":9,"conversation":9}))
         self.assertEqual(self.session.practice.history(profile),[])
@@ -206,8 +207,8 @@ class A0EndToEnd(unittest.TestCase):
         other=self.session.guided_planner("other")
         self.assertEqual(other.next()["step"]["id"],"greetings.01")
         result={"scope":"simulated_desktop_transport_not_real_audio_or_learner",
-                "phases":phase_reports,"step_kinds":dict(counts),"lessons":88,
-                "completed_steps":576,"acoustic_credit":0,"level_awarded":None,
+                "phases":phase_reports,"step_kinds":dict(counts),"lessons":91,
+                "completed_steps":589,"acoustic_credit":0,"level_awarded":None,
                 "independent_practice_attempts":0}
         print("A0_E2E_SUMMARY="+json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
         output=os.environ.get("A0_E2E_REPORT")

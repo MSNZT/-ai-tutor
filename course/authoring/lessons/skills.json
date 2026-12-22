@@ -7653,6 +7653,120 @@
               "skill.a0.example.core_actions.audio_model_help"
             ]
           }
+        },
+        {
+          "step": "family_transfer.01",
+          "mode": "spoken_production",
+          "variants": {
+            "this is my mother": [
+              "sense.en.a0.lexis.03.o01.001"
+            ]
+          },
+          "context": [
+            "skill.a0.example.core_people.context_brother"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.001"
+          ]
+        },
+        {
+          "step": "family_transfer.02",
+          "mode": "spoken_production",
+          "variants": {
+            "this is my father": [
+              "sense.en.a0.lexis.03.o01.006"
+            ]
+          },
+          "context": [
+            "skill.a0.example.core_people.context_brother"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.006"
+          ]
+        },
+        {
+          "step": "family_transfer.03",
+          "mode": "spoken_production",
+          "variants": {
+            "this is my sister": [
+              "sense.en.a0.lexis.03.o01.008"
+            ]
+          },
+          "context": [
+            "skill.a0.example.core_people.context_brother"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.008"
+          ]
+        },
+        {
+          "step": "household_transfer.01",
+          "mode": "spoken_production",
+          "variants": {
+            "i want a cup": [
+              "sense.en.a0.lexis.03.o01.022"
+            ]
+          },
+          "context": [
+            "skill.a0.needs.i_want"
+          ],
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.022"
+          ]
+        },
+        {
+          "step": "household_transfer.02",
+          "mode": "spoken_production",
+          "variants": {
+            "door": [
+              "sense.en.a0.lexis.03.o01.020"
+            ]
+          }
+        },
+        {
+          "step": "household_transfer.03",
+          "mode": "spoken_production",
+          "variants": {
+            "a blue pen": [
+              "sense.en.a0.lexis.03.o01.004",
+              "sense.en.a0.lexis.03.o01.011",
+              "skill.a0.objects.colour_before_noun"
+            ]
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o01.004",
+            "sense.en.a0.lexis.03.o01.011"
+          ]
+        },
+        {
+          "step": "household_transfer.04",
+          "mode": "spoken_production",
+          "variants": {
+            "open the door": [
+              "sense.en.a0.lexis.03.o02.005",
+              "sense.en.a0.lexis.03.o01.020",
+              "skill.a0.directions.open_door"
+            ]
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o02.005",
+            "sense.en.a0.lexis.03.o01.020"
+          ]
+        },
+        {
+          "step": "household_transfer.05",
+          "mode": "spoken_production",
+          "variants": {
+            "close the book": [
+              "sense.en.a0.lexis.03.o02.006",
+              "sense.en.a0.lexis.03.o01.010",
+              "skill.a0.directions.close_book"
+            ]
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.03.o02.006",
+            "sense.en.a0.lexis.03.o01.010"
+          ]
         }
       ]
     },
@@ -8157,6 +8271,59 @@
           "lexical_in_context": [
             "sense.en.a0.lexis.01.o03.004"
           ]
+        },
+        {
+          "step": "social_transfer.01",
+          "mode": "spoken_production",
+          "variants": {
+            "you're welcome": [
+              "sense.en.a0.lexis.01.o02.004"
+            ]
+          }
+        },
+        {
+          "step": "social_transfer.02",
+          "mode": "spoken_production",
+          "variants": {
+            "how are you": [
+              "sense.en.a0.lexis.04.o02.005"
+            ]
+          }
+        },
+        {
+          "step": "social_transfer.03",
+          "mode": "spoken_production",
+          "variants": {
+            "i'm fine": [
+              "sense.en.a0.lexis.04.o02.006"
+            ],
+            "i'm fine thanks": [
+              "sense.en.a0.lexis.04.o02.006",
+              "sense.en.a0.lexis.01.o02.002"
+            ]
+          },
+          "lexical_in_context": [
+            "sense.en.a0.lexis.04.o02.006",
+            "sense.en.a0.lexis.01.o02.002"
+          ]
+        },
+        {
+          "step": "social_transfer.04",
+          "mode": "spoken_production",
+          "variants": {
+            "have a nice day": [
+              "sense.en.a0.lexis.04.o02.003"
+            ]
+          }
+        },
+        {
+          "step": "social_transfer.05",
+          "mode": "spoken_production",
+          "variants": {
+            "nice to meet you": [
+              "sense.en.a0.lexis.04.o02.001"
+            ]
+          }
         }
       ],
       "conversations": {

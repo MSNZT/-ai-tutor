@@ -260,7 +260,7 @@ class PresentationTests(unittest.TestCase):
         self.assertIsNone(runtime.tutor_context.visible_board)
 
     def test_all_authored_introductions_are_distinct_and_override_legacy_text(self):
-        self.assertEqual(check_coverage(self.copy,self.plans),429)
+        self.assertEqual(check_coverage(self.copy,self.plans),432)
         for plan in self.plans:
             for lesson in plan.lessons:
                 self.assertNotEqual(introduction(self.copy,plan,lesson),lesson["intro"])
@@ -321,7 +321,7 @@ class PresentationTests(unittest.TestCase):
     def test_editorial_patches_are_presentation_only_and_complete(self):
         from guided_presentation import load_step_presentation,check_step_presentation,presented_step
         patches=load_step_presentation(ROOT)
-        self.assertEqual(check_step_presentation(patches,self.plans),1724)
+        self.assertEqual(check_step_presentation(patches,self.plans),1737)
         for plan in self.plans:
             for sid,(_,step) in plan.steps.items():
                 edited=presented_step(patches,step)
@@ -355,7 +355,7 @@ class PresentationTests(unittest.TestCase):
                     self.assertEqual(step.get("accept"),edited.get("accept"),step["id"])
                     self.assertEqual(step.get("cue"),edited.get("cue"),step["id"])
                 checked+=1
-        self.assertEqual(checked,1724)
+        self.assertEqual(checked,1737)
 
     def test_retry_uses_expected_answer_only_for_formative_speech(self):
         from guided_presentation import retry_feedback,board_retry_feedback
@@ -376,7 +376,7 @@ class PresentationTests(unittest.TestCase):
             self.assertNotIn("повтор",instruction.casefold())
             self.assertNotIn("Hi",instruction)
         self.assertIn("повтори за мной",patches["greetings.01"]["instruction"].casefold())
-        self.assertEqual(len(patches),1724)
+        self.assertEqual(len(patches),1737)
         for lessons in self.copy.values():
             for value in lessons.values():
                 self.assertNotRegex(value,r"\bРад\b")
@@ -428,7 +428,7 @@ class PresentationTests(unittest.TestCase):
     def test_every_lesson_has_a_specific_recap_and_grammar_is_named(self):
         from guided_presentation import load_lesson_summaries,lesson_closing
         summaries=load_lesson_summaries(ROOT)
-        self.assertEqual(check_coverage(summaries,self.plans),429)
+        self.assertEqual(check_coverage(summaries,self.plans),432)
         terms={"be":"to be","actions":"Present Simple","people":"Present Simple",
                "be_negative":"to be","one_object":"артикл","whose_objects":"притяжательн",
                "several_objects":"множествен","follow_directions":"повелительн"}

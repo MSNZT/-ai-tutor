@@ -86,6 +86,8 @@ def inventory(course):
         if card.target in senses:
             direct[card.target].append("recognition" if card.options else "production")
     exclusions=a0_model_recall_exclusions(course)
+    core=json.loads((course.package.root/"authoring/lessons/a0_core_lexicon.json").read_bytes())["entries"]
+    receptive={row["lexical_target"] for row in core if row["category"]=="receptive"}
     rows=[]
     for sid,s in sorted(senses.items()):
         bank=course.review_tasks.get(sid)
@@ -102,6 +104,7 @@ def inventory(course):
             "initial_pack_retrieval":pack_cards.get(sid),
             "composition_prerequisites":composed.get(sid,[]),
             "guided_application_modes":sorted(applications.get(sid,())),
+            "guided_reception_only_goal":sid in receptive,
             "direct_review_modes":sorted(direct.get(sid,())),
             "contextual_written_recall_available":recall,
             "review_bank_available":bank is not None})
@@ -116,6 +119,9 @@ def inventory(course):
         "initial_pack_written_only_senses":sum(mode=="written" for mode in pack_cards.values()),
         "model_senses_without_guided_application":[r["sense_id"] for r in rows
             if r["introduction_path"]=="guided_model" and not r["guided_application_modes"]],
+        "productive_model_senses_without_spoken_application":[r["sense_id"] for r in rows
+            if r["introduction_path"]=="guided_model" and not r["guided_reception_only_goal"]
+            and r["learning_target"]=="productive_target" and "spoken_production" not in r["guided_application_modes"]],
         "explicit_guided_application_senses":sum(bool(r["guided_application_modes"]) for r in rows),
         "missing_review_bank_sense_ids":[r["sense_id"] for r in rows if not r["review_bank_available"]],
         "independent_mastery_established":False,"audio_quality_established":False,

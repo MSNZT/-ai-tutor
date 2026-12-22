@@ -1344,7 +1344,7 @@ class GuidedDesktopLesson:
             from guided_lexical_desktop import run_pack
         run_pack(self,self.lexical_packs,lesson,closing=True)
 
-    def lexical_catchup_at_opening(self,lesson):
+    def lexical_catchup_at_opening(self,lesson,*,allow_pack=True):
         if self.planner.plan.level not in ("A0","A1","A2","B1","B2","C1"):
             return
         if __package__:
@@ -1360,7 +1360,26 @@ class GuidedDesktopLesson:
         if self.lexical_recall is None:
             self.lexical_recall=ContextualRecall(self.lexical_catchup)
         lesson_id=lesson["id"] if lesson else None
-        # A single shared extra slot. Prefer recall every third opening,
+        # A0: short due retrieval at every eligible opening, including when
+        # a bank/form review was offered or a closing pack is planned. Keep
+        # catch-up conditional so the learner sees at most two extras here.
+        if self.planner.plan.level=="A0":
+            card=self.lexical_recall.offer(lesson_id)
+            chosen=self.lexical_catchup.claim(lesson_id) if not card and allow_pack else None
+            if not card and not chosen:
+                return
+            try:
+                if card:
+                    status=run_contextual_recall(self,self.lexical_recall,lesson_id,card)
+                    if allow_pack and status in ("recalled","not_confirmed"):
+                        chosen=self.lexical_catchup.claim(lesson_id)
+                if chosen:
+                    manager,pack=chosen
+                    run_pack(self,manager,{"id":pack["lesson"]},library=True,catchup=True)
+            finally:
+                self._restore_lexical_opening(lesson)
+            return
+        # Other levels retain the shared extra slot. Prefer recall every third opening,
         # otherwise introduction; either may fill an unused slot.
         index=(next(i for i,row in enumerate(self.planner.plan.lessons)
                     if row["id"]==lesson_id) if lesson else
@@ -1379,11 +1398,14 @@ class GuidedDesktopLesson:
                 manager,pack=chosen
                 run_pack(self,manager,{"id":pack["lesson"]},library=True,catchup=True)
         finally:
-            self.host.current_task=None
-            if lesson:
-                self.host.emit("lesson",title=lesson["title"],lines=[lesson["goal"]],details=[])
-            else:
-                self.host.emit("lesson",title="Повторение",lines=[],details=[])
+            self._restore_lexical_opening(lesson)
+
+    def _restore_lexical_opening(self,lesson):
+        self.host.current_task=None
+        if lesson:
+            self.host.emit("lesson",title=lesson["title"],lines=[lesson["goal"]],details=[])
+        else:
+            self.host.emit("lesson",title="Повторение",lines=[],details=[])
 
     def phase_transfer(self,planner):
         if planner.plan.level not in ("A1","A2","B1","B2","C1"):
@@ -1455,7 +1477,7 @@ class GuidedDesktopLesson:
                             h.emit("lesson",title="Повторение",lines=[],details=[])
                             if not self.review_at_opening(None):
                                 continue
-                            self.lexical_catchup_at_opening(None)
+                            self.lexical_catchup_at_opening(None,allow_pack=(h.level!="A0" or not self.opening_review_offered))
                         self.phase_transfer(self.planner)
                         if action.get("next_phase_title"):
                             self.say("Этот этап закончен. В следующий раз — "+action["next_phase_title"]+".")
@@ -1497,12 +1519,12 @@ class GuidedDesktopLesson:
                             run_pack(self,self.lexical_packs,lesson)
                         if not self.review_at_opening(lesson["id"]):
                             continue
-                        # A0 starts with the necessary review and main lesson.
-                        # A closing pack or a review takes priority over catch-up.
-                        if h.level!="A0" or (not self.opening_review_offered
-                                and not (self.lexical_packs is not None
-                                         and lesson["id"] in self.lexical_packs.packs)):
-                            self.lexical_catchup_at_opening(lesson)
+                        # A0 retrieval has its own short slot. A recovery/bank
+                        # review or a planned closing pack still replaces catch-up.
+                        allow_pack=(h.level!="A0" or (not self.opening_review_offered
+                            and not (self.lexical_packs is not None
+                                     and lesson["id"] in self.lexical_packs.packs)))
+                        self.lexical_catchup_at_opening(lesson,allow_pack=allow_pack)
                         opening_done_for=lesson["id"]
                     if not self.replay and self.planner.reduction.reduce(step["id"]):
                         h.current_task="task.guided."+step["id"]

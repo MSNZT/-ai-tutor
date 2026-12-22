@@ -33,8 +33,8 @@ class UIContractTests(unittest.TestCase):
             db=Path(d)/"p.sqlite"
             create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
-            self.assertEqual(a["totals"]["lessons"],88)
-            self.assertEqual(a["totals"]["steps"],576)
+            self.assertEqual(a["totals"]["lessons"],91)
+            self.assertEqual(a["totals"]["steps"],589)
             self.assertEqual(a["totals"]["completed_steps"],0)
             self.assertEqual(a["current"]["lesson"]["id"],"greetings")
             self.assertEqual(a["vocabulary"],[])

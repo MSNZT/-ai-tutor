@@ -43,6 +43,8 @@ class A0LexicalAuditTests(unittest.TestCase):
         self.assertEqual(report["initial_pack_retrieval_senses"],327)
         self.assertEqual(report["initial_pack_written_only_senses"],12)
         self.assertEqual(report["missing_review_bank_sense_ids"],[])
+        self.assertEqual(report["model_senses_without_guided_application"],[])
+        self.assertEqual(report["productive_model_senses_without_spoken_application"],[])
         self.assertFalse(report["independent_mastery_established"])
         self.assertFalse(report["audio_quality_established"])
         exclusions=a0_model_recall_exclusions(self.course)
@@ -60,6 +62,60 @@ class A0LexicalAuditTests(unittest.TestCase):
             if row["introduction_path"]=="cardinal_composition":
                 self.assertEqual(len(row["composition_prerequisites"]),2)
                 self.assertEqual(row["cardinal_exposure_steps"],[])
+
+    def _due_after_first_phase(self,profile="p"):
+        p=self.session.guided_planner(profile)
+        while p.next()["action"]=="guided_step":
+            complete_step_fixture(self,p,p.next()["step"])
+        self.__class__.now+=timedelta(days=1)
+        p=self.session.guided_planner(profile,"A0","a0.phase.02")
+        return p,p.next()["lesson"]["id"]
+
+    def test_a0_recall_and_catchup_have_independent_bounded_slots(self):
+        p,lesson=self._due_after_first_phase()
+        queue=LexicalCatchup(p)
+        recall=ContextualRecall(queue)
+        card=recall.offer(lesson)
+        self.assertIsNotNone(card)
+        self.assertIsNone(queue.claim(lesson))  # never interrupt an active card
+        key=next(k for k in self.course.review_keys if k["task_id"]==card["task"])
+        before=p.completed()
+        self.assertEqual(recall.resolve(lesson,card["task"],answer="Как сказать this word?"),{"status":"invalid_input"})
+        self.assertEqual(recall.offer(lesson),card)
+        self.assertEqual(recall.resolve(lesson,card["task"],answer=key["reference"])["status"],"recalled")
+        chosen=queue.claim(lesson)
+        self.assertIsNotNone(chosen)
+        manager,pack=chosen
+        self.assertEqual(manager.exposures(),[])
+        self.assertIsNone(queue.claim(lesson))
+        self.assertIsNone(recall.offer(lesson))
+        self.assertEqual(p.completed(),before)
+
+    def test_a0_bank_review_does_not_remove_due_recall_and_replaces_catchup(self):
+        p,lesson=self._due_after_first_phase()
+        bank=p.review.offer(lesson)
+        self.assertIsNotNone(bank)
+        self.assertEqual(p.review.resolve(lesson,bank["task"],skip=True),"skipped")
+        queue=LexicalCatchup(p)
+        recall=ContextualRecall(queue)
+        card=recall.offer(lesson)
+        self.assertIsNotNone(card)
+        key=next(k for k in self.course.review_keys if k["task_id"]==card["task"])
+        self.assertEqual(recall.resolve(lesson,card["task"],answer=key["reference"])["status"],"recalled")
+        self.assertIsNone(queue.claim(lesson))
+        # The completed bank reservation still blocks catch-up after restart.
+        reopened=self.session.guided_planner("p","A0","a0.phase.02")
+        self.assertIsNone(LexicalCatchup(reopened).claim(lesson))
+
+    def test_a0_skip_recall_does_not_force_catchup(self):
+        p,lesson=self._due_after_first_phase()
+        queue=LexicalCatchup(p)
+        recall=ContextualRecall(queue)
+        card=recall.offer(lesson)
+        self.assertIsNotNone(card)
+        self.assertEqual(recall.resolve(lesson,card["task"],skip=True),{"status":"skipped"})
+        self.assertIsNone(queue.claim(lesson))
+        self.assertIsNone(recall.offer(lesson))
 
     def test_model_recall_requires_observation_and_delay(self):
         p=self.session.guided_planner("p")

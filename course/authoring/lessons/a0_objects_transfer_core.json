@@ -1,0 +1,119 @@
+{
+  "schema_version": 3,
+  "route_id": "a0.objects.v1",
+  "level": "A0",
+  "phase": "a0.phase.03",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "family_transfer",
+      "title": "Семейная фотография",
+      "intro": "Представим людей на вымышленной семейной фотографии. Вспомним знакомые названия родных и потренируем целую фразу с my.",
+      "goal": "Самостоятельно представить маму, папу и сестру",
+      "outcomes": [
+        "en.a0.lexis.03.o01"
+      ],
+      "steps": [
+        {
+          "id": "family_transfer.01",
+          "kind": "recall",
+          "instruction": "Представь, что показываешь знакомому семейную фотографию. Укажи на женщину и скажи по-английски полным предложением: «Это моя мама».",
+          "cue": "",
+          "accept": [
+            "this is my mother"
+          ],
+          "composition": {
+            "rule": "family_intro",
+            "frame": "core_people.context_brother",
+            "source": "whose_objects.01"
+          }
+        },
+        {
+          "id": "family_transfer.02",
+          "kind": "recall",
+          "instruction": "Теперь укажи на мужчину на другой фотографии. Скажи по-английски полным предложением: «Это мой папа».",
+          "cue": "",
+          "accept": [
+            "this is my father"
+          ],
+          "composition": {
+            "rule": "family_intro",
+            "frame": "core_people.context_brother",
+            "source": "whose_objects.02"
+          }
+        },
+        {
+          "id": "family_transfer.03",
+          "kind": "recall",
+          "instruction": "На последней фотографии девочка. Представь её по-английски полным предложением: «Это моя сестра».",
+          "cue": "",
+          "accept": [
+            "this is my sister"
+          ],
+          "composition": {
+            "rule": "family_intro",
+            "frame": "core_people.context_brother",
+            "source": "whose_objects.03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "household_transfer",
+      "title": "Предметы и просьбы",
+      "intro": "Вспомним знакомые предметы, цвет и короткие просьбы. Будем говорить по ситуации, не повторяя готовую английскую фразу.",
+      "goal": "Назвать предмет и цвет и дать простую инструкцию",
+      "outcomes": [
+        "en.a0.lexis.03.o01",
+        "en.a0.lexis.03.o02"
+      ],
+      "steps": [
+        {
+          "id": "household_transfer.01",
+          "kind": "recall",
+          "instruction": "Представь, что собираешься пить чай, а кружки у тебя нет. Скажи по-английски целой знакомой фразой, что хочешь кружку.",
+          "cue": "",
+          "accept": [
+            "i want a cup"
+          ]
+        },
+        {
+          "id": "household_transfer.02",
+          "kind": "recall",
+          "instruction": "Ты у входа в комнату. Как по-английски называется предмет, который открывают, чтобы войти? Назови дверь одним словом.",
+          "cue": "",
+          "accept": [
+            "door"
+          ]
+        },
+        {
+          "id": "household_transfer.03",
+          "kind": "recall",
+          "instruction": "Перед тобой красная и синяя ручки. Назови по-английски одну синюю ручку: цвет и предмет с артиклем.",
+          "cue": "",
+          "accept": [
+            "a blue pen"
+          ]
+        },
+        {
+          "id": "household_transfer.04",
+          "kind": "recall",
+          "instruction": "Ты несёшь вещи, и руки заняты. Попроси по-английски открыть дверь, используя знакомую короткую команду.",
+          "cue": "",
+          "accept": [
+            "open the door"
+          ]
+        },
+        {
+          "id": "household_transfer.05",
+          "kind": "recall",
+          "instruction": "Вы закончили читать. Скажи по-английски знакомую короткую команду, чтобы собеседник закрыл книгу.",
+          "cue": "",
+          "accept": [
+            "close the book"
+          ]
+        }
+      ]
+    }
+  ]
+}
