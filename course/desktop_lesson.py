@@ -12,12 +12,12 @@ else:
     from tutor_scope import ROLE_BOUNDARY,input_issue,safe_reply
 
 if __package__:
-    from .desktop_protocol import SessionControl
+    from .desktop_protocol import SessionControl,learner_event
     from .pilot import PilotPractice,readiness
     from .presentation import TeachingPresentation
     from .voice_practice import VoicePractice
 else:
-    from desktop_protocol import SessionControl
+    from desktop_protocol import SessionControl,learner_event
     from pilot import PilotPractice,readiness
     from presentation import TeachingPresentation
     from voice_practice import VoicePractice
@@ -228,9 +228,20 @@ class DesktopLesson:
                 return None
             if result.get("confirmed") is not True or not isinstance(value,str) or not value.strip() or len(value)>1000:
                 return None
+            # Typed submissions are emitted by DesktopPort once accepted.
             result={"input_mode":mode,"text":value.strip(),"confirmed":True}
-            self.emit("transcript",text=result["text"],input_mode=mode)
+        elif (isinstance(result,dict) and result.get("confirmed") is True
+                and result.get("automatic") is True and "transcript_reviewed" not in result):
+            # Non-guided automatic capture is already accepted by the
+            # recognition policy. Guided automatic capture still belongs
+            # to the planner, which may ask for review or discard it.
+            self.automatic_learner_turn(result["text"])
         return result
+
+    def automatic_learner_turn(self,text):
+        event=learner_event(text,automatic=True)
+        if event is not None:
+            self.port.emit(event)
     def help(self,question):
         issue=input_issue(question)
         if issue:

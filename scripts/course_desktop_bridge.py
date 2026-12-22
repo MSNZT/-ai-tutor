@@ -307,13 +307,18 @@ def main():
                         interruption.end()
                 def read(self,_):
                     action,text=port.ask("confirm",("confirm","discard"),text=self.last_text)
-                    return text if action=="confirm" else "/discard"
+                    return text if action=="confirm" and text.strip() else "/discard"
                 def write(self,text):
                     if text.startswith(("Неуверенное распознавание","Распознавание временно недоступно","Не удалось уверенно разобрать речь")):
                         emit({"event":"notice","text":text})
                 def transcript(self,text,automatic):
+                    # Only seed the confirmation request. Do not attribute
+                    # an ASR hypothesis to the learner before acceptance.
                     self.last_text=text
-                    emit({"event":"transcript","text":text,"automatic":automatic})
+                    if beta_dir is not None:
+                        # Synthetic ASR metrics must still measure the raw
+                        # hypothesis, not a human-edited or accepted answer.
+                        emit({"event":"beta_transcript_candidate","text":text,"automatic":automatic})
                 def speak(self,text):
                     self.get().speak(text)
                 def speak_hidden(self,text):

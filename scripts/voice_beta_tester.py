@@ -402,7 +402,7 @@ class Run:
                     self.send("resume")
                 elif kind=="error":
                     self.actions.write("worker_error",session=self.session,text=event.get("text",""))
-                elif kind=="transcript":
+                elif kind=="beta_transcript_candidate":
                     if self.last_probe and event.get("input_mode") not in ("written","question"):
                         p=self.last_probe;text=event.get("text","")
                         distance,n=word_distance(p["text"],text)

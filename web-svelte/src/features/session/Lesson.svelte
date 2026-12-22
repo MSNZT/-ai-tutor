@@ -12,7 +12,12 @@ let spoken=$derived(session.notice||session.currentTutor||session.feedback);
 let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoken:'');
 
 </script>
-{#if historyOpen}
+{#if session.openingAudio}
+<section class="lesson-stage" aria-live="polite">
+  <h1>{session.phase==='paused'?'Занятие на паузе':'Загрузка урока…'}</h1>
+  {#if session.request?.kind==='provider_error'}{#key session.generation+':'+session.request.id}<Reply {session} request={session.request} draft={session.draft} questions={session.questions}/>{/key}{/if}
+</section>
+{:else if historyOpen}
 <section class="lesson-history"><div class="history-heading"><h1>Разговор</h1><button onclick={closeHistory}>К заданию</button></div><Transcript turns={session.turns}/></section>
 {:else}
 <div class="lesson-stage">

@@ -477,6 +477,8 @@ class GuidedDesktopLesson:
             if reviewed_help:
                 self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
             self.tutor_context.add("learner",text)
+            if not reviewed_help:
+                h.automatic_learner_turn(text)
             self.scaffold(step,forgot=True)
             return True
         if step["kind"] not in ("listen_choice","dictation"):
@@ -505,6 +507,8 @@ class GuidedDesktopLesson:
             if reviewed_help:
                 self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
             self.tutor_context.add("learner",text)
+            if not reviewed_help:
+                h.automatic_learner_turn(text)
             self.scaffold(step,forgot=True)
             return True
         if any(result.get(flag) for flag in ("scope_redirect","scope_defer","support_unavailable","local_instruction","model_hint")):
@@ -514,6 +518,8 @@ class GuidedDesktopLesson:
         self.mark_assisted()
         if reviewed_help:
             self.planner.adaptation.note(step["id"],"help_requested",confirmed=True)
+        else:
+            h.automatic_learner_turn(text)
         if facts:
             # Keep personalized examples and their echoes outside durable
             # teaching history, which later grading requests may read.
@@ -676,17 +682,24 @@ class GuidedDesktopLesson:
     def review_mismatch(self,step,sample,*,plan=None,review=False):
         """Review the actual ASR output, never suggest an expected transcript."""
         plan=self.planner.plan if plan is None else plan
-        if sample.get("transcript_reviewed") is not False or plan.matches(step,sample["text"]) or (not review and practice_matches(self.tutor_context.practice_model,sample["text"])):
+        if sample.get("transcript_reviewed") is not False:
+            # Explicitly confirmed captures have already been published by
+            # the protocol; never publish them again.
+            return sample["text"]
+        if plan.matches(step,sample["text"]) or (not review and practice_matches(self.tutor_context.practice_model,sample["text"])):
+            self.host.automatic_learner_turn(sample["text"])
             return sample["text"]
         # A clearly recognized Russian request for help may get low-risk
         # assistance without another tap. It is not a reviewed transcript,
         # a verified difficulty signal, or a valid answer.
         if equivalent_model(step,sample["text"]) and not form_focused(step):
+            self.host.automatic_learner_turn(sample["text"])
             return sample["text"]
         if (requested_negative_feedback(step,sample["text"])
                 and (review or not (self.tutor_context.clarifying_question or self.tutor_context.practice_model))):
             # Это грамматически допустимый вариант, который не засчитываем.
             # Для непроверенной расшифровки не нужна отдельная кнопка подтверждения.
+            self.host.automatic_learner_turn(sample["text"])
             return sample["text"]
         if russian_turn(sample["text"]):
             # Questions/control in Russian are non-grading turns. Do not

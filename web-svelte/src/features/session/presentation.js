@@ -67,3 +67,28 @@ export function replyOptions(request,preferred="voice"){
   const choice=actions.includes("answer_text");
   return {voice,choice,question:actions.includes("question_text"),mode:choice&&preferred==="text"?"text":"voice"};
 }
+
+
+// Only the worker commits a learner turn. Request text (including edited
+// confirmation drafts) belongs to the reply panel, never to the history.
+/** @param {{event:string,text?:string,final?:boolean,input_mode?:string,automatic?:boolean}} event */
+export function conversationTurn(event){
+  if(typeof event.text!=="string"||!event.text.trim())return null;
+  if(event.event==="tutor")return {role:"Репетитор",text:event.text};
+  if(event.event!=="transcript"||event.final!==true)return null;
+  return {role:event.input_mode==="question"?"Твой вопрос":event.input_mode==="written"?"Ты · текст":event.automatic?"Ты · распознано":"Ты",text:event.text};
+}
+
+
+// Guided sessions always begin with authored speech. Diagnostic and topic
+// chooser interfaces may legitimately start with silent written interaction.
+/** @param {string} mode */
+export function openingAudioRequired(mode){
+  return ["lesson","replay","remediation"].includes(mode)
+}
+/** @param {string} kind */
+export function openingRequestPolicy(kind){
+  if(kind==="start"||kind==="remote_playback")return "prepare";
+  if(kind==="provider_error")return "recover";
+  return "stop"; // An answer/capture before opening audio is a protocol failure.
+}

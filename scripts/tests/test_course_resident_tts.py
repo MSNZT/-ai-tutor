@@ -70,6 +70,33 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.broker.render(new_lease,s).result(2),(wav(),False))
         self.assertEqual(self.calls.count(s),2)
 
+    def test_foreground_cache_hit_and_duplicate_queued_request(self):
+        s=Speech("blocked")
+        first=self.broker.render(self.lease,s)
+        self.assertTrue(self.enter.wait(2))
+        second=self.broker.render(self.lease,s)
+        self.release.set()
+        self.assertEqual(first.result(2),(wav(),False))
+        self.assertEqual(second.result(2),(wav(),True))
+        self.assertEqual(self.broker.render(self.lease,s).result(2),(wav(),True))
+        self.assertEqual(self.calls,[s])
+        self.assertLessEqual(self.broker.cache_bytes,self.broker.limit)
+        self.broker.revoke(self.lease)
+        self.assertFalse(self.broker.cache)
+
+    def test_cancelled_and_invalid_foreground_are_not_cached(self):
+        s=Speech("blocked")
+        future=self.broker.render(self.lease,s)
+        self.assertTrue(self.enter.wait(2))
+        self.broker.cancel(self.lease)
+        self.release.set()
+        with self.assertRaises(TTSError):future.result(2)
+        self.assertNotIn(s,self.broker.cache)
+        self.broker.renderer=lambda *_:b"not WAV"*100
+        bad=Speech("invalid")
+        with self.assertRaises(TTSError):self.broker.render(self.lease,bad).result(2)
+        self.assertNotIn(bad,self.broker.cache)
+
     def test_foreground_supersedes_warm_and_lease_cancel(self):
         self.broker.warm(self.lease,[Speech("blocked"),Speech("next")])
         self.assertTrue(self.enter.wait(2))

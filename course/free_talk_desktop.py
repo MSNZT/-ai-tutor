@@ -109,7 +109,10 @@ class FreeTalkDesktop:
         text=sample["text"].strip()
         # This is ungraded dialogue. Use the ASR hypothesis as conversation,
         # not verified evidence; memory writes still require actual review.
-        return (text, sample.get("input_mode")=="written" or sample.get("transcript_reviewed") is True) if text and len(text)<=1000 else None
+        if not text or len(text)>1000:
+            return None
+        reviewed=sample.get("input_mode")=="written" or sample.get("transcript_reviewed") is True
+        return text,reviewed
 
     def _deliver(self,turn):
         h=self.host
@@ -181,6 +184,10 @@ class FreeTalkDesktop:
                 # is grounded in the completed course activities.
                 self._safe(lambda:self.remember_review(text,reviewed,topic))
                 continue
+            # A review request above may still prompt for confirmation;
+            # ordinary free conversation consumes the automatic input now.
+            if not reviewed:
+                h.automatic_learner_turn(text)
             personal_reply=self._safe(lambda:memory_turn(h,text,reviewed=reviewed))
             if personal_reply is not None:
                 self._safe(lambda:h.speak(personal_reply))

@@ -43,6 +43,36 @@ class ProtocolWriter:
                 self._on_disconnect()
 
 
+def learner_event(text,*,input_mode="voice",automatic=False):
+    """Only final learner turns, never an ASR preview or a control command.
+
+    The automatic flag distinguishes a committed ASR turn from human review;
+    neither is a claim of acoustic correctness or independent mastery.
+    """
+    if (input_mode not in ("voice","written","question") or not isinstance(text,str)
+            or not text.strip() or len(text)>20000):
+        return None
+    return {"event":"transcript","final":True,"text":text.strip(),
+            "input_mode":input_mode,"automatic":bool(automatic)}
+
+
+def accepted_turn(kind,action,text,payload):
+    # This boundary knows which input is actually submitted. A confirmation
+    # dialog's initial text lives in the request only, not dialogue history.
+    if kind=="confirm" and action=="confirm" and text.strip() not in ("/quit","/discard"):
+        return learner_event(text)
+    if kind=="diagnostic_transcript" and action=="accept_transcript" and text=="":
+        return learner_event(payload.get("text"))
+    if action=="answer" and kind in ("answer","guided_answer"):
+        return learner_event(text,input_mode="written")
+    if action in ("answer_text","question_text") and len(text)<=1000:
+        if action=="answer_text" and kind=="remote_capture":
+            return learner_event(text,input_mode="written")
+        if action=="question_text" and kind in ("remote_capture","teaching","guided_answer"):
+            return learner_event(text,input_mode="question")
+    return None
+
+
 class DesktopPort:
     def __init__(self,source,emit,interrupt=lambda:None):
         self.source=source
@@ -168,8 +198,18 @@ class DesktopPort:
                 text=msg.get("text","")
                 if not isinstance(text,str) or len(text)>20000:
                     continue
+                # Diagnostic acceptance is read-only even for a direct
+                # native client bypassing the LAN command validator.
+                if msg["action"]=="accept_transcript" and text:
+                    continue
                 self.checkpoint()
-                return msg["action"],text
+                action=msg["action"]
+                if kind=="confirm" and action=="confirm" and "discard" in actions and text.strip() in ("","/quit","/discard"):
+                    action,text="discard",""
+                turn=accepted_turn(kind,action,text,payload)
+                if turn is not None:
+                    self.emit(turn)
+                return action,text
         finally:
             with self.lock:
                 self.current=None

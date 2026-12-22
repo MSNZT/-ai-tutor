@@ -1,7 +1,7 @@
 "use strict";
 import assert from "node:assert/strict";
 import test from "node:test";
-import {bindHoldMic} from "../src/audio/hold-mic.js";
+import {bindHoldMic,microphoneReadyCaption,microphoneActiveCaption} from "../src/audio/hold-mic.js";
 function fixture(manual=true){
   const events={},calls=[];let captured=null,recording=false,allowed=true;
   const b={disabled:false,addEventListener:(k,fn)=>events[k]=fn,
@@ -68,4 +68,19 @@ test("закреплённую запись можно отменить отде
 test("прерывание жеста закрепления отменяет запись",()=>{
  const f=fixture();f.fire("pointerdown",{clientY:100});f.fire("pointermove",{clientY:30});f.fire("pointercancel");f.fire("pointerup",{clientY:30});
  assert.deepEqual(f.calls,["start","cancel"]);
+});
+
+
+test("auto tap and release does not send before the second tap",()=>{
+  const f=fixture(false);
+  f.fire("pointerdown");f.fire("pointerup");
+  assert.deepEqual(f.calls,[]);
+  f.fire("click");assert.deepEqual(f.calls,["start"]);
+  f.fire("pointerdown");f.fire("pointerup");
+  assert.deepEqual(f.calls,["start"]);
+  f.fire("click");assert.deepEqual(f.calls,["start","send"]);
+  assert.equal(microphoneReadyCaption(false),"Нажми и говори");
+  assert.match(microphoneActiveCaption(false,"locked",true),/пауз/);
+  assert.equal(microphoneReadyCaption(true),"Удерживай и говори");
+  assert.equal(microphoneActiveCaption(true,"holding",false),"Отпусти для отправки")
 });

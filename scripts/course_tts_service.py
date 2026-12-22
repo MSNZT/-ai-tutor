@@ -1,8 +1,8 @@
 """Private LAN-resident SuperTonic. No cloud, DB, microphone or STT weights.
 
 One engine-owning thread. Foreground audio has priority over bounded speculative
-authored prompts. Each lesson receives a revocable lease; only pre-rendered
-authored tutor speech is cached, in RAM, and cleared between leases.
+authored prompts. Each lesson receives a revocable lease; tutor speech (foreground and speculative) is cached in bounded RAM
+and cleared between leases. Practice audio is never cached here.
 """
 import argparse
 from collections import OrderedDict, deque
@@ -233,6 +233,12 @@ class Broker:
                 if self.foreground:
                     lease,epoch,speech,future=self.foreground.popleft()
                     warm_epoch=None
+                    # An earlier foreground render may have filled the
+                    # cache after this identical job was enqueued.
+                    if lease==self.lease and epoch==self.epoch and speech.kind=="tutor" and speech in self.cache:
+                        self.cache.move_to_end(speech)
+                        future.set_result((self.cache[speech],True))
+                        continue
                 else:
                     lease,epoch,speech,future=self.lease,self.epoch,self.warm_queue.popleft(),None
                     warm_epoch=self.warm_epoch
@@ -247,11 +253,19 @@ class Broker:
                 raw=self.renderer(speech,check)
                 if not isinstance(raw,bytes) or not 44<len(raw)<=MAX_WAV:
                     raise TTSError("Invalid audio output")
+                try:
+                    with wave.open(io.BytesIO(raw),"rb") as wav:
+                        frames=wav.getnframes()
+                        if (not 0<frames<=180*wav.getframerate()
+                                or len(wav.readframes(frames))!=frames*wav.getnchannels()*wav.getsampwidth()):
+                            raise TTSError("Invalid audio output")
+                except (wave.Error,EOFError) as exc:
+                    raise TTSError("Invalid audio output") from exc
                 # Check and commit cache atomically, not across a lease change.
                 with self.cv:
                     check()
-                    if future is None:self._put_cache(speech,raw)
-                    else:future.set_result((raw,False))
+                    if speech.kind=="tutor":self._put_cache(speech,raw)
+                    if future is not None:future.set_result((raw,False))
             except Exception as exc:
                 if future is not None:future.set_exception(exc)
                 # Speculation is optional and cannot terminate a lesson.

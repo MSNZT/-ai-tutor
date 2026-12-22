@@ -1,7 +1,7 @@
 "use strict";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createLessonDraft,lessonStartLabel,lessonSummary,lessonProgress,replyOptions} from "../src/features/session/presentation.js";
+import {createLessonDraft,lessonStartLabel,lessonSummary,lessonProgress,replyOptions,conversationTurn,openingAudioRequired,openingRequestPolicy} from "../src/features/session/presentation.js";
 test("draft survives redraw and empty edit on the same request",()=>{
   const draft=createLessonDraft(),r={id:1,kind:"answer"};
   assert.equal(draft.read(1,r),"");draft.write(1,r,"I am Sam.\nI live here.");
@@ -79,3 +79,29 @@ test("reply mode follows current server capability, not the saved preference",()
 });
 
 test("replay does not modify the main route",()=>{assert.equal(lessonSummary("guided_replay_complete").title,"Урок повторён");assert.match(lessonSummary("guided_replay_complete").detail,/не изменился/)});
+
+
+test("history only accepts committed turns; confirmation drafts are separate",()=>{
+  const draft=createLessonDraft(),request={id:4,kind:"confirm",text:"I am sand"};
+  assert.equal(draft.read(1,request),"I am sand");
+  assert.equal(conversationTurn({event:"transcript",text:"I am sand",automatic:false}),null);
+  assert.equal(conversationTurn({event:"beta_transcript_candidate",text:"I am sand"}),null);
+  draft.write(1,request,"I am Sam");
+  assert.equal(conversationTurn({event:"request",text:"I am sand"}),null);
+  assert.deepEqual(conversationTurn({event:"transcript",final:true,text:draft.read(1,request)}),{role:"Ты",text:"I am Sam"});
+  draft.clear();
+  assert.equal(conversationTurn({event:"transcript",final:false,text:"discarded"}),null);
+  assert.deepEqual(conversationTurn({event:"transcript",final:true,text:"Hi",input_mode:"written"}),{role:"Ты · текст",text:"Hi"});
+  assert.deepEqual(conversationTurn({event:"transcript",final:true,text:"Что значит Hi?",input_mode:"question"}),{role:"Твой вопрос",text:"Что значит Hi?"});
+  assert.deepEqual(conversationTurn({event:"transcript",final:true,text:"Hello",automatic:true}),{role:"Ты · распознано",text:"Hello"});
+  assert.deepEqual(conversationTurn({event:"tutor",text:"Hi!"}),{role:"Репетитор",text:"Hi!"});
+  assert.equal(conversationTurn({event:"transcript",final:true,text:" "}),null)
+});
+
+test("opening audio gate cannot expose a guided answer before playback",()=>{
+  for(const mode of ["lesson","replay","remediation"])assert.equal(openingAudioRequired(mode),true);
+  for(const mode of ["talk","diagnostic","pronunciation"])assert.equal(openingAudioRequired(mode),false);
+  for(const kind of ["start","remote_playback"])assert.equal(openingRequestPolicy(kind),"prepare");
+  assert.equal(openingRequestPolicy("provider_error"),"recover");
+  for(const kind of ["remote_capture","answer","guided_answer","confirm"])assert.equal(openingRequestPolicy(kind),"stop")
+});

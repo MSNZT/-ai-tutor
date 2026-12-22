@@ -3,7 +3,7 @@ import {onMount} from 'svelte';
 import type {SessionController} from './controller.svelte.js';
 import type {Preferences} from '../../shared/protocol';
 import Icon from '../../shared/Icon.svelte';
-import {bindHoldMic} from '../../audio/hold-mic.js';
+import {bindHoldMic,microphoneReadyCaption,microphoneActiveCaption} from '../../audio/hold-mic.js';
 import {replyOptions} from './presentation.js';
 let {session,prefs}:{session:SessionController;prefs:Preferences}=$props();
 let mic:HTMLButtonElement;let hold:ReturnType<typeof bindHoldMic>|undefined;
@@ -11,7 +11,7 @@ let gesture=$state('idle');
 let ready=$derived(session.running&&!session.controlPending&&session.request?.kind==='remote_capture'&&session.phase!=='paused'&&replyOptions(session.request,session.replyMode).mode==='voice');
 let compact=$derived(!!session.request&&(!['remote_capture','remote_playback','start'].includes(session.request.kind)||replyOptions(session.request,session.replyMode).mode==='text')&&!session.recording);
 let locked=$derived(session.recording&&gesture==='locked');
-let caption=$derived(session.sending?'Отправляю…':session.recording?(gesture==='cancel'?'Отпусти для отмены':locked?'Идёт запись · нажми для отправки':'Отпусти для отправки'):ready?(prefs.manual_send?'Удерживай и говори':'Удерживай и говори'):session.phase==='paused'?'Пауза':session.phase==='loading'?'Подготовка…':session.phase==='recognizing'?'Распознаю речь…':session.phase==='thinking'?'Обдумываю ответ…':session.phase==='confirming'?'Проверка распознавания':session.request?.kind==='remote_playback'||session.phase==='speaking'?'Репетитор говорит':'Подготовка ответа…');
+let caption=$derived(session.sending?'Отправляю…':session.recording?microphoneActiveCaption(prefs.manual_send,gesture,locked):ready?microphoneReadyCaption(prefs.manual_send):session.phase==='paused'?'Пауза':session.phase==='loading'?'Подготовка…':session.phase==='recognizing'?'Распознаю речь…':session.phase==='thinking'?'Обдумываю ответ…':session.phase==='confirming'?'Проверка распознавания':session.request?.kind==='remote_playback'||session.phase==='speaking'?'Репетитор говорит':'Подготовка ответа…');
 $effect(()=>{if(!session.recording){hold?.reset();gesture='idle'}});
 onMount(()=>{hold=bindHoldMic(mic,{manual:()=>prefs.manual_send,recording:()=>session.recording,start:()=>session.capture(),send:()=>session.sendRecording(),cancel:()=>session.cancelCapture(),state:(value:string)=>gesture=value,viewportHeight:()=>window.innerHeight});const blur=()=>hold?.cancel();window.addEventListener('blur',blur);return()=>{hold?.cancel();window.removeEventListener('blur',blur)}});
 </script>

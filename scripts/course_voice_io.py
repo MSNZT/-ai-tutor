@@ -225,6 +225,7 @@ class VoiceBranchIO:
             automatic=True
         if self.guided_spelling and (getattr(result,"diagnostics",None) or {}).get("spelling_segments"):
             automatic=False
+        # Provisional callback is for the confirmation request and synthetic ASR metrics only.
         self.on_transcript(text,automatic)
         if not automatic and self.auto_retry_uncertain and not self.confirm_always and not needs_short_review and self.manual_port is None and self.remote_capture is None:
             self.write("Неуверенное распознавание; повтори фразу.")
@@ -246,7 +247,7 @@ class VoiceBranchIO:
             w.writeframes(pcm.tobytes())
         # Ordinary course/free dialogue never invokes experimental phonetics.
         self.capture_status="recognized"
-        sample={"wav":buf.getvalue(),"text":text,"confirmed":True}
+        sample={"wav":buf.getvalue(),"text":text,"confirmed":True,"automatic":automatic}
         if self.guided_active:
             sample["transcript_reviewed"]=not automatic
             if (getattr(result,"diagnostics",None) or {}).get("mask_recovered"):

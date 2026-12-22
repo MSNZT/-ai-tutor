@@ -69,3 +69,15 @@ export function bindHoldMic(button,ops){
     });
     return {reset,cancel:()=>finish(true)};
   }
+
+
+// Auto mode starts by click (not pointerdown) and either taps again or
+// sends on silence. Manual mode sends on release, with swipe gestures.
+export function microphoneReadyCaption(manual){
+  return manual?"Удерживай и говори":"Нажми и говори"
+}
+export function microphoneActiveCaption(manual,gesture,locked){
+  if(gesture==="cancel")return "Отпусти для отмены";
+  if(!manual)return "Говори · нажми для отправки или дождись паузы";
+  return locked?"Идёт запись · нажми для отправки":"Отпусти для отправки"
+}

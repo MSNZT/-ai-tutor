@@ -85,10 +85,14 @@ class TutorPilotTests(unittest.TestCase):
         self.assertEqual(lesson.review_mismatch(step,sample),"Bye")
         self.assertFalse(sample["transcript_reviewed"])
         lesson.host.port.ask.assert_not_called()
+        lesson.host.automatic_learner_turn.assert_not_called()
         lesson.host.port.ask.return_value=("confirm","Hello there")
         response={**step,"kind":"respond"}
         self.assertEqual(lesson.review_mismatch(response,{"text":"Hello there","transcript_reviewed":False}),"Hello there")
         lesson.host.port.ask.assert_called_once()
+        lesson.host.automatic_learner_turn.assert_not_called()
+        self.assertEqual(lesson.review_mismatch(step,{"text":"Hi","transcript_reviewed":False}),"Hi")
+        lesson.host.automatic_learner_turn.assert_called_once_with("Hi")
 
     def _speech_recovery_lesson(self):
         plan,original=fixture()

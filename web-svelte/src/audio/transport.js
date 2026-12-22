@@ -156,10 +156,12 @@ export function createAudio(onChange,onError,options={}){
     return pending
   }
   async function play(wav,isCurrent,onEnded){
-    stopPlayback();const buffer=await audioContext.decodeAudioData(wav);if(!isCurrent())return;
-    await audioContext.resume();if(!isCurrent())return;
+    stopPlayback();const buffer=await audioContext.decodeAudioData(wav);if(!isCurrent())return false;
+    await audioContext.resume();if(!isCurrent())return false;
+    if(!Number.isFinite(buffer.duration)||buffer.duration<=0)throw Error("Пустое аудио.");
     const s=audioContext.createBufferSource();s.buffer=buffer;s.connect(audioContext.destination);playSource=s;
-    s.onended=()=>{if(playSource!==s)return;playSource=null;if(isCurrent())onEnded()};s.start()
+    s.onended=()=>{if(playSource!==s)return;playSource=null;if(isCurrent())onEnded()};s.start();
+    return true
   }
   return {prepare,start,take,stopCapture,stopPlayback,release,play,recording:()=>!!recording,
     captureSettings, sampleRate:()=>audioContext?.sampleRate??null}
