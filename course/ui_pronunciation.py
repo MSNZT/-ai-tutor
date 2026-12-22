@@ -62,6 +62,15 @@ UNITS=(
       "Начни с мягкого выдоха и сразу перейди к следующему гласному.",
       (("heat","eat"),("hill","ill"),("hair","air")),
       ("Hi, how are you?","He is here.","I have a hat.")),
+ unit("letter-names","A0","alphabet","Названия букв",
+      "Послушай английские названия букв и повтори. Затем произнеси по буквам вымышленное имя.",
+      (),("A, B, C.","E, I, Y.","G, J, H.","M, I, A.","L, E, N, A.")),
+ unit("basic-word-stress","A0","prosody","Ударение в знакомых словах",
+      "Послушай, какой слог выделяется, затем повтори слово.",
+      (),("morning","teacher","hotel","fifteen","Good morning.")),
+ unit("basic-phrasing","A0","prosody","Паузы и интонация",
+      "Послушай короткую фразу целиком, затем повтори её с естественной паузой.",
+      (),("Hi, Emma!","Come in, please.","Good morning, Lucy!","Nice to meet you.")),
  unit("uh-uw","A1","vowels","Гласные в full и fool",
       "В fool язык обычно выше, а звук напряжённее; full произносится с более расслабленным гласным.",
       (("full","fool"),("pull","pool"),("look","Luke")),
@@ -86,18 +95,22 @@ UNITS=(
       "Сравни вопрос и утверждение. Замечай движение голоса, не превращая одну интонационную схему в абсолютное правило.",
       (),("You are ready.","Are you ready?","Really?","Could you help me?")),
  unit("shadowing","A2","connected","Повторение за диктором",
-      "Сначала пойми смысл, затем повторяй короткими отрезками. Сравни свою запись с проверенным образцом, если он доступен.",
+      "Сначала пойми смысл, затем слушай и повторяй короткими отрезками. При желании прослушай образец снова.",
       (),("Hi! Nice to meet you.","Could you say that again?","I would like a cup of tea.")),
 )
 BY_ID={u["id"]:u for u in UNITS}
+
+def examples(u):
+    """Fixed English stimuli: each contrast word, then each short phrase."""
+    return tuple(dict.fromkeys([word for pair in u["pairs"] for word in pair]+list(u["phrases"])))
 
 def public_unit(u):
     return {**u,"reference_audio_ready":False,"listening_quiz_ready":False,
             "acoustic_scoring":False,
             "practice_steps":[
                 {"kind":"explain","instruction":u["tip"]},
-                {"kind":"self_practice","instruction":"Произнеси примеры в своём темпе. Не спеши и не добивайся одного идеального акцента."},
-                {"kind":"self_review","instruction":"При наличии проверенной записи сравни её со своей речью. Повтори при желании."}]}
+                {"kind":"listen_repeat","instruction":"Послушай синтезированный образец и повтори вслух. Можно слушать снова. Микрофон не нужен."},
+                {"kind":"self_review","instruction":"Отметь повторение самостоятельно. Это не оценка произношения."}]}
 
 def apply(db, profile, kind, *, level="A0", unit_id=None, token=None, mode=None, clock=None):
     """Called under the course DB transaction and cross-process session lock."""

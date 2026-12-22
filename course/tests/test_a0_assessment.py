@@ -214,7 +214,13 @@ class A0AssessmentTests(unittest.TestCase):
                             "pending_tutor_reply":False} for p in self.phases}
         r=report(self.s.diagnostics,"p",self.phases,progress)
         self.assertEqual(r["mobile_executor"]["modality"],"text")
-        self.assertEqual(r["exit_gate"]["required_pairs"],57)
+        self.assertEqual(r["exit_gate"]["required_pairs"],53)
+        self.assertEqual(r["exit_gate"]["practice_only_production_goals"],4)
+        self.assertFalse(r["exit_gate"]["pronunciation_assessed"])
+        practice=[x for x in r["outcomes"] if x.get("assessment_policy")=="practice_only"]
+        self.assertEqual(len(practice),4)
+        self.assertTrue(all(x["initial"]["availability"]=="practice_only" and not x["runtime_blocked"]
+                            and not x["paired_candidate"] for x in practice))
         self.assertEqual(r["exit_gate"]["minimum_delay_days"],7)
         self.assertEqual(r["exit_gate"]["unmet"],["independent_pairs"])
 

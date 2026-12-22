@@ -28,7 +28,7 @@ from course.ui_catalog import public_dashboard,change_profile,open_session,autho
 from course.ui_profiles import list_profiles
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
-START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson"})
+START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit"})
 
 
 def strict_json(raw):
@@ -93,9 +93,9 @@ class Worker:
             raise ValueError("Invalid boolean setting")
         provider=self.provider
         mode=opts.get("mode","lesson")
-        if mode not in ("lesson","talk","replay","diagnostic"):
+        if mode not in ("lesson","talk","replay","diagnostic","pronunciation"):
             raise ValueError("Invalid lesson settings")
-        if provider=="deepseek" and opts.get("share_transcript") is not True:
+        if mode!="pronunciation" and provider=="deepseek" and opts.get("share_transcript") is not True:
             raise ValueError("Разреши передачу текста урока в настройках приватности.")
         silence=opts.get("silence_ms",2500)
         if type(silence) is not int or silence not in (1500,2500,4000):raise ValueError("Invalid silence")
@@ -130,6 +130,12 @@ class Worker:
                 completed_replay_lesson(session,level,opts.get("replay_phase"),opts.get("replay_lesson"))
             elif "replay_phase" in opts or "replay_lesson" in opts:
                 raise ValueError("Invalid replay selection")
+            if mode=="pronunciation":
+                from course.ui_pronunciation import BY_ID
+                unit=opts.get("pronunciation_unit")
+                if not isinstance(unit,str) or unit not in BY_ID:raise ValueError("Неизвестная тренировка.")
+            elif "pronunciation_unit" in opts:
+                raise ValueError("Invalid pronunciation selection")
             self.spool=tempfile.TemporaryDirectory(prefix="ai-tutor-lan-")
             args=[str(self.voice_root/".venv/bin/python"),"-u",str(ROOT/"scripts/course_desktop_bridge.py"),
                   "--voice-root",str(self.voice_root),"--remote-spool",self.spool.name,
@@ -150,6 +156,10 @@ class Worker:
                 if (assets/"reviewed.json").is_file():
                     args.extend(["--asset-root",str(assets),"--reviewed-index",str(assets/"reviewed.json")])
                     break
+            if mode=="pronunciation":
+                args=[str(self.voice_root/".venv/bin/python"),"-u",str(ROOT/"scripts/course_pronunciation_bridge.py"),
+                      "--voice-root",str(self.voice_root),"--remote-spool",self.spool.name,
+                      "--profile-id",profile,"--level",level,"--unit",unit]
             self.events.clear();self.seq=0;self.request=None;self.generation+=1
             lease=None
             try:
@@ -438,6 +448,15 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(200,recommend(msg["answers"]))
                 if path=="/api/voice":
                     w.upload(int(params["id"][0]),self.body(MAX_PCM),generation=int(params["generation"][0]));return self.reply(200,{"ok":True})
+                if path=="/api/pronunciation":
+                    msg=strict_json(self.body(4096))
+                    if not isinstance(msg,dict) or set(msg)!={"profile_id"}:
+                        raise ValueError("Invalid pronunciation catalog request")
+                    from course.ui_pronunciation import action
+                    with w.condition:
+                        if w.running:raise ValueError("Сначала заверши текущее занятие.")
+                        result=action(ROOT/"data"/DB_NAME,ROOT/"course","catalog",expected=msg["profile_id"])
+                    return self.reply(200,result)
                 if path=="/api/vocabulary/context":
                     msg=strict_json(self.body(65536))
                     if not isinstance(msg,dict) or set(msg)-{"action","profile_id","card_id","answer"}:raise ValueError("Invalid contextual recall request")

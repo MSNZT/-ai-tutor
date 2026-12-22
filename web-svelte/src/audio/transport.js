@@ -55,13 +55,14 @@ export function createAudio(onChange,onError,options={}){
     if(rms>.016){rec.speech=true;rec.lastVoice=ms}
     if(!rec.sending&&(ms>=rec.max*1000-150||(!rec.manual&&rec.autoSend&&rec.speech&&ms-rec.lastVoice>=rec.silenceMs)))rec.onLimit()
   }
-  async function prepare(){
-    if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error("Микрофон недоступен: нужен доверенный HTTPS. Открой сайт напрямую в Chrome или Safari.");
+  async function prepare(capture=true){
+    if(capture&&(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia))throw Error("Микрофон недоступен: нужен доверенный HTTPS. Открой сайт напрямую в Chrome или Safari.");
     const Context=window.AudioContext||window.webkitAudioContext;
     if(!Context)throw Error("Браузер не поддерживает голосовой режим.");
     release();
     const version=lifetime;
     audioContext=audioContext||new Context();
+    if(!capture){await audioContext.resume();return}
     if(!audioContext.audioWorklet)throw Error("Браузер не поддерживает AudioWorklet.");
     const resume=audioContext.resume().then(()=>null,e=>e);
     let stream;

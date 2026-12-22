@@ -16,6 +16,7 @@ let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoke
 <section class="lesson-history"><div class="history-heading"><h1>Разговор</h1><button onclick={closeHistory}>К заданию</button></div><Transcript turns={session.turns}/></section>
 {:else}
 <div class="lesson-stage">
+{#if session.pronunciation}<small>Слушай и повторяй · без оценки</small>{/if}
 {#if session.replaying}<small>Повторение · прогресс не меняется</small>{/if}
 {#if session.diagnostic}<small>Самостоятельно, без подсказок. Повтор аудио или возврат к открытому заданию не считается свежей попыткой.</small>{/if}
 {#if prompt||cue||extra||session.board}
@@ -27,6 +28,7 @@ let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoke
 {#if showText&&extra}<p class="lesson-utterance">{extra}</p>{/if}
 </section>
 {:else}<p class="lesson-utterance">Готовимся к занятию…</p>{/if}
+{#if session.pronunciation&&session.request?.kind==='remote_playback'}<p aria-live="polite">Воспроизводим образец…</p>{/if}
 {#if session.request&&!['remote_playback','start'].includes(session.request.kind)}{#key session.generation+':'+session.request.id}<Reply {session} request={session.request} draft={session.draft} questions={session.questions}/>{/key}{/if}
 </div>
 {/if}

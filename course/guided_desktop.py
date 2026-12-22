@@ -46,8 +46,6 @@ class GuidedDesktopLesson:
         self.step_presentation=load_step_presentation(self.planner.store.course.package.root)
         self.boards=load_boards(self.planner.store.course.package.root)
         self.tutor_context=TutorContext()
-        self.phonetic_reminders=set()
-        self.acoustic_unavailable_notified=False
         self.lexical_packs=None
         self.lexical_catchup=None
         self.lexical_recall=None
@@ -348,43 +346,6 @@ class GuidedDesktopLesson:
         play=getattr(h.io,"speak_hidden",None) or h.io.speak
         play(step["cue"])
         h.port.checkpoint()
-
-    def acoustic_feedback(self,step,sample):
-        # Independent phone analysis of actual PCM, only after an exact
-        # model imitation. Auto-confirmed transcripts in authored phonetic
-        # drills may yield a transient cue; never force transcript review.
-        if step["kind"]!="model":
-            return ""
-        if __package__:
-            from .guided_acoustics import eligible_sample
-        else:
-            from guided_acoustics import eligible_sample
-        if not eligible_sample(step["cue"],sample):
-            return ""
-        reviewed=sample["transcript_reviewed"]
-        binding=getattr(self.planner,"skill_bindings",{}).get(step["id"])
-        if not reviewed and (binding is None or binding.mode!="phonetic_rehearsal"):
-            return ""
-        check=getattr(self.host.io,"assess_guided_pronunciation",None)
-        if check is None:return ""
-        try:
-            result=check(step["cue"],sample)
-        except Exception:
-            if not self.acoustic_unavailable_notified:
-                self.host.emit("phoneme",text="Акустическая проверка недоступна.")
-                self.acoustic_unavailable_notified=True
-            return ""
-        if result is None or result.status=="unsupported":return ""
-        if result.status=="unavailable":
-            if not self.acoustic_unavailable_notified:
-                self.host.emit("phoneme",text=result.text)
-                self.acoustic_unavailable_notified=True
-            return ""
-        if result.status=="cue" and reviewed:
-            self.planner.phonetic_memory.record(step["id"],result)
-        self.host.emit("phoneme",text=result.text)
-        # One short advisory in the same response, no forced retry or grading.
-        return result.text if result.status=="cue" else ""
 
     def emit_guided_progress(self,action,lesson):
         """Show the active lesson, even if its final answer advanced next()."""
@@ -918,13 +879,20 @@ class GuidedDesktopLesson:
         h.emit("task",id=h.current_task,prompt=step["instruction"],
                stimulus=step["cue"] if board is not None or step["kind"] in ("respond","personal") else "",
                options=[],oral=True,has_audio=False,**visual)
-        if not h.assisted:
-            reminder=self.planner.phonetic_memory.reminder(step["id"],already_reminded=self.phonetic_reminders)
-            if reminder:
-                phone,advice=reminder
-                self.mark_assisted()
-                self.phonetic_reminders.add(phone)
-                self.say("Перед повторением — короткая подсказка по звуку. "+advice)
+        # Pure phonetic imitation is listen-and-repeat, not an ASR test.
+        binding=getattr(self.planner,"skill_bindings",{}).get(step["id"])
+        if step["kind"]=="model" and binding is not None and binding.mode=="phonetic_rehearsal":
+            h.emit("task",id=h.current_task,prompt="Послушай образец и повтори в своём темпе. Произношение не оценивается.",
+                   stimulus=step["cue"],options=[],oral=False,has_audio=True)
+            while True:
+                self.prompt(step)
+                choice,_=h.ask("pronunciation_repeat",("continue","replay","stop"))
+                if choice=="replay":
+                    continue
+                if choice!="continue":
+                    raise SessionControl("finished")
+                self.planner.acknowledge_model(step["id"])
+                return self.complete_step(step,"Повторение завершено.")
         self.prompt(step)
         # Historical counters guide explanation; retry budgets are per visit.
         unsuccessful=0
@@ -1100,8 +1068,7 @@ class GuidedDesktopLesson:
                                                                         queue_reply=True):
                 self.tutor_context.add("learner",text)
                 feedback=success_feedback(self.planner.plan,step,text,assisted=h.assisted)
-                acoustic=self.acoustic_feedback(step,sample)
-                return self.complete_step(step,feedback+(" "+acoustic if acoustic else ""))
+                return self.complete_step(step,feedback)
             # Legitimate contractions are not wrong answers. In a model
             # imitation they count as provisional practice, not exact-form
             # or acoustic evidence. Explicit form drills still teach the form.

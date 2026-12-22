@@ -41,8 +41,10 @@ export function lessonProgress(event){
 }
 export function lessonSummary(reason,code=0,nextTitle=""){
   if(reason==="connection_lost")return {title:"Связь с Mac потеряна",detail:"Подключись снова и проверь состояние занятия. Подтверждённые ранее результаты остаются в учебной базе."};
+  if(reason==="pronunciation_pending")return {title:"Тренировка не завершена",detail:"Можно открыть её снова. Основной прогресс не изменился."};
   if(code!==0)return {title:"Занятие прервано",detail:"Проверь сообщение об ошибке. При следующем запуске урок продолжится с сохранённого шага."};
   switch(reason){
+    case "pronunciation_complete":return {title:"Тренировка завершена",detail:"Повторение отмечено. Речь не оценивалась; основной прогресс не изменился."};
     case "a0_check_unavailable":return {title:"Проверка пока недоступна",detail:"Обнови экран прогресса."};
     case "a0_check_pending":return {title:"Проверка не завершена",detail:"Ответ не оценён. К открытому заданию можно вернуться, но оно уже не будет свежей попыткой."};
     case "a0_check_ungraded":return {title:"Проверка без подтверждения",detail:"Умение пока не подтверждено. Понадобится новый вариант независимой проверки."};

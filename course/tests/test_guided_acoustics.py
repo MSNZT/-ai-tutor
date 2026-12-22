@@ -22,29 +22,9 @@ class AcousticTests(unittest.TestCase):
                         {"stt_mask_recovered":True},{"transcript_reviewed":None}):
             self.assertFalse(eligible_sample("West.",{**sample,**invalid}))
 
-    def test_desktop_auto_cue_requires_phonetic_binding_and_never_persists(self):
-        from types import SimpleNamespace
+    def test_desktop_has_no_acoustic_feedback_adapter(self):
         from guided_desktop import GuidedDesktopLesson
-        lesson=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
-        events=[]; calls=[]; recorded=[]
-        result=assess("West.",logits("V","EH","S","T"))
-        lesson.host=SimpleNamespace(io=SimpleNamespace(
-            assess_guided_pronunciation=lambda target,sample:calls.append(target) or result),
-            emit=lambda event,**payload:events.append((event,payload)))
-        lesson.planner=SimpleNamespace(skill_bindings={"p":SimpleNamespace(mode="phonetic_rehearsal")},
-            phonetic_memory=SimpleNamespace(record=lambda sid,res:recorded.append(sid)))
-        lesson.acoustic_unavailable_notified=False
-        step={"kind":"model","cue":"West.","id":"p"}
-        sample={"confirmed":True,"transcript_reviewed":False,"text":"West.","wav":b"fixture"}
-        self.assertEqual(lesson.acoustic_feedback(step,sample),result.text)
-        self.assertEqual(calls,["West."])
-        self.assertEqual(recorded,[])
-        self.assertEqual(events[0][0],"phoneme")
-        self.assertEqual(lesson.acoustic_feedback({**step,"id":"ordinary"},sample),"")
-        self.assertEqual(lesson.acoustic_feedback(step,{**sample,"stt_mask_recovered":True}),"")
-        self.assertEqual(calls,["West."])
-        lesson.acoustic_feedback(step,{**sample,"transcript_reviewed":True})
-        self.assertEqual(recorded,["p"])
+        self.assertFalse(hasattr(GuidedDesktopLesson,"acoustic_feedback"))
 
     def test_logsum_accepts_single_pass_iterators(self):
         self.assertAlmostEqual(logsum(x for x in (-2.0,-2.0)),math.log(2)-2)

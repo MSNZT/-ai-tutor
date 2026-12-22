@@ -29,6 +29,9 @@ AREAS=(
 )
 STAGES=("initial","delayed")
 MOBILE_MODALITIES=frozenset(("text","hear","hear_action"))
+# Production phonology is practice only; listening discrimination remains assessable.
+PRACTICE_ONLY=frozenset(("en.a0.phonology.01.o01","en.a0.phonology.02.o02",
+                         "en.a0.phonology.03.o01","en.a0.phonology.03.o02"))
 
 def area(outcome):
     if outcome["domain"]=="speaking":
@@ -84,6 +87,7 @@ def _stage(diagnostics,oid,stage,row,*,phase_ready,first,due,now,recovery):
 
 def _counts(rows):
     return {"outcomes":len(rows),
+            "practice_only_outcomes":sum(r.get("assessment_policy")=="practice_only" for r in rows),
             "initial_candidates":sum(r["initial"]["independent_candidate"] for r in rows),
             "paired_candidates":sum(r["paired_candidate"] for r in rows),
             "language_gaps":sum(r["language_gap"] for r in rows),
@@ -127,6 +131,18 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     # Stable trajectory order instead of alphabetical outcome/section order.
     for oid,pid in by_phase.items():
         outcome=outcomes[oid]
+        if oid in PRACTICE_ONLY:
+            not_assessed={"state":"not_assessed","availability":"practice_only",
+                          "modality":"practice","recovery_available":False,
+                          "recovery_exhausted":False,"retry_due_at":None,"missing":[],
+                          "independent_candidate":False,"dimensions":None,
+                          "fresh_check_required":False,"technical_failure":False}
+            result.append({"outcome_id":oid,"goal":outcome["statement"],"area":area(outcome),
+                           "phase_id":pid,"assessment_policy":"practice_only",
+                           "initial":dict(not_assessed),"delayed":dict(not_assessed),
+                           "paired_candidate":False,"language_gap":False,
+                           "fresh_check_required":False,"runtime_blocked":False,"delayed_due_at":None})
+            continue
         rows=rows_by_outcome.get(oid,{})
         first=rows.get("initial")
         due=None
@@ -173,7 +189,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         if not active_practice and not active_form and len(pending)==1:
             row=pending[0]
             oid=row["outcome"]
-            if oid in outcomes and row["form_attempt_id"] is None:
+            if oid in outcomes and oid not in PRACTICE_ONLY and row["form_attempt_id"] is None:
                 contract=diagnostics.readiness(oid,row["stage"])
                 if contract["modality"] in MOBILE_MODALITIES:
                     # Even if the audio adapter disappeared, the learner
@@ -200,18 +216,20 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     if any(r["area"] not in dict(AREAS) for r in result):
         raise ValueError("Unclassified A0 assessment outcome")
     route_complete=all(p["complete"] for p in phase_rows)
+    required_pairs=counts["outcomes"]-counts["practice_only_outcomes"]
     status=("route_in_progress" if not route_complete else
-            "paired_candidates_for_review" if counts["paired_candidates"]==counts["outcomes"] else
+            "paired_candidates_for_review" if counts["paired_candidates"]==required_pairs else
             "independent_evidence_pending")
     unmet=[]
     if not route_complete:
         unmet.append("guided_route")
-    if counts["paired_candidates"]!=counts["outcomes"]:
+    if counts["paired_candidates"]!=required_pairs:
         unmet.append("independent_pairs")
     if active:
         unmet.append("active_attempt")
     exit_gate={"ready_for_final_review":not unmet,"unmet":unmet,
-               "required_pairs":counts["outcomes"],"confirmed_candidate_pairs":counts["paired_candidates"],
+               "required_pairs":required_pairs,"confirmed_candidate_pairs":counts["paired_candidates"],
+               "practice_only_production_goals":counts["practice_only_outcomes"],"pronunciation_assessed":False,
                "minimum_delay_days":MIN_DELAY.days,"qualified_review_required":True,
                "promotion_automatic":False}
     return {"scope":"a0_provisional_assessment","course_version":diagnostics.diagnostic.version,
