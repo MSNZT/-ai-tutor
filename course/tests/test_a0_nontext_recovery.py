@@ -186,7 +186,7 @@ class NontextRecoveryTests(unittest.TestCase):
         turns=[{"role":"interlocutor","text":"Where are you from?"},
                {"role":"learner","text":answer},
                {"role":"interlocutor","text":closing_cue(tid,answer)}]
-        self.assertEqual(turns[-1]["text"],"I'm from Italy.")
+        self.assertEqual(turns[-1]["text"],"I'm from Poland.")
         ratings=dict.fromkeys(dimensions(self.catalog.scorer_reference(tid)),"demonstrated")
         store.record_spoken_content("p",retry["attempt_id"],turns=turns,recordings=[pcm(12)],
                                     ratings=ratings,assisted=False,reviewer=POLICY+":fixture")
@@ -198,11 +198,11 @@ class NontextRecoveryTests(unittest.TestCase):
         self.now+=RETRY_DELAY
         again=self.stage(store,"delayed")
         tid=again["task"]["id"]
-        response="Fine, thanks. And you?"
+        response="I'm twenty-one. And you?"
         turns=[{"role":"interlocutor","text":resolve_cue(tid,0,"")},
                {"role":"learner","text":response},
                {"role":"interlocutor","text":closing_cue(tid,response)}]
-        self.assertEqual(turns[0]["text"],"How are you?")
+        self.assertEqual(turns[0]["text"],"How old are you?")
         self.assertEqual(validate_turns(again["task"],turns),[response])
         store.record_spoken_content("p",again["attempt_id"],turns=turns,recordings=[pcm(13)],
                                     ratings=dict.fromkeys(dimensions(self.catalog.scorer_reference(tid)),"demonstrated"),
@@ -219,12 +219,12 @@ class NontextRecoveryTests(unittest.TestCase):
             ("listening.01.o01.initial","N-I-N-A","Liam","not_demonstrated"),
             ("listening.01.o02.initial","17,50,82","17,50,82,9","ungraded"),
             ("listening.01.o02.delayed","19 70 46","-19 70 46","ungraded"),
-            ("phonology.01.o02.delayed","B","A","not_demonstrated"),
-            ("phonology.02.o01.initial","teeth vet beat","teethe vet beat","partial"),
+            ("phonology.01.o02.delayed","name come","come name","not_demonstrated"),
+            ("phonology.02.o01.initial","teeth west sheep","teethe west sheep","partial"),
             ("listening.02.o03.delayed",2,1,"not_demonstrated")):
             self.assertEqual(set(grade(self.catalog,tid(suffix),correct,never_model)["ratings"].values()),{"demonstrated"})
             self.assertEqual(set(grade(self.catalog,tid(suffix),incorrect,never_model)["ratings"].values()),{rating})
-        self.assertEqual(ACTION_OPTIONS[tid("listening.02.o03.delayed")][0][2],"Сесть")
+        self.assertEqual(ACTION_OPTIONS[tid("listening.02.o03.delayed")][0][2],"Послушать")
 
 
 if __name__=="__main__":

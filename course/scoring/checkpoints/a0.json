@@ -450,7 +450,7 @@
       "task_id": "checkpoint.en.a0.speaking.02.o03.v1",
       "revision": 1,
       "outcome_id": "en.a0.speaking.02.o03",
-      "criterion": "Релевантная реакция на приветствие, ответы на вопросы о самочувствии и городе, уместное прощание.",
+      "criterion": "Релевантная реакция на приветствие, ответы на вопросы о самочувствии и текущем месте, уместное прощание.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -459,7 +459,7 @@
         "intelligibility"
       ],
       "segments": [],
-      "role": "Поздоровайся, спроси самочувствие и город, заверши встречу.",
+      "role": "Поприветствуй, спроси How are you? и Where are you? Затем попрощайся. Не подсказывай ответы.",
       "status": "draft"
     },
     {
@@ -479,7 +479,7 @@
       "task_id": "checkpoint.en.a0.phonology.01.o02.v1",
       "revision": 1,
       "outcome_id": "en.a0.phonology.01.o02",
-      "criterion": "kite.",
+      "criterion": "name. Только распознавание звука и написания.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -487,8 +487,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Kite.",
-          "direction": "Одно слово."
+          "text": "Name.",
+          "direction": "Одно слово, естественный /eɪ/."
         }
       ],
       "role": null,
@@ -498,7 +498,7 @@
       "task_id": "checkpoint.en.a0.phonology.02.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.phonology.02.o01",
-      "criterion": "teethe, wet, bit; оценивать каждый минимальный контраст отдельно, не требовать перевода.",
+      "criterion": "teethe; west; ship. Проверять каждый минимальный контраст отдельно, не требовать перевода и не оценивать произношение ученика.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -511,13 +511,13 @@
         },
         {
           "speaker": "A",
-          "text": "Wet.",
-          "direction": "Пауза."
+          "text": "West.",
+          "direction": "Начальный /w/, без утрирования."
         },
         {
           "speaker": "A",
-          "text": "Bit.",
-          "direction": "Пауза."
+          "text": "Ship.",
+          "direction": "Краткий /ɪ/, без утрирования."
         }
       ],
       "role": null,
@@ -540,14 +540,14 @@
       "task_id": "checkpoint.en.a0.pragmatics.02.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.pragmatics.02.o01",
-      "criterion": "Rosa, Italy; уместный переспрос/подтверждение.",
+      "criterion": "Rosa, Poland. Уместно запросить имя и страну и подтвердить оба факта; допустимы краткие проверочные вопросы.",
       "dimensions": [
         "appropriateness",
         "source_fidelity",
         "interaction_or_mediation"
       ],
       "segments": [],
-      "role": "Скажи Her name is Rosa. She's from Italy. По запросу повтори.",
+      "role": "Поздоровайся. После запроса назовись: I'm Rosa. I'm from Poland. Не подсказывай подтверждающую реплику.",
       "status": "draft"
     },
     {

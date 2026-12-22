@@ -16,8 +16,8 @@ else:
     from a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
 
 ACTION_OPTIONS={
-    "checkpoint.en.a0.listening.02.o03.v1":(("Закрыть окно","Открыть книгу","Сесть"),0),
-    "delayed.en.a0.listening.02.o03.v1":(("Открыть книгу","Закрыть книгу","Поднять ручку"),1),
+    "checkpoint.en.a0.listening.02.o03.v1":(("Закрыть окно","Открыть книгу","Послушать"),0),
+    "delayed.en.a0.listening.02.o03.v1":(("Открыть книгу","Закрыть книгу","Открыть дверь"),1),
 }
 # Full-response matches only. Other natural alternatives go to the
 # conservative rubric path, rather than being rejected by a string match.
@@ -29,13 +29,13 @@ EXACT={
     "checkpoint.en.a0.listening.02.o01.v1":("приветствие","начало встречи","здоровается"),
     "delayed.en.a0.listening.02.o01.v1":("прощание","прощается"),
     "checkpoint.en.a0.listening.02.o02.v1":("возраст","сколько лет"),
-    "delayed.en.a0.listening.02.o02.v1":("номер телефона","телефонный номер"),
+    "delayed.en.a0.listening.02.o02.v1":("место","город","текущее место","местонахождение","где находится","где человек находится","где ты","где вы","где он","где она","где сейчас"),
 }
 CONTRASTS={
-    "checkpoint.en.a0.phonology.01.o02.v1":((("cake","cat","kite"),),("kite",)),
-    "delayed.en.a0.phonology.01.o02.v1":((("a","b","ship","sheep"),),("b","sheep")),
-    "checkpoint.en.a0.phonology.02.o01.v1":((("teeth","teethe"),("wet","vet"),("bit","beat")),("teethe","wet","bit")),
-    "delayed.en.a0.phonology.02.o01.v1":((("teethe","teeth"),("west","vest"),("sit","seat")),("teeth","vest","seat")),
+    "checkpoint.en.a0.phonology.01.o02.v1":((("name","come"),),("name",)),
+    "delayed.en.a0.phonology.01.o02.v1":((("a","b","name","come"),),("b","come")),
+    "checkpoint.en.a0.phonology.02.o01.v1":((("teeth","teethe"),("west","vest"),("ship","sheep")),("teethe","west","ship")),
+    "delayed.en.a0.phonology.02.o01.v1":((("teethe","teeth"),("west","vest"),("sheep","ship")),("teeth","vest","sheep")),
 }
 
 ACTION_OPTIONS.update({tid:(tuple(row["options"]),row["correct"])

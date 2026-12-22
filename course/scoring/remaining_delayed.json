@@ -44,7 +44,7 @@
       "task_id": "delayed.en.a0.listening.02.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.listening.02.o01",
-      "criterion": "Прощание; see you.",
+      "criterion": "Прощание; goodbye.",
       "dimensions": [
         "comprehension",
         "source_fidelity"
@@ -52,8 +52,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Bye, see you on Monday!",
-          "direction": "Дружелюбное прощание, пауза после Bye."
+          "text": "Goodbye!",
+          "direction": "Естественное прощание."
         }
       ],
       "role": null,
@@ -63,7 +63,7 @@
       "task_id": "delayed.en.a0.listening.02.o02.v1",
       "revision": 1,
       "outcome_id": "en.a0.listening.02.o02",
-      "criterion": "Номер телефона. Не требовать ответа на вопрос, только распознавание запрашиваемой информации.",
+      "criterion": "Где человек сейчас находится; текущее место или город. Не страна происхождения, не постоянное место жительства.",
       "dimensions": [
         "comprehension",
         "source_fidelity"
@@ -71,8 +71,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "What's your phone number?",
-          "direction": "Медленный естественный вопрос."
+          "text": "Where are you?",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null,
@@ -139,7 +139,7 @@
       "task_id": "delayed.en.a0.speaking.01.o03.v1",
       "revision": 1,
       "outcome_id": "en.a0.speaking.01.o03",
-      "criterion": "Релевантный ответ и встречный вопрос.",
+      "criterion": "Понятный ответ о текущем месте и встречный вопрос; допустим And you? после своего ответа.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -148,7 +148,7 @@
         "intelligibility"
       ],
       "segments": [],
-      "role": "Начни: Where do you live? После ответа дождись встречного вопроса, ответь коротко. Не подсказывай формулу.",
+      "role": "Начни: Where are you? Дождись ответа и встречного вопроса, ответь кратко вымышленными сведениями. Не подсказывай формулу.",
       "status": "draft"
     },
     {
@@ -187,7 +187,7 @@
       "task_id": "delayed.en.a0.speaking.02.o03.v1",
       "revision": 1,
       "outcome_id": "en.a0.speaking.02.o03",
-      "criterion": "Три осмысленных ответа и прощание; фиксировать помощь.",
+      "criterion": "Три осмысленных ответа: имя, страна происхождения, предпочтение чая; уместное прощание. Помощь фиксировать.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -196,7 +196,7 @@
         "intelligibility"
       ],
       "segments": [],
-      "role": "Начни Hi! What's your name? Затем спроси Where are you from? и Do you like music? Заверши только после возможности попрощаться.",
+      "role": "Спроси What's your name?, Where are you from? и Do you like tea? Затем попрощайся.",
       "status": "draft"
     },
     {
@@ -216,7 +216,7 @@
       "task_id": "delayed.en.a0.phonology.01.o02.v1",
       "revision": 1,
       "outcome_id": "en.a0.phonology.01.o02",
-      "criterion": "B; различение написания и звука.",
+      "criterion": "B / come. Только различение написания и звука.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -224,8 +224,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Sheep.",
-          "direction": "Чёткое /iː/, без добавочных подсказок."
+          "text": "Come.",
+          "direction": "Одно слово, естественный /ʌ/."
         }
       ],
       "role": null,
@@ -235,7 +235,7 @@
       "task_id": "delayed.en.a0.phonology.02.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.phonology.02.o01",
-      "criterion": "teeth; vest; seat. Проверять каждый контраст отдельно, не требовать перевода.",
+      "criterion": "teeth; vest; sheep. Проверять каждый минимальный контраст отдельно, не требовать перевода и не оценивать произношение ученика.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -243,8 +243,18 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Teeth. Vest. Seat.",
-          "direction": "Чётко, естественно, с паузами; teeth заканчивается глухим /θ/. Проверить различимость всех контрастов."
+          "text": "Teeth.",
+          "direction": "Изолированное слово /tiːθ/, глухой конечный th."
+        },
+        {
+          "speaker": "A",
+          "text": "Vest.",
+          "direction": "Начальный /v/, без утрирования."
+        },
+        {
+          "speaker": "A",
+          "text": "Sheep.",
+          "direction": "Гласный /iː/, без утрирования."
         }
       ],
       "role": null,
@@ -321,14 +331,14 @@
       "task_id": "delayed.en.a0.pragmatics.02.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.pragmatics.02.o01",
-      "criterion": "Имя и страна точно переданы; запрос уточнения при необходимости.",
+      "criterion": "Nora, Germany. Запросить сведения и подтвердить оба факта; краткие проверочные вопросы допустимы.",
       "dimensions": [
         "appropriateness",
         "source_fidelity",
         "interaction_or_mediation"
       ],
       "segments": [],
-      "role": "Назовись Nora из Ireland. Если просят повторить, повтори; при подтверждении исправь только фактическую ошибку.",
+      "role": "Поздоровайся. Назовись Nora из Germany после запроса ученика.",
       "status": "draft"
     },
     {
@@ -349,21 +359,21 @@
       "task_id": "delayed.en.a0.integration.01.o01.v1",
       "revision": 1,
       "outcome_id": "en.a0.integration.01.o01",
-      "criterion": "Четыре коммуникативные функции; помощь фиксировать.",
+      "criterion": "Приветствие и имя, релевантный ответ о текущем месте, встречный вопрос и прощание; помощь фиксировать.",
       "dimensions": [
         "task_fulfilment",
         "source_fidelity",
         "modality_evidence"
       ],
       "segments": [],
-      "role": "Начни Good afternoon, I'm Ruby. Затем спроси Where do you live? Ответь на вопрос ученика кратко и дай возможность закончить.",
+      "role": "Начни Good afternoon, I'm Ruby. Затем спроси Where are you? Ответь на вопрос ученика кратко и дай возможность закончить.",
       "status": "draft"
     },
     {
       "task_id": "delayed.en.a0.integration.01.o02.v1",
       "revision": 1,
       "outcome_id": "en.a0.integration.01.o02",
-      "criterion": "Liam; Canada; 26.",
+      "criterion": "Leo; Poland; 26. Точные три поля, возраст цифрами или словами.",
       "dimensions": [
         "task_fulfilment",
         "source_fidelity",
@@ -372,7 +382,7 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "My name is Liam. I'm from Canada. I'm twenty-six.",
+          "text": "My name is Leo. I'm from Poland. I'm twenty-six.",
           "direction": "Медленно, паузы между сведениями."
         }
       ],

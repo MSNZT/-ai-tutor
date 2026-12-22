@@ -3550,6 +3550,33 @@
       "outcome": "en.a0.lexis.03.o02",
       "label": "Help me, please.",
       "requires": []
+    },
+    {
+      "id": "skill.a0.objects.regular_plural_es",
+      "kind": "construction",
+      "outcome": "en.a0.grammar.04.o02",
+      "label": "Образовать множественное число с -es после s, sh, ch, x",
+      "requires": [
+        "skill.a0.objects.regular_plural"
+      ]
+    },
+    {
+      "id": "skill.a0.objects.regular_plural_ies",
+      "kind": "construction",
+      "outcome": "en.a0.grammar.04.o02",
+      "label": "Заменить согласная + y на -ies во множественном числе",
+      "requires": [
+        "skill.a0.objects.regular_plural"
+      ]
+    },
+    {
+      "id": "skill.a0.objects.regular_plural_vowel_y",
+      "kind": "construction",
+      "outcome": "en.a0.grammar.04.o02",
+      "label": "Сохранить y после гласной и добавить -s",
+      "requires": [
+        "skill.a0.objects.regular_plural"
+      ]
     }
   ],
   "routes": [
@@ -7767,6 +7794,97 @@
             "sense.en.a0.lexis.03.o02.006",
             "sense.en.a0.lexis.03.o01.010"
           ]
+        },
+        {
+          "step": "regular_plural_spelling.01",
+          "mode": "written_production",
+          "variants": {
+            "continue": [
+              "skill.a0.objects.regular_plural_es"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.02",
+          "mode": "written_production",
+          "variants": {
+            "boxes": [
+              "skill.a0.objects.regular_plural_es"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.03",
+          "mode": "written_production",
+          "variants": {
+            "buses": [
+              "skill.a0.objects.regular_plural_es"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.04",
+          "mode": "written_production",
+          "variants": {
+            "continue": [
+              "skill.a0.objects.regular_plural_ies",
+              "skill.a0.objects.regular_plural_vowel_y"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.05",
+          "mode": "written_production",
+          "variants": {
+            "families": [
+              "skill.a0.objects.regular_plural_ies"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.06",
+          "mode": "written_production",
+          "variants": {
+            "keys": [
+              "skill.a0.objects.regular_plural_vowel_y"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.07",
+          "mode": "written_production",
+          "variants": {
+            "classes": [
+              "skill.a0.objects.regular_plural_es"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.08",
+          "mode": "written_production",
+          "variants": {
+            "watches": [
+              "skill.a0.objects.regular_plural_es"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.09",
+          "mode": "written_production",
+          "variants": {
+            "cities": [
+              "skill.a0.objects.regular_plural_ies"
+            ]
+          }
+        },
+        {
+          "step": "regular_plural_spelling.10",
+          "mode": "written_production",
+          "variants": {
+            "days": [
+              "skill.a0.objects.regular_plural_vowel_y"
+            ]
+          }
         }
       ]
     },

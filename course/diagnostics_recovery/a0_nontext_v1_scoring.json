@@ -132,8 +132,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "See you tomorrow!",
-          "direction": "Естественное дружелюбное прощание."
+          "text": "Bye!",
+          "direction": "Естественное короткое прощание."
         }
       ],
       "role": null
@@ -159,7 +159,7 @@
     {
       "task_id": "recovery.en.a0.listening.02.o02.initial.v1",
       "outcome_id": "en.a0.listening.02.o02",
-      "criterion": "Имя / личное имя, не фамилия. Само имя сообщать не нужно.",
+      "criterion": "Имя / как зовут человека. Само имя сообщать не нужно.",
       "dimensions": [
         "comprehension",
         "source_fidelity"
@@ -168,8 +168,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "What's your first name?",
-          "direction": "Медленно, ясно, без добавочных слов."
+          "text": "What's your name?",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null
@@ -186,8 +186,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "What country are you from?",
-          "direction": "Медленно, ясно, без добавочных слов."
+          "text": "Where are you from?",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null
@@ -213,7 +213,7 @@
     {
       "task_id": "recovery.en.a0.listening.02.o03.delayed.v1",
       "outcome_id": "en.a0.listening.02.o03",
-      "criterion": "Сесть. Фактический выбор действия.",
+      "criterion": "Послушать. Фактический выбор действия.",
       "dimensions": [
         "comprehension",
         "source_fidelity"
@@ -222,8 +222,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Sit down, please.",
-          "direction": "Медленно, ясно, без добавочных слов."
+          "text": "Listen, please.",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null
@@ -231,7 +231,7 @@
     {
       "task_id": "recovery.en.a0.phonology.01.o02.initial.v1",
       "outcome_id": "en.a0.phonology.01.o02",
-      "criterion": "cat. Только распознавание звука и написания.",
+      "criterion": "come; name. Проверить каждое услышанное слово, не произношение ученика.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -240,8 +240,13 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Cat.",
-          "direction": "Одно слово, естественный краткий гласный."
+          "text": "Come.",
+          "direction": "Чётко, естественный /ʌ/."
+        },
+        {
+          "speaker": "A",
+          "text": "Name.",
+          "direction": "Чётко, естественный /eɪ/."
         }
       ],
       "role": null
@@ -249,7 +254,7 @@
     {
       "task_id": "recovery.en.a0.phonology.01.o02.delayed.v1",
       "outcome_id": "en.a0.phonology.01.o02",
-      "criterion": "B / ship. Только различение услышанного, без оценки произношения ученика.",
+      "criterion": "name; come. Только различение звука и написания.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -258,8 +263,13 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Ship.",
-          "direction": "Отчётливый короткий /ɪ/, без утрирования."
+          "text": "Name.",
+          "direction": "Чётко, естественный /eɪ/."
+        },
+        {
+          "speaker": "A",
+          "text": "Come.",
+          "direction": "Чётко, естественный /ʌ/."
         }
       ],
       "role": null
@@ -267,7 +277,7 @@
     {
       "task_id": "recovery.en.a0.phonology.02.o01.initial.v1",
       "outcome_id": "en.a0.phonology.02.o01",
-      "criterion": "teeth, vet, beat. Каждый контраст проверяется отдельно, перевод не нужен.",
+      "criterion": "teeth; west; sheep. Проверять каждый минимальный контраст отдельно, не требовать перевода и не оценивать произношение ученика.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -277,17 +287,17 @@
         {
           "speaker": "A",
           "text": "Teeth.",
-          "direction": "Конечный глухой /θ/."
+          "direction": "Изолированное слово /tiːθ/, глухой конечный th."
         },
         {
           "speaker": "A",
-          "text": "Vet.",
-          "direction": "Начальный /v/."
+          "text": "West.",
+          "direction": "Начальный /w/, без утрирования."
         },
         {
           "speaker": "A",
-          "text": "Beat.",
-          "direction": "Долгий /iː/."
+          "text": "Sheep.",
+          "direction": "Гласный /iː/, без утрирования."
         }
       ],
       "role": null
@@ -295,7 +305,7 @@
     {
       "task_id": "recovery.en.a0.phonology.02.o01.delayed.v1",
       "outcome_id": "en.a0.phonology.02.o01",
-      "criterion": "teethe, west, sit. Только распознавание трёх контрастов.",
+      "criterion": "teethe; vest; ship. Проверять каждый минимальный контраст отдельно, не требовать перевода и не оценивать произношение ученика.",
       "dimensions": [
         "target_acoustic_feature",
         "intelligibility"
@@ -305,17 +315,17 @@
         {
           "speaker": "A",
           "text": "Teethe.",
-          "direction": "Конечный звонкий /ð/."
+          "direction": "Изолированное слово /tiːð/, звонкий конечный th."
         },
         {
           "speaker": "A",
-          "text": "West.",
-          "direction": "Начальный /w/."
+          "text": "Vest.",
+          "direction": "Начальный /v/, без утрирования."
         },
         {
           "speaker": "A",
-          "text": "Sit.",
-          "direction": "Короткий /ɪ/."
+          "text": "Ship.",
+          "direction": "Краткий /ɪ/, без утрирования."
         }
       ],
       "role": null
@@ -323,7 +333,7 @@
     {
       "task_id": "recovery.en.a0.integration.01.o02.initial.v1",
       "outcome_id": "en.a0.integration.01.o02",
-      "criterion": "Emma; Reed; Canada; Toronto. Все четыре факта, порядок полей задан; регистр не влияет, не принимать замену города страной.",
+      "criterion": "Emma; Reed; Poland; Warsaw. Все четыре факта, регистр не влияет, город и страна различаются.",
       "dimensions": [
         "task_fulfilment",
         "source_fidelity",
@@ -333,8 +343,23 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "My first name is Emma. My last name is Reed. I'm from Canada. I live in Toronto.",
-          "direction": "Ясная медленная речь, короткие паузы между фактами."
+          "text": "My name is Emma Reed.",
+          "direction": "Медленно и ясно."
+        },
+        {
+          "speaker": "A",
+          "text": "E-M-M-A.",
+          "direction": "Произнеси отдельные названия английских букв, с короткой паузой между буквами. Не произноси дефисы."
+        },
+        {
+          "speaker": "A",
+          "text": "R-E-E-D.",
+          "direction": "Произнеси отдельные названия английских букв, с короткой паузой между буквами. Не произноси дефисы."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm from Poland. I'm in Warsaw.",
+          "direction": "Короткая пауза между фактами."
         }
       ],
       "role": null
@@ -342,7 +367,7 @@
     {
       "task_id": "recovery.en.a0.integration.01.o02.delayed.v1",
       "outcome_id": "en.a0.integration.01.o02",
-      "criterion": "Lucy; Italy; 21. Возраст 21 цифрами или словами, все три факта.",
+      "criterion": "Mia; Germany; 21. Возраст 21 цифрами или словами, все три факта.",
       "dimensions": [
         "task_fulfilment",
         "source_fidelity",
@@ -352,8 +377,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "I'm Lucy. I'm from Italy. I'm twenty-one.",
-          "direction": "Естественная пауза между фактами."
+          "text": "I'm Mia. I'm from Germany. I'm twenty-one.",
+          "direction": "Медленно и ясно, паузы между фактами."
         }
       ],
       "role": null
@@ -412,7 +437,7 @@
     {
       "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
       "outcome_id": "en.a0.speaking.01.o02",
-      "criterion": "Ответ о предпочтении музыки (yes/no или релевантная короткая фраза), не требовать развёрнутого объяснения.",
+      "criterion": "Релевантный устный ответ о вымышленном возрасте. Допустима краткая естественная реплика; не оценивать произношение.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -424,8 +449,8 @@
       "segments": [
         {
           "speaker": "A",
-          "text": "Do you like music?",
-          "direction": "Медленно, ясно, без добавочных слов."
+          "text": "How old are you?",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null
@@ -448,7 +473,7 @@
     {
       "task_id": "recovery.en.a0.speaking.01.o03.delayed.v1",
       "outcome_id": "en.a0.speaking.01.o03",
-      "criterion": "Релевантный ответ о самочувствии и встречный вопрос о собеседнике (допустим And you?).",
+      "criterion": "Релевантный ответ о возрасте и встречный вопрос о собеседнике (допустим And you?). Вымышленные сведения.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -458,7 +483,7 @@
       ],
       "status": "draft",
       "segments": [],
-      "role": "Обмен вопросами о самочувствии; ответить кратко."
+      "role": "Обмен вопросами о возрасте; ответить кратко."
     },
     {
       "task_id": "recovery.en.a0.speaking.02.o01.initial.v1",
@@ -538,7 +563,7 @@
     {
       "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
       "outcome_id": "en.a0.speaking.02.o03",
-      "criterion": "Имя, город проживания, предпочтение кофе, прощание; достаточно коротких реплик, вымышленные сведения.",
+      "criterion": "Имя, текущее место, предпочтение кофе, прощание; достаточно коротких реплик, вымышленные сведения.",
       "dimensions": [
         "task_fulfilment",
         "language_control",
@@ -548,12 +573,12 @@
       ],
       "status": "draft",
       "segments": [],
-      "role": "Спросить имя, город и предпочтение кофе; завершить встречу."
+      "role": "Спросить имя, где человек сейчас находится, и предпочтение кофе; завершить встречу."
     },
     {
       "task_id": "recovery.en.a0.pragmatics.02.o01.initial.v1",
       "outcome_id": "en.a0.pragmatics.02.o01",
-      "criterion": "Mina, Canada. Уместно запросить имя и страну, затем подтвердить оба факта без подмены лица.",
+      "criterion": "Mina, Germany. Запросить сведения и подтвердить оба факта; краткие проверочные вопросы допустимы.",
       "dimensions": [
         "appropriateness",
         "source_fidelity",
@@ -561,12 +586,12 @@
       ],
       "status": "draft",
       "segments": [],
-      "role": "Сообщить имя Mina и страну Canada после запроса ученика."
+      "role": "Сообщить собственное имя Mina и страну Germany после запроса ученика."
     },
     {
       "task_id": "recovery.en.a0.pragmatics.02.o01.delayed.v1",
       "outcome_id": "en.a0.pragmatics.02.o01",
-      "criterion": "Omar, Spain. Запросить сведения и подтвердить оба факта. Принимаются короткие проверочные вопросы.",
+      "criterion": "Omar, Poland. Запросить сведения и подтвердить оба факта. Принимаются короткие проверочные вопросы.",
       "dimensions": [
         "appropriateness",
         "source_fidelity",
@@ -574,7 +599,7 @@
       ],
       "status": "draft",
       "segments": [],
-      "role": "Сообщить имя Omar и страну Spain после запроса ученика."
+      "role": "Сообщить имя Omar и страну Poland после запроса ученика."
     },
     {
       "task_id": "recovery.en.a0.integration.01.o01.initial.v1",
@@ -592,7 +617,7 @@
     {
       "task_id": "recovery.en.a0.integration.01.o01.delayed.v1",
       "outcome_id": "en.a0.integration.01.o01",
-      "criterion": "Приветствие и имя, ответ о городе, встречный вопрос, завершение; допустимы естественные короткие фразы.",
+      "criterion": "Приветствие и имя, ответ о текущем месте, встречный вопрос, завершение; допустимы естественные короткие фразы.",
       "dimensions": [
         "task_fulfilment",
         "source_fidelity",
@@ -600,7 +625,7 @@
       ],
       "status": "draft",
       "segments": [],
-      "role": "Назваться Eva, спросить город, ответить на встречный вопрос и дать возможность закончить."
+      "role": "Назваться Eva, спросить, где человек сейчас находится, ответить на встречный вопрос и дать возможность закончить."
     }
   ]
 }

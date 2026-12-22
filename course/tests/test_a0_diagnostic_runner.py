@@ -25,10 +25,10 @@ class A0DiagnosticGraderTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 grade(self.catalog,tid,"B",self.never_model)
         tid="checkpoint.en.a0.phonology.02.o01.v1"
-        result=grade(self.catalog,tid,"teethe, wet, bit",self.never_model)
+        result=grade(self.catalog,tid,"teethe, west, ship",self.never_model)
         self.assertEqual(set(result["ratings"].values()),{"demonstrated"})
         self.assertEqual(result["method"],"local_discrimination")
-        self.assertEqual(set(grade(self.catalog,tid,"teeth, wet, bit",self.never_model)["ratings"].values()),{"partial"})
+        self.assertEqual(set(grade(self.catalog,tid,"teeth, west, ship",self.never_model)["ratings"].values()),{"partial"})
         self.assertEqual(set(grade(self.catalog,tid,"something else",self.never_model)["ratings"].values()),{"ungraded"})
         self.assertEqual(set(grade(self.catalog,"delayed.en.a0.phonology.01.o02.v1","B",self.never_model)["ratings"].values()),{"demonstrated"})
 

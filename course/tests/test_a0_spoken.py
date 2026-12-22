@@ -122,12 +122,51 @@ class SpokenContentTests(unittest.TestCase):
                 self.store.present(profile,self.intro,"delayed")
             self.assertEqual(len(self.store.evidence_history(profile,self.intro)),1)
 
+    def test_fictional_interlocutor_answers_taught_questions(self):
+        profile={"name":"Maya","country":"Poland","city":"Warsaw",
+                 "reciprocal":"I'm in Warsaw."}
+        cases={
+            "What's your name?":"I'm Maya.",
+            "What is your first name?":"I'm Maya.",
+            "What's your last name?":"My last name is Hill.",
+            "Where are you from?":"I'm from Poland.",
+            "What country are you from?":"I'm from Poland.",
+            "Where are you?":"I'm in Warsaw.",
+            "What city are you in?":"I'm in Warsaw.",
+            "Where do you live?":"I live in Warsaw.",
+            "How are you?":"I'm fine, thanks.",
+            "How old are you?":"I'm twenty.",
+            "Are you a student?":"Yes, I am.",
+            "Are you a teacher?":"No, I'm a student.",
+            "Are you tired?":"No, I am not.",
+            "Are you cold?":"No, I am not.",
+            "Are you here?":"Yes, I am.",
+            "Do you work?":"Yes, I do.",
+            "Do you read?":"Yes, I do.",
+            "Do you like tea?":"Yes, I do.",
+            "Do you like water?":"Yes, I do.",
+            "Do you like bread?":"Yes, I do.",
+            "Do you like coffee?":"Yes, I do.",
+            "And you?":"I'm in Warsaw.",
+            "What about you?":"I'm in Warsaw.",
+        }
+        for question,expected in cases.items():
+            with self.subTest(question=question):
+                self.assertEqual(spoken.answer_question(question,**profile),expected)
+        self.assertEqual(spoken.answer_question("Can you play chess?",**profile),"Thanks for asking.")
+        tid="delayed.en.a0.integration.01.o01.v1"
+        self.assertEqual(spoken.resolve_cue(tid,1,""),"Where are you?")
+        self.assertEqual(spoken.resolve_cue(tid,2,"I'm in Berlin. And you?"),
+                         "I'm in Warsaw. See you later!")
+        self.assertEqual(spoken.resolve_cue(tid,2,"Do you like water?"),
+                         "Yes, I do. See you later!")
+
     def test_role_sequence_and_reused_audio(self):
         oid="en.a0.speaking.02.o03"
         a=self.store.present("p",oid,"initial")
         task=a["task"]
         turns=[]
-        for i,say in enumerate(("Hello!","Fine, thanks.","I live in Rome.","Bye!")):
+        for i,say in enumerate(("Hello!","Fine, thanks.","I'm in Warsaw.","Bye!")):
             turns.extend((interlocutor(spoken.resolve_cue(task["id"],i,"")),learner(say)))
         self.assertEqual(len(spoken.validate_turns(task,turns)),4)
         for bad in (turns[:-1],turns+[learner("extra")],[interlocutor("fake")]+turns[1:]):

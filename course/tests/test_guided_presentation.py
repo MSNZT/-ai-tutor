@@ -260,7 +260,7 @@ class PresentationTests(unittest.TestCase):
         self.assertIsNone(runtime.tutor_context.visible_board)
 
     def test_all_authored_introductions_are_distinct_and_override_legacy_text(self):
-        self.assertEqual(check_coverage(self.copy,self.plans),435)
+        self.assertEqual(check_coverage(self.copy,self.plans),436)
         for plan in self.plans:
             for lesson in plan.lessons:
                 self.assertNotEqual(introduction(self.copy,plan,lesson),lesson["intro"])
@@ -277,6 +277,31 @@ class PresentationTests(unittest.TestCase):
         copy[plan.route_id]["greetings"]="Привет! Сегодня начнём с короткого знакомства."
         self.assertIn("короткого знакомства",introduction(copy,plan,plan.lessons[0]))
         self.assertEqual(before,(plan.digest,plan.content_digest,{sid:plan.step_digest(sid) for sid in plan.steps}))
+
+    def test_regular_plural_rules_are_taught_before_written_retrieval(self):
+        plan=next(p for p in self.plans if p.route_id=="a0.objects.v1")
+        lesson=next(l for l in plan.lessons if l["id"]=="regular_plural_spelling")
+        bindings=self.course.guided_skills.bindings[plan.route_id]
+        introduced=set()
+        writes=0
+        for step in lesson["steps"]:
+            binding=bindings[step["id"]]
+            self.assertEqual(binding.mode,"written_production")
+            targets=set().union(*binding.variants.values())
+            if step["kind"]=="study":
+                self.assertEqual(binding.evidence,"exposure")
+                introduced.update(targets)
+                self.assertTrue(step["stimulus"])
+            else:
+                self.assertEqual(step["kind"],"write")
+                self.assertEqual(binding.evidence,"application")
+                self.assertTrue(targets<=introduced)
+                self.assertNotIn(step["accept"][0],step["stimulus"].casefold())
+                self.assertFalse(step["cue"])
+                writes+=1
+        self.assertEqual(len(introduced),3)
+        self.assertEqual(writes,8)
+        self.assertIn("regular_plural_spelling.10",plan.steps)
 
     def test_all_a0_study_stimuli_remain_public_after_instruction(self):
         from unittest.mock import Mock
@@ -316,7 +341,7 @@ class PresentationTests(unittest.TestCase):
                     self.assertEqual("board" in tasks[0],step["id"] in boards)
                     runtime.say.assert_any_call(step["instruction"])
                 checked+=1
-        self.assertEqual(checked,36)
+        self.assertEqual(checked,38)
 
     def test_a0_rehearsals_use_authored_examples_without_capture_or_skill_result(self):
         from unittest.mock import Mock
@@ -432,7 +457,7 @@ class PresentationTests(unittest.TestCase):
     def test_editorial_patches_are_presentation_only_and_complete(self):
         from guided_presentation import load_step_presentation,check_step_presentation,presented_step
         patches=load_step_presentation(ROOT)
-        self.assertEqual(check_step_presentation(patches,self.plans),1741)
+        self.assertEqual(check_step_presentation(patches,self.plans),1751)
         for plan in self.plans:
             for sid,(_,step) in plan.steps.items():
                 edited=presented_step(patches,step)
@@ -466,7 +491,7 @@ class PresentationTests(unittest.TestCase):
                     self.assertEqual(step.get("accept"),edited.get("accept"),step["id"])
                     self.assertEqual(step.get("cue"),edited.get("cue"),step["id"])
                 checked+=1
-        self.assertEqual(checked,1741)
+        self.assertEqual(checked,1751)
 
     def test_retry_uses_expected_answer_only_for_formative_speech(self):
         from guided_presentation import retry_feedback,board_retry_feedback
@@ -487,7 +512,7 @@ class PresentationTests(unittest.TestCase):
             self.assertNotIn("повтор",instruction.casefold())
             self.assertNotIn("Hi",instruction)
         self.assertIn("повтори за мной",patches["greetings.01"]["instruction"].casefold())
-        self.assertEqual(len(patches),1741)
+        self.assertEqual(len(patches),1751)
         for lessons in self.copy.values():
             for value in lessons.values():
                 self.assertNotRegex(value,r"\bРад\b")
@@ -539,7 +564,7 @@ class PresentationTests(unittest.TestCase):
     def test_every_lesson_has_a_specific_recap_and_grammar_is_named(self):
         from guided_presentation import load_lesson_summaries,lesson_closing
         summaries=load_lesson_summaries(ROOT)
-        self.assertEqual(check_coverage(summaries,self.plans),435)
+        self.assertEqual(check_coverage(summaries,self.plans),436)
         terms={"be":"to be","actions":"Present Simple","people":"Present Simple",
                "be_negative":"to be","one_object":"артикл","whose_objects":"притяжательн",
                "several_objects":"множествен","follow_directions":"повелительн"}
