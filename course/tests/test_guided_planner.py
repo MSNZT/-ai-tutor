@@ -2051,6 +2051,76 @@ class GuidedPlannerTests(unittest.TestCase):
         row=next(r for r in run.planner.observations() if r["step_id"]==step["id"])
         self.assertTrue(row["assisted"])
 
+    def test_service_dialogue_known_conflicts_veto_blind_positive_judge(self):
+        from guided_conversation import grade_components,conversation_stimulus
+        from guided_dialogue_benchmark import EXCHANGE_PROBES
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        bindings=self.session.practice.course.guided_skills.conversations[plan.route_id]
+        for name,sid,replies,expected in EXCHANGE_PROBES:
+            if not sid.startswith("service_"):
+                continue
+            with self.subTest(case=name):
+                step=plan.steps[sid][1]
+                history=[{"role":role,"text":text} for cue,answer in zip(step["cues"],replies,strict=True)
+                         for role,text in (("interlocutor",cue),("learner",answer))]
+                result=grade_components(step,bindings[sid].components,history,self.positive_judge,"A0")
+                self.assertEqual(result["accepted"],expected)
+                stimulus=conversation_stimulus(step,{"stimulus":"UNRELATED"})
+                self.assertEqual(stimulus,step["role_context"])
+                self.assertTrue(all(cue not in stimulus for cue in step["cues"]))
+
+    def test_service_repeat_is_a_dialogue_answer_not_transport_control(self):
+        run,a,io,_=self.runtime_at("service_cafe.01",
+            ["Please repeat.","Water, please.","Thank you."],"a0.phase.04")
+        calls=[]
+        def judge(system,user,schema):
+            import json
+            calls.append(json.loads(user)["learner_transcript"])
+            return self.positive_judge(system,user,schema)
+        run.host.provider.evaluate=judge
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(calls,["Please repeat.\nWater, please.\nThank you."])
+        self.assertEqual(io.spoken.count("What would you like?"),2)
+        row=next(r for r in run.planner.observations() if r["step_id"]==a["step"]["id"])
+        self.assertFalse(row["assisted"])
+
+    def test_service_replay_and_wrong_item_are_assisted_before_receipt(self):
+        run,a,io,_=self.runtime_at("service_cafe.01",
+            ["replay audio","Please repeat.","Tea, please.","Water, please.","Thanks."],"a0.phase.04")
+        calls=[]
+        def judge(system,user,schema):
+            import json
+            calls.append(json.loads(user)["learner_transcript"])
+            return self.positive_judge(system,user,schema)
+        run.host.provider.evaluate=judge
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(calls,["Please repeat.\nWater, please.\nThanks."])
+        self.assertEqual(io.spoken.count("What would you like?"),4)
+        self.assertEqual(io.spoken.count("Here you are."),1)
+        self.assertLess(max(i for i,t in enumerate(io.spoken) if t=="What would you like?"),
+                        io.spoken.index("Here you are."))
+        row=next(r for r in run.planner.observations() if r["step_id"]==a["step"]["id"])
+        self.assertTrue(row["assisted"])
+
+    def test_service_expensive_purchase_retries_decision_without_receipt(self):
+        run,a,io,_=self.runtime_at("service_market.02",
+            ["How much is it?","Yes, please.","No, thanks."],"a0.phase.04")
+        calls=[]
+        def judge(system,user,schema):
+            import json
+            calls.append(json.loads(user)["learner_transcript"])
+            return self.positive_judge(system,user,schema)
+        run.host.provider.evaluate=judge
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(calls,["How much is it?\nNo, thanks."])
+        self.assertEqual(io.spoken.count("Five pounds."),2)
+        self.assertNotIn("Here you are.",io.spoken)
+        row=next(r for r in run.planner.observations() if r["step_id"]==a["step"]["id"])
+        self.assertTrue(row["assisted"])
+
     def test_bad_provider_grounding_keeps_all_confirmed_dialogue_turns(self):
         import json
         run,a,io,_=self.runtime_at("open_intro.02",[

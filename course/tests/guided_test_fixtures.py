@@ -37,6 +37,10 @@ def dialogue_responses(step):
             "club_followup.01":["Where are you from?","See you later!"],
             "clarify_location.01":["I don't understand.","Yes, I am."],
             "bridge_preferences.05":["Yes, I do.","No, I don't. And you?"],
+            "service_cafe.01":["Please repeat.","Water, please.","Thank you."],
+            "service_market.01":["How much is it?","Yes, please.","Thanks."],
+            "service_market.02":["How much is it?","No, thanks."],
+            "service_classroom.01":["Can I have a pen, please?","Thank you."],
     }[step["id"]]
 
 

@@ -25,6 +25,9 @@ COMPONENT_SCHEMA={"type":"object","additionalProperties":False,
                   "required":["status","evidence"]}
 
 
+SERVICE_CHECKS=frozenset(("repeat_request","order_item","request_item","price_question",
+                         "purchase_acceptance","purchase_decline","gratitude"))
+
 class Component(NamedTuple):
     id: str
     turn: int
@@ -47,7 +50,9 @@ def load_components(step, rows):
                            for s in (component.id,component.criterion,component.retry_ru,component.fact))
                 or not re.fullmatch(r"[a-z][a-z_]+",component.id)
                 or not component.criterion.strip() or not component.retry_ru.strip()
-                or component.check not in ("","reciprocal_question","origin_question","origin_statement","standalone_origin_question","confusion_statement","affirmative_presence","preference_question")
+                or component.check not in (SERVICE_CHECKS|{"","reciprocal_question","origin_question","origin_statement","standalone_origin_question","confusion_statement","affirmative_presence","preference_question"})
+                or component.check in ("order_item","request_item") and not component.fact
+                or component.check in SERVICE_CHECKS-{"order_item","request_item"} and component.fact
                 or component.fact and not re.fullmatch(r"(?:[a-z]+(?: [a-z]+)*|0|[1-9][0-9]?|100)",component.fact)):
             raise ValueError("Invalid conversation component facts or turn")
         result.append(component)
@@ -182,8 +187,97 @@ def confusion_statement(text):
         r"(?: (?:you|that|this|the question|your question|this question|what you mean|what you said))?(?: sorry)?",
         words) or re.fullmatch(r"(?:(?:sorry|i am sorry) )?i am not sure what you mean",words))
 
+def repeat_request(text):
+    """Recognize ordinary in-role repetition requests, not transport commands.
+
+    Used only for a role explicitly asking the learner to repair a missed
+    utterance. Russian controls and explicit question mode remain assistance.
+    "Replay audio" is not a request made to an English-speaking interlocutor.
+    """
+    words=spoken_equivalent(text)
+    if words in ("sorry","pardon","pardon me","excuse me","what was that","one more time please","again please"):
+        return True
+    lead=r"(?:(?:sorry|please|excuse me) )?(?:(?:can|could|would|will) you )?(?:please )?"
+    action=r"(?:repeat(?: (?:that|it|the question|your question|what you said))?(?: again| once more| one more time)?|say (?:that|it|the question|your question|what you said) (?:again|once again|once more|one more time|more slowly))"
+    return bool(re.fullmatch(lead+action+r"(?: please)?",words))
+
+def _service_tail(words):
+    # Explicit self-correction may replace a preceding order/decision.
+    # An apology at the end of a reply is not a new decision.
+    parts=re.split(r"\b(?:actually|i mean|make that|sorry)\b",words)
+    return parts[-1].strip() if len(parts)>1 and parts[-1].strip() else words
+
+def _service_signals(words):
+    """Recognize familiar acts only as conflict evidence, never as credit."""
+    signals=set()
+    if repeat_request(words):
+        signals.add("repeat_request")
+    if re.search(r"\b(?:thank(?:s| you)|cheers|i appreciate it|i am grateful)\b",words):
+        signals.add("gratitude")
+    if re.match(r"^(?:no(?:$| (?!problem\b|worries\b))|not today\b|i(?:'ll| will) pass\b)",words) or re.search(
+            r"\b(?:too expensive|too much|can't afford|cannot afford|don't want (?:it|that)|do not want (?:it|that))\b",words):
+        signals.add("purchase_decline")
+    if re.match(r"^(?:yes|yeah|yep|sure|okay|ok|fine|of course|certainly)\b",words) or re.search(
+            r"\b(?:i(?:'ll| will) (?:take|buy|have|get) (?:it|that|one)|i want it|that(?:'s| is) fine|that works|sounds good)\b",words):
+        signals.add("purchase_acceptance")
+    price_word=re.search(r"\b(?:price|costs?|pay|pounds?)\b",words)
+    if (re.search(r"\bhow much\b",words) and
+            (price_word or not re.search(r"\bhow much (?:water|tea|milk|coffee|juice|time)\b",words))
+            or price_word and (re.search(r"\b(?:what|how|could|can|would)\b",words)
+                              or words in ("price","cost","price please","cost please"))):
+        signals.add("price_question")
+    elif re.search(r"\bhow (?:many|much)\b",words):
+        signals.add("quantity_question")
+    elif re.fullmatch(r"(?:(?:it costs?|it is|that is) )?(?:"+"|".join(cardinal_words(n) for n in range(101))
+                        +r") pounds?(?: please)?",words):
+        # A bare amount is not a decision, but an amount embedded in a
+        # novel offer or acceptance is left to the semantic judge.
+        signals.add("price_statement")
+    if re.search(r"\b(?:(?:can|could|may) i (?:have|get|borrow|take)|(?:can|could|would) you (?:give|lend|bring) me|i(?:'d| would) like|i want|i need)\b",words):
+        signals.add("item_request")
+    elif re.fullmatch(r"(?:please )?(?:a |an |some |the )?(?:water|tea|coffee|juice|pen|pencil|book|cup)(?: please)?",words):
+        signals.add("item_request")
+    return signals
+
+def _service_conflict(component,text,*,evidence=False):
+    """Veto an explicit wrong act/item/decision; defer unfamiliar language.
+
+    Local patterns cover familiar A0 mistakes, not an exhaustive grammar or
+    set of accepted sentences. Only the semantic judge can demonstrate an act.
+    """
+    words=_service_tail(spoken_equivalent(text))
+    signals=_service_signals(words)
+    check=component.check
+    if check in ("order_item","request_item"):
+        fact=r"(?<!\w)"+re.escape(component.fact)+r"(?!\w)"
+        has_item=re.search(fact,words) is not None
+        if re.search(r"\b(?:don't|do not|didn't|did not|not|never)\s+(?:want|need|take|order|buy|like)\s+(?:a |an |some |the )?"+fact,words):
+            return True
+        if re.fullmatch(r"i (?:have|own|drink|like|read) (?:a |an |some |the )?"+fact,words):
+            return True
+        if "item_request" in signals and not has_item:
+            return True
+        if check=="request_item" and not evidence and re.fullmatch(r"(?:a |an |the )?"+fact,words):
+            return True
+        if "item_request" in signals:
+            return False
+        # The judge may recognize an unlisted request, not just the modeled
+        # formulation. A recognizable different act on its own is a conflict.
+        return bool(signals and not has_item)
+    if check=="purchase_acceptance" and "purchase_decline" in signals:
+        return True
+    if check=="purchase_decline" and "purchase_acceptance" in signals:
+        return True
+    if check=="gratitude" and "purchase_decline" in signals:
+        return True
+    if check in signals:
+        return False
+    return bool(signals)
+
 def _speech_act_supported(check,quote,turn,end):
-    if not check:
+    if not check or check in SERVICE_CHECKS:
+        # Service checks are contextual vetoes in _component_consistent
+        # (both full turn and evidence), plus the authored semantic rubric.
         return True
     words=spoken_equivalent(quote)
     if check=="preference_question":
@@ -272,6 +366,13 @@ def _component_consistent(component,turn,*,level="",cue="",evidence=False):
             "reciprocal_question","origin_question","preference_question"))
         if not mutual and not reciprocal_evidence:
             return False
+    if component.check in SERVICE_CHECKS:
+        if _service_conflict(component,turn,evidence=evidence):
+            return False
+        if (greeting_only or farewell_only or meeting_only or reciprocal_only or question_only
+                or wellbeing_only and component.check not in ("purchase_acceptance","purchase_decline")):
+            return False
+        return True
     if component.id=="wellbeing" and (greeting_only or farewell_only or meeting_only or question_only or reciprocal_only):
         return False
     if component.id=="meeting_reply" and (wellbeing_only or greeting_only or farewell_only or question_only):

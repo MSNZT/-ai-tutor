@@ -48,7 +48,8 @@ class A0BridgeTests(unittest.TestCase):
             bridge={"a0_personal_bridge.json","a0_objects_cafe.json"}
             from copy import deepcopy
             transfer={"a0_objects_transfer_core.json","a0_exchange_transfer_core.json"}
-            for excluded in (transfer,transfer|core,transfer|core|bridge):
+            service={"a0_service_dialogues.json"}
+            for excluded in (service,service|transfer,service|transfer|core,service|transfer|core|bridge):
                 data=deepcopy(original)
                 for route in data["routes"]:
                     if "late_addenda" in route:

@@ -739,10 +739,10 @@ class GuidedDesktopLesson:
 
     def conversation_step(self,lesson,step):
         if __package__:
-            from .guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement
+            from .guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement,repeat_request
             from .voice_practice import role_reply
         else:
-            from guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement
+            from guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement,repeat_request
             from voice_practice import role_reply
         h=self.host
         self.begin_step(step["id"])
@@ -820,16 +820,18 @@ class GuidedDesktopLesson:
                 if intent=="skip":
                     return self.pending("Диалог пока не завершён. Подтверждённые реплики сохранены." if resumable else
                                         "Диалог пока не завершён. В следующий раз начнём его сначала.")
-                if intent=="replay":
+                # English repair belongs to the interlocutor only when the
+                # current authored role explicitly expects that act. The
+                # question-mode button, Russian help and audio-control
+                # commands are still handled outside the dialogue history.
+                binding=self.planner.conversation_bindings.get(step["id"])
+                checks={c.check for c in binding.components if c.turn==index+1} if binding and h.level=="A0" else set()
+                role_answer=not russian and (("confusion_statement" in checks and confusion_statement(text))
+                    or ("repeat_request" in checks and repeat_request(text)))
+                if intent=="replay" and not role_answer:
                     self.mark_assisted()
                     self.say(cue)
                     continue
-                # In an explicit repair scenario, the learner's English
-                # expression of non-understanding is an in-role answer.
-                binding=self.planner.conversation_bindings.get(step["id"])
-                expected_repair=bool(binding and any(c.turn==index+1 and c.check=="confusion_statement"
-                                                    for c in binding.components))
-                role_answer=expected_repair and not russian and confusion_statement(text)
                 if not role_answer and (russian or (intent=="help" and h.level=="A0") or possible_dialogue_request(text)):
                     # A Cyrillic ASR hypothesis may be an English answer in
                     # transliteration. Ask the same support provider to
