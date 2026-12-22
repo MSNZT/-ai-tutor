@@ -187,7 +187,7 @@ def feedback(category,step,*,again=False):
     if category=="question_order":
         return "Здесь тренируем обычный порядок слов общего вопроса с to be: сначала форма глагола, затем подлежащее. Сравни You are Sam и Are you Sam? Теперь попробуй с нужным словом."
     if category=="missing_not":
-        return "В отрицании с to be после формы глагола нужна частица not. Попробуй сказать всю фразу ещё раз."
+        return "В отрицании с to be после формы глагола нужна частица not. Попробуй ещё раз, используя всю фразу."
     if rule=="negative_be" and category=="word_order":
         return "В отрицательном утверждении сначала подлежащее, затем форма to be, после неё not. Попробуй перестроить фразу."
     if category=="third_person_s":

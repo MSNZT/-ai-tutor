@@ -110,7 +110,7 @@ def success_feedback(plan,step,answer,*,assisted=False,written=False):
     if written:
         return "Верно, письменный ответ подходит." if not assisted else "Да, теперь письменный ответ верный."
     if kind in ("listen_choice","dictation"):
-        return "Верно, ты правильно понял услышанное." if not assisted else "Да, теперь правильно."
+        return "Верно, это правильный ответ." if not assisted else "Да, теперь правильно."
     if kind=="model":
         return "Да, это нужная фраза." if not assisted else "Да, теперь получилась нужная фраза."
     feedback="Верно!" if not assisted else "Да, теперь верно."
@@ -132,7 +132,7 @@ def success_feedback(plan,step,answer,*,assisted=False,written=False):
         if len(others)==2:
             break
     if others:
-        feedback+=" Можно также сказать: "+" или ".join(v[0].upper()+v[1:] for v in others)+"."
+        feedback+=" Можно также сказать: "+_answer_examples(plan,others)
     return feedback
 
 
@@ -220,7 +220,22 @@ def upcoming_speech(plan,patches,step_id):
     return tuple(parts[:4])
 
 
-def _display_answer(value):
+# Curated surface forms, never used for scoring. The normalized accepted answer
+# is the key, not the text a beginner should imitate.
+_DISPLAY_FORMS={
+    "a pen please":"A pen, please.",
+    "can i have a pen please":"Can I have a pen, please?",
+    "sorry i don't understand":"Sorry, I don't understand.",
+    "water please":"Water, please.",
+    "tea please":"Tea, please.",
+    "say that again please":"Say that again, please.",
+    "i'm fine thanks":"I'm fine, thanks.",
+    "and you":"And you?",
+}
+_PROPER_NAMES=("Sam","Anna","Alex","Mia","Ben","Tom","Emma","Nora","Kim","Rosa",
+               "Faye","Ruby","Berlin","London","Germany","Poland","Canada","Italy","Ireland","Russia","France","Spain")
+
+def _display_answer(value,plan=None):
     value=value.strip()
     if not value:
         return value
@@ -229,8 +244,46 @@ def _display_answer(value):
     if all(len(word)==1 and word.isascii() and word.isalpha() for word in value.split()):
         return ", ".join(word.upper() for word in value.split())
     import re
+    normalized=spoken_normalize(value)
+    if normalized in _DISPLAY_FORMS:
+        return _DISPLAY_FORMS[normalized]
+    if plan is not None:
+        # A taught exact surface form supplies punctuation/capitalization.
+        # Only model cues may be reused, never a hidden listening stimulus.
+        for _,model in plan.steps.values():
+            cue=model.get("cue","")
+            if model["kind"]=="model" and cue and spoken_normalize(cue)==normalized:
+                value=cue.strip()
+                break
     value=re.sub(r"\bi(?=\b|')","I",value)
+    for name in _PROPER_NAMES:
+        value=re.sub(r"\b"+name.lower()+r"\b",name,value)
     return value[0].upper()+value[1:]
+
+def _answer_examples(plan,answers):
+    """Display complete examples while preserving questions and punctuation."""
+    import re
+    examples=[]
+    for answer in answers:
+        value=_display_answer(answer,plan)
+        if value and value[-1] not in ".!?":
+            question=re.match(r"^(?:what|where|who|how|when|is|are|am|do|does|can|could)\b",value,re.I)
+            value+="?" if question else "."
+        if value:
+            examples.append(value)
+    return " Или: ".join(examples)
+
+def phonetic_example(lesson,step):
+    """Reuse an authored model in the same lesson, never a bare scoring key."""
+    if step["kind"]=="model":
+        return step["cue"]
+    for prior in lesson["steps"]:
+        if prior["id"]==step["id"]:
+            break
+        if (prior["kind"]=="model" and prior.get("cue")
+                and spoken_normalize(prior["cue"])==spoken_normalize(step["accept"][0])):
+            return prior["cue"]
+    raise ValueError("Phonetic rehearsal needs a prior authored model: "+step["id"])
 
 
 def requested_negative_feedback(step,heard):
@@ -251,8 +304,8 @@ def requested_negative_feedback(step,heard):
         if value.startswith(pronoun+"'s "):
             value=pronoun+" is "+value[len(pronoun)+3:]
     if any(value==spoken_equivalent(a) for a in step["accept"]):
-        return ("По смыслу всё правильно. Если ты произнёс полную форму, она тоже грамматически верна. "
-                "Сейчас потренируем именно сокращение isn't: объедини is и not и произнеси фразу ещё раз.")
+        return ("По смыслу всё правильно. Полная форма тоже грамматически верна. "
+                "Сейчас потренируем именно сокращение isn't: объедини is и not и попробуй ещё раз.")
     return None
 
 def retry_feedback(plan,step,heard=None,*,forgot=False):
@@ -282,13 +335,13 @@ def retry_feedback(plan,step,heard=None,*,forgot=False):
     answers=step.get("accept",[])[:2]
     if not answers:
         return prefix+step.get("hint","Попробуй ещё раз.")
-    displayed=" или ".join(_display_answer(a).rstrip(".!?") for a in answers)
     if set(step["accept"])<={"hello","hi"}:
+        displayed=" или ".join(_display_answer(a,plan).rstrip(".!?") for a in answers)
         if heard is None:
             example=_display_answer(step["accept"][0])
             return prefix+example+" — это «привет». Попробуй поздороваться со мной."
         return prefix+"Для приветствия скажи "+displayed+". Попробуй ещё раз."
-    return prefix+"Здесь можно сказать: "+displayed+". Попробуй ещё раз."
+    return prefix+"Здесь можно сказать: "+_answer_examples(plan,answers)+" Попробуй ещё раз."
 
 
 def board_retry_feedback(step,*,attempts=1):

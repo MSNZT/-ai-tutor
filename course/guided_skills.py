@@ -183,7 +183,6 @@ class GuidedSkills:
 
     def bind(self, plan, lesson, step, row, lexical, introduced):
         kind = step["kind"]
-        evidence = "exposure" if kind in ("model", "study") else "application"
         allowed_modes = {
             "model": {"spoken_production", "phonetic_rehearsal"}, "personal": {"spoken_production"},
             "respond": {"spoken_production"}, "recall": {"spoken_production", "phonetic_rehearsal"},
@@ -196,6 +195,8 @@ class GuidedSkills:
         mode = row["mode"] if row else "spoken_production"
         if not isinstance(mode, str) or mode not in allowed_modes.get(kind, set()):
             raise ValueError("Invalid guided skill modality")
+        # A displayed and played pronunciation model is exposure, not recall evidence.
+        evidence = "exposure" if kind in ("model", "study") or mode=="phonetic_rehearsal" else "application"
         accepted = row["variants"] if row else {step["accept"][0]: []}
         if not isinstance(accepted, dict) or set(accepted) != set(step["accept"]):
             raise ValueError("Guided skill variants must cover the authored response contract")

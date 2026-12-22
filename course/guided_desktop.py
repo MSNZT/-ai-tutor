@@ -12,7 +12,7 @@ if __package__:
     from .desktop_lesson import speech_intent,help_kind,russian_turn
     from .guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from .guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
-    from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback
+    from .guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback,phonetic_example
 else:
     from lesson_planner import input_mode,spoken_equivalent
     from short_transcript import spelling_task,short_model_phrase,reordered_imitation
@@ -22,7 +22,7 @@ else:
     from desktop_lesson import speech_intent,help_kind,russian_turn
     from guided_boards import load_boards,board_for_step,public_visual,public_assembly,assembly_result
     from guided_form_errors import classify as classify_form_error, feedback as form_error_feedback
-    from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback
+    from guided_presentation import load_presentation,load_lesson_summaries,lesson_closing,introduction,success_feedback,load_step_presentation,presented_step,spoken_prompt_parts,retry_feedback,board_retry_feedback,requested_negative_feedback,phonetic_example
 
 class GuidedDesktopLesson:
     replay=False
@@ -547,12 +547,12 @@ class GuidedDesktopLesson:
         board=board_for_step(getattr(self,"boards",{}),self.planner.plan,step)
         self.tutor_context.visible_board=public_visual(board) if board is not None else None
         h.emit("lesson",title=lesson["title"],lines=[step["stimulus"]] if kind=="study" else [],details=[])
-        if kind!="study" or board is not None:
-            visual={"board":public_visual(board)} if board is not None else {}
-            # The plain stimulus remains for clients without a typed board.
-            h.emit("task",id=h.current_task,prompt=step["instruction"],
-                   stimulus=step["stimulus"],options=displayed_options(self.planner.plan.level,step["id"],step.get("options",[])),
-                   oral=False,has_audio=bool(step["cue"]),**visual)
+        visual={"board":public_visual(board)} if board is not None else {}
+        # Every study step has a public stimulus, including plain-text boards.
+        # Listening tasks retain their authored visible stimulus only.
+        h.emit("task",id=h.current_task,prompt=step["instruction"],
+               stimulus=step["stimulus"],options=displayed_options(self.planner.plan.level,step["id"],step.get("options",[])),
+               oral=False,has_audio=bool(step["cue"]),**visual)
         self.say(step["instruction"])
         if step["cue"]:
             self.play_hidden(step)
@@ -843,7 +843,7 @@ class GuidedDesktopLesson:
             return self.pending("Не удалось проверить результат диалога. Шаг не засчитан.")
         feedback=result["feedback_ru"]
         if result["accepted"]:
-            return self.complete_step(step,"Верно! "+feedback if feedback else "Верно! Ты справился с диалогом.")
+            return self.complete_step(step,"Верно! "+feedback if feedback else "Верно! Диалог получился.")
         # A targeted remedial instruction is real assistance. A pause or
         # retry after unavailable grading, on the other hand, is not.
         if result.get("resume_turn") is not None and result.get("evaluation_status")=="evaluated":
@@ -879,15 +879,14 @@ class GuidedDesktopLesson:
         # Pure phonetic imitation is listen-and-repeat, not an ASR test.
         binding=getattr(self.planner,"skill_bindings",{}).get(step["id"])
         if step["kind"] in ("model","recall") and binding is not None and binding.mode=="phonetic_rehearsal":
-            example=step["cue"] if step["kind"]=="model" else step["accept"][0]
-            if spelling_task(step):
-                letters=example.replace("-"," ").split()
-                if len(letters)>1 and all(len(letter)==1 and letter.isalpha() for letter in letters):
-                    example=", ".join(letter.upper() for letter in letters)
-            h.emit("task",id=h.current_task,prompt="Послушай образец и повтори в своём темпе. Произношение не оценивается.",
+            # Reuse the exact preceding model rather than a normalized scoring
+            # key: punctuation, letter names and pauses matter to TTS.
+            example=phonetic_example(lesson,step)
+            instruction=step["instruction"]
+            h.emit("task",id=h.current_task,prompt=instruction,
                    stimulus=example,options=[],oral=False,has_audio=True)
             while True:
-                self.say("Послушай и повтори в своём темпе.")
+                self.say(instruction)
                 self.say(example)
                 choice,_=h.ask("pronunciation_repeat",("continue","replay","stop"))
                 if choice=="replay":

@@ -278,6 +278,117 @@ class PresentationTests(unittest.TestCase):
         self.assertIn("короткого знакомства",introduction(copy,plan,plan.lessons[0]))
         self.assertEqual(before,(plan.digest,plan.content_digest,{sid:plan.step_digest(sid) for sid in plan.steps}))
 
+    def test_all_a0_study_stimuli_remain_public_after_instruction(self):
+        from unittest.mock import Mock
+        from guided_boards import load_boards
+        from guided_presentation import load_step_presentation,presented_step
+        from guided_desktop import GuidedDesktopLesson
+        from guided_tutor import TutorContext
+        patches=load_step_presentation(ROOT)
+        boards=load_boards(ROOT)
+        checked=0
+        for plan in self.plans:
+            if plan.level!="A0":
+                continue
+            for lesson,raw in plan.steps.values():
+                if raw["kind"]!="study":
+                    continue
+                with self.subTest(step=raw["id"]):
+                    step=presented_step(patches,raw)
+                    runtime=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
+                    runtime.host=Mock()
+                    runtime.host.ask.return_value=("continue","")
+                    runtime.planner=Mock()
+                    runtime.planner.plan=plan
+                    runtime.planner.observe.return_value=True
+                    runtime.boards=boards
+                    runtime.tutor_context=TutorContext()
+                    runtime.begin_step=Mock(side_effect=runtime.tutor_context.begin)
+                    runtime.say=Mock()
+                    runtime.play_hidden=Mock()
+                    runtime.complete_step=Mock(return_value=True)
+                    self.assertTrue(runtime.board_step(lesson,step))
+                    tasks=[c.kwargs for c in runtime.host.emit.call_args_list if c.args[0]=="task"]
+                    self.assertEqual(len(tasks),1)
+                    self.assertEqual(tasks[0]["prompt"],step["instruction"])
+                    self.assertEqual(tasks[0]["stimulus"],step["stimulus"])
+                    self.assertTrue(tasks[0]["stimulus"].strip())
+                    self.assertEqual("board" in tasks[0],step["id"] in boards)
+                    runtime.say.assert_any_call(step["instruction"])
+                checked+=1
+        self.assertEqual(checked,36)
+
+    def test_a0_rehearsals_use_authored_examples_without_capture_or_skill_result(self):
+        from unittest.mock import Mock
+        from guided_desktop import GuidedDesktopLesson
+        from guided_tutor import TutorContext
+        from guided_presentation import load_step_presentation,phonetic_example
+        from guided_boards import load_boards
+        bindings=self.course.guided_skills.bindings
+        patches=load_step_presentation(ROOT)
+        boards=load_boards(ROOT)
+        checked=0
+        for plan in self.plans:
+            if plan.level!="A0":
+                continue
+            for sid,binding in bindings[plan.route_id].items():
+                if binding.mode!="phonetic_rehearsal":
+                    continue
+                with self.subTest(step=sid):
+                    self.assertEqual(binding.evidence,"exposure")
+                    lesson,raw=plan.steps[sid]
+                    example=phonetic_example(lesson,raw)
+                    runtime=GuidedDesktopLesson.__new__(GuidedDesktopLesson)
+                    runtime.host=Mock()
+                    runtime.host.ask.return_value=("continue","")
+                    runtime.planner=Mock()
+                    runtime.planner.plan=plan
+                    runtime.planner.skill_bindings=bindings[plan.route_id]
+                    runtime.boards=boards
+                    runtime.step_presentation=patches
+                    runtime.tutor_context=TutorContext()
+                    runtime.begin_step=Mock(side_effect=runtime.tutor_context.begin)
+                    runtime.say=Mock()
+                    runtime.capture=Mock()
+                    runtime.complete_step=Mock(return_value=True)
+                    self.assertTrue(runtime.step(lesson,raw))
+                    task=next(c.kwargs for c in runtime.host.emit.call_args_list if c.args[0]=="task")
+                    self.assertEqual(task["prompt"],patches[sid]["instruction"])
+                    self.assertEqual(task["stimulus"],example)
+                    self.assertFalse(task["oral"])
+                    self.assertEqual(runtime.host.ask.call_args.args[0],"pronunciation_repeat")
+                    runtime.say.assert_any_call(patches[sid]["instruction"])
+                    runtime.say.assert_any_call(example)
+                    runtime.capture.assert_not_called()
+                    runtime.planner.observe.assert_not_called()
+                    runtime.planner.acknowledge_phonetic.assert_called_once_with(sid)
+                checked+=1
+        self.assertEqual(checked,26)
+
+    def test_feedback_examples_keep_proper_names_and_punctuation(self):
+        from guided_presentation import retry_feedback
+        expected={
+            "be_negative.05":("I am not Sam","I'm not Sam"),
+            "identity.06":("She is Anna",),
+            "personal_details.02":("My name is Sam","I am Sam"),
+            "needs_requests.06":("A pen, please.","Can I have a pen, please?"),
+            "repair_meaning.04":("I don't understand.","Sorry, I don't understand."),
+            "bridge_cafe.10":("Water, please.","Tea, please."),
+            "request_again.02":("Please repeat.","Say that again, please."),
+            "social_transfer.03":("I'm fine.","I'm fine, thanks."),
+        }
+        for sid,examples in expected.items():
+            with self.subTest(step=sid):
+                plan=next(p for p in self.plans if sid in p.steps)
+                step=plan.steps[sid][1]
+                feedback=retry_feedback(plan,step)
+                for example in examples:
+                    self.assertIn(example,feedback)
+        for sid,answer,example in (("be_negative.05","I'm not Sam","I am not Sam"),
+                                  ("personal_details.02","My name is Sam","I am Sam")):
+            plan=next(p for p in self.plans if sid in p.steps)
+            self.assertIn(example,success_feedback(plan,plan.steps[sid][1],answer))
+
     def test_feedback_distinguishes_study_and_model_and_exact_form(self):
         plan=self.plans[0]
         step=plan.steps["greetings.01"][1]

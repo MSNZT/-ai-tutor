@@ -32,3 +32,7 @@ let extra=$derived(spoken&&!includes(prompt,spoken)&&!includes(cue,spoken)?spoke
 {#if session.request&&!['remote_playback','start'].includes(session.request.kind)}{#key session.generation+':'+session.request.id}<Reply {session} request={session.request} draft={session.draft} questions={session.questions}/>{/key}{/if}
 </div>
 {/if}
+
+<style>
+.lesson-cue { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
