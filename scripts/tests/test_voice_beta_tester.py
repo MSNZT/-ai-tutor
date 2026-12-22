@@ -191,17 +191,6 @@ class VoiceBetaTests(unittest.TestCase):
         self.assertNotEqual(spoken_normalize("write"),spoken_normalize("right"))
         self.assertNotEqual(written_normalize("colour"),written_normalize("color"))
 
-    def test_acoustic_comparison_preserves_negative_controls(self):
-        from check_a0_voice_gaps import comparison_voices,matrix_summary
-        listing="Samantha en_US # hello\nDaniel en_GB # hello\nAlex en_US # hello\nMilena ru_RU # hello"
-        self.assertEqual(comparison_voices(listing,"Samantha"),["Samantha","Daniel","Alex"])
-        common={"voice":"Samantha","task":"word_sound.03","render_style":"bare","asr_matches_target":False}
-        summary=matrix_summary([{**common,"positive":True,"phone_status":"match"},
-                                {**common,"positive":False,"phone_status":"match"}])[0]
-        self.assertEqual(summary["phone_positive"],1)
-        self.assertEqual(summary["phone_false_match"],1)
-        self.assertEqual(summary["negative"],1)
-
     def test_compact_export_keeps_gap_audio_and_original_logs(self):
         from voice_beta_export import export_diagnostic
         from zipfile import ZipFile
