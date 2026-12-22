@@ -1077,6 +1077,22 @@ class LessonPlanner:
             done,_=self._state(db)
             return self._observations(db,done)
 
+    def vocabulary_observations(self):
+        """Read model and typed cardinal exposure from one consistent snapshot."""
+        with self.store._connection() as db:
+            db.execute("BEGIN")
+            done,_=self._state(db)
+            observations=self._observations(db,done)
+            cardinal=[]
+            if self.plan.level=="A0":
+                if __package__:
+                    from .guided_recipe_skills import cardinal_exposure_snapshot
+                else:
+                    from guided_recipe_skills import cardinal_exposure_snapshot
+                cardinal=cardinal_exposure_snapshot(self.store.course,
+                    self._skill_observations(db,observations))
+            return observations,cardinal
+
     def _skill_observations(self,db,observations,plan=None):
         plan=self.plan if plan is None else plan
         bindings=self.store.course.guided_skills.bindings.get(plan.route_id,{})

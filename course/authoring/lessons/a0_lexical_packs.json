@@ -351,6 +351,566 @@
           "example": "She is away today."
         }
       ]
+    },
+    {
+      "id": "a0.lex.meet",
+      "phase": "a0.phase.01",
+      "lesson": "meet",
+      "title": "Встреча и знакомство",
+      "scene": "Послушай короткие реплики при встрече двух людей.",
+      "context": "Hi, Sam! Good to see you. I'm Mia. Good to meet you, Ben. Welcome!",
+      "question": "Good to see you, Sam!",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o01.009",
+          "expression": "good to see you",
+          "meaning_ru": "Рад тебя видеть",
+          "example": "Good to see you, Sam!"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o01.011",
+          "expression": "good to meet you",
+          "meaning_ru": "рад познакомиться",
+          "example": "Hi, good to meet you."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o01.013",
+          "expression": "welcome",
+          "meaning_ru": "добро пожаловать",
+          "example": "Welcome to our home!"
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.polite",
+      "phase": "a0.phase.01",
+      "lesson": "polite",
+      "title": "Дружеская встреча и прощание",
+      "scene": "Послушай начало и конец короткого разговора.",
+      "context": "Hi, Mia! How's it going? Fine, thanks. Nice meeting you, Ben. See you!",
+      "question": "Hey, how's it going?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o01.014",
+          "expression": "how's it going?",
+          "meaning_ru": "как дела? (неформально)",
+          "example": "Hey, how's it going?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o01.010",
+          "expression": "nice meeting you",
+          "meaning_ru": "Приятно было познакомиться",
+          "example": "Bye, Alex. Nice meeting you."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o01.012",
+          "expression": "see you",
+          "meaning_ru": "увидимся, пока",
+          "example": "See you, Mia!"
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.fill_form",
+      "phase": "a0.phase.02",
+      "lesson": "fill_form",
+      "title": "Поля с личными данными",
+      "scene": "Это подписи полей вымышленной анкеты.",
+      "context": "First name: Sam. Last name: Green. Name: Sam Green. Surname: Green. Age: 20.",
+      "question": "My name is Mia.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o02.001",
+          "expression": "name",
+          "meaning_ru": "имя",
+          "example": "My name is Mia."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.005",
+          "expression": "first name",
+          "meaning_ru": "имя (не фамилия)",
+          "example": "My first name is Nora."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.006",
+          "expression": "last name",
+          "meaning_ru": "фамилия",
+          "example": "Her last name is Green."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.012",
+          "expression": "surname",
+          "meaning_ru": "фамилия",
+          "example": "My surname is Brown."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.007",
+          "expression": "age",
+          "meaning_ru": "возраст",
+          "example": "Age: 20."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.personal_details",
+      "phase": "a0.phase.02",
+      "lesson": "personal_details",
+      "title": "Город, страна и улица",
+      "scene": "Послушай сведения о месте проживания и происхождении.",
+      "context": "I live in Berlin. Berlin is a city. Germany is a country. This is King Street. I am from Germany.",
+      "question": "I live in Berlin.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o02.004",
+          "expression": "live in",
+          "meaning_ru": "жить в",
+          "example": "I live in Berlin."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.002",
+          "expression": "city",
+          "meaning_ru": "город",
+          "example": "Berlin is a city."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.003",
+          "expression": "country",
+          "meaning_ru": "страна",
+          "example": "Canada is a country."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.011",
+          "expression": "street",
+          "meaning_ru": "улица",
+          "example": "I live on King Street."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.015",
+          "expression": "from",
+          "meaning_ru": "из, родом из",
+          "example": "I'm from Spain."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.age",
+      "phase": "a0.phase.02",
+      "lesson": "age",
+      "title": "Ещё несколько полей анкеты",
+      "scene": "В учебной анкете можно указать вымышленные сведения.",
+      "context": "Nationality: British. Language: English. Birthday: 1 May. I am twenty years old.",
+      "question": "Write your nationality on the form.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o02.019",
+          "expression": "nationality",
+          "meaning_ru": "гражданство, национальность (в анкетах)",
+          "example": "Write your nationality on the form."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.016",
+          "expression": "language",
+          "meaning_ru": "язык",
+          "example": "English is a language."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.017",
+          "expression": "birthday",
+          "meaning_ru": "день рождения",
+          "example": "My birthday is in May."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.018",
+          "expression": "years old",
+          "meaning_ru": "лет от роду",
+          "example": "I'm twenty years old."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.core_contact",
+      "phase": "a0.phase.02",
+      "lesson": "core_contact",
+      "title": "Небольшой город и контактный номер",
+      "scene": "Послушай, как назвать место и последние цифры номера.",
+      "context": "I live in a small town. My number ends in double five.",
+      "question": "I live in a small town.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o02.014",
+          "expression": "town",
+          "meaning_ru": "небольшой город",
+          "example": "I live in a small town."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o02.013",
+          "expression": "number",
+          "meaning_ru": "номер",
+          "example": "What's your number?"
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o01.102",
+          "expression": "double five",
+          "meaning_ru": "две пятёрки подряд при диктовке номера (часто BrE)",
+          "example": "My number ends in double five."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.read_familiar",
+      "phase": "a0.phase.03",
+      "lesson": "read_familiar",
+      "title": "В сумке и рядом с ней",
+      "scene": "Представь сумку и вещи рядом с ней.",
+      "context": "This is my bag. Here is my phone. I have a key, a pencil and a pencil case.",
+      "question": "My bag is black.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.003",
+          "expression": "bag",
+          "meaning_ru": "сумка",
+          "example": "My bag is black."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.014",
+          "expression": "phone",
+          "meaning_ru": "телефон",
+          "example": "My phone is new."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.023",
+          "expression": "key",
+          "meaning_ru": "ключ",
+          "example": "The key is here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.024",
+          "expression": "pencil",
+          "meaning_ru": "карандаш",
+          "example": "I have a pencil."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.055",
+          "expression": "pencil case",
+          "meaning_ru": "пенал",
+          "example": "My pens are in my pencil case."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.signs",
+      "phase": "a0.phase.03",
+      "lesson": "signs",
+      "title": "Дом и школа",
+      "scene": "Послушай короткие фразы о доме и школе.",
+      "context": "I am at home. This is my room. The bed is here. This is my school.",
+      "question": "I'm at home.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.026",
+          "expression": "home",
+          "meaning_ru": "дом, место проживания",
+          "example": "I'm at home."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.034",
+          "expression": "room",
+          "meaning_ru": "комната",
+          "example": "This room is small."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.038",
+          "expression": "bed",
+          "meaning_ru": "кровать",
+          "example": "My bed is near the window."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.025",
+          "expression": "school",
+          "meaning_ru": "школа",
+          "example": "My school is near here."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.core_order",
+      "phase": "a0.phase.03",
+      "lesson": "core_order",
+      "title": "Посуда на столе",
+      "scene": "Послушай названия предметов, которыми пользуются за обедом.",
+      "context": "Here is a plate. This is a spoon. I have a fork and a knife.",
+      "question": "Put the food on the plate.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.042",
+          "expression": "plate",
+          "meaning_ru": "тарелка",
+          "example": "Put the food on the plate."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.043",
+          "expression": "spoon",
+          "meaning_ru": "ложка",
+          "example": "Here's a spoon for your tea."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.044",
+          "expression": "fork",
+          "meaning_ru": "вилка",
+          "example": "I need a fork."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.045",
+          "expression": "knife",
+          "meaning_ru": "нож",
+          "example": "The knife is on the table."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.core_people",
+      "phase": "a0.phase.03",
+      "lesson": "core_people",
+      "title": "Семья",
+      "scene": "Послушай короткие фразы о родственниках.",
+      "context": "My parents are here. This is my grandmother. That is my grandfather. The child is here.",
+      "question": "My parents live here.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.007",
+          "expression": "parents",
+          "meaning_ru": "родители",
+          "example": "My parents live here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.031",
+          "expression": "grandmother",
+          "meaning_ru": "бабушка",
+          "example": "My grandmother is here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.032",
+          "expression": "grandfather",
+          "meaning_ru": "дедушка",
+          "example": "My grandfather is seventy."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.009",
+          "expression": "child",
+          "meaning_ru": "ребёнок",
+          "example": "The child is here."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.core_colours",
+      "phase": "a0.phase.03",
+      "lesson": "core_colours",
+      "title": "Цвета предметов",
+      "scene": "Представь четыре предмета разных цветов.",
+      "context": "The book is green. The cup is yellow. The bag is orange. The table is brown.",
+      "question": "The book is green.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.018",
+          "expression": "green",
+          "meaning_ru": "зелёный",
+          "example": "The book is green."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.019",
+          "expression": "yellow",
+          "meaning_ru": "жёлтый",
+          "example": "The chair is yellow."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.027",
+          "expression": "orange",
+          "meaning_ru": "оранжевый",
+          "example": "The bag is orange."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.028",
+          "expression": "brown",
+          "meaning_ru": "коричневый",
+          "example": "The table is brown."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.core_actions",
+      "phase": "a0.phase.03",
+      "lesson": "core_actions",
+      "title": "Действия на уроке",
+      "scene": "Послушай простые команды и примеры действий.",
+      "context": "Sit here. Stand here. Look at the book. I read. Come here, please.",
+      "question": "Sit here, please.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.009",
+          "expression": "sit",
+          "meaning_ru": "сидеть",
+          "example": "Sit here, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.010",
+          "expression": "stand",
+          "meaning_ru": "стоять",
+          "example": "Stand here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.012",
+          "expression": "look",
+          "meaning_ru": "смотреть",
+          "example": "Look at the book."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.001",
+          "expression": "read",
+          "meaning_ru": "читать",
+          "example": "I read books."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.011",
+          "expression": "come",
+          "meaning_ru": "приходить",
+          "example": "Come here, please."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.short_forms",
+      "phase": "a0.phase.04",
+      "lesson": "short_forms",
+      "title": "Сокращения am и are",
+      "scene": "Послушай полную и сокращённую формы. Смысл остаётся прежним.",
+      "context": "I am ready. I'm ready. You are here. You're here. We are here. We're here. They are here. They're here.",
+      "question": "I'm ready.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o01.001",
+          "expression": "I'm",
+          "meaning_ru": "сокращение I am; «я» + состояние, имя или место",
+          "example": "I'm ready."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.002",
+          "expression": "you're",
+          "meaning_ru": "сокращение you are; «ты/вы» + состояние, имя или место",
+          "example": "You're late."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.004",
+          "expression": "we're",
+          "meaning_ru": "сокращение we are; о нас",
+          "example": "We're at home."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.007",
+          "expression": "they're",
+          "meaning_ru": "сокращение they are; о них",
+          "example": "They're here."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.meet_at_library",
+      "phase": "a0.phase.04",
+      "lesson": "meet_at_library",
+      "title": "Знакомство в новом месте",
+      "scene": "Два человека знакомятся и узнают, откуда собеседник.",
+      "context": "What's your name? I'm Sam. Where are you from? I'm from Germany. And you?",
+      "question": "Hello! What's your name?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.002",
+          "expression": "what's your name?",
+          "meaning_ru": "как тебя зовут?",
+          "example": "Hello! What's your name?"
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.008",
+          "expression": "where are you from?",
+          "meaning_ru": "откуда ты или вы?",
+          "example": "Hi, where are you from?"
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.004",
+          "expression": "and you?",
+          "meaning_ru": "а ты?/а вы?",
+          "example": "I'm fine. And you?"
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.club_followup",
+      "phase": "a0.phase.04",
+      "lesson": "club_followup",
+      "title": "Прощание и следующая встреча",
+      "scene": "Послушай фразы для завершения встречи в разное время.",
+      "context": "Bye! See you tomorrow. See you soon. See you on Monday. Good night!",
+      "question": "Bye! See you tomorrow.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.007",
+          "expression": "see you tomorrow",
+          "meaning_ru": "увидимся завтра",
+          "example": "Bye! See you tomorrow."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.010",
+          "expression": "see you soon",
+          "meaning_ru": "скоро увидимся",
+          "example": "Bye, see you soon."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.022",
+          "expression": "see you on Monday",
+          "meaning_ru": "увидимся в понедельник",
+          "example": "Bye! See you on Monday."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.009",
+          "expression": "good night",
+          "meaning_ru": "спокойной ночи",
+          "example": "Good night, Mum."
+        }
+      ]
+    },
+    {
+      "id": "a0.lex.clarify_location",
+      "phase": "a0.phase.04",
+      "lesson": "clarify_location",
+      "title": "Как показать направление",
+      "scene": "Представь короткий обмен репликами у входа.",
+      "context": "Come in, please. This way, please. Where is the toilet? Over there.",
+      "question": "Come in, please.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.017",
+          "expression": "come in",
+          "meaning_ru": "входите",
+          "example": "Come in, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.019",
+          "expression": "this way",
+          "meaning_ru": "сюда, в эту сторону",
+          "example": "This way, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.021",
+          "expression": "where is the toilet?",
+          "meaning_ru": "где туалет?",
+          "example": "Excuse me, where is the toilet?"
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.014",
+          "expression": "over there",
+          "meaning_ru": "вон там",
+          "example": "That bag is over there."
+        }
+      ]
     }
   ]
 }

@@ -51,6 +51,16 @@ def select_due(exposure,history,now):
             candidates.append((due,sid))
     return min(candidates)[1] if candidates else None
 
+def a0_model_recall_exclusions(course):
+    """Preserve direct bank scheduling and the authored reception-only core."""
+    entries=json.loads((course.package.root/"authoring"/"lessons"/"a0_core_lexicon.json").read_bytes())["entries"]
+    receptive={row["lexical_target"] for row in entries
+               if row["category"]=="receptive" and row["lexical_target"]}
+    direct={card.target for card in course.guided_skills.reviews.values()
+            if not card.options}
+    return receptive|direct
+
+
 def _keys(course):
     return {k["task_id"]:k for k in course.review_keys}
 
@@ -78,6 +88,7 @@ class ContextualRecall:
         self.keys=_keys(self.course)
         self.alignment=None
         self.vocabulary=None
+        self.a0_model_exclusions=None
         if self.planner.plan.level in LEVELS:
             with self.store._connection() as db:
                 db.executescript(SCHEMA+PACK_SCHEMA)
@@ -88,6 +99,8 @@ class ContextualRecall:
         if self.alignment is None:
             self.alignment=load_alignment(self.course)
             self.vocabulary=load_vocabulary(self.course,level=self.planner.plan.level)
+            if self.planner.plan.level=="A0":
+                self.a0_model_exclusions=a0_model_recall_exclusions(self.course)
 
     def _exposures(self,db):
         """Same-level completed prefix plus current observed steps/acks."""
@@ -101,12 +114,13 @@ class ContextualRecall:
         while plan is not None and plan.level==self.planner.plan.level:
             done=self.planner._completed_for(db,plan)
             observations=self.planner._observations(db,done,plan)
-            # A0 already has its own guided review schedule. Only the new
-            # acknowledged contextual packs enter this extra recall path.
-            if plan.level!="A0":
-                for row in (exposure_snapshot(plan,observations,self.alignment)+
-                            vocabulary_snapshot(plan,observations,self.vocabulary)):
-                    add(row["target"],row["last_exposure_at"])
+            # Direct A0 production cards retain their own schedule.
+            # Other observed models may use the same bounded contextual slot.
+            for row in (exposure_snapshot(plan,observations,self.alignment)+
+                        vocabulary_snapshot(plan,observations,self.vocabulary)):
+                if plan.level=="A0" and row["target"] in self.a0_model_exclusions:
+                    continue
+                add(row["target"],row["last_exposure_at"])
             packs={p["id"]:p for p in self.queue.packs.get(plan.route_id,{}).values()}
             for row in db.execute("SELECT * FROM guided_lexical_pack_results "
                                   "WHERE profile=? AND route_id=? AND result='acknowledged'",

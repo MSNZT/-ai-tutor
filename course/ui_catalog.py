@@ -59,9 +59,9 @@ def _collect_words(session,profile,level,registry,alignment,vocabulary,packs,wor
         if (level,pid) not in registry:
             break
         planner=session.guided_planner(profile,level=level,phase=pid)
-        observations=planner.observations()
+        observations,cardinal=planner.vocabulary_observations()
         for row in (exposure_snapshot(planner.plan,observations,alignment)+
-                    vocabulary_snapshot(planner.plan,observations,vocabulary)+
+                    vocabulary_snapshot(planner.plan,observations,vocabulary)+cardinal+
                     GuidedLexicalPacks(planner,packs).exposures()):
             target=row["target"]
             material=course.targets[target]["material_id"]

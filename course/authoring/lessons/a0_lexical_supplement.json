@@ -3,6 +3,947 @@
   "level": "A0",
   "packs": [
     {
+      "id": "a0.extra.core_polite_thanks",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_polite_thanks",
+      "title": "Благодарность и ответ",
+      "scene": "Послушай, как благодарят и отвечают на извинение.",
+      "context": "Thank you very much for the tea. Many thanks for the book. Sorry I'm late. That's fine.",
+      "question": "Thank you very much for the tea.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o02.009",
+          "expression": "thank you very much",
+          "meaning_ru": "большое спасибо",
+          "example": "Thank you very much for the tea."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o02.007",
+          "expression": "many thanks",
+          "meaning_ru": "большое спасибо",
+          "example": "Many thanks for the book."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o02.012",
+          "expression": "that's fine",
+          "meaning_ru": "ничего страшного, всё в порядке",
+          "example": "That's fine. Don't worry."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_polite_attention",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_polite_attention",
+      "title": "Как привлечь внимание и извиниться",
+      "scene": "Так можно обратиться к незнакомому человеку или извиниться.",
+      "context": "Excuse me, is this your seat? Pardon me, is this your bag? I'm sorry.",
+      "question": "Excuse me, is this your bag?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o02.005",
+          "expression": "excuse me",
+          "meaning_ru": "извините (чтобы привлечь внимание)",
+          "example": "Excuse me, is this your bag?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o02.011",
+          "expression": "pardon me",
+          "meaning_ru": "простите (вежливо)",
+          "example": "Pardon me, is this your seat?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o02.010",
+          "expression": "I'm sorry",
+          "meaning_ru": "мне очень жаль, извините",
+          "example": "I'm sorry I'm late."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_polite_response",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_polite_response",
+      "title": "Ответ на извинение",
+      "scene": "Послушай, как ответить на извинение.",
+      "context": "Sorry! That's all right. Sorry I'm late. No worries.",
+      "question": "I'm sorry. — That's all right.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o02.006",
+          "expression": "that's all right",
+          "meaning_ru": "ничего страшного",
+          "example": "I'm sorry. — That's all right."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o02.008",
+          "expression": "no worries",
+          "meaning_ru": "Ничего страшного",
+          "example": "Sorry I'm late. — No worries."
+        }
+      ],
+      "speaking_prompt_ru": "Собеседник извинился за небольшую ошибку. Ответь дружелюбно."
+    },
+    {
+      "id": "a0.extra.core_repair_repeat",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_repair_repeat",
+      "title": "Когда нужно повторить",
+      "scene": "Если не расслышал слово, попроси повторить.",
+      "context": "Please say that again. Again, please. One more time, please.",
+      "question": "Sit down, please.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o03.001",
+          "expression": "please",
+          "meaning_ru": "пожалуйста (просьба)",
+          "example": "Sit down, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.003",
+          "expression": "say that again",
+          "meaning_ru": "повторить сказанное",
+          "example": "Could you say that again?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.005",
+          "expression": "again",
+          "meaning_ru": "ещё раз",
+          "example": "Can you say it again?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.007",
+          "expression": "one more time",
+          "meaning_ru": "ещё один раз",
+          "example": "One more time, please."
+        }
+      ],
+      "speaking_prompt_ru": "Попроси повторить сказанное ещё раз."
+    },
+    {
+      "id": "a0.extra.core_repair_meaning",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_repair_meaning",
+      "title": "Когда непонятно значение",
+      "scene": "Если не понимаешь значение, скажи об этом или задай вопрос.",
+      "context": "I don't understand. I don't know. What does it mean?",
+      "question": "Sorry, I don't understand this word.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o03.009",
+          "expression": "I don't understand",
+          "meaning_ru": "я не понимаю",
+          "example": "Sorry, I don't understand this word."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.008",
+          "expression": "I don't know",
+          "meaning_ru": "я не знаю",
+          "example": "I don't know his name."
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.010",
+          "expression": "what does it mean?",
+          "meaning_ru": "что это значит?",
+          "example": "What does it mean in English?"
+        }
+      ],
+      "speaking_prompt_ru": "Скажи репетитору, что не понимаешь значение слова."
+    },
+    {
+      "id": "a0.extra.core_repair_volume",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_repair_volume",
+      "title": "Громкость и простая реплика",
+      "scene": "Различай просьбу говорить громче и фразу о своих знаниях.",
+      "context": "Louder, please. I speak a little English.",
+      "question": "Can you speak louder?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.01.o03.006",
+          "expression": "louder",
+          "meaning_ru": "громче",
+          "example": "Can you speak louder?"
+        },
+        {
+          "target": "sense.en.a0.lexis.01.o03.011",
+          "expression": "a little",
+          "meaning_ru": "немного",
+          "example": "I speak a little English."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_jobs_everyday",
+      "phase": "a0.phase.02",
+      "lesson": "extra.core_jobs_everyday",
+      "title": "Профессии и учёба",
+      "scene": "Четыре человека рассказывают о себе.",
+      "context": "I am a student. She is a teacher. He is a doctor. I am a driver.",
+      "question": "I'm a student.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o03.003",
+          "expression": "student",
+          "meaning_ru": "студент",
+          "example": "I'm a student."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.001",
+          "expression": "teacher",
+          "meaning_ru": "учитель",
+          "example": "She's a teacher."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.002",
+          "expression": "doctor",
+          "meaning_ru": "врач",
+          "example": "My aunt is a doctor."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.004",
+          "expression": "driver",
+          "meaning_ru": "водитель",
+          "example": "He's a driver."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_jobs_service",
+      "phase": "a0.phase.02",
+      "lesson": "extra.core_jobs_service",
+      "title": "Работа с людьми",
+      "scene": "Послушай названия профессий в кафе, магазине и других местах.",
+      "context": "I am a cook. He is a waiter. She is a shop assistant. He is a police officer.",
+      "question": "My dad is a cook.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o03.005",
+          "expression": "cook",
+          "meaning_ru": "повар",
+          "example": "My dad is a cook."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.007",
+          "expression": "waiter",
+          "meaning_ru": "официант",
+          "example": "The waiter brings our food."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.006",
+          "expression": "shop assistant",
+          "meaning_ru": "продавец-консультант",
+          "example": "She's a shop assistant."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.008",
+          "expression": "police officer",
+          "meaning_ru": "полицейский",
+          "example": "My sister is a police officer."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_jobs_creative",
+      "phase": "a0.phase.02",
+      "lesson": "extra.core_jobs_creative",
+      "title": "Разные занятия",
+      "scene": "Послушай, как люди называют свою работу.",
+      "context": "She is a dentist. I am an artist. He is a farmer. He is a musician.",
+      "question": "My aunt is a dentist.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o03.009",
+          "expression": "dentist",
+          "meaning_ru": "стоматолог",
+          "example": "My aunt is a dentist."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.010",
+          "expression": "artist",
+          "meaning_ru": "художник",
+          "example": "She's an artist."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.011",
+          "expression": "farmer",
+          "meaning_ru": "фермер",
+          "example": "My father is a farmer."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.018",
+          "expression": "musician",
+          "meaning_ru": "музыкант",
+          "example": "He's a musician."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_jobs_practical",
+      "phase": "a0.phase.02",
+      "lesson": "extra.core_jobs_practical",
+      "title": "Практические профессии",
+      "scene": "Послушай четыре названия и простые предложения о людях.",
+      "context": "He is a builder. She is a cleaner. He is a mechanic. I am a hairdresser.",
+      "question": "My uncle is a builder.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o03.013",
+          "expression": "builder",
+          "meaning_ru": "строитель",
+          "example": "My uncle is a builder."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.014",
+          "expression": "cleaner",
+          "meaning_ru": "уборщик",
+          "example": "The cleaner is here."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.016",
+          "expression": "mechanic",
+          "meaning_ru": "механик",
+          "example": "He's a car mechanic."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.015",
+          "expression": "hairdresser",
+          "meaning_ru": "парикмахер",
+          "example": "My sister is a hairdresser."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_jobs_work_as",
+      "phase": "a0.phase.02",
+      "lesson": "extra.core_jobs_work_as",
+      "title": "Как назвать свою работу",
+      "scene": "Одну профессию можно назвать через I am или I work as.",
+      "context": "I am a pilot. I work as a pilot.",
+      "question": "The pilot is on the plane.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.02.o03.017",
+          "expression": "pilot",
+          "meaning_ru": "пилот",
+          "example": "The pilot is on the plane."
+        },
+        {
+          "target": "sense.en.a0.lexis.02.o03.012",
+          "expression": "work as",
+          "meaning_ru": "работать кем-либо",
+          "example": "I work as a teacher."
+        }
+      ],
+      "speaking_prompt_ru": "Скажи, кем работаешь в вымышленной роли."
+    },
+    {
+      "id": "a0.extra.core_objects_desk",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_objects_desk",
+      "title": "На рабочем столе",
+      "scene": "Представь рабочее место с несколькими предметами.",
+      "context": "This is my desk. I have a computer. Here is a picture. The clock is on the wall.",
+      "question": "The book is on my desk.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.039",
+          "expression": "desk",
+          "meaning_ru": "письменный стол",
+          "example": "The book is on my desk."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.040",
+          "expression": "computer",
+          "meaning_ru": "компьютер",
+          "example": "This is my computer."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.053",
+          "expression": "picture",
+          "meaning_ru": "картинка, изображение",
+          "example": "Look at this picture."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.054",
+          "expression": "clock",
+          "meaning_ru": "часы (настенные, настольные)",
+          "example": "The clock is on the wall."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_objects_drinks",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_objects_drinks",
+      "title": "Вода и ёмкости",
+      "scene": "Различай напиток, бутылку и просьбу о стакане воды.",
+      "context": "This is a bottle of water. A glass of water, please.",
+      "question": "I drink water.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.015",
+          "expression": "water",
+          "meaning_ru": "вода",
+          "example": "I drink water."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.041",
+          "expression": "bottle",
+          "meaning_ru": "бутылка",
+          "example": "The bottle is empty."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.037",
+          "expression": "a glass of water",
+          "meaning_ru": "стакан воды",
+          "example": "A glass of water, please."
+        }
+      ],
+      "speaking_prompt_ru": "Попроси в кафе стакан воды."
+    },
+    {
+      "id": "a0.extra.core_people_children",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_people_children",
+      "title": "Дети в семье",
+      "scene": "Послушай, как назвать детей в семье.",
+      "context": "This is my son. This is my daughter. The baby is here.",
+      "question": "Their son is five.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.048",
+          "expression": "son",
+          "meaning_ru": "сын",
+          "example": "Their son is five."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.049",
+          "expression": "daughter",
+          "meaning_ru": "дочь",
+          "example": "Her daughter is a student."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.033",
+          "expression": "baby",
+          "meaning_ru": "младенец",
+          "example": "The baby is asleep."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_colour_more",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_colour_more",
+      "title": "Ещё три цвета",
+      "scene": "Послушай, чем отличаются цвета знакомых вещей.",
+      "context": "The pen is pink. The door is grey. The bag is purple.",
+      "question": "The pen is pink.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.029",
+          "expression": "pink",
+          "meaning_ru": "розовый",
+          "example": "The pen is pink."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.030",
+          "expression": "grey",
+          "meaning_ru": "серый (BrE)",
+          "example": "The door is grey."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.050",
+          "expression": "purple",
+          "meaning_ru": "фиолетовый",
+          "example": "The bag is purple."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_colour_size",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_colour_size",
+      "title": "Оттенки и размер",
+      "scene": "Сравни две вещи по цвету и размеру.",
+      "context": "This small cup is light green. That big bag is dark blue.",
+      "question": "It's a small room.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o01.051",
+          "expression": "small",
+          "meaning_ru": "маленький",
+          "example": "It's a small room."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.052",
+          "expression": "big",
+          "meaning_ru": "большой",
+          "example": "They have a big house."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.036",
+          "expression": "light green",
+          "meaning_ru": "светло-зелёный",
+          "example": "That cup is light green."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o01.035",
+          "expression": "dark blue",
+          "meaning_ru": "тёмно-синий",
+          "example": "This bag is dark blue."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_routine",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_routine",
+      "title": "Движение и отдых",
+      "scene": "Послушай, что люди делают в течение дня.",
+      "context": "I walk to school. I run. I drink water. I sleep at night.",
+      "question": "I walk to school.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.013",
+          "expression": "walk",
+          "meaning_ru": "ходить пешком",
+          "example": "I walk to school."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.014",
+          "expression": "run",
+          "meaning_ru": "бегать",
+          "example": "They run every morning."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.002",
+          "expression": "drink",
+          "meaning_ru": "пить",
+          "example": "I drink water."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.015",
+          "expression": "sleep",
+          "meaning_ru": "спать",
+          "example": "I sleep at night."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_travel",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_travel",
+      "title": "Короткие просьбы о движении",
+      "scene": "Представь, что кто-то объясняет, куда идти.",
+      "context": "Stop here. Wait here. Turn right. Take your bag.",
+      "question": "Stop here, please.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.017",
+          "expression": "stop",
+          "meaning_ru": "останавливаться",
+          "example": "Stop here, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.018",
+          "expression": "wait",
+          "meaning_ru": "ждать",
+          "example": "Wait for me."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.035",
+          "expression": "turn",
+          "meaning_ru": "поворачивать",
+          "example": "Turn right here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.029",
+          "expression": "take",
+          "meaning_ru": "брать",
+          "example": "Take your bag."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_senses",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_senses",
+      "title": "Зрение и слух",
+      "scene": "Различай, что видишь, слышишь и что тебе нравится.",
+      "context": "I see a cat. I hear music. I like music.",
+      "question": "I see a cat.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.020",
+          "expression": "see",
+          "meaning_ru": "видеть",
+          "example": "I see a cat."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.021",
+          "expression": "hear",
+          "meaning_ru": "слышать",
+          "example": "I hear music."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.022",
+          "expression": "like",
+          "meaning_ru": "нравиться",
+          "example": "I like tea."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_needs",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_needs",
+      "title": "Желания и потребности",
+      "scene": "Послушай короткие фразы о желаниях и необходимом.",
+      "context": "I want tea. I need water. I use a cup.",
+      "question": "I want some tea.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.023",
+          "expression": "want",
+          "meaning_ru": "хотеть",
+          "example": "I want some tea."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.024",
+          "expression": "need",
+          "meaning_ru": "нуждаться, нужно",
+          "example": "We need water."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.028",
+          "expression": "use",
+          "meaning_ru": "использовать",
+          "example": "I use a computer."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_school_day",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_school_day",
+      "title": "Дела и время",
+      "scene": "Послушай простые фразы о работе, учёбе и отдыхе.",
+      "context": "I work here. I study English. I play football. I start at nine. I finish at five.",
+      "question": "I work in a shop.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.025",
+          "expression": "work",
+          "meaning_ru": "работать",
+          "example": "I work in a shop."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.026",
+          "expression": "study",
+          "meaning_ru": "учиться, изучать",
+          "example": "I study English."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.027",
+          "expression": "play",
+          "meaning_ru": "играть",
+          "example": "We play football."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.037",
+          "expression": "start",
+          "meaning_ru": "начинать",
+          "example": "We start at nine."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.038",
+          "expression": "finish",
+          "meaning_ru": "заканчивать",
+          "example": "I finish work at five."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_requests",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_requests",
+      "title": "Просьбы передать и поставить",
+      "scene": "Представь, что вы накрываете на стол.",
+      "context": "Give me a cup, please. Put the cup here. Wash the cup, please.",
+      "question": "Give me a pen, please.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.031",
+          "expression": "give",
+          "meaning_ru": "давать",
+          "example": "Give me a pen, please."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.030",
+          "expression": "put",
+          "meaning_ru": "класть",
+          "example": "Put the cup here."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.036",
+          "expression": "wash",
+          "meaning_ru": "мыть",
+          "example": "I wash my hands."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_action_conversation",
+      "phase": "a0.phase.03",
+      "lesson": "extra.core_action_conversation",
+      "title": "Действия в разговоре",
+      "scene": "Послушай просьбы связаться, задать вопрос или ответить.",
+      "context": "Call me, please. Ask me a question. Answer me, please.",
+      "question": "Call me tomorrow.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o02.032",
+          "expression": "call",
+          "meaning_ru": "звонить, позвать",
+          "example": "Call me tomorrow."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.033",
+          "expression": "ask",
+          "meaning_ru": "спрашивать, просить",
+          "example": "Ask your teacher."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o02.034",
+          "expression": "answer",
+          "meaning_ru": "отвечать",
+          "example": "Please answer me."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_reply_agreement",
+      "phase": "a0.phase.01",
+      "lesson": "extra.core_reply_agreement",
+      "title": "Согласие и подтверждение",
+      "scene": "Послушай короткие реакции на просьбу или уточнение.",
+      "context": "Can you help? Sure. Can I sit here? Of course. Your name is Sam? Right. Meet me here. All right.",
+      "question": "Can you help? — Sure.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o03.004",
+          "expression": "sure",
+          "meaning_ru": "конечно (согласие)",
+          "example": "Can you help? — Sure."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.005",
+          "expression": "of course",
+          "meaning_ru": "конечно",
+          "example": "Can I sit here? — Of course."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.009",
+          "expression": "right",
+          "meaning_ru": "верно, правильно",
+          "example": "A: Your name is Sam? B: Right."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.006",
+          "expression": "all right",
+          "meaning_ru": "хорошо, ладно",
+          "example": "Meet me here. — All right."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_reply_uncertainty",
+      "phase": "a0.phase.01",
+      "lesson": "extra.core_reply_uncertainty",
+      "title": "Если ответ пока не определён",
+      "scene": "Не всегда нужно соглашаться или отвечать одним yes или no.",
+      "context": "Are you ready? Not yet. Do you want tea? Maybe. Can you come? Not now.",
+      "question": "Are you ready? — Not yet.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o03.008",
+          "expression": "not yet",
+          "meaning_ru": "ещё нет",
+          "example": "Are you ready? — Not yet."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.007",
+          "expression": "maybe",
+          "meaning_ru": "может быть",
+          "example": "Are you ready? — Maybe."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.012",
+          "expression": "not now",
+          "meaning_ru": "не сейчас",
+          "example": "Sorry, not now."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_reply_good_news",
+      "phase": "a0.phase.01",
+      "lesson": "extra.core_reply_good_news",
+      "title": "Реакции на хорошие новости",
+      "scene": "Послушай две реакции: удивление и радость.",
+      "context": "I am a student. Really? I study English. Great!",
+      "question": "Really? That's nice.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.03.o03.010",
+          "expression": "really?",
+          "meaning_ru": "правда? неужели?",
+          "example": "Really? That's nice."
+        },
+        {
+          "target": "sense.en.a0.lexis.03.o03.011",
+          "expression": "great",
+          "meaning_ru": "отлично",
+          "example": "Great! See you tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_short_forms_people_two",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_short_forms_people_two",
+      "title": "Сокращения с is",
+      "scene": "Послушай пары реплик об одном человеке или предмете.",
+      "context": "He is a doctor. He's a doctor. She is a teacher. She's a teacher. It is cold. It's cold. That is my book. That's my book.",
+      "question": "He's a doctor.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o01.005",
+          "expression": "he's",
+          "meaning_ru": "сокращение he is; о нём",
+          "example": "He's a doctor."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.006",
+          "expression": "she's",
+          "meaning_ru": "сокращение she is; о ней",
+          "example": "She's my sister."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.003",
+          "expression": "it's",
+          "meaning_ru": "сокращение it is; о предмете, состоянии или ситуации",
+          "example": "It's cold."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.008",
+          "expression": "that's",
+          "meaning_ru": "сокращение that is; «это» (указание на предмет или факт)",
+          "example": "That's my book."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_short_forms_questions",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_short_forms_questions",
+      "title": "Сокращения в вопросах и указании",
+      "scene": "Послушай полные и короткие формы: what is, where is, there is.",
+      "context": "What is this? What's this? Where is the key? Where's the key? There is a pen here. There's a pen here.",
+      "question": "What's this?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o01.009",
+          "expression": "what's",
+          "meaning_ru": "сокращение what is; «что/какой» в вопросе",
+          "example": "What's this?"
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.010",
+          "expression": "where's",
+          "meaning_ru": "сокращение where is; «где» в вопросе",
+          "example": "Where's the bus stop?"
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o01.011",
+          "expression": "there's",
+          "meaning_ru": "сокращение there is; «есть», «имеется»",
+          "example": "There's a pen here."
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_exchange_company",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_exchange_company",
+      "title": "Дела дома и вместе",
+      "scene": "Два человека договариваются о встрече.",
+      "context": "We both study English. I am at home. Are you ready, Sam?",
+      "question": "We both speak English.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.011",
+          "expression": "we both",
+          "meaning_ru": "мы оба",
+          "example": "We both speak English."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.012",
+          "expression": "at home",
+          "meaning_ru": "дома",
+          "example": "I'm at home."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.013",
+          "expression": "are you ready",
+          "meaning_ru": "ты готов или вы готовы?",
+          "example": "Are you ready, Sam?"
+        }
+      ]
+    },
+    {
+      "id": "a0.extra.core_exchange_needs",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_exchange_needs",
+      "title": "Голод и жажда",
+      "scene": "Послушай, как объяснить две простые потребности.",
+      "context": "I'm hungry. I'm thirsty. Water, please.",
+      "question": "I'm hungry. Let's eat.",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.015",
+          "expression": "I'm hungry",
+          "meaning_ru": "я голоден",
+          "example": "I'm hungry. Let's eat."
+        },
+        {
+          "target": "sense.en.a0.lexis.04.o02.016",
+          "expression": "I'm thirsty",
+          "meaning_ru": "я хочу пить",
+          "example": "I'm thirsty. Can I have water?"
+        }
+      ],
+      "speaking_prompt_ru": "Скажи собеседнику, что хочешь пить."
+    },
+    {
+      "id": "a0.extra.core_exchange_question",
+      "phase": "a0.phase.04",
+      "lesson": "extra.core_exchange_question",
+      "title": "Как спросить о предмете",
+      "scene": "Если не знаешь название предмета, задай короткий вопрос.",
+      "context": "What's this? This is a key.",
+      "question": "What's this? A key?",
+      "items": [
+        {
+          "target": "sense.en.a0.lexis.04.o02.020",
+          "expression": "what's this?",
+          "meaning_ru": "что это?",
+          "example": "What's this? A key?"
+        }
+      ]
+    },
+    {
       "id": "a0.extra.batch_foundational_expansion_jobs_two",
       "phase": "a0.phase.02",
       "lesson": "extra.batch_foundational_expansion_jobs_two",

@@ -108,3 +108,23 @@ def letter_bindings(course, lessons):
                                                 for answer in step["accept"]},
                                     "context":context}
     return definitions, bindings
+
+
+def cardinal_exposure_snapshot(course, observations):
+    """Only recorded atomic teaching evidence, never inferred compound mastery."""
+    skills=course.guided_skills.skills
+    result={}
+    for row in observations:
+        sid=row["skill_id"]
+        skill=skills.get(sid)
+        if row["evidence"]!="exposure" or not skill or skill.kind!="cardinal":
+            continue
+        target=course.targets.get(sid)
+        if not target or target["sense_id"]!=sid or target["level"]!="A0":
+            continue
+        item=result.setdefault(sid,{"target":sid,"exposure_steps":[],
+            "last_exposure_at":None,"status":"cardinal_exposure_only","independent_mastery":False})
+        item["exposure_steps"].append(row["step_id"])
+        stamp=row["observed_at"]
+        item["last_exposure_at"]=max(stamp,item["last_exposure_at"] or stamp)
+    return sorted(result.values(),key=lambda x:x["target"])
