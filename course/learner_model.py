@@ -9,10 +9,12 @@ if __package__:
     from .learning import PracticeStore, LEVEL_ORDER, check_profile, successful, parse
     from .unified_diagnostics import UnifiedExposureStore
     from .grammar_diagnostics import MIN_DELAY, utc, stamp
+    from .a0_recovery import valid_pair
 else:
     from learning import PracticeStore, LEVEL_ORDER, check_profile, successful, parse
     from unified_diagnostics import UnifiedExposureStore
     from grammar_diagnostics import MIN_DELAY, utc, stamp
+    from a0_recovery import valid_pair
 
 def independent_candidate(row):
     return bool(row and row["completed_at"] and row["response_present"] and
@@ -75,8 +77,11 @@ class LearnerModel:
             initial=states.get("initial")
             delayed=states.get("delayed")
             due=None
-            if initial and initial["completed_at"] and initial["response_present"] and delayed is None:
+            recovery_enabled=len(self.diagnostics.diagnostic.stage_task_ids(oid,"delayed"))>1
+            if (initial and initial["completed_at"] and initial["response_present"] and delayed is None
+                    and (not recovery_enabled or independent_candidate(initial))):
                 due=parse(initial["completed_at"])+MIN_DELAY
+            paired=valid_pair(initial,delayed,MIN_DELAY)
             complete=bool(target_status) and all(t["initial_complete"] for t in target_status)
             attention=any(t["needs_attention"] for t in target_status)
             initial_state=observation_state(initial)
@@ -91,8 +96,8 @@ class LearnerModel:
                     "sense_targets":sum(t["sense"] for t in target_status)},
                 "diagnostic":{"initial":initial_state,"delayed":delayed_state,
                     "initial_positive_candidate":independent_candidate(initial),
-                    "delayed_positive_candidate":independent_candidate(delayed),
-                    "paired_positive_candidate":independent_candidate(initial) and independent_candidate(delayed),
+                    "delayed_positive_candidate":independent_candidate(delayed) and (not recovery_enabled or paired),
+                    "paired_positive_candidate":paired,
                     "delayed_due_at":stamp(due) if due else None,
                     "delayed_due":bool(due and now>=due),
                     "initial_readiness":self.diagnostics.readiness(oid,"initial"),

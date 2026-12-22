@@ -184,6 +184,22 @@ class A0AssessmentTests(unittest.TestCase):
         self.assertFalse(row["technical_failure"])
         self.assertTrue(row["fresh_check_required"])
 
+    def test_mobile_recovery_returns_fresh_variant_not_original(self):
+        self.complete_first_phase()
+        first=self.s.begin_mobile_a0_check("p")
+        self.s.diagnostics.skip_standalone("p",first["attempt_id"],assisted=False)
+        row=self.row(self.snapshot(),first["task"]["outcome_id"])
+        self.assertEqual(row["initial"]["availability"],"retry_not_due")
+        self.assertIsNotNone(self.snapshot()["recovery"]["next_due_at"])
+        type(self).now+=timedelta(days=1)
+        public=public_summary(self.snapshot())
+        self.assertTrue(public["mobile_executor"]["retry"])
+        self.assertNotIn("task_id",public["mobile_executor"])
+        second=self.s.begin_mobile_a0_check("p")
+        self.assertNotEqual(second["task"]["id"],first["task"]["id"])
+        self.assertTrue(second["fresh_within_ledger"])
+        self.assertFalse(second["resumed"])
+
     def test_mobile_coverage_and_no_text_substitute_for_speech_or_audio(self):
         modes={}
         for outcome in self.s.catalog.package.outcomes():

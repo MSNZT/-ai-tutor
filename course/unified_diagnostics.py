@@ -15,14 +15,16 @@ import wave
 import uuid
 
 if __package__:
-    from .grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, profile_ok, utc, stamp
+    from .grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, MIN_DELAY, profile_ok, utc, stamp
+    from .a0_recovery import load_bank,plan as recovery_plan
     from .grammar_diagnostic_schema import checked
     from .checkpoint_schema import read_checked
     from .remaining_diagnostic_schema import load_remaining
     from .validate import read
     from .reviewed_audio import ReviewedAudio
 else:
-    from grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, profile_ok, utc, stamp
+    from grammar_diagnostics import TextDiagnostic, ExposureStore, RATINGS, MIN_DELAY, profile_ok, utc, stamp
+    from a0_recovery import load_bank,plan as recovery_plan
     from grammar_diagnostic_schema import checked
     from checkpoint_schema import read_checked
     from remaining_diagnostic_schema import load_remaining
@@ -99,6 +101,9 @@ class UnifiedDiagnostic(TextDiagnostic):
                 t.setdefault("requirements",["written_response"])
                 t.setdefault("clip_id",None)
         self._blocked={}
+        self._recovery,self.recovery_bank_sha256=load_bank(self)
+    def stage_task_ids(self,outcome,stage):
+        return super().stage_task_ids(outcome,stage)+self._recovery.get((outcome,stage),())
     def _add(self,t,k):
         self._tasks[t["id"]]=deepcopy(t)
         self._keys[t["id"]]={name:deepcopy(k[name]) for name in
@@ -145,6 +150,40 @@ class UnifiedExposureStore(ExposureStore):
         super().__init__(path,diagnostic,clock=clock)
         with self._connection() as db:
             db.executescript(EVIDENCE_SCHEMA)
+            self._check_recovery_pin(db)
+    def _check_recovery_pin(self,db):
+        pin=db.execute("SELECT value FROM meta WHERE key='a0_recovery_bank_sha256'").fetchone()
+        if pin and pin["value"]!=self.diagnostic.recovery_bank_sha256:
+            raise ValueError("Recovery bank changed after an exposure; explicit migration required")
+        if not pin and db.execute("SELECT 1 FROM exposures WHERE task LIKE 'recovery.%' LIMIT 1").fetchone():
+            raise ValueError("Recovery exposure without a pinned bank")
+    def present_a0_candidate(self,profile,outcome,stage,*,expected_task):
+        """Reserve the exact fresh candidate recomputed in the write transaction.
+
+        An untrusted client cannot choose a variant, bypass either delay,
+        reopen a spent item, or attach a recovery to an exam form.
+        """
+        profile_ok(profile)
+        with self._transaction() as db:
+            self._check_practice_access(db,profile)
+            self._check_form_access(db,profile,None)
+            self._check_recovery_pin(db)
+            if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
+                raise ValueError("Finish or abandon active diagnostic")
+            now=utc(self.clock())
+            decision=recovery_plan(self.diagnostic,outcome,stage,self._observations(db,profile),now,MIN_DELAY)
+            if not decision or decision["availability"]!="ready" or decision["task_id"]!=expected_task:
+                raise ValueError("Fresh A0 diagnostic recommendation changed or is unavailable")
+            task=self.diagnostic.public_task(expected_task)
+            self._check_presentation(task)
+            if expected_task!=self.diagnostic.task_id(outcome,stage):
+                db.execute("INSERT OR IGNORE INTO meta VALUES ('a0_recovery_bank_sha256',?)",
+                           (self.diagnostic.recovery_bank_sha256,))
+            aid=uuid.uuid4().hex
+            db.execute("INSERT INTO exposures(id,profile,outcome,stage,task,presented_at) VALUES (?,?,?,?,?,?)",
+                       (aid,profile,outcome,stage,expected_task,stamp(now)))
+            return {"attempt_id":aid,"task":task,"resumed":False,"fresh_within_ledger":True,
+                    "mastery_status":"not_validated"}
     def readiness(self,outcome,stage):
         tid=self.diagnostic.task_id(outcome,stage)
         task=self.diagnostic.public_task(tid)
@@ -170,7 +209,7 @@ class UnifiedExposureStore(ExposureStore):
         if not row or row["completed_at"] is not None:
             raise ValueError("Unknown or closed diagnostic")
         task=self.diagnostic.public_task(row["task"])
-        if self.diagnostic.task_id(row["outcome"],row["stage"])!=task["id"]:
+        if task["id"] not in self.diagnostic.stage_task_ids(row["outcome"],row["stage"]):
             raise ValueError("Diagnostic task identity mismatch")
         return row,task
     def begin_playback(self,profile,attempt_id,*,speed=1.0):
@@ -254,9 +293,10 @@ class UnifiedExposureStore(ExposureStore):
             if not row or row["completed_at"] is not None:
                 raise ValueError("Unknown or closed diagnostic")
             self._check_form_access(db,profile,form_attempt_id,attempt_id)
-            tid=self.diagnostic.task_id(row["outcome"],row["stage"])
+            tid=row["task"]
             task=self.diagnostic.public_task(tid)
-            if (tid!=row["task"]
+            if (tid not in self.diagnostic.stage_task_ids(row["outcome"],row["stage"])
+                    or (form_attempt_id is not None and tid!=self.diagnostic.task_id(row["outcome"],row["stage"]))
                     or (task["modality"]=="text" and form_attempt_id is None and not allow_standalone_text)
                     or (allow_standalone_text and task["modality"]!="text")):
                 raise ValueError("Use text observation API for text task")
@@ -389,18 +429,21 @@ class UnifiedExposureStore(ExposureStore):
         """Profile-wide diagnostic snapshot without raw artifacts, hashes or reviewer notes."""
         profile_ok(profile)
         with self._connection() as db:
-            rows=db.execute("SELECT e.id,e.outcome,e.stage,e.task,e.presented_at,e.completed_at,e.rating,e.assisted,e.response_sha256 IS NOT NULL AS response_present,m.dimension_ratings,m.technical_failure,f.id AS form_attempt_id,f.status AS form_status FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? ORDER BY e.presented_at,e.rowid",(profile,))
-            result=[]
-            for row in rows:
-                r=dict(row)
-                r["dimension_ratings"]=json.loads(r["dimension_ratings"]) if r["dimension_ratings"] is not None else None
-                if r["form_status"] in ("active","abandoned"):
-                    r["rating"]="ungraded" if r["completed_at"] else None
-                    r["response_present"]=False
-                    r["dimension_ratings"]=None
-                    r["assisted"]=None
-                result.append(r)
-            return result
+            return self._observations(db,profile)
+
+    def _observations(self,db,profile):
+        rows=db.execute("SELECT e.id,e.outcome,e.stage,e.task,e.presented_at,e.completed_at,e.rating,e.assisted,e.response_sha256 IS NOT NULL AS response_present,m.dimension_ratings,m.technical_failure,f.id AS form_attempt_id,f.status AS form_status FROM exposures e LEFT JOIN modality_observations m ON m.exposure_id=e.id LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? ORDER BY e.presented_at,e.rowid",(profile,))
+        result=[]
+        for row in rows:
+            r=dict(row)
+            r["dimension_ratings"]=json.loads(r["dimension_ratings"]) if r["dimension_ratings"] is not None else None
+            if r["form_status"] in ("active","abandoned"):
+                r["rating"]="ungraded" if r["completed_at"] else None
+                r["response_present"]=False
+                r["dimension_ratings"]=None
+                r["assisted"]=None
+            result.append(r)
+        return result
 
     def active_form(self,profile):
         profile_ok(profile)

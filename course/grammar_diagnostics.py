@@ -25,16 +25,23 @@ else:
 
 MIN_DELAY=timedelta(days=7)
 RATINGS={"demonstrated","partial","not_demonstrated","ungraded"}
-SCHEMA="""
-CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS exposures(
+EXPOSURE_COLUMNS="id,profile,outcome,stage,task,presented_at,completed_at,rating,assisted,response_sha256,reviewer"
+EXPOSURE_TABLE="""
+CREATE TABLE IF NOT EXISTS {table}(
  id TEXT PRIMARY KEY,profile TEXT NOT NULL,outcome TEXT NOT NULL,
  stage TEXT NOT NULL CHECK(stage IN ('initial','delayed')),task TEXT NOT NULL,
  presented_at TEXT NOT NULL,completed_at TEXT,rating TEXT,assisted INTEGER,
  response_sha256 TEXT,reviewer TEXT,
- UNIQUE(profile,outcome,stage),UNIQUE(profile,task)
+ UNIQUE(profile,task)
 );
-CREATE UNIQUE INDEX IF NOT EXISTS one_active_diagnostic ON exposures(profile) WHERE completed_at IS NULL;
+"""
+EXPOSURE_INDEXES=(
+    "CREATE UNIQUE INDEX IF NOT EXISTS one_active_diagnostic ON exposures(profile) WHERE completed_at IS NULL",
+    "CREATE INDEX IF NOT EXISTS diagnostic_stage_history ON exposures(profile,outcome,stage,presented_at)",
+)
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+"""+EXPOSURE_TABLE.format(table="exposures")+";\n".join(EXPOSURE_INDEXES)+""";
 CREATE TABLE IF NOT EXISTS unified_forms(
  id TEXT PRIMARY KEY, profile TEXT NOT NULL, form_id TEXT NOT NULL,
  status TEXT NOT NULL CHECK(status IN ('active','complete','abandoned')),
@@ -127,6 +134,9 @@ class TextDiagnostic:
             return self._pairs[outcome][stage]
         except KeyError:
             raise ValueError("No diagnostic item for requested outcome/stage") from None
+    def stage_task_ids(self,outcome,stage):
+        """Base catalogue exposes only the immutable original item."""
+        return (self.task_id(outcome,stage),)
     def public_task(self,task_id):
         return deepcopy(self._tasks[task_id])
     def scorer_reference(self,task_id):
@@ -142,7 +152,11 @@ class ReadingWritingDiagnostic(TextDiagnostic):
     DOMAINS=("reading","writing")
 
 class ExposureStore:
-    """One initial and one delayed exposure per profile/outcome/version, no replay as unseen."""
+    """Immutable exposures, one active per profile and one use per task ID.
+
+    Base present() still reserves the original item only; trusted unified
+    recovery uses the same ledger and never changes earlier observations.
+    """
     def __init__(self,path,diagnostic,*,clock=None):
         if not isinstance(diagnostic,TextDiagnostic):
             raise TypeError("TextDiagnostic required")
@@ -159,6 +173,42 @@ class ExposureStore:
                 db.execute("INSERT OR IGNORE INTO meta VALUES (?,?)",(k,v))
                 if db.execute("SELECT value FROM meta WHERE key=?",(k,)).fetchone()["value"]!=v:
                     raise ValueError("Exposure database pinned to another course revision")
+            self._migrate_exposure_schema(db)
+    def _migrate_exposure_schema(self,db):
+        """Remove only the obsolete stage uniqueness; preserve IDs and links.
+
+        The shared practice meta schema_version stays 1. SQLite foreign keys
+        are off on this connection; the rebuild is a single transaction and
+        checks all existing exposure references before setting its own marker.
+        """
+        marker=db.execute("SELECT value FROM meta WHERE key='diagnostic_schema_version'").fetchone()
+        if marker and marker["value"]!="2":
+            raise ValueError("Unknown diagnostic schema version")
+        unique=[]
+        for ix in db.execute("PRAGMA index_list(exposures)"):
+            if ix["unique"] and not ix["partial"]:
+                unique.append(tuple(r["name"] for r in db.execute("SELECT name FROM pragma_index_info(?) ORDER BY seqno",(ix["name"],))))
+        if ("profile","task") not in unique:
+            raise ValueError("Missing diagnostic task uniqueness")
+        legacy=("profile","outcome","stage") in unique
+        if legacy:
+            if marker or db.execute("PRAGMA foreign_keys").fetchone()[0]:
+                raise ValueError("Incompatible diagnostic schema migration")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='exposures_v2'").fetchone():
+                raise ValueError("Unexpected unfinished diagnostic migration")
+            db.execute(EXPOSURE_TABLE.format(table="exposures_v2"))
+            db.execute(f"INSERT INTO exposures_v2(rowid,{EXPOSURE_COLUMNS}) SELECT rowid,{EXPOSURE_COLUMNS} FROM exposures")
+            db.execute("DROP TABLE exposures")
+            db.execute("ALTER TABLE exposures_v2 RENAME TO exposures")
+            for sql in EXPOSURE_INDEXES:
+                db.execute(sql)
+            for table,column in (("unified_form_items","exposure_id"),
+                                 ("modality_observations","exposure_id"),
+                                 ("diagnostic_playbacks","exposure_id")):
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
+                    if db.execute(f"SELECT 1 FROM {table} AS child LEFT JOIN exposures e ON e.id=child.{column} WHERE child.{column} IS NOT NULL AND e.id IS NULL LIMIT 1").fetchone():
+                        raise ValueError("Diagnostic migration would leave a dangling exposure link")
+        db.execute("INSERT OR IGNORE INTO meta VALUES ('diagnostic_schema_version','2')")
     @contextmanager
     def _connection(self):
         db=sqlite3.connect(self.path,timeout=10,isolation_level=None)
@@ -213,16 +263,18 @@ class ExposureStore:
                 item=db.execute("SELECT i.* FROM unified_form_items i LEFT JOIN exposures e ON e.id=i.exposure_id WHERE i.form_attempt_id=? AND (i.exposure_id IS NULL OR e.completed_at IS NULL) ORDER BY i.position LIMIT 1",(form_attempt_id,)).fetchone()
                 if not item or stage!="initial" or item["outcome"]!=outcome or item["task"]!=task_id:
                     raise ValueError("Only next exam task may be presented")
-            old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=?",(profile,outcome,stage)).fetchone()
+            old=db.execute("SELECT * FROM exposures WHERE profile=? AND outcome=? AND stage=? ORDER BY presented_at DESC,rowid DESC LIMIT 1",(profile,outcome,stage)).fetchone()
             if old:
                 if old["completed_at"] is not None:
                     raise ValueError("Diagnostic already exposed and closed")
                 self._check_form_access(db,profile,form_attempt_id,old["id"])
-                return {"attempt_id":old["id"],"task":self.diagnostic.public_task(task_id),"resumed":True,"fresh_within_ledger":False,"mastery_status":"not_validated"}
+                if old["task"] not in self.diagnostic.stage_task_ids(outcome,stage) or (form_attempt_id is not None and old["task"]!=task_id):
+                    raise ValueError("Diagnostic task identity mismatch")
+                return {"attempt_id":old["id"],"task":self.diagnostic.public_task(old["task"]),"resumed":True,"fresh_within_ledger":False,"mastery_status":"not_validated"}
             if db.execute("SELECT 1 FROM exposures WHERE profile=? AND completed_at IS NULL",(profile,)).fetchone():
                 raise ValueError("Finish or abandon active diagnostic")
             if stage=="delayed":
-                initial=db.execute("SELECT e.*,f.status AS form_status FROM exposures e LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? AND e.stage='initial'",(profile,outcome)).fetchone()
+                initial=db.execute("SELECT e.*,f.status AS form_status FROM exposures e LEFT JOIN unified_form_items i ON i.exposure_id=e.id LEFT JOIN unified_forms f ON f.id=i.form_attempt_id WHERE e.profile=? AND e.outcome=? AND e.stage='initial' ORDER BY e.presented_at DESC,e.rowid DESC LIMIT 1",(profile,outcome)).fetchone()
                 if not initial or not initial["completed_at"] or not initial["response_sha256"] or initial["form_status"] not in (None,"complete"):
                     raise ValueError("Completed initial response required")
                 due=datetime.fromisoformat(initial["completed_at"])+MIN_DELAY
@@ -248,8 +300,8 @@ class ExposureStore:
             if not row or row["completed_at"] is not None:
                 raise ValueError("Unknown or closed diagnostic")
             self._check_form_access(db,profile,form_attempt_id,attempt_id)
-            tid=self.diagnostic.task_id(row["outcome"],row["stage"])
-            if tid!=row["task"] or self.diagnostic.public_task(tid)["modality"]!="text":
+            tid=row["task"]
+            if tid not in self.diagnostic.stage_task_ids(row["outcome"],row["stage"]) or self.diagnostic.public_task(tid)["modality"]!="text":
                 raise ValueError("Non-text diagnostic requires modality evidence")
             if now<datetime.fromisoformat(row["presented_at"]):
                 raise ValueError("Completion before presentation")

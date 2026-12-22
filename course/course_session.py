@@ -69,6 +69,8 @@ class CourseSession:
         suggestion=self.a0_assessment(profile)["next_check"]
         if not suggestion or (suggestion["outcome_id"],suggestion["stage"])!=(outcome,stage):
             raise ValueError("A0 assessment recommendation changed or is unavailable")
+        if "task_id" in suggestion:
+            return self.diagnostics.present_a0_candidate(profile,outcome,stage,expected_task=suggestion["task_id"])
         return self.diagnostics.present(profile,outcome,stage)
     def begin_mobile_a0_check(self,profile):
         """Recompute executable selection under the worker's session lock."""
@@ -76,6 +78,8 @@ class CourseSession:
         if mobile["status"]=="resume":
             return self.diagnostics.resume_standalone(profile,mobile["attempt_id"])
         if mobile["status"]=="ready":
+            if "task_id" in mobile:
+                return self.diagnostics.present_a0_candidate(profile,mobile["outcome_id"],mobile["stage"],expected_task=mobile["task_id"])
             return self.diagnostics.present(profile,mobile["outcome_id"],mobile["stage"])
         return None
     def snapshot(self,profile):
