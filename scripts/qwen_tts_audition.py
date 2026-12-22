@@ -60,7 +60,27 @@ STYLES["clear-neutral-10-calm"] = STYLES["clear-neutral-10"] + (
     "Keep the same speaking register, resonance, tempo and intelligible natural prosody; "
     "do not make the voice flat, cold or monotonous."
 )
-CLEAR_REFINEMENTS = ("clear-neutral-10", "clear-neutral-15", "clear-neutral-10-calm")
+# A direct register description, rather than a relative pitch request.
+# The targets are approximate descriptions of an original voice, not an F0 control.
+LOW_CLEAR_STYLE = COMMON_STYLE + (
+    " Naturally low-pitched adult male voice with a smooth, rounded, grounded timbre. "
+    "Relaxed, close, quiet conversational delivery, subtle warmth and very restrained emotional emphasis. "
+    "Speak gently and matter-of-factly, with small natural pitch movements and settled phrase endings. "
+    "Clear, effortless articulation at a normal unhurried conversational tempo. "
+    "Not stern, sleepy, breathy, gravelly, booming, or a radio announcer."
+)
+STYLES["clear-low"] = LOW_CLEAR_STYLE + (
+    " A naturally soft low baritone, with a resting speaking pitch around 110–120 Hz, "
+    "comfortable low-mid resonance and no bright high-pitched edge."
+)
+STYLES["clear-low-deep"] = LOW_CLEAR_STYLE + (
+    " A naturally deeper but gentle baritone, with a resting speaking pitch around 95–105 Hz. "
+    "Rounded mellow resonance, never forced downward, with clear consonants and no artificial bass."
+)
+CLEAR_REFINEMENTS = (
+    "clear-neutral-10", "clear-neutral-15", "clear-neutral-10-calm",
+    "clear-low", "clear-low-deep",
+)
 # Own synthetic examples, no learner data, scoring keys or course files.
 # Mixed turns remain one input, not split into Russian/English by the harness.
 CASES = (
@@ -228,7 +248,7 @@ def main():
         command.add_argument("--revision", help="Ревизия выбранной модели (для воспроизводимого повторения)")
         command.add_argument("--seed", type=int, default=2026)
     design.add_argument("--candidate", choices=tuple(STYLES), action="append",
-                        help="По умолчанию warm, clear, lively; clear-neutral-* — уточнения clear")
+                        help="По умолчанию warm, clear, lively; clear-neutral-* и clear-low* — уточнения clear")
     compare.add_argument("--design-dir", type=Path, required=True)
     compare.add_argument("--candidate", required=True, choices=tuple(STYLES))
     compare.add_argument("--size", required=True, choices=("0.6b", "1.7b"))
