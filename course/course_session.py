@@ -39,11 +39,43 @@ class CourseSession:
         return LessonPlanner(self.practice,profile,level=level,phase=phase)
     def next_action(self,profile,level,domain=None,**session_options):
         return self.model.next_action(profile,level,domain,**session_options)
+    def a0_assessment(self,profile,*,phase_progress=None,active_practice=None):
+        """Readiness for independent A0 checks, not a promotion decision."""
+        if __package__:
+            from .a0_assessment import report,phase_complete
+        else:
+            from a0_assessment import report,phase_complete
+        profile_ok(profile)
+        phases=self.practice.course.trajectory["A0"]
+        if phase_progress is None:
+            phase_progress={}
+            for phase in phases:
+                pid=phase["id"]
+                progress=self.guided_planner(profile,"A0",pid).progress_snapshot()
+                phase_progress[pid]=progress
+                if not phase_complete(progress):
+                    break
+        if active_practice is None:
+            history=self.practice.observation_snapshot(profile)
+            active_practice=any(r["completed_at"] is None for group in history["attempts"].values() for r in group)
+        return report(self.diagnostics,profile,phases,phase_progress,active_practice=active_practice)
+    def present_next_a0_check(self,profile,outcome,stage):
+        """Explicit trusted caller only; reject a stale recommendation.
+
+        The owning store still reserves atomically and enforces fresh
+        exposure, delay, evidence capability and competing attempts.
+        Resume already exposed items through that store, never as new ones.
+        """
+        suggestion=self.a0_assessment(profile)["next_check"]
+        if not suggestion or (suggestion["outcome_id"],suggestion["stage"])!=(outcome,stage):
+            raise ValueError("A0 assessment recommendation changed or is unavailable")
+        return self.diagnostics.present(profile,outcome,stage)
     def snapshot(self,profile):
         result=self.model.snapshot(profile)
         # Report precise exposure across the completed prefix, not merely
         # the current phase. Keep it separate from independent evidence.
         result["guided"]={}
+        a0_progress={}
         result["guided_lexical_exposure"]=[]
         result["guided_lexical_packs"]=[]
         result["guided_skill_observations"]=[]
@@ -79,6 +111,8 @@ class CourseSession:
                     planner=self.guided_planner(profile,level,pid)
                     progress,observations,skills,components=planner.history_snapshot()
                     result["guided"][level]=progress
+                    if level=="A0":
+                        a0_progress[pid]=progress
                     result["guided_skill_observations"].extend(skills)
                     result["guided_conversation_observations"].extend(components)
                     result["guided_bank_reviews"].extend(planner.review.snapshot())
@@ -110,6 +144,8 @@ class CourseSession:
         else:
             from guided_contextual_recall import recall_snapshot
         result["guided_contextual_recall"]=recall_snapshot(self.practice,profile)
+        result["a0_assessment"]=self.a0_assessment(profile,phase_progress=a0_progress,
+                                                    active_practice=bool(result["active_practice"]))
         return result
     def abandon_practice(self,profile,attempt_id):
         return self.practice.abandon(profile,attempt_id)

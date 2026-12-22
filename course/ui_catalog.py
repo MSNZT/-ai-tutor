@@ -1,6 +1,7 @@
 """Shared public read model for native and LAN clients; no scoring keys."""
 if __package__:
     from .course_session import CourseSession
+    from .a0_assessment import public_summary as public_a0_assessment
     from .lesson_planner import LessonPlan,select_guided_phase,route_registry
     from .guided_adaptation import learning_summary
     from .guided_alignment import load_alignment,exposure_snapshot
@@ -12,6 +13,7 @@ if __package__:
     from .session_lock import session_lock
 else:
     from course_session import CourseSession
+    from a0_assessment import public_summary as public_a0_assessment
     from lesson_planner import LessonPlan,select_guided_phase,route_registry
     from guided_adaptation import learning_summary
     from guided_alignment import load_alignment,exposure_snapshot
@@ -110,6 +112,7 @@ def dashboard_for_session(session,*,level=None):
     levels,registry=authored_levels(course,level)
     phase=select_guided_phase(session.practice,profile,level) if profile is not None else course.trajectory[level][0]["id"]
     phases=[]; active=None
+    a0_progress={}
     learning=learning_summary(set(),{},session.practice._now())
     totals={"lessons":0,"completed_lessons":0,"steps":0,"completed_steps":0,"reduced_steps":0}
     unlocked=profile is not None
@@ -124,7 +127,9 @@ def dashboard_for_session(session,*,level=None):
             planner=session.guided_planner(profile,level=level,phase=pid)
             done=planner.completed()
             progress=planner.progress_snapshot()
-            pending=bool(planner.pending_reply())
+            pending=progress["pending_tutor_reply"]
+            if level=="A0":
+                a0_progress[pid]=progress
             totals["reduced_steps"]+=progress["adaptively_reduced_steps"]
             action=planner.next()
             if action["action"]=="guided_step":
@@ -164,7 +169,9 @@ def dashboard_for_session(session,*,level=None):
             "vocabulary":sorted(words.values(),key=lambda x:x["expression"].casefold()),
             "lexical_coverage":coverage,"learning":learning,
             "mastery_status":"not_validated",
-            "diagnostic_pairs":sum(len(entry["outcomes"]) for entry in course.trajectory[level])}
+            "diagnostic_pairs":sum(len(entry["outcomes"]) for entry in course.trajectory[level]),
+            "a0_assessment":public_a0_assessment(session.a0_assessment(profile,phase_progress=a0_progress))
+                if level=="A0" and profile is not None else None}
 
 
 def completed_replay_lesson(session,level,phase,lesson_id):

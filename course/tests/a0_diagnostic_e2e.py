@@ -22,6 +22,8 @@ from audio_assets import recording_queue,REVIEW_CHECKS,digest
 from reviewed_audio import ReviewedAudio
 from unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore,CAPABILITIES
 from voice_practice import FORMATIVE_CAPABILITIES
+from a0_assessment import report as a0_report
+from learning import PracticeCourse
 
 REVIEWER="synthetic_protocol_fixture_not_human_review"
 
@@ -146,6 +148,16 @@ class A0DiagnosticE2E(unittest.TestCase):
                     self.assertEqual(full.evidence_history("other",oid),[])
         self.assertEqual(sum(counts.values()),114)
         self.assertEqual(len(full.observation_snapshot("fixture")),114)
+        phases=PracticeCourse(self.catalog.package).trajectory["A0"]
+        progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
+                            "pending_tutor_reply":False} for p in phases}
+        assessment=a0_report(full,"fixture",phases,progress)
+        self.assertEqual(assessment["totals"]["paired_candidates"],57)
+        self.assertEqual(assessment["status"],"paired_candidates_for_review")
+        self.assertEqual(assessment["totals"]["runtime_blocked"],0)
+        self.assertEqual(assessment["fresh_checks_required"],[])
+        self.assertIsNone(assessment["level_awarded"])
+        self.assertFalse(assessment["promotion_automatic"])
         result={"scope":"synthetic_protocol_only_no_human_or_acoustic_validation",
                 "diagnostic_pairs":57,"presentations":114,"modalities":dict(counts),
                 "default_formative_routable_pairs":57-len(blocked),"default_blocked_pairs":len(blocked),

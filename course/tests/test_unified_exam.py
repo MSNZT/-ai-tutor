@@ -15,6 +15,7 @@ from reviewed_audio import ReviewedAudio
 from audio_assets import recording_queue,REVIEW_CHECKS,digest
 from learning import PracticeCourse,PracticeStore
 from learner_model import LearnerModel
+from a0_assessment import report as a0_report
 
 class UnifiedExamTests(unittest.TestCase):
     @classmethod
@@ -79,6 +80,14 @@ class UnifiedExamTests(unittest.TestCase):
             self.s.record("p",a["attempt_id"],response="fixture",rating="demonstrated",assisted=False,reviewer="fixture")
         self.submit(f,a)
         self.assertFalse(self.s.observation_snapshot("p")[0]["response_present"])
+        assessment=a0_report(self.s,"p",self.course.trajectory["A0"],{})
+        item=next(r for r in assessment["outcomes"] if r["outcome_id"]==self.first)
+        self.assertEqual(item["initial"]["state"],"withheld")
+        self.assertIsNone(item["initial"]["dimensions"])
+        self.assertFalse(item["initial"]["fresh_check_required"])
+        self.assertTrue(assessment["blocked_by_active_attempt"])
+        self.assertIsNone(assessment["next_check"])
+        self.assertEqual(assessment["totals"]["initial_candidates"],0)
         self.assertIsNone(self.s.evidence_history("p",self.first)[0]["dimension_ratings"])
         self.assertIsNone(self.s.history("p",self.first)[0]["response_sha256"])
         with self.assertRaisesRegex(ValueError,"withheld"):
@@ -91,6 +100,11 @@ class UnifiedExamTests(unittest.TestCase):
         self.assertTrue(all(i["observation_status"]=="provisional_observation" for i in report["items"]))
         self.assertIsNone(report["level_awarded"])
         self.assertTrue(all(r["response_present"] for r in self.s.observation_snapshot("p")))
+        assessment=a0_report(self.s,"p",self.course.trajectory["A0"],{})
+        self.assertEqual(assessment["totals"]["initial_candidates"],9)
+        self.assertEqual(assessment["totals"]["paired_candidates"],0)
+        self.assertFalse(assessment["blocked_by_active_attempt"])
+        self.assertIsNone(assessment["level_awarded"])
         with self.assertRaisesRegex(ValueError,"already exposed"):
             self.s.present("p",self.first,"initial")
         self.now+=timedelta(days=7)
@@ -110,6 +124,10 @@ class UnifiedExamTests(unittest.TestCase):
         self.assertEqual(self.e.state("p",f)["status"],"abandoned")
         self.assertFalse(self.s.observation_snapshot("p")[0]["response_present"])
         self.assertFalse(self.s.active_form("p"))
+        assessment=a0_report(self.s,"p",self.course.trajectory["A0"],{})
+        self.assertEqual(assessment["totals"]["initial_candidates"],0)
+        self.assertEqual(assessment["totals"]["fresh_checks_required"],2)
+        self.assertFalse(assessment["blocked_by_active_attempt"])
         with self.assertRaisesRegex(ValueError,"already started"):
             self.e.start("p",self.form)
         self.now+=timedelta(days=8)

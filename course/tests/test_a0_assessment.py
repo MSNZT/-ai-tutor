@@ -1,0 +1,175 @@
+"""Independent A0 readiness regressions; fixture ratings are not learner evidence."""
+import sys
+import tempfile
+import unittest
+from datetime import datetime,timezone,timedelta
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+
+from course_session import CourseSession
+from a0_assessment import report,public_summary
+from guided_test_fixtures import complete_step_fixture
+
+class A0AssessmentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp=tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.now=datetime(2026,1,1,tzinfo=timezone.utc)
+        cls.session=CourseSession(Path(tmp.name)/"learner.sqlite",ROOT,allow_draft=True,
+                                  clock=lambda:cls.now,capabilities=("written_response",))
+        cls.phases=cls.session.practice.course.trajectory["A0"]
+        cls.first=cls.phases[0]["outcomes"][0]
+        cls.second=cls.phases[0]["outcomes"][1]
+
+    def setUp(self):
+        type(self).now=datetime(2026,1,1,tzinfo=timezone.utc)
+        self.s=self.session
+        for profile in ("p","other"):
+            self.s.delete_profile(profile)
+
+    def complete_first_phase(self):
+        p=self.s.guided_planner("p")
+        for _ in p.plan.steps:
+            action=p.next()
+            if action["action"]=="guided_route_complete":
+                break
+            complete_step_fixture(self,p,action["step"])
+        self.assertEqual(p.next()["action"],"guided_route_complete")
+
+    def snapshot(self,profile="p"):
+        return self.s.a0_assessment(profile)
+
+    def row(self,snapshot,oid):
+        return next(r for r in snapshot["outcomes"] if r["outcome_id"]==oid)
+
+    def record(self,oid,stage="initial",*,rating="demonstrated",assisted=False):
+        a=self.s.diagnostics.present("p",oid,stage)
+        self.s.diagnostics.record("p",a["attempt_id"],response="PRIVATE_FIXTURE_RESPONSE",
+                                  rating=rating,assisted=assisted,reviewer="PRIVATE_FIXTURE_REVIEWER")
+        return a
+
+    def test_inventory_complete_private_and_no_unearned_candidates(self):
+        r=self.snapshot()
+        self.assertEqual(r["totals"]["outcomes"],57)
+        self.assertEqual(len(r["areas"]),10)
+        self.assertEqual(sum(a["outcomes"] for a in r["areas"]),57)
+        self.assertEqual({a["id"]:a["outcomes"] for a in r["areas"]},
+                         {"listening":5,"reading":5,"spoken_production":3,"interaction":3,"writing":2,
+                          "grammar":16,"lexis":11,"phonology":6,"pragmatics":4,"integration":2})
+        self.assertEqual(r["status"],"route_in_progress")
+        self.assertFalse(r["route_complete"])
+        self.assertGreater(r["totals"]["runtime_blocked"],0)
+        self.assertIsNone(r["next_check"])
+        self.assertIsNone(r["level_awarded"])
+        self.assertFalse(r["promotion_automatic"])
+        self.assertEqual(r["totals"]["paired_candidates"],0)
+        self.assertEqual(self.row(r,self.first)["initial"]["availability"],"after_phase")
+        self.assertFalse(any(k in str(r) for k in ("reference_answers","criterion","recording_sha256","correct_index")))
+        with self.assertRaisesRegex(ValueError,"recommendation"):
+            self.s.present_next_a0_check("p",self.first,"initial")
+        self.assertEqual(self.s.diagnostics.observation_snapshot("p"),[])
+
+    def test_guided_phase_enables_fresh_checks_not_evidence(self):
+        self.complete_first_phase()
+        r=self.snapshot()
+        self.assertEqual([p["complete"] for p in r["phases"]],[True,False,False,False])
+        self.assertEqual(r["totals"]["initial_candidates"],0)
+        self.assertEqual(r["totals"]["paired_candidates"],0)
+        self.assertEqual((r["next_check"]["outcome_id"],r["next_check"]["stage"]),(self.first,"initial"))
+        self.assertEqual(self.row(r,self.first)["initial"]["availability"],"ready")
+        public=public_summary(r)
+        self.assertNotIn("outcomes",public)
+        self.assertEqual(set(public["next_check"]),{"stage","area_title"})
+        self.assertNotIn(r["next_check"]["goal"],str(public))
+        self.assertIsNone(self.snapshot("other")["next_check"])
+        # Opening a different recommendation must not consume any item.
+        with self.assertRaisesRegex(ValueError,"recommendation"):
+            self.s.present_next_a0_check("p",self.second,"initial")
+        a=self.s.present_next_a0_check("p",self.first,"initial")
+        self.assertTrue(a["fresh_within_ledger"])
+        self.assertIsNone(self.snapshot()["next_check"])
+        self.assertTrue(self.snapshot()["blocked_by_active_attempt"])
+        with self.assertRaisesRegex(ValueError,"recommendation"):
+            self.s.present_next_a0_check("p",self.first,"initial")
+        self.s.diagnostics.record("p",a["attempt_id"],response="PRIVATE_FIXTURE_RESPONSE",
+                                  rating="demonstrated",assisted=False,reviewer="PRIVATE_FIXTURE_REVIEWER")
+        r=self.snapshot()
+        self.assertEqual(r["totals"]["initial_candidates"],1)
+        self.assertEqual(r["totals"]["paired_candidates"],0)
+        self.assertEqual(self.row(r,self.first)["delayed"]["availability"],"not_due")
+        self.assertEqual(r["next_check"]["stage"],"initial")
+        self.assertNotIn("PRIVATE_FIXTURE",str(r))
+        type(self).now+=timedelta(days=7)
+        r=self.snapshot()
+        self.assertEqual((r["next_check"]["outcome_id"],r["next_check"]["stage"]),(self.first,"delayed"))
+        a=self.s.present_next_a0_check("p",self.first,"delayed")
+        self.s.diagnostics.record("p",a["attempt_id"],response="another fixture",
+                                  rating="demonstrated",assisted=False,reviewer="fixture")
+        r=self.snapshot()
+        self.assertEqual(r["totals"]["paired_candidates"],1)
+        self.assertTrue(self.row(r,self.first)["paired_candidate"])
+        self.assertFalse(r["route_complete"])
+        self.assertIsNone(r["level_awarded"])
+        self.assertEqual(self.s.snapshot("p")["a0_assessment"],r)
+
+    def test_gap_assistance_abandonment_and_review_require_distinct_treatment(self):
+        third=self.phases[0]["outcomes"][2]
+        self.record(self.first,rating="partial")
+        self.record(self.second,assisted=True)
+        a=self.s.diagnostics.present("p",third,"initial")
+        self.s.diagnostics.abandon("p",a["attempt_id"])
+        r=self.snapshot()
+        self.assertEqual(r["review_outcomes"],[self.first])
+        self.assertCountEqual(r["fresh_checks_required"],[self.first,self.second,third])
+        self.assertEqual(r["totals"]["initial_candidates"],0)
+        self.assertEqual(self.row(r,self.second)["initial"]["state"],"assisted")
+        self.assertEqual(self.row(r,third)["initial"]["state"],"ungraded")
+        self.assertEqual(self.row(r,third)["delayed"]["availability"],"needs_fresh_initial")
+        self.assertFalse(self.row(r,third)["language_gap"])
+        # A partial response may be retained and checked later, but does not
+        # earn an independent pair even if the second item succeeds.
+        type(self).now+=timedelta(days=7)
+        self.record(self.first,"delayed")
+        r=self.snapshot()
+        self.assertFalse(self.row(r,self.first)["paired_candidate"])
+        self.assertTrue(self.row(r,self.first)["fresh_check_required"])
+        self.assertEqual(self.snapshot("other")["fresh_checks_required"],[])
+
+    def test_due_recommendation_suppressed_during_active_practice(self):
+        self.complete_first_phase()
+        self.record(self.first)
+        type(self).now+=timedelta(days=7)
+        target=next(t["id"] for t in self.s.practice.course.targets.values()
+                    if t["level"]=="A0" and t["domain"]=="writing" and t["text_ready"])
+        self.s.practice.mark_taught("p",target)
+        a=self.s.practice.present("p",target)
+        r=self.snapshot()
+        self.assertTrue(r["blocked_by_active_attempt"])
+        self.assertIsNone(r["next_check"])
+        with self.assertRaisesRegex(ValueError,"recommendation"):
+            self.s.present_next_a0_check("p",self.first,"delayed")
+        self.s.abandon_practice("p",a["attempt_id"])
+        self.assertEqual(self.snapshot()["next_check"]["stage"],"delayed")
+
+    def test_complete_route_without_diagnostics_is_not_confirmation(self):
+        # Pure summary boundary with synthetic route progress, not an actual
+        # completed learner route. No evidence is inserted.
+        progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
+                            "pending_tutor_reply":False} for p in self.phases}
+        r=report(self.s.diagnostics,"p",self.phases,progress)
+        self.assertTrue(r["route_complete"])
+        self.assertEqual(r["status"],"independent_evidence_pending")
+        self.assertEqual(r["totals"]["paired_candidates"],0)
+        self.assertIsNone(r["level_awarded"])
+        # A pending reply prevents even a fully counted phase from being
+        # considered complete, including later phases in a corrupt prefix.
+        progress[self.phases[0]["id"]]["pending_tutor_reply"]=True
+        r=report(self.s.diagnostics,"p",self.phases,progress)
+        self.assertFalse(any(p["complete"] for p in r["phases"]))
+        self.assertIsNone(r["next_check"])
+
+
+if __name__=="__main__":
+    unittest.main()

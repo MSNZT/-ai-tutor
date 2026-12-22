@@ -11,6 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from unified_diagnostics import UnifiedDiagnostic,UnifiedExposureStore
 from grammar_diagnostics import TextDiagnostic,ExposureStore
+from a0_assessment import report as a0_report
+from learning import PracticeCourse
 
 def fixture_wav():
     # Synthetic signal tests the storage protocol, not actual speech.
@@ -114,6 +116,21 @@ class UnifiedDiagnosticsTests(unittest.TestCase):
         self.assertTrue(b["fresh_within_ledger"])
         self.s.delete_profile("p")
         self.assertEqual(self.s.evidence_history("p",oid),[])
+    def test_a0_acoustic_technical_failure_is_not_a_language_gap(self):
+        oid="en.a0.speaking.01.o01"
+        a=self.s.present("p",oid,"initial")
+        self.s.record_evidence("p",a["attempt_id"],artifacts={},ratings={},assisted=False,
+                               reviewer="fixture",technical_failure=True)
+        phases=PracticeCourse(self.d.package).trajectory["A0"]
+        r=a0_report(self.s,"p",phases,{})
+        item=next(i for i in r["outcomes"] if i["outcome_id"]==oid)
+        self.assertEqual(item["initial"]["state"],"ungraded")
+        self.assertTrue(item["initial"]["technical_failure"])
+        self.assertFalse(item["language_gap"])
+        self.assertTrue(item["fresh_check_required"])
+        self.assertEqual(item["delayed"]["availability"],"needs_fresh_initial")
+        self.assertEqual(r["totals"]["initial_candidates"],0)
+
     def test_dialogue_requires_turns_and_correct_review_binding(self):
         oid=self.ids["dialogue"]
         a=self.s.present("p",oid,"initial")

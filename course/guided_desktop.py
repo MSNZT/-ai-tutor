@@ -1491,6 +1491,8 @@ class GuidedDesktopLesson:
                         self.phase_transfer(self.planner)
                         if action.get("next_phase_title"):
                             self.say("Этот этап закончен. В следующий раз — "+action["next_phase_title"]+".")
+                        elif h.level=="A0":
+                            self.say("Ты прошёл учебный маршрут A0. Теперь важно проверить, что ты можешь делать самостоятельно и что запомнил через время. Результаты независимых проверок отделены от уроков в разделе прогресса. Само прохождение не подтверждает уровень.")
                         else:
                             self.say("Ты прошёл подготовленный учебный маршрут. Это не экзамен и не подтверждение уровня; следующие уроки ещё проверяются.")
                         h.emit("summary",reason="guided_route_complete",next_phase_title=action.get("next_phase_title"))

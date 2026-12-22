@@ -23,8 +23,10 @@ class UIContractTests(unittest.TestCase):
             self.assertIsNone(data["profile"])
             self.assertEqual(data["profiles"],[])
             self.assertEqual(data["current"],{})
+            self.assertIsNone(data["a0_assessment"])
             created=change_profile(db,ROOT,"create",name="Learner",level="A1")
             self.assertEqual(created["level"],"A1")
+            self.assertIsNone(created["a0_assessment"])
             self.assertEqual(len(created["profiles"]),1)
             self.assertEqual(public_dashboard(db,ROOT)["profile"],created["profile"])
 
@@ -33,13 +35,16 @@ class UIContractTests(unittest.TestCase):
             db=Path(d)/"p.sqlite"
             create_legacy_profile(db)
             a=public_dashboard(db,ROOT)
-            self.assertEqual(a["totals"]["lessons"],91)
-            self.assertEqual(a["totals"]["steps"],589)
+            self.assertEqual(a["totals"]["lessons"],94)
+            self.assertEqual(a["totals"]["steps"],593)
             self.assertEqual(a["totals"]["completed_steps"],0)
             self.assertEqual(a["current"]["lesson"]["id"],"greetings")
             self.assertEqual(a["vocabulary"],[])
             self.assertEqual(a["current"]["topics"],[])
             self.assertEqual(a["learning"]["introduced_skills"],0)
+            self.assertEqual(a["a0_assessment"]["totals"]["outcomes"],57)
+            self.assertEqual(a["a0_assessment"]["totals"]["paired_candidates"],0)
+            self.assertIsNone(a["a0_assessment"]["next_check"])
             self.assertTrue(all(not any(m[k] for k in ("verified","unverified","needs_review","recovery_due")) for m in a["learning"]["modes"]))
             session=CourseSession(db,ROOT,allow_draft=True)
             p=session.guided_planner(DEFAULT_PROFILE)
@@ -49,6 +54,8 @@ class UIContractTests(unittest.TestCase):
             self.assertGreater(b["learning"]["introduced_skills"],0)
             self.assertTrue(all(m["verified"]==0 for m in b["learning"]["modes"]))
             self.assertEqual(b["mastery_status"],"not_validated")
+            self.assertEqual(b["a0_assessment"]["totals"]["initial_candidates"],0)
+            self.assertIsNone(b["a0_assessment"]["level_awarded"])
             self.assertFalse(any("criterion" in str(lesson) for phase in b["phases"] for lesson in phase["lessons"]))
     def test_learning_progress_distinguishes_assistance_and_verified_recall(self):
         with tempfile.TemporaryDirectory() as d:
