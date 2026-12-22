@@ -21,6 +21,15 @@ class CatchupOrderingTests(unittest.TestCase):
         self.assertEqual([p["id"] for _,p in eligible_order(cards,history,now)],
                          ["unseen","old"])
 
+    def test_preferred_fresh_pack_does_not_override_cooldown_or_repeat_first(self):
+        now=datetime(2026,1,3,tzinfo=timezone.utc)
+        cards=[(None,{"id":x},None) for x in ("extra","preferred","skipped","recent")]
+        history={"skipped":(now-timedelta(days=2)).isoformat(),
+                 "recent":(now-timedelta(hours=2)).isoformat()}
+        self.assertEqual([p["id"] for _,p in eligible_order(cards,history,now,
+                         preferred={"preferred","skipped","recent"})],
+                         ["preferred","extra","skipped"])
+
 class CatchupIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()

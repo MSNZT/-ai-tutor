@@ -17,6 +17,19 @@ NUMBERS = {"ноль":"0","десять":"10","двадцать":"20","сто":"
 PAST = {"go":"went","see":"saw","have":"had","buy":"bought","come":"came"}
 INSTRUCTIONS = "Вводи небольшими порциями по знаниям ученика; объясняй значение в контексте, не читай весь список. Не показывай карточки при независимой проверке. Для receptive_first не требуй употребления сленга; оцени понимание и нейтральное перефразирование."
 LIMITS = "Начальная тематическая выборка. Не полный словарный запас CEFR; произношение, дополнительные контексты, интервальные варианты и экспертная проверка не готовы."
+# The outcome bank is not a lesson. A0 number records support rule-based
+# sampling; broader household vocabulary is optional in the guided route.
+A0_BANK_NOTES = {
+    "en.a0.lexis.02.o01": [
+        " Числа: отдельно вводи 0–19, десятки 20–90 и 100; остальные 72 числа образуются по правилу «десяток + единица». Используй перемежающиеся примеры, не проходи все комбинации по списку.",
+        " 101 запись о числах — банк вариантов для подстановки и проверки, а не 101 новое слово. Сочетания проверяй выборочно на новых числах; не начисляй индивидуальное освоение по изучению правила."
+    ],
+    "en.a0.lexis.03.o01": [
+        " Основной маршрут знакомит с цветами, семьёй и частыми предметами. Остальные бытовые темы разделены в материалах маршрута на небольшие необязательные тематические пакеты (после урока или в библиотеке). Не назначай весь банк одним уроком.",
+        " Productive_target обозначает желаемый тип упражнения для данной карточки, а не обязательный объём одного урока или условие выхода из A0. Расширение словаря не считается пройденным автоматически."
+    ]
+}
+
 CRITERIA = {
     "recognition": "Проверить смысл выражения в данном контексте, принимать эквивалентные формулировки; не считать доказательством самостоятельного употребления.",
     "production": "Проверить целевое выражение, допустимые формы/сокращения и смысл. При корректном альтернативном выражении без целевого — ungraded для данного sense, не ошибка английского. Не требовать точного совпадения регистра и пунктуации вне задачи.",
@@ -90,7 +103,8 @@ def build(root=ROOT, check=False):
                     cue = sense.get("production_cue_ru", meaning)
                     task(sid,"production",f"Заполни пропуск по смыслу ({cue}). {sense['cloze']}",answer,"controlled_production")
             task(None,"transfer",record["transfer_prompt"],record["transfer_reference"],"novel_transfer")
-            payload = {"schema_version":1,"id":iid,"revision":1,"kind":"lexical_unit","level":source["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":record["title"],"instructions":INSTRUCTIONS,"senses":senses,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":LIMITS}
+            instruction_note, limit_note = A0_BANK_NOTES.get(oid, ("", ""))
+            payload = {"schema_version":1,"id":iid,"revision":1,"kind":"lexical_unit","level":source["level"],"language":"en","instruction_language":"ru","objective_ids":[oid],"prerequisites":[],"title":record["title"],"instructions":INSTRUCTIONS + instruction_note,"senses":senses,"tasks":tasks,"provenance":{"type":"original_draft","source":source_path},"review_status":"draft","limits":LIMITS + limit_note}
             if "alphabet_reference" in record:
                 payload["alphabet_reference"] = record["alphabet_reference"]
                 payload["alphabet_note"] = record["alphabet_note"]

@@ -16,6 +16,7 @@ if __package__:
     from .guided_templates import cardinal_senses
     from .guided_contextual_recall import a0_model_recall_exclusions
     from .a0_pack_practice import A0PackPractice
+    from .lexical_completion import headword,policy
 else:
     from reader import CoursePackage
     from learning import PracticeCourse
@@ -24,6 +25,62 @@ else:
     from guided_templates import cardinal_senses
     from guided_contextual_recall import a0_model_recall_exclusions
     from a0_pack_practice import A0PackPractice
+    from lexical_completion import headword,policy
+
+
+# These describe the authored route, not mastery requirements or CEFR bands.
+LAYERS={
+    "guided_model":"guided_route",
+    "typed_cardinal":"guided_number_atoms",
+    "closing_pack":"optional_lesson_extension",
+    "library_pack":"optional_library",
+    "cardinal_composition":"generative_number_family",
+    "missing":"unmapped",
+}
+
+
+def program_breakdown(course,senses,rows,pack_routes):
+    """Separate banks, actual teaching groups, and the headword budget."""
+    p=policy(course.package.root)
+    by_outcome=defaultdict(list)
+    for row in rows:
+        by_outcome[course.targets[row["sense_id"]]["outcome_id"]].append(row)
+
+    def metrics(subset):
+        words={headword(senses[r["sense_id"]],p) for r in subset}
+        words.discard(None)
+        return {"sense_records":len(subset),"canonical_headwords":len(words),
+                "number_records":sum(senses[r["sense_id"]]["pos"]=="number" for r in subset)}
+
+    layer_metrics={layer:metrics([r for r in rows if r["program_layer"]==layer])
+                   for layer in LAYERS.values()}
+    pack_index=defaultdict(list)
+    for layer,routes in pack_routes:
+        for route in routes.values():
+            for pack in route.values():
+                counts=defaultdict(int)
+                for item in pack["items"]:
+                    counts[course.targets[item["target"]]["outcome_id"]]+=1
+                for oid,n in counts.items():
+                    pack_index[oid].append({"pack_id":pack["id"],"title":pack["title"],
+                        "phase":pack["phase"],"program_layer":layer,
+                        "items_in_bank":n,"total_pack_items":len(pack["items"])})
+
+    banks=[]
+    for oid,subset in sorted(by_outcome.items()):
+        material=course.targets[subset[0]["sense_id"]]["material_id"]
+        banks.append({"outcome_id":oid,"bank_title":course.package.material(material)["title"],
+            **metrics(subset),
+            "introduction_paths":{path:sum(r["introduction_path"]==path for r in subset)
+                                  for path in LAYERS},
+            "teaching_packs":pack_index[oid]})
+    total=metrics(rows)
+    return {**total,"target_headwords":p["cumulative_headword_targets"]["A0"],
+            "headword_budget_is_authored":total["canonical_headwords"]>=p["cumulative_headword_targets"]["A0"],
+            "layers":layer_metrics,"banks":banks,
+            "note":"Layer headword counts are distinct within each layer, not additive. "
+                   "Optional access and authored headwords do not establish core coverage or mastery.",
+            "independent_lexical_mastery_established":False}
 
 
 def inventory(course):
@@ -86,8 +143,8 @@ def inventory(course):
         if card.target in senses:
             direct[card.target].append("recognition" if card.options else "production")
     exclusions=a0_model_recall_exclusions(course)
-    core=json.loads((course.package.root/"authoring/lessons/a0_core_lexicon.json").read_bytes())["entries"]
-    receptive={row["lexical_target"] for row in core if row["category"]=="receptive"}
+    core_lexicon=json.loads((course.package.root/"authoring/lessons/a0_core_lexicon.json").read_bytes())["entries"]
+    receptive={row["lexical_target"] for row in core_lexicon if row["category"]=="receptive"}
     rows=[]
     for sid,s in sorted(senses.items()):
         bank=course.review_tasks.get(sid)
@@ -99,6 +156,7 @@ def inventory(course):
         rows.append({"sense_id":sid,"expression":s["expression"],"meaning_ru":s["meaning_ru"],
             "phase":course.phase_order[course.targets[sid]["outcome_id"]][0],
             "learning_target":s["learning_target"],"introduction_path":path,
+            "program_layer":LAYERS[path],
             "model_steps":models.get(sid,[]),"cardinal_exposure_steps":exposed.get(sid,[]) if sid in atom else [],
             "pack_id":closing.get(sid) or library.get(sid),
             "initial_pack_retrieval":pack_cards.get(sid),
@@ -113,6 +171,8 @@ def inventory(course):
     return {"level":"A0","sense_records":len(rows),
         "nonnumber_sense_records":sum(s["pos"]!="number" for s in senses.values()),
         "introduction_paths":counts,
+        "lexical_program":program_breakdown(course,senses,rows,(
+            ("optional_lesson_extension",core),("optional_library",extra))),
         "missing_introduction_sense_ids":[r["sense_id"] for r in rows if r["introduction_path"]=="missing"],
         "contextual_written_recall_senses":sum(r["contextual_written_recall_available"] for r in rows),
         "initial_pack_retrieval_senses":len(pack_cards),

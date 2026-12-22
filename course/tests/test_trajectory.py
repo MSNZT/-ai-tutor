@@ -50,7 +50,7 @@ class TrajectoryTests(unittest.TestCase):
         report=chronology(self.c)
         self.assertEqual(report["phase_count"],24)
         self.assertEqual(report["outcome_count"],371)
-        self.assertEqual(report["dependency_edges"]["recommended"],243)
+        self.assertEqual(report["dependency_edges"]["recommended"],256)
         self.assertEqual(len(report["recommended_order_warnings"]),35)
         self.assertEqual(len(report["reviewed_reverse_recommendations"]),35)
         self.assertEqual(report["unreviewed_reverse_recommendations"],[])
@@ -65,6 +65,16 @@ class TrajectoryTests(unittest.TestCase):
         self.assertEqual(third["guided_steps"],190)
         self.assertEqual(third["guided_mapped_outcomes"],15)
         self.assertGreater(sum(p["bank_tasks"] for p in report["phases"]),1000)
+
+    def test_a0_integration_has_concrete_recommended_skills_without_mastery_lock(self):
+        dialog=self.c.package.outcome("en.a0.integration.01.o01")["policy"]
+        form=self.c.package.outcome("en.a0.integration.01.o02")["policy"]
+        self.assertIn("en.a0.speaking.01.o03",dialog["recommended_prior_outcomes"])
+        self.assertIn("en.a0.listening.02.o02",dialog["recommended_prior_outcomes"])
+        self.assertIn("en.a0.writing.01.o01",form["recommended_prior_outcomes"])
+        self.assertIn("en.a0.listening.01.o01",form["recommended_prior_outcomes"])
+        self.assertEqual(dialog["hard_prerequisites"],[])
+        self.assertEqual(form["hard_prerequisites"],[])
 
     def test_reverse_reviews_cannot_mask_hard_edges_or_reuse_stale_pairs(self):
         policy={o["id"]:self.c.package.outcome(o["id"])["policy"] for o in self.c.package.outcomes()}

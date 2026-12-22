@@ -116,13 +116,17 @@ make test
 ```bash
 .venv/bin/python -m course.a0_lexical_audit --output reports/a0-lexical-access.json
 .venv/bin/python -m unittest discover -s course/tests -p 'test_a0_lexical_audit.py' -v
+.venv/bin/python -m unittest discover -s course/tests -p 'test_a0_editorial.py' -v
+.venv/bin/python -m unittest discover -s course/tests -p 'test_guided_lexical_catchup.py' -v
+.venv/bin/python -m unittest discover -s course/tests -p 'test_trajectory.py' -v
+.venv/bin/python -m course.compile_lexis --check
 .venv/bin/python -m unittest discover -s course/tests -p 'test_a0_pack_practice.py' -v
 .venv/bin/python -m unittest discover -s course/tests -p 'test_a0_model_transfer.py' -v
 .venv/bin/python -m unittest discover -s course/tests -p 'test_guided_skills.py' -v
 .venv/bin/python -m unittest discover -s course/tests -p 'test_guided_adaptation.py' -v
 ```
 
-Отчёт не содержит данных ученика или закрытых ключей. Сверить распределение путей, отсутствие осиротевших ID и отделение 72 составных чисел от 29 атомарных. В профиле проверить появление только реально предъявленных чисел; пропущенный пакет остаётся доступен в библиотеке, но не считается изученным. Через сутки после точной модельной экспозиции проверяется целевое выражение без дублирования прямых карточек и без зачёта самостоятельной речи. Эти проверки не заменяют реальный аудио/разговорный аудит и не доказывают освоение 478 значений.
+Отчёт не содержит данных ученика или закрытых ключей. Сверить распределение путей, отсутствие осиротевших ID и отделение 72 составных чисел от 29 атомарных. В разделе `lexical_program` отдельно сверить 300 канонических слов: 37 со связями к основному маршруту, 78 в прикреплённых необязательных пакетах, 185 в библиотеке; для каждого банка — тематические группы и их размеры. Не суммировать эти показатели как усвоение: лексика других навыков может не иметь связи с ID банка. В профильной сводке A0 `individual_introduction_records` = 406, `composed_number_records` = 72; необследованные записи не считаются неизвестными словами. В профиле проверить появление только реально предъявленных чисел; пропущенный пакет остаётся доступен в библиотеке, но не считается изученным. Через сутки после точной модельной экспозиции проверяется целевое выражение без дублирования прямых карточек и без зачёта самостоятельной речи. Эти проверки не заменяют реальный аудио/разговорный аудит и не доказывают освоение 478 значений.
 
 ## A0: смысловое извлечение и смена контекста повторения
 

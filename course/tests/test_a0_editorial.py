@@ -57,6 +57,29 @@ class A0EditorialTests(unittest.TestCase):
         self.assertIn("оба английских слова",patches["one_object.01"]["instruction"])
         self.assertIn("оба слова",patches["say_contrasts.04"]["instruction"])
 
+    def test_word_order_overview_and_receptive_instruction_are_distinct(self):
+        overview=load("content/a0/grammar/01.json")
+        examples=next(s["examples"] for s in overview["steps"] if s["type"]=="example")
+        self.assertIn("We like tea. — Мы любим чай.",examples)
+        self.assertFalse(any("She likes" in x for x in examples))
+        self.assertNotIn("It's raining",overview["reference_cards"][0]["text"])
+        self.assertNotIn("Commands normally",overview["reference_cards"][0]["text"])
+        patches=load("authoring/lessons/step_presentation.json")["steps"]
+        instruction=patches["recognize_actions.01"]["instruction"]
+        self.assertIn("повелительное наклонение",instruction)
+        self.assertIn("Read a book!",instruction)
+        self.assertIn("Present Simple",patches["people.05"]["instruction"])
+
+    def test_number_bank_and_household_bank_are_not_single_lessons(self):
+        numbers=load("content/a0/lexis/02-o01.json")
+        household=load("content/a0/lexis/03-o01.json")
+        self.assertEqual(sum(s["pos"]=="number" for s in numbers["senses"]),101)
+        self.assertIn("72 числа",numbers["instructions"])
+        self.assertIn("не 101 новое слово",numbers["limits"])
+        self.assertEqual(len(household["senses"]),151)
+        self.assertIn("бытовое расширение",household["title"])
+        self.assertIn("необязательные тематические пакеты",household["instructions"])
+
     def test_a0_primary_bank_inventory_and_diagnostic_pairs(self):
         manifest=load("manifest.json")
         materials=[m for m in manifest["materials"]

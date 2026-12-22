@@ -10,7 +10,7 @@ sys.path.insert(0,str(ROOT))
 from a0_lexical_audit import inventory
 from course_session import CourseSession
 from guided_contextual_recall import ContextualRecall,a0_model_recall_exclusions
-from guided_lexical_catchup import LexicalCatchup
+from guided_lexical_catchup import LexicalCatchup,lexical_coverage
 from guided_lexical_packs import GuidedLexicalPacks
 from guided_recipe_skills import cardinal_exposure_snapshot,COMPOSITION
 from guided_test_fixtures import complete_step_fixture
@@ -62,6 +62,39 @@ class A0LexicalAuditTests(unittest.TestCase):
             if row["introduction_path"]=="cardinal_composition":
                 self.assertEqual(len(row["composition_prerequisites"]),2)
                 self.assertEqual(row["cardinal_exposure_steps"],[])
+
+    def test_program_distinguishes_headwords_banks_and_optional_packs(self):
+        report=inventory(self.course)["lexical_program"]
+        self.assertEqual((report["canonical_headwords"],report["target_headwords"]),(300,300))
+        self.assertTrue(report["headword_budget_is_authored"])
+        self.assertFalse(report["independent_lexical_mastery_established"])
+        layers=report["layers"]
+        self.assertEqual({k:v["sense_records"] for k,v in layers.items()},
+            {"guided_route":50,"guided_number_atoms":29,"optional_lesson_extension":104,
+             "optional_library":223,"generative_number_family":72,"unmapped":0})
+        self.assertEqual({k:v["canonical_headwords"] for k,v in layers.items()},
+            {"guided_route":37,"guided_number_atoms":0,"optional_lesson_extension":78,
+             "optional_library":185,"generative_number_family":0,"unmapped":0})
+        bank=next(b for b in report["banks"] if b["outcome_id"]=="en.a0.lexis.03.o01")
+        self.assertEqual(bank["sense_records"],151)
+        self.assertEqual(bank["introduction_paths"]["guided_model"],17)
+        self.assertEqual(bank["introduction_paths"]["closing_pack"],33)
+        self.assertEqual(bank["introduction_paths"]["library_pack"],101)
+        self.assertEqual(sum(p["items_in_bank"] for p in bank["teaching_packs"]),134)
+        self.assertTrue(all(1<=p["items_in_bank"]<=p["total_pack_items"]<=5
+                            for p in bank["teaching_packs"]))
+
+    def test_coverage_separates_composition_from_individual_introduction(self):
+        numbers=cardinal_senses(self.course)
+        empty=lexical_coverage(self.course,[])["A0"]
+        self.assertEqual(empty["authored_senses"],478)
+        self.assertEqual(empty["individual_introduction_records"],406)
+        self.assertEqual(empty["composed_number_records"],72)
+        observed=lexical_coverage(self.course,[numbers[0]["id"],numbers[21]["id"]])["A0"]
+        self.assertEqual(observed["observed_individual_records"],1)
+        self.assertEqual(observed["unobserved_individual_records"],405)
+        self.assertEqual(observed["composed_number_records"],72)
+        self.assertFalse(observed["independent_mastery_established"])
 
     def _due_after_first_phase(self,profile="p"):
         p=self.session.guided_planner(profile)

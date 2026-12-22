@@ -7,8 +7,10 @@ acknowledged exposure; its existing profile/route/fingerprint checks apply.
 from datetime import datetime,timedelta
 if __package__:
     from .guided_lexical_packs import library_groups,load_all_packs
+    from .guided_templates import cardinal_senses
 else:
     from guided_lexical_packs import library_groups,load_all_packs
+    from guided_templates import cardinal_senses
 
 LEVELS=("A0","A1","A2","B1","B2","C1")
 COOLDOWN=timedelta(days=1)
@@ -32,21 +34,24 @@ CREATE INDEX IF NOT EXISTS guided_contextual_recall_history
  ON guided_contextual_recall(profile,sense_id,presented_at);
 """
 
-def eligible_order(candidates,history,now):
+def eligible_order(candidates,history,now,*,preferred=()):
     """Unseen first; rotate previously offered/skipped items after cooldown.
 
     Candidate triples are (manager, pack, last manual interaction or None).
-    Keep authoring order for ties; no inferred proficiency from a skip.
+    Prefer designated teaching packs among equally fresh offers. A skipped
+    pack never outranks an unseen offer or bypasses its cooldown; no inferred
+    proficiency from a skip.
     """
     ranked=[]
+    preferred=set(preferred)
     for i,(manager,pack,manual) in enumerate(candidates):
         dates=[datetime.fromisoformat(x) for x in
                (history.get(pack["id"]),manual) if x is not None]
         last=max(dates) if dates else None
         if last is not None and last+COOLDOWN>now:
             continue
-        ranked.append((last is not None,last or now,i,manager,pack))
-    return [(manager,pack) for _,_,_,manager,pack in sorted(ranked,key=lambda r:r[:3])]
+        ranked.append((last is not None,last or now,pack["id"] not in preferred,i,manager,pack))
+    return [(manager,pack) for _,_,_,_,manager,pack in sorted(ranked,key=lambda r:r[:4])]
 
 class LexicalCatchup:
     def __init__(self,planner,packs=None):
@@ -112,7 +117,11 @@ class LexicalCatchup:
                 row=rows.get(pack["id"],{})
                 manual=row.get("resolved_at") or row.get("presented_at")
                 candidates.append((manager,pack,manual))
-        ranked=eligible_order(candidates,history,self.store._now())
+        # A0's optional lesson extensions precede the broader library when
+        # both are fresh. Already offered packs still rotate normally.
+        preferred={pack["id"] for _,pack,_ in candidates
+                   if self.planner.plan.level=="A0" and pack["id"].startswith("a0.lex.")}
+        ranked=eligible_order(candidates,history,self.store._now(),preferred=preferred)
         for manager,pack in ranked:
             with self.store._transaction() as db:
                 if self._opening(db,lesson)!=opening or self._reserved(db,opening,kind="catchup"):
@@ -151,16 +160,32 @@ def lexical_coverage(course,exposed):
     for sid,target in course.targets.items():
         if target.get("kind")=="lexical_unit" and target.get("sense_id")==sid:
             by_outcome.setdefault(target["outcome_id"],set()).add(sid)
+    numbers=cardinal_senses(course) if "A0" in course.trajectory else {}
+    composed={s["id"] for n,s in numbers.items() if 20<n<100 and n%10}
     for level,phases in course.trajectory.items():
         rows=[]
         for phase in phases:
             ids=set().union(*(by_outcome.get(oid,set()) for oid in phase["outcomes"]))
             count=len(ids&exposed)
-            rows.append({"phase":phase["id"],"authored_senses":len(ids),
-                         "introduced_senses":count,"not_observed_senses":len(ids)-count})
+            row={"phase":phase["id"],"authored_senses":len(ids),
+                 "introduced_senses":count,"not_observed_senses":len(ids)-count}
+            if level=="A0":
+                # Preserve raw inventory counts, but provide an honest
+                # denominator for individual introduction. A composition
+                # record is not a missing word or a mastery observation.
+                eligible=ids-composed
+                row.update({"individual_introduction_records":len(eligible),
+                            "observed_individual_records":len(eligible&exposed),
+                            "unobserved_individual_records":len(eligible-exposed),
+                            "composed_number_records":len(ids&composed)})
+            rows.append(row)
         result[level]={"phases":rows,
                        "authored_senses":sum(r["authored_senses"] for r in rows),
                        "introduced_senses":sum(r["introduced_senses"] for r in rows),
                        "not_observed_senses":sum(r["not_observed_senses"] for r in rows),
                        "independent_mastery_established":False}
+        if level=="A0":
+            for key in ("individual_introduction_records","observed_individual_records",
+                        "unobserved_individual_records","composed_number_records"):
+                result[level][key]=sum(r[key] for r in rows)
     return result
