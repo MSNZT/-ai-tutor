@@ -50,7 +50,7 @@ class VocabularyUITests(unittest.TestCase):
         from contextlib import contextmanager,closing
         import sqlite3
         from types import SimpleNamespace
-        from unittest.mock import patch
+        from unittest.mock import Mock,patch
         class Store:
             def __init__(self,path):self.path=path
             @contextmanager
@@ -65,11 +65,13 @@ class VocabularyUITests(unittest.TestCase):
             now=datetime(2026,1,1,tzinfo=timezone.utc)
             words=[{"id":i,"expression":x,"translation":y,"introduced_at":now.isoformat()}
                    for i,x,y in (("a","hello","привет"),("b","bye","пока"))]
-            with patch("ui_vocabulary.open_session",return_value=SimpleNamespace(practice=store)), \
+            guard=Mock()
+            with patch("ui_vocabulary.open_session",return_value=SimpleNamespace(practice=store,require_mobile_a0_check_closed=guard)), \
                  patch("ui_vocabulary.active_profile",return_value="p"), \
                  patch("ui_vocabulary.vocabulary_for_session",return_value=words):
                 kw={"expected":"p","clock":lambda:now}
                 a=action(db,ROOT,"next",**kw)
+                guard.assert_called_once_with("p")
                 self.assertIn(a["card"]["prompt"],("hello","привет"))
                 b=action(db,ROOT,"skip",token=a["card"]["id"],**kw)
                 self.assertIn(b["card"]["prompt"],("bye","пока"))

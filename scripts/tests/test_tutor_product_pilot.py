@@ -321,12 +321,25 @@ class TutorPilotTests(unittest.TestCase):
             LessonPlanner(object(),"real-profile",replay_lesson="next")
 
     def test_replay_gate_accepts_only_completed_lesson(self):
-        data={"level":"A0","phases":[{"id":"p","lessons":[{"id":"done","status":"complete"},{"id":"new","status":"current"}]}]}
+        data={"level":"A0","profile":"learner","profiles":[{"id":"learner","study_level":"A0"}],
+              "a0_assessment":{"blocked_by_active_attempt":False},
+              "phases":[{"id":"p","lessons":[{"id":"done","status":"complete"},{"id":"new","status":"current"}]}]}
         with patch("course.ui_catalog.dashboard_for_session",return_value=data):
             self.assertEqual(completed_replay_lesson(object(),"A0","p","done")["id"],"done")
             for phase,lesson in (("p","new"),("p","missing"),("other","done"),(None,"done")):
                 with self.assertRaises(ValueError):
                     completed_replay_lesson(object(),"A0",phase,lesson)
+            data["a0_assessment"]["blocked_by_active_attempt"]=True
+            with self.assertRaises(ValueError):
+                completed_replay_lesson(object(),"A0","p","done")
+            data["a0_assessment"]["blocked_by_active_attempt"]=False
+            data["profiles"][0]["study_level"]="A1"
+            with self.assertRaises(ValueError):
+                completed_replay_lesson(object(),"A0","p","done")
+            data["profiles"][0]["study_level"]="A0"
+            data["profile"]=None
+            with self.assertRaises(ValueError):
+                completed_replay_lesson(object(),"A0","p","done")
 
 if __name__=="__main__":
     unittest.main()

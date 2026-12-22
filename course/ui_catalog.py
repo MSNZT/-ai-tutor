@@ -10,7 +10,7 @@ if __package__:
     from .guided_lexical_packs import load_all_packs,GuidedLexicalPacks,library_groups,LIBRARY_ID,LIBRARY_TITLE
     from .voice_practice import FORMATIVE_CAPABILITIES
     from .free_talk import available
-    from .ui_profiles import DEFAULT_PROFILE,list_profiles,mutate
+    from .ui_profiles import DEFAULT_PROFILE,list_profiles,mutate,active_profile
     from .session_lock import session_lock
 else:
     from course_session import CourseSession
@@ -23,7 +23,7 @@ else:
     from guided_lexical_packs import load_all_packs,GuidedLexicalPacks,library_groups,LIBRARY_ID,LIBRARY_TITLE
     from voice_practice import FORMATIVE_CAPABILITIES
     from free_talk import available
-    from ui_profiles import DEFAULT_PROFILE,list_profiles,mutate
+    from ui_profiles import DEFAULT_PROFILE,list_profiles,mutate,active_profile
     from session_lock import session_lock
 
 DB_NAME="course-llm-pedagogy-45.sqlite"  # Isolated comparison branch.
@@ -45,6 +45,19 @@ def change_profile(db,root,action,*,profile_id=None,name=None,level=None,fact_id
         mutate(session,action,profile_id=profile_id,name=name,level=level,fact_id=fact_id,text=text,share_cloud=share_cloud)
         # Reuse the validated course within this request, under the same lock.
         return dashboard_for_session(session,level=level if action=="logout" else None)
+
+def skip_pending_a0_check(db,root,*,expected,token):
+    """Explicit local skip; no provider consent, microphone or WAV required."""
+    if not isinstance(expected,str) or not expected:
+        raise ValueError("Выбери профиль.")
+    with session_lock(db):
+        # Closing an exposure must not depend even on loading a reviewed
+        # audio index or compiling the public dashboard.
+        session=open_session(db,root)
+        profile=active_profile(session,expected)
+        session.skip_pending_mobile_a0_check(profile,token)
+        return {"ok":True}
+
 
 def authored_levels(course,level):
     registry=route_registry(course)
@@ -179,11 +192,13 @@ def dashboard_for_session(session,*,level=None):
         assessment=public_a0_assessment(private)
         if any(p["id"]==profile and p["study_level"]=="A0" for p in profiles):
             assessment["remediation"]=a0_remediation(course,private,plans=a0_plans)
+    pending_token=session.pending_mobile_a0_close_token(profile) if profile is not None else None
     return {"memory":list_facts(session,profile),"version":course.version,"level":level,"available_levels":levels,"profile":profile,"profiles":profiles,
             "phase":phase,"totals":totals,"phases":phases,"current":active or {},
             "vocabulary":sorted(words.values(),key=lambda x:x["expression"].casefold()),
             "lexical_coverage":coverage,"learning":learning,
             "mastery_status":"not_validated",
+            "pending_a0_check":pending_token is not None,"pending_a0_check_token":pending_token,
             "diagnostic_pairs":sum(len(entry["outcomes"]) for entry in course.trajectory[level]),
             "a0_assessment":assessment}
 

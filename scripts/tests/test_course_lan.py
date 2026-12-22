@@ -114,6 +114,25 @@ class NetworkTests(unittest.TestCase):
             self.assertEqual(json.loads(self.request("/api/vocabulary/context",body)),{"card":None})
             self.assertEqual(action.call_args.kwargs,{"expected":"p","token":None,"answer":None})
 
+    def test_vocabulary_and_local_skip_serialized_with_worker(self):
+        vocab={"action":"next","profile_id":"p"}
+        skip={"profile_id":"p","token":"opaque"}
+        with patch("course.ui_vocabulary.action",return_value={"card":None}) as vocab_action, \
+                patch("course.ui_catalog.skip_pending_a0_check",return_value={"ok":True}) as skip_action, \
+                patch("course_lan.reviewed_a0_audio",side_effect=AssertionError("not needed")) as audio:
+            self.status(401,"/api/a0/skip-pending",skip,token=None)
+            self.status(400,"/api/vocabulary",vocab)
+            self.status(400,"/api/a0/skip-pending",skip)
+            vocab_action.assert_not_called()
+            skip_action.assert_not_called()
+            self.worker.running=False
+            self.status(400,"/api/a0/skip-pending",dict(skip,task_id="untrusted"))
+            skip_action.assert_not_called()
+            self.assertEqual(json.loads(self.request("/api/vocabulary",vocab)),{"card":None})
+            self.assertEqual(json.loads(self.request("/api/a0/skip-pending",skip)),{"ok":True})
+            self.assertEqual(skip_action.call_args.kwargs,{"expected":"p","token":"opaque"})
+            audio.assert_not_called()
+
     def test_only_built_svelte_client_is_public(self):
         self.assertIn(b"Svelte",self.request("/",token=None))
         self.assertIn(b"ready=true",self.request("/ui/assets/main-123.js",token=None))
@@ -263,6 +282,40 @@ class RemediationStartTests(unittest.TestCase):
             self.assertNotIn("--diagnostic",args)
             self.assertFalse(worker.running)
             self.assertIsNone(worker.spool)
+
+
+    def test_suspended_a0_check_blocks_all_training_even_on_other_level(self):
+        from unittest.mock import Mock
+        worker=Worker(ROOT,provider="local")
+        session=Mock()
+        session.require_mobile_a0_check_closed.side_effect=ValueError("pending check")
+        with patch("course_lan.open_session",return_value=session), \
+                patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A1"}])), \
+                patch("course_lan.authored_levels"),patch("course_lan.subprocess.Popen") as spawn:
+            for mode in ("lesson","talk","replay","remediation","pronunciation"):
+                with self.subTest(mode=mode),self.assertRaisesRegex(ValueError,"pending check"):
+                    worker.start({"mode":mode,"profile_id":"p","level":"A1"})
+            spawn.assert_not_called()
+            self.assertEqual(session.require_mobile_a0_check_closed.call_count,5)
+
+    def test_resume_diagnostic_does_not_require_check_closed(self):
+        from unittest.mock import Mock
+        worker=Worker(ROOT,provider="local")
+        session=Mock()
+        session.validate_mobile_a0_start.return_value={"status":"resume","modality":"text"}
+        session.require_mobile_a0_check_closed.side_effect=ValueError("pending check")
+        with patch("course_lan.open_session",return_value=session), \
+                patch("course_lan.reviewed_a0_audio",return_value=(None,None)), \
+                patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])), \
+                patch("course_lan.authored_levels"), \
+                patch("course_lan.subprocess.Popen",side_effect=RuntimeError("fixture spawn prevented")) as spawn:
+            with self.assertRaisesRegex(RuntimeError,"fixture spawn prevented"):
+                worker.start({"mode":"diagnostic","diagnostic_modality":"text","diagnostic_resume_token":"opaque","profile_id":"p","level":"A0"})
+            session.require_mobile_a0_check_closed.assert_not_called()
+            args=spawn.call_args.args[0]
+            self.assertIn("--diagnostic",args)
+            self.assertEqual(args[args.index("--diagnostic-resume-token")+1],"opaque")
+            session.validate_mobile_a0_start.assert_called_once_with("p",expected_modality="text",resume_token="opaque")
 
 
 class ShutdownTests(unittest.TestCase):

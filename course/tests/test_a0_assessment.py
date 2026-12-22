@@ -246,6 +246,47 @@ class A0AssessmentTests(unittest.TestCase):
         self.assertIn(self.first,self.snapshot()["review_outcomes"])
         self.assertFalse(row["paired_candidate"])
 
+    def test_local_skip_is_profile_scoped_versioned_and_never_graded(self):
+        from unittest.mock import patch
+        a=self.s.diagnostics.present("p",self.first,"initial")
+        self.s.diagnostics.present("other",self.first,"initial")
+        token=self.s.pending_mobile_a0_close_token("p")
+        other_token=self.s.pending_mobile_a0_close_token("other")
+        self.assertNotEqual(token,a["attempt_id"])
+        self.assertNotEqual(token,other_token)
+        self.assertEqual(self.s.validate_mobile_a0_start("p",expected_modality="text",resume_token=token)["status"],"resume")
+        for stale in (None,other_token):
+            with self.assertRaises(ValueError):
+                self.s.validate_mobile_a0_start("p",expected_modality="text",resume_token=stale)
+        with self.assertRaises(ValueError):
+            self.s.skip_pending_mobile_a0_check("p",other_token)
+        with self.assertRaisesRegex(ValueError,"независимой проверке"):
+            self.s.require_mobile_a0_check_closed("p")
+        # No readiness check, audio adapter or provider is needed for skip.
+        with patch.object(self.s.diagnostics,"readiness",side_effect=AssertionError("not needed")):
+            self.s.skip_pending_mobile_a0_check("p",token)
+        self.assertIsNone(self.s.pending_mobile_a0_close_token("p"))
+        self.s.require_mobile_a0_check_closed("p")
+        self.assertTrue(self.s.pending_mobile_a0_check("other"))
+        self.assertEqual(self.s.pending_mobile_a0_close_token("other"),other_token)
+        row=self.row(self.snapshot(),self.first)
+        self.assertEqual(row["initial"]["state"],"ungraded")
+        self.assertTrue(row["fresh_check_required"])
+        self.assertFalse(row["language_gap"])
+        self.assertFalse(row["paired_candidate"])
+        self.s.diagnostics.present("p",self.second,"initial")
+        newer=self.s.pending_mobile_a0_close_token("p")
+        self.assertNotEqual(token,newer)
+        with self.assertRaises(ValueError):
+            self.s.skip_pending_mobile_a0_check("p",token)
+        self.assertEqual(self.s.pending_mobile_a0_close_token("p"),newer)
+        with self.assertRaises(ValueError):
+            self.s.validate_mobile_a0_start("p",expected_modality="text",resume_token=token)
+        self.assertEqual(self.s.validate_mobile_a0_start("p",expected_modality="text",resume_token=newer)["status"],"resume")
+        self.s.skip_pending_mobile_a0_check("p",newer)
+        self.s.skip_pending_mobile_a0_check("other",other_token)
+        self.assertFalse(self.s.pending_mobile_a0_check("other"))
+
     def test_mobile_check_route_resume_skip_and_private_dimensions(self):
         self.assertIsNone(self.s.begin_mobile_a0_check("p"))
         self.complete_first_phase()

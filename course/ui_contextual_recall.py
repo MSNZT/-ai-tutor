@@ -55,6 +55,7 @@ def action(db,root,kind,*,expected,token=None,answer=None,clock=None):
     with session_lock(db):
         session=open_session(db,root)
         profile=active_profile(session,expected)
+        session.require_mobile_a0_check_closed(profile)
         store=session.practice
         course=store.course
         keys=_keys(course)

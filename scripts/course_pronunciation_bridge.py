@@ -94,6 +94,7 @@ def main():
             with session_lock(db):
                 session=open_session(db,ROOT/"course")
                 profile=active_profile(session,args.profile_id)
+                session.require_mobile_a0_check_closed(profile)
                 store=session.practice
                 with store._connection() as con:
                     con.executescript(SCHEMA)

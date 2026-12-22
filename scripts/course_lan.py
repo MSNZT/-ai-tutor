@@ -28,7 +28,7 @@ from course.ui_catalog import public_dashboard,change_profile,open_session,autho
 from course.ui_profiles import list_profiles
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
-START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality"})
+START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality","diagnostic_resume_token"})
 
 
 def strict_json(raw):
@@ -117,25 +117,18 @@ class Worker:
                 from course.a0_assessment import MOBILE_MODALITIES
                 if level!="A0":
                     raise ValueError("Независимая проверка доступна только на A0.")
-                mobile=session.a0_assessment(profile)["mobile_executor"]
-                if mobile["status"] not in ("ready","resume"):
-                    raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
-                modality=mobile["modality"]
-                expected=opts.get("diagnostic_modality",modality)
-                if not isinstance(expected,str) or expected not in MOBILE_MODALITIES or expected!=modality:
+                expected=opts.get("diagnostic_modality")
+                if "diagnostic_modality" in opts and (not isinstance(expected,str) or expected not in MOBILE_MODALITIES):
                     raise ValueError("Тип проверки изменился. Обнови прогресс.")
-            elif "diagnostic_modality" in opts:
+                mobile=session.validate_mobile_a0_start(profile,expected_modality=expected,
+                                                        resume_token=opts.get("diagnostic_resume_token"))
+                modality=mobile["modality"]
+            elif "diagnostic_modality" in opts or "diagnostic_resume_token" in opts:
                 raise ValueError("Invalid diagnostic selection")
-            elif level=="A0" and mode!="replay":
-                # Do not train during a suspended mobile check. Other
-                # externally started forms/modalities retain their own
-                # existing lifecycle; the mobile executor cannot close them.
-                from course.a0_assessment import MOBILE_MODALITIES, PRACTICE_ONLY
-                if any(row["completed_at"] is None and row["form_attempt_id"] is None
-                       and row["outcome"].startswith("en.a0.") and row["outcome"] not in PRACTICE_ONLY
-                       and session.catalog.public_task(row["task"])["modality"] in MOBILE_MODALITIES
-                       for row in session.diagnostics.observation_snapshot(profile)):
-                    raise ValueError("Сначала заверши активную независимую проверку.")
+            else:
+                # Fast admission check; the child revalidates under the
+                # cross-process session lock before presenting any content.
+                session.require_mobile_a0_check_closed(profile)
             if mode=="replay":
                 completed_replay_lesson(session,level,opts.get("replay_phase"),opts.get("replay_lesson"))
             elif mode=="remediation":
@@ -157,7 +150,10 @@ class Worker:
             if opts.get("confirm") is True:args.append("--confirm")
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
-            if mode=="diagnostic":args.extend(["--diagnostic","--diagnostic-modality",modality])
+            if mode=="diagnostic":
+                args.extend(["--diagnostic","--diagnostic-modality",modality])
+                if mobile["status"]=="resume":
+                    args.extend(["--diagnostic-resume-token",opts["diagnostic_resume_token"]])
             if mode in ("replay","remediation"):
                 args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
                 if mode=="remediation":args.append("--remediation")
@@ -488,7 +484,23 @@ class Handler(BaseHTTPRequestHandler):
                     if not isinstance(msg,dict) or set(msg)-{"action","profile_id","card_id","rating"}:raise ValueError("Invalid vocabulary request")
                     from course.ui_vocabulary import action
                     db=ROOT/"data"/DB_NAME
-                    return self.reply(200,action(db,ROOT/"course",msg.get("action"),expected=msg.get("profile_id"),token=msg.get("card_id"),rating=msg.get("rating")))
+                    # Like contextual recall, serialize with start(), including
+                    # the interval before the child acquires the session lock.
+                    with w.condition:
+                        if w.running:raise ValueError("Сначала заверши текущее занятие.")
+                        result=action(db,ROOT/"course",msg.get("action"),expected=msg.get("profile_id"),
+                                      token=msg.get("card_id"),rating=msg.get("rating"))
+                    return self.reply(200,result)
+                if path=="/api/a0/skip-pending":
+                    msg=strict_json(self.body(4096))
+                    if not isinstance(msg,dict) or set(msg)!={"profile_id","token"}:
+                        raise ValueError("Invalid A0 skip request")
+                    from course.ui_catalog import skip_pending_a0_check
+                    with w.condition:
+                        if w.running:raise ValueError("Сначала заверши текущее занятие.")
+                        result=skip_pending_a0_check(ROOT/"data"/DB_NAME,ROOT/"course",
+                                                     expected=msg["profile_id"],token=msg["token"])
+                    return self.reply(200,result)
                 if path=="/api/profile":
                     msg=strict_json(self.body(65536))
                     if not isinstance(msg,dict) or set(msg)-{"action","profile_id","name","level","fact_id","text","share_cloud"}:raise ValueError("Invalid profile request")

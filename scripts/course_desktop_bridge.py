@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--tts-socket",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--tts-lease",help=argparse.SUPPRESS)
     parser.add_argument("--diagnostic-modality",choices=("text","hear","hear_action","say","hear_say","dialogue"))
+    parser.add_argument("--diagnostic-resume-token",help=argparse.SUPPRESS)
     parser.add_argument("--diagnostic",action="store_true",help="Independent written, receptive or spoken-content A0 check")
     parser.add_argument("--free-talk",action="store_true",help="Ungraded A0/A1/A2/B1/B2/C1 conversation using completed lesson topics")
     parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
@@ -51,6 +52,8 @@ def main():
         parser.error("Resident TTS requires a real LAN SuperTonic session")
     if args.beta_cache_tutor_tts and (args.beta_run_dir is None or args.remote_spool is None):
         parser.error("Synthetic remote run required for TTS cache")
+    if args.diagnostic_resume_token is not None and not args.diagnostic:
+        parser.error("Resume token requires independent A0 diagnostic")
     if args.diagnostic and (args.level!="A0" or args.free_talk or args.replay_phase or args.replay_lesson or args.beta_run_dir is not None):
         parser.error("Independent mobile diagnostic requires A0 outside replay/free talk/beta")
     if args.free_talk and args.level not in ("A0","A1","A2","B1","B2","C1"):
@@ -143,6 +146,19 @@ def main():
                     raise ValueError("Unexpected beta profile")
             else:
                 profile=active_profile(session,args.profile_id)
+                if args.profile_id is not None:
+                    _,rows=list_profiles(session)
+                    if not any(r["id"]==profile and r["study_level"]==args.level for r in rows):
+                        raise ValueError("Уровень изменился. Обнови экран.")
+            if not args.diagnostic:
+                session.require_mobile_a0_check_closed(profile)
+            elif args.profile_id is not None or args.diagnostic_resume_token is not None:
+                # The LAN child owns the session lock now. A request to
+                # resume an item that has been skipped must not open another.
+                if session.pending_mobile_a0_close_token(profile)!=args.diagnostic_resume_token:
+                    raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
+                # The diagnostic runner will recalculate modality/readiness
+                # once, at actual presentation, while this lock is held.
             if args.replay_lesson:
                 from course.ui_catalog import completed_replay_lesson,completed_remediation_lesson
                 import tempfile

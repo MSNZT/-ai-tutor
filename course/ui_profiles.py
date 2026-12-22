@@ -121,6 +121,17 @@ def mutate(session,action,*,profile_id=None,name=None,level=None,fact_id=None,te
                 raise ValueError("Профиль не найден.")
         session.delete_profile(profile_id,remove_ui_profile=True)
         return
+    if action=="set_level":
+        current=active_profile(session,profile_id)
+        if profile_id!=current:
+            raise ValueError("Профиль изменился. Обнови экран.")
+        if level not in ("A0","A1","A2","B1","B2","C1"):
+            raise ValueError("Выбери учебный уровень.")
+        # Always permit return to A0 (including older profiles which already
+        # switched away). Other profiles, logout and read-only views remain
+        # available. The pending check is never silently discarded.
+        if level!="A0":
+            session.require_mobile_a0_check_closed(current)
     with session.practice._transaction() as db:
         if action=="create":
             pid="profile-"+uuid.uuid4().hex

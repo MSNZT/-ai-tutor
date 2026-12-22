@@ -79,6 +79,8 @@ def action(db,root,kind,*,expected,token=None,rating=None,clock=None,engine=None
     with session_lock(db):
         session=open_session(db,root)
         profile=active_profile(session,expected)
+        if kind!="export":
+            session.require_mobile_a0_check_closed(profile)
         words=vocabulary_for_session(session,profile)
         if kind=="export":return {"tsv":export_tsv(words),"count":len(words)}
         engine=engine or backend()

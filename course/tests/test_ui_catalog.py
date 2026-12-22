@@ -185,6 +185,58 @@ class UIContractTests(unittest.TestCase):
             self.assertEqual(public_dashboard(db,ROOT)["level"],"A2")
             self.assertEqual(change_profile(db,ROOT,"select",profile_id=DEFAULT_PROFILE)["level"],"A0")
 
+    def test_suspended_check_blocks_training_but_not_profile_recovery(self):
+        from ui_vocabulary import action as vocab
+        from ui_contextual_recall import action as context
+        from ui_catalog import skip_pending_a0_check
+        from course.ui_pronunciation import action as pronunciation
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
+            session=CourseSession(db,ROOT,allow_draft=True,capabilities=("written_response",))
+            oid=session.practice.course.trajectory["A0"][0]["outcomes"][0]
+            attempt=session.diagnostics.present(DEFAULT_PROFILE,oid,"initial")
+            dash=public_dashboard(db,ROOT)
+            token=dash["pending_a0_check_token"]
+            self.assertTrue(dash["pending_a0_check"])
+            self.assertNotEqual(token,attempt["attempt_id"])
+            self.assertNotIn(attempt["task"]["id"],str(dash["a0_assessment"]))
+            for kind in ("next","reveal","rate","skip"):
+                with self.assertRaisesRegex(ValueError,"независимой проверке"):
+                    vocab(db,ROOT,kind,expected=DEFAULT_PROFILE,token="fixture",rating="good")
+            for kind in ("next","answer","skip"):
+                fields={} if kind=="next" else {"token":"manual/fixture"}
+                if kind=="answer":fields["answer"]="hello"
+                with self.assertRaisesRegex(ValueError,"независимой проверке"):
+                    context(db,ROOT,kind,expected=DEFAULT_PROFILE,**fields)
+            with self.assertRaisesRegex(ValueError,"независимой проверке"):
+                pronunciation(db,ROOT,"start",expected=DEFAULT_PROFILE,unit_id="fixture")
+            with self.assertRaisesRegex(ValueError,"независимой проверке"):
+                change_profile(db,ROOT,"set_level",profile_id=DEFAULT_PROFILE,level="A1")
+            # Reproduce an older profile which had switched away before
+            # this guard existed. It must still be able to return to A0.
+            with sqlite3.connect(db) as con:
+                con.execute("UPDATE ui_profiles SET study_level='A1' WHERE id=?",(DEFAULT_PROFILE,))
+            old=public_dashboard(db,ROOT)
+            self.assertEqual(old["level"],"A1")
+            self.assertTrue(old["pending_a0_check"])
+            self.assertEqual(old["pending_a0_check_token"],token)
+            self.assertTrue(change_profile(db,ROOT,"set_level",profile_id=DEFAULT_PROFILE,level="A0")["pending_a0_check"])
+            other=change_profile(db,ROOT,"create",name="Other",level="A1")
+            self.assertFalse(other["pending_a0_check"])
+            with self.assertRaises(ValueError):
+                skip_pending_a0_check(db,ROOT,expected=DEFAULT_PROFILE,token=token)
+            with self.assertRaises(ValueError):
+                skip_pending_a0_check(db,ROOT,expected=other["profile"],token=token)
+            change_profile(db,ROOT,"select",profile_id=DEFAULT_PROFILE)
+            self.assertEqual(skip_pending_a0_check(db,ROOT,expected=DEFAULT_PROFILE,token=token),{"ok":True})
+            closed=public_dashboard(db,ROOT)
+            self.assertFalse(closed["pending_a0_check"])
+            self.assertIsNone(closed["pending_a0_check_token"])
+            self.assertEqual(closed["a0_assessment"]["totals"]["initial_candidates"],0)
+            self.assertEqual(closed["a0_assessment"]["totals"]["language_gaps"],0)
+            self.assertEqual(change_profile(db,ROOT,"set_level",profile_id=DEFAULT_PROFILE,level="A1")["level"],"A1")
+
     def test_existing_profile_schema_migrates_without_reset(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"

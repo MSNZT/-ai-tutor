@@ -15,7 +15,7 @@ const descriptions:Record<string,string>={A0:'С нуля',A1:'Начальны�
 <h2>{p.name}</h2><small>Английский · {p.study_level}</small>
 {#if onboarding}<button class="primary wide" disabled={app.busy} onclick={()=>app.profileAction('select',p.id)}>Продолжить</button>
 {:else}
-{#if app.dashboard?.profile===p.id}<select class="field" aria-label="Учебный уровень" value={p.study_level} disabled={app.busy} onchange={e=>app.profileAction('set_level',p.id,undefined,e.currentTarget.value)}>{#each levels as l}<option value={l}>{l}</option>{/each}</select><ProfileMemory {app} profileId={p.id} preferredName={p.preferred_name}/>{/if}
+{#if app.dashboard?.profile===p.id}<select class="field" aria-label="Учебный уровень" value={p.study_level} disabled={app.busy} onchange={e=>app.profileAction('set_level',p.id,undefined,e.currentTarget.value)}>{#each levels as l}<option value={l} disabled={app.dashboard?.pending_a0_check===true&&l!=='A0'}>{l}</option>{/each}</select>{#if app.dashboard?.pending_a0_check}<p>Смена уровня доступна после завершения или пропуска открытой независимой проверки A0. На A0 можно вернуться сейчас.</p>{/if}<ProfileMemory {app} profileId={p.id} preferredName={p.preferred_name}/>{/if}
 <button class="wide" disabled={app.busy} onclick={()=>app.profileAction(app.dashboard?.profile===p.id?'logout':'select',p.id)}>{app.dashboard?.profile===p.id?'Выйти':'Выбрать'}</button>
 <button class="wide" onclick={()=>{editing=editing===p.id?null:p.id;rename=p.name}}>Переименовать</button>
 {#if editing===p.id}<input class="field" aria-label="Имя профиля" maxlength="60" bind:value={rename}/><button class="wide" disabled={app.busy||!rename.trim()} onclick={async()=>{await app.profileAction('rename',p.id,rename);editing=null}}>Сохранить имя</button>{/if}

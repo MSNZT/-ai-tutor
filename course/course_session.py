@@ -5,6 +5,7 @@ same SQLite file and serialized write transactions. Existing separate databases
 are not silently copied or merged. Legacy APIs remain available independently.
 """
 from pathlib import Path
+from hashlib import sha256
 if __package__:
     from .learning import PracticeCourse
     from .multimodal_practice import MultimodalPracticeStore
@@ -39,6 +40,63 @@ class CourseSession:
         return LessonPlanner(self.practice,profile,level=level,phase=phase)
     def next_action(self,profile,level,domain=None,**session_options):
         return self.model.next_action(profile,level,domain,**session_options)
+    def _pending_mobile_a0_attempt(self,profile):
+        """A resumable standalone A0 check belongs to a profile, not a UI level.
+
+        Do not lock training because of legacy exam forms or diagnostics
+        that this client cannot resume. No audio capability is needed to
+        identify an exposed task; a broken adapter must not bypass the guard.
+        """
+        if __package__:
+            from .a0_assessment import MOBILE_MODALITIES,PRACTICE_ONLY
+        else:
+            from a0_assessment import MOBILE_MODALITIES,PRACTICE_ONLY
+        profile_ok(profile)
+        return next((row for row in self.diagnostics.observation_snapshot(profile)
+                     if row["completed_at"] is None and row["form_attempt_id"] is None
+                     and row["outcome"].startswith("en.a0.") and row["outcome"] not in PRACTICE_ONLY
+                     and self.catalog.public_task(row["task"])["modality"] in MOBILE_MODALITIES),None)
+    def pending_mobile_a0_check(self,profile):
+        return self._pending_mobile_a0_attempt(profile) is not None
+    @staticmethod
+    def _a0_close_token(attempt_id):
+        # Opaque freshness token, not a task ID and not authorization.
+        return sha256(("a0-skip:"+attempt_id).encode("utf-8")).hexdigest()
+    def pending_mobile_a0_close_token(self,profile):
+        attempt=self._pending_mobile_a0_attempt(profile)
+        return self._a0_close_token(attempt["id"]) if attempt is not None else None
+    def skip_pending_mobile_a0_check(self,profile,expected_token):
+        """Close ONLY the exposed standalone item, without a model or audio.
+
+        The trusted UI caller holds the session lock and checks active profile.
+        A stale request cannot consume a new item. Skipping remains ungraded
+        and never restores the already spent exposure.
+        """
+        attempt=self._pending_mobile_a0_attempt(profile)
+        if (attempt is None or not isinstance(expected_token,str)
+                or expected_token!=self._a0_close_token(attempt["id"])):
+            raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
+        self.diagnostics.skip_standalone(profile,attempt["id"],assisted=True)
+    def require_mobile_a0_check_closed(self,profile):
+        """Caller holds the session lock when starting or mutating training."""
+        if self.pending_mobile_a0_check(profile):
+            raise ValueError("Сначала вернись к независимой проверке A0 и заверши или пропусти её.")
+    def validate_mobile_a0_start(self,profile,*,expected_modality=None,resume_token=None):
+        """Revalidate a UI start, so an old Resume cannot spend another item."""
+        mobile=self.a0_assessment(profile)["mobile_executor"]
+        if mobile["status"] not in ("ready","resume"):
+            raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
+        if expected_modality is not None and mobile["modality"]!=expected_modality:
+            raise ValueError("Тип проверки изменился. Обнови прогресс.")
+        if mobile["status"]=="resume":
+            # Use the exact attempt chosen by the executable read model.
+            # The opaque token is identical to the UI's explicit-close token.
+            if (not isinstance(resume_token,str)
+                    or resume_token!=self._a0_close_token(mobile["attempt_id"])):
+                raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
+        elif resume_token is not None:
+            raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
+        return mobile
     def a0_assessment(self,profile,*,phase_progress=None,active_practice=None):
         """Readiness for independent A0 checks, not a promotion decision."""
         if __package__:

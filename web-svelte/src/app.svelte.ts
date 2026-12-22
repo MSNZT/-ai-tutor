@@ -15,12 +15,22 @@ export class AppModel{
   async pair(code:string){if(!/^\d{6}$/.test(code.trim())){this.error('Введи шесть цифр.');return}if(this.busy)return;this.busy=true;try{const r=await this.api.json<{token:string}>('/api/pair',{method:'POST',body:{code:code.trim()}});this.token=r.token;sessionStorage.setItem('tutorToken',this.token);this.page='home';await this.refresh()}catch(e){this.error(message(e))}finally{this.busy=false}}
   async refresh(){if(!this.token)return;const rev=++this.revision;try{const status=await this.api.json<SessionStatus>('/api/session');if(rev!==this.revision)return;this.server=status;const dashboard=await this.api.json<Dashboard>('/api/dashboard');if(rev===this.revision)this.dashboard=dashboard}catch(e){this.error(message(e))}}
   async recover(){if(this.session.running||this.session.starting||this.recovering||!this.server?.running)return;const old=this.server;if(!confirm('Завершить занятие, которое уже запущено на Mac? Сохранённые ответы останутся в учебной базе.'))return;this.recovering=true;try{await this.api.send('/api/command',{method:'POST',body:{action:'finish',generation:old.generation}});await this.api.send('/api/events?generation='+old.generation+'&after='+old.seq)}catch(e){this.error(message(e))}finally{this.recovering=false;await this.refresh()}}
-  async start(mode='lesson',options?:StartOptions){if(this.session.running||this.session.starting||this.recovering||!this.server||this.server.running)return;
-    if(!this.dashboard?.profile){this.navigate('profiles');return}if(mode!=='pronunciation'&&this.server.requires_transcript_consent&&!this.prefs.share_transcript){this.navigate('settings');this.error('Разреши передачу текста урока для настроенного на Mac облачного репетитора.');return}
+  private returnToPendingCheck(){if(!this.dashboard?.pending_a0_check)return false;this.navigate(this.dashboard.level==='A0'?'progress':'profiles');this.error('Сначала вернись к независимой проверке A0 и заверши или пропусти её.');return true}
+  async skipPendingA0Check(){
+    const profile=this.dashboard?.profile,token=this.dashboard?.pending_a0_check_token;
+    if(!profile||!token||this.busy||this.session.running||this.session.starting||this.recovering||!this.server||this.server.running)return;
+    if(!confirm('Пропустить открытую независимую проверку? Предъявленный вариант будет закрыт без оценки, повторная самостоятельная проверка потребует нового задания.'))return;
+    this.busy=true;++this.revision;
+    try{await this.api.json<{ok:boolean}>('/api/a0/skip-pending',{method:'POST',body:{profile_id:profile,token}});this.lastSession=null;this.lastRemediation=null;await this.refresh();this.page=this.dashboard?.level==='A0'?'progress':'home'}
+    catch(e){this.error(message(e));await this.refresh()}finally{this.busy=false}
+  }
+  async start(mode='lesson',options?:StartOptions){if(this.busy||this.session.running||this.session.starting||this.recovering||!this.server||this.server.running)return;
+    if(!this.dashboard?.profile){this.navigate('profiles');return}if(mode!=='diagnostic'&&this.returnToPendingCheck())return;if(mode!=='pronunciation'&&this.server.requires_transcript_consent&&!this.prefs.share_transcript){this.navigate('settings');this.error('Разреши передачу текста урока для настроенного на Mac облачного репетитора.');return}
     if(mode==='diagnostic'){
-      const modality=this.dashboard.a0_assessment?.mobile_executor?.modality;
-      if(!modality){this.error('Обнови экран прогресса.');return}
-      options={...options,diagnostic_modality:modality};
+      const mobile=this.dashboard.a0_assessment?.mobile_executor;
+      const resumeToken=mobile?.status==='resume'?this.dashboard.pending_a0_check_token:undefined;
+      if(!mobile?.modality||(mobile.status==='resume'&&!resumeToken)){this.error('Обнови экран прогресса.');await this.refresh();return}
+      options={...options,diagnostic_modality:mobile.modality,diagnostic_resume_token:resumeToken||undefined};
     }
     this.lastRemediation=null;
     try{await this.session.start(mode,this.dashboard.profile,this.dashboard.level,options);this.lastSession=null}catch(e){this.error(message(e));await this.refresh()}}
@@ -28,7 +38,7 @@ export class AppModel{
   async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null;this.contextReview=null;this.lastRemediation=null;if(action==='create'||action==='select'){this.profileChosen=true;localStorage.setItem('tutorProfileChosen','yes');this.page='home'}else if(action==='logout'||!this.dashboard.profile){this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')}}catch(e){this.error(message(e))}finally{this.busy=false}}
   async contextAction(action:'next'|'answer'|'skip',card_id?:string,answer?:string){
     const profile=this.dashboard?.profile,token=this.token,page=this.page;
-    if(this.busy||!profile||this.session.running||this.session.starting)return false;
+    if(this.busy||!profile||this.session.running||this.session.starting||this.returnToPendingCheck())return false;
     this.busy=true;
     try{
       const data=await this.api.json<ContextReview>('/api/vocabulary/context',{method:'POST',body:{action,profile_id:profile,card_id,answer}});
@@ -37,6 +47,6 @@ export class AppModel{
       return data.feedback?.status!=='invalid_input';
     }catch(e){this.error(message(e));return false}finally{this.busy=false}
   }
-  async reviewAction(action:string,card_id?:string,rating?:string){if(this.busy||!this.dashboard?.profile)return;this.busy=true;try{this.review=await this.api.json<Review>('/api/vocabulary',{method:'POST',body:{action,profile_id:this.dashboard.profile,card_id,rating}});this.page='review'}catch(e){this.error(message(e))}finally{this.busy=false}}
+  async reviewAction(action:string,card_id?:string,rating?:string){if(this.busy||!this.dashboard?.profile||this.returnToPendingCheck())return;this.busy=true;try{this.review=await this.api.json<Review>('/api/vocabulary',{method:'POST',body:{action,profile_id:this.dashboard.profile,card_id,rating}});this.page='review'}catch(e){this.error(message(e))}finally{this.busy=false}}
   async exportWords(){if(!this.dashboard?.profile)return;try{const data=await this.api.json<{tsv:string}>('/api/vocabulary',{method:'POST',body:{action:'export',profile_id:this.dashboard.profile}});const url=URL.createObjectURL(new Blob([data.tsv],{type:'text/tab-separated-values;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='ai-tutor-anki.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){this.error(message(e))}}
 }

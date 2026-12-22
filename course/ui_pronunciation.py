@@ -168,6 +168,8 @@ def action(db,root,kind,*,expected,unit_id=None,token=None,mode=None,clock=None)
     with session_lock(db):
         session=open_session(db,root)
         profile=active_profile(session,expected)
+        if kind in ("start","complete"):
+            session.require_mobile_a0_check_closed(profile)
         store=session.practice
         with store._connection() as con:
             con.executescript(SCHEMA)
