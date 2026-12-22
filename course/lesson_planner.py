@@ -1002,7 +1002,7 @@ class LessonPlanner:
         binding=self.conversation_bindings.get(step_id)
         components=binding.components if binding else ()
         result=grade_conversation(self.store,step,turns,evaluate,level=self.plan.level,components=components)
-        if result["accepted"] or draft and result.get("evaluation_status")=="evaluated":
+        if result["accepted"] or draft and result.get("evaluation_status") in ("evaluated","uncertain"):
             with self.store._transaction() as db:
                 current=self._pending_step(db,step_id)
                 if self._dialogue_draft(db,current)!=draft:
@@ -1019,6 +1019,9 @@ class LessonPlanner:
                 elif draft:
                     # Rehearse from the first missing component's turn. The
                     # prefix is provisional, not completion or mastery.
+                    # A semantic uncertainty needs a neutral clarification,
+                    # not a negative observation or a hint. Invalid provider
+                    # evidence takes the other path: keep the complete draft.
                     missing=[c.turn-1 for c in components if result["ratings"].get(c.id)!="demonstrated"]
                     keep=min(missing,default=0)
                     self._trim_dialogue_draft(db,step_id,keep)

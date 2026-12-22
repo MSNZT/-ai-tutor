@@ -739,10 +739,10 @@ class GuidedDesktopLesson:
 
     def conversation_step(self,lesson,step):
         if __package__:
-            from .guided_conversation import public_turns,conversation_stimulus
+            from .guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement
             from .voice_practice import role_reply
         else:
-            from guided_conversation import public_turns,conversation_stimulus
+            from guided_conversation import public_turns,conversation_stimulus,clear_turn_conflict,confusion_statement
             from voice_practice import role_reply
         h=self.host
         self.begin_step(step["id"])
@@ -780,6 +780,8 @@ class GuidedDesktopLesson:
                 try:
                     reply=role_reply(h.evaluate,task,role,public_turns(turns),level=h.level,
                                     min_learner_turns=step["min_turns"],max_learner_turns=step["max_turns"])
+                except SessionControl:
+                    raise
                 except Exception:
                     return self.pending("Не удалось продолжить диалог. Попробуем позже.")
                 if reply["status"]=="finish":
@@ -827,9 +829,7 @@ class GuidedDesktopLesson:
                 binding=self.planner.conversation_bindings.get(step["id"])
                 expected_repair=bool(binding and any(c.turn==index+1 and c.check=="confusion_statement"
                                                     for c in binding.components))
-                role_answer=expected_repair and not russian and spoken_equivalent(text) in (
-                    "i don't understand","i do not understand","sorry i don't understand",
-                    "sorry i do not understand")
+                role_answer=expected_repair and not russian and confusion_statement(text)
                 if not role_answer and (russian or (intent=="help" and h.level=="A0") or possible_dialogue_request(text)):
                     # A Cyrillic ASR hypothesis may be an English answer in
                     # transliteration. Ask the same support provider to
@@ -841,6 +841,14 @@ class GuidedDesktopLesson:
                         provisional_speech=provisional)
                     if answer is None:
                         h.emit("notice",text="Не удалось понять реплику. Повтори или задай вопрос текстом.")
+                    continue
+                conflict=clear_turn_conflict(step,binding.components if binding else (),index,text,h.level)
+                if conflict is not None:
+                    # Do not let a fixed interlocutor "answer" an unrelated
+                    # utterance. This is a targeted hint, not a scored error.
+                    self.mark_assisted()
+                    self.say(conflict.retry_ru)
+                    self.say(cue)
                     continue
                 if resumable:
                     self.planner.save_dialogue_turn(step["id"],index,cue=cue,text=text,confirmed=True,
@@ -864,12 +872,12 @@ class GuidedDesktopLesson:
             return self.complete_step(step,"Верно! "+feedback if feedback else "Верно! Ты справился с диалогом.")
         # A targeted remedial instruction is real assistance. A pause or
         # retry after unavailable grading, on the other hand, is not.
-        if result.get("resume_turn") is not None:
+        if result.get("resume_turn") is not None and result.get("evaluation_status")=="evaluated":
             self.mark_assisted()
         h.emit("feedback",text=feedback)
         self.say(feedback)
         if result.get("resume_turn") is not None:
-            return self.pending("Вернёмся к вопросу "+str(result["resume_turn"])+". Остальные подтверждённые реплики до него сохранены.")
+            return self.pending("Продолжим с реплики "+str(result["resume_turn"])+". Подтверждённые реплики до неё сохранены.")
         if resumable and result.get("evaluation_status") in ("unavailable","invalid_output"):
             return self.pending("Ответы сохранены. Проверим их в следующий раз, повторять разговор не нужно.")
         return self.pending("Цель диалога пока не подтверждена. Вернёмся к этой ситуации позже.")

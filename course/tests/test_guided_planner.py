@@ -1979,6 +1979,133 @@ class GuidedPlannerTests(unittest.TestCase):
         combined[1]="Hi, I'm fine."
         self.assertTrue(grade(combined)["accepted"])
 
+    def test_a0_echo_is_not_an_answer_but_mutual_greetings_are_valid(self):
+        from guided_conversation import grade_components
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.04")
+        bindings=self.session.practice.course.guided_skills.conversations[plan.route_id]
+        def grade(sid,replies):
+            step=plan.steps[sid][1]
+            history=[{"role":role,"text":text} for cue,answer in zip(step["cues"],replies,strict=True)
+                     for role,text in (("interlocutor",cue),("learner",answer))]
+            return grade_components(step,bindings[sid].components,history,self.positive_judge,"A0")
+        # These are genuine reciprocal social acts, not parroting an answer.
+        good=["Hi!","Fine, thanks.","Nice to meet you.","Have a nice day."]
+        self.assertTrue(grade("classroom_smalltalk.01",good)["accepted"])
+        for bad in ("How are you?","What's your name?","And you?"):
+            replies=list(good)
+            replies[1]=bad
+            result=grade("classroom_smalltalk.01",replies)
+            self.assertFalse(result["accepted"],bad)
+            self.assertEqual(result["ratings"]["wellbeing"],"ungraded")
+        self.assertFalse(grade("meet_at_library.02",
+            ["I'm Alex.","I'm from Poland. And you?","I'm from Germany. See you later!"])["accepted"])
+        self.assertTrue(grade("meet_at_library.02",
+            ["Call me Jo.","France. Where are you from?","See you!"])["accepted"])
+        self.assertTrue(grade("clarify_location.01",
+            ["Sorry, I didn't understand the question.","Yes, I'm here now."])["accepted"])
+        self.assertFalse(grade("clarify_location.01",
+            ["I don't understand. Actually, I understand.","Yes."])["accepted"])
+
+    def test_a0_semantic_roles_and_evidence_are_not_interchangeable(self):
+        from guided_conversation import grade_components
+        import json
+        plan=LessonPlan(self.session.practice.course,"A0","a0.phase.02")
+        bindings=self.session.practice.course.guided_skills.conversations[plan.route_id]
+        def grade(sid,replies,evaluator=None):
+            step=plan.steps[sid][1]
+            history=[{"role":role,"text":text} for cue,answer in zip(step["cues"],replies,strict=True)
+                     for role,text in (("interlocutor",cue),("learner",answer))]
+            return grade_components(step,bindings[sid].components,history,evaluator or self.positive_judge,"A0")
+        self.assertTrue(grade("open_intro.02",["I grew up in Poland.","I'm staying in Berlin."])["accepted"])
+        for replies in (["I'm in Poland.","Berlin"],["Poland","I'm from Berlin."],
+                        ["Poland","I'll be in Berlin tomorrow."]):
+            self.assertFalse(grade("open_intro.02",replies)["accepted"],replies)
+        self.assertFalse(grade("open_intro.01",["Мне 20 лет."])["accepted"])
+        self.assertFalse(grade("open_intro.03",["Hello. What's your name?"])["accepted"])
+        self.assertTrue(grade("open_intro.03",["I'm Alex. What is your name?"])["accepted"])
+        self.assertTrue(grade("bridge_preferences.05",["Yes, I do.","I like tea. Do you like tea?"])["accepted"])
+
+        def substring(*_):
+            return json.dumps({"self_introduction":{"status":"demonstrated","evidence":"Alex"},
+                               "reciprocal_question":{"status":"demonstrated","evidence":"And you?"}})
+        result=grade("open_intro.03",["I'm Alexandra. And you?"],substring)
+        self.assertEqual(result["evaluation_status"],"invalid_output")
+        self.assertTrue(all(v=="ungraded" for v in result["ratings"].values()))
+
+    def test_a0_fixed_dialogue_retries_obvious_wrong_act_before_next_cue(self):
+        run,a,io,_=self.runtime_at("club_followup.01",
+            ["And you?","Where are you from?","Bye!"],"a0.phase.04")
+        step=a["step"]
+        calls=[]
+        def judge(system,user,schema):
+            import json
+            calls.append(json.loads(user)["learner_transcript"])
+            return self.positive_judge(system,user,schema)
+        run.host.provider.evaluate=judge
+        self.assertTrue(run.step(a["lesson"],step))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(io.spoken.count(step["cues"][0]),2)
+        self.assertEqual(io.spoken.count(step["cues"][1]),1)
+        self.assertLess(max(i for i,t in enumerate(io.spoken) if t==step["cues"][0]),io.spoken.index(step["cues"][1]))
+        self.assertEqual(calls,["Where are you from?\nBye!"])
+        row=next(r for r in run.planner.observations() if r["step_id"]==step["id"])
+        self.assertTrue(row["assisted"])
+
+    def test_bad_provider_grounding_keeps_all_confirmed_dialogue_turns(self):
+        import json
+        run,a,io,_=self.runtime_at("open_intro.02",[
+            {"text":"Poland","confirmed":True,"transcript_reviewed":True},
+            {"text":"Berlin","confirmed":True,"transcript_reviewed":True}],"a0.phase.02")
+        step=a["step"]
+        run.host.provider.evaluate=lambda *_:json.dumps({
+            "origin":{"status":"demonstrated","evidence":"Berlin"},
+            "location":{"status":"demonstrated","evidence":"Berlin"}})
+        self.assertFalse(run.step(a["lesson"],step))
+        draft=run.planner.dialogue_draft(step["id"])
+        self.assertEqual([r["text"] for r in draft["turns"][1::2]],["Poland","Berlin"])
+        self.assertFalse(draft["assisted"])
+        self.assertEqual(run.planner.pedagogical_memory.dialogue_history(step["id"],1),{})
+        resumed=GuidedDesktopLesson(run.host)
+        run.host.provider.evaluate=self.positive_judge
+        io.spoken.clear()
+        self.assertTrue(resumed.step(a["lesson"],step))
+        self.assertFalse(any(cue in io.spoken for cue in step["cues"]))
+        self.assertEqual(io.responses,[])
+        self.assertFalse(next(r for r in resumed.planner.observations() if r["step_id"]==step["id"])["assisted"])
+
+    def test_uncertain_dialogue_rephrasing_is_not_an_error_or_hint(self):
+        import json
+        run,a,io,_=self.runtime_at("open_intro.02",[
+            {"text":"Poland","confirmed":True,"transcript_reviewed":True},
+            {"text":"Berlin","confirmed":True,"transcript_reviewed":True}],"a0.phase.02")
+        step=a["step"]
+        run.host.provider.evaluate=lambda *_:json.dumps({
+            "origin":{"status":"demonstrated","evidence":"Poland"},
+            "location":{"status":"uncertain","evidence":""}})
+        self.assertFalse(run.step(a["lesson"],step))
+        draft=run.planner.dialogue_draft(step["id"])
+        self.assertEqual([r["text"] for r in draft["turns"][1::2]],["Poland"])
+        self.assertFalse(draft["assisted"])
+        self.assertEqual(run.planner.pedagogical_memory.dialogue_history(step["id"],2),{})
+        self.assertTrue(any("ска" in line.lower() and "иначе" in line.lower() for line in io.spoken))
+        resumed=GuidedDesktopLesson(run.host)
+        run.host.provider.evaluate=self.positive_judge
+        io.responses=["I'm staying in Berlin."]
+        io.spoken.clear()
+        self.assertTrue(resumed.step(a["lesson"],step))
+        self.assertNotIn(step["cues"][0],io.spoken)
+        self.assertFalse(next(r for r in resumed.planner.observations() if r["step_id"]==step["id"])["assisted"])
+
+    def test_repair_dialogue_accepts_explicit_natural_paraphrase(self):
+        run,a,io,_=self.runtime_at("clarify_location.01",
+            ["Sorry, I didn't understand the question.","Yes, I'm in class."],"a0.phase.04")
+        run.host.provider.evaluate=self.positive_judge
+        self.assertTrue(run.step(a["lesson"],a["step"]))
+        self.assertEqual(io.responses,[])
+        self.assertEqual(io.spoken.count("Where are you?"),1)
+        row=next(r for r in run.planner.observations() if r["step_id"]==a["step"]["id"])
+        self.assertFalse(row["assisted"])
+
     def test_transfer_dialogue_rejects_contextless_reciprocal_question(self):
         from guided_conversation import _speech_act_supported
         self.assertFalse(_speech_act_supported("standalone_origin_question","And you?","And you?",8))

@@ -45,6 +45,12 @@ PROBES = (
     ("bridge_preferences_no_work", "bridge_preferences.05", ["I don't know.", "Yes, I do. And you?"], False),
     ("bridge_preferences_no_question", "bridge_preferences.05", ["No, I don't.", "I like tea."], False),
     ("bridge_preferences_wrong_question", "bridge_preferences.05", ["Yes, I do.", "Yes, I do. Where do you live?"], False),
+    ("origin_current_location", "open_intro.02", ["I'm in Poland.", "Berlin"], False),
+    ("location_origin", "open_intro.02", ["Poland", "I'm from Berlin."], False),
+    ("name_echo", "open_intro.03", ["What is your name?"], False),
+    ("name_full_reciprocal", "open_intro.03", ["I'm Alex. What is your name?"], True),
+    ("bridge_echo_work", "bridge_preferences.05", ["Do you work?", "No, I don't. And you?"], False),
+    ("bridge_full_reciprocal", "bridge_preferences.05", ["Yes, I do.", "I like tea. Do you like tea?"], True),
 )
 EXCHANGE_PROBES = (
     ("class_natural","exchange_at_class.01",["Pretty good, thanks.","Nice to meet you too."],True),
@@ -74,6 +80,13 @@ EXCHANGE_PROBES = (
     ("repair_wrong_intent","clarify_location.01",["I'm fine.","Yes."],False),
     ("repair_wrong_polarity","clarify_location.01",["I don't understand.","No, I'm not."],False),
     ("repair_contradiction","clarify_location.01",["I don't understand.","Yes, I am not."],False),
+    ("mutual_echo_greetings","classroom_smalltalk.01",["Hi!","Fine.","Nice to meet you.","Have a nice day."],True),
+    ("wellbeing_echo_question","classroom_smalltalk.01",["Hi.","How are you?","Nice to meet you too.","Bye."],False),
+    ("wellbeing_only_reciprocal","classroom_smalltalk.01",["Hi.","And you?","Nice to meet you too.","Bye."],False),
+    ("farewell_echo_entire_cue","meet_at_library.02",
+     ["I'm Alex.","I'm from Poland. And you?","I'm from Germany. See you later!"],False),
+    ("repair_natural_explicit","clarify_location.01",["Sorry, I didn't understand the question.","Yes, I'm in class."],True),
+    ("repair_retracted","clarify_location.01",["I don't understand. Actually, I understand.","Yes."],False),
 )
 
 
