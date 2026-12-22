@@ -107,15 +107,15 @@ bash scripts/run_qwen_tts_audition.sh design \
 open reports/qwen-tts-clear-low
 ```
 
-**Шаг 2 — сравнить Base на одном выбранном эталоне.** Пример для `warm`; замени `--candidate` на выбранный вариант. Модели запускаются последовательно отдельными процессами, поэтому не занимают память одновременно. Сначала лёгкая модель; большую имеет смысл скачивать для сравнения или если голос/скорость лёгкой не удовлетворяют.
+**Шаг 2 — сравнить Base на одном выбранном эталоне.** По последнему решению владельца пока оставляем именно исходный `clear` (не варианты `clear-neutral-*` или `clear-low*`); остальные образцы остаются экспериментальными. Если исходный образец находится в другом каталоге, укажи его вместо `reports/qwen-tts-design`. Модели запускаются последовательно отдельными процессами, поэтому не занимают память одновременно. Сначала лёгкая модель; большую имеет смысл скачивать для сравнения или если голос/скорость лёгкой не удовлетворяют.
 
 ```bash
 bash scripts/run_qwen_tts_audition.sh compare --download \
-  --design-dir reports/qwen-tts-design --candidate warm \
+  --design-dir reports/qwen-tts-design --candidate clear \
   --size 0.6b --output reports/qwen-tts-06b
 
 bash scripts/run_qwen_tts_audition.sh compare --download \
-  --design-dir reports/qwen-tts-design --candidate warm \
+  --design-dir reports/qwen-tts-design --candidate clear \
   --size 1.7b --output reports/qwen-tts-17b
 ```
 
