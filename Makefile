@@ -1,4 +1,4 @@
-.PHONY: setup run test test-full test-web
+.PHONY: setup run test test-full test-web test-e2e reset-test-db
 
 setup:
 	bash scripts/setup.sh
@@ -14,3 +14,9 @@ test-full:
 
 test-web:
 	cd web-svelte && npm test
+
+test-e2e:
+	.venv/bin/python scripts/svelte_e2e_docker.py
+
+reset-test-db:
+	.venv/bin/python scripts/reset_test_db.py --confirm-server-stopped

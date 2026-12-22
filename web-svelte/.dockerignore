@@ -1,0 +1,20 @@
+# Only the frontend sources needed by the mocked browser scenario.
+*
+!Dockerfile.e2e
+!.dockerignore
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!svelte.config.js
+!tsconfig.json
+!playwright.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!e2e/
+!e2e/**
+**/.env*
+**/node_modules
+**/.DS_Store

@@ -107,6 +107,17 @@ class Validation:
     def python(self,name,*args,**kwargs):
         return self.run(name,[PY,*args],**kwargs)
 
+    def svelte_e2e(self,backend="docker"):
+        if backend=="docker":
+            passed=self.python("svelte_e2e",ROOT/"scripts/svelte_e2e_docker.py",
+                               "--artifacts",self.report/"svelte-e2e-artifacts")
+        elif backend=="local":
+            passed=self.run("svelte_e2e",["npm","run","test:e2e"],cwd=ROOT/"web-svelte")
+        else:
+            raise ValueError("Unknown Svelte E2E backend")
+        self.results[-1]["backend"]=backend
+        return passed
+
     def swift_check(self,include=False):
         if include:
             return self.run("swift_beta",["swift","build","--package-path","desktop","--product","AITutorCourseBeta","-c","release"])
@@ -144,6 +155,8 @@ def main():
     scope.add_argument("--level",choices=("A0","A1","A2","B1","B2","C1"),
                        help="Selected level plus A0 and shared runtime regressions")
     scope.add_argument("--full",action="store_true",help="Complete offline validation (default)")
+    parser.add_argument("--e2e-backend",choices=("docker","local"),default="docker",
+                        help="Браузерный E2E полного прогона: Docker (по умолчанию) или установленные локально браузеры")
     parser.add_argument("--timeout-seconds",type=float,default=1800,
                         help="Maximum duration of each stage, including the test suite")
     swift=parser.add_mutually_exclusive_group()
@@ -189,7 +202,7 @@ def main():
         v.run("svelte_unit",["npm","test"],cwd=ROOT/"web-svelte")
         v.run("svelte_build",["npm","run","build"],cwd=ROOT/"web-svelte")
         if mode=="full":
-            v.run("svelte_e2e",["npm","run","test:e2e"],cwd=ROOT/"web-svelte")
+            v.svelte_e2e(args.e2e_backend)
         else:
             v.excluded("svelte_e2e")
         v.python("runtime_tests","-m","unittest","discover","-s","scripts/tests","-v")
