@@ -79,6 +79,7 @@ class A0AssessmentTests(unittest.TestCase):
         self.assertEqual(r["totals"]["paired_candidates"],0)
         self.assertEqual((r["next_check"]["outcome_id"],r["next_check"]["stage"]),(self.first,"initial"))
         self.assertEqual(self.row(r,self.first)["initial"]["availability"],"ready")
+        self.assertEqual(self.row(r,"en.a0.lexis.03.o03")["initial"]["availability"],"after_phase")
         public=public_summary(r)
         self.assertNotIn("outcomes",public)
         self.assertEqual(set(public["next_check"]),{"stage","area_title"})
@@ -357,6 +358,19 @@ class A0AssessmentTests(unittest.TestCase):
                             and not x["paired_candidate"] for x in practice))
         self.assertEqual(r["exit_gate"]["minimum_delay_days"],7)
         self.assertEqual(r["exit_gate"]["unmet"],["independent_pairs"])
+
+    def test_simple_reactions_wait_for_practised_request_context(self):
+        # The goal belongs to phase 1, but Sure is taught with requests in phase 3.
+        progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
+                            "pending_tutor_reply":False} for p in self.phases[:2]}
+        goal="en.a0.lexis.03.o03"
+        r=report(self.s.diagnostics,"p",self.phases,progress)
+        self.assertEqual(self.row(r,goal)["initial"]["availability"],"after_phase")
+        progress[self.phases[2]["id"]]={"total_steps":1,"completed_steps":1,
+                                       "deferred_steps":0,"pending_tutor_reply":False}
+        r=report(self.s.diagnostics,"p",self.phases,progress)
+        self.assertEqual(self.row(r,goal)["initial"]["availability"],"ready")
+        self.assertFalse(self.row(r,goal)["initial"]["independent_candidate"])
 
     def test_complete_route_without_diagnostics_is_not_confirmation(self):
         # Pure summary boundary with synthetic route progress, not an actual

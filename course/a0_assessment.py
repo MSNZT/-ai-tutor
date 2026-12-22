@@ -35,6 +35,10 @@ MOBILE_MODALITIES=frozenset(("text","hear","hear_action"))|SPOKEN_MODALITIES
 PRACTICE_ONLY=frozenset(("en.a0.phonology.01.o01","en.a0.phonology.02.o02",
                          "en.a0.phonology.03.o01","en.a0.phonology.03.o02"))
 
+# Yes/no/okay are taught in phase 1; Sure and the request context in phase 3.
+# Placement evidence remains independent of guided-route recommendations.
+CHECK_READY_PHASE={"en.a0.lexis.03.o03":"a0.phase.03"}
+
 def area(outcome):
     if outcome["domain"]=="speaking":
         return {"en.a0.speaking.01":"spoken_production",
@@ -171,7 +175,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         if recovery["delayed"] is not None:
             due=recovery["delayed"]["due_at"]
         stages={stage:_stage(diagnostics,oid,stage,rows.get(stage),
-                            phase_ready=pid in ready_phases,first=first,due=due,now=now,recovery=recovery[stage])
+                            phase_ready=CHECK_READY_PHASE.get(oid,pid) in ready_phases,first=first,due=due,now=now,recovery=recovery[stage])
                 for stage in STAGES}
         second=rows.get("delayed")
         paired=valid_pair(first,second,MIN_DELAY)

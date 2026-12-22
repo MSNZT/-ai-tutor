@@ -41,7 +41,7 @@ class A0DiagnosticGraderTests(unittest.TestCase):
 
     def test_strict_dimension_contract_and_real_evidence_quote(self):
         tid="delayed.en.a0.grammar.01.o01.v1"
-        response="I like books. We play."
+        response="I like tea. They work."
         def fixture(system,user,schema):
             payload=json.loads(user)
             self.assertEqual(payload["learner_response"],response)
