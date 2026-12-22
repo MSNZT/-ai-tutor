@@ -22,10 +22,6 @@ ACTION_OPTIONS={
 # Full-response matches only. Other natural alternatives go to the
 # conservative rubric path, rather than being rejected by a string match.
 EXACT={
-    "exam.a0b.listening":("liam","l i a m"),
-    "delayed.en.a0.listening.01.o01.v1":("leo","l e o"),
-    "exam.a0a.listening":("12 40 93",),
-    "delayed.en.a0.listening.01.o02.v1":("14 60 83",),
     "checkpoint.en.a0.listening.02.o01.v1":("приветствие","начало встречи","здоровается"),
     "delayed.en.a0.listening.02.o01.v1":("прощание","прощается"),
     "checkpoint.en.a0.listening.02.o02.v1":("возраст","сколько лет"),
@@ -38,11 +34,38 @@ CONTRASTS={
     "delayed.en.a0.phonology.02.o01.v1":((("teethe","teeth"),("west","vest"),("sheep","ship")),("teeth","vest","sheep")),
 }
 
+# Fully deterministic tasks have no model fallback, including errors.
+SPELLING={
+    "exam.a0b.listening":"liam",
+    "delayed.en.a0.listening.01.o01.v1":"leo",
+}
+NUMBERS={
+    "exam.a0a.listening":(12,40,93),
+    "delayed.en.a0.listening.01.o02.v1":(14,60,83),
+}
+WRITTEN_SEQUENCES={
+    "checkpoint.en.a0.grammar.01.o02.v1":("they","it","you"),
+    "delayed.en.a0.grammar.01.o02.v1":("she","we","it","they"),
+    "recovery.en.a0.grammar.01.o02.initial.v1":("she","they","you","we"),
+    "recovery.en.a0.grammar.01.o02.delayed.v1":("he","it","we","they"),
+    "checkpoint.en.a0.grammar.04.o02.v1":("cups","boxes","classes","keys"),
+    "delayed.en.a0.grammar.04.o02.v1":("bottles","watches","families","doors"),
+    "recovery.en.a0.grammar.04.o02.initial.v1":("chairs","buses","families","keys"),
+    "recovery.en.a0.grammar.04.o02.delayed.v1":("bags","boxes","cities","days"),
+}
 ACTION_OPTIONS.update({tid:(tuple(row["options"]),row["correct"])
                        for tid,row in RESERVE_RECIPES.items() if row["kind"]=="action"})
 CONTRASTS.update({tid:(tuple(tuple(c) for c in row["choices"]),tuple(row["correct"]))
                   for tid,row in RESERVE_RECIPES.items() if row["kind"]=="contrast"})
 EXACT.update({tid:tuple(row["answer"]) for tid,row in RESERVE_RECIPES.items() if row["kind"]=="aliases"})
+SPELLING.update({tid:row["answer"] for tid,row in RESERVE_RECIPES.items() if row["kind"]=="spelling"})
+NUMBERS.update({tid:tuple(row["answer"]) for tid,row in RESERVE_RECIPES.items() if row["kind"]=="numbers"})
+
+
+def task_requires_model(task_id):
+    """Server-owned allowlist: unknown tasks and natural-language rubrics require a model."""
+    return not any(task_id in table for table in (ACTION_OPTIONS,CONTRASTS,SPELLING,NUMBERS,WRITTEN_SEQUENCES))
+
 
 def normalize(value):
     return " ".join(re.findall(r"[\w]+(?:'[\w]+)?",
@@ -83,8 +106,7 @@ def grade(catalog,task_id,response,evaluate):
     if task["outcome_id"].startswith("en.a0.phonology."):
         # Never route a future phonology production task through a text LLM.
         return uniform("ungraded","unsupported_phonology")
-    reserve=RESERVE_RECIPES.get(task_id)
-    if reserve and reserve["kind"]=="spelling":
+    if task_id in SPELLING:
         # Permit a complete name or separated English letters, not hidden
         # substrings, additional words, or commands.
         if not re.fullmatch(r"[A-Za-z.,;\s-]+",response):
@@ -92,8 +114,8 @@ def grade(catalog,task_id,response,evaluate):
         letters=re.sub(r"[.,;\s-]+","",response).casefold()
         if not letters:
             return uniform("ungraded","local_spelling")
-        return uniform("demonstrated" if letters==reserve["answer"] else "not_demonstrated","local_spelling")
-    if reserve and reserve["kind"]=="numbers":
+        return uniform("demonstrated" if letters==SPELLING[task_id] else "not_demonstrated","local_spelling")
+    if task_id in NUMBERS:
         # No model fallback for exact numeric vectors (negative/sign errors,
         # additional numbers and wrong ordering must never be accepted).
         if not re.fullmatch(r"[0-9,;\s]+",response):
@@ -101,11 +123,25 @@ def grade(catalog,task_id,response,evaluate):
         tokens=re.findall(r"[0-9]+",response)
         if len(tokens)!=3:
             return uniform("ungraded","local_numbers")
-        matches=sum(a==str(b) for a,b in zip(tokens,reserve["answer"]))
+        matches=sum(a==str(b) for a,b in zip(tokens,NUMBERS[task_id]))
         return uniform("demonstrated" if matches==3 else "partial" if matches else "not_demonstrated","local_numbers")
-    # A sign/extra symbol in a number sequence is not just punctuation.
-    numeric_task=task_id in ("exam.a0a.listening","delayed.en.a0.listening.01.o02.v1")
-    if value in EXACT.get(task_id,()) and (not numeric_task or re.fullmatch(r"[0-9,;\s]+",response)):
+    if task_id in WRITTEN_SEQUENCES:
+        correct=WRITTEN_SEQUENCES[task_id]
+        # Instructions ask for individual English forms in order. Accept
+        # separators and casing; unexpected extra content is ungraded.
+        # Plural forms may include a simple optional quantity ("two cups").
+        raw=response.strip().casefold()
+        plural=".grammar.04.o02." in task_id
+        if plural:
+            raw=re.sub(r"(?<![a-z0-9])(?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9][0-9]+)\s+(?=[a-z])","",raw)
+        if not re.fullmatch(r"[a-z.,;/\s]+",raw):
+            return uniform("ungraded","local_written_sequence")
+        tokens=re.findall(r"[a-z]+",raw)
+        if len(tokens)!=len(correct):
+            return uniform("ungraded","local_written_sequence")
+        matches=sum(a==b for a,b in zip(tokens,correct))
+        return uniform("demonstrated" if matches==len(correct) else "partial" if matches else "not_demonstrated","local_written_sequence")
+    if value in EXACT.get(task_id,()):
         return uniform("demonstrated","local_exact")
 
     # Actual playback evidence is checked inside the ledger, not inferred

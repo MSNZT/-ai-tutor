@@ -42,12 +42,15 @@ def _audio_failed(host,store,attempt_id,assisted):
     return _summary(host,"a0_check_pending")
 
 
-def run(host,*,expected_modality=None):
+def run(host,*,expected_modality=None,expected_task_id=None):
     if host.level!="A0":
         raise ValueError("Mobile diagnostics currently support A0 only")
     session=host.session
     store=session.diagnostics
-    exposure=session.begin_mobile_a0_check(host.profile,expected_modality=expected_modality)
+    options={"expected_modality":expected_modality}
+    if expected_task_id is not None:
+        options["expected_task_id"]=expected_task_id
+    exposure=session.begin_mobile_a0_check(host.profile,**options)
     if exposure is None:
         return _summary(host,"a0_check_unavailable")
     task=exposure["task"]

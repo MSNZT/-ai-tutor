@@ -37,6 +37,17 @@ def read_deepseek_key(path):
         pass
     return None
 
+class ClosedDiagnosticProvider:
+    """No transport or credentials; a mistaken model call fails closed."""
+    reviewer="local:closed-a0"
+    def request_counts(self):
+        return {"local":0,"deepseek":0}
+    def usage(self):
+        return None
+    def evaluate(self,*args,**kwargs):
+        raise RuntimeError("Closed diagnostic cannot invoke a model")
+
+
 class CourseProvider:
     def __init__(self,config,factory,*,selected="deepseek",local_model="gemma-12b-q4",
                  deepseek_model="deepseek-flash",budget="1.00",cloud_allowed=False,wait_before_retry=sleep):

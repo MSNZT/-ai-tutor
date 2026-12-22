@@ -15,8 +15,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--voice-root",type=Path,default=ROOT)
     parser.add_argument("--provider",choices=("deepseek","local"),default="deepseek")
-    parser.add_argument("--share-transcript",action="store_true",
-                        help="Allow the selected cloud provider to receive current lesson text")
+    # Legacy launcher compatibility; the server's selected provider is authoritative.
+    parser.add_argument("--share-transcript",action="store_true",help=argparse.SUPPRESS)
     parser.add_argument("--confirm",action="store_true")
     parser.add_argument("--profile-id")
     parser.add_argument("--level",default="A0",help="Select an authored course route; not an awarded level")
@@ -35,6 +35,7 @@ def main():
     parser.add_argument("--tts-lease",help=argparse.SUPPRESS)
     parser.add_argument("--diagnostic-modality",choices=("text","hear","hear_action","say","hear_say","dialogue"))
     parser.add_argument("--diagnostic-resume-token",help=argparse.SUPPRESS)
+    parser.add_argument("--diagnostic-task-id",help=argparse.SUPPRESS)
     parser.add_argument("--diagnostic",action="store_true",help="Independent written, receptive or spoken-content A0 check")
     parser.add_argument("--free-talk",action="store_true",help="Ungraded A0/A1/A2/B1/B2/C1 conversation using completed lesson topics")
     parser.add_argument("--auto-send",action="store_true",help="Optional automatic VAD endpoint; manual send is default")
@@ -52,8 +53,8 @@ def main():
         parser.error("Resident TTS requires a real LAN SuperTonic session")
     if args.beta_cache_tutor_tts and (args.beta_run_dir is None or args.remote_spool is None):
         parser.error("Synthetic remote run required for TTS cache")
-    if args.diagnostic_resume_token is not None and not args.diagnostic:
-        parser.error("Resume token requires independent A0 diagnostic")
+    if (args.diagnostic_resume_token is not None or args.diagnostic_task_id is not None) and not args.diagnostic:
+        parser.error("Diagnostic arguments require independent A0 diagnostic")
     if args.diagnostic and (args.level!="A0" or args.free_talk or args.replay_phase or args.replay_lesson or args.beta_run_dir is not None):
         parser.error("Independent mobile diagnostic requires A0 outside replay/free talk/beta")
     if args.free_talk and args.level not in ("A0","A1","A2","B1","B2","C1"):
@@ -87,12 +88,9 @@ def main():
     if not .8<=args.speech_speed<=1.3:parser.error("Speech speed must be .8–1.3")
     from course.desktop_protocol import ProtocolWriter
     emit=ProtocolWriter(sys.stdout)
-    from course.provider_selection import CourseProvider,read_deepseek_key
+    from course.provider_selection import CourseProvider,ClosedDiagnosticProvider,read_deepseek_key
     key=None
-    if args.provider=="deepseek":
-        if not args.share_transcript:
-            emit({"event":"error","text":"Чтобы начать урок с DeepSeek, разреши передачу текста текущего урока в настройках."})
-            return 1
+    if args.provider=="deepseek" and not args.diagnostic:
         key=read_deepseek_key(ROOT/".env")
         if not key:
             emit({"event":"error","text":"DeepSeek нужен ключ DEEPSEEK_API_KEY в локальном .env или окружении."})
@@ -117,7 +115,6 @@ def main():
             from course_recorder import MAX_SECONDS
             limit=MAX_SECONDS
             from ai_tutor.config import Config
-            from ai_tutor.inference.provider import create_provider
             from ai_tutor.audio import interruption
             if bool(args.asset_root)!=bool(args.reviewed_index):
                 raise ValueError("Both audio paths required")
@@ -150,15 +147,30 @@ def main():
                     _,rows=list_profiles(session)
                     if not any(r["id"]==profile and r["study_level"]==args.level for r in rows):
                         raise ValueError("Уровень изменился. Обнови экран.")
+            closed_diagnostic=False
+            diagnostic_task=None
             if not args.diagnostic:
                 session.require_mobile_a0_check_closed(profile)
-            elif args.profile_id is not None or args.diagnostic_resume_token is not None:
-                # The LAN child owns the session lock now. A request to
-                # resume an item that has been skipped must not open another.
-                if session.pending_mobile_a0_close_token(profile)!=args.diagnostic_resume_token:
-                    raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
-                # The diagnostic runner will recalculate modality/readiness
-                # once, at actual presentation, while this lock is held.
+            else:
+                from course.a0_diagnostic_runner import task_requires_model
+                # Bind the actual task under the same lock as presentation.
+                # A stale LAN request must not open a different task or
+                # switch from a closed task to one requiring a model.
+                if args.profile_id is not None or args.diagnostic_resume_token is not None:
+                    mobile=session.validate_mobile_a0_start(profile,expected_modality=args.diagnostic_modality,
+                                                    resume_token=args.diagnostic_resume_token)
+                else:
+                    mobile=session.a0_assessment(profile)["mobile_executor"]
+                    if args.diagnostic_modality is not None and mobile.get("modality")!=args.diagnostic_modality:
+                        raise ValueError("Тип проверки изменился. Обнови прогресс.")
+                diagnostic_task=session.mobile_a0_task_id(profile,mobile)
+                if args.diagnostic_task_id is not None and diagnostic_task!=args.diagnostic_task_id:
+                    raise ValueError("Проверка изменилась. Обнови прогресс.")
+                closed_diagnostic=not task_requires_model(diagnostic_task)
+                if not closed_diagnostic and args.provider=="deepseek":
+                    key=read_deepseek_key(ROOT/".env")
+                    if not key:
+                        raise ValueError("DeepSeek нужен ключ DEEPSEEK_API_KEY в локальном .env или окружении.")
             if args.replay_lesson:
                 from course.ui_catalog import completed_replay_lesson,completed_remediation_lesson
                 import tempfile
@@ -234,8 +246,13 @@ def main():
                                 attempts=self.request_counts(),usage=self.usage())
                 Provider=TracedProvider
                 provider_options={"budget":args.beta_budget}
-            provider=Provider(Config(deepseek_api_key=key),create_provider,selected=args.provider,
-                              cloud_allowed=bool(key),wait_before_retry=wait_for_model_retry,**provider_options)
+            if closed_diagnostic:
+                provider=ClosedDiagnosticProvider()
+            else:
+                from ai_tutor.inference.provider import create_provider
+                provider=Provider(Config(deepseek_api_key=key),create_provider,selected=args.provider,
+                                  cloud_allowed=args.provider=="deepseek" and bool(key),
+                                  wait_before_retry=wait_for_model_retry,**provider_options)
             port.start()
             name="desktop-llm-pedagogy-"+datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8]+".jsonl"
             path=beta_dir/f"metrics-{args.beta_session:03d}.jsonl" if beta_dir is not None else ROOT/"reports"/"live"/name
@@ -336,7 +353,7 @@ def main():
             lesson.free_followup=not args.free_talk and not args.replay_lesson and not args.diagnostic
             if args.diagnostic:
                 from course.a0_diagnostic_desktop import run
-                run(lesson,expected_modality=args.diagnostic_modality)
+                run(lesson,expected_modality=args.diagnostic_modality,expected_task_id=diagnostic_task)
             elif args.free_talk:
                 from course.free_talk_desktop import FreeTalkDesktop
                 FreeTalkDesktop(lesson).run()

@@ -97,6 +97,15 @@ class CourseSession:
         elif resume_token is not None:
             raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
         return mobile
+    def mobile_a0_task_id(self,profile,mobile):
+        """Resolve the actual server-selected task, never trust a client task ID."""
+        if mobile["status"]=="resume":
+            attempt=self._pending_mobile_a0_attempt(profile)
+            if attempt is not None and attempt["id"]==mobile["attempt_id"]:
+                return attempt["task"]
+        elif mobile["status"]=="ready":
+            return mobile.get("task_id") or self.catalog.task_id(mobile["outcome_id"],mobile["stage"])
+        raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
     def a0_assessment(self,profile,*,phase_progress=None,active_practice=None):
         """Readiness for independent A0 checks, not a promotion decision."""
         if __package__:
@@ -130,11 +139,14 @@ class CourseSession:
         if "task_id" in suggestion:
             return self.diagnostics.present_a0_candidate(profile,outcome,stage,expected_task=suggestion["task_id"])
         return self.diagnostics.present(profile,outcome,stage)
-    def begin_mobile_a0_check(self,profile,*,expected_modality=None):
+    def begin_mobile_a0_check(self,profile,*,expected_modality=None,expected_task_id=None):
         """Recompute executable selection under the worker's session lock."""
         mobile=self.a0_assessment(profile)["mobile_executor"]
         if expected_modality is not None and mobile.get("modality")!=expected_modality:
             return None
+        if expected_task_id is not None:
+            if mobile["status"] not in ("ready","resume") or self.mobile_a0_task_id(profile,mobile)!=expected_task_id:
+                return None
         if mobile["status"]=="resume":
             return self.diagnostics.resume_standalone(profile,mobile["attempt_id"])
         if mobile["status"]=="ready":

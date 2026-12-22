@@ -25,7 +25,7 @@ export class AppModel{
     catch(e){this.error(message(e));await this.refresh()}finally{this.busy=false}
   }
   async start(mode='lesson',options?:StartOptions){if(this.busy||this.session.running||this.session.starting||this.recovering||!this.server||this.server.running)return;
-    if(!this.dashboard?.profile){this.navigate('profiles');return}if(mode!=='diagnostic'&&this.returnToPendingCheck())return;if(mode!=='pronunciation'&&this.server.requires_transcript_consent&&!this.prefs.share_transcript){this.navigate('settings');this.error('Разреши передачу текста урока для настроенного на Mac облачного репетитора.');return}
+    if(!this.dashboard?.profile){this.navigate('profiles');return}if(mode!=='diagnostic'&&this.returnToPendingCheck())return;
     if(mode==='diagnostic'){
       const mobile=this.dashboard.a0_assessment?.mobile_executor;
       const resumeToken=mobile?.status==='resume'?this.dashboard.pending_a0_check_token:undefined;

@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
-from a0_diagnostic_runner import grade,ACTION_OPTIONS
+from a0_diagnostic_runner import grade,ACTION_OPTIONS,CONTRASTS,SPELLING,NUMBERS,WRITTEN_SEQUENCES,task_requires_model
+from provider_selection import ClosedDiagnosticProvider
 from unified_diagnostics import UnifiedDiagnostic
 
 
@@ -36,8 +37,52 @@ class A0DiagnosticGraderTests(unittest.TestCase):
         for tid,response in (("exam.a0b.listening","L-I-A-M"),("exam.a0a.listening","12, 40, 93")):
             self.assertEqual(set(grade(self.catalog,tid,response,self.never_model)["ratings"].values()),{"demonstrated"})
         for response in ("12 40 93 99","-12 40 93"):
-            result=grade(self.catalog,"exam.a0a.listening",response,lambda *_:"{}")
+            result=grade(self.catalog,"exam.a0a.listening",response,self.never_model)
             self.assertEqual(set(result["ratings"].values()),{"ungraded"})
+
+    def test_closed_tasks_never_fall_back_even_when_answer_is_wrong(self):
+        for tid,answer in SPELLING.items():
+            with self.subTest(tid=tid):
+                self.assertFalse(task_requires_model(tid))
+                self.assertEqual(set(grade(self.catalog,tid,"-".join(answer.upper()),self.never_model)["ratings"].values()),{"demonstrated"})
+                self.assertEqual(set(grade(self.catalog,tid,"Z",self.never_model)["ratings"].values()),{"not_demonstrated"})
+                self.assertEqual(set(grade(self.catalog,tid,answer+" 1",self.never_model)["ratings"].values()),{"ungraded"})
+        for tid,answer in NUMBERS.items():
+            with self.subTest(tid=tid):
+                self.assertFalse(task_requires_model(tid))
+                correct=", ".join(map(str,answer))
+                for response,expected in ((correct,"demonstrated"),(f"{answer[0]} 0 0","partial"),
+                                          ("0 0 0","not_demonstrated"),("-"+correct,"ungraded"),
+                                          (correct+" 99","ungraded")):
+                    self.assertEqual(set(grade(self.catalog,tid,response,self.never_model)["ratings"].values()),{expected})
+        for tid in (*ACTION_OPTIONS,*CONTRASTS):
+            self.assertFalse(task_requires_model(tid))
+        self.assertTrue(task_requires_model("delayed.en.a0.grammar.01.o01.v1"))
+        self.assertTrue(task_requires_model("checkpoint.en.a0.listening.02.o01.v1"))
+        self.assertTrue(task_requires_model("unknown"))
+
+    def test_written_sequence_keys_and_alternatives(self):
+        for tid,answer in WRITTEN_SEQUENCES.items():
+            with self.subTest(tid=tid):
+                self.assertFalse(task_requires_model(tid))
+                # Catch drift between this deterministic key and the authored rubric.
+                criterion=self.catalog.scorer_reference(tid)["criterion"].split(".")[0]
+                self.assertEqual(tuple(criterion.replace(","," ").replace(";"," ").casefold().split()),answer)
+                for response,expected in ((" / ".join(answer).upper(),"demonstrated"),
+                                          (" ".join((*answer[:-1],"x")),"partial"),
+                                          (" ".join(["x"]*len(answer)),"not_demonstrated"),
+                                          (" ".join(answer)+" extra","ungraded")):
+                    self.assertEqual(set(grade(self.catalog,tid,response,self.never_model)["ratings"].values()),{expected})
+                if ".grammar.04.o02." in tid:
+                    response=", ".join("two "+word for word in answer)
+                    self.assertEqual(set(grade(self.catalog,tid,response,self.never_model)["ratings"].values()),{"demonstrated"})
+
+    def test_closed_provider_cannot_even_initialize_transport(self):
+        provider=ClosedDiagnosticProvider()
+        with self.assertRaises(RuntimeError):
+            provider.evaluate("system","user",{})
+        self.assertEqual(provider.request_counts(),{"local":0,"deepseek":0})
+        self.assertIsNone(provider.usage())
 
     def test_strict_dimension_contract_and_real_evidence_quote(self):
         tid="delayed.en.a0.grammar.01.o01.v1"

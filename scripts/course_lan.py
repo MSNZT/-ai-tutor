@@ -26,6 +26,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from course.ui_catalog import public_dashboard,change_profile,open_session,authored_levels,DB_NAME,completed_replay_lesson,completed_remediation_lesson
 from course.ui_profiles import list_profiles
+from course.provider_selection import read_deepseek_key
+from course.a0_diagnostic_runner import task_requires_model
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
 START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality","diagnostic_resume_token"})
@@ -89,14 +91,13 @@ class Worker:
 
     def start(self,opts):
         if not isinstance(opts,dict) or set(opts)-START_FIELDS:raise ValueError("Invalid settings")
+        # share_transcript is an ignored legacy field for older installed clients.
         if any(type(opts[key]) is not bool for key in ("share_transcript","manual_send","confirm","show_text") if key in opts):
             raise ValueError("Invalid boolean setting")
         provider=self.provider
         mode=opts.get("mode","lesson")
         if mode not in ("lesson","talk","replay","remediation","diagnostic","pronunciation"):
             raise ValueError("Invalid lesson settings")
-        if mode!="pronunciation" and provider=="deepseek" and opts.get("share_transcript") is not True:
-            raise ValueError("Разреши передачу текста урока в настройках приватности.")
         silence=opts.get("silence_ms",2500)
         if type(silence) is not int or silence not in (1500,2500,4000):raise ValueError("Invalid silence")
         voice=opts.get("tts_voice","M1");speed=opts.get("speech_speed",.95);pause=opts.get("switch_pause",50)
@@ -123,6 +124,7 @@ class Worker:
                 mobile=session.validate_mobile_a0_start(profile,expected_modality=expected,
                                                         resume_token=opts.get("diagnostic_resume_token"))
                 modality=mobile["modality"]
+                diagnostic_task=session.mobile_a0_task_id(profile,mobile)
             elif "diagnostic_modality" in opts or "diagnostic_resume_token" in opts:
                 raise ValueError("Invalid diagnostic selection")
             else:
@@ -141,17 +143,19 @@ class Worker:
                 if not isinstance(unit,str) or unit not in BY_ID:raise ValueError("Неизвестная тренировка.")
             elif "pronunciation_unit" in opts:
                 raise ValueError("Invalid pronunciation selection")
+            needs_model=mode!="pronunciation" and (mode!="diagnostic" or task_requires_model(diagnostic_task))
+            if needs_model and provider=="deepseek" and not read_deepseek_key(ROOT/".env"):
+                raise ValueError("DeepSeek нужен ключ DEEPSEEK_API_KEY в локальном .env или окружении.")
             self.spool=tempfile.TemporaryDirectory(prefix="ai-tutor-lan-")
             args=[str(self.voice_root/".venv/bin/python"),"-u",str(ROOT/"scripts/course_desktop_bridge.py"),
                   "--voice-root",str(self.voice_root),"--remote-spool",self.spool.name,
                   "--provider",provider,"--silence-ms",str(silence),"--profile-id",profile,"--level",level,
                   "--tts-voice",voice,"--speech-speed",str(speed),"--switch-pause",str(pause)]
-            if opts.get("share_transcript") is True:args.append("--share-transcript")
             if opts.get("confirm") is True:args.append("--confirm")
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
             if mode=="diagnostic":
-                args.extend(["--diagnostic","--diagnostic-modality",modality])
+                args.extend(["--diagnostic","--diagnostic-modality",modality,"--diagnostic-task-id",diagnostic_task])
                 if mobile["status"]=="resume":
                     args.extend(["--diagnostic-resume-token",opts["diagnostic_resume_token"]])
             if mode in ("replay","remediation"):
@@ -293,7 +297,7 @@ class Worker:
         # Recovery screen: do not renew the old worker's inactivity lease,
         # replay expired requests, or disclose its transcript.
         with self.condition:
-            return {"running":self.running,"generation":self.generation,"seq":self.seq,"requires_transcript_consent":self.provider=="deepseek"}
+            return {"running":self.running,"generation":self.generation,"seq":self.seq}
 
     def poll(self,generation,after):
         with self.condition:

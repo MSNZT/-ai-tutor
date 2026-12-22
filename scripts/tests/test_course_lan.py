@@ -84,7 +84,7 @@ class NetworkTests(unittest.TestCase):
         before=self.worker.last_seen
         self.status(401,"/api/session",token=None)
         state=json.loads(self.request("/api/session"))
-        self.assertEqual(state,{"running":True,"generation":1,"seq":1,"requires_transcript_consent":True})
+        self.assertEqual(state,{"running":True,"generation":1,"seq":1})
         self.assertEqual(self.worker.last_seen,before)
         self.assertIsNotNone(self.worker.request)
         self.status(400,"/api/command",{"action":"finish","generation":0})
@@ -238,7 +238,7 @@ class NetworkTests(unittest.TestCase):
         self.status(400,"/api/start",{"provider":"unknown"})
         self.status(400,"/api/start",{"provider":"local","share_transcript":True})
         self.status(400,"/api/start",{"share_transcript":False})
-        self.assertFalse(Worker(ROOT,provider="local").status()["requires_transcript_consent"])
+        self.assertNotIn("requires_transcript_consent",Worker(ROOT,provider="local").status())
         for action in ("memory_add","memory_edit","memory_share"):
             self.status(400,"/api/profile",{"action":action,"profile_id":"p"})
         self.status(400,"/api/profile",{"action":"address_name","profile_id":"p","name":"Alex"})
@@ -303,6 +303,7 @@ class RemediationStartTests(unittest.TestCase):
         worker=Worker(ROOT,provider="local")
         session=Mock()
         session.validate_mobile_a0_start.return_value={"status":"resume","modality":"text"}
+        session.mobile_a0_task_id.return_value="checkpoint.en.a0.grammar.01.o02.v1"
         session.require_mobile_a0_check_closed.side_effect=ValueError("pending check")
         with patch("course_lan.open_session",return_value=session), \
                 patch("course_lan.reviewed_a0_audio",return_value=(None,None)), \
@@ -314,8 +315,50 @@ class RemediationStartTests(unittest.TestCase):
             session.require_mobile_a0_check_closed.assert_not_called()
             args=spawn.call_args.args[0]
             self.assertIn("--diagnostic",args)
+            self.assertEqual(args[args.index("--diagnostic-task-id")+1],session.mobile_a0_task_id.return_value)
             self.assertEqual(args[args.index("--diagnostic-resume-token")+1],"opaque")
             session.validate_mobile_a0_start.assert_called_once_with("p",expected_modality="text",resume_token="opaque")
+
+
+    def test_cloud_config_without_consent_or_key_for_closed_checks(self):
+        from unittest.mock import Mock
+        worker=Worker(ROOT,provider="deepseek")
+        session=Mock()
+        session.validate_mobile_a0_start.return_value={"status":"ready","modality":"text"}
+        closed="checkpoint.en.a0.grammar.01.o02.v1"
+        session.mobile_a0_task_id.return_value=closed
+        opts={"profile_id":"p","level":"A0","mode":"diagnostic","diagnostic_modality":"text"}
+        with patch("course_lan.open_session",return_value=session), \
+                patch("course_lan.reviewed_a0_audio",return_value=(None,None)), \
+                patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])), \
+                patch("course_lan.authored_levels"), \
+                patch("course_lan.read_deepseek_key",return_value=None) as key, \
+                patch("course_lan.subprocess.Popen",side_effect=RuntimeError("fixture spawn prevented")) as spawn:
+            for request in (opts,{**opts,"share_transcript":False},{**opts,"share_transcript":True}):
+                with self.assertRaisesRegex(RuntimeError,"fixture spawn prevented"):
+                    worker.start(request)
+                args=spawn.call_args.args[0]
+                self.assertEqual(args[args.index("--diagnostic-task-id")+1],closed)
+                self.assertNotIn("--share-transcript",args)
+            key.assert_not_called()
+            self.assertIsNone(worker.spool)
+            spawn.reset_mock()
+            # Same modality but different rubric must require configured LLM.
+            session.mobile_a0_task_id.return_value="delayed.en.a0.grammar.01.o01.v1"
+            with self.assertRaisesRegex(ValueError,"DEEPSEEK_API_KEY"):
+                worker.start(opts)
+            with self.assertRaisesRegex(ValueError,"DEEPSEEK_API_KEY"):
+                worker.start({"profile_id":"p","level":"A0"})
+            spawn.assert_not_called()
+            key.return_value="fixture-key"
+            for request in ({"profile_id":"p","level":"A0"},
+                            {"profile_id":"p","level":"A0","share_transcript":False},opts):
+                with self.assertRaisesRegex(RuntimeError,"fixture spawn prevented"):
+                    worker.start(request)
+                args=spawn.call_args.args[0]
+                self.assertNotIn("--share-transcript",args)
+                self.assertNotIn("fixture-key",args)
+
 
 
 class ShutdownTests(unittest.TestCase):
