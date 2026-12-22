@@ -1,10 +1,10 @@
 import {ApiClient} from './shared/api';import {defaultPreferences} from './shared/protocol';import type {Dashboard,Page,Preferences,Review,ContextReview,SessionStatus,Outcome,StartOptions} from './shared/protocol';import {SessionController,message} from './features/session/controller.svelte.js';
 export class AppModel{
   token=$state('');dashboard=$state.raw<Dashboard|null>(null);server=$state.raw<SessionStatus|null>(null);page=$state<Page>('home');
-  prefs=$state<Preferences>({...defaultPreferences});review=$state.raw<Review|null>(null);contextReview=$state.raw<ContextReview|null>(null);lastSession=$state.raw<Outcome|null>(null);
+  prefs=$state<Preferences>({...defaultPreferences});review=$state.raw<Review|null>(null);contextReview=$state.raw<ContextReview|null>(null);lastSession=$state.raw<Outcome|null>(null);lastRemediation=$state.raw<Outcome|null>(null);
   profileChosen=$state(false);toast=$state('');recovering=$state(false);busy=$state(false);private toastTimer:ReturnType<typeof setTimeout>|undefined;private revision=0;
-  api=new ApiClient(()=>this.token,()=>{++this.revision;this.token='';sessionStorage.removeItem('tutorToken');this.dashboard=null;this.review=null;this.contextReview=null;this.server=null;this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')});
-  session=new SessionController({api:this.api,preferences:()=>({...this.prefs}),error:m=>this.error(m),ended:o=>{this.lastSession=o;this.server=null;this.page='home';void this.refresh()}});
+  api=new ApiClient(()=>this.token,()=>{++this.revision;this.token='';sessionStorage.removeItem('tutorToken');this.dashboard=null;this.review=null;this.contextReview=null;this.lastRemediation=null;this.server=null;this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')});
+  session=new SessionController({api:this.api,preferences:()=>({...this.prefs}),error:m=>this.error(m),ended:o=>{if(o.remediation){this.lastRemediation=o;this.lastSession=null;this.page='progress'}else{this.lastSession=o;this.page='home'}this.server=null;void this.refresh()}});
   constructor(){
     const initial=location.hash.slice(1);if(initial){sessionStorage.setItem('tutorToken',initial);history.replaceState(null,'',location.pathname)}
     this.token=sessionStorage.getItem('tutorToken')||'';this.profileChosen=localStorage.getItem('tutorProfileChosen')==='yes';try{const saved=JSON.parse(localStorage.getItem('tutorPreferences')||'{}');for(const key of Object.keys(defaultPreferences) as (keyof Preferences)[]){if(typeof saved[key]===typeof defaultPreferences[key])Object.assign(this.prefs,{[key]:saved[key]})}}catch{}
@@ -22,9 +22,10 @@ export class AppModel{
       if(!modality){this.error('Обнови экран прогресса.');return}
       options={...options,diagnostic_modality:modality};
     }
+    this.lastRemediation=null;
     try{await this.session.start(mode,this.dashboard.profile,this.dashboard.level,options);this.lastSession=null}catch(e){this.error(message(e));await this.refresh()}}
   async memoryAction(action:'memory_delete',profile_id:string,fields:{fact_id:string}){if(this.busy)return false;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,...fields}});return true}catch(e){this.error(message(e));return false}finally{this.busy=false}}
-  async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null;this.contextReview=null;if(action==='create'||action==='select'){this.profileChosen=true;localStorage.setItem('tutorProfileChosen','yes');this.page='home'}else if(action==='logout'||!this.dashboard.profile){this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')}}catch(e){this.error(message(e))}finally{this.busy=false}}
+  async profileAction(action:string,profile_id?:string,name?:string,level?:string){if(this.busy)return;this.busy=true;try{this.dashboard=await this.api.json<Dashboard>('/api/profile',{method:'POST',body:{action,profile_id,name,level}});this.review=null;this.contextReview=null;this.lastRemediation=null;if(action==='create'||action==='select'){this.profileChosen=true;localStorage.setItem('tutorProfileChosen','yes');this.page='home'}else if(action==='logout'||!this.dashboard.profile){this.profileChosen=false;localStorage.removeItem('tutorProfileChosen')}}catch(e){this.error(message(e))}finally{this.busy=false}}
   async contextAction(action:'next'|'answer'|'skip',card_id?:string,answer?:string){
     const profile=this.dashboard?.profile,token=this.token,page=this.page;
     if(this.busy||!profile||this.session.running||this.session.starting)return false;

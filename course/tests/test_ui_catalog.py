@@ -45,6 +45,8 @@ class UIContractTests(unittest.TestCase):
             self.assertEqual(a["a0_assessment"]["totals"]["outcomes"],57)
             self.assertEqual(a["a0_assessment"]["totals"]["paired_candidates"],0)
             self.assertIsNone(a["a0_assessment"]["next_check"])
+            self.assertEqual(a["a0_assessment"]["remediation"]["status"],"no_gaps")
+            self.assertEqual(a["a0_assessment"]["remediation"]["lessons"],[])
             self.assertTrue(all(not any(m[k] for k in ("verified","unverified","needs_review","recovery_due")) for m in a["learning"]["modes"]))
             session=CourseSession(db,ROOT,allow_draft=True)
             p=session.guided_planner(DEFAULT_PROFILE)

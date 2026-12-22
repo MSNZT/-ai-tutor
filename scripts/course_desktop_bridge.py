@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--level",default="A0",help="Select an authored course route; not an awarded level")
     parser.add_argument("--replay-phase")
     parser.add_argument("--replay-lesson")
+    parser.add_argument("--remediation",action="store_true",help="Revalidate a recommended A0 lesson before isolated replay")
     parser.add_argument("--tts-voice",choices=tuple(f"{p}{i}" for p in ("M","F") for i in range(1,6)),default="M1")
     parser.add_argument("--tts-backend",choices=("supertonic","voxcpm2"),
                         default=os.environ.get("AI_TUTOR_TTS_BACKEND","supertonic"))
@@ -78,6 +79,8 @@ def main():
             parser.error(str(exc))
     if bool(args.replay_phase)!=bool(args.replay_lesson) or (args.replay_lesson and (args.free_talk or beta_dir is not None)):
         parser.error("Replay requires both a completed lesson and phase, outside beta/free talk")
+    if args.remediation and (args.level!="A0" or not args.replay_lesson or not args.profile_id or args.diagnostic):
+        parser.error("Remediation requires an active A0 profile and recommended lesson")
     if not .8<=args.speech_speed<=1.3:parser.error("Speech speed must be .8–1.3")
     from course.desktop_protocol import ProtocolWriter
     emit=ProtocolWriter(sys.stdout)
@@ -141,9 +144,12 @@ def main():
             else:
                 profile=active_profile(session,args.profile_id)
             if args.replay_lesson:
-                from course.ui_catalog import completed_replay_lesson
+                from course.ui_catalog import completed_replay_lesson,completed_remediation_lesson
                 import tempfile
-                completed_replay_lesson(session,args.level,args.replay_phase,args.replay_lesson)
+                if args.remediation:
+                    completed_remediation_lesson(session,profile,args.level,args.replay_phase,args.replay_lesson)
+                else:
+                    completed_replay_lesson(session,args.level,args.replay_phase,args.replay_lesson)
                 # A fresh temporary database, not a copy of private history.
                 # All observations/adaptation/vocabulary stay isolated.
                 temporary=stack.enter_context(tempfile.TemporaryDirectory(prefix="ai-tutor-replay-",dir=args.remote_spool))

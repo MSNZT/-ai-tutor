@@ -24,7 +24,7 @@ from urllib.parse import urlsplit,parse_qs
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from course.ui_catalog import public_dashboard,change_profile,open_session,authored_levels,DB_NAME,completed_replay_lesson
+from course.ui_catalog import public_dashboard,change_profile,open_session,authored_levels,DB_NAME,completed_replay_lesson,completed_remediation_lesson
 from course.ui_profiles import list_profiles
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
@@ -93,7 +93,7 @@ class Worker:
             raise ValueError("Invalid boolean setting")
         provider=self.provider
         mode=opts.get("mode","lesson")
-        if mode not in ("lesson","talk","replay","diagnostic","pronunciation"):
+        if mode not in ("lesson","talk","replay","remediation","diagnostic","pronunciation"):
             raise ValueError("Invalid lesson settings")
         if mode!="pronunciation" and provider=="deepseek" and opts.get("share_transcript") is not True:
             raise ValueError("Разреши передачу текста урока в настройках приватности.")
@@ -138,6 +138,8 @@ class Worker:
                     raise ValueError("Сначала заверши активную независимую проверку.")
             if mode=="replay":
                 completed_replay_lesson(session,level,opts.get("replay_phase"),opts.get("replay_lesson"))
+            elif mode=="remediation":
+                completed_remediation_lesson(session,profile,level,opts.get("replay_phase"),opts.get("replay_lesson"))
             elif "replay_phase" in opts or "replay_lesson" in opts:
                 raise ValueError("Invalid replay selection")
             if mode=="pronunciation":
@@ -156,7 +158,9 @@ class Worker:
             if opts.get("manual_send") is False:args.append("--auto-send")
             if mode=="talk":args.append("--free-talk")
             if mode=="diagnostic":args.extend(["--diagnostic","--diagnostic-modality",modality])
-            if mode=="replay":args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
+            if mode in ("replay","remediation"):
+                args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
+                if mode=="remediation":args.append("--remediation")
             # New A0 Supertonic candidates are not admitted until a separate
             # reviewer exports reviewed.json. Keep the existing legacy path
             # as a fallback; never load the unreviewed candidate index.

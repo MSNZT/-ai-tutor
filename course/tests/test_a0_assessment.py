@@ -153,6 +153,99 @@ class A0AssessmentTests(unittest.TestCase):
         self.s.abandon_practice("p",a["attempt_id"])
         self.assertEqual(self.snapshot()["next_check"]["stage"],"delayed")
 
+    def test_remediation_inventory_for_every_assessed_goal(self):
+        from a0_assessment import PRACTICE_ONLY
+        from a0_remediation import recommendations
+        # A synthetic read model exercises the authored coverage contract,
+        # without presenting any diagnostic task or awarding any evidence.
+        snapshot=self.snapshot()
+        course=self.s.practice.course
+        for row in snapshot["outcomes"]:
+            row["language_gap"]=row["outcome_id"] not in PRACTICE_ONLY
+        pending=recommendations(course,snapshot)
+        self.assertEqual(pending["awaiting_instruction"],53)
+        self.assertEqual(pending["lessons"],[])
+        for phase in snapshot["phases"]:
+            phase["complete"]=True
+        options=recommendations(course,snapshot)
+        self.assertEqual(options["status"],"ready")
+        self.assertEqual(options["gap_count"],53)
+        self.assertEqual(options["awaiting_instruction"],0)
+        self.assertEqual(options["unmapped"],0)
+        self.assertTrue(options["lessons"])
+        self.assertEqual(len(options["lessons"]),
+                         len({(x["phase_id"],x["lesson_id"]) for x in options["lessons"]}))
+        for lesson in options["lessons"]:
+            self.assertEqual(set(lesson),{"phase_id","lesson_id","title","areas"})
+        snapshot["blocked_by_active_attempt"]=True
+        self.assertEqual(recommendations(course,snapshot)["status"],"blocked")
+        self.assertEqual(recommendations(course,snapshot)["lessons"],[])
+
+    def test_remediation_real_gap_profile_staleness_and_isolated_replay(self):
+        from unittest.mock import patch
+        from a0_remediation import recommendations
+        from ui_catalog import completed_remediation_lesson
+        from lesson_planner import LessonPlanner
+        course=self.s.practice.course
+        self.record(self.first,rating="partial")
+        self.record(self.second,assisted=True)
+        self.assertEqual(recommendations(course,self.snapshot())["status"],"after_instruction")
+        self.complete_first_phase()
+        before=self.snapshot()
+        options=recommendations(course,before)
+        self.assertEqual(options["gap_count"],1)
+        self.assertEqual(options["status"],"ready")
+        self.assertNotIn("PRIVATE_FIXTURE",str(options))
+        chosen=options["lessons"][0]
+        phase,lesson=chosen["phase_id"],chosen["lesson_id"]
+        with patch("ui_catalog.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])):
+            self.assertEqual(completed_remediation_lesson(self.s,"p","A0",phase,lesson),chosen)
+            for args in (("other","A0",phase,lesson),("p","A1",phase,lesson),
+                         ("p","A0","a0.phase.04",lesson),("p","A0",phase,"invalid")):
+                with self.assertRaises(ValueError):
+                    completed_remediation_lesson(self.s,*args)
+            # Exercise the actual disposable planner used by the bridge.
+            with tempfile.TemporaryDirectory() as d:
+                replay=CourseSession(Path(d)/"replay.sqlite",ROOT,allow_draft=True,
+                                     clock=lambda:self.now,capabilities=("written_response",))
+                replay.practice.disposable_replay=True
+                planner=LessonPlanner(replay.practice,"training",level="A0",phase=phase,replay_lesson=lesson)
+                self.assertEqual([x["id"] for x in planner.plan.lessons],[lesson])
+                for _ in planner.plan.steps:
+                    action=planner.next()
+                    if action["action"]=="guided_route_complete":
+                        break
+                    complete_step_fixture(self,planner,action["step"])
+                self.assertEqual(planner.next()["action"],"guided_route_complete")
+            self.assertEqual(self.snapshot(),before)
+            # At the real retry time, a newly opened variant blocks training.
+            type(self).now+=timedelta(days=1)
+            retry=self.s.begin_mobile_a0_check("p")
+            self.assertIsNotNone(retry)
+            self.assertEqual(recommendations(course,self.snapshot())["status"],"blocked")
+            with self.assertRaises(ValueError):
+                completed_remediation_lesson(self.s,"p","A0",phase,lesson)
+            self.assertEqual(retry["task"]["outcome_id"],self.first)
+            key=self.s.catalog.scorer_reference(retry["task"]["id"])
+            self.s.diagnostics.record_text_evidence("p",retry["attempt_id"],response="fixture",
+                ratings=dict.fromkeys(key["dimensions"],"demonstrated"),assisted=False,reviewer="fixture")
+            self.assertEqual(recommendations(course,self.snapshot())["status"],"no_gaps")
+            self.assertFalse(self.row(self.snapshot(),self.first)["paired_candidate"])
+            with self.assertRaises(ValueError):
+                completed_remediation_lesson(self.s,"p","A0",phase,lesson)
+
+    def test_skipped_reserve_does_not_erase_a_prior_language_gap(self):
+        self.record(self.first,rating="partial")
+        type(self).now+=timedelta(days=1)
+        reserve=self.s.catalog.stage_task_ids(self.first,"initial")[1]
+        retry=self.s.diagnostics.present_a0_candidate("p",self.first,"initial",expected_task=reserve)
+        self.s.diagnostics.skip_standalone("p",retry["attempt_id"],assisted=False)
+        row=self.row(self.snapshot(),self.first)
+        self.assertEqual(row["initial"]["state"],"ungraded")
+        self.assertTrue(row["language_gap"])
+        self.assertIn(self.first,self.snapshot()["review_outcomes"])
+        self.assertFalse(row["paired_candidate"])
+
     def test_mobile_check_route_resume_skip_and_private_dimensions(self):
         self.assertIsNone(self.s.begin_mobile_a0_check("p"))
         self.complete_first_phase()

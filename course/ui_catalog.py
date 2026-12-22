@@ -2,6 +2,7 @@
 if __package__:
     from .course_session import CourseSession
     from .a0_assessment import public_summary as public_a0_assessment
+    from .a0_remediation import recommendations as a0_remediation
     from .lesson_planner import LessonPlan,select_guided_phase,route_registry
     from .guided_adaptation import learning_summary
     from .guided_alignment import load_alignment,exposure_snapshot
@@ -14,6 +15,7 @@ if __package__:
 else:
     from course_session import CourseSession
     from a0_assessment import public_summary as public_a0_assessment
+    from a0_remediation import recommendations as a0_remediation
     from lesson_planner import LessonPlan,select_guided_phase,route_registry
     from guided_adaptation import learning_summary
     from guided_alignment import load_alignment,exposure_snapshot
@@ -114,7 +116,7 @@ def dashboard_for_session(session,*,level=None):
     levels,registry=authored_levels(course,level)
     phase=select_guided_phase(session.practice,profile,level) if profile is not None else course.trajectory[level][0]["id"]
     phases=[]; active=None
-    a0_progress={}
+    a0_progress={}; a0_plans={}
     learning=learning_summary(set(),{},session.practice._now())
     totals={"lessons":0,"completed_lessons":0,"steps":0,"completed_steps":0,"reduced_steps":0}
     unlocked=profile is not None
@@ -124,6 +126,8 @@ def dashboard_for_session(session,*,level=None):
         if (level,pid) not in registry:
             break
         plan=LessonPlan(course,level,pid)
+        if level=="A0":
+            a0_plans[pid]=plan
         done=set(); next_id=None; pending=False
         if unlocked:
             planner=session.guided_planner(profile,level=level,phase=pid)
@@ -169,14 +173,19 @@ def dashboard_for_session(session,*,level=None):
         from .profile_memory import list_facts
     else:
         from profile_memory import list_facts
+    assessment=None
+    if level=="A0" and profile is not None:
+        private=session.a0_assessment(profile,phase_progress=a0_progress)
+        assessment=public_a0_assessment(private)
+        if any(p["id"]==profile and p["study_level"]=="A0" for p in profiles):
+            assessment["remediation"]=a0_remediation(course,private,plans=a0_plans)
     return {"memory":list_facts(session,profile),"version":course.version,"level":level,"available_levels":levels,"profile":profile,"profiles":profiles,
             "phase":phase,"totals":totals,"phases":phases,"current":active or {},
             "vocabulary":sorted(words.values(),key=lambda x:x["expression"].casefold()),
             "lexical_coverage":coverage,"learning":learning,
             "mastery_status":"not_validated",
             "diagnostic_pairs":sum(len(entry["outcomes"]) for entry in course.trajectory[level]),
-            "a0_assessment":public_a0_assessment(session.a0_assessment(profile,phase_progress=a0_progress))
-                if level=="A0" and profile is not None else None}
+            "a0_assessment":assessment}
 
 
 def completed_replay_lesson(session,level,phase,lesson_id):
@@ -186,6 +195,31 @@ def completed_replay_lesson(session,level,phase,lesson_id):
     dashboard=dashboard_for_session(session,level=level)
     lesson=next((lesson for row in dashboard["phases"] if row["id"]==phase
                  for lesson in row["lessons"] if lesson["id"]==lesson_id),None)
-    if dashboard["level"]!=level or lesson is None or lesson["status"]!="complete":
+    if (not any(p["id"]==dashboard["profile"] and p["study_level"]==level for p in dashboard["profiles"])
+            or lesson is None or lesson["status"]!="complete"):
         raise ValueError("Повторить можно только завершённый урок.")
+    if level=="A0" and dashboard["a0_assessment"]["blocked_by_active_attempt"]:
+        raise ValueError("Сначала заверши активную независимую проверку или практику.")
     return lesson
+
+
+def completed_remediation_lesson(session,profile,level,phase,lesson_id):
+    """Revalidate the recommendation for the current profile, under worker lock.
+
+    The client can select only an ordinary completed lesson currently
+    recommended for a real gap. Do not accept outcome/task IDs or answer keys.
+    """
+    if level!="A0" or not all(isinstance(v,str) and v for v in (profile,phase,lesson_id)):
+        raise ValueError("Выбери рекомендованный урок A0.")
+    active,profiles=list_profiles(session)
+    if active!=profile or not any(p["id"]==profile and p["study_level"]=="A0" for p in profiles):
+        raise ValueError("Профиль или уровень изменился. Обнови прогресс.")
+    private=session.a0_assessment(profile)
+    options=a0_remediation(session.practice.course,private)
+    if options["status"]=="blocked":
+        raise ValueError("Сначала заверши активную независимую проверку или практику.")
+    match=next((lesson for lesson in options["lessons"]
+                if (lesson["phase_id"],lesson["lesson_id"])==(phase,lesson_id)),None)
+    if match is None:
+        raise ValueError("Рекомендация изменилась. Обнови прогресс.")
+    return match

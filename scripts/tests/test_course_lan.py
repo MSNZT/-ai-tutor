@@ -229,6 +229,42 @@ class NetworkTests(unittest.TestCase):
         self.status(400,"/api/voice?id=11&generation=1",b"\0\0")
         self.assertEqual(json.loads(self.worker.process.stdin.getvalue()),{"action":"pause"})
 
+class RemediationStartTests(unittest.TestCase):
+    def test_worker_rechecks_profile_and_recommendation_before_spawn(self):
+        from unittest.mock import Mock
+        worker=Worker(ROOT,provider="local")
+        session=Mock()
+        session.diagnostics.observation_snapshot.return_value=[]
+        opts={"mode":"remediation","profile_id":"p","level":"A0",
+              "replay_phase":"a0.phase.01","replay_lesson":"actions"}
+        with patch("course_lan.open_session",return_value=session), \
+                patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])), \
+                patch("course_lan.authored_levels"), \
+                patch("course_lan.completed_remediation_lesson") as validate, \
+                patch("course_lan.subprocess.Popen",side_effect=RuntimeError("fixture spawn prevented")) as spawn:
+            with self.assertRaises(ValueError):
+                worker.start({**opts,"profile_id":"other"})
+            with self.assertRaises(ValueError):
+                worker.start({**opts,"level":"A1"})
+            validate.assert_not_called()
+            spawn.assert_not_called()
+            validate.side_effect=ValueError("recommendation changed")
+            with self.assertRaisesRegex(ValueError,"recommendation changed"):
+                worker.start(opts)
+            spawn.assert_not_called()
+            validate.side_effect=None
+            with self.assertRaisesRegex(RuntimeError,"fixture spawn prevented"):
+                worker.start(opts)
+            validate.assert_called_with(session,"p","A0","a0.phase.01","actions")
+            args=spawn.call_args.args[0]
+            self.assertIn("--remediation",args)
+            self.assertEqual(args[args.index("--replay-phase")+1],"a0.phase.01")
+            self.assertEqual(args[args.index("--replay-lesson")+1],"actions")
+            self.assertNotIn("--diagnostic",args)
+            self.assertFalse(worker.running)
+            self.assertIsNone(worker.spool)
+
+
 class ShutdownTests(unittest.TestCase):
     def test_shutdown_delivers_finish_and_waits_for_child(self):
         worker=Worker(ROOT)

@@ -132,9 +132,17 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     ready_phases={p["id"] for p in phase_rows if p["complete"]}
     observed=diagnostics.observation_snapshot(profile)
     rows_by_outcome={}
+    independent_ratings={}
     for row in observed:
         if row["outcome"] in outcomes:
             rows_by_outcome.setdefault(row["outcome"],{})[row["stage"]]=row
+            # A skipped, assisted or technically failed retry does not
+            # erase a previously observed language difficulty. Clear it
+            # only with a later meaningful independent grade of that stage.
+            state=observation_state(row)
+            if (row["form_status"] in (None,"complete") and row["assisted"]==0
+                    and state in ("demonstrated","partial","not_demonstrated")):
+                independent_ratings.setdefault(row["outcome"],{})[row["stage"]]=state
     result=[]
     initial_checks=[]
     delayed_checks=[]
@@ -169,7 +177,8 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         paired=valid_pair(first,second,MIN_DELAY)
         item={"outcome_id":oid,"goal":outcome["statement"],"area":area(outcome),"phase_id":pid,
               **stages,"paired_candidate":paired,
-              "language_gap":any(stages[stage]["state"] in ("partial","not_demonstrated") for stage in STAGES),
+              "language_gap":any(state in ("partial","not_demonstrated")
+                                 for state in independent_ratings.get(oid,{}).values()),
               "fresh_check_required":any(stages[stage]["fresh_check_required"] for stage in STAGES),
               # Previously collected evidence is not invalidated when an
               # adapter is offline. Count outstanding, unpresented checks.
