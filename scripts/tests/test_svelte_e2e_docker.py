@@ -1,5 +1,6 @@
 """Contract tests: do not download an image or start a real Docker engine."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -39,37 +40,70 @@ class DockerE2ETests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"npm install"):
             module.playwright_version(self.frontend)
 
-    def test_exact_built_image_and_no_host_mounts_or_network(self):
-        image="sha256:"+"a"*64
-        calls=[]
-        def fake_run(command,**kwargs):
-            calls.append(command)
-            if command[:2]==["docker","build"]:
-                Path(command[command.index("--iidfile")+1]).write_text(image)
-                return subprocess.CompletedProcess(command,0)
-            return subprocess.CompletedProcess(command,7)
+    def test_compose_uses_exact_version_and_private_reports(self):
         with patch.object(module.shutil,"which",return_value="/fake/docker"), \
-                patch.object(module.subprocess,"run",side_effect=fake_run):
+                patch.dict(os.environ,{"PLAYWRIGHT_VERSION":"9.9.9","E2E_ARTIFACTS":"/wrong"}), \
+                patch.object(module.subprocess,"run",return_value=subprocess.CompletedProcess([],7)) as run:
             self.assertEqual(module.run_e2e(self.frontend,self.artifacts),7)
-        self.assertEqual(len(calls),2)
-        build,run=calls
-        self.assertEqual(build[-1],str(self.frontend))
-        self.assertIn("PLAYWRIGHT_VERSION=1.58.2",build)
-        self.assertEqual(run[-1],image)
-        self.assertEqual(run[run.index("--network")+1],"none")
-        self.assertIn("--rm",run)
-        self.assertIn("--init",run)
-        self.assertEqual(run[run.index("--mount")+1],f"type=bind,source={self.artifacts},target=/reports")
-        self.assertNotIn(str(self.frontend),run)
-        self.assertNotIn("-p",run)
+        run.assert_called_once()
+        command=run.call_args.args[0]
+        self.assertEqual(command[:2],["docker","compose"])
+        self.assertEqual(command[command.index("--file")+1],str(self.root/"compose.yaml"))
+        self.assertEqual(command[command.index("--progress")+1],"plain")
+        self.assertEqual(command[-1],"svelte-e2e")
+        self.assertIn("run",command)
+        self.assertIn("--rm",command)
+        self.assertIn("--build",command)
+        self.assertIn("--no-deps",command)
+        self.assertIn("-T",command)
+        self.assertNotIn("--service-ports",command)
+        self.assertNotIn("--remove-orphans",command)
+        env=run.call_args.kwargs["env"]
+        self.assertEqual(env["PLAYWRIGHT_VERSION"],"1.58.2")
+        self.assertEqual(env["E2E_ARTIFACTS"],str(self.artifacts))
+        self.assertEqual(env["COMPOSE_BAKE"],"false")
         self.assertTrue(self.artifacts.is_dir())
 
-    def test_build_failure_never_runs_browser(self):
+    def test_compose_failure_is_returned_without_local_fallback(self):
         with patch.object(module.shutil,"which",return_value="/fake/docker"), \
                 patch.object(module.subprocess,"run",return_value=subprocess.CompletedProcess([],3)) as run:
             self.assertEqual(module.run_e2e(self.frontend,self.artifacts),3)
         run.assert_called_once()
-        self.assertEqual(run.call_args.args[0][:2],["docker","build"])
+        self.assertEqual(run.call_args.args[0][:2],["docker","compose"])
+
+    def test_interrupt_removes_only_own_one_off_container(self):
+        with patch.object(module.shutil,"which",return_value="/fake/docker"), \
+                patch.object(module.subprocess,"run",side_effect=[
+                    KeyboardInterrupt(),subprocess.CompletedProcess([],0)]) as run:
+            with self.assertRaises(KeyboardInterrupt):
+                module.run_e2e(self.frontend,self.artifacts)
+        self.assertEqual(run.call_count,2)
+        command=run.call_args_list[0].args[0]
+        name=command[command.index("--name")+1]
+        self.assertEqual(run.call_args_list[1].args[0],["docker","rm","-f",name])
+
+    def test_checkout_projects_are_distinct(self):
+        first=module.compose_command(self.frontend,"one")
+        second=module.compose_command(self.root/"other"/"web-svelte","two")
+        self.assertNotEqual(first[first.index("--project-name")+1],second[second.index("--project-name")+1])
+
+    def test_compose_and_dockerfile_keep_browser_isolated_and_lightweight(self):
+        compose=(module.ROOT/"compose.yaml").read_text()
+        self.assertIn("network_mode: none",compose)
+        self.assertIn("init: true",compose)
+        self.assertIn("shm_size: 1gb",compose)
+        self.assertIn("context: ./web-svelte",compose)
+        self.assertIn("target: /reports",compose)
+        self.assertEqual(compose.count("target:"),1)
+        self.assertNotIn("ports:",compose)
+        self.assertNotIn("privileged:",compose)
+        self.assertNotIn("env_file:",compose)
+        dockerfile=(module.ROOT/"web-svelte/Dockerfile.e2e").read_text()
+        self.assertIn("FROM node:22-bookworm-slim",dockerfile)
+        self.assertIn("playwright install --with-deps --only-shell chromium",dockerfile)
+        self.assertNotIn("mcr.microsoft.com/playwright",dockerfile)
+        self.assertLess(dockerfile.index("playwright install"),dockerfile.index("COPY . ."))
+        self.assertIn('"300s"',dockerfile)
 
     def test_missing_docker_is_not_skip(self):
         with patch.object(module.shutil,"which",return_value=None):

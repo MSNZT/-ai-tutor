@@ -105,13 +105,13 @@ SuperTonic использует локальный кеш установленн
 ```bash
 # Быстрая проверка проекта без ключа DeepSeek и моделей
 .venv/bin/python scripts/validate_course_local.py --fast
-# Полная проверка: сначала запусти Docker Desktop/Engine
+# Полная проверка: сначала запусти Docker Engine (Colima или Docker Desktop)
 make test-full
-# Только функциональный браузерный сценарий в Docker
+# Только функциональный браузерный сценарий через Docker Compose
 make test-e2e
 ```
 
-Chromium не устанавливается на Mac. Docker нужен только для функционального браузерного E2E; Python, Svelte typecheck/unit/build остаются локальными. При первой сборке образа нужны сеть и место на диске (официальный образ Playwright и зависимости npm); само браузерное испытание работает с фиктивным API без сети. Быстрая проверка Docker не требует.
+Chromium не устанавливается на Mac. Docker Compose v2 нужен только для функционального браузерного E2E; Python, Svelte typecheck/unit/build остаются локальными. Сервис `svelte-e2e` в корневом `compose.yaml` собирается на базе Node.js slim и устанавливает только Chromium Headless Shell с Linux-зависимостями, без Firefox и WebKit. При первой сборке нужны сеть и место на диске; последующие сборки используют кэш. Сам сценарий работает с фиктивным API без сети. Быстрая проверка Docker не требует.
 
 Подробности: [Архитектура](docs/ARCHITECTURE.md), [Тестирование](docs/TESTING.md), [Курс](course/README.md), [Текущий план и статус](course/ROADMAP.md), [Целевая спецификация репетитора](docs/TUTOR_DESIGN.md).
 

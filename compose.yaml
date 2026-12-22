@@ -1,0 +1,16 @@
+name: ai-tutor-e2e
+
+services:
+  svelte-e2e:
+    build:
+      context: ./web-svelte
+      dockerfile: Dockerfile.e2e
+      args:
+        PLAYWRIGHT_VERSION: ${PLAYWRIGHT_VERSION:-}
+    init: true
+    network_mode: none
+    shm_size: 1gb
+    volumes:
+      - type: bind
+        source: ${E2E_ARTIFACTS:-./reports/svelte-e2e-compose}
+        target: /reports
