@@ -9,9 +9,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from a0_lexical_audit import inventory
 from course_session import CourseSession
-from guided_contextual_recall import ContextualRecall,a0_model_recall_exclusions
+from guided_contextual_recall import ContextualRecall,a0_model_recall_exclusions,select_due,unresolved_core
 from guided_lexical_catchup import LexicalCatchup,lexical_coverage
-from guided_lexical_packs import GuidedLexicalPacks
+from guided_lexical_packs import GuidedLexicalPacks,load_all_packs,LibraryLexicalPacks
+from a0_lexical_core import schedule,progress,latest_retrieval
 from guided_recipe_skills import cardinal_exposure_snapshot,COMPOSITION
 from guided_test_fixtures import complete_step_fixture
 from guided_templates import cardinal_senses
@@ -70,11 +71,17 @@ class A0LexicalAuditTests(unittest.TestCase):
         self.assertFalse(report["independent_lexical_mastery_established"])
         layers=report["layers"]
         self.assertEqual({k:v["sense_records"] for k,v in layers.items()},
-            {"guided_route":50,"guided_number_atoms":29,"optional_lesson_extension":104,
-             "optional_library":223,"generative_number_family":72,"unmapped":0})
+            {"guided_route":50,"guided_number_atoms":29,"attached_pack_source":104,
+             "library_pack_source":223,"generative_number_family":72,"unmapped":0})
         self.assertEqual({k:v["canonical_headwords"] for k,v in layers.items()},
-            {"guided_route":37,"guided_number_atoms":0,"optional_lesson_extension":78,
-             "optional_library":185,"generative_number_family":0,"unmapped":0})
+            {"guided_route":37,"guided_number_atoms":0,"attached_pack_source":78,
+             "library_pack_source":185,"generative_number_family":0,"unmapped":0})
+        self.assertEqual(len(report["scheduled_core_packs"]),36)
+        self.assertEqual(report["scheduled_core_pack_metrics"]["sense_records"],128)
+        self.assertEqual(report["scheduled_core_pack_metrics"]["canonical_headwords"],78)
+        self.assertEqual(report["guided_plus_core_pack_metrics"]["sense_records"],178)
+        self.assertEqual(report["guided_plus_core_pack_metrics"]["canonical_headwords"],115)
+        self.assertEqual(report["manual_extension_pack_metrics"]["sense_records"],199)
         bank=next(b for b in report["banks"] if b["outcome_id"]=="en.a0.lexis.03.o01")
         self.assertEqual(bank["sense_records"],151)
         self.assertEqual(bank["introduction_paths"]["guided_model"],17)
@@ -178,17 +185,92 @@ class A0LexicalAuditTests(unittest.TestCase):
     def test_pack_skip_does_not_add_exposure(self):
         p=self.session.guided_planner("p")
         manager=GuidedLexicalPacks(p,after_lesson=True)
-        self.assertIsNone(manager.offer("meet"))
-        while p.next()["lesson"]["id"]!="meet":
+        self.assertIsNone(manager.offer("yesno"))
+        while p.next()["lesson"]["id"]!="yesno":
             complete_step_fixture(self,p,p.next()["step"])
-        while p.next()["lesson"]["id"]=="meet":
+        while p.next()["lesson"]["id"]=="yesno":
             complete_step_fixture(self,p,p.next()["step"])
-        pack=manager.offer("meet")
-        self.assertIsNotNone(pack)
+        pack=manager.offer("yesno")
+        self.assertEqual(pack["id"],"a0.extra.core_reply_agreement")
         before=p.completed()
-        self.assertTrue(manager.resolve("meet","skipped"))
+        self.assertTrue(manager.resolve("yesno","skipped"))
         self.assertEqual(manager.exposures(),[])
         self.assertEqual(p.completed(),before)
+
+    def test_core_schedule_reuses_pack_identity_and_exposure_in_session(self):
+        p=self.session.guided_planner("p")
+        manager=GuidedLexicalPacks(p,after_lesson=True)
+        while p.next()["lesson"]["id"]!="yesno":
+            complete_step_fixture(self,p,p.next()["step"])
+        while p.next()["lesson"]["id"]=="yesno":
+            complete_step_fixture(self,p,p.next()["step"])
+        pack=manager.offer("yesno")
+        self.assertEqual(pack["id"],"a0.extra.core_reply_agreement")
+        self.assertFalse(manager.resolve("yesno","acknowledged"))
+        self.assertTrue(manager.presented("yesno"))
+        self.assertEqual(manager.exposures(),[])
+        before=p.completed()
+        self.assertTrue(manager.resolve("yesno","acknowledged"))
+        self.assertEqual(p.completed(),before)
+        self.assertIsNone(manager.offer("yesno"))
+        all_packs=load_all_packs(self.course,level="A0")
+        original=GuidedLexicalPacks(p,all_packs)
+        self.assertEqual(original.exposures(),manager.exposures())
+        snap=self.session.snapshot("p")
+        core=snap["guided_lexical_coverage"]["A0"]["core_program"]
+        self.assertEqual(core["pack_introduced"],len(pack["items"]))
+        self.assertEqual(core["pack_contextual_recall_confirmed"],0)
+        self.assertFalse(core["independent_mastery_established"])
+        self.assertEqual(self.session.snapshot("other")["guided_lexical_coverage"]["A0"]
+                         ["core_program"]["pack_introduced"],0)
+        while p.next()["action"]=="guided_step":
+            complete_step_fixture(self,p,p.next()["step"])
+        library=LibraryLexicalPacks(p,all_packs)
+        self.assertNotIn(pack["id"],{row["id"] for row in library.choices()})
+        self.assertIn("a0.lex.meet",{row["id"] for row in library.choices()})
+
+    def test_core_schedule_validates_closing_phase_and_unique_pack_sources(self):
+        from unittest.mock import patch
+        all_packs=load_all_packs(self.course,level="A0")
+        assigned=schedule(self.course,all_packs)
+        self.assertEqual(sum(len(x) for x in assigned.values()),36)
+        ids=[p["id"] for route in assigned.values() for p in route.values()]
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertEqual(assigned["a0.personal.v1"]["identity"]["id"],
+                         "a0.extra.core_jobs_everyday")
+        self.assertNotIn("meet",assigned["a0.foundation.v1"])
+        with patch("a0_lexical_core.declarations",return_value=[{
+                "pack_id":"a0.extra.core_jobs_everyday","after_lesson":"yesno","purpose":"wrong phase"}]):
+            with self.assertRaisesRegex(ValueError,"owning phase"):
+                schedule(self.course,all_packs)
+
+    def test_core_progress_requires_real_introduction_and_latest_positive_recall(self):
+        packs=load_all_packs(self.course,level="A0")
+        assigned=schedule(self.course,packs)
+        ids=[i["target"] for i in assigned["a0.foundation.v1"]["yesno"]["items"]]
+        def obs(sid,result,days,**kwargs):
+            return {"sense_id":sid,"completed_at":(self.now+timedelta(days=days)).isoformat(),
+                    "result":result,**kwargs}
+        rows=[obs(ids[0],"recalled",1),obs(ids[0],"skipped",2),
+              obs(ids[1],"recalled",1),obs(ids[1],"not_confirmed",2),
+              obs(ids[2],"recalled",1,superseded=True),obs(ids[3],"recalled",1)]
+        report=progress(self.course,ids[:3],recalls=rows,packs=packs)
+        self.assertEqual(report["pack_senses"],128)
+        self.assertEqual(report["pack_introduced"],3)
+        self.assertEqual(report["pack_contextual_recall_confirmed"],1)
+        self.assertEqual(report["pack_pending_contextual_recall"],127)
+        self.assertFalse(report["independent_mastery_established"])
+        self.assertIsNone(progress(self.course,ids,packs=packs)["pack_contextual_recall_confirmed"])
+
+    def test_due_core_retrieval_priority_never_bypasses_delay(self):
+        now=self.now+timedelta(days=3)
+        exposure={"extra":self.now.isoformat(),"core":(self.now+timedelta(days=1)).isoformat(),
+                  "fresh":now.isoformat()}
+        self.assertEqual(select_due(exposure,{},now),"extra")
+        self.assertEqual(select_due(exposure,{},now,preferred={"core","fresh"}),"core")
+        rows=[{"sense_id":"core","result":"recalled","completed_at":now.isoformat()}]
+        self.assertEqual(unresolved_core({"core","fresh"},{"core":rows}),{"fresh"})
+        self.assertEqual(select_due(exposure,{},now,preferred={"fresh"}),"extra")
 
     def test_cardinal_snapshot_excludes_application_and_composition(self):
         number=cardinal_senses(self.course)
@@ -213,6 +295,8 @@ class A0LexicalAuditTests(unittest.TestCase):
         rows=p.vocabulary_observations()[1]
         self.assertEqual([r["target"] for r in rows],[cardinal_senses(self.course)[0]["id"]])
         self.assertFalse(rows[0]["independent_mastery"])
+        snapshot=self.session.snapshot("p")
+        self.assertIn(cardinal_senses(self.course)[0]["id"],{r["target"] for r in snapshot["guided_lexical_exposure"]})
 
 
 if __name__=="__main__":

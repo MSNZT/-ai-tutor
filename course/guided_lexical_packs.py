@@ -127,7 +127,19 @@ class GuidedLexicalPacks:
         self.after_lesson=after_lesson
         self.planner=planner
         self.store=planner.store
-        source=(load_packs(self.store.course,level=planner.plan.level) if packs is None else packs) if planner.plan.level in ("A0","A1","A2","B1","B2","C1") else {}
+        level=planner.plan.level
+        if after_lesson and level=="A0" and packs is None:
+            if __package__:
+                from .a0_lexical_core import schedule
+            else:
+                from a0_lexical_core import schedule
+            # A0's curated closing schedule may use an existing library pack.
+            # Its original ID/content survives, and it remains in the library.
+            source=schedule(self.store.course)
+            if source is None:
+                source=load_packs(self.store.course,level=level)
+        else:
+            source=(load_packs(self.store.course,level=level) if packs is None else packs) if level in ("A0","A1","A2","B1","B2","C1") else {}
         self.packs=source.get(planner.plan.route_id,{})
         if self.packs:
             with self.store._connection() as db:

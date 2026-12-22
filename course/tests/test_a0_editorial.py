@@ -78,7 +78,8 @@ class A0EditorialTests(unittest.TestCase):
         self.assertIn("не 101 новое слово",numbers["limits"])
         self.assertEqual(len(household["senses"]),151)
         self.assertIn("бытовое расширение",household["title"])
-        self.assertIn("необязательные тематические пакеты",household["instructions"])
+        self.assertIn("Основные тематические пакеты",household["instructions"])
+        self.assertIn("дополнительной библиотеке",household["instructions"])
 
     def test_a0_primary_bank_inventory_and_diagnostic_pairs(self):
         manifest=load("manifest.json")

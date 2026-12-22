@@ -128,35 +128,46 @@ def run_pack(runtime,manager,lesson,*,library=False,catchup=False,closing=False)
     if pack is None:
         return
     host=runtime.host
+    a0=getattr(host,"level","A1")=="A0"
+    core=False
+    if a0:
+        if __package__:
+            from .a0_lexical_core import pack_ids
+        else:
+            from a0_lexical_core import pack_ids
+        core=pack["id"] in (pack_ids(manager.store.course) or ())
+    capabilities=getattr(getattr(manager,"store",None),"capabilities",())
+    practice_available=a0 and bool({"speech_recording","written_response"}&set(capabilities))
+    start_label="Изучить и потренироваться" if core and practice_available else "Послушать пример"
     host.current_task="task.lexical."+pack["id"]
     try:
         # Offer before teaching, so a learner who knows these words can
         # bypass the presentation entirely (no exposure recorded).
         host.emit("lesson",title=pack["title"],lines=[],details=[])
         host.emit("task",id=host.current_task,
-                  prompt=("Урок завершён. Дополнительные слова по его теме." if closing else
+                  prompt=("Основные слова A0 по этой теме." if core else
+                          "Урок завершён. Дополнительные слова по его теме." if closing else
                           "Полезные слова из пройденных тем." if catchup else "Несколько полезных слов по теме урока."),
-                  stimulus=("Можно познакомиться с ними сейчас или закончить занятие. Это необязательно." if closing else
+                  stimulus=("Короткое объяснение и тренировка. Можно отложить; слова останутся в плане A0." if core and practice_available else
+                            "Короткое объяснение. Можно отложить; слова останутся в плане A0." if core else
+                            "Можно познакомиться с ними сейчас или закончить занятие. Это необязательно." if closing else
                             "Можно познакомиться с ними сейчас или вернуться к уроку." if catchup else
                             "Можно познакомиться с ними сейчас или выбрать другую тему." if library else
                             "Можно познакомиться с ними сейчас или сразу перейти к уроку."),
-                  options=["Послушать пример","Пропустить"],oral=False,has_audio=False)
+                  options=[start_label,"Пропустить"],oral=False,has_audio=False)
         host.status("thinking")
         action,text=host.port.ask("answer",("answer","skip"))
         if action=="skip" or text=="Пропустить":
             manager.resolve(lesson["id"],"skipped")
             return
-        if text!="Послушать пример":
+        if text!=start_label:
             return
         lines=[]
         for item in pack["items"]:
             expression=item["expression"]+(" → "+item["past"] if "past" in item else "")
             lines.append(expression+" — "+item["meaning_ru"]+"\n"+item["example"])
-        a0=getattr(host,"level","A1")=="A0"
         speech_label="Повторить за репетитором" if a0 else "Ответить вслух"
         speaking_prompt=pack.get("speaking_prompt_ru") if a0 else None
-        capabilities=getattr(getattr(manager,"store",None),"capabilities",())
-        practice_available=a0 and bool({"speech_recording","written_response"}&set(capabilities))
         def board(remaining=2):
             options=["Понятно, продолжим","Повторить пример"]
             if remaining:
@@ -189,6 +200,12 @@ def run_pack(runtime,manager,lesson,*,library=False,catchup=False,closing=False)
         say_example()
         if not manager.presented(lesson["id"]):
             return
+        if core and practice_available:
+            # The learner explicitly chose the explanation + retrieval.
+            # No immediate practice result is persisted as delayed evidence.
+            practice_available=False
+            run_a0_pack_practice(runtime,manager,pack)
+            board(remaining)
         while True:
             host.status("thinking")
             action,text=host.port.ask("answer",("answer","skip","replay"))

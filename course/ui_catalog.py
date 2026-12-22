@@ -157,9 +157,12 @@ def dashboard_for_session(session,*,level=None):
     words=_profile_words(session,profile,levels,registry,alignment,vocabulary,packs)
     if __package__:
         from .guided_lexical_catchup import lexical_coverage
+        from .guided_contextual_recall import recall_snapshot
     else:
         from guided_lexical_catchup import lexical_coverage
-    coverage=lexical_coverage(course,words)
+        from guided_contextual_recall import recall_snapshot
+    recalls=recall_snapshot(session.practice,profile) if profile is not None else []
+    coverage=lexical_coverage(course,words,recalls=recalls,packs=packs)
     if __package__:
         from .profile_memory import list_facts
     else:

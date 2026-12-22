@@ -15,6 +15,7 @@ if __package__:
     from .guided_vocabulary import load_vocabulary,vocabulary_snapshot
     from .lesson_planner import normalize
     from .learning import REVIEW_DAYS
+    from .a0_lexical_core import target_ids as a0_core_target_ids,latest_retrieval
 else:
     from guided_lexical_catchup import LEVELS,SCHEMA
     from guided_lexical_packs import SCHEMA as PACK_SCHEMA,load_all_packs,fingerprint
@@ -22,6 +23,7 @@ else:
     from guided_vocabulary import load_vocabulary,vocabulary_snapshot
     from lesson_planner import normalize
     from learning import REVIEW_DAYS
+    from a0_lexical_core import target_ids as a0_core_target_ids,latest_retrieval
 
 def binding_hash(task,key):
     return hashlib.sha256(json.dumps([task,key],sort_keys=True,ensure_ascii=False,
@@ -50,8 +52,18 @@ def due_schedule(exposure,history):
         candidates.append((due,sid))
     return sorted(candidates)
 
-def select_due(exposure,history,now):
-    return next((sid for due,sid in due_schedule(exposure,history) if due<=now),None)
+def select_due(exposure,history,now,*,preferred=()):
+    due=[sid for stamp,sid in due_schedule(exposure,history) if stamp<=now]
+    preferred=set(preferred)
+    return next((sid for sid in due if sid in preferred),due[0] if due else None)
+
+
+def unresolved_core(core,history):
+    # A previous positive is not erased by a skip. A later unsuccessful
+    # actual retrieval does require another context. SQLite rows are not dicts.
+    relevant=[dict(row) for sid in core for row in history.get(sid,())]
+    latest=latest_retrieval(relevant)
+    return {sid for sid in core if latest.get(sid)!="recalled"}
 
 def a0_model_recall_exclusions(course):
     """Preserve direct bank scheduling and the authored reception-only core."""
@@ -133,6 +145,7 @@ class ContextualRecall:
         self.alignment=None
         self.vocabulary=None
         self.a0_model_exclusions=None
+        self.a0_core_targets=frozenset()
         if self.planner.plan.level in LEVELS:
             with self.store._connection() as db:
                 db.executescript(SCHEMA+PACK_SCHEMA)
@@ -145,6 +158,9 @@ class ContextualRecall:
             self.vocabulary=load_vocabulary(self.course,level=self.planner.plan.level)
             if self.planner.plan.level=="A0":
                 self.a0_model_exclusions=a0_model_recall_exclusions(self.course)
+                self.a0_core_targets=a0_core_target_ids(self.course,self.queue.packs)|frozenset(
+                    sid for rid,links in self.course.guided_skills.lexical_models.items()
+                    if rid.startswith("a0.") for sid in links.values())
 
     def _exposures(self,db):
         """Same-level completed prefix plus current observed steps/acks."""
@@ -213,7 +229,8 @@ class ContextualRecall:
                 return None
             history=recall_history(db,self.course,self.keys,self.planner.profile)
             now=self.store._now()
-            sid=select_due(self._exposures(db),history,now)
+            sid=select_due(self._exposures(db),history,now,
+                           preferred=unresolved_core(self.a0_core_targets,history))
             if sid is None:
                 return None
             task=self.course.review_tasks[sid]

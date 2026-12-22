@@ -86,22 +86,25 @@ class CourseSession:
         result["guided_difficulties"]=[]
         result["guided_form_errors"]=[]
         result["guided_reduced_steps"]=[]
+        packs=None
         if (self.practice.course.package.root/"authoring"/"lessons"/"index.json").is_file():
             if __package__:
                 from .lesson_planner import route_registry
                 from .guided_alignment import load_alignment,exposure_snapshot
                 from .guided_vocabulary import load_vocabulary,vocabulary_snapshot
                 from .guided_lexical_packs import load_all_packs,GuidedLexicalPacks
+                from .guided_recipe_skills import cardinal_exposure_snapshot
             else:
                 from lesson_planner import route_registry
                 from guided_alignment import load_alignment,exposure_snapshot
                 from guided_vocabulary import load_vocabulary,vocabulary_snapshot
                 from guided_lexical_packs import load_all_packs,GuidedLexicalPacks
+                from guided_recipe_skills import cardinal_exposure_snapshot
             registry=route_registry(self.practice.course)
             alignment=load_alignment(self.practice.course)
             vocabulary={rid:links for level in ("A1","A2","B1","B2","C1")
                         for rid,links in load_vocabulary(self.practice.course,level=level).items()}
-            packs={rid:items for level in ("A1","A2","B1","B2","C1")
+            packs={rid:items for level in ("A0","A1","A2","B1","B2","C1")
                    for rid,items in load_all_packs(self.practice.course,level=level).items()}
             for level,phases in self.practice.course.trajectory.items():
                 for phase in phases:
@@ -130,20 +133,23 @@ class CourseSession:
                     result["guided_lexical_packs"].extend(lexical.snapshot())
                     result["guided_lexical_exposure"].extend(
                         exposure_snapshot(planner.plan,observations,alignment)+
-                        vocabulary_snapshot(planner.plan,observations,vocabulary)+lexical.exposures())
+                        vocabulary_snapshot(planner.plan,observations,vocabulary)+
+                        (cardinal_exposure_snapshot(self.practice.course,skills) if level=="A0" else [])+
+                        lexical.exposures())
                     if progress["completed_steps"]!=progress["total_steps"] or progress["pending_tutor_reply"]:
                         break
         if __package__:
             from .guided_lexical_catchup import lexical_coverage
         else:
             from guided_lexical_catchup import lexical_coverage
-        result["guided_lexical_coverage"]=lexical_coverage(self.practice.course,
-            (r["target"] for r in result["guided_lexical_exposure"]))
         if __package__:
             from .guided_contextual_recall import recall_snapshot
         else:
             from guided_contextual_recall import recall_snapshot
         result["guided_contextual_recall"]=recall_snapshot(self.practice,profile)
+        result["guided_lexical_coverage"]=lexical_coverage(self.practice.course,
+            (r["target"] for r in result["guided_lexical_exposure"]),
+            recalls=result["guided_contextual_recall"],packs=packs)
         result["a0_assessment"]=self.a0_assessment(profile,phase_progress=a0_progress,
                                                     active_practice=bool(result["active_practice"]))
         return result

@@ -17,6 +17,7 @@ if __package__:
     from .guided_contextual_recall import a0_model_recall_exclusions
     from .a0_pack_practice import A0PackPractice
     from .lexical_completion import headword,policy
+    from .a0_lexical_core import authoring_rows
 else:
     from reader import CoursePackage
     from learning import PracticeCourse
@@ -26,20 +27,21 @@ else:
     from guided_contextual_recall import a0_model_recall_exclusions
     from a0_pack_practice import A0PackPractice
     from lexical_completion import headword,policy
+    from a0_lexical_core import authoring_rows
 
 
 # These describe the authored route, not mastery requirements or CEFR bands.
 LAYERS={
     "guided_model":"guided_route",
     "typed_cardinal":"guided_number_atoms",
-    "closing_pack":"optional_lesson_extension",
-    "library_pack":"optional_library",
+    "closing_pack":"attached_pack_source",
+    "library_pack":"library_pack_source",
     "cardinal_composition":"generative_number_family",
     "missing":"unmapped",
 }
 
 
-def program_breakdown(course,senses,rows,pack_routes):
+def program_breakdown(course,senses,rows,pack_routes,core_schedule):
     """Separate banks, actual teaching groups, and the headword budget."""
     p=policy(course.package.root)
     by_outcome=defaultdict(list)
@@ -54,6 +56,7 @@ def program_breakdown(course,senses,rows,pack_routes):
 
     layer_metrics={layer:metrics([r for r in rows if r["program_layer"]==layer])
                    for layer in LAYERS.values()}
+    scheduled={r["pack_id"]:r for r in core_schedule}
     pack_index=defaultdict(list)
     for layer,routes in pack_routes:
         for route in routes.values():
@@ -64,6 +67,7 @@ def program_breakdown(course,senses,rows,pack_routes):
                 for oid,n in counts.items():
                     pack_index[oid].append({"pack_id":pack["id"],"title":pack["title"],
                         "phase":pack["phase"],"program_layer":layer,
+                        "core_after_lesson":scheduled.get(pack["id"],{}).get("after_lesson"),
                         "items_in_bank":n,"total_pack_items":len(pack["items"])})
 
     banks=[]
@@ -78,8 +82,15 @@ def program_breakdown(course,senses,rows,pack_routes):
     return {**total,"target_headwords":p["cumulative_headword_targets"]["A0"],
             "headword_budget_is_authored":total["canonical_headwords"]>=p["cumulative_headword_targets"]["A0"],
             "layers":layer_metrics,"banks":banks,
-            "note":"Layer headword counts are distinct within each layer, not additive. "
-                   "Optional access and authored headwords do not establish core coverage or mastery.",
+            "scheduled_core_packs":core_schedule,
+            "scheduled_core_pack_metrics":metrics([r for r in rows if r["core_pack"]]),
+            "guided_plus_core_pack_metrics":metrics([r for r in rows
+                        if r["core_pack"] or r["introduction_path"]=="guided_model"]),
+            "manual_extension_pack_metrics":metrics([r for r in rows
+                        if r["pack_id"] and not r["core_pack"]]),
+            "note":"Layers describe original storage, not automatic scheduling. Headword counts "
+                   "are distinct within each layer, not additive. Neither a curated schedule "
+                   "nor authored headwords establish independent mastery.",
             "independent_lexical_mastery_established":False}
 
 
@@ -95,7 +106,9 @@ def inventory(course):
         senses[sid]=materials[mid][sid]
     core=load_packs(course,level="A0")
     extra=load_packs(course,supplement=True,level="A0")
-    load_all_packs(course,level="A0")
+    all_packs=load_all_packs(course,level="A0")
+    core_schedule=authoring_rows(course,all_packs)
+    core_senses={sid for row in core_schedule for sid in row["sense_ids"]}
     def index_packs(routes):
         return {item["target"]:p["id"] for packs in routes.values()
                 for p in packs.values() for item in p["items"]}
@@ -157,6 +170,7 @@ def inventory(course):
             "phase":course.phase_order[course.targets[sid]["outcome_id"]][0],
             "learning_target":s["learning_target"],"introduction_path":path,
             "program_layer":LAYERS[path],
+            "core_pack":sid in core_senses,
             "model_steps":models.get(sid,[]),"cardinal_exposure_steps":exposed.get(sid,[]) if sid in atom else [],
             "pack_id":closing.get(sid) or library.get(sid),
             "initial_pack_retrieval":pack_cards.get(sid),
@@ -172,7 +186,8 @@ def inventory(course):
         "nonnumber_sense_records":sum(s["pos"]!="number" for s in senses.values()),
         "introduction_paths":counts,
         "lexical_program":program_breakdown(course,senses,rows,(
-            ("optional_lesson_extension",core),("optional_library",extra))),
+            ("attached_pack_source",core),("library_pack_source",extra)),core_schedule),
+        "explicit_nonbank_core_entries":[row for row in core_lexicon if row["lexical_target"] is None],
         "missing_introduction_sense_ids":[r["sense_id"] for r in rows if r["introduction_path"]=="missing"],
         "contextual_written_recall_senses":sum(r["contextual_written_recall_available"] for r in rows),
         "initial_pack_retrieval_senses":len(pack_cards),
@@ -185,7 +200,7 @@ def inventory(course):
         "explicit_guided_application_senses":sum(bool(r["guided_application_modes"]) for r in rows),
         "missing_review_bank_sense_ids":[r["sense_id"] for r in rows if not r["review_bank_available"]],
         "independent_mastery_established":False,"audio_quality_established":False,
-        "warning":"Authored access only: optional packs may be skipped; composed numbers are not individually introduced; application and recall are formative.",
+        "warning":"Authored access only: core packs can be deferred and extension packs are optional; composed numbers are not individually introduced; application and recall are formative.",
         "senses":rows}
 
 

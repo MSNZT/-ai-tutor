@@ -41,7 +41,7 @@ class A0PackPracticeTests(unittest.TestCase):
                         self.assertFalse(has_phrase(shown,card.filled))
                     self.assertEqual(feedback(card,card.reference,source="written"),
                                      "Верно: "+(card.reference if card.reference.endswith((".","!","?")) else card.reference+"."))
-        self.assertEqual(len(self.practice.overrides),10)
+        self.assertEqual(len(self.practice.overrides),25)
         self.assertTrue(set(self.practice.overrides)<=self.by_sense.keys())
 
     def test_written_form_and_help_are_not_pronunciation_evidence(self):
@@ -102,6 +102,22 @@ class A0PackPracticeTests(unittest.TestCase):
             self.assertTrue(p["oral"])
             self.assertEqual(events[i-1][1]["lines"],[])
             self.assertEqual(events[i+1][0],"feedback")
+        self.assertIsNone(runtime.host.current_task)
+
+    def test_core_pack_integrates_the_existing_controlled_round(self):
+        pack=self.packs["a0.extra.core_reply_agreement"]
+        cards=self.cards[pack["id"]]
+        samples=[{"confirmed":True,"text":card.reference,"transcript_reviewed":True}
+                 for card in cards]
+        runtime,manager,events,spoken,requests,decisions=self.fixture(pack,samples=samples,
+            replies=[("answer","Изучить и потренироваться"),("answer","Понятно, продолжим")])
+        run_pack(runtime,manager,{"id":"yesno","title":"Да и нет","goal":"Ответить"},closing=True)
+        self.assertEqual(requests,[{"kind":"conversation"}]*len(cards))
+        self.assertEqual(decisions,[("yesno","acknowledged")])
+        tasks=[p for k,p in events if k=="task" and p["id"].startswith("task.lexical.practice.")]
+        self.assertEqual([p["id"] for p in tasks],[card.task for card in cards])
+        self.assertTrue(all(not has_phrase(p["stimulus"],card.reference)
+                            for p,card in zip(tasks,cards)))
         self.assertIsNone(runtime.host.current_task)
 
     def test_interrupted_round_returns_without_revealing_reference_or_resolving(self):

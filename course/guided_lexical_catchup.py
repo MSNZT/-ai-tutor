@@ -8,9 +8,11 @@ from datetime import datetime,timedelta
 if __package__:
     from .guided_lexical_packs import library_groups,load_all_packs
     from .guided_templates import cardinal_senses
+    from .a0_lexical_core import pack_ids as a0_core_pack_ids,progress as a0_core_progress
 else:
     from guided_lexical_packs import library_groups,load_all_packs
     from guided_templates import cardinal_senses
+    from a0_lexical_core import pack_ids as a0_core_pack_ids,progress as a0_core_progress
 
 LEVELS=("A0","A1","A2","B1","B2","C1")
 COOLDOWN=timedelta(days=1)
@@ -117,10 +119,14 @@ class LexicalCatchup:
                 row=rows.get(pack["id"],{})
                 manual=row.get("resolved_at") or row.get("presented_at")
                 candidates.append((manager,pack,manual))
-        # A0's optional lesson extensions precede the broader library when
-        # both are fresh. Already offered packs still rotate normally.
+        core=a0_core_pack_ids(self.store.course) if self.planner.plan.level=="A0" else None
+        if core is not None:
+            # Broader A0 extension is learner-initiated. A skipped core
+            # pack remains eligible after the normal cooldown, but an
+            # extension must not displace a due core pack.
+            candidates=[entry for entry in candidates if entry[1]["id"] in core]
         preferred={pack["id"] for _,pack,_ in candidates
-                   if self.planner.plan.level=="A0" and pack["id"].startswith("a0.lex.")}
+                   if core is None and self.planner.plan.level=="A0" and pack["id"].startswith("a0.lex.")}
         ranked=eligible_order(candidates,history,self.store._now(),preferred=preferred)
         for manager,pack in ranked:
             with self.store._transaction() as db:
@@ -148,7 +154,7 @@ class LexicalCatchup:
                 return manager,pack
         return None
 
-def lexical_coverage(course,exposed):
+def lexical_coverage(course,exposed,*,recalls=None,packs=None):
     """Counts of observed introduction only, including unvisited phases.
 
     Never interpret an unintroduced target as an unknown word or award
@@ -188,4 +194,5 @@ def lexical_coverage(course,exposed):
             for key in ("individual_introduction_records","observed_individual_records",
                         "unobserved_individual_records","composed_number_records"):
                 result[level][key]=sum(r[key] for r in rows)
+            result[level]["core_program"]=a0_core_progress(course,exposed,recalls=recalls,packs=packs)
     return result
