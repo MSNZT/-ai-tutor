@@ -197,6 +197,7 @@ def main(argv=None):
     ident=calibration.identity_for(catalog,panel,panel["cases"],"deepseek",review.MODEL,panel_path=PANEL)
     ident["source_sha256"].update({
         "course/a0_judge_flash_review.py":calibration.file_sha(Path(review.__file__)),
+        "course/a0_spoken_review.py":calibration.file_sha(Path(review.focused.__file__)),
         "course/a0_judge_flash_challenge.py":calibration.file_sha(Path(__file__))})
     report={"schema_version":1,"experiment":"flash_fresh_dimension_challenge",
             "identity":ident,"git_revision":calibration.revision(),"budget_usd":args.budget,

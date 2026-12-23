@@ -1,11 +1,12 @@
 """Private voice-only execution of one A0 spoken-content check."""
+import os
 if __package__:
-    from . import a0_spoken
+    from . import a0_spoken, a0_spoken_review
     from .a0_diagnostic_runner import grade_spoken
     from .desktop_protocol import SessionControl
     from .unified_diagnostics import validate_spoken_capture
 else:
-    import a0_spoken
+    import a0_spoken, a0_spoken_review
     from a0_diagnostic_runner import grade_spoken
     from desktop_protocol import SessionControl
     from unified_diagnostics import validate_spoken_capture
@@ -77,9 +78,25 @@ def run(host,exposure,*,play,summary):
         if closing:say_cue(closing)
         def evaluate(system,user,schema):
             return host.measure("provider",lambda:host.provider.evaluate(system,user,schema,retry=False))
+        # Owner-approved Flash pilot, server-side opt-out. No review of
+        # resumed/recaptured replies, no new requests for other providers.
+        enabled=(os.environ.get("AI_TUTOR_A0_FLASH_REVIEW","1")=="1"
+                 and host.provider.reviewer==a0_spoken_review.MODEL and not assisted)
+        extra_request_used=False
+        def review_evaluate(system,user,schema):
+            nonlocal extra_request_used
+            host.port.checkpoint()
+            if extra_request_used or host.provider.reviewer!=a0_spoken_review.MODEL:
+                raise RuntimeError("Flash review not available")
+            extra_request_used=True
+            return evaluate(system,user,schema)
         for attempt in range(2):
             try:
-                result=grade_spoken(host.session.catalog,tid,turns,evaluate)
+                if enabled:
+                    result=a0_spoken_review.grade_with_review(
+                        host.session.catalog,tid,turns,evaluate,review_evaluate)
+                else:
+                    result=grade_spoken(host.session.catalog,tid,turns,evaluate)
                 break
             except Exception:
                 host.port.checkpoint()
@@ -91,8 +108,14 @@ def run(host,exposure,*,play,summary):
                     text="Проверяющий недоступен. Повторить проверку того же ответа?")
                 if action!="retry_request":return pending()
         host.port.checkpoint()
+        reviewer=a0_spoken.POLICY+":"+host.provider.reviewer
+        review=result.get("criterion_review")
+        if review is not None:
+            # Persist policy/criterion/status (not text, prompts, or audio) so
+            # pilot observations can be audited separately without a migration.
+            reviewer+=":"+":".join(review[k] for k in ("policy","dimension","status"))
         recorded=store.record_spoken_content(host.profile,aid,turns=turns,recordings=recordings,
-            ratings=result["ratings"],assisted=assisted,reviewer=a0_spoken.POLICY+":"+host.provider.reviewer)
+            ratings=result["ratings"],assisted=assisted,reviewer=reviewer)
         if recorded["rating"]=="ungraded":return summary(host,"a0_check_ungraded")
         if recorded["assisted"]:return summary(host,"a0_check_assisted")
         if recorded["rating"]=="demonstrated":return summary(host,"a0_check_positive")
