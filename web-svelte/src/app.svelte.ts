@@ -29,8 +29,9 @@ export class AppModel{
     if(mode==='diagnostic'){
       const mobile=this.dashboard.a0_assessment?.mobile_executor;
       const resumeToken=mobile?.status==='resume'?this.dashboard.pending_a0_check_token:undefined;
-      if(!mobile?.modality||(mobile.status==='resume'&&!resumeToken)){this.error('Обнови экран прогресса.');await this.refresh();return}
-      options={...options,diagnostic_modality:mobile.modality,diagnostic_resume_token:resumeToken||undefined};
+      const readyToken=mobile?.status==='ready'?mobile.ready_token:undefined;
+      if(!mobile?.modality||!(mobile.status==='resume'&&resumeToken||mobile.status==='ready'&&readyToken)){this.error('Обнови экран прогресса.');await this.refresh();return}
+      options={...options,diagnostic_modality:mobile.modality,diagnostic_resume_token:resumeToken||undefined,diagnostic_ready_token:readyToken};
     }
     this.lastRemediation=null;
     try{await this.session.start(mode,this.dashboard.profile,this.dashboard.level,options);this.lastSession=null}catch(e){this.error(message(e));await this.refresh()}}

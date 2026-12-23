@@ -1146,7 +1146,9 @@ class LessonPlanner:
             observations=self._observations(db,done)
             reduced=self.reduction.validate_rows(db,self.plan)
             progress=self._progress(done,deferred,observations,reduced)
-            progress["pending_tutor_reply"]=self._pending_reply(db,done) is not None
+            pending=self._pending_reply(db,done)
+            progress["pending_tutor_reply"]=pending is not None
+            progress["pending_tutor_reply_step_id"]=pending["step_id"] if pending else None
             return (progress,observations,
                     self._skill_observations(db,observations),self._conversation_observations(db,observations))
 

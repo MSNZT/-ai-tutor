@@ -6,6 +6,7 @@ are not silently copied or merged. Legacy APIs remain available independently.
 """
 from pathlib import Path
 from hashlib import sha256
+import json
 if __package__:
     from .learning import PracticeCourse
     from .multimodal_practice import MultimodalPracticeStore
@@ -81,8 +82,18 @@ class CourseSession:
         """Caller holds the session lock when starting or mutating training."""
         if self.pending_mobile_a0_check(profile):
             raise ValueError("Сначала вернись к независимой проверке A0 и заверши или пропусти её.")
-    def validate_mobile_a0_start(self,profile,*,expected_modality=None,resume_token=None):
-        """Revalidate a UI start, so an old Resume cannot spend another item."""
+    def mobile_a0_ready_token(self,profile,mobile):
+        """Opaque selection freshness, not authorization or an answer key."""
+        if mobile["status"]!="ready":
+            return None
+        task=self.mobile_a0_task_id(profile,mobile)
+        parts=("a0-ready-v1",profile,self.catalog.manifest_hash,
+               self.catalog.recovery_bank_sha256,self.catalog.nontext_recovery_bank_sha256,
+               mobile["stage"],task)
+        return sha256(json.dumps(parts,ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
+    def validate_mobile_a0_start(self,profile,*,expected_modality=None,resume_token=None,
+                                 ready_token=None,require_ready_token=False):
+        """Revalidate the exact UI selection; stale Start/Resume spends nothing."""
         mobile=self.a0_assessment(profile)["mobile_executor"]
         if mobile["status"] not in ("ready","resume"):
             raise ValueError("Нет доступной независимой проверки A0. Обнови прогресс.")
@@ -91,11 +102,14 @@ class CourseSession:
         if mobile["status"]=="resume":
             # Use the exact attempt chosen by the executable read model.
             # The opaque token is identical to the UI's explicit-close token.
-            if (not isinstance(resume_token,str)
+            if (ready_token is not None or not isinstance(resume_token,str)
                     or resume_token!=self._a0_close_token(mobile["attempt_id"])):
                 raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
         elif resume_token is not None:
             raise ValueError("Открытая проверка изменилась. Обнови прогресс.")
+        elif (require_ready_token or ready_token is not None) and (
+                not isinstance(ready_token,str) or ready_token!=self.mobile_a0_ready_token(profile,mobile)):
+            raise ValueError("Следующая проверка изменилась. Обнови прогресс.")
         return mobile
     def mobile_a0_task_id(self,profile,mobile):
         """Resolve the actual server-selected task, never trust a client task ID."""

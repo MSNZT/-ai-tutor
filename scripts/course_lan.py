@@ -30,7 +30,7 @@ from course.provider_selection import read_deepseek_key
 from course.a0_diagnostic_runner import task_requires_model
 WEB_DIST=ROOT/"web-svelte"/"dist"
 MAX_PCM=60*32000
-START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality","diagnostic_resume_token"})
+START_FIELDS=frozenset({"share_transcript","manual_send","confirm","silence_ms","show_text","tts_voice","speech_speed","switch_pause","mode","profile_id","level","replay_phase","replay_lesson","pronunciation_unit","diagnostic_modality","diagnostic_resume_token","diagnostic_ready_token"})
 
 
 def strict_json(raw):
@@ -129,10 +129,12 @@ class Worker:
                 if "diagnostic_modality" in opts and (not isinstance(expected,str) or expected not in MOBILE_MODALITIES):
                     raise ValueError("Тип проверки изменился. Обнови прогресс.")
                 mobile=session.validate_mobile_a0_start(profile,expected_modality=expected,
-                                                        resume_token=opts.get("diagnostic_resume_token"))
+                                                        resume_token=opts.get("diagnostic_resume_token"),
+                                                        ready_token=opts.get("diagnostic_ready_token"),
+                                                        require_ready_token=True)
                 modality=mobile["modality"]
                 diagnostic_task=session.mobile_a0_task_id(profile,mobile)
-            elif "diagnostic_modality" in opts or "diagnostic_resume_token" in opts:
+            elif any(k in opts for k in ("diagnostic_modality","diagnostic_resume_token","diagnostic_ready_token")):
                 raise ValueError("Invalid diagnostic selection")
             else:
                 # Fast admission check; the child revalidates under the

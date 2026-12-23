@@ -59,6 +59,33 @@ class UIContractTests(unittest.TestCase):
             self.assertEqual(b["a0_assessment"]["totals"]["initial_candidates"],0)
             self.assertIsNone(b["a0_assessment"]["level_awarded"])
             self.assertFalse(any("criterion" in str(lesson) for phase in b["phases"] for lesson in phase["lessons"]))
+    def test_completed_last_step_waits_for_tutor_reply_before_next_lesson(self):
+        from guided_test_fixtures import complete_step_fixture
+        from ui_catalog import completed_replay_lesson
+        with tempfile.TemporaryDirectory() as d:
+            db=Path(d)/"p.sqlite"
+            create_legacy_profile(db)
+            session=CourseSession(db,ROOT,allow_draft=True)
+            planner=session.guided_planner(DEFAULT_PROFILE)
+            while (action:=planner.next())["action"]=="guided_step":
+                complete_step_fixture(self,planner,action["step"])
+            planner=session.guided_planner(DEFAULT_PROFILE,phase="a0.phase.02")
+            while planner.next()["step"]["id"]!="name_questions.06":
+                complete_step_fixture(self,planner,planner.next()["step"])
+            self.assertTrue(planner.observe("name_questions.06",transcript="And you?",
+                                            confirmed=True,queue_reply=True))
+            before=public_dashboard(db,ROOT)
+            self.assertEqual(before["current"]["lesson"]["id"],"name_questions")
+            self.assertEqual(before["current"]["lesson"]["status"],"current")
+            self.assertEqual(before["current"]["lesson"]["completed_steps"],before["current"]["lesson"]["steps"])
+            with self.assertRaises(ValueError):
+                completed_replay_lesson(session,"A0","a0.phase.02","name_questions")
+            self.assertTrue(planner.acknowledge_reply("name_questions.06"))
+            after=public_dashboard(db,ROOT)
+            self.assertNotEqual(after["current"]["lesson"]["id"],"name_questions")
+            self.assertEqual(after["totals"]["completed_lessons"],before["totals"]["completed_lessons"]+1)
+            self.assertEqual(after["totals"]["completed_steps"],before["totals"]["completed_steps"])
+
     def test_learning_progress_distinguishes_assistance_and_verified_recall(self):
         with tempfile.TemporaryDirectory() as d:
             db=Path(d)/"p.sqlite"

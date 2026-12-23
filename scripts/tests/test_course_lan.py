@@ -339,8 +339,27 @@ class RemediationStartTests(unittest.TestCase):
             self.assertIn("--diagnostic",args)
             self.assertEqual(args[args.index("--diagnostic-task-id")+1],session.mobile_a0_task_id.return_value)
             self.assertEqual(args[args.index("--diagnostic-resume-token")+1],"opaque")
-            session.validate_mobile_a0_start.assert_called_once_with("p",expected_modality="text",resume_token="opaque")
+            session.validate_mobile_a0_start.assert_called_once_with("p",expected_modality="text",resume_token="opaque",ready_token=None,require_ready_token=True)
 
+
+    def test_fresh_diagnostic_start_revalidates_opaque_selection_before_spawn(self):
+        from unittest.mock import Mock
+        worker=Worker(ROOT,provider="local")
+        session=Mock()
+        session.validate_mobile_a0_start.side_effect=ValueError("Следующая проверка изменилась.")
+        with patch("course_lan.open_session",return_value=session), \
+                patch("course_lan.reviewed_a0_audio",return_value=(None,None)), \
+                patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])), \
+                patch("course_lan.authored_levels"),patch("course_lan.subprocess.Popen") as spawn:
+            opts={"mode":"diagnostic","profile_id":"p","level":"A0","diagnostic_modality":"text"}
+            for token in (None,"obsolete"):
+                request=opts if token is None else {**opts,"diagnostic_ready_token":token}
+                with self.assertRaisesRegex(ValueError,"Следующая проверка"):
+                    worker.start(request)
+                session.validate_mobile_a0_start.assert_called_with("p",expected_modality="text",
+                    resume_token=None,ready_token=token,require_ready_token=True)
+            spawn.assert_not_called()
+            session.mobile_a0_task_id.assert_not_called()
 
     def test_cloud_config_without_consent_or_key_for_closed_checks(self):
         from unittest.mock import Mock
@@ -349,7 +368,7 @@ class RemediationStartTests(unittest.TestCase):
         session.validate_mobile_a0_start.return_value={"status":"ready","modality":"text"}
         closed="checkpoint.en.a0.grammar.01.o02.v1"
         session.mobile_a0_task_id.return_value=closed
-        opts={"profile_id":"p","level":"A0","mode":"diagnostic","diagnostic_modality":"text"}
+        opts={"profile_id":"p","level":"A0","mode":"diagnostic","diagnostic_modality":"text","diagnostic_ready_token":"ready-fixture"}
         with patch("course_lan.open_session",return_value=session), \
                 patch("course_lan.reviewed_a0_audio",return_value=(None,None)), \
                 patch("course_lan.list_profiles",return_value=("p",[{"id":"p","study_level":"A0"}])), \

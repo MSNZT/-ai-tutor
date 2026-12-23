@@ -194,7 +194,8 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
         for stage,queue in (("initial",initial_checks),("delayed",delayed_checks)):
             if stages[stage]["availability"]=="ready":
                 route={"outcome_id":oid,"goal":item["goal"],"area":item["area"],
-                       "phase_id":pid,"stage":stage,"due_at":item["delayed_due_at"] if stage=="delayed" else None}
+                       "phase_id":pid,"stage":stage,"modality":stages[stage]["modality"],
+                       "due_at":item["delayed_due_at"] if stage=="delayed" else None}
                 if recovery[stage] is not None:
                     route.update(task_id=recovery[stage]["task_id"],retry=recovery[stage]["retry"])
                 queue.append(route)
@@ -207,6 +208,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
     # Explicit product spoken-content capability; legacy acoustic capabilities
     # never make the mobile speech executor available.
     mobile_modalities=MOBILE_MODALITIES if SPOKEN_CAPABILITY in diagnostics.capabilities else MOBILE_MODALITIES-SPOKEN_MODALITIES
+    mobile_routes=[r for r in ready_routes if r["modality"] in mobile_modalities]
     mobile={"status":"unavailable"}
     if active:
         mobile={"status":"blocked"}
@@ -222,15 +224,23 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
                             "area":area(outcomes[oid]),"modality":contract["modality"],
                             "attempt_id":row["id"]}
     else:
-        for route in ready_routes:
-            contract=diagnostics.readiness(route["outcome_id"],route["stage"],task_id=route.get("task_id"))
-            if contract["modality"] in mobile_modalities:
-                mobile={"status":"ready","outcome_id":route["outcome_id"],
-                        "stage":route["stage"],"area":route["area"],"modality":contract["modality"]}
-                if "task_id" in route:
-                    mobile.update(task_id=route["task_id"],retry=route["retry"])
-                break
+        if mobile_routes:
+            route=mobile_routes[0]
+            mobile={"status":"ready","outcome_id":route["outcome_id"],
+                    "stage":route["stage"],"area":route["area"],"modality":route["modality"]}
+            if "task_id" in route:
+                mobile.update(task_id=route["task_id"],retry=route["retry"])
     counts=_counts(result)
+    # Learner-facing timing is distinct from the inventory of all technical
+    # dependencies. Only currently taught, actionable mobile checks count
+    # as ready; ordinary retention has a date even when no retry is pending.
+    retention_wait=[r["delayed_due_at"] for r in result
+                    if r["delayed"]["availability"]=="not_due" and r["delayed_due_at"]]
+    schedule={"ready_initial":sum(r["stage"]=="initial" for r in mobile_routes) if not active else 0,
+              "ready_delayed":sum(r["stage"]=="delayed" for r in mobile_routes) if not active else 0,
+              "waiting_delayed":len(retention_wait),
+              "next_delayed_at":min(retention_wait) if retention_wait else None,
+              "blocked_now":sum(r[s]["availability"]=="runtime_blocked" for r in result for s in STAGES)}
     waiting=[r[s]["retry_due_at"] for r in result for s in STAGES
              if r[s]["availability"]=="retry_not_due" and r[s]["retry_due_at"]]
     recovery_summary={"cooldown_days":RETRY_DELAY.days,
@@ -263,7 +273,7 @@ def report(diagnostics,profile,phases,phase_progress,*,active_practice=False):
                      for key,title in AREAS],
             "outcomes":result,
             "next_check":next_check,"ready_checks":len(ready_routes) if not active else 0,
-            "mobile_executor":mobile,"exit_gate":exit_gate,"recovery":recovery_summary,
+            "mobile_executor":mobile,"exit_gate":exit_gate,"recovery":recovery_summary,"schedule":schedule,
             "blocked_by_active_attempt":active,
             "review_outcomes":[r["outcome_id"] for r in result if r["language_gap"]],
             "fresh_checks_required":[r["outcome_id"] for r in result if r["fresh_check_required"]],
@@ -281,5 +291,6 @@ def public_summary(assessment):
     return {**{k:assessment[k] for k in ("scope","status","route_complete","totals","areas",
                                        "ready_checks","blocked_by_active_attempt","mastery_status","level_awarded")},
             "mobile_executor":public_mobile,"exit_gate":assessment["exit_gate"],"recovery":assessment["recovery"],
+            "schedule":assessment["schedule"],
             "next_check":{"stage":suggestion["stage"],"area_title":dict(AREAS)[suggestion["area"]]}
                          if suggestion else None}

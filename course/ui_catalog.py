@@ -151,7 +151,9 @@ def dashboard_for_session(session,*,level=None):
                 a0_progress[pid]=progress
             totals["reduced_steps"]+=progress["adaptively_reduced_steps"]
             action=planner.next()
-            if action["action"]=="guided_step":
+            if pending:
+                next_id=plan.steps[progress["pending_tutor_reply_step_id"]][0]["id"]
+            elif action["action"]=="guided_step":
                 next_id=action["lesson"]["id"]
             if pid==phase:
                 learning=planner.adaptation.learning_snapshot()
@@ -163,7 +165,8 @@ def dashboard_for_session(session,*,level=None):
         for lesson in plan.lessons:
             ids={s["id"] for s in lesson["steps"]}
             completed=len(ids&done)
-            status="complete" if completed==len(ids) else "current" if unlocked and lesson["id"]==next_id else "locked"
+            status=("current" if unlocked and lesson["id"]==next_id else
+                    "complete" if completed==len(ids) else "locked")
             row={"id":lesson["id"],"title":lesson["title"],"goal":lesson["goal"],
                  "steps":len(ids),"completed_steps":completed,"status":status}
             lessons.append(row)
@@ -190,6 +193,8 @@ def dashboard_for_session(session,*,level=None):
     if level=="A0" and profile is not None:
         private=session.a0_assessment(profile,phase_progress=a0_progress)
         assessment=public_a0_assessment(private)
+        if private["mobile_executor"]["status"]=="ready":
+            assessment["mobile_executor"]["ready_token"]=session.mobile_a0_ready_token(profile,private["mobile_executor"])
         if any(p["id"]==profile and p["study_level"]=="A0" for p in profiles):
             assessment["remediation"]=a0_remediation(course,private,plans=a0_plans)
     pending_token=session.pending_mobile_a0_close_token(profile) if profile is not None else None

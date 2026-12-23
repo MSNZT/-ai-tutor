@@ -325,6 +325,55 @@ class A0AssessmentTests(unittest.TestCase):
         self.assertFalse(row["technical_failure"])
         self.assertTrue(row["fresh_check_required"])
 
+    def test_ready_selection_token_cannot_spend_another_same_modality_item(self):
+        self.complete_first_phase()
+        selected=self.snapshot()["mobile_executor"]
+        self.assertEqual(selected["status"],"ready")
+        token=self.s.mobile_a0_ready_token("p",selected)
+        self.assertNotEqual(token,self.s.mobile_a0_task_id("p",selected))
+        self.assertNotEqual(token,self.s.mobile_a0_ready_token("other",selected))
+        with self.assertRaisesRegex(ValueError,"Следующая проверка"):
+            self.s.validate_mobile_a0_start("p",require_ready_token=True)
+        self.assertEqual(self.s.validate_mobile_a0_start("p",expected_modality="text",
+            ready_token=token,require_ready_token=True),selected)
+        first=self.s.begin_mobile_a0_check("p")
+        with self.assertRaises(ValueError):
+            self.s.validate_mobile_a0_start("p",ready_token=token,require_ready_token=True)
+        self.s.diagnostics.skip_standalone("p",first["attempt_id"],assisted=False)
+        new=self.snapshot()["mobile_executor"]
+        self.assertEqual(new["status"],"ready")
+        self.assertEqual(new["modality"],selected["modality"])
+        before=self.s.diagnostics.observation_snapshot("p")
+        with self.assertRaisesRegex(ValueError,"Следующая проверка"):
+            self.s.validate_mobile_a0_start("p",expected_modality="text",
+                ready_token=token,require_ready_token=True)
+        self.assertEqual(self.s.diagnostics.observation_snapshot("p"),before)
+        self.assertEqual(self.s.validate_mobile_a0_start("p",expected_modality="text",
+            ready_token=self.s.mobile_a0_ready_token("p",new),require_ready_token=True),new)
+
+    def test_ordinary_retention_has_date_and_ready_counts_are_mobile(self):
+        self.complete_first_phase()
+        self.assertGreater(self.snapshot()["schedule"]["ready_initial"],0)
+        first=self.record(self.first)
+        waiting=self.snapshot()["schedule"]
+        expected=(self.now+timedelta(days=7)).isoformat(timespec="microseconds")
+        self.assertEqual(waiting["waiting_delayed"],1)
+        self.assertEqual(waiting["next_delayed_at"],expected)
+        self.assertEqual(waiting["ready_delayed"],0)
+        self.assertIsNone(self.snapshot()["recovery"]["next_due_at"])
+        self.assertEqual(public_summary(self.snapshot())["schedule"],waiting)
+        type(self).now+=timedelta(days=7)-timedelta(seconds=1)
+        self.assertEqual(self.snapshot()["schedule"]["ready_delayed"],0)
+        type(self).now+=timedelta(seconds=1)
+        due=self.snapshot()["schedule"]
+        self.assertEqual(due["ready_delayed"],1)
+        self.assertEqual(due["waiting_delayed"],0)
+        self.assertIsNone(due["next_delayed_at"])
+        self.assertEqual(self.snapshot()["mobile_executor"]["stage"],"delayed")
+        self.s.begin_mobile_a0_check("p")
+        blocked=self.snapshot()["schedule"]
+        self.assertEqual((blocked["ready_initial"],blocked["ready_delayed"]),(0,0))
+
     def test_mobile_recovery_returns_fresh_variant_not_original(self):
         self.complete_first_phase()
         first=self.s.begin_mobile_a0_check("p")
@@ -377,6 +426,74 @@ class A0AssessmentTests(unittest.TestCase):
         r=report(self.s.diagnostics,"p",self.phases,progress)
         self.assertEqual(self.row(r,goal)["initial"]["availability"],"ready")
         self.assertFalse(self.row(r,goal)["initial"]["independent_candidate"])
+
+    def test_simple_reactions_remediation_includes_accepting_requests(self):
+        from a0_remediation import recommendations
+        goal="en.a0.lexis.03.o03"
+        progress={p["id"]:{"total_steps":1,"completed_steps":1,"deferred_steps":0,
+                            "pending_tutor_reply":False} for p in self.phases[:2]}
+        def options():
+            current=report(self.s.diagnostics,"p",self.phases,progress)
+            self.row(current,goal)["language_gap"]=True
+            return recommendations(self.s.practice.course,current)
+        before=options()
+        self.assertEqual(before["awaiting_instruction"],1)
+        self.assertEqual(before["lessons"],[])
+        progress[self.phases[2]["id"]]={"total_steps":1,"completed_steps":1,
+                                       "deferred_steps":0,"pending_tutor_reply":False}
+        ready=options()
+        self.assertEqual(ready["gap_count"],1)
+        self.assertEqual(ready["awaiting_instruction"],0)
+        self.assertEqual(ready["unmapped"],0)
+        self.assertIn(("a0.phase.01","yesno"),{(l["phase_id"],l["lesson_id"]) for l in ready["lessons"]})
+        self.assertIn(("a0.phase.03","needs_requests"),{(l["phase_id"],l["lesson_id"]) for l in ready["lessons"]})
+
+    def test_full_real_route_and_all_required_pairs_exit_boundary(self):
+        from unittest.mock import patch
+        from a0_assessment import PRACTICE_ONLY
+        # The complete authored route uses real planner transitions on an
+        # isolated fixture profile, never a learner's database or model.
+        for phase in self.phases:
+            planner=self.s.guided_planner("p",phase=phase["id"])
+            while (action:=planner.next())["action"]=="guided_step":
+                complete_step_fixture(self,planner,action["step"])
+            self.assertEqual(action["action"],"guided_route_complete")
+        self.assertTrue(self.snapshot()["route_complete"])
+        self.assertFalse(self.snapshot()["exit_gate"]["ready_for_final_review"])
+        # Deliberately synthetic observations at the read boundary for ALL
+        # modalities, including unavailable audio. Not an examiner or WAV test.
+        rows=[]
+        earlier=self.now
+        type(self).now+=timedelta(days=7)
+        for phase in self.phases:
+            for oid in phase["outcomes"]:
+                if oid in PRACTICE_ONLY:
+                    continue
+                for stage,at in (("initial",earlier),("delayed",self.now)):
+                    task=self.s.catalog.task_id(oid,stage)
+                    rows.append({"id":task,"task":task,"outcome":oid,"stage":stage,
+                        "presented_at":at.isoformat(),"completed_at":at.isoformat(),
+                        "rating":"demonstrated","assisted":0,"response_present":True,
+                        "technical_failure":False,"form_status":None,"form_attempt_id":None,
+                        "dimension_ratings":{}})
+        self.assertEqual(len(rows),106)
+        with patch.object(self.s.diagnostics,"observation_snapshot",return_value=rows):
+            gate=self.snapshot()["exit_gate"]
+            self.assertTrue(gate["ready_for_final_review"])
+            self.assertEqual(gate["confirmed_candidate_pairs"],53)
+            self.assertFalse(gate["promotion_automatic"])
+            self.assertIsNone(self.snapshot()["level_awarded"])
+            for modification in ({"assisted":1},{"technical_failure":True},
+                                 {"presented_at":(self.now-timedelta(seconds=1)).isoformat()},
+                                 {"completed_at":None,"rating":None,"response_present":False}):
+                original=rows[1]
+                rows[1]={**original,**modification}
+                try:
+                    self.assertFalse(self.snapshot()["exit_gate"]["ready_for_final_review"])
+                    self.assertEqual(self.snapshot()["totals"]["paired_candidates"],52)
+                finally:
+                    rows[1]=original
+        self.assertEqual(self.s.diagnostics.observation_snapshot("p"),[])
 
     def test_complete_route_without_diagnostics_is_not_confirmation(self):
         # Pure summary boundary with synthetic route progress, not an actual

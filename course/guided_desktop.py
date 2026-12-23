@@ -1448,10 +1448,20 @@ class GuidedDesktopLesson:
             while True:
                 try:
                     h.port.checkpoint()
+                    # A saved closing reply still belongs to the previous
+                    # lesson. Restore its context before speaking, then run
+                    # the normal closing path rather than starting the next
+                    # lesson and skipping its pack/transfer opportunity.
+                    if intro_for is None:
+                        pending=self.planner.pending_reply()
+                        if pending:
+                            resumed_lesson=self.planner.plan.steps[pending["step_id"]][0]
+                            intro_for=resumed_lesson["id"]
+                            h.emit("lesson",title=resumed_lesson["title"],lines=[resumed_lesson["goal"]],details=[])
                     self.deliver_reply()
                     action=self.planner.next()
                     # Resume an interrupted optional transfer from a completed phase.
-                    if not previous_transfer_checked and h.level in ("A1","A2","B1","B2","C1") and self.planner.plan.previous:
+                    if intro_for is None and not previous_transfer_checked and h.level in ("A1","A2","B1","B2","C1") and self.planner.plan.previous:
                         # Do not interrupt an already started lesson or dialogue.
                         previous=self.planner.plan.previous if (
                             action["action"]=="guided_route_complete" or

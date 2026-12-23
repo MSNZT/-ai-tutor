@@ -358,6 +358,34 @@ class GuidedPlannerTests(unittest.TestCase):
         self.assertFalse(planner.progress_snapshot()["pending_tutor_reply"])
         self.assertEqual(planner.next()["step"]["id"],"name_questions.05")
 
+    def test_resume_final_tutor_reply_finishes_original_lesson_first(self):
+        from unittest.mock import patch
+        run,a,io,events=self.runtime_at("name_questions.06",[],"a0.phase.02")
+        planner=run.planner
+        self.assertTrue(planner.observe(a["step"]["id"],transcript="And you?",
+                                        confirmed=True,queue_reply=True))
+        reply=planner.pending_reply()
+        self.assertIsNotNone(reply)
+        before=planner.completed()
+        restarted=GuidedDesktopLesson(run.host)
+        port=run.host.port
+        def emit(event):
+            events.append(event)
+            if event["event"]=="request":
+                self.assertEqual(event["kind"],"start")
+                port.receive({"id":event["id"],"action":"start"})
+        port.emit=emit
+        with patch.object(restarted,"conversation_after_lesson") as conversation, patch.object(
+                restarted,"lexical_after_lesson") as lexical:
+            restarted.run()
+        conversation.assert_called_once_with(a["lesson"])
+        lexical.assert_called_once_with(a["lesson"])
+        self.assertIsNone(planner.pending_reply())
+        self.assertEqual(planner.completed(),before)
+        self.assertEqual(io.spoken.count(reply["text"]),1)
+        self.assertTrue(any(e.get("reason")=="guided_lesson_complete" for e in events))
+        self.assertNotEqual(planner.next()["lesson"]["id"],a["lesson"]["id"])
+
     def test_model_only_acknowledgement_is_exposure_after_failed_capture(self):
         run,_,io,events=self.runtime_at("greetings.01",[None,None,None,"Hi","Hi","Bye","Bye","Hello"])
         port=run.host.port
