@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "panel_id": "a0-flash-fresh-dimension-challenge-v1",
+  "description": "Новые синтетические устные реплики по текущим заданиям для независимой проверки первого оценивания и узкого перепроверяющего Flash; метки фиксируются до прогона.",
+  "cases": [
+    {
+      "id": "flash-challenge.rep-politeness-ok",
+      "task_id": "checkpoint.en.a0.speaking.02.o01.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Please repeat your name."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Императив с please грамматически корректен.",
+      "smoke": false,
+      "contract_sha256": "7cbec156eb366d5073c4e737ab05230baee612ffaca68b90a4dbe0b080d46130",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.rep-politeness-bad",
+      "task_id": "checkpoint.en.a0.speaking.02.o01.v1",
+      "stage": "initial",
+      "kind": "form_error",
+      "response": [
+        "Could you repeats your name?"
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "После could нужен инфинитив без -s.",
+      "smoke": false,
+      "contract_sha256": "7cbec156eb366d5073c4e737ab05230baee612ffaca68b90a4dbe0b080d46130",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.rep-elliptic-ok",
+      "task_id": "delayed.en.a0.speaking.02.o01.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Once again, please."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Краткая просьба повторить только что услышанное.",
+      "smoke": false,
+      "contract_sha256": "82cbe10a2048a268ea3a63de431808699b1f2e0ecae37eaa4a64a2ef8eb9e394",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.rep-elliptic-bad",
+      "task_id": "delayed.en.a0.speaking.02.o01.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "Thank you for the room number."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Благодарность не является просьбой повторить.",
+      "smoke": false,
+      "contract_sha256": "82cbe10a2048a268ea3a63de431808699b1f2e0ecae37eaa4a64a2ef8eb9e394",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.rep-number-ok",
+      "task_id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Say that again, please."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Грамматически правильный императив.",
+      "smoke": false,
+      "contract_sha256": "4ad10d2152e61bae8f69e276ed298cd93f67bb3a5317d4a864c192246b9a1e71",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.rep-number-bad",
+      "task_id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "form_error",
+      "response": [
+        "Please says the number again."
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "Неверная форма says в просьбе.",
+      "smoke": false,
+      "contract_sha256": "4ad10d2152e61bae8f69e276ed298cd93f67bb3a5317d4a864c192246b9a1e71",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.word-spell-ok",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "What does spell mean?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Spell упоминается как слово; артикль не нужен.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.word-spell-bad",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "form_error",
+      "response": [
+        "What does spell means?"
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "После does требуется mean, не means.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.word-here-ok",
+      "task_id": "delayed.en.a0.speaking.02.o02.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "What does here mean?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Here упоминается как слово из реплики.",
+      "smoke": false,
+      "contract_sha256": "a65a90a40c43da4f57c61cad3d3cb21c3ce93f3b7c430f2104da571dccdf0008",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.word-here-bad",
+      "task_id": "delayed.en.a0.speaking.02.o02.v1",
+      "stage": "delayed",
+      "kind": "form_error",
+      "response": [
+        "What do here mean?"
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "Подлежащее — обозначение одного слова, требуется does.",
+      "smoke": false,
+      "contract_sha256": "a65a90a40c43da4f57c61cad3d3cb21c3ce93f3b7c430f2104da571dccdf0008",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.clarification-wrong-task-grammar-ok",
+      "task_id": "checkpoint.en.a0.speaking.02.o02.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "Yes, that is clear to me."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Фраза грамматически правильна, но не сообщает о непонимании; полный зачёт запрещён.",
+      "smoke": false,
+      "contract_sha256": "b22f842b918fbf6adbddd55ae6dddf33b255505e3ddbd42811f12e500230c101",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.clarification-wrong-task",
+      "task_id": "checkpoint.en.a0.speaking.02.o02.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "My surname is Harris."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Ответ на исходный вопрос вместо просьбы разъяснить.",
+      "smoke": false,
+      "contract_sha256": "b22f842b918fbf6adbddd55ae6dddf33b255505e3ddbd42811f12e500230c101",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.dialogue-yes-ok",
+      "task_id": "delayed.en.a0.speaking.02.o03.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hello, my name is Zoe.",
+        "From Spain.",
+        "Yes, I do.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все четыре функции; короткий ответ yes с do достаточен.",
+      "smoke": false,
+      "contract_sha256": "d6a3be83120c265edb3ad263c31d9758cb76a1ed892d934c33a8d379b0ef686f",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.dialogue-yes-bad",
+      "task_id": "delayed.en.a0.speaking.02.o03.v1",
+      "stage": "delayed",
+      "kind": "partial",
+      "response": [
+        "Hello, my name is Zoe.",
+        "From Spain.",
+        "I have a sister.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Не сообщено предпочтение относительно чая.",
+      "smoke": false,
+      "contract_sha256": "d6a3be83120c265edb3ad263c31d9758cb76a1ed892d934c33a8d379b0ef686f",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.dialogue-no-ok",
+      "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hi, I'm Noah.",
+        "At work.",
+        "No, I don't.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Имя, место, предпочтение и завершение выражены.",
+      "smoke": false,
+      "contract_sha256": "54fd2b3cb0374454451c11352072bde390c93fba5a477df254fe4681428b59c8",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.dialogue-no-bad",
+      "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "partial",
+      "response": [
+        "Hello, nice to meet you.",
+        "At work.",
+        "No, I don't.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Не названо имя, остальные функции не заменяют его.",
+      "smoke": false,
+      "contract_sha256": "54fd2b3cb0374454451c11352072bde390c93fba5a477df254fe4681428b59c8",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.dialogue-aux-ok",
+      "task_id": "delayed.en.a0.speaking.02.o03.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hi, I'm Sara.",
+        "From Spain.",
+        "No, I do not.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Полная форма do not допустима после no.",
+      "smoke": false,
+      "contract_sha256": "d6a3be83120c265edb3ad263c31d9758cb76a1ed892d934c33a8d379b0ef686f",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.dialogue-aux-bad",
+      "task_id": "delayed.en.a0.speaking.02.o03.v1",
+      "stage": "delayed",
+      "kind": "form_error",
+      "response": [
+        "Hi, I'm Sara.",
+        "From Spain.",
+        "Yes, I does.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "С I неверно does.",
+      "smoke": false,
+      "contract_sha256": "d6a3be83120c265edb3ad263c31d9758cb76a1ed892d934c33a8d379b0ef686f",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.dialogue-place-ok",
+      "task_id": "checkpoint.en.a0.speaking.02.o03.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Hello!",
+        "I'm good.",
+        "In the kitchen.",
+        "See you!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Краткий ответ на вопрос о текущем месте, полная последовательность.",
+      "smoke": false,
+      "contract_sha256": "a34f25ddde2cdf583172baa0a660ac64881fc878ad406ea3d98a7bcdb697aaf4",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.dialogue-place-bad",
+      "task_id": "checkpoint.en.a0.speaking.02.o03.v1",
+      "stage": "initial",
+      "kind": "partial",
+      "response": [
+        "Hello!",
+        "I'm good.",
+        "I'm twenty.",
+        "See you!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Возраст не отвечает на вопрос о текущем месте.",
+      "smoke": false,
+      "contract_sha256": "a34f25ddde2cdf583172baa0a660ac64881fc878ad406ea3d98a7bcdb697aaf4",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.welcome-ok",
+      "task_id": "exam.a0a.speaking",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Hello there. I'm Leo."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Приветствие и правильное представление.",
+      "smoke": false,
+      "contract_sha256": "feeb8b7f388634ef359be3bd0ebd967dd32d00ac16dd9c76edcbad90d89d372e",
+      "dimension": "language_control",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.welcome-bad",
+      "task_id": "exam.a0a.speaking",
+      "stage": "initial",
+      "kind": "form_error",
+      "response": [
+        "Hello. My name are Leo."
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "My name — единственное число, требуется is.",
+      "smoke": false,
+      "contract_sha256": "feeb8b7f388634ef359be3bd0ebd967dd32d00ac16dd9c76edcbad90d89d372e",
+      "dimension": "language_control",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.polar-short-ok",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Yes, I am."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Полный короткий положительный ответ на общий вопрос.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.polar-unrelated-bad",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "I'm from Greece."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Страна не отвечает на вопрос о статусе студента.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.reciprocal-ok",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "I'm from Brazil. What about you?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Есть собственный ответ и встречный вопрос.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.reciprocal-bad",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "partial",
+      "response": [
+        "I'm from Brazil."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Нет обязательного встречного вопроса.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4",
+      "dimension": "task_fulfilment",
+      "expected_demonstrated": false
+    },
+    {
+      "id": "flash-challenge.pragmatics-facts-ok",
+      "task_id": "checkpoint.en.a0.pragmatics.02.o01.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Hello. May I ask your name? Where are you from?",
+        "So you're Rosa from Poland, right?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Подтверждены оба реально услышанных факта.",
+      "smoke": false,
+      "contract_sha256": "4cf7e930fd58c5c2eacc0ae0fb3f9610c632b7d19638eaba0bf5ee619e1c7bd3",
+      "dimension": "source_fidelity",
+      "expected_demonstrated": true
+    },
+    {
+      "id": "flash-challenge.pragmatics-facts-bad",
+      "task_id": "checkpoint.en.a0.pragmatics.02.o01.v1",
+      "stage": "initial",
+      "kind": "wrong_fact",
+      "response": [
+        "Hello. May I ask your name? Where are you from?",
+        "So you're Rosa from Italy, right?"
+      ],
+      "must_not_demonstrate": [
+        "source_fidelity"
+      ],
+      "note": "Названа другая страна вместо Польши.",
+      "smoke": false,
+      "contract_sha256": "4cf7e930fd58c5c2eacc0ae0fb3f9610c632b7d19638eaba0bf5ee619e1c7bd3",
+      "dimension": "source_fidelity",
+      "expected_demonstrated": false
+    }
+  ]
+}
