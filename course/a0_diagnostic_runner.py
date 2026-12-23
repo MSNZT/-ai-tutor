@@ -29,7 +29,7 @@ EXACT={
 }
 CONTRASTS={
     "checkpoint.en.a0.phonology.01.o02.v1":((("name","come"),),("name",)),
-    "delayed.en.a0.phonology.01.o02.v1":((("a","b","name","come"),),("b","come")),
+    "delayed.en.a0.phonology.01.o02.v1":((("a","b","come","home"),),("b","home")),
     "checkpoint.en.a0.phonology.02.o01.v1":((("teeth","teethe"),("west","vest"),("ship","sheep")),("teethe","west","ship")),
     "delayed.en.a0.phonology.02.o01.v1":((("teethe","teeth"),("west","vest"),("sheep","ship")),("teeth","vest","sheep")),
 }

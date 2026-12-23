@@ -275,14 +275,19 @@ def validate(root, release=False):
         errors.extend(check_checkpoints(root, m, objectives, read, LEVELS))
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError) as e:
         errors.append(f"invalid checkpoint package: {e}")
-    try:
-        load_delayed(root,m,objectives,read,LEVELS)
-        for domain in ("lexis","reading","writing"):
+    for domain in ("grammar","lexis","reading","writing"):
+        try:
             load_delayed(root,m,objectives,read,LEVELS,domain=domain)
+        except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
+            errors.append(f"invalid {domain} delayed bank: {e}")
+    try:
         load_remaining(root,m,objectives,read)
+    except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
+        errors.append(f"invalid remaining delayed bank: {e}")
+    try:
         load_review_banks(root,m,read)
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError) as e:
-        errors.append(f"invalid grammar delayed bank: {e}")
+        errors.append(f"invalid lexical review bank: {e}")
     for oid, o in objectives.items():
         for kind in ("materials", "assessments"):
             for iid in o[kind]:

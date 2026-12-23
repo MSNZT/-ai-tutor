@@ -31,7 +31,16 @@ class A0DiagnosticGraderTests(unittest.TestCase):
         self.assertEqual(result["method"],"local_discrimination")
         self.assertEqual(set(grade(self.catalog,tid,"teeth, west, ship",self.never_model)["ratings"].values()),{"partial"})
         self.assertEqual(set(grade(self.catalog,tid,"something else",self.never_model)["ratings"].values()),{"ungraded"})
-        self.assertEqual(set(grade(self.catalog,"delayed.en.a0.phonology.01.o02.v1","B",self.never_model)["ratings"].values()),{"demonstrated"})
+        tid="delayed.en.a0.phonology.01.o02.v1"
+        self.assertIn("A — come; B — home",self.catalog.public_task(tid)["prompt"])
+        self.assertEqual(self.catalog.scorer_reference(tid)["criterion"].split(".")[0],"B / home")
+        for answer,expected in (("B","demonstrated"),("home","demonstrated"),
+                                ("A","not_demonstrated"),("come","not_demonstrated"),
+                                ("name","ungraded")):
+            with self.subTest(answer=answer):
+                row=grade(self.catalog,tid,answer,self.never_model)
+                self.assertEqual(set(row["ratings"].values()),{expected})
+                self.assertEqual(row["method"],"local_discrimination")
 
     def test_exact_name_number_and_not_substring(self):
         for tid,response in (("exam.a0b.listening","L-I-A-M"),("exam.a0a.listening","12, 40, 93")):

@@ -38,6 +38,24 @@ class TestCourseValidator(unittest.TestCase):
         self.assertEqual(count, 499)
         self.assertTrue(module.validate(self.root, True)[0])
 
+    def test_remaining_delayed_rejects_reused_audio_even_with_updated_digest(self):
+        manifest=module.load(self.root,"manifest.json")
+        entry=manifest["remaining_delayed"]
+        path=self.root/entry["scoring_path"]
+        original=path.read_bytes()
+        for task_id,duplicate in (
+                ("delayed.en.a0.listening.02.o02.v1","Where are you?"),
+                ("delayed.en.a0.phonology.01.o02.v1","Come.")):
+            with self.subTest(task_id=task_id):
+                bank=json.loads(original)
+                key=next(k for k in bank["keys"] if k["task_id"]==task_id)
+                key["segments"][0]["text"]=duplicate
+                path.write_text(json.dumps(bank,ensure_ascii=False),encoding="utf-8")
+                digest=hashlib.sha256(path.read_bytes()).hexdigest()
+                self.edit("manifest.json",lambda d:d["remaining_delayed"].update(scoring_sha256=digest))
+                errors,_=module.validate(self.root)
+                self.assertIn("invalid remaining delayed bank: Reused remaining audio script: "+task_id,errors)
+
     def test_released_flag_cannot_bypass(self):
         self.edit("manifest.json", lambda d: d.update(status="released"))
         self.assertTrue(module.validate(self.root)[0])

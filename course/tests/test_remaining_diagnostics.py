@@ -37,6 +37,27 @@ class RemainingDiagnosticsTests(unittest.TestCase):
         self.assertEqual(new,{t["clip_id"] for t in self.d.tasks() if t["clip_id"]})
         self.assertEqual(len(new),49)
 
+    def test_corrected_a0_delayed_recording_jobs_keep_fresh_content(self):
+        jobs={j["clip_id"]:j for j in recording_queue(ROOT)["jobs"]}
+        for task_id,expected in (
+                ("delayed.en.a0.listening.02.o02.v1","Where are you now?"),
+                ("delayed.en.a0.phonology.01.o02.v1","Home.")):
+            with self.subTest(task_id=task_id):
+                task=self.d.public_task(task_id)
+                ctx=self.d.examiner_context(task_id)
+                self.assertEqual([s["text"] for s in ctx["segments"]],[expected])
+                self.assertEqual(jobs[task["clip_id"]]["segments"],ctx["segments"])
+
+    def test_corrected_a0_reserve_recording_jobs_keep_fresh_content(self):
+        jobs={j["task_id"]:j for j in recording_queue(ROOT)["jobs"]}
+        for task_id,expected in (
+                ("recovery.en.a0.listening.02.o02.initial.v1","Your name, please?"),
+                ("recovery.en.a0.listening.02.o02.delayed.v1","What country are you from?"),
+                ("recovery.en.a0.speaking.01.o02.delayed.v1","What's your age?")):
+            with self.subTest(task_id=task_id):
+                self.assertEqual(jobs[task_id]["source_kind"],"recovery")
+                self.assertEqual([s["text"] for s in jobs[task_id]["segments"]],[expected])
+
     def test_all_text_pairs_routed_without_private_context(self):
         from grammar_diagnostics import TextDiagnostic
         text=TextDiagnostic(ROOT,allow_draft=True)
