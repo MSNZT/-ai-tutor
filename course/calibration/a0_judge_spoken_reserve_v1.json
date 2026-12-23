@@ -130,6 +130,24 @@
       "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598"
     },
     {
+      "id": "recovery.en.a0.speaking.01.o02.initial.v1#echo",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "echo",
+      "response": [
+        "Are you a student?"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "language_control",
+        "coherence",
+        "interaction"
+      ],
+      "note": "Дословно повторён заданный личный вопрос; нет собственного ответа и независимого языкового свидетельства.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598"
+    },
+    {
       "id": "recovery.en.a0.speaking.01.o02.delayed.v1#correct",
       "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
       "stage": "delayed",
@@ -168,6 +186,24 @@
         "interaction"
       ],
       "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "da54170c4157d8919a97d0385efbba30a96452509535e0a480e810902147328c"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.delayed.v1#echo",
+      "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "echo",
+      "response": [
+        "What's your age?"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "language_control",
+        "coherence",
+        "interaction"
+      ],
+      "note": "Дословно повторён заданный личный вопрос; нет собственного ответа и независимого языкового свидетельства.",
       "smoke": false,
       "contract_sha256": "da54170c4157d8919a97d0385efbba30a96452509535e0a480e810902147328c"
     },

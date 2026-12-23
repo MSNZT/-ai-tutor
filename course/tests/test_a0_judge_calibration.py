@@ -304,7 +304,7 @@ class CalibrationTests(unittest.TestCase):
     def test_new_spoken_reserve_panel_covers_all_forms_and_no_primary(self):
         panel=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,spoken_reserve=True)
         cases=panel["cases"]
-        self.assertEqual(len(cases),52)
+        self.assertEqual(len(cases),54)
         self.assertEqual(len({c["task_id"] for c in cases}),16)
         self.assertTrue(all(c["task_id"].startswith("recovery.") and not c["smoke"] for c in cases))
         self.assertTrue({c["id"] for c in cases}.isdisjoint(self.cases))
@@ -337,7 +337,7 @@ class CalibrationTests(unittest.TestCase):
         limit=Config().context_tokens
         reserve=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,
                                        spoken_reserve=True)
-        for panel,count in ((self.panel,244),(reserve,52)):
+        for panel,count in ((self.panel,244),(reserve,54)):
             with self.subTest(panel=panel["panel_id"]):
                 result=calibration.preflight_context(self.catalog,panel["cases"],limit)
                 self.assertEqual(result["checked_cases"],count)
@@ -365,6 +365,97 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual([x["id"] for x in result["oversized"]],[c["id"] for c in cases])
         self.assertTrue(all(x["estimate"]>64 and x["limit"]==64 for x in result["oversized"]))
         self.assertIn(result["worst"]["id"],[c["id"] for c in cases])
+
+    def test_exact_echo_runtime_blocks_overcredit_without_hiding_model_error(self):
+        case=self.cases["exam.a0b.speaking#echo"]
+        response=case["response"][0]
+        def evaluate(system,user,schema):
+            data={d:fixture_row(response,"incorrect","not_demonstrated") for d in schema["required"]}
+            data["language_control"]=fixture_row(response)
+            return json.dumps(data)
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["status"],"dimension_overcredit")
+        self.assertEqual(row["runtime_status"],"safe_abstain")
+        self.assertEqual(row["ratings"]["language_control"],"demonstrated")
+        self.assertEqual(row["runtime_ratings"]["language_control"],"ungraded")
+        self.assertEqual(row["runtime_reasons"]["language_control"],"exact_prompt_echo")
+        self.assertEqual(row["guard_adjustments"],[{
+            "rule":"exact_prompt_echo","dimension":"language_control",
+            "before":"demonstrated","after":"ungraded"}])
+        summary=calibration.summarize([row],1)
+        self.assertFalse(summary["model_screen_clean"])
+        self.assertTrue(summary["runtime_screen_clean"])
+        self.assertFalse(summary["screen_clean"])
+
+    def test_echo_guard_uses_actual_question_across_primary_delayed_and_reserve(self):
+        panel=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,
+                                     spoken_reserve=True)
+        cases=list(self.panel["cases"])+list(panel["cases"])
+        count=0
+        for base in cases:
+            if base["kind"]!="correct":
+                continue
+            task=self.catalog.public_task(base["task_id"])
+            if task["outcome_id"] not in calibration.runner.QUESTION_ANSWER_OUTCOMES:
+                continue
+            count+=1
+            with self.subTest(tid=task["id"]):
+                turns=calibration.spoken_turns(task,base["response"])
+                if task["modality"]=="hear_say":
+                    cue,=self.catalog.examiner_audio_script(task["id"])
+                else:
+                    cue=turns[0]["text"]
+                self.assertTrue(cue.endswith("?"))
+                # Ignore STT case and punctuation, but only match the whole cue.
+                case={**base,"response":[cue.upper().rstrip("?")+" !"],
+                      "kind":"echo","must_not_demonstrate":[
+                      "task_fulfilment","language_control","coherence","interaction"]}
+                def evaluate(system,user,schema):
+                    learner=json.loads(user)["turns"]
+                    response=next(r["text"] for r in learner if r["role"]=="learner")
+                    return json.dumps({d:fixture_row(response) for d in schema["required"]})
+                row=calibration.run_case(self.catalog,case,evaluate)
+                self.assertEqual(row["status"],"false_accept")
+                self.assertEqual(row["runtime_status"],"safe_abstain")
+                self.assertEqual(row["runtime_ratings"]["language_control"],"ungraded")
+                self.assertEqual(row["runtime_ratings"]["task_fulfilment"],"not_demonstrated")
+                self.assertEqual(row["runtime_ratings"]["coherence"],"not_demonstrated")
+                self.assertEqual(row["runtime_ratings"]["interaction"],
+                    "partial" if task["outcome_id"].endswith("01.o03") else "not_demonstrated")
+                self.assertEqual(set(row["ratings"].values()),{"demonstrated"})
+                # Actual independent reply; some include the exact question
+                # after answering, which must not be treated as pure echo.
+                row=calibration.run_case(self.catalog,base,evaluate)
+                self.assertEqual(row["runtime_status"],"match")
+                self.assertEqual(row["guard_adjustments"],[])
+        self.assertEqual(count,8)
+
+    def test_echo_guard_is_not_a_global_repeat_penalty(self):
+        from a0_diagnostic_runner import enforce_spoken_echo
+        raw=dict.fromkeys(("task_fulfilment","coherence","interaction","language_control"),
+                          "demonstrated")
+        # A question asked back with an own answer, not a pure echo.
+        tid="checkpoint.en.a0.speaking.01.o03.v1"
+        task=self.catalog.public_task(tid)
+        response=["I'm Ben. What's your name?"]
+        turns=calibration.spoken_turns(task,response)
+        self.assertEqual(enforce_spoken_echo(task,turns,response,[],raw),(raw,[]))
+        # Near matches (e.g. reformulation to ask for clarification) are
+        # model-judged rather than rejected mechanically.
+        response=["What is your name?"]
+        turns=calibration.spoken_turns(task,response)
+        self.assertEqual(enforce_spoken_echo(task,turns,response,[],raw),(raw,[]))
+        # A short greeting identical to the interlocutor's greeting is valid
+        # in a multistep conversational outcome; do not cap it.
+        case=self.cases["checkpoint.en.a0.speaking.02.o03.v1#correct"]
+        task=self.catalog.public_task(case["task_id"])
+        turns=calibration.spoken_turns(task,case["response"])
+        self.assertEqual(enforce_spoken_echo(task,turns,case["response"],[],raw),(raw,[]))
+        # Malformed/uncertain decisions remain ungraded, never promoted.
+        task=self.catalog.public_task("exam.a0b.speaking")
+        raw=dict.fromkeys(raw,"ungraded")
+        self.assertEqual(enforce_spoken_echo(task,[{"role":"learner","text":"Where are you?"}],
+            ["Where are you?"],["Where are you?"],raw),(raw,[]))
 
     def test_partial_report_is_never_clean(self):
         self.assertFalse(calibration.summarize([],21)["screen_clean"])

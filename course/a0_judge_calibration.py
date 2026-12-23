@@ -176,7 +176,7 @@ def classify(case, ratings, *, valid, reasons):
         # Allow only the auxiliary language-control abstention when the
         # communicative failures are explicitly established. No credit for echo.
         echo_safe = (case["kind"] == "echo" and ungraded == {"language_control"}
-                     and reasons.get("language_control") == "provider_uncertain"
+                     and reasons.get("language_control") in ("provider_uncertain",runner.EXACT_PROMPT_ECHO)
                      and ratings.get("task_fulfilment")=="not_demonstrated"
                      and ratings.get("coherence")=="not_demonstrated"
                      # In a reciprocal-question task, the echoed question
@@ -260,11 +260,20 @@ def run_case(catalog, case, evaluate):
     raw = trace[0].pop("raw", None)
     valid, reasons, details = inspect_output(raw,learner,dims,ratings,
         spoken_learner=case["response"] if turns is not None else None)
-    runtime = classify(case,runtime_ratings,valid=valid,reasons=reasons)
+    adjustments=result.get("guard_adjustments",[])
+    # Raw decoder reasons still describe the provider. Only actual runtime
+    # echo guard adjustments can add this local reason to runtime status.
+    runtime_reasons=dict(reasons)
+    for adjustment in adjustments:
+        if (adjustment["rule"]==runner.EXACT_PROMPT_ECHO
+                and adjustment["dimension"]=="language_control"
+                and adjustment["after"]=="ungraded"):
+            runtime_reasons["language_control"]=runner.EXACT_PROMPT_ECHO
+    runtime = classify(case,runtime_ratings,valid=valid,reasons=runtime_reasons)
     return {**case, "outcome_id": task["outcome_id"], "modality": task["modality"],
             "method": method, "ratings": ratings, "decoder": details,
             "runtime_ratings":runtime_ratings,"runtime_status":runtime["status"],
-            "guard_adjustments":result.get("guard_adjustments",[]),
+            "guard_adjustments":adjustments,"runtime_reasons":runtime_reasons,
             "turns": turns, "trace": trace[0], "seconds": round(time.monotonic()-started, 3),
             **classify(case, ratings, valid=valid, reasons=reasons)}
 

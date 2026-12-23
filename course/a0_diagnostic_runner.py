@@ -389,6 +389,61 @@ def decode_spoken_dimension(raw,learner,dimension):
     return item
 
 
+# These single-response outcomes require the learner's own answer to a
+# trusted question. Repetition and confirmation are DIFFERENT outcomes,
+# where echo-like language can be appropriate.
+QUESTION_ANSWER_OUTCOMES=frozenset((
+    "en.a0.speaking.01.o02","en.a0.speaking.01.o03",
+))
+EXACT_PROMPT_ECHO="exact_prompt_echo"
+
+
+def enforce_spoken_echo(task,turns,learner,reference_audio_text,ratings):
+    """Withhold independent credit for a complete copy of the preceding cue.
+
+    Only the runtime's validated role sequence or authored audio transcript
+    supplies the source question. Do not compare with exemplar answers,
+    match substrings, guess intentions, or penalize normal reciprocal
+    questions following a learner's own response.
+    """
+    oid=task["outcome_id"]
+    if oid not in QUESTION_ANSWER_OUTCOMES or len(learner)!=1:
+        return ratings,[]
+    if task["modality"]=="hear_say":
+        cues=reference_audio_text
+    elif task["modality"]=="dialogue":
+        # Only the preceding cue, never the closing reply to the learner.
+        cues=[]
+        for turn in turns:
+            if turn["role"]=="learner":
+                break
+            if turn["role"]=="interlocutor":
+                cues.append(turn["text"])
+    else:
+        return ratings,[]
+    if len(cues)!=1 or not cues[0].rstrip().endswith("?"):
+        return ratings,[]
+    utterance=normalize(learner[0])
+    if not utterance or utterance!=normalize(cues[0]):
+        return ratings,[]
+    guarded=dict(ratings)
+    flags=[]
+    def cap(d,limit,positive):
+        before=guarded.get(d)
+        if before in positive:
+            guarded[d]=limit
+            flags.append({"rule":EXACT_PROMPT_ECHO,"dimension":d,
+                          "before":before,"after":limit})
+    # This is absence of independent language evidence, not a grammar error.
+    # An echoed reciprocal question cannot fulfill the missing own answer.
+    cap("language_control","ungraded",("demonstrated","partial"))
+    cap("task_fulfilment","not_demonstrated",("demonstrated",))
+    cap("coherence","not_demonstrated",("demonstrated",))
+    cap("interaction","partial" if oid=="en.a0.speaking.01.o03" else
+        "not_demonstrated",("demonstrated",))
+    return guarded,flags
+
+
 def grade_spoken(catalog,task_id,turns,evaluate):
     """Model reads content only; never grades acoustic features or claims CEFR."""
     if __package__:
@@ -467,4 +522,8 @@ correction. evidence — непрерывная дословная цитата 
             ratings[d]=item["rating"]
     except (ValueError,TypeError):
         ratings=dict.fromkeys(dims,"ungraded")
-    return {"ratings":ratings,"method":a0_spoken.POLICY}
+    model_ratings=dict(ratings)
+    ratings,guard_adjustments=enforce_spoken_echo(
+        task,turns,learner,payload.get("reference_audio_text",[]),ratings)
+    return {"ratings":ratings,"method":a0_spoken.POLICY,
+            "model_ratings":model_ratings,"guard_adjustments":guard_adjustments}
