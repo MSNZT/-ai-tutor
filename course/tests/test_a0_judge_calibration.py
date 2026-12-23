@@ -332,6 +332,40 @@ class CalibrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL)
 
+    def test_context_preflight_covers_all_primary_and_spoken_reserve_requests(self):
+        from ai_tutor.config import Config
+        limit=Config().context_tokens
+        reserve=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,
+                                       spoken_reserve=True)
+        for panel,count in ((self.panel,244),(reserve,52)):
+            with self.subTest(panel=panel["panel_id"]):
+                result=calibration.preflight_context(self.catalog,panel["cases"],limit)
+                self.assertEqual(result["checked_cases"],count)
+                self.assertTrue(result["ok"],result["oversized"])
+                self.assertLessEqual(result["worst"]["estimate"],limit)
+                self.assertEqual(result["oversized"],[])
+        # Reproduce the exact focus-r4 request that exceeded the cap.
+        case=self.cases["checkpoint.en.a0.speaking.02.o02.v1#correct"]
+        result=calibration.preflight_context(self.catalog,[case],limit)
+        self.assertTrue(result["ok"])
+        self.assertLess(result["worst"]["estimate"],limit-500)
+        def evaluate(system,user,schema):
+            self.assertNotIn(json.dumps(schema,ensure_ascii=False),system)
+            for field in ("verdict","target","evidence","feedback_ru","correction"):
+                self.assertIn(field,system)
+            return json.dumps({d:fixture_row(case["response"][0]) for d in schema["required"]})
+        self.assertEqual(calibration.run_case(self.catalog,case,evaluate)["status"],"match")
+
+    def test_context_preflight_fails_closed_at_small_limit(self):
+        cases=[self.cases["checkpoint.en.a0.speaking.02.o02.v1#correct"],
+               self.cases["exam.a0a.grammar#correct"]]
+        result=calibration.preflight_context(self.catalog,cases,64)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["checked_cases"],2)
+        self.assertEqual([x["id"] for x in result["oversized"]],[c["id"] for c in cases])
+        self.assertTrue(all(x["estimate"]>64 and x["limit"]==64 for x in result["oversized"]))
+        self.assertIn(result["worst"]["id"],[c["id"] for c in cases])
+
     def test_partial_report_is_never_clean(self):
         self.assertFalse(calibration.summarize([],21)["screen_clean"])
         case=self.cases["exam.a0a.grammar#correct"]

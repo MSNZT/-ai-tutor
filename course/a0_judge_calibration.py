@@ -375,6 +375,51 @@ def read_focus_report(value):
     return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=runner.unique_object)
 
 
+def preflight_context(catalog,selected,limit):
+    """Check all actual requests before any provider is constructed/called.
+
+    Capture the real grader's request at its evaluate boundary; never return
+    a fabricated model grade. Use the same packer and limit as CourseProvider.
+    """
+    if __package__:
+        from .provider_context import pack_structured,ContextBudgetExceeded
+    else:
+        from provider_context import pack_structured,ContextBudgetExceeded
+
+    class Captured(Exception):
+        pass
+
+    oversized=[]
+    worst=None
+    for case in selected:
+        estimate=None
+        def capture(system,user,schema):
+            nonlocal estimate
+            try:
+                _,meta=pack_structured(system,user,schema,limit)
+                estimate=meta["after"]
+            except ContextBudgetExceeded as exc:
+                estimate=exc.estimate
+                oversized.append({"id":case["id"],"estimate":estimate,"limit":exc.limit})
+            raise Captured
+        task=catalog.public_task(case["task_id"])
+        try:
+            if a0_spoken.supported(task):
+                runner.grade_spoken(catalog,task["id"],spoken_turns(task,case["response"]),capture)
+            else:
+                runner.grade(catalog,task["id"],case["response"],capture)
+        except Captured:
+            pass
+        else:
+            raise RuntimeError("Preflight: case did not reach actual model request")
+        if estimate is None:
+            raise RuntimeError("Preflight: missing context estimate")
+        if worst is None or estimate>worst["estimate"]:
+            worst={"id":case["id"],"estimate":estimate}
+    return {"limit":limit,"checked_cases":len(selected),"worst":worst,
+            "oversized":oversized,"ok":not oversized}
+
+
 def parse_budget(value):
     try:
         budget = Decimal(value)
@@ -415,20 +460,27 @@ def main(argv=None):
     panel = load_panel(catalog,panel_path,spoken_reserve=spoken_reserve)
     previous=read_focus_report(args.from_report) if args.from_report else None
     selected=select_cases(catalog,panel,args.suite,previous)
-    if not args.run:
+    # Import only the immutable settings before planning; no model, transport,
+    # credentials or learner database is initialized by preflight.
+    from ai_tutor.config import Config
+    config=Config()
+    preflight=(preflight_context(catalog,selected,config.context_tokens)
+               if provider_name=="deepseek" else None)
+    if not args.run or (preflight is not None and not preflight["ok"]):
         print(json.dumps({"suite": args.suite, "provider": provider_name,
                           "planned_cases": len(selected), "max_model_calls": len(selected),
                           "tasks": len({c["task_id"] for c in selected}),
                           "kinds": dict(Counter(c["kind"] for c in selected)),
-                          "course_version": catalog.version, "live_calls": 0}, ensure_ascii=False, indent=2))
-        return 0
-    from ai_tutor.config import Config
+                          "course_version": catalog.version, "context_preflight":preflight,
+                          "live_calls": 0}, ensure_ascii=False, indent=2))
+        return 2 if preflight is not None and not preflight["ok"] else 0
+    if preflight is not None:
+        print("Context preflight: "+json.dumps(preflight,ensure_ascii=False),flush=True)
     from ai_tutor.inference.provider import create_provider
     if __package__:
         from .provider_selection import CourseProvider, read_deepseek_key
     else:
         from provider_selection import CourseProvider, read_deepseek_key
-    config = Config()
     key = read_deepseek_key(ROOT / ".env") if provider_name == "deepseek" else None
     if provider_name == "deepseek" and not key:
         parser.error("Ключ DeepSeek отсутствует в локальном .env/окружении")
@@ -457,7 +509,8 @@ def main(argv=None):
                   "synthetic_only": True, "audio_or_pronunciation_tested": False,
                   "reserve_forms_tested": False, "runs": [], "results": []}
     invocation = {"started_at": utc_now(), "budget_usd": args.budget if provider_name=="deepseek" else None,
-                  "start_index": len(report["results"]), "status": "running"}
+                  "start_index": len(report["results"]), "status": "running",
+                  "context_preflight":preflight}
     report["runs"].append(invocation)
     write_report(report_path, report)
     try:
@@ -479,6 +532,12 @@ def main(argv=None):
         # Error strings from a provider may contain private configuration.
         invocation["status"] = "stopped"
         invocation["error_type"] = type(exc).__name__
+        # Numeric context diagnostics only; never log system/user/schema or
+        # arbitrary exception text.
+        if (type(exc).__name__=="ContextBudgetExceeded"
+                and type(getattr(exc,"estimate",None)) is int
+                and type(getattr(exc,"limit",None)) is int):
+            invocation["context_error"]={"estimate":exc.estimate,"limit":exc.limit}
         print("Прогон остановлен: "+type(exc).__name__+". Частичный отчёт сохранён.", file=sys.stderr)
     finally:
         invocation["finished_at"] = utc_now()
