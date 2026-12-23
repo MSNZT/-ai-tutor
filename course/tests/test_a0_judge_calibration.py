@@ -457,6 +457,100 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(enforce_spoken_echo(task,[{"role":"learner","text":"Where are you?"}],
             ["Where are you?"],["Where are you?"],raw),(raw,[]))
 
+    def test_spoken_primary_selection_and_request_hash_preflight(self):
+        chosen=calibration.select_cases(self.catalog,self.panel,"spoken-primary")
+        self.assertEqual(len(chosen),44)
+        self.assertEqual(len({c["task_id"] for c in chosen}),16)
+        self.assertTrue(all(calibration.a0_spoken.supported(
+            self.catalog.public_task(c["task_id"])) for c in chosen))
+        case=chosen[0]
+        hashes={}
+        stats=calibration.preflight_context(self.catalog,[case],4096,request_hashes=hashes)
+        self.assertTrue(stats["ok"])
+        def evaluate(system,user,schema):
+            return json.dumps({d:fixture_row(case["response"][0]) for d in schema["required"]})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(hashes,{case["id"]:row["trace"]["request_sha256"]})
+
+    def test_comparison_requires_same_case_scorer_and_request(self):
+        from copy import deepcopy
+        case=self.cases["exam.a0b.speaking#correct"]
+        def evaluate(system,user,schema):
+            return json.dumps({d:fixture_row(case["response"][0]) for d in schema["required"]})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        hashes={case["id"]:row["trace"]["request_sha256"]}
+        identity={"panel_id":self.panel["panel_id"],"panel_sha256":"a"*64,
+                  "course_manifest_sha256":"b"*64,"course_version":"test",
+                  "provider":"deepseek","model":"deepseek:deepseek-v4-pro",
+                  "source_sha256":{"course/a0_judge_calibration.py":"new",
+                                   "course/a0_diagnostic_runner.py":"scorer"}}
+        previous={"schema_version":1,
+                  "identity":{**identity,"model":"deepseek:deepseek-flash",
+                              "source_sha256":{"course/a0_judge_calibration.py":"old",
+                                               "course/a0_diagnostic_runner.py":"scorer"},
+                              "case_ids":[case["id"]]},
+                  "summary":{"complete":True},"results":[row]}
+        self.assertEqual(calibration.comparison_baseline(previous,identity,[case],hashes),
+                         {case["id"]:row})
+        for altered in ("request","source","label","panel","incomplete"):
+            with self.subTest(altered=altered):
+                broken=deepcopy(previous)
+                if altered=="request":
+                    broken["results"][0]["trace"]["request_sha256"]="0"*64
+                elif altered=="source":
+                    broken["identity"]["source_sha256"]["course/a0_diagnostic_runner.py"]="wrong"
+                elif altered=="label":
+                    broken["results"][0]["kind"]="wrong"
+                elif altered=="panel":
+                    broken["identity"]["panel_sha256"]="0"*64
+                else:
+                    broken["summary"]["complete"]=False
+                with self.assertRaises(ValueError):
+                    calibration.comparison_baseline(broken,identity,[case],hashes)
+
+    def test_shadow_policy_counts_recovery_and_dangerous_promotion(self):
+        reserve=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,
+                                       spoken_reserve=True)
+        positive=self.cases["delayed.en.a0.speaking.02.o02.v1#correct"]
+        negative=next(c for c in reserve["cases"] if
+                      c["id"]=="recovery.en.a0.speaking.02.o02.initial.v1#form_error")
+        baseline={}
+        challenged=[]
+        for case in (positive,negative):
+            response=case["response"][0]
+            def flash(system,user,schema):
+                data={d:fixture_row(response) for d in schema["required"]}
+                data["language_control"]=fixture_row(response,"partially_correct","partial")
+                return json.dumps(data)
+            def pro(system,user,schema):
+                return json.dumps({d:fixture_row(response) for d in schema["required"]})
+            row=calibration.run_case(self.catalog,case,flash)
+            self.assertTrue(calibration.review_candidate(row))
+            # Selection does not depend on gold labels.
+            self.assertTrue(calibration.review_candidate({**row,"kind":"wrong",
+                                                           "must_not_demonstrate":["language_control"]}))
+            baseline[case["id"]]=row
+            challenged.append(calibration.run_case(self.catalog,case,pro))
+        comparison=calibration.compare_review(challenged,baseline)
+        self.assertEqual(comparison["candidate_count"],2)
+        self.assertEqual(comparison["candidate_decisions"],{
+            "recovered_positive":1,"wrong_promotion":1})
+        self.assertEqual(comparison["hypothetical_runtime_statuses"],{
+            "match":1,"false_accept":1})
+        self.assertTrue(comparison["not_a_production_policy"])
+        self.assertFalse(calibration.review_candidate({
+            **baseline[positive["id"]],"guard_adjustments":[{"rule":"guard"}]}))
+        self.assertFalse(calibration.review_candidate({
+            **baseline[positive["id"]],"status":"invalid_output"}))
+        # Non-eligible negative controls cannot be silently promoted by
+        # comparison; actual Pro output is still separately reported.
+        altered={**baseline[negative["id"]],"runtime_ratings":{
+            **baseline[negative["id"]]["runtime_ratings"],"coherence":"not_demonstrated"}}
+        other=calibration.compare_review([challenged[1]],{negative["id"]:altered})
+        self.assertEqual(other["candidate_count"],0)
+        self.assertEqual(other["hypothetical_runtime_statuses"],{"match":1})
+        self.assertEqual(other["challenger_runtime_statuses"],{"false_accept":1})
+
     def test_partial_report_is_never_clean(self):
         self.assertFalse(calibration.summarize([],21)["screen_clean"])
         case=self.cases["exam.a0a.grammar#correct"]
