@@ -304,100 +304,9 @@ def summarize(rows, planned):
             "not_a_level_acceptance": True}
 
 
-def review_candidate(row):
-    """Shadow review eligibility without using expected labels or correctness."""
-    ratings=row.get("runtime_ratings",{})
-    return (row.get("modality") in a0_spoken.MODALITIES
-            and isinstance(ratings,dict) and len(ratings)>=3
-            and set(ratings.values())<=RATINGS
-            and sum(v!="demonstrated" for v in ratings.values())==1
-            and row.get("status")!="invalid_output"
-            and not row.get("guard_adjustments"))
-
-
-def comparison_baseline(previous,identity,selected,request_hashes):
-    """Require the completed Flash run with identical course and requests.
-
-    No fuzzy join by task or label. The calibration module itself can change
-    only to implement this experiment; scorer/provider source pins cannot.
-    """
-    prior=previous.get("identity",{})
-    rows=previous.get("results",[])
-    summary=previous.get("summary",{})
-    if (previous.get("schema_version")!=1 or not summary.get("complete")
-            or prior.get("provider")!="deepseek"
-            or prior.get("model")!="deepseek:deepseek-flash"
-            or not isinstance(rows,list) or not rows
-            or not all(isinstance(row,dict) for row in rows)
-            or [row.get("id") for row in rows]!=prior.get("case_ids")
-            or len({row.get("id") for row in rows})!=len(rows)
-            or any(prior.get(k)!=identity.get(k) for k in (
-                "panel_id","panel_sha256","course_manifest_sha256","course_version"))
-            or any(prior.get("source_sha256",{}).get(k)!=v
-                   for k,v in identity["source_sha256"].items()
-                   if k!="course/a0_judge_calibration.py")):
-        raise ValueError("Для сравнения нужен завершённый Flash-отчёт той же панели, курса и оценщика")
-    by_id={row["id"]:row for row in rows}
-    matched={}
-    for case in selected:
-        row=by_id.get(case["id"])
-        if (row is None or any(row.get(k)!=case[k] for k in FIELDS)
-                or row.get("trace",{}).get("request_sha256")!=request_hashes.get(case["id"])
-                or not isinstance(row.get("runtime_ratings"),dict)
-                or not row["runtime_ratings"]
-                or not set(row["runtime_ratings"].values())<=RATINGS
-                or row.get("runtime_status") not in (
-                    "match","safe_abstain","abstain","false_accept","false_reject",
-                    "dimension_overcredit","invalid_output")):
-            raise ValueError("Flash-отчёт не совпадает с текущим запросом: "+case["id"])
-        matched[case["id"]]=row
-    return matched
-
-
-def compare_review(rows,baseline):
-    """Counterfactual only: never produce a learner grade or change the runner."""
-    before=Counter()
-    after=Counter()
-    decisions=Counter()
-    simulated=Counter()
-    candidates=[]
-    for row in rows:
-        old=baseline[row["id"]]
-        if row["trace"]["request_sha256"]!=old["trace"]["request_sha256"]:
-            raise ValueError("Изменился сравниваемый запрос: "+row["id"])
-        before[old["runtime_status"]]+=1
-        after[row["runtime_status"]]+=1
-        simulated_status=old["runtime_status"]
-        if review_candidate(old):
-            eligible_positive=row["kind"] in POSITIVE
-            accepts=(row["status"]!="invalid_output"
-                     and bool(row["runtime_ratings"])
-                     and set(row["runtime_ratings"].values())=={"demonstrated"}
-                     and not row.get("guard_adjustments"))
-            # A hypothetical full-credit promotion is evaluated against the
-            # fixed gold label only AFTER the label-blind decision.
-            if accepts:
-                simulated_status="match" if eligible_positive else "false_accept"
-                decision="recovered_positive" if eligible_positive else "wrong_promotion"
-            else:
-                decision="unresolved_positive" if eligible_positive else "no_wrong_promotion"
-            decisions[decision]+=1
-            candidates.append({"id":row["id"],"initial_ratings":old["runtime_ratings"],
-                               "challenger_ratings":row["runtime_ratings"],"decision":decision})
-        simulated[simulated_status]+=1
-    return {"complete":len(rows)==len(baseline),"compared":len(rows),
-            "baseline_model":"deepseek:deepseek-flash",
-            "baseline_runtime_statuses":dict(before),"challenger_runtime_statuses":dict(after),
-            "candidate_count":len(candidates),"candidate_decisions":dict(decisions),
-            "hypothetical_runtime_statuses":dict(simulated),"candidates":candidates,
-            "not_a_production_policy":True}
-
-
-def write_report(path, report, baseline=None):
+def write_report(path, report):
     report["summary"] = summarize(report["results"], len(report["identity"]["case_ids"]))
     report["reserve_forms_tested"] = any(row["task_id"].startswith("recovery.") for row in report["results"])
-    if baseline is not None:
-        report["shadow_comparison"]=compare_review(report["results"],baseline)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(path)
@@ -441,8 +350,6 @@ def select_cases(catalog,panel,suite,previous=None):
     """
     if suite in ("full","spoken-reserve"):
         return list(panel["cases"])
-    if suite=="spoken-primary":
-        return [c for c in panel["cases"] if a0_spoken.supported(catalog.public_task(c["task_id"]))]
     if suite=="smoke":
         return [c for c in panel["cases"] if c["smoke"]]
     if suite!="focus" or not isinstance(previous,dict):
@@ -477,7 +384,7 @@ def read_focus_report(value):
     return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=runner.unique_object)
 
 
-def preflight_context(catalog,selected,limit,*,request_hashes=None):
+def preflight_context(catalog,selected,limit):
     """Check all actual requests before any provider is constructed/called.
 
     Capture the real grader's request at its evaluate boundary; never return
@@ -497,8 +404,6 @@ def preflight_context(catalog,selected,limit,*,request_hashes=None):
         estimate=None
         def capture(system,user,schema):
             nonlocal estimate
-            if request_hashes is not None:
-                request_hashes[case["id"]]=sha({"system":system,"user":user,"schema":schema})
             try:
                 _,meta=pack_structured(system,user,schema,limit)
                 estimate=meta["after"]
@@ -540,25 +445,18 @@ def utc_now():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("smoke", "full", "focus", "spoken-primary", "spoken-reserve"), default="smoke")
+    parser.add_argument("--suite", choices=("smoke", "full", "focus", "spoken-reserve"), default="smoke")
     parser.add_argument("--from-report", default=None, help="Предыдущий завершённый report.json для focus")
     parser.add_argument("--run", action="store_true", help="Явно выполнить реальные вызовы модели")
     parser.add_argument("--budget", type=parse_budget, help="Лимит расходов на один запуск DeepSeek в USD")
     parser.add_argument("--output", default=None, help="Новый каталог внутри reports/")
     parser.add_argument("--resume", action="store_true", help="Продолжить незавершённый отчёт")
     parser.add_argument("--provider", choices=("deepseek", "local"), default=None)
-    parser.add_argument("--deepseek-model",choices=("deepseek-flash","deepseek-v4-pro"),default="deepseek-flash")
-    parser.add_argument("--compare-report",default=None,help="Завершённый Flash-отчёт для теневого сравнения Pro на устных формах")
     args = parser.parse_args(argv)
     import os
     provider_name = args.provider or os.environ.get("AI_TUTOR_LLM_PROVIDER", "deepseek")
     if provider_name not in ("deepseek", "local"):
         parser.error("Неизвестный AI_TUTOR_LLM_PROVIDER")
-    if args.deepseek_model!="deepseek-flash" and provider_name!="deepseek":
-        parser.error("--deepseek-model применяется только к DeepSeek")
-    if args.compare_report and (provider_name!="deepseek" or args.deepseek_model!="deepseek-v4-pro"
-                                or args.suite not in ("spoken-primary","spoken-reserve")):
-        parser.error("--compare-report требует устный набор и DeepSeek Pro")
     if (args.suite=="focus")!=bool(args.from_report):
         parser.error("--suite focus требует --from-report; для других наборов этот аргумент не используется")
     if args.resume and (not args.run or args.output is None):
@@ -575,21 +473,10 @@ def main(argv=None):
     # credentials or learner database is initialized by preflight.
     from ai_tutor.config import Config
     config=Config()
-    request_hashes={} if args.compare_report else None
-    preflight=(preflight_context(catalog,selected,config.context_tokens,request_hashes=request_hashes)
+    preflight=(preflight_context(catalog,selected,config.context_tokens)
                if provider_name=="deepseek" else None)
-    baseline=None
-    baseline_sha=None
-    if args.compare_report:
-        previous_flash=read_focus_report(args.compare_report)
-        baseline_identity=identity_for(catalog,panel,selected,provider_name,
-            "deepseek:"+args.deepseek_model,panel_path=panel_path)
-        baseline=comparison_baseline(previous_flash,baseline_identity,selected,request_hashes)
-        baseline_sha=sha(previous_flash)
     if not args.run or (preflight is not None and not preflight["ok"]):
         print(json.dumps({"suite": args.suite, "provider": provider_name,
-                          "model":args.deepseek_model if provider_name=="deepseek" else None,
-                          "shadow_candidates":sum(review_candidate(row) for row in baseline.values()) if baseline is not None else None,
                           "planned_cases": len(selected), "max_model_calls": len(selected),
                           "tasks": len({c["task_id"] for c in selected}),
                           "kinds": dict(Counter(c["kind"] for c in selected)),
@@ -610,12 +497,9 @@ def main(argv=None):
     from dataclasses import replace
     evaluator = CourseProvider(replace(config, deepseek_api_key=key), create_provider,
                                selected=provider_name, cloud_allowed=provider_name == "deepseek",
-                               deepseek_model=args.deepseek_model,
                                budget=args.budget or "1.00")
     model = evaluator.reviewer
     identity = identity_for(catalog,panel,selected,provider_name,model,panel_path=panel_path)
-    if baseline_sha is not None:
-        identity["comparison_baseline_sha256"]=baseline_sha
     out = unique_output_directory(args.output or f"reports/a0-judge-{args.suite}-{time.time_ns()}")
     report_path = out / "report.json"
     if args.resume:
@@ -637,18 +521,18 @@ def main(argv=None):
                   "start_index": len(report["results"]), "status": "running",
                   "context_preflight":preflight}
     report["runs"].append(invocation)
-    write_report(report_path, report, baseline)
+    write_report(report_path, report)
     try:
         for index in range(len(report["results"]), len(selected)):
             case = selected[index]
             invocation["pending_case"] = case["id"]
-            write_report(report_path, report, baseline)
+            write_report(report_path, report)
             row = run_case(catalog, case, lambda s,u,k: evaluator.evaluate(s,u,k,retry=False))
             report["results"].append(row)
             invocation.pop("pending_case", None)
             invocation["attempts"] = evaluator.request_counts()
             invocation["usage"] = evaluator.usage()
-            write_report(report_path, report, baseline)
+            write_report(report_path, report)
             print(f"{index+1}/{len(selected)} {row['status']} {case['id']}", flush=True)
         invocation["status"] = "complete"
     except KeyboardInterrupt:
@@ -668,7 +552,7 @@ def main(argv=None):
         invocation["finished_at"] = utc_now()
         invocation["attempts"] = evaluator.request_counts()
         invocation["usage"] = evaluator.usage()
-        write_report(report_path, report, baseline)
+        write_report(report_path, report)
     print("Отчёт: "+str(report_path.relative_to(ROOT)))
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
     if invocation["status"] != "complete":
