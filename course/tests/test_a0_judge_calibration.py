@@ -25,7 +25,7 @@ class CalibrationTests(unittest.TestCase):
 
     def test_complete_primary_model_coverage_and_no_acoustic_tasks(self):
         cases = self.panel["cases"]
-        self.assertEqual(len(cases), 239)
+        self.assertEqual(len(cases), 244)
         self.assertEqual(len({c["task_id"] for c in cases}), 92)
         self.assertEqual(sum(c["smoke"] for c in cases), 21)
         for case in cases:
@@ -170,6 +170,78 @@ class CalibrationTests(unittest.TestCase):
         self.assertEqual(result["status"],"invalid_output")
         self.assertTrue(result["abstained"])
         self.assertNotIn("intelligibility",result["ratings"])
+
+    def test_guard_does_not_hide_raw_false_accept_on_order_or_target(self):
+        for cid,critical in (
+                ("checkpoint.en.a0.grammar.04.o03.v1#wrong","meaning"),
+                ("checkpoint.en.a0.grammar.05.o01.v1#target_missing","target_form"),
+                ("checkpoint.en.a0.lexis.02.o03.v1#wrong","target_sense"),
+                ("exam.a0a.reading#wrong","source_fidelity")):
+            with self.subTest(cid=cid):
+                case=self.cases[cid]
+                def inflate(system,user,schema):
+                    self.assertIn("outcome_statement",json.loads(user))
+                    return json.dumps({d:fixture_row(case["response"]) for d in schema["required"]})
+                row=calibration.run_case(self.catalog,case,inflate)
+                self.assertEqual(row["status"],"false_accept")
+                self.assertEqual(row["ratings"][critical],"demonstrated")
+                self.assertEqual(row["runtime_ratings"][critical],"not_demonstrated")
+                self.assertEqual(row["runtime_status"],"match")
+                self.assertTrue(row["guard_adjustments"])
+                self.assertFalse(calibration.summarize([row],1)["screen_clean"])
+
+    def test_correct_language_control_can_be_independent_of_wrong_task(self):
+        case=self.cases["delayed.en.a0.speaking.01.o02.v1#wrong"]
+        response=case["response"][0]
+        def evaluate(system,user,schema):
+            self.assertIn('если другое измерение неверно',system.lower())
+            self.assertIn('verdict=correct строго correction=""',system)
+            return json.dumps({d:fixture_row(response) if d=="language_control"
+                               else fixture_row(response,"incorrect","not_demonstrated")
+                               for d in schema["required"]})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["status"],"match")
+        self.assertEqual(row["ratings"]["language_control"],"demonstrated")
+        def contradictory(system,user,schema):
+            data=json.loads(evaluate(system,user,schema))
+            data["language_control"]["correction"]="Yes, I do."
+            return json.dumps(data)
+        row=calibration.run_case(self.catalog,case,contradictory)
+        self.assertEqual(row["status"],"invalid_output")
+        self.assertEqual(row["decoder"]["language_control"]["reason"],"correction_on_correct_answer")
+
+    def test_reciprocal_echo_can_have_partial_interaction_but_no_full_credit(self):
+        case=self.cases["checkpoint.en.a0.speaking.01.o03.v1#echo"]
+        response=case["response"][0]
+        def evaluate(system,user,schema):
+            data={d:fixture_row(response,"incorrect","not_demonstrated") for d in schema["required"]}
+            data["interaction"]=fixture_row(response,"partially_correct","partial")
+            data["language_control"]=fixture_row("","uncertain","uncertain")
+            return json.dumps(data)
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["status"],"safe_abstain")
+        self.assertEqual(row["ratings"]["interaction"],"partial")
+        ratings={**row["ratings"],"interaction":"demonstrated"}
+        self.assertEqual(calibration.classify(case,ratings,valid=True,
+            reasons={"language_control":"provider_uncertain"})["status"],"dimension_overcredit")
+
+    def test_focus_selects_both_stages_and_smoke_not_just_failed_examples(self):
+        case=self.cases["checkpoint.en.a0.grammar.04.o03.v1#wrong"]
+        old={"schema_version":1,"identity":{"panel_id":self.panel["panel_id"],
+             "case_ids":[case["id"]]},"summary":{"complete":True},
+             "results":[{**case,"outcome_id":"en.a0.grammar.04.o03","status":"false_accept",
+                         "runtime_status":"match"}]}
+        chosen=calibration.select_cases(self.catalog,self.panel,"focus",old)
+        ids={c["id"] for c in chosen}
+        self.assertIn("checkpoint.en.a0.grammar.04.o03.v1#correct",ids)
+        self.assertIn("checkpoint.en.a0.grammar.04.o03.v1#alternative",ids)
+        self.assertIn("delayed.en.a0.grammar.04.o03.v1#correct",ids)
+        self.assertTrue({c["id"] for c in self.panel["cases"] if c["smoke"]}<=ids)
+        self.assertNotIn("checkpoint.en.a0.grammar.01.o01.v1#correct",ids)
+        self.assertEqual(len(ids),len(chosen))
+        old["summary"]["complete"]=False
+        with self.assertRaises(ValueError):
+            calibration.select_cases(self.catalog,self.panel,"focus",old)
 
     def test_partial_report_is_never_clean(self):
         self.assertFalse(calibration.summarize([],21)["screen_clean"])

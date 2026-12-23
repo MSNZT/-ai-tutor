@@ -8,9 +8,9 @@
       "outcome_id": "en.a0.grammar.02.o03",
       "domain": "grammar",
       "modality": "text",
-      "stimulus": "Nina is at home.",
-      "prompt": "Перепиши предложение, сообщив, что Нины нет дома.",
-      "criterion": "Nina isn't at home / Nina is not at home. Сохраняет субъект и место.",
+      "stimulus": "Nina is here.",
+      "prompt": "Перепиши предложение, сообщив, что Нины здесь нет.",
+      "criterion": "Nina isn't here / Nina is not here. Сохраняет субъект и место.",
       "segments": [],
       "role": null
     },
@@ -29,8 +29,8 @@
       "domain": "reading",
       "modality": "text",
       "stimulus": "First name: Oliver. Last name: King. Class: 4.",
-      "prompt": "Запиши имя и фамилию отдельно.",
-      "criterion": "Oliver; King.",
+      "prompt": "Запиши сначала имя, затем фамилию. Можно подписать поля First name и Last name.",
+      "criterion": "Oliver; King. Без подписей первое значение — имя, второе — фамилия. Если поля подписаны правильно, их порядок не важен; проверяй соответствие каждого значения своему полю.",
       "segments": [],
       "role": null
     },
@@ -39,8 +39,8 @@
       "domain": "writing",
       "modality": "text",
       "stimulus": "Ты вступаешь в клуб. Можно использовать вымышленные сведения.",
-      "prompt": "Напиши от своего лица три короткие английские фразы: как тебя зовут, из какой ты страны и чем занимаешься.",
-      "criterion": "Все три сведения понятны; допустимы простые конструкции и мелкие ошибки.",
+      "prompt": "Напиши от своего лица три короткие английские фразы: как тебя зовут, из какой ты страны и чем занимаешься (например, учишься или работаешь).",
+      "criterion": "Все три сведения понятны. Для третьего достаточно сообщить, что человек учится или работает, либо назвать занятие/профессию; конкретная профессия не обязательна. I work или I study — достаточный факт. Допустимы простые конструкции и мелкие ошибки.",
       "segments": [],
       "role": null
     },
@@ -96,12 +96,27 @@
       "modality": "hear",
       "stimulus": "Поля: First name; Last name; Country; City.",
       "prompt": "Заполни анкету по услышанному сообщению.",
-      "criterion": "Anna; Hill; Spain; Madrid.",
+      "criterion": "Anna; Hill; Germany; Berlin. Точные четыре поля, регистр не оценивать.",
       "segments": [
         {
           "speaker": "A",
-          "text": "My first name is Anna. My last name is Hill. I'm from Spain. I live in Madrid.",
+          "text": "My name is Anna Hill.",
           "direction": "Медленная ясная речь."
+        },
+        {
+          "speaker": "A",
+          "text": "A-N-N-A.",
+          "direction": "Произнеси отдельные названия английских букв, с короткой паузой между буквами. Не произноси дефисы."
+        },
+        {
+          "speaker": "A",
+          "text": "H-I-L-L.",
+          "direction": "Произнеси отдельные названия английских букв, с короткой паузой между буквами. Не произноси дефисы."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm from Germany. I'm in Berlin.",
+          "direction": "Короткая пауза между фактами."
         }
       ],
       "role": null

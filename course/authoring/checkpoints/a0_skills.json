@@ -8,8 +8,8 @@
       "domain": "lexis",
       "modality": "text",
       "stimulus": "Ты входишь в класс вечером, затем уходишь домой.",
-      "prompt": "Напиши приветствие и прощание.",
-      "criterion": "Good evening/Hello/Hi; Goodbye/Bye/See you; обе функции.",
+      "prompt": "Напиши по-английски две реплики в этом порядке: сначала приветствие при входе в класс, затем прощание при уходе.",
+      "criterion": "Good evening/Hello/Hi; Goodbye/Bye/See you. Проверяй соответствие каждой реплики её ситуации, а не только наличие обеих формул. Обратный порядок не демонстрирует правильный выбор целевого значения для двух ситуаций; по target_sense и appropriateness полный зачёт невозможен.",
       "segments": [],
       "role": null
     },
@@ -17,9 +17,9 @@
       "outcome_id": "en.a0.lexis.02.o01",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "B, J, Y; 17, 46, 99.",
-      "prompt": "Запиши названия букв B, J, Y по-английски и числа 17, 46, 99 словами.",
-      "criterion": "bee, jay, why; seventeen, forty-six, ninety-nine. Допускать общепринятые варианты записи названий букв; это письменная проверка, не оценка их звучания.",
+      "stimulus": "17, 46, 99; Sam.",
+      "prompt": "Запиши числа 17, 46, 99 английскими словами, затем напиши по отдельности буквы имени Sam.",
+      "criterion": "seventeen; forty-six; ninety-nine; S-A-M. Пробелы/дефисы для букв допустимы. Проверка письма, не звучания.",
       "segments": [],
       "role": null
     },
@@ -37,9 +37,9 @@
       "outcome_id": "en.a0.lexis.02.o03",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "Человек лечит больных; другой водит автобус; третий учит детей в школе.",
-      "prompt": "Напиши названия трёх профессий по-английски.",
-      "criterion": "doctor, driver/bus driver, teacher.",
+      "stimulus": "Один человек лечит больных, другой учит детей.",
+      "prompt": "Назови по-английски профессию первого человека, затем профессию второго. Запиши два названия в этом порядке.",
+      "criterion": "doctor; teacher. Первое слово соответствует первому описанию, второе — второму; принимаются названия с a или без него. Если слова даны без пояснений в обратном порядке, целевое значение не продемонстрировано полностью.",
       "segments": [],
       "role": null
     },
@@ -47,9 +47,9 @@
       "outcome_id": "en.a0.lexis.03.o01",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "Белая чашка, чёрная сумка, сестра.",
-      "prompt": "Напиши по-английски эти три группы слов.",
-      "criterion": "white cup, black bag, sister.",
+      "stimulus": "Белая чашка, чёрная ручка, сестра.",
+      "prompt": "Напиши по-английски три группы слов.",
+      "criterion": "white cup; black pen; sister.",
       "segments": [],
       "role": null
     },
@@ -57,9 +57,9 @@
       "outcome_id": "en.a0.lexis.03.o02",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "She drinks water. He reads a book. They go home.",
-      "prompt": "Напиши по-русски, какие действия выполняют люди.",
-      "criterion": "пьёт, читает, идут/едут домой.",
+      "stimulus": "I read. We work. They go home.",
+      "prompt": "Прочитай три предложения и по-русски напиши, какие действия выполняют люди.",
+      "criterion": "читаю; работаем; идут домой. Главное — значение read/work/go.",
       "segments": [],
       "role": null
     },
@@ -67,9 +67,9 @@
       "outcome_id": "en.a0.lexis.03.o03",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "Are you ready? Can I sit here? Do you like coffee?",
-      "prompt": "Ответь по-английски на три вопроса по порядку: на первый — «да», на второй — «конечно», на третий — «нет».",
-      "criterion": "Yes; Sure/Of course; No.",
+      "stimulus": "Are you Sam? Are you tired? Open the book, please. Can I have a pen?",
+      "prompt": "Напиши четыре короткие английские реакции: на первый вопрос ответь «да», на второй — «нет», на инструкцию — «хорошо», на просьбу — «конечно».",
+      "criterion": "Yes; No; Okay/OK; Sure. Проверить четыре целевых слова и уместность реакций. Естественные синонимы не считать коммуникативной ошибкой, но они не подтверждают знание конкретного целевого слова.",
       "segments": [],
       "role": null
     },
@@ -77,9 +77,9 @@
       "outcome_id": "en.a0.lexis.04.o01",
       "domain": "lexis",
       "modality": "text",
-      "stimulus": "I'm cold. You're late. It's here.",
+      "stimulus": "I'm cold. You're here. It's a book.",
       "prompt": "Прочитай три предложения и запиши полную форму каждого сокращения по порядку.",
-      "criterion": "I am, you are, it is.",
+      "criterion": "I am; you are; it is.",
       "segments": [],
       "role": null
     },
@@ -129,7 +129,7 @@
       "outcome_id": "en.a0.listening.02.o03",
       "domain": "listening",
       "modality": "hear_action",
-      "stimulus": "Выбор действий: закрыть окно, открыть книгу, сесть.",
+      "stimulus": "Выбор действий: закрыть окно, открыть книгу, послушать.",
       "prompt": "Послушай инструкцию и выбери соответствующее действие из вариантов.",
       "criterion": "Фактический выбор действия закрыть окно; не текстовое обещание.",
       "segments": [
@@ -207,9 +207,9 @@
       "modality": "dialogue",
       "stimulus": "Короткая встреча перед уроком.",
       "prompt": "Ответь на реплики собеседника и попрощайся.",
-      "criterion": "Релевантная реакция на приветствие, ответы на вопросы о самочувствии и городе, уместное прощание.",
+      "criterion": "Релевантная реакция на приветствие, ответы на вопросы о самочувствии и текущем месте, уместное прощание.",
       "segments": [],
-      "role": "Поздоровайся, спроси самочувствие и город, заверши встречу."
+      "role": "Поприветствуй, спроси How are you? и Where are you? Затем попрощайся. Не подсказывай ответы."
     },
     {
       "outcome_id": "en.a0.phonology.01.o01",
@@ -225,14 +225,14 @@
       "outcome_id": "en.a0.phonology.01.o02",
       "domain": "phonology",
       "modality": "hear",
-      "stimulus": "cake / cat / kite",
+      "stimulus": "name / come",
       "prompt": "Выбери услышанное слово.",
-      "criterion": "kite.",
+      "criterion": "name. Только распознавание звука и написания.",
       "segments": [
         {
           "speaker": "A",
-          "text": "Kite.",
-          "direction": "Одно слово."
+          "text": "Name.",
+          "direction": "Одно слово, естественный /eɪ/."
         }
       ],
       "role": null
@@ -241,9 +241,9 @@
       "outcome_id": "en.a0.phonology.02.o01",
       "domain": "phonology",
       "modality": "hear",
-      "stimulus": "Выбор: teeth/teethe; wet/vet; bit/beat.",
-      "prompt": "Послушай три слова по очереди и выбери услышанный вариант в каждой паре.",
-      "criterion": "teethe, wet, bit; оценивать каждый минимальный контраст отдельно, не требовать перевода.",
+      "stimulus": "Выбор: teeth/teethe; west/vest; ship/sheep.",
+      "prompt": "Послушай три слова по очереди и запиши услышанное слово из каждой пары.",
+      "criterion": "teethe; west; ship. Проверять каждый минимальный контраст отдельно, не требовать перевода и не оценивать произношение ученика.",
       "segments": [
         {
           "speaker": "A",
@@ -252,13 +252,13 @@
         },
         {
           "speaker": "A",
-          "text": "Wet.",
-          "direction": "Пауза."
+          "text": "West.",
+          "direction": "Начальный /w/, без утрирования."
         },
         {
           "speaker": "A",
-          "text": "Bit.",
-          "direction": "Пауза."
+          "text": "Ship.",
+          "direction": "Краткий /ɪ/, без утрирования."
         }
       ],
       "role": null
@@ -277,11 +277,11 @@
       "outcome_id": "en.a0.pragmatics.02.o01",
       "domain": "pragmatics",
       "modality": "dialogue",
-      "stimulus": "Нужно узнать сведения о новом ученике.",
-      "prompt": "Уточни у собеседника имя и страну нового ученика, затем подтверди услышанные сведения.",
-      "criterion": "Rosa, Italy; уместный переспрос/подтверждение.",
+      "stimulus": "Новый участник клуба. Нужно узнать его имя и страну.",
+      "prompt": "Узнай у собеседника имя и страну, откуда он приехал, затем подтверди услышанные сведения по-английски.",
+      "criterion": "Rosa, Poland. Уместно запросить имя и страну и подтвердить оба факта; допустимы краткие проверочные вопросы.",
       "segments": [],
-      "role": "Скажи Her name is Rosa. She's from Italy. По запросу повтори."
+      "role": "Поздоровайся. После запроса назовись: I'm Rosa. I'm from Poland. Не подсказывай подтверждающую реплику."
     },
     {
       "outcome_id": "en.a0.pragmatics.02.o02",

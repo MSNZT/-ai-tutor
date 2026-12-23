@@ -8,9 +8,9 @@
       "outcome_id": "en.a0.grammar.02.o04",
       "domain": "grammar",
       "modality": "text",
-      "stimulus": "You are ready.",
-      "prompt": "Напиши общий вопрос собеседнику о готовности и его короткий отрицательный ответ.",
-      "criterion": "Are you ready? No, I'm not. Допустимо No, I am not.",
+      "stimulus": "You are tired.",
+      "prompt": "Из утверждения сделай общий вопрос собеседнику, затем напиши его короткий отрицательный ответ.",
+      "criterion": "Are you tired? No, I'm not/No, I am not.",
       "segments": [],
       "role": null
     },
@@ -20,7 +20,7 @@
       "modality": "text",
       "stimulus": "Ты случайно наступил человеку на ногу; позднее он помог найти сумку.",
       "prompt": "Напиши две короткие реплики по порядку.",
-      "criterion": "Sorry / I'm sorry; Thank you / Thanks.",
+      "criterion": "Sorry / I'm sorry; Thank you / Thanks. Проверяй соответствие каждой реплики её ситуации, а не только наличие обеих формул. Обратный порядок не демонстрирует правильный выбор целевого значения для двух ситуаций; по target_sense и appropriateness полный зачёт невозможен.",
       "segments": [],
       "role": null
     },
@@ -28,9 +28,9 @@
       "outcome_id": "en.a0.reading.01.o03",
       "domain": "reading",
       "modality": "text",
-      "stimulus": "PUSH / PULL / CLOSED TODAY",
-      "prompt": "Какая надпись означает, что сегодня место не работает?",
-      "criterion": "CLOSED TODAY.",
+      "stimulus": "ROOM 4 / EXIT / ROOM 7",
+      "prompt": "Какая из табличек показывает выход? Перепиши её.",
+      "criterion": "EXIT.",
       "segments": [],
       "role": null
     },
@@ -66,12 +66,12 @@
       "modality": "hear_say",
       "stimulus": "Новый знакомый задаёт вопрос.",
       "prompt": "Прослушай вопрос и ответь устно.",
-      "criterion": "Релевантный ответ о городе, реальные или вымышленные сведения.",
+      "criterion": "Релевантный устный ответ о том, где человек находится сейчас. Вымышленные сведения допустимы; не требовать настоящего города.",
       "segments": [
         {
           "speaker": "A",
-          "text": "Where do you live?",
-          "direction": "Ясно, медленно."
+          "text": "Where are you?",
+          "direction": "Медленно, ясно, естественно, без добавочных слов."
         }
       ],
       "role": null

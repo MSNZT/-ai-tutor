@@ -163,6 +163,66 @@ class A0DiagnosticGraderTests(unittest.TestCase):
         ratings={"task_fulfilment":"partial","source_fidelity":"demonstrated"}
         self.assertEqual(heard_form_completeness(other,ratings),(ratings,[]))
 
+    def test_ordered_slot_contracts_cover_initial_delayed_and_reserve(self):
+        from a0_diagnostic_runner import ORDERED_SLOT_RULES,ordered_slots,exact_slot_inversion
+        for oid,(count,dimensions) in ORDERED_SLOT_RULES.items():
+            for stage in ("initial","delayed"):
+                for tid in self.catalog.stage_task_ids(oid,stage):
+                    with self.subTest(tid=tid):
+                        task=self.catalog.public_task(tid)
+                        key=self.catalog.scorer_reference(tid)
+                        slots=ordered_slots(task,key)
+                        self.assertEqual(len(slots),count)
+                        self.assertTrue(set(dimensions)<=set(key["dimensions"]))
+                        words=[" ".join(slot[0]) for slot in slots]
+                        self.assertIsNone(exact_slot_inversion(task,key,"; ".join(words)))
+                        self.assertEqual(exact_slot_inversion(task,key,"; ".join(reversed(words))),"not_demonstrated")
+
+    def test_order_guard_only_caps_complete_unlabelled_known_permutations(self):
+        from a0_diagnostic_runner import enforce_content_guards
+        for tid,response,critical in (
+                ("checkpoint.en.a0.grammar.04.o03.v1","that cup, this cup, those pens, these pens","meaning"),
+                ("checkpoint.en.a0.lexis.01.o01.v1","Goodbye. Hello.","target_sense"),
+                ("delayed.en.a0.lexis.01.o01.v1","Goodbye. Hi.","target_sense"),
+                ("exam.a0b.lexis","Thank you. Sorry.","target_sense"),
+                ("checkpoint.en.a0.lexis.02.o03.v1","A teacher; a doctor","target_sense"),
+                ("delayed.en.a0.lexis.02.o03.v1","Doctor; Teacher","target_sense"),
+                ("exam.a0a.reading","King; Oliver","source_fidelity")):
+            with self.subTest(tid=tid):
+                task=self.catalog.public_task(tid);key=self.catalog.scorer_reference(tid)
+                raw=dict.fromkeys(key["dimensions"],"demonstrated")
+                result,flags=enforce_content_guards(task,key,response,raw)
+                self.assertEqual(result[critical],"not_demonstrated")
+                self.assertEqual(raw[critical],"demonstrated")
+                self.assertIn("explicit_ordered_slot_mapping",{f["rule"] for f in flags})
+                if task["domain"]=="grammar":
+                    self.assertEqual(result["target_form"],"demonstrated")
+        task=self.catalog.public_task("exam.a0a.reading")
+        key=self.catalog.scorer_reference(task["id"])
+        raw=dict.fromkeys(key["dimensions"],"demonstrated")
+        for response in ("Oliver; King","Last name: King; First name: Oliver",
+                         "The surname is King and the given name is Oliver."):
+            self.assertEqual(enforce_content_guards(task,key,response,raw),(raw,[]))
+
+    def test_target_surface_guard_never_penalizes_meaning_or_promotes_rating(self):
+        from a0_diagnostic_runner import enforce_content_guards
+        for tid,response,expected in (
+                ("checkpoint.en.a0.grammar.05.o01.v1","I own a pen. I enjoy tea.","not_demonstrated"),
+                ("checkpoint.en.a0.grammar.05.o01.v1","I own a pen. I like tea.","partial"),
+                ("checkpoint.en.a0.grammar.05.o01.v1","I really have a pen. I like tea.","demonstrated"),
+                ("delayed.en.a0.grammar.05.o02.v1","I'd like coffee. I need water.","partial"),
+                ("checkpoint.en.a0.grammar.05.o03.v1","I understand.","not_demonstrated"),
+                ("checkpoint.en.a0.grammar.05.o03.v1","Sorry, I do not fully understand.","demonstrated"),
+                ("checkpoint.en.a0.grammar.05.o03.v1","I don’t understand.","demonstrated")):
+            with self.subTest(tid=tid,response=response):
+                task=self.catalog.public_task(tid);key=self.catalog.scorer_reference(tid)
+                raw={"target_form":"demonstrated","meaning":"demonstrated"}
+                guarded,flags=enforce_content_guards(task,key,response,raw)
+                self.assertEqual(guarded,{"target_form":expected,"meaning":"demonstrated"})
+                self.assertEqual(bool(flags),expected!="demonstrated")
+                ungraded={"target_form":"ungraded","meaning":"demonstrated"}
+                self.assertEqual(enforce_content_guards(task,key,response,ungraded),(ungraded,[]))
+
     def test_spoken_production_never_graded_from_transcript(self):
         with self.assertRaises(ValueError):
             grade(self.catalog,"checkpoint.en.a0.phonology.02.o02.v1","teeth vest seat",self.never_model)

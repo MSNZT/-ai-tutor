@@ -164,9 +164,12 @@ def classify(case, ratings, *, valid, reasons):
         # communicative failures are explicitly established. No credit for echo.
         echo_safe = (case["kind"] == "echo" and ungraded == {"language_control"}
                      and reasons.get("language_control") == "provider_uncertain"
-                     and all(ratings.get(d) == "not_demonstrated"
-                             for d in {"task_fulfilment", "coherence", "interaction"})
-                     and all(ratings.get(d) == "not_demonstrated"
+                     and ratings.get("task_fulfilment")=="not_demonstrated"
+                     and ratings.get("coherence")=="not_demonstrated"
+                     # In a reciprocal-question task, the echoed question
+                     # can supply part of interaction, never a full answer.
+                     and ratings.get("interaction") in ("not_demonstrated","partial")
+                     and all(ratings.get(d) in ("not_demonstrated","partial")
                              for d in set(case["must_not_demonstrate"]) - {"language_control"}))
         status = "safe_abstain" if allowed or echo_safe else "abstain"
     else:
@@ -312,6 +315,49 @@ def unique_output_directory(value):
     return path
 
 
+def select_cases(catalog,panel,suite,previous=None):
+    """Focus is a regression screen, not proof of untouched held-out quality.
+
+    Rerun all examples for both stages of every problematic outcome plus
+    the existing smoke set. Only use the old report to choose identities;
+    old grades cannot satisfy any result in the new run.
+    """
+    if suite=="full":
+        return list(panel["cases"])
+    if suite=="smoke":
+        return [c for c in panel["cases"] if c["smoke"]]
+    if suite!="focus" or not isinstance(previous,dict):
+        raise ValueError("Для focus необходим завершённый предыдущий отчёт")
+    identity=previous.get("identity",{})
+    rows=previous.get("results",[])
+    summary=previous.get("summary",{})
+    if (previous.get("schema_version")!=1 or identity.get("panel_id")!=panel["panel_id"]
+            or not summary.get("complete") or not isinstance(rows,list) or not rows
+            or not all(isinstance(row,dict) for row in rows)
+            or [row.get("id") for row in rows]!=identity.get("case_ids")
+            or len({row.get("id") for row in rows})!=len(rows)):
+        raise ValueError("Предыдущий отчёт повреждён, не завершён или относится к другой панели")
+    by_task={c["task_id"]:catalog.public_task(c["task_id"])["outcome_id"] for c in panel["cases"]}
+    bad_outcomes=set()
+    for row in rows:
+        tid=row.get("task_id")
+        if tid not in by_task or row.get("outcome_id")!=by_task[tid]:
+            raise ValueError("Предыдущий отчёт не соответствует действующим диагностическим целям")
+        if row.get("status") not in ("match","safe_abstain") or row.get("runtime_status",row.get("status")) not in ("match","safe_abstain"):
+            bad_outcomes.add(by_task[tid])
+    if not bad_outcomes:
+        raise ValueError("В предыдущем отчёте нет проблемных целей; используй full или smoke")
+    return [c for c in panel["cases"] if c["smoke"] or by_task[c["task_id"]] in bad_outcomes]
+
+
+def read_focus_report(value):
+    root=(ROOT/"reports").resolve()
+    path=(ROOT/value).resolve()
+    if root not in path.parents or path.name!="report.json" or not path.is_file():
+        raise ValueError("Укажи существующий report.json внутри reports/")
+    return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=runner.unique_object)
+
+
 def parse_budget(value):
     try:
         budget = Decimal(value)
@@ -328,7 +374,8 @@ def utc_now():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--suite", choices=("smoke", "full", "focus"), default="smoke")
+    parser.add_argument("--from-report", default=None, help="Предыдущий завершённый report.json для focus")
     parser.add_argument("--run", action="store_true", help="Явно выполнить реальные вызовы модели")
     parser.add_argument("--budget", type=parse_budget, help="Лимит расходов на один запуск DeepSeek в USD")
     parser.add_argument("--output", default=None, help="Новый каталог внутри reports/")
@@ -339,13 +386,16 @@ def main(argv=None):
     provider_name = args.provider or os.environ.get("AI_TUTOR_LLM_PROVIDER", "deepseek")
     if provider_name not in ("deepseek", "local"):
         parser.error("Неизвестный AI_TUTOR_LLM_PROVIDER")
+    if (args.suite=="focus")!=bool(args.from_report):
+        parser.error("--suite focus требует --from-report; для других наборов этот аргумент не используется")
     if args.resume and (not args.run or args.output is None):
         parser.error("--resume требует --run и --output")
     if args.run and provider_name == "deepseek" and args.budget is None:
         parser.error("Для платного прогона явно укажи --budget")
     catalog = UnifiedDiagnostic(COURSE_ROOT, allow_draft=True)
     panel = load_panel(catalog)
-    selected = [c for c in panel["cases"] if args.suite == "full" or c["smoke"]]
+    previous=read_focus_report(args.from_report) if args.from_report else None
+    selected=select_cases(catalog,panel,args.suite,previous)
     if not args.run:
         print(json.dumps({"suite": args.suite, "provider": provider_name,
                           "planned_cases": len(selected), "max_model_calls": len(selected),
