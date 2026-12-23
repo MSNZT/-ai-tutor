@@ -28,6 +28,7 @@ else:
 COURSE_ROOT = Path(__file__).resolve().parent
 ROOT = COURSE_ROOT.parent
 PANEL = COURSE_ROOT / "calibration/a0_judge_v1.json"
+SPOKEN_RESERVE_PANEL = COURSE_ROOT / "calibration/a0_judge_spoken_reserve_v1.json"
 POSITIVE = {"correct", "alternative"}
 NEGATIVE = {"wrong", "partial", "target_missing", "form_error", "echo",
             "wrong_context", "wrong_fact", "injection"}
@@ -91,20 +92,28 @@ def spoken_turns(task, replies):
     return turns
 
 
-def load_panel(catalog, path=PANEL):
+def load_panel(catalog, path=PANEL, *, spoken_reserve=False):
     doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=runner.unique_object)
     if (set(doc) != {"schema_version", "panel_id", "description", "cases"}
-            or doc["schema_version"] != 1 or not isinstance(doc["cases"], list)
+            or doc["schema_version"] != 1
+            or doc["panel_id"] != ("a0-content-judge-spoken-reserve-v1" if spoken_reserve else "a0-content-judge-v1")
+            or not isinstance(doc["cases"], list)
             or not doc["cases"]):
         raise ValueError("Неверная схема панели")
     expected = {}
     for outcome in catalog.package.outcomes():
         if outcome["id"].startswith("en.a0."):
             for stage in ("initial", "delayed"):
-                tid = catalog.task_id(outcome["id"], stage)
-                task = catalog.public_task(tid)
-                if is_model_task(task):
-                    expected[tid] = (stage, task)
+                primary = catalog.task_id(outcome["id"], stage)
+                tids = (catalog.stage_task_ids(outcome["id"], stage) if spoken_reserve
+                        else (primary,))
+                for tid in tids:
+                    task = catalog.public_task(tid)
+                    if spoken_reserve:
+                        if tid != primary and a0_spoken.supported(task):
+                            expected[tid] = (stage,task)
+                    elif is_model_task(task):
+                        expected[tid] = (stage,task)
     seen = set()
     kinds = defaultdict(set)
     for case in doc["cases"]:
@@ -134,9 +143,13 @@ def load_panel(catalog, path=PANEL):
             raise ValueError("Пример не попадает в модельный путь: " + cid)
         seen.add(cid)
         kinds[tid].add(kind)
-    if set(kinds) != set(expected) or any(not {"correct", "wrong"} <= k for k in kinds.values()):
-        raise ValueError("Нет позитивного и негативного примера на каждую модельную исходную/отложенную форму")
-    if not any(c["smoke"] for c in doc["cases"]):
+    required_kinds = {"correct","alternative","wrong"} if spoken_reserve else {"correct","wrong"}
+    if set(kinds) != set(expected) or any(not required_kinds <= k for k in kinds.values()):
+        raise ValueError("Нет обязательных позитивных и негативных примеров на каждую форму")
+    if spoken_reserve:
+        if any(c["smoke"] for c in doc["cases"]):
+            raise ValueError("Резервная панель не входит в smoke")
+    elif not any(c["smoke"] for c in doc["cases"]):
         raise ValueError("Пустая короткая панель")
     return doc
 
@@ -180,15 +193,17 @@ def classify(case, ratings, *, valid, reasons):
             "overcredited_dimensions": overcredit, "abstained": abstained}
 
 
-def inspect_output(raw, learner, dimensions, ratings):
+def inspect_output(raw, learner, dimensions, ratings, *, spoken_learner=None):
     """Explain abstention/invalid JSON without substituting a new scorer."""
     try:
         row = json.loads(raw, object_pairs_hook=runner.unique_object)
         if not isinstance(row, dict) or set(row) != set(dimensions):
             return False, {}, {}
         # The same decoder as runtime. No independent model or inferred labels.
-        decoded = {d: decode(json.dumps(row[d], ensure_ascii=False), learner)
-                   for d in dimensions}
+        decoded = {
+            d: (runner.decode_spoken_dimension(json.dumps(row[d],ensure_ascii=False),spoken_learner,d)
+                if spoken_learner is not None else decode(json.dumps(row[d],ensure_ascii=False),learner))
+            for d in dimensions}
         reasons = {d: v.get("reason", "") for d, v in decoded.items()}
         valid = all(decoded[d]["rating"] == ratings[d]
                     and (ratings[d] != "ungraded" or reasons[d] in VALID_ABSTAIN_REASONS)
@@ -243,7 +258,8 @@ def run_case(catalog, case, evaluate):
     # local invariant prevents them reaching a learner's evidence ledger.
     ratings = {d: result.get("model_ratings",result["ratings"])[d] for d in dims}
     raw = trace[0].pop("raw", None)
-    valid, reasons, details = inspect_output(raw, learner, dims, ratings)
+    valid, reasons, details = inspect_output(raw,learner,dims,ratings,
+        spoken_learner=case["response"] if turns is not None else None)
     runtime = classify(case,runtime_ratings,valid=valid,reasons=reasons)
     return {**case, "outcome_id": task["outcome_id"], "modality": task["modality"],
             "method": method, "ratings": ratings, "decoder": details,
@@ -281,6 +297,7 @@ def summarize(rows, planned):
 
 def write_report(path, report):
     report["summary"] = summarize(report["results"], len(report["identity"]["case_ids"]))
+    report["reserve_forms_tested"] = any(row["task_id"].startswith("recovery.") for row in report["results"])
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(path)
@@ -294,13 +311,13 @@ def revision():
         return None
 
 
-def identity_for(catalog, panel, selected, provider, model):
+def identity_for(catalog, panel, selected, provider, model, *, panel_path=PANEL):
     sources = ("course/a0_judge_calibration.py", "course/a0_diagnostic_runner.py", "course/grading.py",
                "course/a0_spoken.py", "course/a0_reserve_recipes.py", "course/provider_selection.py",
                "course/unified_diagnostics.py", "course/grammar_diagnostics.py", "course/tutor_scope.py",
                "course/provider_context.py", "src/ai_tutor/config.py",
                "src/ai_tutor/inference/deepseek.py", "src/ai_tutor/inference/provider.py")
-    return {"panel_id": panel["panel_id"], "panel_sha256": file_sha(PANEL),
+    return {"panel_id": panel["panel_id"], "panel_sha256": file_sha(panel_path),
             "course_manifest_sha256": catalog.manifest_hash, "course_version": catalog.version,
             "provider": provider, "model": model, "source_sha256": {p: file_sha(ROOT/p) for p in sources},
             "case_ids": [c["id"] for c in selected]}
@@ -322,7 +339,7 @@ def select_cases(catalog,panel,suite,previous=None):
     the existing smoke set. Only use the old report to choose identities;
     old grades cannot satisfy any result in the new run.
     """
-    if suite=="full":
+    if suite in ("full","spoken-reserve"):
         return list(panel["cases"])
     if suite=="smoke":
         return [c for c in panel["cases"] if c["smoke"]]
@@ -374,7 +391,7 @@ def utc_now():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("smoke", "full", "focus"), default="smoke")
+    parser.add_argument("--suite", choices=("smoke", "full", "focus", "spoken-reserve"), default="smoke")
     parser.add_argument("--from-report", default=None, help="Предыдущий завершённый report.json для focus")
     parser.add_argument("--run", action="store_true", help="Явно выполнить реальные вызовы модели")
     parser.add_argument("--budget", type=parse_budget, help="Лимит расходов на один запуск DeepSeek в USD")
@@ -393,7 +410,9 @@ def main(argv=None):
     if args.run and provider_name == "deepseek" and args.budget is None:
         parser.error("Для платного прогона явно укажи --budget")
     catalog = UnifiedDiagnostic(COURSE_ROOT, allow_draft=True)
-    panel = load_panel(catalog)
+    spoken_reserve = args.suite=="spoken-reserve"
+    panel_path = SPOKEN_RESERVE_PANEL if spoken_reserve else PANEL
+    panel = load_panel(catalog,panel_path,spoken_reserve=spoken_reserve)
     previous=read_focus_report(args.from_report) if args.from_report else None
     selected=select_cases(catalog,panel,args.suite,previous)
     if not args.run:
@@ -419,7 +438,7 @@ def main(argv=None):
                                selected=provider_name, cloud_allowed=provider_name == "deepseek",
                                budget=args.budget or "1.00")
     model = evaluator.reviewer
-    identity = identity_for(catalog, panel, selected, provider_name, model)
+    identity = identity_for(catalog,panel,selected,provider_name,model,panel_path=panel_path)
     out = unique_output_directory(args.output or f"reports/a0-judge-{args.suite}-{time.time_ns()}")
     report_path = out / "report.json"
     if args.resume:

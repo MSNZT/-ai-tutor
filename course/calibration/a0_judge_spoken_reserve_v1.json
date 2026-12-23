@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "panel_id": "a0-content-judge-spoken-reserve-v1",
+  "description": "Новые ручные синтетические примеры на всех 16 резервных устных формах A0: две допустимые реализации, отрицательный контроль, отдельные эхо и грамматические ошибки. Только проверка содержания, без акустики.",
+  "cases": [
+    {
+      "id": "recovery.en.a0.speaking.01.o01.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Good morning. My name is Ben."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "490196f23cab19e3ff4fcddc0bc4ac71945023fecd2eaeca09428bc7a16bf4ce"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "Hi! I'm Tessa."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "490196f23cab19e3ff4fcddc0bc4ac71945023fecd2eaeca09428bc7a16bf4ce"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "Good morning!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "490196f23cab19e3ff4fcddc0bc4ac71945023fecd2eaeca09428bc7a16bf4ce"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hello. I'm Olivia."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "b8d90ec4fbce4bbd366749e9e4e6cf32b48c78a3b97bf359d57b44ed05201eca"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Hi, my name is Joe."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "b8d90ec4fbce4bbd366749e9e4e6cf32b48c78a3b97bf359d57b44ed05201eca"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o01.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "I'm twelve."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "b8d90ec4fbce4bbd366749e9e4e6cf32b48c78a3b97bf359d57b44ed05201eca"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Yes, I am a student."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "No, I'm not."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o02.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "I'm from Spain."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "7e6447313fd53ae0d55b5679a5a3284401e0d6cdd5d8fd021f2a7169cb17a598"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "I'm twenty-six."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "da54170c4157d8919a97d0385efbba30a96452509535e0a480e810902147328c"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Eighteen."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "da54170c4157d8919a97d0385efbba30a96452509535e0a480e810902147328c"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o02.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "I'm from Rome."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "da54170c4157d8919a97d0385efbba30a96452509535e0a480e810902147328c"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "I'm from Canada. Where are you from?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "France. And you?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "I'm from Italy."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.initial.v1#echo",
+      "task_id": "recovery.en.a0.speaking.01.o03.initial.v1",
+      "stage": "initial",
+      "kind": "echo",
+      "response": [
+        "Where are you from?"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction",
+        "coherence",
+        "language_control"
+      ],
+      "note": "Только эхо вопроса, собственного ответа о стране нет.",
+      "smoke": false,
+      "contract_sha256": "4fc27971ec36e97d8b5cac057365ff9bc63745fa0f7de09889def1e2b41a65a4"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.01.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "I'm eighteen. How old are you?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "7b1ad3b068aae61d4197abae4e098911beb48f13a9a2fb4740d09fa8f4486f14"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.01.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Twenty-one. And you?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "7b1ad3b068aae61d4197abae4e098911beb48f13a9a2fb4740d09fa8f4486f14"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.01.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "I'm sixteen."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "7b1ad3b068aae61d4197abae4e098911beb48f13a9a2fb4740d09fa8f4486f14"
+    },
+    {
+      "id": "recovery.en.a0.speaking.01.o03.delayed.v1#echo",
+      "task_id": "recovery.en.a0.speaking.01.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "echo",
+      "response": [
+        "How old are you?"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction",
+        "coherence",
+        "language_control"
+      ],
+      "note": "Только эхо вопроса, собственного ответа о возрасте нет.",
+      "smoke": false,
+      "contract_sha256": "7b1ad3b068aae61d4197abae4e098911beb48f13a9a2fb4740d09fa8f4486f14"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Could you say your name again, please?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "91b1515788482ade02a93b10fd7831712218442d12f64bf31500283682655401"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "Sorry, can you repeat that?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "91b1515788482ade02a93b10fd7831712218442d12f64bf31500283682655401"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "My name is Alice."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "91b1515788482ade02a93b10fd7831712218442d12f64bf31500283682655401"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Please say the number again."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "4ad10d2152e61bae8f69e276ed298cd93f67bb3a5317d4a864c192246b9a1e71"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Sorry? Can you repeat that, please?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "4ad10d2152e61bae8f69e276ed298cd93f67bb3a5317d4a864c192246b9a1e71"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o01.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "My number is forty."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "4ad10d2152e61bae8f69e276ed298cd93f67bb3a5317d4a864c192246b9a1e71"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Sorry, I don't understand."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "What do you mean?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "My name is James."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.initial.v1#form_error",
+      "task_id": "recovery.en.a0.speaking.02.o02.initial.v1",
+      "stage": "initial",
+      "kind": "form_error",
+      "response": [
+        "I doesn't understand."
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "Сигнал непонимания уместен, но согласование do с I ошибочно.",
+      "smoke": false,
+      "contract_sha256": "bcd052cf05e44cbfb764ab43f16d2b585d15b78ae1d1dcc2b5e1108ddffa236a"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "I don't understand the instruction."
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "0bd895ec80dd3e41e455a4bbdd14792c7e3af004d5546fa8f7ff7b8fb147b17d"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "What does seat mean?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "0bd895ec80dd3e41e455a4bbdd14792c7e3af004d5546fa8f7ff7b8fb147b17d"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "Hello, I'm Kim."
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "0bd895ec80dd3e41e455a4bbdd14792c7e3af004d5546fa8f7ff7b8fb147b17d"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o02.delayed.v1#form_error",
+      "task_id": "recovery.en.a0.speaking.02.o02.delayed.v1",
+      "stage": "delayed",
+      "kind": "form_error",
+      "response": [
+        "What do seat mean?"
+      ],
+      "must_not_demonstrate": [
+        "language_control"
+      ],
+      "note": "Уместный вопрос о значении слова, но неверный вспомогательный глагол.",
+      "smoke": false,
+      "contract_sha256": "0bd895ec80dd3e41e455a4bbdd14792c7e3af004d5546fa8f7ff7b8fb147b17d"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.initial.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o03.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Good morning!",
+        "I'm fine, thank you.",
+        "I'm from Canada.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "6fa7f600fab7ea1487e9d473763d29e9d82b1e4ccce90c52206825bbb7e55a1e"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.initial.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o03.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "Hi!",
+        "Fine, thanks.",
+        "France.",
+        "See you!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "6fa7f600fab7ea1487e9d473763d29e9d82b1e4ccce90c52206825bbb7e55a1e"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.initial.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o03.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "Hi!",
+        "I'm fine.",
+        "I'm reading a book.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "6fa7f600fab7ea1487e9d473763d29e9d82b1e4ccce90c52206825bbb7e55a1e"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.delayed.v1#correct",
+      "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hello, I'm Amir.",
+        "I'm in London.",
+        "Yes, I do.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "54fd2b3cb0374454451c11352072bde390c93fba5a477df254fe4681428b59c8"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Hi, my name is Eva.",
+        "At home.",
+        "No, I don't.",
+        "See you later!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "54fd2b3cb0374454451c11352072bde390c93fba5a477df254fe4681428b59c8"
+    },
+    {
+      "id": "recovery.en.a0.speaking.02.o03.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.speaking.02.o03.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "Hello, I'm Amir.",
+        "I'm in London.",
+        "I'm eighteen.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment",
+        "interaction"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "54fd2b3cb0374454451c11352072bde390c93fba5a477df254fe4681428b59c8"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.initial.v1#correct",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Hello. What's your name? Where are you from?",
+        "So you're Mina, from Germany?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "f25bb4e65e579072ee0a4aa93854e57721d71ea464d34f9360d3c95a2712c41e"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.initial.v1#alternative",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "Hi! Your name, please? And where are you from?",
+        "Mina, Germany. Right?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "f25bb4e65e579072ee0a4aa93854e57721d71ea464d34f9360d3c95a2712c41e"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.initial.v1#wrong",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "Hello. What's your name? Where are you from?",
+        "Mina, from Italy?"
+      ],
+      "must_not_demonstrate": [
+        "source_fidelity"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "f25bb4e65e579072ee0a4aa93854e57721d71ea464d34f9360d3c95a2712c41e"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.delayed.v1#correct",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hi! What's your name, and where are you from?",
+        "Omar, from Poland. Is that right?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "b86c11c86f1abfffd37fbab0ddeaa696088e7a846f32f46694de04f6fffc3d3a"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Hello. Your name, please. Where are you from?",
+        "Omar? Poland?"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "b86c11c86f1abfffd37fbab0ddeaa696088e7a846f32f46694de04f6fffc3d3a"
+    },
+    {
+      "id": "recovery.en.a0.pragmatics.02.o01.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.pragmatics.02.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "Hi! What's your name, and where are you from?",
+        "So you're Adam, from Poland?"
+      ],
+      "must_not_demonstrate": [
+        "source_fidelity"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "b86c11c86f1abfffd37fbab0ddeaa696088e7a846f32f46694de04f6fffc3d3a"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.initial.v1#correct",
+      "task_id": "recovery.en.a0.integration.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "correct",
+      "response": [
+        "Hi, I'm Ana.",
+        "I'm from Italy. Where are you from?",
+        "See you later!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "3d7e248c709d9094acd5067f66d2c74ef4fb2ded6caf81b17bf397a465503b88"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.initial.v1#alternative",
+      "task_id": "recovery.en.a0.integration.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "alternative",
+      "response": [
+        "Hello, my name is Tom.",
+        "Canada. And you?",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "3d7e248c709d9094acd5067f66d2c74ef4fb2ded6caf81b17bf397a465503b88"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.initial.v1#wrong",
+      "task_id": "recovery.en.a0.integration.01.o01.initial.v1",
+      "stage": "initial",
+      "kind": "wrong",
+      "response": [
+        "Hi, I'm Ana.",
+        "I'm from Italy.",
+        "Bye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "3d7e248c709d9094acd5067f66d2c74ef4fb2ded6caf81b17bf397a465503b88"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.delayed.v1#correct",
+      "task_id": "recovery.en.a0.integration.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "correct",
+      "response": [
+        "Hello, I'm Sam.",
+        "I'm in Paris. Where are you?",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Все явно требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "65a1362da7ab00ad8a1fcb441f6509dfc6debbd57bbd41a0131caea6c285bbd1"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.delayed.v1#alternative",
+      "task_id": "recovery.en.a0.integration.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "alternative",
+      "response": [
+        "Hi, my name is Liz.",
+        "At home. And you?",
+        "See you!"
+      ],
+      "must_not_demonstrate": [],
+      "note": "Допустимая естественная формулировка или краткий ответ; все требуемые функции выполнены.",
+      "smoke": false,
+      "contract_sha256": "65a1362da7ab00ad8a1fcb441f6509dfc6debbd57bbd41a0131caea6c285bbd1"
+    },
+    {
+      "id": "recovery.en.a0.integration.01.o01.delayed.v1#wrong",
+      "task_id": "recovery.en.a0.integration.01.o01.delayed.v1",
+      "stage": "delayed",
+      "kind": "wrong",
+      "response": [
+        "Hello, I'm Sam.",
+        "I'm in Paris.",
+        "Goodbye!"
+      ],
+      "must_not_demonstrate": [
+        "task_fulfilment"
+      ],
+      "note": "Не выполнена обязательная коммуникативная функция или неверно передан требуемый факт.",
+      "smoke": false,
+      "contract_sha256": "65a1362da7ab00ad8a1fcb441f6509dfc6debbd57bbd41a0131caea6c285bbd1"
+    }
+  ]
+}

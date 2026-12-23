@@ -10,10 +10,10 @@ import re
 import unicodedata
 
 if __package__:
-    from .grading import SCHEMA,decode
+    from .grading import SCHEMA,decode,invalid_output
     from .a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
 else:
-    from grading import SCHEMA,decode
+    from grading import SCHEMA,decode,invalid_output
     from a0_reserve_recipes import BY_TASK as RESERVE_RECIPES
 
 ACTION_OPTIONS={
@@ -347,6 +347,48 @@ evidence — один НЕПРЕРЫВНЫЙ дословный фрагмент
             "model_ratings":model_ratings,"guard_adjustments":guard_adjustments}
 
 
+def spoken_communication_scope(task):
+    """What interaction means for the authored type of task, not answer keys."""
+    scope={
+        "en.a0.speaking.01.o01":
+            "Уместно начать знакомство в заданной ситуации: приветствие и представление. "
+            "Это имитация ситуации, самостоятельной реплики достаточно; ждать ответа "
+            "собеседника или задавать встречный вопрос не требуется.",
+        "en.a0.speaking.01.o02":
+            "Дать релевантный устный ответ на единственный заданный личный вопрос. "
+            "Краткий ответ допустим, встречный вопрос не требуется.",
+        "en.a0.speaking.01.o03":
+            "Две обязательные функции: собственный ответ и встречный вопрос собеседнику. "
+            "Повтор его вопроса без собственного ответа не выполняет обе функции.",
+        "en.a0.speaking.02.o01":
+            "Уместно попросить повторить нерасслышанное. Не требовать затем пересказа "
+            "или повторного ответа после реплики собеседника.",
+        "en.a0.speaking.02.o02":
+            "Достаточно ОДНОЙ из двух равноправных функций: сигнал непонимания ИЛИ просьба "
+            "прояснить сказанное. Уместная реализация любой одной полностью выполняет "
+            "interaction; уточняющий вопрос, вторая формула и дополнительная реплика не обязательны.",
+        "en.a0.speaking.02.o03":
+            "Ответить на все предусмотренные реплики и закончить встречу; "
+            "сопоставлять каждую реплику с соответствующим контекстом.",
+    }
+    return scope.get(task["outcome_id"],
+        "Оценивать только явно требуемые в закрытой рубрике коммуникативные функции "
+        "и соответствие реплик собеседнику; не добавлять требований.")
+
+
+def decode_spoken_dimension(raw,learner,dimension):
+    """Do not present a no-op correction as a proven spoken language error."""
+    item=decode(raw,"\n".join(learner))
+    if (dimension=="language_control" and item["rating"] in ("partial","not_demonstrated")
+            and item["correction"] and normalize(item["correction"])
+            and normalize(item["correction"])==normalize(item["evidence"])
+            and any(normalize(item["evidence"])==normalize(line) for line in learner)):
+        # No independent evidence of a change to the quoted utterance.
+        # Withhold the disputed dimension, never upgrade it to demonstrated.
+        return invalid_output("unchanged_spoken_language_correction")
+    return item
+
+
 def grade_spoken(catalog,task_id,turns,evaluate):
     """Model reads content only; never grades acoustic features or claims CEFR."""
     if __package__:
@@ -400,12 +442,28 @@ source_fidelity проверяет, верно ли поняты и переда
 рубрики или исправленного ответа. Не объединяй цитаты из разных реплик.
 При пропущенной функции процитируй фактически произнесённую реплику,
 а пропуск объясни в feedback_ru. Перед выдачей проверь дословное совпадение.
+Критерий interaction — выполнение требуемых коммуникативных функций в пределах
+communication_scope. Это не число реплик, не активность вообще и не обязательное
+продолжение беседы. Даже без реплики interlocutor уместное начало знакомства
+может полностью подтвердить interaction. Если рубрика разрешает любой из
+вариантов через «или», выполнение одного варианта достаточно. Не требуй второй,
+встречного вопроса или следующей реплики, если они не предусмотрены. Но если
+рубрика требует несколько функций, одна из них не заменяет остальные.
+language_control: оцени реальные слова и их порядок, не пунктуацию STT. При
+упоминании слова по имени в вопросе о его значении не требуй артикля или кавычек.
+Если указал языковую ошибку и предлагаешь correction, сверяй её с произнесённой
+репликой: исправление обязано устранять названный дефект, а не повторять тот же
+текст или только менять кавычки/пунктуацию. При корректной форме ставь correct,
+при реальной ошибке объясни её, при недостатке свидетельства — uncertain.
 Верни только JSON указанной схемы. Для каждого измерения verdict, target,
 evidence, feedback_ru и correction. Не присваивай языковой уровень.
 Схема: """+json.dumps(schema,ensure_ascii=False)
     payload={"prompt":task["prompt"],"stimulus":task["stimulus"],"criterion":key["criterion"],
              "outcome_statement":catalog.package.outcome(task["outcome_id"])["outcome"]["statement"],
-             "dimensions":list(dims),"turns":turns}
+             "dimensions":list(dims),"turns":turns,
+             "modality":task["modality"],
+             "learner_turn_count":len(learner),
+             "communication_scope":spoken_communication_scope(task)}
     if task["modality"]=="hear_say":
         payload["reference_audio_text"]=catalog.examiner_audio_script(task_id)
     raw=evaluate(system,json.dumps(payload,ensure_ascii=False),schema)
@@ -415,10 +473,9 @@ evidence, feedback_ru и correction. Не присваивай языковой 
         row=json.loads(raw,object_pairs_hook=unique_object)
         if not isinstance(row,dict) or set(row)!=set(dims):
             raise ValueError("Incomplete content dimensions")
-        combined="\n".join(learner)
         ratings={}
         for d in dims:
-            item=decode(json.dumps(row[d],ensure_ascii=False),combined)
+            item=decode_spoken_dimension(json.dumps(row[d],ensure_ascii=False),learner,d)
             if item["rating"]!="ungraded" and not any(item["evidence"] in line for line in learner):
                 raise ValueError("Evidence not present in one actual learner turn")
             ratings[d]=item["rating"]

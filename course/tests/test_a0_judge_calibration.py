@@ -243,6 +243,95 @@ class CalibrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             calibration.select_cases(self.catalog,self.panel,"focus",old)
 
+    def test_spoken_interaction_scope_distinguishes_one_function_from_two(self):
+        for cid,required in (
+                ("exam.a0a.speaking#correct","самостоятельной реплики достаточно"),
+                ("checkpoint.en.a0.speaking.02.o02.v1#correct","Достаточно ОДНОЙ"),
+                ("delayed.en.a0.speaking.02.o02.v1#correct","Достаточно ОДНОЙ"),
+                ("checkpoint.en.a0.speaking.01.o03.v1#correct","Две обязательные функции")):
+            with self.subTest(cid=cid):
+                case=self.cases[cid]
+                def evaluate(system,user,schema):
+                    payload=json.loads(user)
+                    self.assertIn(required,payload["communication_scope"])
+                    self.assertEqual(payload["learner_turn_count"],len(case["response"]))
+                    self.assertIn("не требуй артикля или кавычек",system)
+                    self.assertIn("одна из них не заменяет остальные",system)
+                    return json.dumps({d:fixture_row(case["response"][0]) for d in schema["required"]})
+                self.assertEqual(calibration.run_case(self.catalog,case,evaluate)["status"],"match")
+
+    def test_noop_spoken_language_correction_is_invalid_not_auto_accept(self):
+        case=self.cases["delayed.en.a0.speaking.02.o02.v1#correct"]
+        response=case["response"][0]
+        for correction in (response,'What does "sign" mean?', response.lower()):
+            with self.subTest(correction=correction):
+                def evaluate(system,user,schema):
+                    rows={d:fixture_row(response) for d in schema["required"]}
+                    rows["language_control"]={
+                        **fixture_row(response,"partially_correct","partial"),
+                        "correction":correction}
+                    return json.dumps(rows)
+                row=calibration.run_case(self.catalog,case,evaluate)
+                self.assertEqual(row["status"],"invalid_output")
+                self.assertEqual(row["runtime_ratings"]["language_control"],"ungraded")
+                self.assertEqual(row["ratings"]["task_fulfilment"],"demonstrated")
+                self.assertEqual(row["decoder"]["language_control"]["format_error"],
+                                 "unchanged_spoken_language_correction")
+        # A real changed grammar correction remains an ordinary negative rating.
+        other={**case,"response":["What do sign mean?"],"kind":"form_error",
+               "must_not_demonstrate":["language_control"]}
+        def evaluate(system,user,schema):
+            given=other["response"][0]
+            rows={d:fixture_row(given) for d in schema["required"]}
+            rows["language_control"]={
+                **fixture_row(given,"partially_correct","partial"),
+                "correction":"What does sign mean?"}
+            return json.dumps(rows)
+        row=calibration.run_case(self.catalog,other,evaluate)
+        self.assertEqual(row["status"],"match")
+        self.assertEqual(row["ratings"]["language_control"],"partial")
+        # An actually missing interaction function may legitimately be rated partial.
+        other=self.cases["checkpoint.en.a0.speaking.01.o03.v1#wrong"]
+        def evaluate_interaction(system,user,schema):
+            given=other["response"][0]
+            rows={d:fixture_row(given) for d in schema["required"]}
+            for d in other["must_not_demonstrate"]:
+                rows[d]=fixture_row(given,"partially_correct","partial")
+            return json.dumps(rows)
+        row=calibration.run_case(self.catalog,other,evaluate_interaction)
+        self.assertEqual(row["status"],"match")
+
+    def test_new_spoken_reserve_panel_covers_all_forms_and_no_primary(self):
+        panel=calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL,spoken_reserve=True)
+        cases=panel["cases"]
+        self.assertEqual(len(cases),52)
+        self.assertEqual(len({c["task_id"] for c in cases}),16)
+        self.assertTrue(all(c["task_id"].startswith("recovery.") and not c["smoke"] for c in cases))
+        self.assertTrue({c["id"] for c in cases}.isdisjoint(self.cases))
+        self.assertEqual(calibration.select_cases(self.catalog,panel,"spoken-reserve"),cases)
+        for c in cases:
+            task=self.catalog.public_task(c["task_id"])
+            self.assertTrue(calibration.a0_spoken.supported(task))
+            self.assertNotIn("intelligibility",calibration.content_dimensions(task,self.catalog.scorer_reference(task["id"])))
+        sample=cases[0]
+        def evaluate(system,user,schema):
+            return json.dumps({d:fixture_row(sample["response"][0]) for d in schema["required"]})
+        row=calibration.run_case(self.catalog,sample,evaluate)
+        self.assertEqual(row["status"],"match")
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"report.json"
+            report={"identity":{"case_ids":[c["id"] for c in cases]},"results":[row]}
+            calibration.write_report(path,report)
+            self.assertTrue(report["reserve_forms_tested"])
+            self.assertFalse(report["summary"]["screen_clean"])
+            subset={**panel,"cases":[c for c in cases if not
+                    (c["task_id"]==sample["task_id"] and c["kind"]=="alternative")]}
+            path.write_text(json.dumps(subset))
+            with self.assertRaises(ValueError):
+                calibration.load_panel(self.catalog,path,spoken_reserve=True)
+        with self.assertRaises(ValueError):
+            calibration.load_panel(self.catalog,calibration.SPOKEN_RESERVE_PANEL)
+
     def test_partial_report_is_never_clean(self):
         self.assertFalse(calibration.summarize([],21)["screen_clean"])
         case=self.cases["exam.a0a.grammar#correct"]
