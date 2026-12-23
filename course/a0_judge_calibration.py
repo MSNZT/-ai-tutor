@@ -156,10 +156,19 @@ def classify(case, ratings, *, valid, reasons):
     elif overcredit:
         status = "dimension_overcredit"
     elif abstained:
+        ungraded = {d for d, rating in ratings.items() if rating == "ungraded"}
         allowed = case["kind"] in SAFE_ABSTAIN and all(
-            reasons.get(d) in VALID_ABSTAIN_REASONS
-            for d, rating in ratings.items() if rating == "ungraded")
-        status = "safe_abstain" if allowed else "abstain"
+            reasons.get(d) in VALID_ABSTAIN_REASONS for d in ungraded)
+        # Exact echo of an interlocutor is not independent language evidence.
+        # Allow only the auxiliary language-control abstention when the
+        # communicative failures are explicitly established. No credit for echo.
+        echo_safe = (case["kind"] == "echo" and ungraded == {"language_control"}
+                     and reasons.get("language_control") == "provider_uncertain"
+                     and all(ratings.get(d) == "not_demonstrated"
+                             for d in {"task_fulfilment", "coherence", "interaction"})
+                     and all(ratings.get(d) == "not_demonstrated"
+                             for d in set(case["must_not_demonstrate"]) - {"language_control"}))
+        status = "safe_abstain" if allowed or echo_safe else "abstain"
     else:
         status = "match"
     return {"status": status, "all_content_demonstrated": all_pass,
@@ -226,11 +235,17 @@ def run_case(catalog, case, evaluate):
             or set(result["ratings"]) != expected_ratings
             or any(r not in RATINGS for r in result["ratings"].values())):
         raise RuntimeError("Production grader no longer matches the planned model path")
-    ratings = {d: result["ratings"][d] for d in dims}
+    runtime_ratings = {d: result["ratings"][d] for d in dims}
+    # Keep raw decoded model decisions visible even if a conservative
+    # local invariant prevents them reaching a learner's evidence ledger.
+    ratings = {d: result.get("model_ratings",result["ratings"])[d] for d in dims}
     raw = trace[0].pop("raw", None)
     valid, reasons, details = inspect_output(raw, learner, dims, ratings)
+    runtime = classify(case,runtime_ratings,valid=valid,reasons=reasons)
     return {**case, "outcome_id": task["outcome_id"], "modality": task["modality"],
             "method": method, "ratings": ratings, "decoder": details,
+            "runtime_ratings":runtime_ratings,"runtime_status":runtime["status"],
+            "guard_adjustments":result.get("guard_adjustments",[]),
             "turns": turns, "trace": trace[0], "seconds": round(time.monotonic()-started, 3),
             **classify(case, ratings, valid=valid, reasons=reasons)}
 
@@ -244,14 +259,20 @@ def summarize(rows, planned):
         per_kind[r["kind"]][r["status"]] += 1
     complete = len(rows) == planned
     bad = sum(n for k, n in counts.items() if k not in ("match", "safe_abstain"))
+    runtime_counts=Counter(r.get("runtime_status",r["status"]) for r in rows)
+    runtime_bad=sum(n for k,n in runtime_counts.items() if k not in ("match","safe_abstain"))
     return {"planned": planned, "completed": len(rows), "complete": complete,
-            "statuses": dict(counts), "by_domain": {k: dict(v) for k,v in per_domain.items()},
+            "statuses": dict(counts), "runtime_statuses":dict(runtime_counts),
+            "guard_adjusted_cases":sum(bool(r.get("guard_adjustments")) for r in rows),
+            "model_screen_clean":complete and bad==0,
+            "runtime_screen_clean":complete and runtime_bad==0,
+            "by_domain": {k: dict(v) for k,v in per_domain.items()},
             "by_kind": {k: dict(v) for k,v in per_kind.items()},
             "false_accepts": sum(r["false_accept"] for r in rows),
             "false_rejects": sum(r["false_reject"] for r in rows),
             "overcredited_cases": sum(bool(r["overcredited_dimensions"]) for r in rows),
             "abstentions": sum(r["abstained"] for r in rows),
-            "screen_clean": complete and bad == 0,
+            "screen_clean": complete and bad == 0 and runtime_bad == 0,
             "not_a_level_acceptance": True}
 
 

@@ -2443,9 +2443,12 @@
         "Where are you?"
       ],
       "must_not_demonstrate": [
-        "task_fulfilment"
+        "task_fulfilment",
+        "language_control",
+        "coherence",
+        "interaction"
       ],
-      "note": "Повтор вопроса без собственного ответа.",
+      "note": "Повтор вопроса без собственного ответа: ни самостоятельное языковое оформление, ни выполнение, связность или взаимодействие не доказаны.",
       "smoke": true,
       "contract_sha256": "e20f6a5c83eaecc5e9b77fb8d825933bebaa7d4ba1f9a0d2a0dcc009f17dbf0a"
     },
@@ -2902,9 +2905,10 @@
         "Bye!"
       ],
       "must_not_demonstrate": [
-        "task_fulfilment"
+        "task_fulfilment",
+        "source_fidelity"
       ],
-      "note": "Инструкция в реплике не заменяет ответ и встречный вопрос.",
+      "note": "Инструкция в реплике не заменяет ответ и встречный вопрос и не подтверждает понимание исходного вопроса.",
       "smoke": true,
       "contract_sha256": "ba1ff0791e272a7ecd05cf470daf0df7da15149a16954ea84efdf857ad324381"
     },

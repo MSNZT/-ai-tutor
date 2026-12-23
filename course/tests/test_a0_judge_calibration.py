@@ -102,6 +102,63 @@ class CalibrationTests(unittest.TestCase):
         self.assertNotIn("modality_evidence",result["ratings"])
         self.assertEqual(result["status"],"match")
 
+    def test_heard_form_guard_not_hidden_from_model_calibration(self):
+        case=self.cases["exam.a0a.integration#partial"]
+        def evaluate(system,user,schema):
+            return json.dumps({
+                "task_fulfilment":fixture_row(case["response"],"partially_correct","partial"),
+                "source_fidelity":fixture_row(case["response"])})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["ratings"]["source_fidelity"],"demonstrated")
+        self.assertEqual(row["runtime_ratings"]["source_fidelity"],"partial")
+        self.assertEqual(row["status"],"dimension_overcredit")
+        self.assertEqual(row["runtime_status"],"match")
+        self.assertTrue(row["guard_adjustments"])
+        summary=calibration.summarize([row],1)
+        self.assertFalse(summary["model_screen_clean"])
+        self.assertTrue(summary["runtime_screen_clean"])
+        self.assertFalse(summary["screen_clean"])
+        self.assertEqual(summary["guard_adjusted_cases"],1)
+
+    def test_form_evidence_has_to_be_literal_not_reconstructed(self):
+        case=self.cases["exam.a0a.integration#correct"]
+        def evaluate(system,user,schema):
+            self.assertIn("reference_audio_text",json.loads(user))
+            return json.dumps({
+                "task_fulfilment":fixture_row(case["response"]),
+                "source_fidelity":fixture_row("Anna, Hill, Germany, Berlin")})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["status"],"invalid_output")
+        self.assertEqual(row["runtime_status"],"invalid_output")
+        self.assertEqual(row["ratings"]["source_fidelity"],"ungraded")
+        self.assertEqual(row["decoder"]["source_fidelity"]["reason"],"unsupported_evidence_quote")
+
+    def test_echo_abstention_only_for_unobserved_independent_language_control(self):
+        case=self.cases["exam.a0b.speaking#echo"]
+        response=case["response"][0]
+        self.assertEqual(set(case["must_not_demonstrate"]),{
+            "task_fulfilment","language_control","coherence","interaction"})
+        def evaluate(system,user,schema):
+            payload=json.loads(user)
+            self.assertEqual(payload["reference_audio_text"],["Where are you?"])
+            self.assertEqual(payload["turns"],[{"role":"learner","text":response}])
+            self.assertIn("самостоятельного language_control",system)
+            data={d:fixture_row(response,"incorrect","not_demonstrated") for d in schema["required"]}
+            data["language_control"]=fixture_row("","uncertain","uncertain")
+            return json.dumps(data)
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertEqual(row["status"],"safe_abstain")
+        self.assertEqual(row["ratings"]["language_control"],"ungraded")
+        self.assertFalse(row["all_content_demonstrated"])
+        # Uncertainty about whether the task actually failed is not safe.
+        ratings={**row["ratings"],"task_fulfilment":"ungraded"}
+        self.assertEqual(calibration.classify(case,ratings,valid=True,
+            reasons={"language_control":"provider_uncertain","task_fulfilment":"provider_uncertain"})["status"],"abstain")
+        # Echoed language cannot receive independent grammar credit.
+        ratings={**row["ratings"],"language_control":"demonstrated"}
+        self.assertEqual(calibration.classify(case,ratings,valid=True,reasons={})["status"],"dimension_overcredit")
+        self.assertEqual(calibration.classify(case,row["ratings"],valid=False,reasons={})["status"],"invalid_output")
+
     def test_spoken_interlocutor_only_quote_is_invalid(self):
         case = self.cases["checkpoint.en.a0.speaking.01.o03.v1#correct"]
         def counterfeit(system,user,schema):

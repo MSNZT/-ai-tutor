@@ -115,6 +115,54 @@ class A0DiagnosticGraderTests(unittest.TestCase):
         for malformed in ("{}",'{"x":1,"x":2}',"not json"):
             self.assertEqual(set(grade(self.catalog,tid,response,lambda *_:malformed)["ratings"].values()),{"ungraded"})
 
+    def test_heard_form_completeness_guard_and_trusted_source(self):
+        tid="exam.a0a.integration"
+        response="First name: Anna; Last name: Hill; Country: Germany"
+        def overcredit(system,user,schema):
+            payload=json.loads(user)
+            self.assertEqual(payload["learner_response"],response)
+            self.assertEqual(payload["reference_audio_text"],self.catalog.examiner_audio_script(tid))
+            self.assertIn("A-N-N-A.",payload["reference_audio_text"])
+            self.assertIn("запрещает demonstrated по source_fidelity",system)
+            self.assertIn("НЕПРЕРЫВНЫЙ дословный фрагмент",system)
+            self.assertNotIn("modality_evidence",schema["required"])
+            row={"verdict":"correct","target":"demonstrated","evidence":response,
+                 "feedback_ru":"Верно.","correction":""}
+            return json.dumps({"source_fidelity":row,"task_fulfilment":{
+                **row,"verdict":"partially_correct","target":"partial",
+                "feedback_ru":"Не указан город."}})
+        result=grade(self.catalog,tid,response,overcredit)
+        self.assertEqual(result["model_ratings"],{
+            "task_fulfilment":"partial","source_fidelity":"demonstrated"})
+        self.assertEqual(result["ratings"],{
+            "task_fulfilment":"partial","source_fidelity":"partial",
+            "modality_evidence":"demonstrated"})
+        self.assertEqual(result["guard_adjustments"],[
+            {"rule":"exact_heard_form_requires_all_fields","dimension":"source_fidelity",
+             "before":"demonstrated","after":"partial"}])
+        self.assertNotIn("reference_audio_text",self.catalog.public_task(tid))
+
+    def test_heard_form_guard_does_not_infer_facts_or_change_other_rubrics(self):
+        from a0_diagnostic_runner import heard_form_completeness
+        for tid in ("exam.a0a.integration","delayed.en.a0.integration.01.o02.v1",
+                    "recovery.en.a0.integration.01.o02.initial.v1",
+                    "recovery.en.a0.integration.01.o02.delayed.v1"):
+            task=self.catalog.public_task(tid)
+            for fulfilment,expected in (("demonstrated","demonstrated"),("partial","partial"),
+                                       ("not_demonstrated","ungraded"),("ungraded","ungraded")):
+                with self.subTest(tid=tid,fulfilment=fulfilment):
+                    ratings={"task_fulfilment":fulfilment,"source_fidelity":"demonstrated"}
+                    guarded,adjustments=heard_form_completeness(task,ratings)
+                    self.assertEqual(guarded["source_fidelity"],expected)
+                    self.assertEqual(guarded["task_fulfilment"],fulfilment)
+                    self.assertEqual(bool(adjustments),expected!="demonstrated")
+                    self.assertEqual(ratings["source_fidelity"],"demonstrated")
+            ratings={"task_fulfilment":"demonstrated","source_fidelity":"partial"}
+            self.assertEqual(heard_form_completeness(task,ratings),(ratings,[]))
+        other=self.catalog.public_task("exam.a0b.integration")
+        ratings={"task_fulfilment":"partial","source_fidelity":"demonstrated"}
+        self.assertEqual(heard_form_completeness(other,ratings),(ratings,[]))
+
     def test_spoken_production_never_graded_from_transcript(self):
         with self.assertRaises(ValueError):
             grade(self.catalog,"checkpoint.en.a0.phonology.02.o02.v1","teeth vest seat",self.never_model)

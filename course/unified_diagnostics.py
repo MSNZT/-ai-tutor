@@ -121,6 +121,11 @@ class UnifiedDiagnostic(TextDiagnostic):
         if task_id not in self._tasks:
             raise ValueError("Unknown task")
         return deepcopy(self._contexts.get(task_id,{}).get("role"))
+    def examiner_audio_script(self,task_id):
+        """Trusted evaluator only; reference text is not playback evidence."""
+        if task_id not in self._tasks:
+            raise ValueError("Unknown task")
+        return [s["text"] for s in self._contexts.get(task_id,{}).get("segments",[])]
     def modality_coverage(self):
         counts={}
         for pair in self._pairs.values():
