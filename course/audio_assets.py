@@ -127,38 +127,45 @@ def inspect_wave(path):
         return {"duration_s":round(frames/rate,3),"sample_rate":rate,"peak":peak,"rms":round(rms,1),
                 "saturated_fraction":round(saturated/frames,6)}
 
+def inspect_candidate_file(job,item,asset_root):
+    """Check exact current script, contained path, actual bytes and PCM only."""
+    if item["script_sha256"] != job["script_sha256"]:
+        raise ValueError("Script changed; re-record/review required")
+    root=Path(asset_root).resolve()
+    path=(root/item["path"]).resolve()
+    if not path.is_relative_to(root) or path.suffix.lower()!=".wav":
+        raise ValueError("Unsafe or non-WAV asset path")
+    if digest(path.read_bytes())!=item["sha256"]:
+        raise ValueError("Asset hash mismatch")
+    return path,inspect_wave(path)
+
+
 def verify_assets(root, asset_root, index):
     queue = recording_queue(root)
     expected = {job["clip_id"]:job for job in queue["jobs"]}
-    if index.get("schema_version") != 1 or index.get("course_version") != queue["course_version"]:
+    if (not isinstance(index,dict) or index.get("schema_version")!=1
+            or index.get("course_version")!=queue["course_version"] or not isinstance(index.get("assets"),list)):
         raise ValueError("Asset index course/schema version mismatch")
     asset_root = Path(asset_root).resolve()
     reviewed, seen, errors = [], set(), []
     for item in index["assets"]:
-        cid = item.get("clip_id")
+        cid=item.get("clip_id") if isinstance(item,dict) else None
         try:
-            if cid not in expected or cid in seen:
+            if not isinstance(cid,str) or cid not in expected or cid in seen:
                 raise ValueError("Unknown or duplicate clip ID")
             seen.add(cid)
             job = expected[cid]
-            if item["script_sha256"] != job["script_sha256"]:
-                raise ValueError("Script changed; re-record/review required")
-            path = (asset_root / item["path"]).resolve()
-            if not path.is_relative_to(asset_root) or path.suffix.lower() != ".wav":
-                raise ValueError("Unsafe or non-WAV asset path")
-            if digest(path.read_bytes()) != item["sha256"]:
-                raise ValueError("Asset hash mismatch")
-            metrics = inspect_wave(path)
+            path,metrics=inspect_candidate_file(job,item,asset_root)
             if item["source_kind"] not in ("human_recording","offline_tts"):
                 raise ValueError("Unsupported recording source")
             if not all(isinstance(item.get(k),str) and item[k].strip() for k in ("source","license","settings")):
                 raise ValueError("Missing source, license or recording settings")
             speakers = {s["speaker"] for s in job["segments"]}
             voices = item["voices"]
-            if set(voices) != speakers or not all(isinstance(v,str) and v.strip() for v in voices.values()) or len(set(voices.values())) != len(speakers):
+            if not isinstance(voices,dict) or set(voices)!=speakers or not all(isinstance(v,str) and v.strip() for v in voices.values()) or len(set(voices.values())) != len(speakers):
                 raise ValueError("Missing or repeated speaker voice")
             review = item["review"]
-            if review["status"] != "passed" or not all(isinstance(review.get(k),str) and review[k].strip() for k in ("reviewer","review_date","notes")) or set(review["checks"]) != REVIEW_CHECKS or not all(v is True for v in review["checks"].values()):
+            if not isinstance(review,dict) or not isinstance(review.get("checks"),dict) or review.get("status")!="passed" or not all(isinstance(review.get(k),str) and review[k].strip() for k in ("reviewer","review_date","notes")) or set(review["checks"]) != REVIEW_CHECKS or not all(v is True for v in review["checks"].values()):
                 raise ValueError("Human review incomplete")
             reviewed.append({"clip_id":cid,**metrics})
         except (OSError,ValueError,TypeError,KeyError,wave.Error,EOFError) as exc:

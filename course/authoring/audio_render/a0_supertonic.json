@@ -1,90 +1,153 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "level": "A0",
   "status": "candidate_only",
   "segmented_clips": {
-    "clip.en.a0.listening.01.o01.1": {
-      "source": "M-I-A.",
-      "parts": [
-        "M.",
-        "I.",
-        "A."
-      ],
-      "gap_ms": 500
-    },
-    "clip.en.a0.listening.01.o01.2": {
-      "source": "B-E-N.",
-      "parts": [
-        "B.",
-        "E.",
-        "N."
-      ],
-      "gap_ms": 500
-    },
-    "clip.en.a0.listening.01.o02.1": {
-      "source": "Thirteen. Thirty. Seventy-two.",
-      "parts": [
-        "Thirteen.",
-        "Thirty.",
-        "Seventy-two."
-      ],
-      "gap_ms": 1000
-    },
-    "clip.en.a0.listening.01.o02.2": {
-      "source": "Fifteen. Fifty. Eighty-six.",
-      "parts": [
-        "Fifteen.",
-        "Fifty.",
-        "Eighty-six."
-      ],
-      "gap_ms": 1000
-    },
-    "clip.exam.a0a.listening": {
-      "source": "Twelve. Forty. Ninety-three.",
-      "parts": [
-        "Twelve.",
-        "Forty.",
-        "Ninety-three."
-      ],
-      "gap_ms": 1000
-    },
-    "clip.exam.a0b.listening": {
-      "source": "L-I-A-M.",
-      "parts": [
-        "L.",
-        "I.",
-        "A.",
-        "M."
-      ],
-      "gap_ms": 500
-    },
-    "clip.delayed.en.a0.listening.01.o01.v1": {
-      "source": "My name is Leo. L. E. O.",
-      "parts": [
-        "My name is Leo.",
-        "L.",
-        "E.",
-        "O."
-      ],
-      "gap_ms": 500
-    },
-    "clip.delayed.en.a0.listening.01.o02.v1": {
-      "source": "Fourteen. Sixty. Eighty-three.",
-      "parts": [
-        "Fourteen.",
-        "Sixty.",
-        "Eighty-three."
-      ],
-      "gap_ms": 1000
-    },
-    "clip.delayed.en.a0.phonology.02.o01.v1": {
-      "source": "Teeth. Vest. Seat.",
-      "parts": [
-        "Teeth.",
-        "Vest.",
-        "Seat."
-      ],
-      "gap_ms": 900
-    }
+    "clip.en.a0.listening.01.o01.1": [
+      {
+        "segment_index": 0,
+        "source": "M-I-A.",
+        "parts": [
+          "M.",
+          "I.",
+          "A."
+        ],
+        "gap_ms": 500
+      }
+    ],
+    "clip.en.a0.listening.01.o01.2": [
+      {
+        "segment_index": 0,
+        "source": "B-E-N.",
+        "parts": [
+          "B.",
+          "E.",
+          "N."
+        ],
+        "gap_ms": 500
+      }
+    ],
+    "clip.en.a0.listening.01.o02.1": [
+      {
+        "segment_index": 0,
+        "source": "Thirteen. Thirty. Seventy-two.",
+        "parts": [
+          "Thirteen.",
+          "Thirty.",
+          "Seventy-two."
+        ],
+        "gap_ms": 1000
+      }
+    ],
+    "clip.en.a0.listening.01.o02.2": [
+      {
+        "segment_index": 0,
+        "source": "Fifteen. Fifty. Eighty-six.",
+        "parts": [
+          "Fifteen.",
+          "Fifty.",
+          "Eighty-six."
+        ],
+        "gap_ms": 1000
+      }
+    ],
+    "clip.exam.a0a.listening": [
+      {
+        "segment_index": 0,
+        "source": "Twelve. Forty. Ninety-three.",
+        "parts": [
+          "Twelve.",
+          "Forty.",
+          "Ninety-three."
+        ],
+        "gap_ms": 1000
+      }
+    ],
+    "clip.exam.a0b.listening": [
+      {
+        "segment_index": 0,
+        "source": "L-I-A-M.",
+        "parts": [
+          "L.",
+          "I.",
+          "A.",
+          "M."
+        ],
+        "gap_ms": 500
+      }
+    ],
+    "clip.delayed.en.a0.listening.01.o01.v1": [
+      {
+        "segment_index": 0,
+        "source": "My name is Leo. L. E. O.",
+        "parts": [
+          "My name is Leo.",
+          "L.",
+          "E.",
+          "O."
+        ],
+        "gap_ms": 500
+      }
+    ],
+    "clip.delayed.en.a0.listening.01.o02.v1": [
+      {
+        "segment_index": 0,
+        "source": "Fourteen. Sixty. Eighty-three.",
+        "parts": [
+          "Fourteen.",
+          "Sixty.",
+          "Eighty-three."
+        ],
+        "gap_ms": 1000
+      }
+    ],
+    "clip.exam.a0a.integration": [
+      {
+        "segment_index": 1,
+        "source": "A-N-N-A.",
+        "parts": [
+          "A.",
+          "N.",
+          "N.",
+          "A."
+        ],
+        "gap_ms": 500
+      },
+      {
+        "segment_index": 2,
+        "source": "H-I-L-L.",
+        "parts": [
+          "H.",
+          "I.",
+          "L.",
+          "L."
+        ],
+        "gap_ms": 500
+      }
+    ],
+    "clip.recovery.en.a0.integration.01.o02.initial.v1": [
+      {
+        "segment_index": 1,
+        "source": "E-M-M-A.",
+        "parts": [
+          "E.",
+          "M.",
+          "M.",
+          "A."
+        ],
+        "gap_ms": 500
+      },
+      {
+        "segment_index": 2,
+        "source": "R-E-E-D.",
+        "parts": [
+          "R.",
+          "E.",
+          "E.",
+          "D."
+        ],
+        "gap_ms": 500
+      }
+    ]
   }
 }

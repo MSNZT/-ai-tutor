@@ -19,6 +19,28 @@ from course_remote_audio import RemoteAudio
 class FakeProcess:
     def __init__(self):self.stdin=io.StringIO()
 
+class ReviewedAudioRootTests(unittest.TestCase):
+    def test_explicit_audio_root_does_not_fall_back_to_legacy(self):
+        from course_lan import reviewed_a0_audio
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            legacy=root/"data/course-beta-audio45"
+            legacy.mkdir(parents=True)
+            (legacy/"reviewed.json").write_text("{}",encoding="utf-8")
+            chosen=root/"data/course-audio-draft52-qwen"
+            with patch("course_lan.ROOT",root),patch.dict("os.environ",{"AI_TUTOR_A0_AUDIO_ROOT":str(chosen)},clear=False):
+                with patch("course.reviewed_audio.ReviewedAudio") as adapter:
+                    self.assertEqual(reviewed_a0_audio(),(None,None))
+                    adapter.assert_not_called()
+                    chosen.mkdir(parents=True)
+                    (chosen/"reviewed.json").write_text("{}",encoding="utf-8")
+                    adapter.side_effect=ValueError("Invalid reviewed index")
+                    self.assertEqual(reviewed_a0_audio(),(None,None))
+                    adapter.assert_called_once()
+                    self.assertEqual(adapter.call_args.args[1],chosen)
+                    adapter.side_effect=None
+                    self.assertEqual(reviewed_a0_audio(),(chosen,adapter.return_value))
+
 class NetworkTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()

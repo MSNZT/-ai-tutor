@@ -52,7 +52,14 @@ def reviewed_a0_audio():
     Do not silently fall back to an older index when the preferred one exists.
     """
     from course.reviewed_audio import ReviewedAudio
-    for assets in (ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45"):
+    override=os.environ.get("AI_TUTOR_A0_AUDIO_ROOT")
+    if override is not None:
+        if not override.strip():
+            return None,None
+        roots=((ROOT/Path(override).expanduser()).resolve(),)
+    else:
+        roots=(ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45")
+    for assets in roots:
         index=assets/"reviewed.json"
         if index.is_file():
             try:
@@ -161,11 +168,18 @@ class Worker:
             if mode in ("replay","remediation"):
                 args.extend(["--replay-phase",opts["replay_phase"],"--replay-lesson",opts["replay_lesson"]])
                 if mode=="remediation":args.append("--remediation")
-            # New A0 Supertonic candidates are not admitted until a separate
-            # reviewer exports reviewed.json. Keep the existing legacy path
-            # as a fallback; never load the unreviewed candidate index.
-            audio_roots=((diagnostic_assets,) if diagnostic_assets is not None else ()) if mode=="diagnostic" else (
-                (ROOT/"data/course-audio-a0",ROOT/"data/course-beta-audio45") if level=="A0" else (ROOT/"data/course-beta-audio45",))
+            # For A0 ordinary lessons and diagnostics use the same validated
+            # reviewed index. An obsolete/invalid index must not block written
+            # lessons, or silently fall back to another index.
+            if mode=="diagnostic":
+                audio_roots=(diagnostic_assets,) if diagnostic_assets is not None else ()
+            elif mode in ("talk","pronunciation"):
+                audio_roots=()
+            elif level=="A0":
+                practice_assets,_=reviewed_a0_audio()
+                audio_roots=(practice_assets,) if practice_assets is not None else ()
+            else:
+                audio_roots=(ROOT/"data/course-beta-audio45",)
             for assets in audio_roots:
                 if (assets/"reviewed.json").is_file():
                     args.extend(["--asset-root",str(assets),"--reviewed-index",str(assets/"reviewed.json")])

@@ -1,7 +1,7 @@
-"""Private A0 synthesis plan. Directions are review requirements, not speech.
+"""Private backend-neutral A0 synthesis plan (legacy filename retained).
 
-Supertonic has no supported instruction control in our existing adapter.
-Explicitly segment only authored spelling, number and sound sequences.
+Directions are review requirements, not speech. Only explicit authored
+spelling/number/sound parts may introduce physical PCM gaps.
 A different acoustic realization always needs human review.
 """
 import json
@@ -19,17 +19,17 @@ SCOPES=("practice","diagnostic","recovery","all")
 def text_tokens(text):
     # Allow spelling separators and punctuation only; actual spoken words
     # must stay in the same order. No lowercasing of submitted TTS text.
-    return re.findall(r"[A-Za-z]+",text.casefold())
+    return re.findall(r"[\w]+(?:[\'’][\w]+)?",text.casefold())
 
 def plans(root,queue):
     root=Path(root)
     directions=a0_directions(root,queue)
     data=json.loads((root/PATH).read_bytes())
     if (set(data)!={"schema_version","level","status","segmented_clips"}
-            or type(data["schema_version"]) is not int or data["schema_version"]!=1
+            or type(data["schema_version"]) is not int or data["schema_version"]!=2
             or data["level"]!="A0" or data["status"]!="candidate_only"
             or not isinstance(data["segmented_clips"],dict)):
-        raise ValueError("Invalid A0 Supertonic plan")
+        raise ValueError("Invalid A0 audio segment plan")
     special=data["segmented_clips"]
     if set(special)-set(directions):
         raise ValueError("Unknown segmented A0 clip")
@@ -39,21 +39,34 @@ def plans(root,queue):
             continue
         cid=job["clip_id"]
         row=directions[cid]
-        split=special.get(cid)
-        if split is not None:
-            if (not isinstance(split,dict) or set(split)!={"source","parts","gap_ms"}
-                    or len(job["segments"])!=1 or split["source"]!=job["segments"][0]["text"]
+        splits={}
+        authored=special.get(cid,[])
+        if not isinstance(authored,list) or (cid in special and not authored):
+            raise ValueError("Invalid A0 speech segmentation: "+cid)
+        for split in authored:
+            if (not isinstance(split,dict) or set(split)!={"segment_index","source","parts","gap_ms"}
+                    or type(split["segment_index"]) is not int
+                    or not 0<=split["segment_index"]<len(job["segments"])
+                    or split["segment_index"] in splits
+                    or split["source"]!=job["segments"][split["segment_index"]]["text"]
                     or not isinstance(split["parts"],list) or not 2<=len(split["parts"])<=8
                     or any(not isinstance(p,str) or not p.strip() or len(p)>200 for p in split["parts"])
                     or type(split["gap_ms"]) is not int or not 350<=split["gap_ms"]<=1500
                     or text_tokens(split["source"])!=text_tokens(" ".join(split["parts"]))):
                 raise ValueError("Stale or changed A0 speech segmentation: "+cid)
-        result[cid]={"segments":[{"text":seg["text"],"speaker":seg["speaker"],
-                        "parts":list(split["parts"]) if split else [seg["text"]],
-                        "part_gap_ms":split["gap_ms"] if split else 0}
-                        for seg in job["segments"]],
-                    "gap_ms":row.get("gap_ms",350),
-                    "instructions":list(row["instructions"])}
+            splits[split["segment_index"]]=split
+        segments=[]
+        for i,seg in enumerate(job["segments"]):
+            split=splits.get(i)
+            # Do not silently pronounce a multi-letter spelling as a word,
+            # even if a future author forgets to add the explicit plan.
+            if re.fullmatch(r"[A-Z](?:-[A-Z])+[.!?]?",seg["text"].strip()) and split is None:
+                raise ValueError("Missing explicit letter segmentation: "+cid)
+            segments.append({"text":seg["text"],"speaker":seg["speaker"],
+                             "parts":list(split["parts"]) if split else [seg["text"]],
+                             "part_gap_ms":split["gap_ms"] if split else 0})
+        result[cid]={"segments":segments,"gap_ms":row.get("gap_ms",350),
+                     "instructions":list(row["instructions"])}
     return result
 
 def select_jobs(queue,scope,clip_ids=()):

@@ -41,7 +41,7 @@ class A0AudioPlanTests(unittest.TestCase):
             "clip.en.a0.listening.01.o01.1":(["M.","I.","A."],500),
             "clip.en.a0.listening.01.o02.1":(["Thirteen.","Thirty.","Seventy-two."],1000),
             "clip.exam.a0b.listening":(["L.","I.","A.","M."],500),
-            "clip.delayed.en.a0.phonology.02.o01.v1":(["Teeth.","Vest.","Seat."],900)}
+            "clip.delayed.en.a0.listening.01.o01.v1":(["My name is Leo.","L.","E.","O."],500)}
         for cid,(parts,gap) in expected.items():
             segment=self.plans[cid]["segments"][0]
             self.assertEqual(segment["parts"],parts)
@@ -50,6 +50,36 @@ class A0AudioPlanTests(unittest.TestCase):
         self.assertEqual([x["parts"] for x in minimal["segments"]],
                          [["Teethe."],["West."],["Live."]])
         self.assertEqual(minimal["gap_ms"],900)
+
+    def test_revised_diagnostic_segments_and_letters_are_current(self):
+        contrast=self.plans["clip.delayed.en.a0.phonology.02.o01.v1"]
+        self.assertEqual([x["parts"] for x in contrast["segments"]],[["Teeth."],["Vest."],["Sheep."]])
+        self.assertEqual(len(contrast["instructions"]),3)
+        self.assertEqual(contrast["gap_ms"],900)
+        for cid,names in (
+            ("clip.exam.a0a.integration",(["A.","N.","N.","A."],["H.","I.","L.","L."])),
+            ("clip.recovery.en.a0.integration.01.o02.initial.v1",
+                (["E.","M.","M.","A."],["R.","E.","E.","D."])),
+        ):
+            plan=self.plans[cid]
+            self.assertEqual(len(plan["segments"]),4)
+            self.assertEqual(len(plan["instructions"]),4)
+            self.assertEqual([x["parts"] for x in plan["segments"][1:3]],list(names))
+            self.assertEqual([x["part_gap_ms"] for x in plan["segments"][1:3]],[500,500])
+            # All segments, not only the spelling segments, are consumed in order.
+            calls=[]
+            render=segment_renderer(self.jobs[cid],plan,
+                lambda text,voice,rate:(calls.append(text) or b"\x01\x00"*4))
+            for orig,instruction in zip(self.jobs[cid]["segments"],plan["instructions"]):
+                render(orig["text"],"M1",instruction,16000)
+            self.assertEqual(calls,[p for row in plan["segments"] for p in row["parts"]])
+        # Every authored multi-letter spelling has one part per letter, not a
+        # synthesized word that happens to resemble the name.
+        import re
+        for plan in self.plans.values():
+            for seg in plan["segments"]:
+                if re.fullmatch(r"[A-Z](?:-[A-Z])+[.!?]?",seg["text"].strip()):
+                    self.assertEqual(seg["parts"],[x+"." for x in seg["text"].rstrip(".!?").split("-")])
 
     def test_reserve_audio_segments_have_independent_private_pauses(self):
         cid="clip.recovery.en.a0.listening.01.o01.initial.v1"
@@ -88,10 +118,22 @@ class A0AudioPlanTests(unittest.TestCase):
             direction.write_bytes((ROOT/"authoring/audio_render/a0.json").read_bytes())
             for field,value in (("source","M-A."),("parts",["M.","A."]),("parts",["I.","M.","A."])):
                 data=copy.deepcopy(original)
-                data["segmented_clips"][cid][field]=value
+                data["segmented_clips"][cid][0][field]=value
                 path.write_text(json.dumps(data),encoding="utf-8")
                 with self.assertRaisesRegex(ValueError,"segmentation"):
                     plans(root,self.queue)
+
+            data=copy.deepcopy(original)
+            data["segmented_clips"].pop(cid)
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"letter segmentation"):
+                plans(root,self.queue)
+            integration="clip.exam.a0a.integration"
+            data=copy.deepcopy(original)
+            data["segmented_clips"][integration][1]["segment_index"]=1
+            path.write_text(json.dumps(data),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"segmentation"):
+                plans(root,self.queue)
 
 if __name__=="__main__":
     unittest.main()

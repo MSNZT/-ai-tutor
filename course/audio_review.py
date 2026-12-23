@@ -13,7 +13,7 @@ from pathlib import Path
 import tempfile
 import wave
 if __package__:
-    from .audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
+    from .audio_assets import recording_queue,inspect_candidate_file,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 else:
     from audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 
@@ -81,14 +81,8 @@ class AudioReview:
         if not item:
             raise ValueError("Candidate not rendered")
         job=self.jobs[cid]
-        if item["script_sha256"]!=job["script_sha256"]:
-            raise ValueError("Script changed")
-        path=(self.asset_root/item["path"]).resolve()
-        if not path.is_relative_to(self.asset_root) or path.suffix.lower()!=".wav":
-            raise ValueError("Unsafe candidate path")
-        if digest(path.read_bytes())!=item["sha256"]:
-            raise ValueError("Candidate hash mismatch")
-        return item,job,path,inspect_wave(path)
+        path,metrics=inspect_candidate_file(job,item,self.asset_root)
+        return item,job,path,metrics
     def inspect(self,cid):
         item,job,path,metrics=self._candidate(cid)
         return {"clip_id":cid,"sha256":item["sha256"],"path":str(path),"segments":deepcopy(job["segments"]),
