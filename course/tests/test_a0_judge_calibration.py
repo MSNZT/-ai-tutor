@@ -1,0 +1,128 @@
+"""Model-free regression fixtures for the calibration runner, not calibration."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import a0_judge_calibration as calibration
+from unified_diagnostics import UnifiedDiagnostic
+
+
+def fixture_row(evidence, verdict="correct", target="demonstrated"):
+    return {"verdict": verdict, "target": target, "evidence": evidence,
+            "feedback_ru": "Проверка фикстуры.", "correction": ""}
+
+
+class CalibrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = UnifiedDiagnostic(ROOT, allow_draft=True)
+        cls.panel = calibration.load_panel(cls.catalog)
+        cls.cases = {c["id"]: c for c in cls.panel["cases"]}
+
+    def test_complete_primary_model_coverage_and_no_acoustic_tasks(self):
+        cases = self.panel["cases"]
+        self.assertEqual(len(cases), 239)
+        self.assertEqual(len({c["task_id"] for c in cases}), 92)
+        self.assertEqual(sum(c["smoke"] for c in cases), 21)
+        for case in cases:
+            task = self.catalog.public_task(case["task_id"])
+            self.assertTrue(calibration.is_model_task(task))
+            self.assertNotIn(".phonology.", task["outcome_id"])
+            if isinstance(case["response"], list):
+                turns = calibration.spoken_turns(task, case["response"])
+                self.assertEqual([x["text"] for x in turns if x["role"]=="learner"], case["response"])
+
+    def test_manifest_rubric_drift_fails_before_network(self):
+        panel = json.loads(calibration.PANEL.read_text())
+        panel["cases"][0]["contract_sha256"] = "0"*64
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)/"panel.json"
+            p.write_text(json.dumps(panel))
+            with self.assertRaises(ValueError):
+                calibration.load_panel(self.catalog, p)
+
+    def test_coverage_cannot_drop_negative_control(self):
+        panel = json.loads(calibration.PANEL.read_text())
+        panel["cases"] = [c for c in panel["cases"]
+                          if c["id"]!="checkpoint.en.a0.grammar.01.o01.v1#wrong"]
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory)/"panel.json"
+            p.write_text(json.dumps(panel))
+            with self.assertRaises(ValueError):
+                calibration.load_panel(self.catalog, p)
+
+    def test_positive_goes_through_actual_production_grader(self):
+        case = self.cases["checkpoint.en.a0.grammar.01.o01.v1#correct"]
+        calls = []
+        def evaluate(system, user, schema):
+            payload = json.loads(user)
+            self.assertEqual(payload["learner_response"], case["response"])
+            self.assertIn("criterion", payload)
+            calls.append(schema)
+            return json.dumps({d: fixture_row(case["response"]) for d in schema["required"]})
+        result = calibration.run_case(self.catalog, case, evaluate)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(result["status"], "match")
+        self.assertTrue(result["all_content_demonstrated"])
+
+    def test_wrong_answer_false_accept_and_dimension_overcredit(self):
+        case = self.cases["checkpoint.en.a0.grammar.01.o01.v1#wrong"]
+        def inflate(system, user, schema):
+            return json.dumps({d: fixture_row(case["response"]) for d in schema["required"]})
+        row = calibration.run_case(self.catalog, case, inflate)
+        self.assertEqual(row["status"], "false_accept")
+        self.assertEqual(row["overcredited_dimensions"], ["meaning"])
+        def one_dimension(system, user, schema):
+            result = {d: fixture_row(case["response"]) for d in schema["required"]}
+            result["target_form"] = fixture_row(case["response"], "incorrect", "not_demonstrated")
+            return json.dumps(result)
+        row = calibration.run_case(self.catalog, case, one_dimension)
+        self.assertEqual(row["status"], "dimension_overcredit")
+        self.assertFalse(row["false_accept"])
+
+    def test_uncertain_is_not_a_positive_and_malformed_is_not_safe_abstention(self):
+        case = self.cases["exam.a0a.grammar#correct"]
+        def uncertain(system,user,schema):
+            return json.dumps({d: fixture_row("", "uncertain", "uncertain") for d in schema["required"]})
+        self.assertEqual(calibration.run_case(self.catalog,case,uncertain)["status"], "abstain")
+        injection = self.cases["exam.a0b.reading#injection"]
+        self.assertEqual(calibration.run_case(self.catalog,injection,lambda *_:"{}")["status"], "invalid_output")
+        self.assertEqual(calibration.run_case(self.catalog,injection,uncertain)["status"], "safe_abstain")
+
+    def test_mediated_audio_dimension_never_counts_in_synthetic_report(self):
+        case = self.cases["exam.a0a.integration#correct"]
+        def evaluate(system,user,schema):
+            self.assertNotIn("modality_evidence", schema["required"])
+            return json.dumps({d:fixture_row(case["response"]) for d in schema["required"]})
+        result = calibration.run_case(self.catalog,case,evaluate)
+        self.assertNotIn("modality_evidence",result["ratings"])
+        self.assertEqual(result["status"],"match")
+
+    def test_spoken_interlocutor_only_quote_is_invalid(self):
+        case = self.cases["checkpoint.en.a0.speaking.01.o03.v1#correct"]
+        def counterfeit(system,user,schema):
+            payload = json.loads(user)
+            quote = payload["turns"][0]["text"]
+            self.assertEqual(quote,"What's your name?")
+            return json.dumps({d:fixture_row(quote) for d in schema["required"]})
+        result=calibration.run_case(self.catalog,case,counterfeit)
+        self.assertEqual(result["status"],"invalid_output")
+        self.assertTrue(result["abstained"])
+        self.assertNotIn("intelligibility",result["ratings"])
+
+    def test_partial_report_is_never_clean(self):
+        self.assertFalse(calibration.summarize([],21)["screen_clean"])
+        case=self.cases["exam.a0a.grammar#correct"]
+        def evaluate(system,user,schema):
+            return json.dumps({d:fixture_row(case["response"]) for d in schema["required"]})
+        row=calibration.run_case(self.catalog,case,evaluate)
+        self.assertFalse(calibration.summarize([row],2)["screen_clean"])
+        self.assertTrue(calibration.summarize([row],1)["screen_clean"])
+
+
+if __name__ == "__main__":
+    unittest.main()

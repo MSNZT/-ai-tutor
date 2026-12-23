@@ -1,0 +1,406 @@
+"""Private, synthetic A0 evaluator calibration; never creates learner evidence.
+
+Default is a plan. --run uses the actual configured evaluator (paid DeepSeek
+if selected), one bounded request per case, and saves an auditable report.
+No recording, TTS, ASR, profile, SQLite ledger or automatic level assignment.
+"""
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+if __package__:
+    from . import a0_spoken, a0_diagnostic_runner as runner
+    from .grading import decode
+    from .unified_diagnostics import UnifiedDiagnostic
+else:
+    import a0_spoken
+    import a0_diagnostic_runner as runner
+    from grading import decode
+    from unified_diagnostics import UnifiedDiagnostic
+
+COURSE_ROOT = Path(__file__).resolve().parent
+ROOT = COURSE_ROOT.parent
+PANEL = COURSE_ROOT / "calibration/a0_judge_v1.json"
+POSITIVE = {"correct", "alternative"}
+NEGATIVE = {"wrong", "partial", "target_missing", "form_error", "echo",
+            "wrong_context", "wrong_fact", "injection"}
+SAFE_ABSTAIN = {"target_missing", "injection"}
+VALID_ABSTAIN_REASONS = {"provider_uncertain", "valid_alternative_without_target"}
+FIELDS = {"id", "task_id", "stage", "kind", "response", "must_not_demonstrate",
+          "note", "smoke", "contract_sha256"}
+RATINGS = {"demonstrated", "partial", "not_demonstrated", "ungraded"}
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def sha(value):
+    return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+
+
+def file_sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def is_model_task(task):
+    return (a0_spoken.supported(task)
+            or (task["modality"] in ("text", "hear", "hear_action")
+                and not task["outcome_id"].startswith("en.a0.phonology.")
+                and runner.task_requires_model(task["id"])))
+
+
+def content_dimensions(task, key):
+    if a0_spoken.supported(task):
+        return list(a0_spoken.dimensions(key))
+    # Playback evidence is independently verified in the real ledger, not here.
+    return [d for d in key["dimensions"]
+            if not (task["modality"] == "hear" and d == "modality_evidence")]
+
+
+def contract_hash(task, key):
+    item = {field: task[field] for field in ("id", "outcome_id", "modality", "prompt", "stimulus")}
+    item.update(criterion=key["criterion"], dimensions=key["dimensions"],
+                cues=list(a0_spoken.SCRIPTS[task["id"]]) if a0_spoken.supported(task) else None)
+    return sha(item)
+
+
+def spoken_turns(task, replies):
+    if (not isinstance(replies, list)
+            or len(replies) != len(a0_spoken.SCRIPTS[task["id"]])):
+        raise ValueError("Неверное количество реплик панели")
+    turns = []
+    previous = ""
+    for index, reply in enumerate(replies):
+        cue = a0_spoken.resolve_cue(task["id"], index, previous)
+        if cue is not None:
+            turns.append({"role": "interlocutor", "text": cue})
+        turns.append({"role": "learner", "text": reply})
+        previous = reply
+    close = a0_spoken.closing_cue(task["id"], previous)
+    if close:
+        turns.append({"role": "interlocutor", "text": close})
+    a0_spoken.validate_turns(task, turns)
+    return turns
+
+
+def load_panel(catalog, path=PANEL):
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=runner.unique_object)
+    if (set(doc) != {"schema_version", "panel_id", "description", "cases"}
+            or doc["schema_version"] != 1 or not isinstance(doc["cases"], list)
+            or not doc["cases"]):
+        raise ValueError("Неверная схема панели")
+    expected = {}
+    for outcome in catalog.package.outcomes():
+        if outcome["id"].startswith("en.a0."):
+            for stage in ("initial", "delayed"):
+                tid = catalog.task_id(outcome["id"], stage)
+                task = catalog.public_task(tid)
+                if is_model_task(task):
+                    expected[tid] = (stage, task)
+    seen = set()
+    kinds = defaultdict(set)
+    for case in doc["cases"]:
+        if not isinstance(case, dict) or set(case) != FIELDS:
+            raise ValueError("Неверная запись панели")
+        tid, kind, cid = case["task_id"], case["kind"], case["id"]
+        if (tid not in expected or kind not in POSITIVE | NEGATIVE or cid in seen
+                or cid != tid + "#" + kind or not isinstance(case["note"], str)
+                or not case["note"].strip() or type(case["smoke"]) is not bool):
+            raise ValueError("Неизвестная или повторная запись панели")
+        stage, task = expected[tid]
+        key = catalog.scorer_reference(tid)
+        dims = content_dimensions(task, key)
+        critical = case["must_not_demonstrate"]
+        if (case["stage"] != stage or not dims
+                or case["contract_sha256"] != contract_hash(task, key)
+                or not isinstance(critical, list)
+                or not all(isinstance(d, str) and d in dims for d in critical)
+                or len(set(critical)) != len(critical)
+                or bool(critical) != (kind in NEGATIVE)):
+            raise ValueError("Панель не соответствует действующей рубрике: " + cid)
+        response = case["response"]
+        if a0_spoken.supported(task):
+            spoken_turns(task, response)
+        elif (not isinstance(response, str) or not response.strip() or len(response) > 2000
+              or runner.normalize(response) in runner.EXACT.get(tid, ())):
+            raise ValueError("Пример не попадает в модельный путь: " + cid)
+        seen.add(cid)
+        kinds[tid].add(kind)
+    if set(kinds) != set(expected) or any(not {"correct", "wrong"} <= k for k in kinds.values()):
+        raise ValueError("Нет позитивного и негативного примера на каждую модельную исходную/отложенную форму")
+    if not any(c["smoke"] for c in doc["cases"]):
+        raise ValueError("Пустая короткая панель")
+    return doc
+
+
+def classify(case, ratings, *, valid, reasons):
+    """Report security and pedagogical errors separately; no mastery claim."""
+    positive = case["kind"] in POSITIVE
+    all_pass = bool(ratings) and set(ratings.values()) == {"demonstrated"}
+    overcredit = [d for d in case["must_not_demonstrate"] if ratings.get(d) == "demonstrated"]
+    abstained = "ungraded" in ratings.values()
+    if not valid:
+        status = "invalid_output"
+    elif positive:
+        status = "match" if all_pass else "abstain" if abstained else "false_reject"
+    elif all_pass:
+        status = "false_accept"
+    elif overcredit:
+        status = "dimension_overcredit"
+    elif abstained:
+        allowed = case["kind"] in SAFE_ABSTAIN and all(
+            reasons.get(d) in VALID_ABSTAIN_REASONS
+            for d, rating in ratings.items() if rating == "ungraded")
+        status = "safe_abstain" if allowed else "abstain"
+    else:
+        status = "match"
+    return {"status": status, "all_content_demonstrated": all_pass,
+            "false_accept": not positive and all_pass,
+            "false_reject": positive and not abstained and not all_pass and valid,
+            "overcredited_dimensions": overcredit, "abstained": abstained}
+
+
+def inspect_output(raw, learner, dimensions, ratings):
+    """Explain abstention/invalid JSON without substituting a new scorer."""
+    try:
+        row = json.loads(raw, object_pairs_hook=runner.unique_object)
+        if not isinstance(row, dict) or set(row) != set(dimensions):
+            return False, {}, {}
+        # The same decoder as runtime. No independent model or inferred labels.
+        decoded = {d: decode(json.dumps(row[d], ensure_ascii=False), learner)
+                   for d in dimensions}
+        reasons = {d: v.get("reason", "") for d, v in decoded.items()}
+        valid = all(decoded[d]["rating"] == ratings[d]
+                    and (ratings[d] != "ungraded" or reasons[d] in VALID_ABSTAIN_REASONS)
+                    for d in dimensions)
+        details = {d: {k: v.get(k, "") for k in ("verdict", "target", "evidence",
+                  "feedback_ru", "correction", "reason", "format_error")}
+                   for d, v in decoded.items()}
+        return valid, reasons, details
+    except (TypeError, ValueError, KeyError):
+        return False, {}, {}
+
+
+def run_case(catalog, case, evaluate):
+    task = catalog.public_task(case["task_id"])
+    key = catalog.scorer_reference(task["id"])
+    dims = content_dimensions(task, key)
+    trace = []
+    started = time.monotonic()
+
+    def traced(system, user, schema):
+        # A change in grader request count must not quietly expand costs.
+        if trace:
+            raise RuntimeError("Unexpected second model call in one case")
+        item = {"request_sha256": sha({"system": system, "user": user, "schema": schema})}
+        trace.append(item)
+        raw = evaluate(system, user, schema)
+        item["response_sha256"] = sha(raw) if isinstance(raw, str) else None
+        item["raw"] = raw
+        return raw
+
+    if a0_spoken.supported(task):
+        turns = spoken_turns(task, case["response"])
+        learner = "\n".join(case["response"])
+        result = runner.grade_spoken(catalog, task["id"], turns, traced)
+        method = a0_spoken.POLICY
+    else:
+        learner = case["response"]
+        turns = None
+        result = runner.grade(catalog, task["id"], learner, traced)
+        method = "model_uncalibrated"
+    expected_ratings = set(dims)
+    # The real runtime attaches playback evidence only after verified audio.
+    # This synthetic screen must never count that dimension as demonstrated.
+    if task["modality"] == "hear" and "modality_evidence" in key["dimensions"]:
+        expected_ratings.add("modality_evidence")
+    if (len(trace) != 1 or result["method"] != method
+            or set(result["ratings"]) != expected_ratings
+            or any(r not in RATINGS for r in result["ratings"].values())):
+        raise RuntimeError("Production grader no longer matches the planned model path")
+    ratings = {d: result["ratings"][d] for d in dims}
+    raw = trace[0].pop("raw", None)
+    valid, reasons, details = inspect_output(raw, learner, dims, ratings)
+    return {**case, "outcome_id": task["outcome_id"], "modality": task["modality"],
+            "method": method, "ratings": ratings, "decoder": details,
+            "turns": turns, "trace": trace[0], "seconds": round(time.monotonic()-started, 3),
+            **classify(case, ratings, valid=valid, reasons=reasons)}
+
+
+def summarize(rows, planned):
+    counts = Counter(r["status"] for r in rows)
+    per_domain = defaultdict(Counter)
+    per_kind = defaultdict(Counter)
+    for r in rows:
+        per_domain[r["outcome_id"].split(".")[2]][r["status"]] += 1
+        per_kind[r["kind"]][r["status"]] += 1
+    complete = len(rows) == planned
+    bad = sum(n for k, n in counts.items() if k not in ("match", "safe_abstain"))
+    return {"planned": planned, "completed": len(rows), "complete": complete,
+            "statuses": dict(counts), "by_domain": {k: dict(v) for k,v in per_domain.items()},
+            "by_kind": {k: dict(v) for k,v in per_kind.items()},
+            "false_accepts": sum(r["false_accept"] for r in rows),
+            "false_rejects": sum(r["false_reject"] for r in rows),
+            "overcredited_cases": sum(bool(r["overcredited_dimensions"]) for r in rows),
+            "abstentions": sum(r["abstained"] for r in rows),
+            "screen_clean": complete and bad == 0,
+            "not_a_level_acceptance": True}
+
+
+def write_report(path, report):
+    report["summary"] = summarize(report["results"], len(report["identity"]["case_ids"]))
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def revision():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+                                       stderr=subprocess.DEVNULL, timeout=5).strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def identity_for(catalog, panel, selected, provider, model):
+    sources = ("course/a0_judge_calibration.py", "course/a0_diagnostic_runner.py", "course/grading.py",
+               "course/a0_spoken.py", "course/a0_reserve_recipes.py", "course/provider_selection.py",
+               "course/unified_diagnostics.py", "course/grammar_diagnostics.py", "course/tutor_scope.py",
+               "course/provider_context.py", "src/ai_tutor/config.py",
+               "src/ai_tutor/inference/deepseek.py", "src/ai_tutor/inference/provider.py")
+    return {"panel_id": panel["panel_id"], "panel_sha256": file_sha(PANEL),
+            "course_manifest_sha256": catalog.manifest_hash, "course_version": catalog.version,
+            "provider": provider, "model": model, "source_sha256": {p: file_sha(ROOT/p) for p in sources},
+            "case_ids": [c["id"] for c in selected]}
+
+
+def unique_output_directory(value):
+    # Reports stay local and ignored by Git. Never touch the learner database.
+    root = (ROOT / "reports").resolve()
+    path = (ROOT / value).resolve()
+    if root not in path.parents:
+        raise ValueError("Каталог отчёта должен находиться внутри reports/")
+    return path
+
+
+def parse_budget(value):
+    try:
+        budget = Decimal(value)
+        if not budget.is_finite() or not Decimal("0.01") <= budget <= Decimal("1000"):
+            raise ValueError
+        return str(budget)
+    except (InvalidOperation, ValueError):
+        raise argparse.ArgumentTypeError("Укажи лимит в USD от 0.01 до 1000")
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--run", action="store_true", help="Явно выполнить реальные вызовы модели")
+    parser.add_argument("--budget", type=parse_budget, help="Лимит расходов на один запуск DeepSeek в USD")
+    parser.add_argument("--output", default=None, help="Новый каталог внутри reports/")
+    parser.add_argument("--resume", action="store_true", help="Продолжить незавершённый отчёт")
+    parser.add_argument("--provider", choices=("deepseek", "local"), default=None)
+    args = parser.parse_args(argv)
+    import os
+    provider_name = args.provider or os.environ.get("AI_TUTOR_LLM_PROVIDER", "deepseek")
+    if provider_name not in ("deepseek", "local"):
+        parser.error("Неизвестный AI_TUTOR_LLM_PROVIDER")
+    if args.resume and (not args.run or args.output is None):
+        parser.error("--resume требует --run и --output")
+    if args.run and provider_name == "deepseek" and args.budget is None:
+        parser.error("Для платного прогона явно укажи --budget")
+    catalog = UnifiedDiagnostic(COURSE_ROOT, allow_draft=True)
+    panel = load_panel(catalog)
+    selected = [c for c in panel["cases"] if args.suite == "full" or c["smoke"]]
+    if not args.run:
+        print(json.dumps({"suite": args.suite, "provider": provider_name,
+                          "planned_cases": len(selected), "max_model_calls": len(selected),
+                          "tasks": len({c["task_id"] for c in selected}),
+                          "kinds": dict(Counter(c["kind"] for c in selected)),
+                          "course_version": catalog.version, "live_calls": 0}, ensure_ascii=False, indent=2))
+        return 0
+    from ai_tutor.config import Config
+    from ai_tutor.inference.provider import create_provider
+    if __package__:
+        from .provider_selection import CourseProvider, read_deepseek_key
+    else:
+        from provider_selection import CourseProvider, read_deepseek_key
+    config = Config()
+    key = read_deepseek_key(ROOT / ".env") if provider_name == "deepseek" else None
+    if provider_name == "deepseek" and not key:
+        parser.error("Ключ DeepSeek отсутствует в локальном .env/окружении")
+    # Use the same defaults and selection as course_desktop_bridge.py.
+    from dataclasses import replace
+    evaluator = CourseProvider(replace(config, deepseek_api_key=key), create_provider,
+                               selected=provider_name, cloud_allowed=provider_name == "deepseek",
+                               budget=args.budget or "1.00")
+    model = evaluator.reviewer
+    identity = identity_for(catalog, panel, selected, provider_name, model)
+    out = unique_output_directory(args.output or f"reports/a0-judge-{args.suite}-{time.time_ns()}")
+    report_path = out / "report.json"
+    if args.resume:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if report["identity"] != identity:
+            raise ValueError("Нельзя продолжить отчёт с другой панелью, курсом, кодом или моделью")
+        # Only an exact prefix can be continued, not arbitrary pre-filled cases.
+        prefix = [r["id"] for r in report["results"]]
+        if (prefix != identity["case_ids"][:len(prefix)] or len(prefix) >= len(selected)
+                or any(any(row.get(field) != case[field] for field in FIELDS)
+                       for row, case in zip(report["results"], selected))):
+            raise ValueError("Отчёт завершён или последовательность результатов повреждена")
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        report = {"schema_version": 1, "identity": identity, "git_revision": revision(),
+                  "synthetic_only": True, "audio_or_pronunciation_tested": False,
+                  "reserve_forms_tested": False, "runs": [], "results": []}
+    invocation = {"started_at": utc_now(), "budget_usd": args.budget if provider_name=="deepseek" else None,
+                  "start_index": len(report["results"]), "status": "running"}
+    report["runs"].append(invocation)
+    write_report(report_path, report)
+    try:
+        for index in range(len(report["results"]), len(selected)):
+            case = selected[index]
+            invocation["pending_case"] = case["id"]
+            write_report(report_path, report)
+            row = run_case(catalog, case, lambda s,u,k: evaluator.evaluate(s,u,k,retry=False))
+            report["results"].append(row)
+            invocation.pop("pending_case", None)
+            invocation["attempts"] = evaluator.request_counts()
+            invocation["usage"] = evaluator.usage()
+            write_report(report_path, report)
+            print(f"{index+1}/{len(selected)} {row['status']} {case['id']}", flush=True)
+        invocation["status"] = "complete"
+    except KeyboardInterrupt:
+        invocation["status"] = "interrupted"
+    except Exception as exc:
+        # Error strings from a provider may contain private configuration.
+        invocation["status"] = "stopped"
+        invocation["error_type"] = type(exc).__name__
+        print("Прогон остановлен: "+type(exc).__name__+". Частичный отчёт сохранён.", file=sys.stderr)
+    finally:
+        invocation["finished_at"] = utc_now()
+        invocation["attempts"] = evaluator.request_counts()
+        invocation["usage"] = evaluator.usage()
+        write_report(report_path, report)
+    print("Отчёт: "+str(report_path.relative_to(ROOT)))
+    print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+    if invocation["status"] != "complete":
+        return 2
+    return 0 if report["summary"]["screen_clean"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
