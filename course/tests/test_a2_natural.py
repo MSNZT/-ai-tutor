@@ -95,13 +95,20 @@ class A2NaturalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"scoped course case"):
             validate_step(self.course,"A2",lesson,ordinary,set(),normalize,prior_outcomes=prior)
 
-    def test_all_ten_skills_have_exposure_and_application(self):
+    def test_all_ten_skills_have_exposure_and_non_phonetic_application(self):
         links=self.course.guided_skills.bindings[self.plan.route_id]
         skills=self.course.guided_skills.skills
         scope=set(self.course.phase_outcomes("A2",self.plan.phase))
+        rehearsal={"en.a2.phonology.02.o02"}
         for kind in ("exposure","application"):
             self.assertEqual({skills[sid].outcome for b in links.values() if b.evidence==kind
-                              for v in b.variants.values() for sid in v},scope)
+                              for v in b.variants.values() for sid in v},
+                             scope if kind=="exposure" else scope-rehearsal)
+        self.assertTrue(rehearsal<={skills[sid].outcome for b in links.values()
+                                   if b.mode=="phonetic_rehearsal" and b.evidence=="exposure"
+                                   for v in b.variants.values() for sid in v})
+        self.assertFalse(any(b.mode=="phonetic_rehearsal" and b.evidence=="application"
+                             for b in links.values()))
 
     def test_unseen_transfer_and_hidden_audio(self):
         known=set(self.plan.previous.known)

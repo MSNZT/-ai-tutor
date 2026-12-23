@@ -62,7 +62,7 @@ class TrajectoryTests(unittest.TestCase):
         self.assertEqual(second["guided_mapped_outcomes"],21)
         self.assertEqual(len(second["explicit_bank_case_links"]),3)
         self.assertGreater(third["bank_tasks"],0)
-        self.assertEqual(third["guided_steps"],198)
+        self.assertEqual((third["guided_lessons"],third["guided_steps"]),(27,208))
         self.assertEqual(third["guided_mapped_outcomes"],15)
         self.assertGreater(sum(p["bank_tasks"] for p in report["phases"]),1000)
 

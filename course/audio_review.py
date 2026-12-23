@@ -15,7 +15,7 @@ import wave
 if __package__:
     from .audio_assets import recording_queue,inspect_candidate_file,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 else:
-    from audio_assets import recording_queue,inspect_wave,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
+    from audio_assets import recording_queue,inspect_candidate_file,digest,verify_assets,REVIEW_CHECKS,practice_phase_jobs
 
 CHECK_LABELS={
     "script_fidelity":"Все слова, числа и буквы произнесены верно, ничего не добавлено.",

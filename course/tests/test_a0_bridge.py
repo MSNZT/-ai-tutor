@@ -49,11 +49,15 @@ class A0BridgeTests(unittest.TestCase):
             from copy import deepcopy
             transfer={"a0_objects_transfer_core.json","a0_exchange_transfer_core.json"}
             service={"a0_service_dialogues.json"}
-            for excluded in (service,service|transfer,service|transfer|core,service|transfer|core|bridge):
+            plural={"a0_objects_regular_plural.json"}
+            for excluded in (plural,plural|service,plural|service|transfer,
+                             plural|service|transfer|core,plural|service|transfer|core|bridge):
                 data=deepcopy(original)
                 for route in data["routes"]:
                     if "late_addenda" in route:
-                        route["late_addenda"]=[p for p in route["late_addenda"] if p not in excluded]
+                        previous=route["late_addenda"]
+                        route["late_addenda"]=[p for p in previous if p not in excluded]
+                        self.assertEqual(route["late_addenda"],previous[:len(route["late_addenda"])])
                         if not route["late_addenda"]:
                             route.pop("late_addenda")
                 index.write_text(json.dumps(data),encoding="utf-8")

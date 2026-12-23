@@ -242,6 +242,12 @@ def inspect_session(session):
         # These need separate explicit evidence, not merely a structural pass.
         "learner_pilot_gate_unpassed":sum(gs["learner_pilot"]["status"]!="passed" for gs in manifest["release_gates"].values()),
     }
+    # Separate intentional rehearsal from other gaps without weakening release gates.
+    no_application=[r for r in rows if r["guided_lessons"] and not r["guided_direct_application"]]
+    rehearsal_only=sorted(r["outcome_id"] for r in no_application if any(
+        s["mode"]=="phonetic_rehearsal" and "exposure" in s["evidence"]
+        for s in r["guided_direct_steps"]))
+    other_gaps=sorted(r["outcome_id"] for r in no_application if r["outcome_id"] not in rehearsal_only)
     summary={"course_version":course.version,"manifest_sha256":course.manifest_hash,
         "scope":"all registered course outcomes and guided routes; declared readiness only, no actual learner/device run",
         "outcomes":len(rows),"materials":len(materials),"phases":len(sequence["phases"]),
@@ -260,6 +266,8 @@ def inspect_session(session):
         "diagnostic_modalities":dict(Counter(r["diagnostics"]["initial"]["modality"] for r in rows)),
         "guided_step_types":dict(Counter(s["kind"] for s in steps)),
         "levels":levels,"blockers":blockers,"release_ready":not any(blockers.values()),
+        "direct_application_gaps":{"phonetic_rehearsal_only":rehearsal_only,
+                                   "other_without_application":other_gaps},
         "recommended_order_warnings":len(sequence["recommended_order_warnings"]),
         "reviewed_reverse_recommendations":len(sequence["reviewed_reverse_recommendations"]),
         "capabilities":sorted(session.practice.capabilities),

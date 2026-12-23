@@ -15,6 +15,8 @@ from test_formative_voice import IO
 class ProtocolTests(unittest.TestCase):
     def test_request_identity_and_pause(self):
         def emit(msg):
+            if msg["event"]!="request":
+                return
             port.receive({"id":msg["id"]-1,"action":"answer","text":"old"})
             port.receive({"id":msg["id"],"action":"unknown","text":"bad"})
             port.receive({"id":msg["id"],"action":"answer","text":"new"})
@@ -36,6 +38,8 @@ class ProtocolTests(unittest.TestCase):
     def test_pause_invalidates_pending_request(self):
         messages=[]
         def emit(msg):
+            if msg["event"]!="request":
+                return
             messages.append(msg)
             if len(messages)==1:
                 port.receive({"action":"pause"})
@@ -47,6 +51,7 @@ class ProtocolTests(unittest.TestCase):
             port.ask("answer",("answer",))
         port.receive({"action":"resume"})
         self.assertEqual(port.ask("answer",("answer",)),("answer","fresh"))
+        self.assertGreater(messages[1]["id"],messages[0]["id"])
 
 class Provider:
     reviewer="deepseek:deepseek-flash"

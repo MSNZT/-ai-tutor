@@ -145,7 +145,13 @@ class B1SolutionsTests(unittest.TestCase):
             self.assertEqual(len(RESPONSES[sid]),len(step["cues"]))
             applied.add(self.course.targets[step["target"]]["outcome_id"])
         self.assertEqual(exposed,scope)
-        self.assertEqual(applied,scope)
+        rehearsal={"en.b1.phonology.02.o02"}
+        self.assertEqual(applied,scope-rehearsal)
+        self.assertTrue(rehearsal<={skills[sid].outcome for b in links.values()
+                                   if b.mode=="phonetic_rehearsal" and b.evidence=="exposure"
+                                   for v in b.variants.values() for sid in v})
+        self.assertFalse(any(b.mode=="phonetic_rehearsal" and b.evidence=="application"
+                             for b in links.values()))
         self.assertEqual(sum(len(x) for x in RESPONSES.values()),67)
 
     def test_transfer_is_new_and_private_keys_are_not_public(self):

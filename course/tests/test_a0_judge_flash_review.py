@@ -3,7 +3,9 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -94,27 +96,51 @@ class FlashReviewTests(unittest.TestCase):
         self.assertEqual(result["decision"],"unresolved_positive")
 
     def test_baseline_requires_same_report_identity_case_request_and_scorer(self):
-        case=self.positive
-        panel={**self.panel,"cases":[case]}
-        expected=calibration.identity_for(self.catalog,panel,[case],"deepseek",review.MODEL,
-                                          panel_path=calibration.PANEL)
-        row=self.baseline_row(case)
-        previous={"schema_version":1,"identity":expected,
-                  "summary":{"complete":True},"results":[row]}
-        self.assertEqual(len(review.prepare_panel(self.catalog,panel,calibration.PANEL,previous)),1)
-        for altered in ("identity","case","request","partial"):
-            with self.subTest(altered=altered):
-                broken=deepcopy(previous)
-                if altered=="identity":
-                    broken["identity"]["source_sha256"]["course/a0_diagnostic_runner.py"]="wrong"
-                elif altered=="case":
-                    broken["results"][0]["kind"]="wrong"
-                elif altered=="request":
-                    broken["results"][0]["trace"]["request_sha256"]="wrong"
-                else:
-                    broken["summary"]["complete"]=False
+        # Standalone course validation intentionally has no runtime src tree.
+        # Keep the actual identity calculation, with an explicit fixture tree.
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            course_sources=("a0_judge_calibration.py","a0_diagnostic_runner.py","grading.py",
+                            "a0_spoken.py","a0_reserve_recipes.py","provider_selection.py",
+                            "unified_diagnostics.py","grammar_diagnostics.py","tutor_scope.py",
+                            "provider_context.py")
+            for name in course_sources:
+                path=root/"course"/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((ROOT/name).read_bytes())
+            for name in ("config.py","inference/deepseek.py","inference/provider.py"):
+                path=root/"src"/"ai_tutor"/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text("# identity fixture: "+name,encoding="utf-8")
+            with patch.object(calibration,"ROOT",root):
+                case=self.positive
+                panel={**self.panel,"cases":[case]}
+                expected=calibration.identity_for(self.catalog,panel,[case],"deepseek",review.MODEL,
+                                                  panel_path=calibration.PANEL)
+                row=self.baseline_row(case)
+                previous={"schema_version":1,"identity":expected,
+                          "summary":{"complete":True},"results":[row]}
+                self.assertEqual(len(review.prepare_panel(self.catalog,panel,calibration.PANEL,previous)),1)
+                for altered in ("identity","case","request","partial"):
+                    with self.subTest(altered=altered):
+                        broken=deepcopy(previous)
+                        if altered=="identity":
+                            broken["identity"]["source_sha256"]["course/a0_diagnostic_runner.py"]="wrong"
+                        elif altered=="case":
+                            broken["results"][0]["kind"]="wrong"
+                        elif altered=="request":
+                            broken["results"][0]["trace"]["request_sha256"]="wrong"
+                        else:
+                            broken["summary"]["complete"]=False
+                        with self.assertRaises(ValueError):
+                            review.prepare_panel(self.catalog,panel,calibration.PANEL,broken)
+                provider_source=root/"src"/"ai_tutor"/"inference"/"deepseek.py"
+                provider_source.write_text("# changed runtime",encoding="utf-8")
                 with self.assertRaises(ValueError):
-                    review.prepare_panel(self.catalog,panel,calibration.PANEL,broken)
+                    review.prepare_panel(self.catalog,panel,calibration.PANEL,previous)
+                provider_source.unlink()
+                with self.assertRaises(FileNotFoundError):
+                    review.prepare_panel(self.catalog,panel,calibration.PANEL,previous)
 
     def test_context_limit_fails_before_network(self):
         item=self.item(self.positive)

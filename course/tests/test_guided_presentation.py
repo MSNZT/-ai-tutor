@@ -623,8 +623,9 @@ class PresentationTests(unittest.TestCase):
         original=plan.steps["name_questions.06"][1]
         edited=presented_step(patches,original)
         self.assertEqual(spoken_prompt_parts(edited),(original["cue"],edited["instruction"]))
-        self.assertIn("Это был вопрос",edited["instruction"])
-        self.assertIn("только короткий встречный вопрос",edited["instruction"])
+        self.assertIn("Собеседник спросил твоё имя",edited["instruction"])
+        self.assertIn("коротким встречным вопросом",edited["instruction"])
+        self.assertIn("по-английски",edited["instruction"])
         self.assertEqual(edited["accept"],original["accept"])
         self.assertEqual(edited["cue"],original["cue"])
         model=plan.steps["name_questions.03"][1]

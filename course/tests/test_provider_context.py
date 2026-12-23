@@ -24,6 +24,13 @@ class ProviderContextTests(unittest.TestCase):
                 "clarification_turns":1,"practice_model":"","practice_count":0,"assisted":True,
                 "practice_examples":["Hello","Hi"]}
 
+    def test_mandatory_tutor_context_leaves_headroom_for_history(self):
+        payload=self.payload()
+        payload.update(recent_dialogue=[],recent_completed=[],prior_learning={})
+        for gender in ("male","female","neutral"):
+            system=SYSTEM+"\n"+tutor_voice_style(gender)
+            self.assertLessEqual(estimate_structured(system,json.dumps(payload,ensure_ascii=False),SCHEMA),3968)
+
     def test_long_multilingual_context_preserves_current_turn_and_active_state(self):
         payload=self.payload()
         original=json.dumps(payload,ensure_ascii=False)

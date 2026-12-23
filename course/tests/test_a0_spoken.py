@@ -184,7 +184,7 @@ class SpokenContentTests(unittest.TestCase):
         turns=[interlocutor("What's your name?"),learner(response),interlocutor("I'm Alex.")]
         self.assertEqual(spoken.validate_turns(self.catalog.public_task(tid),turns),[response])
         def fixture(system,user,schema):
-            self.assertIn("Не оценивай произношение",system)
+            self.assertIn("не оценивай произношение",system.casefold())
             self.assertEqual(json.loads(user)["turns"],turns)
             row={"verdict":"correct","target":"demonstrated","evidence":response,
                 "feedback_ru":"Верно.","correction":""}

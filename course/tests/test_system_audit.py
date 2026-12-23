@@ -70,15 +70,49 @@ class SystemAuditTests(unittest.TestCase):
         rows={o["outcome_id"]:o for o in self.report["outcomes"]}
         missing=rows["en.a0.phonology.03.o02"]
         self.assertTrue(missing["guided_lessons"])
-        self.assertTrue(missing["guided_direct_application"])
+        self.assertFalse(missing["guided_direct_application"])
+        self.assertTrue(missing["guided_direct_exposure"])
         self.assertEqual(self.report["summary"]["levels"]["A0"]["direct_guided"],57)
         self.assertEqual(self.report["summary"]["blockers"]["mapped_without_direct_step"],0)
         self.assertTrue(all(not step["acoustic_evidence"] for step in self.report["guided_steps"]))
         greet=rows["en.a0.lexis.01.o01"]
         self.assertTrue(greet["guided_direct_exposure"])
         self.assertTrue(greet["guided_direct_application"])
-        self.assertEqual(self.report["summary"]["blockers"]["mapped_without_direct_application"],11)
-        self.assertEqual(self.report["summary"]["levels"]["A0"]["direct_application"],57)
+        self.assertEqual(self.report["summary"]["blockers"]["mapped_without_direct_application"],23)
+        self.assertEqual(self.report["summary"]["levels"]["A0"]["direct_application"],53)
+        coverage=self.report["summary"]["direct_application_gaps"]
+        rehearsal={
+            "en.a0.phonology.03.o02",
+            "en.a0.phonology.01.o01",
+            "en.a0.phonology.02.o02",
+            "en.a0.phonology.03.o01",
+            "en.a1.phonology.01.o01",
+            "en.a1.phonology.02.o02",
+            "en.a2.phonology.01.o02",
+            "en.a2.phonology.02.o02",
+            "en.b1.phonology.02.o01",
+            "en.b1.phonology.02.o02",
+            "en.b2.phonology.01.o02",
+            "en.c1.phonology.01.o01",
+        }
+        preparation={
+            "en.b2.listening.01.o01",
+            "en.b2.phonology.01.o01",
+            "en.b2.phonology.02.o01",
+            "en.b2.phonology.02.o02",
+            "en.c1.listening.01.o02",
+            "en.c1.listening.01.o03",
+            "en.c1.listening.02.o02",
+            "en.c1.phonology.01.o02",
+            "en.c1.listening.01.o01",
+            "en.c1.phonology.02.o01",
+            "en.c1.phonology.02.o02",
+        }
+        self.assertEqual(set(coverage["phonetic_rehearsal_only"]),rehearsal)
+        self.assertEqual(set(coverage["other_without_application"]),preparation)
+        self.assertEqual(len(rehearsal|preparation),23)
+        self.assertTrue(all(rows[oid]["guided_direct_exposure"] and
+                            not rows[oid]["guided_direct_application"] for oid in rehearsal))
 
     def test_synthesis_preflight_only_opens_formative_recipes(self):
         r=audit(ROOT,plan_synthesis=True)
@@ -147,7 +181,7 @@ class SystemAuditTests(unittest.TestCase):
     def test_b1_complete_guided_inventory(self):
         s=self.report["summary"]
         self.assertEqual(s["levels"]["B1"]["mapped_guided"],61)
-        self.assertEqual(s["levels"]["B1"]["direct_application"],61)
+        self.assertEqual(s["levels"]["B1"]["direct_application"],59)
         b=s["b1_formative_extensions"]
         self.assertEqual(b["transfer_phases"],4)
         self.assertEqual(b["unseen_listening_tasks"],8)
@@ -179,7 +213,7 @@ class SystemAuditTests(unittest.TestCase):
         s=self.report["summary"]
         b=s["b2_formative_extensions"]
         self.assertEqual(s["levels"]["B2"]["mapped_guided"],62)
-        self.assertEqual(s["levels"]["B2"]["direct_application"],58)
+        self.assertEqual(s["levels"]["B2"]["direct_application"],57)
         self.assertEqual(b["open_conversation_topics"],16)
         self.assertEqual(b["transfer_phases"],4)
         self.assertEqual(b["transfer_listening_tasks"],5)
@@ -207,7 +241,7 @@ class SystemAuditTests(unittest.TestCase):
     def test_c1_authored_inventory_does_not_award_mastery(self):
         s=self.report["summary"]
         self.assertEqual(s["levels"]["C1"]["mapped_guided"],63)
-        self.assertEqual(s["levels"]["C1"]["direct_application"],56)
+        self.assertEqual(s["levels"]["C1"]["direct_application"],55)
         c=s["c1_formative_extensions"]
         self.assertEqual(c["lexical_bank_senses"],228)
         self.assertEqual(c["authored_introduction_senses"],228)

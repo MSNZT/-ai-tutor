@@ -50,7 +50,13 @@ class C1PrecisionTests(unittest.TestCase):
             self.assertEqual(len(SIDE["fixtures"][sid]),len(step["cues"]))
             applied.add(course.targets[step["target"]]["outcome_id"])
         self.assertEqual(exposed,scope)
-        self.assertEqual(applied,scope)
+        rehearsal={"en.c1.phonology.01.o01"}
+        self.assertEqual(applied,scope-rehearsal)
+        self.assertTrue(rehearsal<={skills[sid].outcome for b in links.values()
+                                   if b.mode=="phonetic_rehearsal" and b.evidence=="exposure"
+                                   for v in b.variants.values() for sid in v})
+        self.assertFalse(any(b.mode=="phonetic_rehearsal" and b.evidence=="application"
+                             for b in links.values()))
         self.assertEqual({skills[s].outcome for b in links.values()
                           if b.evidence=="application" and b.mode=="synthesized_listening"
                           for v in b.variants.values() for s in v},
@@ -58,7 +64,7 @@ class C1PrecisionTests(unittest.TestCase):
         self.assertEqual({skills[s].outcome for b in links.values()
                           if b.evidence=="application" and b.mode=="phonetic_rehearsal"
                           for v in b.variants.values() for s in v},
-                         {"en.c1.phonology.01.o01"})
+                         set())
         tasks=load_transfer(course,"C1")[plan.phase]
         self.assertEqual(len(tasks),4)
         self.assertEqual(sum(t["kind"]=="listening" for t in tasks),1)

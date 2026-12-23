@@ -109,7 +109,9 @@ def success_feedback(plan,step,answer,*,assisted=False,written=False):
         return "Хорошо, попробуем дальше."
     if written:
         return "Верно, письменный ответ подходит." if not assisted else "Да, теперь письменный ответ верный."
-    if kind in ("listen_choice","dictation"):
+    if kind=="listen_choice":
+        return "Верно, ты правильно понял услышанное." if not assisted else "Да, теперь правильно."
+    if kind=="dictation":
         return "Верно, это правильный ответ." if not assisted else "Да, теперь правильно."
     if kind=="model":
         return "Да, это нужная фраза." if not assisted else "Да, теперь получилась нужная фраза."

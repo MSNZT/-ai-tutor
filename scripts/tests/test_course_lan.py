@@ -37,9 +37,9 @@ class ReviewedAudioRootTests(unittest.TestCase):
                     adapter.side_effect=ValueError("Invalid reviewed index")
                     self.assertEqual(reviewed_a0_audio(),(None,None))
                     adapter.assert_called_once()
-                    self.assertEqual(adapter.call_args.args[1],chosen)
+                    self.assertEqual(adapter.call_args.args[1],chosen.resolve())
                     adapter.side_effect=None
-                    self.assertEqual(reviewed_a0_audio(),(chosen,adapter.return_value))
+                    self.assertEqual(reviewed_a0_audio(),(chosen.resolve(),adapter.return_value))
 
 class NetworkTests(unittest.TestCase):
     def setUp(self):

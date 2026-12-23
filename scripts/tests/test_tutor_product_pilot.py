@@ -118,6 +118,13 @@ class TutorPilotTests(unittest.TestCase):
         for kind in ("model","recall"):
             runtime,lesson,step=self._speech_recovery_lesson()
             step={**step,"kind":kind,"cue":"Ship, sheep.","accept":["ship sheep"]}
+            if kind=="recall":
+                model={**step,"id":step["id"]+".prior","kind":"model"}
+                step={**step,"cue":""}
+                lesson["steps"]=[model,step]
+                runtime.planner.plan.steps[model["id"]]=(lesson,model)
+            else:
+                lesson["steps"]=[step]
             runtime.planner.plan.steps[step["id"]]=(lesson,step)
             runtime.planner.skill_bindings={step["id"]:SimpleNamespace(mode="phonetic_rehearsal")}
             runtime.planner.acknowledge_phonetic=Mock()
@@ -129,6 +136,7 @@ class TutorPilotTests(unittest.TestCase):
             runtime.planner.observe.assert_not_called()
             runtime.planner.acknowledge_phonetic.assert_called_once_with(step["id"])
             self.assertEqual(runtime.host.ask.call_count,2)
+            self.assertEqual(sum(call.args==("Ship, sheep.",) for call in runtime.say.call_args_list),2)
 
     def test_dialogue_help_keeps_related_form_memory(self):
         runtime,lesson,step=self._speech_recovery_lesson()

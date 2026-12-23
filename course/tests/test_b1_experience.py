@@ -138,7 +138,13 @@ class B1ExperienceTests(unittest.TestCase):
             self.assertEqual(len(RESPONSES[sid]),len(step["cues"]))
             applied.add(self.course.targets[step["target"]]["outcome_id"])
         self.assertEqual(exposed,scope)
-        self.assertEqual(applied,scope)
+        rehearsal={"en.b1.phonology.02.o01"}
+        self.assertEqual(applied,scope-rehearsal)
+        self.assertTrue(rehearsal<={skills[sid].outcome for b in links.values()
+                                   if b.mode=="phonetic_rehearsal" and b.evidence=="exposure"
+                                   for v in b.variants.values() for sid in v})
+        self.assertFalse(any(b.mode=="phonetic_rehearsal" and b.evidence=="application"
+                             for b in links.values()))
         self.assertEqual(sum(len(x) for x in RESPONSES.values()),62)
         self.assertEqual(set(load_presentation(ROOT)[plan.route_id]),{l["id"] for l in plan.lessons})
         self.assertTrue(set(plan.steps)<=set(load_step_presentation(ROOT)))

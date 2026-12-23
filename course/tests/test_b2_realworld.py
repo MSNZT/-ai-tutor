@@ -35,7 +35,13 @@ class B2RealworldTests(unittest.TestCase):
             applied={course.guided_skills.skills[s].outcome for b in links.values()
                      if b.evidence=="application" for v in b.variants.values() for s in v}
             self.assertEqual(exposed,scope)
-            self.assertEqual(applied,scope-set(SIDE["preparation_only"]))
+            rehearsal={"en.b2.phonology.01.o02"}
+            self.assertEqual(applied,scope-set(SIDE["preparation_only"])-rehearsal)
+            self.assertTrue(rehearsal<={course.guided_skills.skills[s].outcome for b in links.values()
+                                       if b.mode=="phonetic_rehearsal" and b.evidence=="exposure"
+                                       for v in b.variants.values() for s in v})
+            self.assertFalse(any(b.mode=="phonetic_rehearsal" and b.evidence=="application"
+                                 for b in links.values()))
             for sid,binding in bindings.items():
                 with self.subTest(step=sid):
                     step=plan.steps[sid][1]
