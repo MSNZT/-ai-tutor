@@ -83,21 +83,24 @@ class GuidedReduction:
                           (self.planner.profile,route,sid)).fetchone():
                 return True
         skills=set().union(*binding.variants.values())
-        # A voluntary request for extra practice takes precedence over an
-        # optional shortening. Historical reduction proofs stay untouched.
+        # Reuse the same chain-scoped, revision-checked evidence as the
+        # review scheduler. A difficulty on another activity for the same
+        # skill/modality also blocks shortening; future/out-of-route rows
+        # and mere presentations are not evidence.
         now=self.store._now()
-        requests=self.planner.adaptation.request_signals(db,now)
-        relevant={(skill,binding.mode) for skill in skills}&requests.keys()
-        if relevant:
-            _,states=self.planner.adaptation._review_states(db,now)
-            if any(key not in states or states[key]["reason"]!="scheduled" for key in relevant):
+        adaptation=self.planner.adaptation
+        relevant={(skill,binding.mode) for skill in skills}
+        requests=adaptation.request_signals(db,now)
+        _,states=adaptation._review_states(db,now)
+        for key in relevant:
+            state=states.get(key)
+            if (state is None and key in requests) or (state and state["reason"]!="scheduled"):
                 return True
-        for skill in skills:
-            row=db.execute("SELECT result,transcript_reviewed FROM guided_adaptive_reviews WHERE profile=? AND skill_id=? AND mode=? "
-                           "ORDER BY presented_at DESC,rowid DESC LIMIT 1",
-                           (self.planner.profile,skill,binding.mode)).fetchone()
-            if row and (row["result"]!="recalled" or binding.mode=="spoken_production" and row["transcript_reviewed"]!=1):
-                return True
+            if state:
+                last=next((r for r in reversed(state["attempts"]) if r.get("exercise_route")),None)
+                if last and (last["result"]!="recalled" or
+                             binding.mode=="spoken_production" and last["transcript_reviewed"]!=1):
+                    return True
         return False
 
     def _record_proof(self,db,plan,step,when):

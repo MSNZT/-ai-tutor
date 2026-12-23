@@ -436,6 +436,117 @@ class GuidedAdaptationTests(unittest.TestCase):
         self.assertIsNone(restarted.adaptation.offer("name"))
         self.assertTrue(restarted.pedagogical_memory.load("name.01")["assisted"])
 
+    def test_retention_card_resumes_across_midnight_and_uses_daily_budget(self):
+        from unittest.mock import patch
+        self.greetings()
+        self.now+=timedelta(days=1)
+        # Simulate the final route boundary; actual exposure, reservations,
+        # resolution and profile restart use the real SQLite store.
+        for mode,profile in (("bank","p"),("adaptive","oral")):
+            if profile!="p":
+                self.p=self.planner(profile)
+                self.greetings()
+                self.now+=timedelta(days=1)
+            p=self.p
+            with patch.object(p.plan,"next_phase",None), patch.object(
+                    p,"_next",return_value={"action":"guided_route_complete"}):
+                card=p.review.offer(None) if mode=="bank" else p.adaptation.offer(None)
+                self.assertIsNotNone(card)
+                previous_day=card["lesson"]
+                self.now+=timedelta(days=1)
+            p=self.planner(profile)
+            with patch.object(p.plan,"next_phase",None), patch.object(
+                    p,"_next",return_value={"action":"guided_route_complete"}):
+                if mode=="bank":
+                    self.assertIsNone(p.adaptation.offer(None))
+                    self.assertEqual(p.review.offer(None),card)
+                    self.assertEqual(p.review.resolve(previous_day,card["task"],skip=True),"skipped")
+                else:
+                    self.assertIsNone(p.review.offer(None))
+                    self.assertEqual(p.adaptation.offer(None),card)
+                    self.assertEqual(p.adaptation.resolve(card,skip=True),"skipped")
+                self.assertIsNone(p.review.offer(None))
+                self.assertIsNone(p.adaptation.offer(None))
+                self.now+=timedelta(days=1)
+                with self.store._connection() as db:
+                    self.assertNotEqual(p.review._opening_lesson(db),previous_day)
+                    self.assertIsNotNone(p.review._opening_lesson(db))
+
+    def test_ordinary_bank_yields_to_older_due_adaptive_but_not_its_reservation(self):
+        from unittest.mock import patch
+        self.greetings()
+        self.now+=timedelta(days=2)
+        p=self.p
+        with self.store._connection() as db:
+            candidate=p.review._candidate(db,self.now)
+            adaptive=p.adaptation._select(db,self.now,urgent_only=False)
+        self.assertIsNotNone(candidate)
+        self.assertIsNotNone(adaptive)
+        # Only the due time is controlled; real selection and reservation
+        # remain in production. A normal written review must not starve oral.
+        older=(*adaptive[:1],candidate[2]-timedelta(hours=1),*adaptive[2:])
+        with patch.object(p.adaptation,"_select",return_value=older):
+            card=p.adaptation.offer("name",compare_bank=True)
+        self.assertIsNotNone(card)
+        self.assertIsNone(p.review.offer("name"))
+        self.assertEqual(p.adaptation.resolve(card,skip=True),"skipped")
+
+    def test_reported_written_weakness_precedes_ordinary_adaptive_review(self):
+        from unittest.mock import patch
+        self.greetings()
+        self.now+=timedelta(days=2)
+        p=self.p
+        with self.store._connection() as db:
+            candidate=p.review._candidate(db,self.now)
+            adaptive=p.adaptation._select(db,self.now,urgent_only=False)
+        self.assertIsNotNone(candidate)
+        self.assertIsNotNone(adaptive)
+        # A reported weakness wins even against a more overdue routine task.
+        older=(*adaptive[:1],candidate[2]-timedelta(hours=1),*adaptive[2:])
+        weak=(True,False,*candidate[2:])
+        with patch.object(p.adaptation,"_select",return_value=older), patch.object(
+                p.review,"_candidate",return_value=weak):
+            self.assertIsNone(p.adaptation.offer("name",compare_bank=True))
+            self.assertEqual(p.review.offer("name")["task"],candidate[3])
+        self.assertIsNone(p.adaptation.offer("name",compare_bank=True))
+
+    def test_current_history_validates_binding_and_excludes_other_routes(self):
+        card=self.urgent()
+        p=self.p
+        # Merely reserving a review cannot reset an established due date.
+        with self.store._connection() as db:
+            self.assertFalse(any(p.adaptation._history(db).values()))
+        self.assertEqual(p.adaptation.resolve(card,answer="Hello",confirmed=True,
+                                              transcript_reviewed=True),"recalled")
+        with self.store._transaction() as db:
+            history=p.adaptation._history(db)
+            self.assertEqual(sum(map(len,history.values())),1)
+            db.execute("UPDATE guided_adaptive_reviews SET route_id=? WHERE profile=?",
+                       ("unrelated.route","p"))
+            self.assertEqual(p.adaptation._history(db),{})
+            db.execute("UPDATE guided_adaptive_reviews SET route_id=?,exercise_hash=? WHERE profile=?",
+                       (p.plan.route_id,"obsolete","p"))
+            with self.assertRaisesRegex(ValueError,"Adaptive review history"):
+                p.adaptation._history(db)
+
+    def test_bank_history_ignores_pending_and_validates_revision(self):
+        self.greetings()
+        self.now+=timedelta(days=1)
+        p=self.p
+        card=p.review.offer("name")
+        self.assertIsNotNone(card)
+        with self.store._connection() as db:
+            self.assertEqual(list(p.review._history(db)),[])
+        self.assertEqual(p.review.resolve("name",card["task"],skip=True),"skipped")
+        with self.store._transaction() as db:
+            self.assertEqual(len(list(p.review._history(db))),1)
+            db.execute("UPDATE guided_bank_reviews SET route_id=? WHERE profile=?",("unrelated.route","p"))
+            self.assertEqual(list(p.review._history(db)),[])
+            db.execute("UPDATE guided_bank_reviews SET route_id=?,binding_hash=? WHERE profile=?",
+                       (p.plan.route_id,"obsolete","p"))
+            with self.assertRaisesRegex(ValueError,"Guided review history"):
+                list(p.review._history(db))
+
     def test_bank_reservation_prevents_second_opening_card(self):
         self.greetings()
         self.now+=timedelta(days=1)
@@ -545,6 +656,24 @@ class GuidedAdaptationTests(unittest.TestCase):
         self.assertEqual(p.reduction.snapshot()[0]["source_steps"],["greetings.03","greetings.06"])
         self.assertFalse(p.reduction.snapshot()[0]["independent_mastery"])
         self.assertEqual(self.planner("other").reduction.snapshot(),[])
+
+    def test_reduction_preserves_practice_when_same_skill_has_open_gap(self):
+        from unittest.mock import patch
+        self.verified_greetings()
+        p=self.p
+        binding=p.skill_bindings["name.01"]
+        skill=next(iter(next(iter(binding.variants.values()))))
+        with self.store._connection() as db:
+            exposed,states=p.adaptation._review_states(db,self.now)
+        key=(skill,binding.mode)
+        self.assertIn(key,states)
+        states[key]={**states[key],"reason":"help_requested"}
+        # Simulate the shared scheduler's open gap, not an altered authored
+        # source exercise. The shortening decision must respect it too.
+        with patch.object(p.adaptation,"_review_states",return_value=(exposed,states)):
+            self.assertFalse(p.reduction.reduce("name.01"))
+        self.assertEqual(p.next()["step"]["id"],"name.01")
+        self.assertEqual(p.reduction.snapshot(),[])
 
     def test_reduction_requires_recent_reviewed_unassisted_applications(self):
         self.verified_greetings(reviewed=False)

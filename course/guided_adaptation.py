@@ -340,29 +340,44 @@ class GuidedAdaptation:
         return "scheduled"
 
     def _history(self,db):
+        # A presentation is not an observation. Completed history belongs
+        # to this authored prerequisite chain, with both exercise contracts
+        # validated before it can affect the retention schedule.
         history={}
         variants={(route,value["step"]["id"]):value for (route,_),value in self.form_reviews.items()}
-        chain={p.route_id for p in self._plans()}
-        for row in db.execute("SELECT skill_id,mode,source_route,source_step,exercise_route,exercise_step,exercise_hash,presented_at,completed_at,result,transcript_reviewed FROM guided_adaptive_reviews "
-                              "WHERE profile=? ORDER BY presented_at,rowid",(self.planner.profile,)):
-            if row["exercise_route"] in chain and row["exercise_step"].endswith(".review"):
-                variant=variants.get((row["exercise_route"],row["exercise_step"]))
-                if variant is None or variant["binding"].fingerprint!=row["exercise_hash"]:
-                    raise ValueError("Composition review contract changed; explicit migration required")
-            if row["skill_id"] not in self.contract.skills or row["mode"] not in MODES:
-                raise ValueError("Unknown adaptive history skill or mode")
+        plans={p.route_id:p for p in self._plans()}
+        bindings=self.contract.bindings
+        for row in db.execute("SELECT * FROM guided_adaptive_reviews WHERE profile=? AND completed_at IS NOT NULL "
+                              "ORDER BY completed_at,rowid",(self.planner.profile,)):
+            plan=plans.get(row["route_id"])
+            if plan is None:
+                continue
+            source=bindings.get(row["source_route"],{}).get(row["source_step"])
+            exercise=bindings.get(row["exercise_route"],{}).get(row["exercise_step"])
+            variant=variants.get((row["exercise_route"],row["exercise_step"]))
+            if variant is not None:
+                exercise=variant["binding"]
+            if (not self.planner.review._history_opening_valid(plan,row)
+                    or row["source_route"] not in plans or row["exercise_route"] not in plans
+                    or source is None or exercise is None
+                    or source.fingerprint!=row["source_hash"] or exercise.fingerprint!=row["exercise_hash"]
+                    or source.evidence!="application" or exercise.evidence!="application"
+                    or source.mode!=row["mode"] or exercise.mode!=row["mode"]
+                    or not any(row["skill_id"] in v for v in source.variants.values())
+                    or not all(row["skill_id"] in v for v in exercise.variants.values())
+                    or row["reason"] not in REASONS or row["mode"] not in MODES
+                    or row["skill_id"] not in self.contract.skills
+                    or parse(row["completed_at"])<parse(row["presented_at"])):
+                raise ValueError("Adaptive review history requires explicit migration")
             history.setdefault((row["skill_id"],row["mode"]),[]).append(dict(row))
         # A written bank response can influence only the same written
         # modality. It cannot settle an oral or listening gap.
-        for row in db.execute("SELECT task_id,binding_hash,presented_at,completed_at,result FROM guided_bank_reviews "
-                              "WHERE profile=? ORDER BY presented_at,rowid",(self.planner.profile,)):
-            card=self.contract.reviews.get(row["task_id"])
-            if card is None or card.fingerprint!=row["binding_hash"]:
-                raise ValueError("Guided review history requires explicit migration")
+        for row in self.planner.review._history(db):
+            card=self.contract.reviews[row["task_id"]]
             mode="written_reception" if card.options else "written_production"
             history.setdefault((card.target,mode),[]).append(dict(row))
         for rows in history.values():
-            rows.sort(key=lambda r:parse(r["completed_at"] or r["presented_at"]))
+            rows.sort(key=lambda r:parse(r["completed_at"]))
         return history
 
     def _review_states(self,db,now):
@@ -431,7 +446,8 @@ class GuidedAdaptation:
                 # becomes schedulable after an actual application exists.
                 # Later independent evidence can resolve the gap normally.
                 events.append((max(first_at,requested[key]),"request","help_requested",False))
-            attempts=[r for r in history.get(key,[]) if first_at<=parse(r["completed_at"] or r["presented_at"])<=now]
+            attempts=[r for r in history.get(key,[]) if r["completed_at"] and
+                      first_at<=parse(r["completed_at"])<=now]
             for row in attempts:
                 result=row["result"]
                 verified=(result=="recalled" and
@@ -523,7 +539,7 @@ class GuidedAdaptation:
                 "has_audio":bool(step.get("cue")) and input_mode(step)=="written",
                 "reason":row["reason"]}
 
-    def offer(self,expected_lesson,*,urgent_only=False):
+    def offer(self,expected_lesson,*,urgent_only=False,compare_bank=False):
         with self.store._transaction() as db:
             lesson=self.planner.review._opening_lesson(db)
             if lesson is None or ((expected_lesson is None and not lesson.startswith(RETENTION_LESSON))
@@ -540,7 +556,16 @@ class GuidedAdaptation:
             selected=self._select(db,now,urgent_only)
             if selected is None:
                 return None
-            _,_,(skill,mode),source,exercise,reason=selected
+            _,when,(skill,mode),source,exercise,reason=selected
+            # Reserve one shared slot. Recovery has priority; ordinary
+            # spaced practice competes by due date with the written bank,
+            # whose explicit weaknesses retain priority. A bank that cannot
+            # run on this device must not prevent an oral review.
+            if (compare_bank and reason=="scheduled" and
+                    "written_response" in getattr(self.store,"capabilities",())):
+                bank=self.planner.review._candidate(db,now)
+                if bank is not None and (not bank[0] or not bank[1] or bank[2]<=when):
+                    return None
             db.execute("INSERT INTO guided_adaptive_reviews VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,NULL,NULL)",
                        (self.planner.profile,self.planner.plan.route_id,lesson,self.planner.review._lesson_hash(lesson),
                         skill,mode,*source["key"],source["binding"].fingerprint,

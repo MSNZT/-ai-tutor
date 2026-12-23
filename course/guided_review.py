@@ -40,7 +40,23 @@ class GuidedReview:
             return None
         action=self.planner._next(done,deferred)
         if action["action"] == "guided_route_complete" and self.planner.plan.next_phase is None:
-            return RETENTION_LESSON + self.store._now().date().isoformat()
+            # The daily retention slot is reserved when the task is shown,
+            # not when the app is opened again. Resume an exposed item
+            # across midnight; a completed carry-over uses today's budget.
+            today = self.store._now().date()
+            reserved = []
+            for table in ("guided_bank_reviews", "guided_adaptive_reviews"):
+                reserved.extend(db.execute(
+                    f"SELECT lesson_id,presented_at,completed_at FROM {table} "
+                    "WHERE profile=? AND route_id=? AND lesson_id LIKE ?",
+                    (self.planner.profile,self.planner.plan.route_id,RETENTION_LESSON+"%")))
+            pending = sorted((r for r in reserved if r["completed_at"] is None),
+                             key=lambda r:(parse(r["presented_at"]),r["lesson_id"]))
+            if pending:
+                return pending[0]["lesson_id"]
+            if any(parse(r["completed_at"]).date()==today for r in reserved):
+                return None
+            return RETENTION_LESSON + today.isoformat()
         if action["action"] != "guided_step" or action["lesson_completed_steps"] or action["deferred_steps"]:
             return None
         if self.planner._provider_resume_matches(db,action["step"]["id"]):
@@ -95,16 +111,35 @@ class GuidedReview:
             plan = plan.previous
         return exposure
 
-    def _due(self, db, now):
-        exposure = self._model_dates(db)
-        history = {}
+    def _history(self, db):
+        """Completed, versioned bank observations in the active route chain."""
+        plans={p.route_id:p for p in self.planner.adaptation._plans()}
         for row in db.execute(
-                "SELECT task_id,binding_hash,presented_at,completed_at,result FROM guided_bank_reviews "
-                "WHERE profile=? ORDER BY presented_at,rowid", (self.planner.profile,)):
-            card = self.contract.reviews.get(row["task_id"])
-            if card is None or row["binding_hash"] != card.fingerprint:
+                "SELECT * FROM guided_bank_reviews WHERE profile=? AND completed_at IS NOT NULL "
+                "ORDER BY completed_at,rowid",(self.planner.profile,)):
+            plan=plans.get(row["route_id"])
+            if plan is None:
+                continue
+            card=self.contract.reviews.get(row["task_id"])
+            if (card is None or row["binding_hash"]!=card.fingerprint
+                    or not self._history_opening_valid(plan,row)
+                    or parse(row["completed_at"])<parse(row["presented_at"])):
                 raise ValueError("Guided review history requires explicit migration")
-            history.setdefault(row["task_id"], []).append(row)
+            yield row
+
+    @staticmethod
+    def _history_opening_valid(plan,row):
+        if row["lesson_id"].startswith(RETENTION_LESSON):
+            return row["route_hash"] in (plan.digest,plan.base_digest)
+        lesson=next((l for l in plan.lessons if l["id"]==row["lesson_id"]),None)
+        return bool(lesson and row["route_hash"]==plan.step_digest(lesson["steps"][0]["id"]))
+
+    def _candidate(self, db, now):
+        exposure = {skill:at for skill,at in self._model_dates(db).items() if at<=now}
+        history = {}
+        for row in self._history(db):
+            if parse(row["completed_at"])<=now:
+                history.setdefault(row["task_id"], []).append(row)
         candidates = []
         ratings=recent_ratings(db,self.planner.profile,self.contract,now)
         for card in self.contract.reviews.values():
@@ -127,7 +162,11 @@ class GuidedReview:
                 mode="written_reception" if card.options else "written_production"
                 reported=weak_rating(ratings,card.target,mode,since=previous)
                 candidates.append((not needs_review,not reported,due,card.task))
-        return min(candidates)[3] if candidates else None
+        return min(candidates) if candidates else None
+
+    def _due(self, db, now):
+        candidate=self._candidate(db,now)
+        return candidate[3] if candidate else None
 
     def offer(self, expected_lesson):
         """Reserve at most one eligible card per lesson, resuming it after restart."""

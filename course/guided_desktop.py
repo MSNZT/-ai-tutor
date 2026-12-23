@@ -103,18 +103,16 @@ class GuidedDesktopLesson:
         self.tutor_context.add("tutor",text)
 
     def review_at_opening(self,lesson_id):
-        # Recovery first, then the vetted bank, then routine spaced practice.
-        # Both schedulers share one persistent opening slot.
+        # Recovery first, then the oldest due routine practice across both
+        # schedulers. Both share one persistent opening slot.
         self.opening_review_offered=False
-        adaptive=self.planner.adaptation.offer(lesson_id,urgent_only=True)
+        adaptive=self.planner.adaptation.offer(lesson_id,compare_bank=True)
         if adaptive is not None:
             self.opening_review_offered=True
             return self.adaptive_review(adaptive)
         card=self.planner.review.offer(lesson_id)
         if card is None:
-            adaptive=self.planner.adaptation.offer(lesson_id)
-            self.opening_review_offered=adaptive is not None
-            return True if adaptive is None else self.adaptive_review(adaptive)
+            return True
         self.opening_review_offered=True
         h=self.host
         h.current_task=card["task"]
